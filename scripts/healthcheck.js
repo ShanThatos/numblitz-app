@@ -172,9 +172,7 @@ const typeAnswer = async (page, { format, answer }) => {
     for (let tries = 0; !(await selected.count()); tries++) {
       expect(tries < 10, `choice ${answer} cannot be selected`);
       const box = await label.boundingBox();
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, {
-        delay: 120, // the app ignores clicks shorter than about 50 ms
-      });
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
       await page.waitForTimeout(200);
     }
     return;
@@ -204,7 +202,6 @@ const takeQuiz = (context, trick) =>
         .locator(".ql-editor")
         .filter({ hasText: /\S/ })
         .waitFor();
-      // The app can ask for problems twice and shows the set that came last.
       const responses = [];
       page.on("response", (response) => {
         if (
@@ -216,10 +213,13 @@ const takeQuiz = (context, trick) =>
       });
       await page.getByText("Practice", { exact: true }).last().click();
       await page.getByText("20 questions").waitFor();
-      // Lets a second request start and finish.
+      // Lets a second request start, which would change the questions.
       await page.waitForTimeout(5000);
-      expect(responses.length, "the quiz did not ask for problems");
-      const { problems } = await responses.at(-1).json();
+      expect(
+        responses.length === 1,
+        `the quiz asked for problems ${responses.length} times`,
+      );
+      const { problems } = await responses[0].json();
       validateProblems(problems, QUIZ_LENGTH);
       await page.getByText("Start", { exact: true }).click();
 
@@ -234,7 +234,10 @@ const takeQuiz = (context, trick) =>
           `question ${index + 1} does not display`,
         );
         await typeAnswer(page, problem);
-        await page.getByText("Submit", { exact: true }).click();
+        // Enter must submit even right after a click on a choice.
+        if (problem.format === "multiplechoice") {
+          await page.keyboard.press("Enter");
+        } else await page.getByText("Submit", { exact: true }).click();
       }
       await page.getByText("Quiz Results").waitFor();
       await page.getByText("100%", { exact: true }).waitFor();

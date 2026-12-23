@@ -10,13 +10,16 @@ export default function useKeyboardEvents(
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      const handle = (quizEvent: QuizInputEvent) => {
+      const handle = (quizEvent: QuizInputEvent | null) => {
         event.preventDefault();
-        handleEvent(quizEvent);
+        event.stopPropagation();
+        if (quizEvent) handleEvent(quizEvent);
       };
 
-      if (event.key === "Enter") handle({ type: "submit" });
-      else if ("0" <= event.key && event.key <= "9")
+      if (event.key === "Enter") {
+        // Holding Enter down must not submit the questions that follow.
+        handle(event.repeat ? null : { type: "submit" });
+      } else if ("0" <= event.key && event.key <= "9")
         handle({ type: "number", value: event.key });
       else if (event.key === "Backspace") handle({ type: "backspace" });
       else if (event.key === "Delete") handle({ type: "delete" });
@@ -27,9 +30,11 @@ export default function useKeyboardEvents(
       else if (event.key === "ArrowRight") handle({ type: "cursor-right" });
       else if (event.key === "Tab") handle({ type: "next" });
     };
-    window.addEventListener("keydown", onKeyDown);
+    // Capture, so that this runs before the button that was clicked last. That
+    // button keeps the focus, and would treat Enter as another click on it.
+    window.addEventListener("keydown", onKeyDown, true);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown, true);
     };
   }, [handleEvent]);
 }
