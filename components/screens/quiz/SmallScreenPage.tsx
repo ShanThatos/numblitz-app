@@ -28,7 +28,7 @@ export default function SmallScreenPage() {
             contentFit="contain"
             contentPosition="center"
             // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
-            source={require("assets/images/socials/appstore.png")}
+            source={require("~/assets/images/socials/appstore.png")}
             style={{
               height: 60,
               aspectRatio: 3,

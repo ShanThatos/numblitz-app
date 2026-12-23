@@ -56,7 +56,7 @@ export default function ModelScreen() {
   const params = useLocalSearchParams<{ category: string; model: string }>();
   const { data: model, refetch: refetchModel } = useModel(params.model);
   const { data: topScores, refetch: refetchTopScores } =
-    useTopPracticeQuizScores(model?.data?.id);
+    useTopPracticeQuizScores(model?.data.id);
 
   useUpdateRecentlyViewed();
 
@@ -66,13 +66,13 @@ export default function ModelScreen() {
     return Promise.all([refetchModel(), refetchTopScores()]);
   };
 
-  const splitTitle = model?.data?.display_name.split("\n");
+  const splitTitle = model?.data.display_name.split("\n");
   const mainTitle = splitTitle?.[0];
   const subTitle = splitTitle?.slice(1).join("\n");
 
   return (
     <View className="flex-1">
-      {Platform.OS === "web" && model?.data?.display_name && (
+      {Platform.OS === "web" && model?.data.display_name && (
         <Head>
           <title>NumBlitz | {model.data.display_name}</title>
         </Head>
@@ -118,9 +118,7 @@ export default function ModelScreen() {
           <View className="flex-1 py-2">
             {model && (
               <AutoHeightWebView
-                source={buildModelExplanationHtmlPage(
-                  model.data?.explanation ?? "[]",
-                )}
+                source={buildModelExplanationHtmlPage(model.data.explanation)}
                 defaultHeight={windowDimensions.height}
               />
             )}

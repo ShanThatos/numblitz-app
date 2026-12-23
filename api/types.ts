@@ -4,12 +4,7 @@ export interface MathProblem {
   choices?: string[];
   answer: string;
   format:
-    | "number"
-    | "decimal"
-    | "money"
-    | "fraction"
-    | "mixed"
-    | "multiplechoice";
+    "number" | "decimal" | "money" | "fraction" | "mixed" | "multiplechoice";
   units: string;
   rtl: boolean;
 }

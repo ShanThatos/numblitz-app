@@ -19,7 +19,6 @@ export default function ProfileLayout() {
           backgroundColor: NAV_THEME[colorScheme].brandBackground,
         },
       }}
-      initialRouteName="index"
     >
       <Stack.Screen name="index" />
       <Stack.Screen name="account" />

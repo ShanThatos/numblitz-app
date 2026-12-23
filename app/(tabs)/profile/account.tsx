@@ -49,11 +49,11 @@ export default function AccountScreen() {
         <View className="flex flex-col items-center gap-1 pt-4">
           <Image
             className="aspect-square h-24 rounded-full border-4 border-slate-700"
-            source={profile?.data?.avatar_url}
+            source={profile?.data.avatar_url}
           />
           <View>
             <Text className="text-center text-xl leading-tight text-slate-700">
-              {profile?.data?.full_name}
+              {profile?.data.full_name}
             </Text>
             <Text className="text-center leading-snug text-slate-700">
               Joined{" "}

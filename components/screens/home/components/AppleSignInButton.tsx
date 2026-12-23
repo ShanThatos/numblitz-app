@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Text } from "~/components/ui/text";
 import { supabase } from "~/lib/clients";
 import { cn } from "~/lib/utils";
+import { CodedError } from "expo";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { Image } from "expo-image";
-import { CodedError } from "expo-modules-core";
 import { Platform, Pressable } from "react-native";
 
 export default function AppleSignInButton() {
@@ -81,7 +81,7 @@ export default function AppleSignInButton() {
       <Image
         className="aspect-square h-8"
         /* eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment */
-        source={require("assets/images/socials/apple.png")}
+        source={require("~/assets/images/socials/apple.png")}
       />
       <Text className="text-xl">Sign in with Apple</Text>
     </Pressable>

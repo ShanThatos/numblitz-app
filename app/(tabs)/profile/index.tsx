@@ -15,7 +15,7 @@ export default function ProfileScreen() {
       <View className="pt-safe flex-1 flex-col gap-5 px-4 pb-5 pt-3">
         <View>
           <View className="flex flex-row items-center gap-2.5 px-2 pb-4">
-            {profile?.data?.avatar_url ? (
+            {profile?.data.avatar_url ? (
               <Image
                 className="aspect-square h-20 rounded-full border-4 border-slate-700"
                 source={profile.data.avatar_url}
@@ -28,7 +28,7 @@ export default function ProfileScreen() {
                 Welcome!
               </Text>
               <Text className="text-xl leading-tight text-slate-600">
-                {profile?.data?.full_name}
+                {profile?.data.full_name}
               </Text>
             </View>
           </View>

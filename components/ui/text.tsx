@@ -7,7 +7,7 @@ import { Text as RNText, StyleSheet } from "react-native";
 const CUSTOM_FONTS = ["Katex"];
 const TextBase = React.forwardRef<TextRef, SlottableTextProps>(
   ({ style, ...props }, ref) => {
-    const flatStyle = StyleSheet.flatten([style]);
+    const flatStyle = { ...StyleSheet.flatten(style) };
 
     if (flatStyle.fontFamily && CUSTOM_FONTS.includes(flatStyle.fontFamily)) {
       const fontFamily = flatStyle.fontFamily;

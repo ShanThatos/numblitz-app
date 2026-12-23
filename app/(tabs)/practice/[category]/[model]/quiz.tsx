@@ -107,7 +107,7 @@ export default function ModelQuizScreen() {
     setQuizState("finished");
   };
 
-  if (modelStatus !== "success" || !model.data) {
+  if (modelStatus !== "success") {
     return <Text>Loading...</Text>;
   }
 

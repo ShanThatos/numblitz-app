@@ -26,7 +26,7 @@ export default function WebNavHeader() {
             <Image
               className="aspect-square h-6"
               // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
-              source={require("assets/images/icon-rounded.png")}
+              source={require("~/assets/images/icon-rounded.png")}
             />
             <Text className="text-xl font-bold">NumBlitz</Text>
           </div>
