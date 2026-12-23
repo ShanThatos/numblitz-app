@@ -38,10 +38,10 @@ export const AutoHeightWebView = ({
       <iframe
         ref={ref}
         srcDoc={source}
-        frameBorder="0"
         style={{
           width: "100%",
           height,
+          border: "none",
           backgroundColor: "transparent",
           pointerEvents: "none",
           userSelect: "none",

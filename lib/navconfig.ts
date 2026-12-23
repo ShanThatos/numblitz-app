@@ -10,14 +10,14 @@ export const NAV_CONFIG = [
   },
   {
     name: "practice",
-    href: "/practice/",
+    href: "/practice",
     title: "Practice",
     IconComponent: NotebookPen,
     requireAuth: false,
   },
   {
     name: "profile",
-    href: "/profile/",
+    href: "/profile",
     title: "Profile",
     IconComponent: UserRound,
     requireAuth: true,

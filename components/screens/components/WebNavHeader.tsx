@@ -3,12 +3,11 @@ import { Text } from "~/components/ui/text";
 import { TrackedView, useTrackedView } from "~/components/ui/trackedview";
 import { NAV_CONFIG } from "~/lib/navconfig";
 import { Image } from "expo-image";
-import { Link, useRouter } from "expo-router";
-import { Pressable, View } from "react-native";
+import { Link } from "expo-router";
+import { View } from "react-native";
 
 export default function WebNavHeader() {
   const user = useUser();
-  const router = useRouter();
 
   const tracked = useTrackedView({ height: 50 });
 
@@ -39,22 +38,6 @@ export default function WebNavHeader() {
                     {title}
                   </Text>
                 </Link>
-                // <Link key={name} href={href} asChild>
-                //   <Pressable
-                //     onPress={() => {
-                //       router.push(href);
-                //     }}
-                //   >
-                //     <Text className="font-semibold text-blue-700 hover:underline active:text-blue-900">
-                //       {title}
-                //     </Text>
-                //   </Pressable>
-                // </Link>
-                // <a key={name} href={href}>
-                //   <Text className="font-semibold text-blue-700 hover:underline active:text-blue-900">
-                //     {title}
-                //   </Text>
-                // </a>
               ),
             )}
           </div>

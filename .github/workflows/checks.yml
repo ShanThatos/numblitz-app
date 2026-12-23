@@ -1,0 +1,53 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Types, lint and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+        if: ${{ !cancelled() }}
+      - run: npm test -- --ci
+        if: ${{ !cancelled() }}
+
+  web:
+    name: Website builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPO_PUBLIC_BASE_URL: https://numblitz.shanthatos.dev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Expo skips some asset errors, so the build also has to produce these.
+      - name: Build the website
+        run: |
+          export EXPO_PUBLIC_SUPABASE_API_URL="$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_URL eas.json)"
+          export EXPO_PUBLIC_SUPABASE_API_KEY="$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)"
+          npx expo export -p web
+          test -s dist/client/favicon.ico
+          ls dist/client/_expo/static/js/web/entry-*.js

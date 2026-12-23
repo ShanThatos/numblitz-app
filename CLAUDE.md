@@ -36,8 +36,9 @@ Ask the owner first only when something:
 
 ```bash
 npm ci                 # also applies patches/
-npx tsc --noEmit       # 2 known errors: WebNavHeader.tsx, QuizInput.tsx
+npm run typecheck      # also generates the route types; plain `tsc` misses route errors
 npm run lint
+npm test
 npx expo start --web
 ```
 
@@ -47,4 +48,6 @@ Local runs need `EXPO_PUBLIC_SUPABASE_API_URL` and `EXPO_PUBLIC_SUPABASE_API_KEY
 
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
-- There are no automated tests or CI yet.
+- Tests are in `tests/`. Keep them out of `app/`, where every file becomes a page.
+- `.github/workflows/checks.yml` runs types, lint, tests and a website build on every pull request.
+- `.eas/workflows/deploy-web.yml` deploys the website from Expo: live from `main`, a preview from any other branch. It only runs when started by hand.

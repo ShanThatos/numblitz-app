@@ -90,7 +90,6 @@ const QuizTextInput = ({
           className={`${textSize} overflow-visible ${highlight ? "bg-[#30b3ff] font-Katex" : "font-Katex"}`}
           numberOfLines={1}
           ellipsizeMode="clip"
-          // @ts-expect-error textOverflow is web only
           style={Platform.select({
             web: {
               textOverflow: "clip",

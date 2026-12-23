@@ -47,7 +47,8 @@ export default function ResultsPage({
     .reduce((a, b) => a + b, 0);
 
   const score = (correct * 100.0) / problems.length;
-  const averageTime = time.as("seconds") / answers.length;
+  const averageTime =
+    answers.length === 0 ? 0 : time.as("seconds") / answers.length;
 
   const { minutes, seconds } = time.shiftTo("minutes", "seconds");
 
