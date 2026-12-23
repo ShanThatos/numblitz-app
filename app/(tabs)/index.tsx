@@ -9,12 +9,12 @@ import { Text } from "~/components/ui/text";
 import useBooleanState from "~/hooks/use-boolean-state";
 import { queryClient } from "~/lib/clients";
 import { Image } from "expo-image";
-import { TextInput, View } from "react-native";
+import { TextInput, TextInputInstance, View } from "react-native";
 
 export default function HomeScreen() {
   const { session, loading } = useSession();
 
-  const searchInputRef = useRef<TextInput>(null);
+  const searchInputRef = useRef<TextInputInstance>(null);
   const [searchInputFocused, setSearchInputFocused, setSearchInputBlurred] =
     useBooleanState();
   const [searchQuery, setSearchQuery] = useState("");
@@ -35,7 +35,7 @@ export default function HomeScreen() {
             <Image
               className="aspect-square h-10 web:hidden"
               // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-require-imports
-              source={require("assets/images/icon-rounded.png")}
+              source={require("~/assets/images/icon-rounded.png")}
             />
             <Text className="native:pt-2 text-4xl font-bold leading-none">
               Dashboard

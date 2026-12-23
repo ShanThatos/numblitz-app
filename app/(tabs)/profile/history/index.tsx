@@ -16,12 +16,12 @@ export default function ProfileHistoryScreen() {
   const { data: modelsData, refetch: modelsRefetch } = useModels();
 
   const modelsMap = useMemo(() => {
-    const firstModel = modelsData?.data?.[0];
+    const firstModel = modelsData?.data[0];
     if (!firstModel) {
       return undefined;
     }
     const map = new Map<number, typeof firstModel>();
-    for (const model of modelsData.data ?? []) {
+    for (const model of modelsData.data) {
       map.set(model.id, model);
     }
     return map;
@@ -41,7 +41,7 @@ export default function ProfileHistoryScreen() {
           <Text className="text-4xl font-bold leading-none">History</Text>
         </View>
         <View className="flex flex-1 flex-col items-stretch gap-2 px-5 py-4">
-          {scoresData?.data?.map((score, index) => {
+          {scoresData?.data.map((score, index) => {
             const result = score.result as unknown as PracticeQuizScoreResult;
             const splitTitle = modelsMap
               ?.get(score.model_id)

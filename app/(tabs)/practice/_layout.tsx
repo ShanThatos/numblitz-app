@@ -12,7 +12,6 @@ export default function PracticeLayout() {
           backgroundColor: NAV_THEME[colorScheme].brandBackground,
         },
       }}
-      initialRouteName="index"
     >
       <Stack.Screen name="index" />
       <Stack.Screen name="[category]/index" />

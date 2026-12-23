@@ -29,13 +29,13 @@ export default function DashboardPage() {
       map.set(model.name, model);
     });
 
-    return (profileData?.data?.recently_viewed ?? "")
+    return (profileData?.data.recently_viewed ?? "")
       .split(",")
       .flatMap((modelName) => {
         const model = map.get(modelName);
         return model ? [model] : [];
       });
-  }, [modelsData?.data, profileData?.data?.recently_viewed]);
+  }, [modelsData?.data, profileData?.data.recently_viewed]);
 
   // streak
   return (
@@ -77,7 +77,7 @@ export default function DashboardPage() {
       <View>
         <Text className="text-lg text-gray-600">Trick of the Day</Text>
         <View className="pt-3">
-          {trickOfTheDay?.data?.name ? (
+          {trickOfTheDay?.data.name ? (
             <ModelButton model={trickOfTheDay.data} hardResetNavigate />
           ) : (
             <ModelButtonLoader />

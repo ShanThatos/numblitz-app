@@ -1,6 +1,7 @@
 // Checks the live NumBlitz site the way a user would. Read-only: never signs in or saves.
 //
 //   node scripts/healthcheck.js [group 0-4]
+//   SITE=http://localhost:8081 node scripts/healthcheck.js   # check a build before release
 //
 // Needs Playwright with Chromium (not a dependency of this repo).
 // Prints one line per check and exits 1 if anything failed:
@@ -15,7 +16,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { chromium } = require("playwright");
 
-const SITE = "https://numblitz.shanthatos.dev";
+const SITE = process.env.SITE ?? "https://numblitz.shanthatos.dev";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
 const FORMATS = [
   "number",
@@ -253,7 +254,7 @@ const main = async () => {
 
   const proxy = process.env.HTTPS_PROXY;
   const browser = await chromium.launch(
-    proxy ? { proxy: { server: proxy } } : {},
+    proxy ? { proxy: { server: proxy, bypass: "localhost" } } : {},
   );
   const context = await browser.newContext({
     viewport: { width: 1280, height: 900 },
@@ -314,7 +315,7 @@ const main = async () => {
     const queue = [...tricks];
     const broken = [];
     const work = async () => {
-      for (let trick; (trick = queue.shift()); ) {
+      for (let trick; (trick = queue.shift());) {
         try {
           const { problems } = await getJson(
             `${api}/generate/model/${trick.name}?amount=3`,

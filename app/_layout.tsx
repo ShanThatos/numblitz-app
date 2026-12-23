@@ -5,7 +5,6 @@ import "~/lib/interops";
 
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Theme, ThemeProvider } from "@react-navigation/native";
 import { PortalHost } from "@rn-primitives/portal";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "~/components/contexts/session";
@@ -16,6 +15,7 @@ import { useColorScheme } from "~/lib/useColorScheme";
 import { useFonts } from "expo-font";
 import { Slot, SplashScreen } from "expo-router";
 import Head from "expo-router/head";
+import { Theme, ThemeProvider } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
 import { AppState, Platform } from "react-native";
 

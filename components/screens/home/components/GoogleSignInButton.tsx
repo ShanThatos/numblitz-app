@@ -114,7 +114,7 @@ export default function GoogleSignInButton() {
       <Image
         className="aspect-square h-8"
         /* eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment */
-        source={require("assets/images/socials/google.png")}
+        source={require("~/assets/images/socials/google.png")}
       />
       <Text className="text-xl">Sign in with Google</Text>
     </Pressable>

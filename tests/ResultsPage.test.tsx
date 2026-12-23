@@ -58,35 +58,35 @@ const renderResults = (answers: string[], time = { seconds: 90 }) =>
     />,
   );
 
-const mockInsert = (result: Promise<unknown>) => {
-  const insert = jest.fn(() => ({ throwOnError: () => result }));
+const mockInsert = (save: () => Promise<unknown>) => {
+  const insert = jest.fn(() => ({ throwOnError: save }));
   mockFrom.mockReturnValue({ insert });
   return insert;
 };
 
-test("scores unanswered problems as wrong", () => {
-  renderResults(["$5$", "$5$", "$6$"]);
+test("scores unanswered problems as wrong", async () => {
+  await renderResults(["$5$", "$5$", "$6$"]);
   screen.getByText("50%");
   screen.getByText("2/4");
   screen.getByText("1 mins 30s");
   screen.getByText("30.0s");
 });
 
-test("shows a zero average when time ran out before any answer", () => {
-  renderResults([], { seconds: 300 });
+test("shows a zero average when time ran out before any answer", async () => {
+  await renderResults([], { seconds: 300 });
   screen.getByText("0%");
   screen.getByText("0.0s");
 });
 
 test("saves the result for a signed-in user, only once", async () => {
   jest.mocked(useUser).mockReturnValue({ id: "user-1" } as never);
-  const insert = mockInsert(Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve());
   const answers = ["$5$", "$5$", "$5$", "$6$"];
-  renderResults(answers);
+  await renderResults(answers);
 
-  fireEvent.press(screen.getByText("Save"));
+  await fireEvent.press(screen.getByText("Save"));
   await screen.findByText("Your quiz results have been saved.");
-  fireEvent.press(screen.getByText("Save"));
+  await fireEvent.press(screen.getByText("Save"));
 
   expect(mockFrom).toHaveBeenCalledWith("scores");
   expect(insert).toHaveBeenCalledTimes(1);
@@ -101,25 +101,25 @@ test("saves the result for a signed-in user, only once", async () => {
 test("lets the user try again when saving fails", async () => {
   jest.mocked(useUser).mockReturnValue({ id: "user-1" } as never);
   const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
-  const insert = mockInsert(Promise.reject(new Error("offline")));
-  renderResults(["$5$"]);
+  const insert = mockInsert(() => Promise.reject(new Error("offline")));
+  await renderResults(["$5$"]);
 
-  fireEvent.press(screen.getByText("Save"));
+  await fireEvent.press(screen.getByText("Save"));
   await waitFor(() => {
     expect(logged).toHaveBeenCalled();
   });
-  fireEvent.press(screen.getByText("Save"));
+  await fireEvent.press(screen.getByText("Save"));
   await waitFor(() => {
     expect(insert).toHaveBeenCalledTimes(2);
   });
   logged.mockRestore();
 });
 
-test("asks a signed-out user to sign in instead of saving", () => {
+test("asks a signed-out user to sign in instead of saving", async () => {
   jest.mocked(useUser).mockReturnValue(undefined);
-  const insert = mockInsert(Promise.resolve());
-  renderResults(["$5$"]);
-  fireEvent.press(screen.getByText("Save"));
+  const insert = mockInsert(() => Promise.resolve());
+  await renderResults(["$5$"]);
+  await fireEvent.press(screen.getByText("Save"));
   screen.getByText("Sign in on the home page to save your progress.");
   expect(insert).not.toHaveBeenCalled();
 });

@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useFocusEffect } from "expo-router";
-import { View, ViewProps } from "react-native";
+import { View, ViewInstance, ViewProps } from "react-native";
 
 interface TrackedViewProps extends ViewProps {
   setWidth?: (width: number) => void;
@@ -12,7 +12,7 @@ export const TrackedView = ({
   setHeight,
   ...props
 }: TrackedViewProps) => {
-  const ref = useRef<View>(null);
+  const ref = useRef<ViewInstance>(null);
 
   const measure = useCallback(() => {
     ref.current?.measure((_x, _y, width, height) => {
