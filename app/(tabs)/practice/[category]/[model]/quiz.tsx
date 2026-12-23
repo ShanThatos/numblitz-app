@@ -14,6 +14,7 @@ import {
   useLocalSearchParams,
   useNavigation,
 } from "expo-router";
+import Head from "expo-router/head";
 import { DateTime, Duration } from "luxon";
 import { Platform } from "react-native";
 
@@ -21,6 +22,19 @@ const PRACTICE_AMOUNT = 20;
 const PRACTICE_DURATION = Duration.fromObject({ minutes: 5 });
 
 export default function ModelQuizScreen() {
+  return (
+    <>
+      {Platform.OS === "web" && (
+        <Head>
+          <meta name="robots" content="noindex" />
+        </Head>
+      )}
+      <ModelQuizScreenContent />
+    </>
+  );
+}
+
+function ModelQuizScreenContent() {
   const navigation = useNavigation();
   const params = useLocalSearchParams<{ category: string; model: string }>();
 

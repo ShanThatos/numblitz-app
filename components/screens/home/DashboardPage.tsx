@@ -37,7 +37,6 @@ export default function DashboardPage() {
       });
   }, [modelsData?.data, profileData?.data?.recently_viewed]);
 
-  // streak
   return (
     <View className="flex flex-col gap-5">
       <View className="flex flex-row items-center">
@@ -74,25 +73,27 @@ export default function DashboardPage() {
           </ProgressArc>
         </View>
       </View>
-      <View>
-        <Text className="text-lg text-gray-600">Trick of the Day</Text>
-        <View className="pt-3">
-          {trickOfTheDay?.data?.name ? (
-            <ModelButton model={trickOfTheDay.data} hardResetNavigate />
-          ) : (
-            <ModelButtonLoader />
+      <View className="flex flex-col gap-5 md:flex-row">
+        <View className="md:flex-1">
+          <Text className="text-lg text-gray-600">Trick of the Day</Text>
+          <View className="pt-3">
+            {trickOfTheDay?.data?.name ? (
+              <ModelButton model={trickOfTheDay.data} hardResetNavigate />
+            ) : (
+              <ModelButtonLoader />
+            )}
+          </View>
+        </View>
+        <View className="md:flex-1">
+          <Text className="text-lg text-gray-600">Recently Viewed</Text>
+          {!!recentlyViewedModels.length && (
+            <View className="flex flex-col items-stretch gap-3 pt-3">
+              {recentlyViewedModels.map((model) => (
+                <ModelButton key={model.name} model={model} hardResetNavigate />
+              ))}
+            </View>
           )}
         </View>
-      </View>
-      <View>
-        <Text className="text-lg text-gray-600">Recently Viewed</Text>
-        {!!recentlyViewedModels.length && (
-          <View className="flex flex-col items-stretch gap-3 pt-3">
-            {recentlyViewedModels.map((model) => (
-              <ModelButton key={model.name} model={model} hardResetNavigate />
-            ))}
-          </View>
-        )}
       </View>
     </View>
   );

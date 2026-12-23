@@ -9,6 +9,7 @@ MODELS
 - Divisibility Rules (videos)
 - Conversions
 - Order of Operations
+- Multiplying by 111
 
 PLUS
 Kahoot integration

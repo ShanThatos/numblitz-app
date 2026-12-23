@@ -106,7 +106,7 @@ export default function ResultsPage({
             </Text>
             <View>
               <Text className="text-center text-xl">{mainTitle}</Text>
-              {subTitle && (
+              {!!subTitle && (
                 <Text className="text-center text-lg leading-tight text-neutral-700">
                   {subTitle}
                 </Text>

@@ -1,7 +1,7 @@
 import { useModels } from "~/api/models";
 import { Text } from "~/components/ui/text";
 import Fuse from "fuse.js";
-import { Pressable, ScrollView } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import ModelButton from "../components/ModelButton";
 
 interface SearchResultsPageProps {
@@ -34,18 +34,17 @@ export default function SearchResultsPage({
       contentContainerClassName="min-h-full"
       showsVerticalScrollIndicator={false}
     >
-      <Pressable
-        className="flex flex-1 cursor-default flex-col items-stretch gap-2"
-        onPress={dismissSearch}
-      >
-        {results.map((model) => (
-          <ModelButton
-            key={model.name}
-            model={model}
-            onPress={dismissSearch}
-            hardResetNavigate
-          />
-        ))}
+      <Pressable className="flex-1 cursor-default" onPress={dismissSearch}>
+        <View className="flex flex-col gap-2">
+          {results.map((model) => (
+            <ModelButton
+              key={model.name}
+              model={model}
+              onPress={dismissSearch}
+              hardResetNavigate
+            />
+          ))}
+        </View>
       </Pressable>
     </ScrollView>
   );

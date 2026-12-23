@@ -23,7 +23,7 @@ export default function ReadyPage({ model, loading, onStart }: ReadyPageProps) {
       <View className="min-w-80 rounded-xl border-2 border-red-100 bg-brand-background p-4 shadow-sm">
         <View className="mx-4 mb-5">
           <Text className="text-center text-2xl">{mainTitle}</Text>
-          {subTitle && (
+          {!!subTitle && (
             <Text className="text-center text-xl leading-tight text-neutral-700">
               {subTitle}
             </Text>

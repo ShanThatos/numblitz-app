@@ -68,7 +68,7 @@ export default function ProfileHistoryScreen() {
                     <Text className="leading-tight text-slate-700">
                       {mainTitle}
                     </Text>
-                    {subTitle && (
+                    {!!subTitle && (
                       <Text className="text-sm leading-tight text-slate-600">
                         {subTitle}
                       </Text>
