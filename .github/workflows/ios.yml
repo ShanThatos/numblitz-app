@@ -1,0 +1,131 @@
+# Uses the iOS app on a simulated iPhone and iPad, the way a learner would.
+# Free, because this repo is public. Pictures of every screen are saved with the run.
+name: iOS app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-krw6l9]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WDA_VERSION: 17.6.1
+
+jobs:
+  app:
+    name: Build the app
+    runs-on: macos-26
+    timeout-minutes: 60
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7
+      # The same app code gives the same build, so test changes don't rebuild it.
+      - id: key
+        run: |
+          hash="$(git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt' | shasum -a 256 | cut -c1-20)"
+          echo "key=ios-app-$hash" >> "$GITHUB_OUTPUT"
+      - id: app
+        uses: actions/cache@v5
+        with:
+          path: build/NumBlitz.app
+          key: ${{ steps.key.outputs.key }}
+      - if: steps.app.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.app.outputs.cache-hit != 'true'
+        run: npm ci
+      # A release build like the one in the App Store, except for its database address.
+      - if: steps.app.outputs.cache-hit != 'true'
+        name: Build the app
+        env:
+          EXPO_PUBLIC_SUPABASE_API_URL: http://localhost:4010
+          EXPO_NO_TELEMETRY: 1
+        run: |
+          export EXPO_PUBLIC_SUPABASE_API_KEY="$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)"
+          npx expo prebuild --platform ios
+          xcodebuild -workspace ios/NumBlitz.xcworkspace -scheme NumBlitz \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            build > build.log 2>&1 || { grep -E "error:|error " build.log | head -40; tail -60 build.log; exit 1; }
+          mv build/derived/Build/Products/Release-iphonesimulator/NumBlitz.app build/
+
+  driver:
+    name: Build the tool that taps the screen
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - id: wda
+        uses: actions/cache@v5
+        with:
+          path: wda/WebDriverAgentRunner-Runner.app
+          key: wda-${{ env.WDA_VERSION }}
+      - if: steps.wda.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p wda && cd wda
+          npm pack "appium-webdriveragent@$WDA_VERSION" --silent
+          tar -xzf ./*.tgz
+          xcodebuild -project package/WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            build-for-testing > wda.log 2>&1 || { tail -60 wda.log; exit 1; }
+          mv derived/Build/Products/Debug-iphonesimulator/WebDriverAgentRunner-Runner.app .
+
+  use:
+    name: Use the app on ${{ matrix.device }}
+    needs: [app, driver]
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iPhone 17
+            options: ""
+          - device: iPad (A16)
+            options: --time-limit
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v5
+        with:
+          path: build/NumBlitz.app
+          key: ${{ needs.app.outputs.key }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v5
+        with:
+          path: wda/WebDriverAgentRunner-Runner.app
+          key: wda-${{ env.WDA_VERSION }}
+          fail-on-cache-miss: true
+      - name: Start the simulator
+        run: |
+          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
+          udid="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          echo "$runtime"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/NumBlitz.app
+          xcrun simctl install "$udid" wda/WebDriverAgentRunner-Runner.app
+      - name: Use the app
+        run: node scripts/ios/test.js "$UDID" pictures ${{ matrix.options }}
+      - if: ${{ !cancelled() }}
+        name: Collect what the app logged
+        run: |
+          mkdir -p pictures
+          xcrun simctl spawn "$UDID" log show --last 30m --style compact \
+            --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR messageType == fault)' > pictures/app.log || true
+          cp ~/Library/Logs/DiagnosticReports/NumBlitz* pictures/ 2>/dev/null || true
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: pictures ${{ matrix.device }}
+          path: pictures
+          retention-days: 30

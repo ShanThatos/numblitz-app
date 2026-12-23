@@ -1,0 +1,190 @@
+// Drives an iPhone or iPad simulator through WebDriverAgent, the way a finger does.
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const WDA = "http://127.0.0.1:8100";
+const BUNDLE = "com.shanthatos.numblitz";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const simctl = (...args) =>
+  execFileSync("xcrun", ["simctl", ...args], {
+    encoding: "utf8",
+    timeout: 120_000,
+  });
+
+class Phone {
+  constructor(udid, outDir) {
+    this.udid = udid;
+    this.outDir = outDir;
+    this.shots = 0;
+  }
+
+  async call(method, route, body) {
+    const response = await fetch(WDA + route, {
+      method,
+      headers: { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(60_000),
+    });
+    const { value } = await response.json();
+    if (!response.ok)
+      throw new Error(`${route}: ${value?.message ?? response.status}`);
+    return value;
+  }
+
+  async connect() {
+    simctl("launch", this.udid, "com.facebook.WebDriverAgentRunner.xctrunner");
+    for (let tries = 0; ; tries++) {
+      try {
+        await this.call("GET", "/status");
+        break;
+      } catch (error) {
+        if (tries > 90) throw error;
+        await sleep(1000);
+      }
+    }
+    const { sessionId } = await this.call("POST", "/session", {
+      capabilities: { alwaysMatch: {} },
+    });
+    this.session = `/session/${sessionId}`;
+    // The quiz has a blinking cursor, so waiting for a still screen never ends.
+    await this.call("POST", `${this.session}/appium/settings`, {
+      settings: {
+        waitForIdleTimeout: 0,
+        animationCoolOffTimeout: 0,
+        snapshotMaxDepth: 80,
+      },
+    });
+  }
+
+  async launch() {
+    simctl("launch", "--terminate-running-process", this.udid, BUNDLE);
+    await sleep(1500);
+  }
+
+  isRunning() {
+    return simctl("spawn", this.udid, "launchctl", "list").includes(BUNDLE);
+  }
+
+  // Everything on the screen as a flat list, in drawing order.
+  async elements() {
+    const tree = await this.call(
+      "GET",
+      `${this.session}/source?format=json&excluded_attributes=visible,accessible`,
+    );
+    const list = [];
+    const walk = (node) => {
+      const { x, y, width, height } = node.rect ?? {};
+      list.push({
+        type: node.type,
+        label: String(node.label ?? node.value ?? "").trim(),
+        x,
+        y,
+        width,
+        height,
+      });
+      (node.children ?? []).forEach(walk);
+    };
+    walk(tree);
+    [this.screen] = list;
+    return list;
+  }
+
+  static matches(element, wanted) {
+    return wanted instanceof RegExp
+      ? wanted.test(element.label)
+      : element.label === wanted;
+  }
+
+  isOnScreen({ x, y, width, height }) {
+    const middleX = x + width / 2;
+    const middleY = y + height / 2;
+    return (
+      width > 0 &&
+      height > 0 &&
+      middleX >= 0 &&
+      middleY >= 0 &&
+      middleX <= this.screen.width &&
+      middleY <= this.screen.height
+    );
+  }
+
+  // The smallest match is the text itself, not a box around it.
+  pick(elements, wanted) {
+    return elements
+      .filter(
+        (element) => Phone.matches(element, wanted) && this.isOnScreen(element),
+      )
+      .sort((a, b) => a.width * a.height - b.width * b.height)[0];
+  }
+
+  async find(wanted, timeout = 20_000) {
+    const end = Date.now() + timeout;
+    for (;;) {
+      const found = this.pick(await this.elements(), wanted);
+      if (found) return found;
+      if (Date.now() > end) throw new Error(`${wanted} did not appear`);
+      await sleep(300);
+    }
+  }
+
+  async waitGone(wanted, timeout = 15_000) {
+    const end = Date.now() + timeout;
+    while (this.pick(await this.elements(), wanted)) {
+      if (Date.now() > end) throw new Error(`${wanted} did not go away`);
+      await sleep(300);
+    }
+  }
+
+  tapAt(x, y) {
+    return this.call("POST", `${this.session}/wda/tap`, { x, y });
+  }
+
+  tapElement({ x, y, width, height }) {
+    return this.tapAt(x + width / 2, y + height / 2);
+  }
+
+  async tap(wanted, timeout) {
+    await this.tapElement(await this.find(wanted, timeout));
+  }
+
+  type(text) {
+    return this.call("POST", `${this.session}/wda/keys`, { value: [...text] });
+  }
+
+  async scroll(share = 0.5) {
+    const { width, height } = this.screen;
+    await this.call("POST", `${this.session}/wda/dragfromtoforduration`, {
+      fromX: width / 2,
+      fromY: height * 0.75,
+      toX: width / 2,
+      toY: height * (0.75 - share),
+      duration: 0.05,
+    });
+    await sleep(1200);
+  }
+
+  shot(name) {
+    const number = String(++this.shots).padStart(2, "0");
+    const file = path.join(
+      this.outDir,
+      `${number}-${name.replace(/\W+/g, "-")}.jpg`,
+    );
+    simctl("io", this.udid, "screenshot", "--type=jpeg", file);
+    return file;
+  }
+
+  async saveTree(name) {
+    const rows = (await this.elements()).map(
+      ({ type, label, x, y, width, height }) =>
+        `${type} [${x},${y} ${width}x${height}] ${label.slice(0, 120)}`,
+    );
+    fs.writeFileSync(
+      path.join(this.outDir, `${name.replace(/\W+/g, "-")}.txt`),
+      rows.join("\n"),
+    );
+  }
+}
+
+module.exports = { Phone, simctl, sleep, BUNDLE };
