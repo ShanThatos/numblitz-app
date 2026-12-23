@@ -7,9 +7,10 @@ import ChevronsRight from "~/lib/icons/ChevronsRight";
 import Delete from "~/lib/icons/Delete";
 import RotateCw from "~/lib/icons/RotateCw";
 import { View } from "react-native";
+import useInstantPress from "../hooks/use-instant-press";
 import QuizAnswerChoice from "./QuizAnswerChoice";
 import { QuizInputEvent } from "./QuizInputEvent";
-import QuizKeyboardKey from "./QuizKeyboardKey";
+import QuizKeyboardKey, { QuizKeySize } from "./QuizKeyboardKey";
 
 const KeyboardRow = ({ children }: { children?: ReactNode }) => {
   return (
@@ -23,17 +24,38 @@ interface QuizKeyboardProps {
   problem: MathProblem;
   currentAnswerChoice?: string | null;
   onPress?: (event: QuizInputEvent) => void;
+  /** Shorter keys also use one row fewer. */
+  keySize?: QuizKeySize;
 }
 
 export default function QuizKeyboard({
   problem,
   currentAnswerChoice,
   onPress,
+  keySize = "full",
 }: QuizKeyboardProps) {
+  const submitProps = useInstantPress(
+    () => onPress?.({ type: "submit" }),
+    "onPress",
+  );
+  const compact = keySize !== "full";
+  const key = { onPress, size: keySize };
+
+  const cursorKeys = (
+    <>
+      <QuizKeyboardKey {...key} type="cursor-start">
+        <ChevronsLeft className="text-black" size={30} />
+      </QuizKeyboardKey>
+      <QuizKeyboardKey {...key} type="cursor-end">
+        <ChevronsRight className="text-black" size={30} />
+      </QuizKeyboardKey>
+    </>
+  );
+
   return (
     <View className="pb-safe w-full border-t-hairline border-t-gray-400 bg-gray-300">
       <View className="flex flex-col gap-2 p-2">
-        <View className="pb-2">
+        <View className={compact ? "" : "pb-2"}>
           <KeyboardRow>
             <Button
               size="lg"
@@ -45,7 +67,7 @@ export default function QuizKeyboard({
             <Button
               size="lg"
               className="flex-1 border-none bg-green-700 shadow-sm"
-              onPress={() => onPress?.({ type: "submit" })}
+              {...submitProps}
             >
               <Text>Submit</Text>
             </Button>
@@ -66,56 +88,43 @@ export default function QuizKeyboard({
         ) : (
           <>
             <KeyboardRow>
-              <QuizKeyboardKey onPress={onPress} type="clear" value="C" />
+              {compact && cursorKeys}
+              <QuizKeyboardKey {...key} type="clear" value="C" />
               <QuizKeyboardKey
-                onPress={onPress}
+                {...key}
                 type="sign"
                 value="+/−"
-                className="pb-0.5 font-bold"
+                className={compact ? "text-xl font-bold" : "pb-0.5 font-bold"}
               />
-              <QuizKeyboardKey onPress={onPress} type="backspace">
+              <QuizKeyboardKey {...key} type="backspace">
                 <Delete className="text-black" size={30} />
               </QuizKeyboardKey>
             </KeyboardRow>
             {[1, 4, 7].map((i) => (
               <KeyboardRow key={i.toString()}>
-                <QuizKeyboardKey
-                  onPress={onPress}
-                  type="number"
-                  value={i.toString()}
-                />
-                <QuizKeyboardKey
-                  onPress={onPress}
-                  type="number"
-                  value={(i + 1).toString()}
-                />
-                <QuizKeyboardKey
-                  onPress={onPress}
-                  type="number"
-                  value={(i + 2).toString()}
-                />
+                {[i, i + 1, i + 2].map((digit) => (
+                  <QuizKeyboardKey
+                    {...key}
+                    key={digit.toString()}
+                    type="number"
+                    value={digit.toString()}
+                  />
+                ))}
               </KeyboardRow>
             ))}
             <KeyboardRow>
               <QuizKeyboardKey
-                onPress={onPress}
+                {...key}
                 type="decimal"
                 value="."
                 disabled={!["decimal", "money"].includes(problem.format)}
               />
-              <QuizKeyboardKey onPress={onPress} type="number" value="0" />
-              <QuizKeyboardKey onPress={onPress} type="next">
+              <QuizKeyboardKey {...key} type="number" value="0" />
+              <QuizKeyboardKey {...key} type="next">
                 <RotateCw className="text-black" size={30} />
               </QuizKeyboardKey>
             </KeyboardRow>
-            <KeyboardRow>
-              <QuizKeyboardKey onPress={onPress} type="cursor-start">
-                <ChevronsLeft className="text-black" size={30} />
-              </QuizKeyboardKey>
-              <QuizKeyboardKey onPress={onPress} type="cursor-end">
-                <ChevronsRight className="text-black" size={30} />
-              </QuizKeyboardKey>
-            </KeyboardRow>
+            {!compact && <KeyboardRow>{cursorKeys}</KeyboardRow>}
           </>
         )}
       </View>

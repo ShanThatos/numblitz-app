@@ -3,10 +3,11 @@ import { MathProblem } from "~/api/types";
 import { Text } from "~/components/ui/text";
 import { KatexWebView } from "~/components/views/katex";
 import { DateTime } from "luxon";
-import { View } from "react-native";
+import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import QuizAnswerInput, { QuizAnswerInputHandle } from "./components/QuizInput";
 import { QuizInputEvent } from "./components/QuizInputEvent";
 import QuizKeyboard from "./components/QuizKeyboard";
+import { QuizKeySize } from "./components/QuizKeyboardKey";
 import useKeyboardEvents from "./hooks/use-keyboard-events";
 import useResetTabBarGoBack from "./hooks/use-reset-go-back";
 
@@ -39,6 +40,20 @@ const RemainingTime = ({
   );
 };
 
+/** Phone browsers have less height than the app, because of their toolbars. */
+const useWebPhoneLayout = (): {
+  sideBySide: boolean;
+  keySize: QuizKeySize;
+} => {
+  const { width, height } = useWindowDimensions();
+  const isWeb = Platform.OS === "web";
+  return {
+    sideBySide: isWeb && height < 500 && width > height,
+    keySize:
+      !isWeb || height >= 860 ? "full" : height >= 500 ? "short" : "shortest",
+  };
+};
+
 interface QuizPageProps {
   problems: MathProblem[];
   title?: string;
@@ -52,6 +67,8 @@ export default function QuizPage({
   onFinish,
 }: QuizPageProps) {
   const resetTabBarGoBack = useResetTabBarGoBack();
+  const { sideBySide, keySize } = useWebPhoneLayout();
+  const compact = keySize !== "full";
 
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
@@ -103,51 +120,83 @@ export default function QuizPage({
 
   useKeyboardEvents(handleKeyboardPress);
 
+  const problem = problems[current];
+  const isChoice = problem.format === "multiplechoice";
+
+  const keyboard = (
+    <QuizKeyboard
+      problem={problem}
+      currentAnswerChoice={currentAnswerChoice}
+      keySize={keySize}
+      onPress={handleKeyboardPress}
+    />
+  );
+
   return (
-    <View className="pt-safe flex-1 bg-white">
-      <View className="flex flex-row items-center justify-between border-hairline border-neutral-300 bg-neutral-100 px-4">
-        <View className="w-20 py-2">
-          <Text className="text-center font-mono font-bold">{`${(current + 1).toString()}/${problems.length.toString()}`}</Text>
+    <View className={`pt-safe flex-1 bg-white ${sideBySide ? "flex-row" : ""}`}>
+      <View className="flex-1">
+        <View className="flex flex-row items-center justify-between border-hairline border-neutral-300 bg-neutral-100 px-4">
+          <View className="w-20 py-2">
+            <Text className="text-center font-mono font-bold">{`${(current + 1).toString()}/${problems.length.toString()}`}</Text>
+          </View>
+          <Text
+            className="flex-1 text-center font-bold"
+            numberOfLines={compact ? 1 : undefined}
+          >
+            {title}
+          </Text>
+          <View className="w-20 py-2">
+            {endTime && (
+              <RemainingTime
+                endTime={endTime}
+                onFinishTime={() => {
+                  onFinish?.(answers, "time");
+                }}
+              />
+            )}
+          </View>
         </View>
-        <Text className="text-center font-bold">{title}</Text>
-        <View className="w-20 py-2">
-          {endTime && (
-            <RemainingTime
-              endTime={endTime}
-              onFinishTime={() => {
-                onFinish?.(answers, "time");
+        <View className={`flex-1 ${compact ? "px-2 py-1" : "px-4 py-2"}`}>
+          {/* Scrolls only when a long question does not fit on a small screen. */}
+          <ScrollView
+            className="flex-1 rounded-xl border-2 border-red-100 bg-brand-background shadow-sm"
+            contentContainerClassName={`grow ${compact ? "px-2 py-1" : "p-5"} ${isChoice ? "flex flex-col items-stretch justify-center" : ""}`}
+            bounces={false}
+          >
+            <KatexWebView
+              source={problem.question}
+              options={{
+                fontSize,
+                align: "center",
+                textAlign: "center",
               }}
             />
-          )}
+            {!isChoice && (
+              <View
+                className={`grow flex-row items-center justify-center ${compact ? "gap-2" : "gap-3"}`}
+              >
+                <QuizAnswerInput
+                  ref={inputRef}
+                  problem={problem}
+                  compact={compact}
+                />
+                <Text
+                  className={`shrink font-Katex ${compact ? "text-xl" : "text-3xl"}`}
+                >
+                  {problem.units}
+                </Text>
+              </View>
+            )}
+          </ScrollView>
         </View>
       </View>
-      <View className="flex-1 px-4 py-2">
-        <View
-          className={`flex-1 rounded-xl border-2 border-red-100 bg-brand-background p-5 shadow-sm ${problems[current].format === "multiplechoice" ? "flex flex-col items-stretch justify-center" : ""} `}
-        >
-          <KatexWebView
-            source={problems[current].question}
-            options={{
-              fontSize,
-              align: "center",
-              textAlign: "center",
-            }}
-          />
-          {problems[current].format !== "multiplechoice" && (
-            <View className="flex-1 flex-row items-center justify-center gap-3">
-              <QuizAnswerInput ref={inputRef} problem={problems[current]} />
-              <Text className="font-Katex text-3xl">
-                {problems[current].units}
-              </Text>
-            </View>
-          )}
-        </View>
-      </View>
-      <QuizKeyboard
-        problem={problems[current]}
-        currentAnswerChoice={currentAnswerChoice}
-        onPress={handleKeyboardPress}
-      />
+      {sideBySide ? (
+        <ScrollView className="flex-1 bg-gray-300" bounces={false}>
+          {keyboard}
+        </ScrollView>
+      ) : (
+        keyboard
+      )}
     </View>
   );
 }
