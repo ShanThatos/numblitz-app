@@ -16,7 +16,6 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const SITE = "https://numblitz.shanthatos.dev";
-const USUAL_SERVER = "https://numblitz00.shanthatos.dev/api";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
 const FORMATS = [
   "number",
@@ -33,6 +32,7 @@ const TIMEOUT = 30_000;
 const env = require("../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
 const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
+const USUAL_SERVER = `${SUPABASE}/functions/v1/problems`;
 
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "numblitz-health-"));
 let failed = false;
@@ -276,19 +276,20 @@ const main = async () => {
   await check("database", async () => {
     expect((await table("rpc/health")) === "OK", "health() is not OK");
   });
-  // The database only gives out the address while the server answers it, so
-  // test the server at its usual address too, to tell the two failures apart.
+  // The database gives out the backup server's address when the usual one does
+  // not answer. Quizzes still work then, but the usual server needs fixing.
   const server = await check("problem server address", async () => {
     const url = await table("rpc/get_numblitz_server");
     expect(
       url,
       "the database gives no address, so the app cannot load problems",
     );
+    expect(url === USUAL_SERVER, `the app is using the backup, ${url}`);
     return url;
   });
-  const api = (server ?? USUAL_SERVER).replace(/\/$/, "");
+  const api = server ?? USUAL_SERVER;
   const serverUp = await check("problem server", async () => {
-    expect((await getJson(`${api}/`)).message, "unexpected answer");
+    expect((await getJson(api)).status === "ok", "unexpected answer");
     return api;
   });
 
@@ -309,7 +310,7 @@ const main = async () => {
   const today = tricks.filter((_, index) => index % GROUPS === group);
   const samples = {};
   if (serverUp) {
-    // Two at a time, because the server is a Raspberry Pi.
+    // Two at a time, to go easy on the server.
     const queue = [...tricks];
     const broken = [];
     const work = async () => {
