@@ -38,11 +38,16 @@ export default function ModelQuizScreen() {
 
   const { data: model, status: modelStatus } = useModel(params.model);
 
+  // Only the newest request may set the problems, so that a late answer to an
+  // older one cannot replace the questions of a quiz that has started.
+  const latestRequest = useRef<symbol | null>(null);
   const generateModelProblems = useGenerateModelProblems();
   const loadProblems = useCallback(
     (model: string) => {
+      const request = Symbol();
+      latestRequest.current = request;
       void generateModelProblems(model, PRACTICE_AMOUNT).then((response) => {
-        setProblems(response.problems);
+        if (latestRequest.current === request) setProblems(response.problems);
       });
     },
     [generateModelProblems],
@@ -63,6 +68,7 @@ export default function ModelQuizScreen() {
     useCallback(() => {
       loadProblems(params.model);
       return () => {
+        latestRequest.current = null;
         setProblems(null);
       };
     }, [loadProblems, params.model]),
