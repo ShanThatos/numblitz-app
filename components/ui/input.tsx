@@ -3,7 +3,7 @@ import { cn } from "~/lib/utils";
 import { TextInput } from "react-native";
 
 const Input = React.forwardRef<
-  React.ElementRef<typeof TextInput>,
+  React.ComponentRef<typeof TextInput>,
   React.ComponentPropsWithoutRef<typeof TextInput>
 >(({ className, placeholderClassName, ...props }, ref) => {
   return (

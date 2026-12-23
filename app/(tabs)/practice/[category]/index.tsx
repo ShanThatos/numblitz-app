@@ -10,12 +10,12 @@ import { ScreenContainer } from "~/components/screens/components/ScreenContainer
 import { Text } from "~/components/ui/text";
 import { useLocalSearchParams } from "expo-router";
 import Fuse from "fuse.js";
-import { TextInput, View } from "react-native";
+import { TextInput, TextInputInstance, View } from "react-native";
 
 export default function CategoryScreen() {
   const params = useLocalSearchParams<{ category: string }>();
 
-  const searchInputRef = useRef<TextInput>(null);
+  const searchInputRef = useRef<TextInputInstance>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const {
@@ -29,7 +29,7 @@ export default function CategoryScreen() {
     refetch: modelsRefetch,
   } = useModelsByCategory(params.category);
 
-  const category = categories?.data?.find(
+  const category = categories?.data.find(
     ({ name }) => name === params.category,
   );
 

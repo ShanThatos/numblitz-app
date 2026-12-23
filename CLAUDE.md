@@ -35,7 +35,7 @@ Ask the owner first only when something:
 ## Commands
 
 ```bash
-npm ci                 # also applies patches/
+npm ci
 npm run typecheck      # also generates the route types; plain `tsc` misses route errors
 npm run lint
 npm test

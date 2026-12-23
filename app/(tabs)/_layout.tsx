@@ -22,6 +22,9 @@ export default function BaseLayout() {
           name={name}
           options={{
             title,
+            // Opening a trick from home builds its back history in the practice
+            // stack, which only works once that stack is mounted.
+            lazy: name !== "practice",
             tabBarIcon: ({ color }) => <IconComponent color={color} />,
             ...(requireAuth && !user ? { href: null } : {}),
           }}

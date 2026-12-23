@@ -9,7 +9,7 @@ import RotateCw from "~/lib/icons/RotateCw";
 import { View } from "react-native";
 import QuizAnswerChoice from "./QuizAnswerChoice";
 import { QuizInputEvent } from "./QuizInputEvent";
-import QuizKeyboardKey, { QuizKeyboardKeyProps } from "./QuizKeyboardKey";
+import QuizKeyboardKey from "./QuizKeyboardKey";
 
 const KeyboardRow = ({ children }: { children?: ReactNode }) => {
   return (
@@ -30,10 +30,6 @@ export default function QuizKeyboard({
   currentAnswerChoice,
   onPress,
 }: QuizKeyboardProps) {
-  const KeyboardKey = (props: Omit<QuizKeyboardKeyProps, "onPress">) => (
-    <QuizKeyboardKey {...props} onPress={onPress} />
-  );
-
   return (
     <View className="pb-safe w-full border-t-hairline border-t-gray-400 bg-gray-300">
       <View className="flex flex-col gap-2 p-2">
@@ -70,41 +66,55 @@ export default function QuizKeyboard({
         ) : (
           <>
             <KeyboardRow>
-              <KeyboardKey type="clear" value="C" />
-              <KeyboardKey
+              <QuizKeyboardKey onPress={onPress} type="clear" value="C" />
+              <QuizKeyboardKey
+                onPress={onPress}
                 type="sign"
                 value="+/−"
                 className="pb-0.5 font-bold"
               />
-              <KeyboardKey type="backspace">
+              <QuizKeyboardKey onPress={onPress} type="backspace">
                 <Delete className="text-black" size={30} />
-              </KeyboardKey>
+              </QuizKeyboardKey>
             </KeyboardRow>
             {[1, 4, 7].map((i) => (
               <KeyboardRow key={i.toString()}>
-                <KeyboardKey type="number" value={i.toString()} />
-                <KeyboardKey type="number" value={(i + 1).toString()} />
-                <KeyboardKey type="number" value={(i + 2).toString()} />
+                <QuizKeyboardKey
+                  onPress={onPress}
+                  type="number"
+                  value={i.toString()}
+                />
+                <QuizKeyboardKey
+                  onPress={onPress}
+                  type="number"
+                  value={(i + 1).toString()}
+                />
+                <QuizKeyboardKey
+                  onPress={onPress}
+                  type="number"
+                  value={(i + 2).toString()}
+                />
               </KeyboardRow>
             ))}
             <KeyboardRow>
-              <KeyboardKey
+              <QuizKeyboardKey
+                onPress={onPress}
                 type="decimal"
                 value="."
                 disabled={!["decimal", "money"].includes(problem.format)}
               />
-              <KeyboardKey type="number" value="0" />
-              <KeyboardKey type="next">
+              <QuizKeyboardKey onPress={onPress} type="number" value="0" />
+              <QuizKeyboardKey onPress={onPress} type="next">
                 <RotateCw className="text-black" size={30} />
-              </KeyboardKey>
+              </QuizKeyboardKey>
             </KeyboardRow>
             <KeyboardRow>
-              <KeyboardKey type="cursor-start">
+              <QuizKeyboardKey onPress={onPress} type="cursor-start">
                 <ChevronsLeft className="text-black" size={30} />
-              </KeyboardKey>
-              <KeyboardKey type="cursor-end">
+              </QuizKeyboardKey>
+              <QuizKeyboardKey onPress={onPress} type="cursor-end">
                 <ChevronsRight className="text-black" size={30} />
-              </KeyboardKey>
+              </QuizKeyboardKey>
             </KeyboardRow>
           </>
         )}

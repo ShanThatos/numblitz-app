@@ -15,7 +15,7 @@ export default function SearchResultsPage({
 }: SearchResultsPageProps) {
   const { data: models, status } = useModels();
 
-  if (status !== "success" || !models.data) {
+  if (status !== "success") {
     return <Text>Loading...</Text>;
   }
 

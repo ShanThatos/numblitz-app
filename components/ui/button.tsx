@@ -65,7 +65,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<typeof Pressable> &
   VariantProps<typeof buttonVariants> & { loading?: boolean };
 
 const Button = React.forwardRef<
-  React.ElementRef<typeof Pressable>,
+  React.ComponentRef<typeof Pressable>,
   ButtonProps
 >(({ className, variant, size, loading, children, ...props }, ref) => {
   return (

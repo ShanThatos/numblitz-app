@@ -18,7 +18,9 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 // Lets the first lookup of the server address finish.
 const renderGenerate = async () => {
-  const { result } = renderHook(() => useGenerateModelProblems(), { wrapper });
+  const { result } = await renderHook(() => useGenerateModelProblems(), {
+    wrapper,
+  });
   await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
   return result;
 };

@@ -71,16 +71,16 @@ beforeEach(() => {
 afterEach(() => jest.restoreAllMocks());
 
 test("asks for problems once, even if the server address changes", async () => {
-  render(app());
+  await render(app());
   await wait();
   expect(requests).toHaveLength(1);
 
   requests[0].answer("first");
   await wait();
-  fireEvent.press(screen.getByText("Start"));
+  await fireEvent.press(screen.getByText("Start"));
   screen.getByText("first");
 
-  act(() => {
+  await act(() => {
     client.setQueryData(["mathgen-api-url"], {
       data: "https://two.example.com",
     });
@@ -90,10 +90,10 @@ test("asks for problems once, even if the server address changes", async () => {
 });
 
 test("ignores a late answer to an older request", async () => {
-  const { rerender } = render(app());
+  const { rerender } = await render(app());
   await wait();
   mockParams.model = "mult_12";
-  rerender(app());
+  await rerender(app());
   await wait();
   expect(requests.map(({ url }) => url)).toEqual([
     expect.stringContaining("mult_11"),
@@ -102,7 +102,7 @@ test("ignores a late answer to an older request", async () => {
 
   requests[1].answer("newer");
   await wait();
-  fireEvent.press(screen.getByText("Start"));
+  await fireEvent.press(screen.getByText("Start"));
   requests[0].answer("older");
   await wait();
   screen.getByText("newer");

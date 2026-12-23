@@ -25,16 +25,16 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-const pressKeys = (keys: string) => {
-  for (const key of keys) fireEvent(screen.getByText(key), "pressIn");
+const pressKeys = async (keys: string) => {
+  for (const key of keys) await fireEvent(screen.getByText(key), "pressIn");
 };
-const submit = () => {
-  fireEvent.press(screen.getByText("Submit"));
+const submit = async () => {
+  await fireEvent.press(screen.getByText("Submit"));
 };
 
-test("collects an answer for each problem, then finishes once", () => {
+test("collects an answer for each problem, then finishes once", async () => {
   const onFinish = jest.fn();
-  render(
+  await render(
     <QuizPage
       problems={[
         makeProblem({ question: "first" }),
@@ -46,58 +46,58 @@ test("collects an answer for each problem, then finishes once", () => {
 
   screen.getByText("1/2");
   screen.getByText("first");
-  pressKeys("12");
-  submit();
+  await pressKeys("12");
+  await submit();
 
   screen.getByText("2/2");
   screen.getByText("second");
   expect(onFinish).not.toHaveBeenCalled();
-  pressKeys("7");
-  submit();
+  await pressKeys("7");
+  await submit();
 
   expect(onFinish).toHaveBeenCalledTimes(1);
   expect(onFinish).toHaveBeenCalledWith(["$12$", "$7$"], "end");
 });
 
-test("submits the letter of the selected choice, or nothing", () => {
+test("submits the letter of the selected choice, or nothing", async () => {
   const onFinish = jest.fn();
   const problem = makeProblem({
     format: "multiplechoice",
     choices: ["red", "blue"],
     answer: "B",
   });
-  render(<QuizPage problems={[problem, problem]} onFinish={onFinish} />);
+  await render(<QuizPage problems={[problem, problem]} onFinish={onFinish} />);
 
-  fireEvent(screen.getByText("<b>B</b>&nbsp; blue"), "pressIn");
-  submit();
-  submit();
+  await fireEvent(screen.getByText("<b>B</b>&nbsp; blue"), "pressIn");
+  await submit();
+  await submit();
 
   expect(onFinish).toHaveBeenCalledWith(["B", ""], "end");
 });
 
-test("only offers the decimal point where an answer can use it", () => {
-  const { rerender } = render(<QuizPage problems={[makeProblem()]} />);
-  expect(screen.getByText(".")).toBeDisabled();
-  rerender(<QuizPage problems={[makeProblem({ format: "money" })]} />);
-  expect(screen.getByText(".")).toBeEnabled();
+test("only offers the decimal point where an answer can use it", async () => {
+  const { rerender } = await render(<QuizPage problems={[makeProblem()]} />);
+  expect(screen.getByText(".").parent).toBeDisabled();
+  await rerender(<QuizPage problems={[makeProblem({ format: "money" })]} />);
+  expect(screen.getByText(".").parent).toBeEnabled();
 });
 
-test("hands over the answers so far when time runs out", () => {
+test("hands over the answers so far when time runs out", async () => {
   const onFinish = jest.fn();
-  render(
+  await render(
     <QuizPage
       problems={[makeProblem(), makeProblem()]}
       endTime={DateTime.now().plus({ seconds: 5 })}
       onFinish={onFinish}
     />,
   );
-  pressKeys("5");
-  submit();
-  act(() => {
+  await pressKeys("5");
+  await submit();
+  await act(() => {
     jest.advanceTimersByTime(4000);
   });
   expect(onFinish).not.toHaveBeenCalled();
-  act(() => {
+  await act(() => {
     jest.advanceTimersByTime(3000);
   });
   expect(onFinish).toHaveBeenCalledWith(["$5$"], "time");

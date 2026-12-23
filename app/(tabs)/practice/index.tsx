@@ -22,7 +22,7 @@ export default function PracticeScreen() {
         <CardsContainer>
           {status === "success"
             ? categories.data
-                ?.filter((category) => !category.hidden)
+                .filter((category) => !category.hidden)
                 .map((category) => (
                   <Link
                     key={category.id}

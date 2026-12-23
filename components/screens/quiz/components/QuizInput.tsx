@@ -10,13 +10,7 @@ import { Text } from "~/components/ui/text";
 import { Platform, Pressable, View } from "react-native";
 import { QuizInputEvent } from "./QuizInputEvent";
 
-const Cursor = ({
-  overrideShow,
-  right,
-}: {
-  overrideShow: boolean;
-  right: number;
-}) => {
+const Cursor = ({ right }: { right: number }) => {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
@@ -33,11 +27,7 @@ const Cursor = ({
       className="absolute flex h-full flex-col py-1"
       style={{ width: 2, right }}
     >
-      <View
-        className={`w-full flex-1 bg-black ${
-          show || overrideShow ? "" : "opacity-0"
-        }`}
-      />
+      <View className={`w-full flex-1 bg-black ${show ? "" : "opacity-0"}`} />
     </View>
   );
 };
@@ -62,16 +52,6 @@ const QuizTextInput = ({
   cursorPos,
   onPress,
 }: QuizTextInputProps) => {
-  const [overrideShowCursor, setOverrideShowCursor] = useState(false);
-  useEffect(() => {
-    if (cursor) {
-      setOverrideShowCursor(true);
-      setTimeout(() => {
-        setOverrideShowCursor(false);
-      }, 1000);
-    }
-  }, [text, cursorPos, cursor]);
-
   const [textWidth, setTextWidth] = useState(0);
 
   return (
@@ -101,7 +81,8 @@ const QuizTextInput = ({
         </Text>
         {cursor && cursorPos !== undefined && (
           <Cursor
-            overrideShow={overrideShowCursor}
+            // A new key restarts the blink, so the cursor stays visible while typing.
+            key={`${cursorPos.toString()}-${text ?? ""}`}
             right={
               text
                 ? textWidth - textWidth * (cursorPos / (text.length || 1))
@@ -189,7 +170,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
           setTexts((prev) => {
             const newPrev = [...prev];
             if (highlight) {
-              newPrev[current] = (event.value ?? "") + "";
+              newPrev[current] = event.value ?? "";
               setCursorPos(1);
             } else {
               newPrev[current] =

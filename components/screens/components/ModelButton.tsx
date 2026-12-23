@@ -1,8 +1,7 @@
-import { CommonActions } from "@react-navigation/native";
 import { Text } from "~/components/ui/text";
 import { Tables } from "~/lib/database.types";
 import { Image } from "expo-image";
-import { Link, useNavigation } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
 
 interface ModelButtonProps {
@@ -25,7 +24,7 @@ export default function ModelButton({
   onPress,
   hardResetNavigate,
 }: ModelButtonProps) {
-  const navigation = useNavigation();
+  const router = useRouter();
 
   const splitTitle = model.display_name.split("\n");
   const mainTitle = splitTitle[0];
@@ -41,36 +40,10 @@ export default function ModelButton({
           }
           if (hardResetNavigate) {
             event.preventDefault();
-            navigation.dispatch(
-              CommonActions.reset({
-                index: 0,
-                routes: [
-                  {
-                    name: "practice",
-                    state: {
-                      routes: [
-                        {
-                          name: "index",
-                        },
-                        {
-                          name: "[category]/index",
-                          params: {
-                            category: model.category_name,
-                          },
-                        },
-                        {
-                          name: "[category]/[model]/index",
-                          params: {
-                            category: model.category_name,
-                            model: model.name,
-                          },
-                        },
-                      ],
-                    },
-                  },
-                ],
-              }),
-            );
+            // Opens the trick with its category and the practice list behind it.
+            router.dismissTo("/practice");
+            router.push(`/practice/${model.category_name}`);
+            router.push(`/practice/${model.category_name}/${model.name}`);
           }
         }}
       >
