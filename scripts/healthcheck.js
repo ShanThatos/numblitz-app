@@ -37,12 +37,17 @@ const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "numblitz-health-"));
 let failed = false;
 
-// A blocked host fails to resolve, just like a lost domain. Only the outside
-// hosts count as blocked, so that losing one of our own is never excused.
+// A blocked host answers 403 or fails to resolve, just like a real failure. Only
+// the outside hosts count as blocked, so one of our own is never excused.
 const isBlocked = (error) =>
-  /ENOTFOUND (itunes\.apple\.com|cdn\.jsdelivr\.net)|ERR_TUNNEL|CONNECT tunnel/.test(
+  /(ENOTFOUND|HTTP 403 from) (itunes\.apple\.com|cdn\.jsdelivr\.net)/.test(
     String(error?.message ?? error),
   );
+
+const expectOk = (response) => {
+  const { hostname } = new URL(response.url());
+  expect(response.ok(), `HTTP ${response.status()} from ${hostname}`);
+};
 
 const report = (status, name, detail = "") => {
   if (status === "FAIL") failed = true;
@@ -131,7 +136,7 @@ const openPage = async (context, url) => {
   page.crashes = [];
   page.on("pageerror", (error) => page.crashes.push(error.message));
   const response = await page.goto(SITE + url);
-  expect(response.ok(), `HTTP ${response.status()}`);
+  expectOk(response);
   return page;
 };
 
@@ -243,7 +248,10 @@ const main = async () => {
     : centralDay() % GROUPS;
   expect(group >= 0 && group < GROUPS, `group must be 0 to ${GROUPS - 1}`);
 
-  const browser = await chromium.launch();
+  const proxy = process.env.HTTPS_PROXY;
+  const browser = await chromium.launch(
+    proxy ? { proxy: { server: proxy } } : {},
+  );
   const context = await browser.newContext({
     viewport: { width: 1280, height: 900 },
   });
@@ -252,7 +260,7 @@ const main = async () => {
       timeout: TIMEOUT,
       ...options,
     });
-    expect(response.ok(), `HTTP ${response.status()}`);
+    expectOk(response);
     return response.json();
   };
   // The app calls database functions with POST; some of them refuse GET.
@@ -333,7 +341,7 @@ const main = async () => {
         "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
         { timeout: TIMEOUT },
       );
-      expect(response.ok(), `HTTP ${response.status()}`);
+      expectOk(response);
     } catch (error) {
       if (isBlocked(error)) await serveFromNpm(context);
       throw error;
