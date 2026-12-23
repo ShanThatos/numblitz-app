@@ -1,1 +1,8 @@
-* text eol=lf
+* text=auto eol=lf
+
+# Never convert line endings in these; doing so corrupts them.
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.otf binary
