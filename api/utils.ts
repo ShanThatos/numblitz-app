@@ -1,5 +1,9 @@
 import { useCallback, useRef } from "react";
-import { useQuery, UseQueryOptions } from "@tanstack/react-query";
+import {
+  useQuery,
+  useQueryClient,
+  UseQueryOptions,
+} from "@tanstack/react-query";
 import { supabase } from "~/lib/clients";
 import { useFocusEffect } from "expo-router";
 
@@ -32,17 +36,26 @@ interface MathgenFetchOptions extends RequestInit {
   params?: Record<string, string>;
 }
 
+const getServerUrl = async () =>
+  await supabase.rpc("get_numblitz_server").throwOnError();
+
+/**
+ * The returned function stays the same when the server address loads or changes,
+ * so effects that depend on it do not run again.
+ */
 export const useMathgenFetchJson = () => {
-  const { data: serverUrlData, refetch: refetchServerUrl } = useQuery({
+  const queryClient = useQueryClient();
+  const { refetch: refetchServerUrl } = useQuery({
     queryKey: ["mathgen-api-url"],
-    queryFn: async () =>
-      await supabase.rpc("get_numblitz_server").throwOnError(),
+    queryFn: getServerUrl,
   });
 
   return useCallback(
     async (options: MathgenFetchOptions) => {
-      let urlData = serverUrlData;
-      if (!serverUrlData?.data) {
+      let urlData = queryClient.getQueryData<
+        Awaited<ReturnType<typeof getServerUrl>>
+      >(["mathgen-api-url"]);
+      if (!urlData?.data) {
         urlData = (await refetchServerUrl()).data;
       }
       const apiUrl = process.env.EXPO_PUBLIC_MATHGEN_API_URL ?? urlData?.data;
@@ -65,6 +78,6 @@ export const useMathgenFetchJson = () => {
         response.json(),
       )) as unknown;
     },
-    [refetchServerUrl, serverUrlData],
+    [queryClient, refetchServerUrl],
   );
 };
