@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MathProblem } from "~/api/types";
 import { useUser } from "~/components/contexts/session";
 import { Button } from "~/components/ui/button";
@@ -13,6 +13,7 @@ import {
 } from "~/components/ui/dialog";
 import { Text, TextClassContext } from "~/components/ui/text";
 import { KatexWebView } from "~/components/views/katex";
+import { isCorrectAnswer } from "~/lib/answers";
 import { supabase } from "~/lib/clients";
 import { Json, Tables } from "~/lib/database.types";
 import { buildQuestionsAnswersHtmlPage } from "~/lib/html";
@@ -28,6 +29,13 @@ export interface ResultsPageProps {
   onRetry: () => void;
 }
 
+const SAVE_LABELS = {
+  idle: "Save",
+  saving: "Saving...",
+  saved: "Saved",
+  failed: "Try again",
+};
+
 export default function ResultsPage({
   model,
   problems,
@@ -38,12 +46,14 @@ export default function ResultsPage({
   const user = useUser();
   const resetTabBarGoBack = useResetTabBarGoBack();
   const [saveState, setSaveState] = useState<
-    "idle" | "nouser" | "saving" | "saved"
+    "idle" | "saving" | "saved" | "failed"
   >("idle");
-  const [savedDialogOpen, setSavedDialogOpen] = useState(false);
+  const [signInDialogOpen, setSignInDialogOpen] = useState(false);
 
   const correct = answers
-    .map((answer, index): number => (answer === problems[index].answer ? 1 : 0))
+    .map((answer, index): number =>
+      isCorrectAnswer(answer, problems[index].answer) ? 1 : 0,
+    )
     .reduce((a, b) => a + b, 0);
 
   const score = (correct * 100.0) / problems.length;
@@ -52,24 +62,15 @@ export default function ResultsPage({
 
   const { minutes, seconds } = time.shiftTo("minutes", "seconds");
 
-  const onSave = async () => {
-    if (!user) {
-      setSaveState("nouser");
-      return;
-    }
-    if (saveState === "saved") {
-      setSavedDialogOpen(true);
-    }
-    if (saveState !== "idle") {
-      return;
-    }
-
+  const userId = user?.id;
+  const save = useCallback(async () => {
+    if (!userId) return;
     setSaveState("saving");
     try {
       await supabase
         .from("scores")
         .insert({
-          user_id: user.id,
+          user_id: userId,
           model_id: model.id,
           type: "practice_quiz",
           result: {
@@ -83,12 +84,21 @@ export default function ResultsPage({
         })
         .throwOnError();
       setSaveState("saved");
-      setSavedDialogOpen(true);
     } catch (error) {
       console.error(error);
-      setSaveState("idle");
+      setSaveState("failed");
     }
-  };
+  }, [answers, correct, model.id, problems, score, time, userId]);
+
+  // An untouched quiz was most likely abandoned, so its 0% is only saved if the
+  // learner asks for it.
+  const attempted = answers.some((answer) => /[A-G\d]/.test(answer));
+  const triedAutoSave = useRef(false);
+  useEffect(() => {
+    if (!userId || !attempted || triedAutoSave.current) return;
+    triedAutoSave.current = true;
+    void save();
+  }, [attempted, save, userId]);
 
   const splitTitle = model.display_name.split("\n");
   const mainTitle = splitTitle[0];
@@ -147,6 +157,12 @@ export default function ResultsPage({
             </View>
           </ScrollView>
         </View>
+        {saveState === "failed" && (
+          <Text role="alert" className="px-3 pt-2 text-center text-red-600">
+            Your results could not be saved. Check your connection and try
+            again.
+          </Text>
+        )}
         <View className="flex flex-row gap-2 border-t-hairline border-neutral-400 p-2">
           <Button className="flex-1 bg-sky-600" onPress={resetTabBarGoBack}>
             <Text>Go Back</Text>
@@ -154,61 +170,35 @@ export default function ResultsPage({
           <Button
             className="flex-1 bg-green-600"
             onPress={() => {
-              void onSave();
+              if (user) void save();
+              else setSignInDialogOpen(true);
             }}
-            disabled={saveState === "saving"}
+            disabled={saveState === "saving" || saveState === "saved"}
           >
-            <Text>Save</Text>
+            <Text>{SAVE_LABELS[saveState]}</Text>
           </Button>
           <Button className="flex-1 bg-brand-dark" onPress={onRetry}>
             <Text>Retry</Text>
           </Button>
         </View>
       </View>
-      {user ? (
-        <Dialog open={savedDialogOpen} onOpenChange={setSavedDialogOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Saved!</DialogTitle>
-              <DialogDescription>
-                Your quiz results have been saved.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Pressable className="flex flex-row items-center justify-center rounded bg-green-600 p-2 active:opacity-80">
-                  <Text className="text-white">Ok</Text>
-                </Pressable>
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      ) : (
-        <Dialog
-          open={saveState === "nouser"}
-          onOpenChange={(value) => {
-            if (!value) {
-              setSaveState("idle");
-            }
-          }}
-        >
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Sign in!</DialogTitle>
-              <DialogDescription>
-                Sign in on the home page to save your progress.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose asChild>
-                <Pressable className="flex flex-row items-center justify-center rounded bg-brand-dark p-2 active:opacity-80">
-                  <Text className="text-white">Ok</Text>
-                </Pressable>
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      )}
+      <Dialog open={signInDialogOpen} onOpenChange={setSignInDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Sign in!</DialogTitle>
+            <DialogDescription>
+              Sign in on the home page to save your progress.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Pressable className="flex flex-row items-center justify-center rounded bg-brand-dark p-2 active:opacity-80">
+                <Text className="text-white">Ok</Text>
+              </Pressable>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

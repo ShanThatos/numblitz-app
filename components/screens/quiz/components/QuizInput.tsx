@@ -41,6 +41,7 @@ interface QuizTextInputProps {
   cursor?: boolean;
   cursorPos?: number;
   onPress?: () => void;
+  compact?: boolean;
 }
 const QuizTextInput = ({
   width,
@@ -51,12 +52,14 @@ const QuizTextInput = ({
   cursor,
   cursorPos,
   onPress,
+  compact,
 }: QuizTextInputProps) => {
   const [textWidth, setTextWidth] = useState(0);
 
   return (
     <Pressable
-      className="rounded border-2 border-neutral-400 bg-neutral-100 p-2"
+      testID="answer-box"
+      className={`rounded border-2 border-neutral-400 bg-neutral-100 ${compact ? "px-2 py-0.5" : "p-2"}`}
       style={{ width }}
       onPress={onPress}
     >
@@ -103,10 +106,12 @@ export interface QuizAnswerInputHandle {
 
 interface QuizAnswerInputProps {
   problem: MathProblem;
+  /** Uses less height, for phone browsers. */
+  compact?: boolean;
 }
 
 const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
-  function ({ problem }: QuizAnswerInputProps, ref) {
+  function ({ problem, compact }: QuizAnswerInputProps, ref) {
     const { format, answer } = problem;
 
     const [negSign, setNegSign] = useState(false);
@@ -226,6 +231,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
       return (
         <View className="flex flex-col items-center justify-center">
           <QuizTextInput
+            compact={compact}
             width={answer.length * 20}
             sign={negSign}
             text={texts[0]}
@@ -247,6 +253,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
           }}
         >
           <QuizTextInput
+            compact={compact}
             width={70}
             sign={negSign}
             text={texts[0]}
@@ -258,6 +265,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
           />
           <View className="h-0.5 w-24 bg-black" />
           <QuizTextInput
+            compact={compact}
             width={70}
             text={texts[1]}
             textSize="text-2xl"
@@ -274,6 +282,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
       return (
         <View className="flex flex-row items-center justify-center gap-3">
           <QuizTextInput
+            compact={compact}
             width={Math.max(answer.indexOf("\\frac"), 4) * 18}
             sign={negSign}
             text={texts[0]}
@@ -290,6 +299,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
             }}
           >
             <QuizTextInput
+              compact={compact}
               width={70}
               text={texts[1]}
               textSize="text-2xl"
@@ -300,6 +310,7 @@ const QuizAnswerInput = forwardRef<QuizAnswerInputHandle, QuizAnswerInputProps>(
             />
             <View className="h-0.5 w-24 bg-black" />
             <QuizTextInput
+              compact={compact}
               width={70}
               text={texts[2]}
               textSize="text-2xl"

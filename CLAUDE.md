@@ -50,7 +50,7 @@ Local runs need `EXPO_PUBLIC_SUPABASE_API_URL` and `EXPO_PUBLIC_SUPABASE_API_KEY
 
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
-- `node scripts/healthcheck.js` checks the live site: pages, every trick, and two whole quizzes. A scheduled task runs it daily. It needs Playwright with Chromium.
+- `node scripts/healthcheck.js` checks the live site: pages, every trick, and three whole quizzes, one of them on a phone screen. A scheduled task runs it daily. It needs Playwright with Chromium.
 - Tests are in `tests/`. Keep them out of `app/`, where every file becomes a page.
 - `.github/workflows/checks.yml` runs types, lint, tests and a website build on every pull request.
 - `.eas/workflows/deploy-web.yml` deploys the website from Expo: live from `main`, a preview from any other branch. It only runs when started by hand.

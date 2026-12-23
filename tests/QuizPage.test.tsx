@@ -102,3 +102,11 @@ test("hands over the answers so far when time runs out", async () => {
   });
   expect(onFinish).toHaveBeenCalledWith(["$5$"], "time");
 });
+
+test("ignores presses on the disabled decimal point", async () => {
+  const onFinish = jest.fn();
+  await render(<QuizPage problems={[makeProblem()]} onFinish={onFinish} />);
+  await pressKeys("4.2");
+  await submit();
+  expect(onFinish).toHaveBeenCalledWith(["$42$"], "end");
+});
