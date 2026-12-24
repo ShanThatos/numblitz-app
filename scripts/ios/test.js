@@ -55,23 +55,30 @@ const check = async (name, run) => {
 const typedLately = () => {
   try {
     const log = phone.log("3m");
-    return [...log.matchAll(/Search box: (.*)$/gm)].map(([, text]) => text);
+    return [...log.matchAll(/Search box: (.*)$/gm)]
+      .map(([, text]) => text)
+      .slice(-12);
   } catch (error) {
     return `unknown: ${error.message}`;
   }
 };
 
-const search = async (text) => {
-  const box = (elements) => elements.find(({ type }) => type === "TextField");
+const searchBox = (elements) =>
+  elements.find(({ type }) => type === "TextField");
+
+const openSearch = async () => {
   await phone.tap(HOME);
-  await phone.waitUntil("the search box", box);
+  await phone.waitUntil("the search box", searchBox);
   await sleep(1000);
+};
+
+const search = async (text) => {
   state.searches = [];
   await phone.type(text);
   let shown;
   try {
     await phone.waitUntil(`"${text}" in the search box`, (elements) => {
-      shown = box(elements)?.value;
+      shown = searchBox(elements)?.value;
       return shown === text;
     });
   } catch (error) {
@@ -245,6 +252,7 @@ const main = async () => {
   });
 
   await check("search for a problem and a name", async () => {
+    await openSearch();
     await search("32x25");
     await phone.find(/^3 tricks work on/);
     await sleep(500);
@@ -259,6 +267,16 @@ const main = async () => {
     await phone.tap("Back");
     await phone.tap("Back");
     await phone.find(HOME);
+  });
+
+  // It used to lose a letter now and then, so once is not enough.
+  await check("search box keeps every letter", async () => {
+    await openSearch();
+    for (let round = 1; round <= 10; round++) {
+      await search("32x25");
+      await phone.tap("Clear");
+      await phone.waitGone("Clear");
+    }
   });
 
   await check("practice without a clock", async () => {
