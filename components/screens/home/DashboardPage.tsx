@@ -67,7 +67,7 @@ export default function DashboardPage() {
               Average
             </Text>
             <View className="relative h-0 w-full">
-              <Text className="absolute inset-0 w-full text-center leading-none text-[#0009]">
+              <Text className="absolute left-0 top-0 w-full text-center leading-none text-[#0009]">
                 Score
               </Text>
             </View>

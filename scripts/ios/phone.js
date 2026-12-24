@@ -34,16 +34,34 @@ class Phone {
   }
 
   async connect() {
-    simctl("launch", this.udid, "com.facebook.WebDriverAgentRunner.xctrunner");
+    // The first start after a new simulator boots can take minutes.
+    const started = Date.now();
     for (let tries = 0; ; tries++) {
+      if (tries % 90 === 0) {
+        const app = "com.facebook.WebDriverAgentRunner.xctrunner";
+        console.log(
+          simctl(
+            "launch",
+            "--terminate-running-process",
+            this.udid,
+            app,
+          ).trim(),
+        );
+      }
       try {
         await this.call("GET", "/status");
         break;
       } catch (error) {
-        if (tries > 90) throw error;
+        if (tries > 270) {
+          this.shot("FAIL no connection");
+          throw error;
+        }
         await sleep(1000);
       }
     }
+    console.log(
+      `Connected after ${((Date.now() - started) / 1000).toFixed(0)}s`,
+    );
     const { sessionId } = await this.call("POST", "/session", {
       capabilities: { alwaysMatch: {} },
     });
@@ -127,6 +145,18 @@ class Phone {
       if (Date.now() > end) throw new Error(`${wanted} did not appear`);
       await sleep(300);
     }
+  }
+
+  async waitUntil(what, test, timeout = 20_000) {
+    const end = Date.now() + timeout;
+    while (!test(await this.elements())) {
+      if (Date.now() > end) throw new Error(`${what} did not appear`);
+      await sleep(300);
+    }
+  }
+
+  isTablet() {
+    return this.screen.width > 600;
   }
 
   async waitGone(wanted, timeout = 15_000) {

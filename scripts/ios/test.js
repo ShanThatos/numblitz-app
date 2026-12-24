@@ -44,22 +44,7 @@ const check = async (name, run) => {
   }
 };
 
-const tab = async (name) => {
-  // The tab bar is at the bottom; pages can hold the same words higher up.
-  const end = Date.now() + 15_000;
-  for (;;) {
-    const found = (await phone.elements())
-      .filter((x) => x.label.startsWith(name) && phone.isOnScreen(x))
-      .filter(
-        (x) =>
-          x.y > phone.screen.height * 0.88 && x.width < phone.screen.width / 2,
-      )
-      .pop();
-    if (found) return phone.tapElement(found);
-    expect(Date.now() < end, `no ${name} tab`);
-    await sleep(300);
-  }
-};
+const tab = (name) => phone.tap(new RegExp(`^${name}, tab,`));
 
 // The back arrow has no words, so press where it is: left of the page title.
 const back = async (title) => {
@@ -67,8 +52,17 @@ const back = async (title) => {
   await phone.tapAt(x - 25, y + height / 2);
 };
 
+const tapSearch = async () => {
+  await phone.waitUntil("the search box", (elements) =>
+    elements.some(({ type }) => type === "TextField"),
+  );
+  await phone.tapElement(
+    (await phone.elements()).find(({ type }) => type === "TextField"),
+  );
+};
+
 const openTrick = async (search, title) => {
-  await phone.tap("Search");
+  await tapSearch();
   await phone.type(search);
   await phone.tap(title);
   await phone.find("Practice");
@@ -208,6 +202,11 @@ const main = async () => {
     await phone.find("Sign in with Apple");
     await sleep(1000);
     phone.shot("home signed out");
+    const title = await phone.find("Dashboard");
+    expect(
+      phone.isTablet() || title.y > 50,
+      "the page title is behind the camera and clock",
+    );
     await phone.saveTree("home signed out");
   });
 
@@ -221,7 +220,7 @@ const main = async () => {
     await phone.find(/Multiplying by 11/);
     await sleep(1000);
     phone.shot("category");
-    await phone.tap("Search");
+    await tapSearch();
     await phone.type("25");
     await sleep(800);
     phone.shot("category search");
@@ -288,10 +287,11 @@ const main = async () => {
     phone.shot("home signed in");
   });
 
-  await check("quiz with mistakes, saved", async () => {
+  await check("quiz with mistakes, saved at the second try", async () => {
     await phone.find("Trick of the Day");
     await openTrick("by 11", /Multiplying by 11/);
     state.nextProblems = mixedQuiz;
+    state.failNextSave = true;
     const problems = await startQuiz();
     const mistakes = [3, 13];
     const blanks = [6];
@@ -299,12 +299,13 @@ const main = async () => {
     await sleep(1500);
     phone.shot("results with mistakes");
     await expectResult(17);
+    await phone.find(/could not be saved/);
     for (const part of [1, 2, 3]) {
       await phone.scroll();
       phone.shot(`results list ${part}`);
     }
-    await phone.tap("Save");
-    await phone.find("Saved!");
+    await phone.tap("Try again");
+    await phone.find("Saved");
     phone.shot("saved");
     const [saved] = state.scores;
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
@@ -312,8 +313,6 @@ const main = async () => {
       saved.result.score === 85 && saved.result.correct === 17,
       `saved ${saved.result.correct} right, ${saved.result.score}%`,
     );
-    await phone.tap("Ok");
-    await phone.waitGone("Saved!");
     await phone.tap("Go Back");
     await phone.find("Your Top Scores:");
     await phone.find("85%");

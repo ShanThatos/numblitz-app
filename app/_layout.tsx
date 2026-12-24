@@ -3,7 +3,7 @@
 import "~/global.css";
 import "~/lib/interops";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PortalHost } from "@rn-primitives/portal";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
@@ -18,6 +18,7 @@ import Head from "expo-router/head";
 import { Theme, ThemeProvider } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
 import { AppState, Platform } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import type { AppStateStatus } from "react-native";
 
@@ -50,6 +51,10 @@ const DARK_THEME: Theme = {
   colors: NAV_THEME.dark,
   fonts: fontsPatch,
 };
+
+// NativeWind's pt-safe and pb-safe only work inside a provider that this app's
+// own code creates. Expo Router's provider does not count.
+const SafeArea = Platform.OS === "web" ? Fragment : SafeAreaProvider;
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -132,7 +137,7 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <SafeArea>
       {Platform.OS === "web" && (
         <Head>
           <title>NumBlitz | Number Sense Mental Math Tricks</title>
@@ -148,6 +153,6 @@ export default function RootLayout() {
         </QueryClientProvider>
       </SessionProvider>
       <PortalHost />
-    </>
+    </SafeArea>
   );
 }

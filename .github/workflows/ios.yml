@@ -16,6 +16,8 @@ concurrency:
 
 env:
   WDA_VERSION: 17.6.1
+  EXPO_PUBLIC_SUPABASE_API_URL: http://localhost:4010
+  EXPO_NO_TELEMETRY: 1
 
 jobs:
   app:
@@ -43,21 +45,38 @@ jobs:
           cache: npm
       - if: steps.app.outputs.cache-hit != 'true'
         run: npm ci
-      # A release build like the one in the App Store, except for its database address.
       - if: steps.app.outputs.cache-hit != 'true'
+        run: echo "EXPO_PUBLIC_SUPABASE_API_KEY=$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)" >> "$GITHUB_ENV"
+      # Everything but this app's own code takes 15 minutes to build and rarely changes.
+      - id: native
+        if: steps.app.outputs.cache-hit != 'true'
+        uses: actions/cache@v5
+        with:
+          path: build/native/NumBlitz.app
+          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**') }}
+      # A release build like the one in the App Store, except for its database address.
+      - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true'
         name: Build the app
-        env:
-          EXPO_PUBLIC_SUPABASE_API_URL: http://localhost:4010
-          EXPO_NO_TELEMETRY: 1
         run: |
-          export EXPO_PUBLIC_SUPABASE_API_KEY="$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)"
           npx expo prebuild --platform ios
           xcodebuild -workspace ios/NumBlitz.xcworkspace -scheme NumBlitz \
             -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
             build > build.log 2>&1 || { grep -E "error:|error " build.log | head -40; tail -60 build.log; exit 1; }
-          mv build/derived/Build/Products/Release-iphonesimulator/NumBlitz.app build/
+          mkdir -p build/native
+          mv build/derived/Build/Products/Release-iphonesimulator/NumBlitz.app build/native/
+          cp -R build/native/NumBlitz.app build/
+      - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit == 'true'
+        name: Put today's code in the app built earlier
+        run: |
+          cp -R build/native/NumBlitz.app build/
+          test -s build/NumBlitz.app/main.jsbundle
+          rm build/NumBlitz.app/main.jsbundle
+          npx expo export:embed --platform ios --dev false --minify false --bytecode --reset-cache \
+            --entry-file node_modules/expo-router/entry.js \
+            --bundle-output build/NumBlitz.app/main.jsbundle --assets-dest build/NumBlitz.app
+          test -s build/NumBlitz.app/main.jsbundle
 
   driver:
     name: Build the tool that taps the screen

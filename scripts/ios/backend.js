@@ -41,6 +41,8 @@ const state = {
   quizzes: [],
   // Set to a list of problems to give the app those for its next quiz.
   nextProblems: null,
+  // Set to true to refuse the next score, as a bad connection would.
+  failNextSave: false,
   // Requests the app made that this file does not know.
   unknown: [],
 };
@@ -190,6 +192,10 @@ const handle = async (request, body) => {
     return { status: 204 };
   }
   if (signedIn && table === "scores" && method === "POST") {
+    if (state.failNextSave) {
+      state.failNextSave = false;
+      return { status: 503, json: { message: "test failure" } };
+    }
     state.scores.push({
       id: state.scores.length + 1,
       created_at: new Date().toISOString(),
