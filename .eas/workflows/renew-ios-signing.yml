@@ -1,0 +1,20 @@
+name: Renew iOS signing certificate
+
+# Started by hand only. Apple's distribution certificates last one year, and
+# Expo's unattended builds don't renew them.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  renew:
+    name: Renew iOS signing certificate
+    runs_on: linux-medium
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Renew the certificate and provisioning profile
+        run: |
+          npm install --prefix /tmp/eas eas-cli@28.5.0
+          export EAS_CLI_ROOT=/tmp/eas/node_modules/eas-cli
+          NODE_OPTIONS="--require $PWD/scripts/ios/renew-signing.js" \
+            "$EAS_CLI_ROOT/bin/run" credentials:configure-build --platform ios --profile production
