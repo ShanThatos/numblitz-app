@@ -1,18 +1,17 @@
-import { useCallback } from "react";
-import { useFocusEffect } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { useNavigation } from "expo-router";
 import { useColorScheme } from "nativewind";
 
 /**
  * Keeps the phone's clock readable: dark on coral, or on the page's own color.
- * iOS 27 only allows this because `app.json` sets `UIViewControllerBasedStatusBarAppearance`.
+ * It is set on the screen because iOS asks the top screen, not `expo-status-bar`,
+ * and only if `app.json` turns on `UIViewControllerBasedStatusBarAppearance`.
  */
 export default function useStatusBar(behind: "coral" | "page") {
   const { colorScheme } = useColorScheme();
+  const navigation = useNavigation();
   const style = behind === "page" && colorScheme === "dark" ? "light" : "dark";
-  useFocusEffect(
-    useCallback(() => {
-      StatusBar.setStyle(style);
-    }, [style]),
-  );
+  useEffect(() => {
+    navigation.setOptions({ statusBarStyle: style });
+  }, [navigation, style]);
 }
