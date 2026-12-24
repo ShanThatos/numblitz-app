@@ -93,9 +93,10 @@ class Phone {
         await this.elements();
         return;
       } catch (error) {
-        const starting = /is not running|kAXErrorServerNotFound/.test(
-          error.message,
-        );
+        const starting =
+          /is not running|kAXErrorServerNotFound|is not present in the current view/.test(
+            error.message,
+          );
         if (!starting || Date.now() > end) throw error;
         await sleep(1000);
       }
