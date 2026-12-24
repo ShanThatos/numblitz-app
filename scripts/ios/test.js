@@ -193,6 +193,22 @@ const signIn = async () => {
   await phone.tap("Continue");
 };
 
+// A simulator that has just started is so busy that it can drop the first tap.
+// So before the checks, open the app until that is quick, and tap once where
+// nothing happens.
+const warmUp = async () => {
+  for (let tries = 1; tries <= 10; tries++) {
+    const started = Date.now();
+    await phone.launch();
+    await phone.find(HOME, 180_000);
+    const seconds = (Date.now() - started) / 1000;
+    console.log(`warming up: opened in ${seconds.toFixed(0)}s`);
+    await phone.tap("Tricks");
+    await sleep(3000);
+    if (seconds < 10) return;
+  }
+};
+
 const main = async () => {
   await backend.start();
   await phone.connect();
@@ -212,6 +228,7 @@ const main = async () => {
     )
   ).flat();
 
+  await warmUp();
   await check("home page and its drawers", async () => {
     await phone.find(ELEVEN);
     await sleep(1000);
