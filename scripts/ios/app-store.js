@@ -233,7 +233,9 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       }
       process.exit(0);
     } catch (error) {
-      console.error(error, JSON.stringify(error.data));
+      // Not the error itself: it can hold objects that carry the key.
+      console.error(error.stack);
+      console.error(JSON.stringify(error.data?.errors, withoutModels));
       process.exit(1);
     }
   };
