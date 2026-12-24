@@ -1,9 +1,9 @@
-import { buildKatexHtmlPage } from "~/lib/html";
+import { buildKatexHtmlPage, KatexPageOptions } from "~/lib/html";
 import { AutoHeightWebView } from "./html";
 
 interface KatexWebViewProps {
   source: string;
-  options?: unknown;
+  options?: KatexPageOptions;
 }
 export const KatexWebView = ({ source, options }: KatexWebViewProps) => {
   return <AutoHeightWebView source={buildKatexHtmlPage(source, options)} />;

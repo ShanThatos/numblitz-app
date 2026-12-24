@@ -23,10 +23,15 @@ function fixFieldsForInstance(instance) {
     "difficulty",
     "display_image",
     "display_name",
+    "example",
     "explanation",
+    "family",
     "name",
     "order",
     "id",
+    "page",
+    "title",
+    "typing",
   ];
 
   for (const field of fields) {
@@ -36,6 +41,7 @@ function fixFieldsForInstance(instance) {
       for (const variation of [
         `${field}: string | null`,
         `${field}: number | null`,
+        `${field}: Json | null`,
         `${field}?: string | null`,
         `${field}?: number | null`,
       ]) {
@@ -61,6 +67,7 @@ function fixFieldsForInstance(instance) {
 }
 
 fixFieldsForInstance("mathgen_models_view:");
+fixFieldsForInstance("tricks_view:");
 fixFieldsForInstance("get_trick_of_the_day:");
 
 fs.writeFileSync("./lib/database.types.ts", file);
