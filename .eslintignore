@@ -7,3 +7,4 @@
 /tailwind.config.js
 /lib/database.types.ts
 /scripts/
+/supabase/functions/*/index.ts

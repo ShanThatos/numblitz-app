@@ -9,6 +9,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 | Website, https://numblitz.shanthatos.dev | EAS Hosting, behind Cloudflare | `npm run build:web` |
 | iOS app, App Store ID 6737863219 | App Store | `npm run build:ios:prod` builds and submits |
 | Problem API | Supabase Edge Function `problems` | Deployed with the Supabase connector from `numblitz-server` |
+| Ending an Apple sign-in link when an account is deleted | Supabase Edge Function `disconnect-apple` | Deployed with the Supabase connector from `supabase/functions` here, `verify_jwt` on |
 | Backup problem API | Raspberry Pi, through a Cloudflare tunnel | Merging to `main` in `numblitz-server` |
 | Database and sign-in | Supabase project `uhfwvrttwkpkezltxzpv` | Changed directly; no migrations are in git yet |
 
@@ -39,6 +40,7 @@ Ask the owner first only when something:
 - Before each App Store release, run the `iOS app` workflow on the exact commit, and look at its pictures as well as its result. A simulator cannot test Google's own sign-in page, Sign in with Apple or vibration.
 - Write database changes as migrations in git, and back up affected tables first.
 - Hide a new trick (`hidden = true`) until many generated problems have been checked for correct answers.
+- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link and gives the person's next account no name.
 
 ## Commands
 
