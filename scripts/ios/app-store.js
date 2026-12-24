@@ -5,10 +5,14 @@
 // and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
 // set, it first sends that build to review. It prints no secrets.
 
+const fs = require("fs");
 const path = require("path");
 
 const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
+
+// One folder for each screen size, named as Apple names it.
+const PICTURES = path.join(__dirname, "../../store/pictures");
 
 // The library's objects carry the private key they were fetched with, also when
 // nested inside another object's attributes. Print none of them.
@@ -82,10 +86,11 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- Rebuilt for the latest iPhones and iPads.
-- Your quiz results are saved automatically.
-- Corrected mistakes in several trick explanations.
-- Questions load more reliably, and quick taps no longer skip or repeat them.`;
+const WHATS_NEW = `- A new look, with tricks sorted into drawers so they're easy to find.
+- Type a problem like 32 x 25 and see which tricks work on it.
+- Every trick page is rewritten, with clear steps and more worked examples.
+- New tricks to learn.
+- Choose light or dark colors.`;
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -123,6 +128,23 @@ async function answerAgeRating(context, id, attributes) {
   }
 }
 
+async function replacePictures(text) {
+  const sets = await text.getAppScreenshotSetsAsync();
+  for (const size of fs.readdirSync(PICTURES).sort()) {
+    const set =
+      sets.find((old) => old.attributes.screenshotDisplayType === size) ??
+      (await text.createAppScreenshotSetAsync({ screenshotDisplayType: size }));
+    for (const picture of set.attributes.appScreenshots ?? []) {
+      await picture.deleteAsync();
+    }
+    // One after the other, because Apple shows them in the order they arrive.
+    for (const file of fs.readdirSync(path.join(PICTURES, size)).sort()) {
+      await set.uploadScreenshot({ filePath: path.join(PICTURES, size, file) });
+    }
+    console.log(`Replaced the pictures for ${size}.`);
+  }
+}
+
 async function submit(apple, context, versionString, buildNumber) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
 
@@ -154,6 +176,9 @@ async function submit(apple, context, versionString, buildNumber) {
       versionString,
       platform: "IOS",
     }));
+  if (version.attributes.appStoreState === "READY_FOR_SALE") {
+    throw new Error(`${versionString} is already live.`);
+  }
   await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
 
   // An update blanks every text it leaves out, so carry over the live ones.
@@ -168,6 +193,7 @@ async function submit(apple, context, versionString, buildNumber) {
       throw new Error(`The live version has no ${locale} description to keep.`);
     }
     await text.updateAsync({ ...same.attributes, whatsNew: WHATS_NEW });
+    await replacePictures(text);
   }
   await version.updateBuildAsync({ buildId: build.id });
 
