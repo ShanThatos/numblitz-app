@@ -3,133 +3,73 @@
 import "~/global.css";
 import "~/lib/interops";
 
-import { useEffect, useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { PortalHost } from "@rn-primitives/portal";
+import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "~/components/contexts/session";
 import useCanonicalLink from "~/hooks/use-canonical-link";
 import { queryClient } from "~/lib/clients";
-import { NAV_THEME } from "~/lib/constants";
-import { useColorScheme } from "~/lib/useColorScheme";
+import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
-import { Slot, SplashScreen } from "expo-router";
+import { SplashScreen, Stack } from "expo-router";
 import Head from "expo-router/head";
-import { Theme, ThemeProvider } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
 import { AppState, Platform } from "react-native";
-
-import type { AppStateStatus } from "react-native";
-
-const fontsPatch = {
-  regular: {
-    fontFamily: "",
-    fontWeight: "normal",
-  },
-  medium: {
-    fontFamily: "",
-    fontWeight: "normal",
-  },
-  bold: {
-    fontFamily: "",
-    fontWeight: "normal",
-  },
-  heavy: {
-    fontFamily: "",
-    fontWeight: "normal",
-  },
-} as const;
-
-const LIGHT_THEME: Theme = {
-  dark: false,
-  colors: NAV_THEME.light,
-  fonts: fontsPatch,
-};
-const DARK_THEME: Theme = {
-  dark: true,
-  colors: NAV_THEME.dark,
-  fonts: fontsPatch,
-};
 
 export {
   // Catch any errors thrown by the Layout component.
   ErrorBoundary,
 } from "expo-router";
 
-// Prevent the splash screen from auto-hiding before getting the color scheme.
+// Keeps the splash screen until the first page can be drawn.
 void SplashScreen.preventAutoHideAsync();
 
-function onAppStateChange(status: AppStateStatus) {
-  if (Platform.OS !== "web") {
-    focusManager.setFocused(status === "active");
-  }
+function Screens() {
+  const colors = useColors();
+  const hasColorMode = useSavedColorMode();
+  const [hasFonts, fontError] = useFonts({
+    Lexend_400Regular: require("~/assets/fonts/lexend/Lexend_400Regular.ttf"),
+    Lexend_500Medium: require("~/assets/fonts/lexend/Lexend_500Medium.ttf"),
+    Lexend_600SemiBold: require("~/assets/fonts/lexend/Lexend_600SemiBold.ttf"),
+    Lexend_700Bold: require("~/assets/fonts/lexend/Lexend_700Bold.ttf"),
+  });
+  const isReady = hasColorMode && (hasFonts || !!fontError);
+
+  useEffect(() => {
+    if (fontError) console.error(fontError);
+    if (isReady) void SplashScreen.hideAsync();
+  }, [fontError, isReady]);
+
+  if (!isReady) return null;
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.page },
+        }}
+      >
+        <Stack.Screen
+          name="practice/[category]/[model]/quiz"
+          options={{ gestureEnabled: false }}
+        />
+      </Stack>
+    </>
+  );
 }
 
 export default function RootLayout() {
-  const { colorScheme, setColorScheme, isDarkColorScheme } = useColorScheme();
-  const [isColorSchemeLoaded, setIsColorSchemeLoaded] = useState(false);
   const canonicalLink = useCanonicalLink();
 
   useEffect(() => {
-    if (isDarkColorScheme) {
-      setColorScheme("light");
-      void AsyncStorage.setItem("theme", "light");
-    }
-  }, [isDarkColorScheme, setColorScheme]);
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", onAppStateChange);
-
+    if (Platform.OS === "web") return;
+    const subscription = AppState.addEventListener("change", (status) => {
+      focusManager.setFocused(status === "active");
+    });
     return () => {
       subscription.remove();
     };
   }, []);
-
-  useEffect(() => {
-    void (async () => {
-      const theme = await AsyncStorage.getItem("theme");
-      if (Platform.OS === "web") {
-        // Adds the background color to the html element to prevent white background on overscroll.
-        document.documentElement.classList.add("bg-brand-background");
-      }
-      if (!theme) {
-        void AsyncStorage.setItem("theme", colorScheme);
-        setIsColorSchemeLoaded(true);
-        return;
-      }
-      const colorTheme = theme === "dark" ? "dark" : "light";
-      if (colorTheme !== colorScheme) {
-        setColorScheme(colorTheme);
-
-        setIsColorSchemeLoaded(true);
-        return;
-      }
-      setIsColorSchemeLoaded(true);
-    })().finally(() => {
-      void SplashScreen.hideAsync();
-    });
-  }, [colorScheme, setColorScheme]);
-
-  const [loaded, error] = useFonts({
-    Katex: require("~/assets/fonts/katex/Katex.ttf"),
-    Katex_bold: require("~/assets/fonts/katex/Katex_bold.ttf"),
-    Katex_italic: require("~/assets/fonts/katex/Katex_italic.ttf"),
-    Katex_bold_italic: require("~/assets/fonts/katex/Katex_bold_italic.ttf"),
-  });
-
-  useEffect(() => {
-    if (loaded || error) {
-      void SplashScreen.hideAsync();
-    }
-  }, [loaded, error]);
-
-  if (error) {
-    console.error(error);
-  }
-
-  if (!isColorSchemeLoaded || !loaded) {
-    return null;
-  }
 
   return (
     <>
@@ -139,15 +79,11 @@ export default function RootLayout() {
           <link rel="canonical" href={canonicalLink} />
         </Head>
       )}
-      <SessionProvider>
-        <QueryClientProvider client={queryClient}>
-          <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
-            <StatusBar style={isDarkColorScheme ? "light" : "dark"} />
-            <Slot />
-          </ThemeProvider>
-        </QueryClientProvider>
-      </SessionProvider>
-      <PortalHost />
+      <QueryClientProvider client={queryClient}>
+        <SessionProvider>
+          <Screens />
+        </SessionProvider>
+      </QueryClientProvider>
     </>
   );
 }

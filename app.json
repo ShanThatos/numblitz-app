@@ -49,10 +49,10 @@
         "expo-font",
         {
           "fonts": [
-            "./assets/fonts/katex/Katex.ttf",
-            "./assets/fonts/katex/Katex_bold.ttf",
-            "./assets/fonts/katex/Katex_italic.ttf",
-            "./assets/fonts/katex/Katex_bold_italic.ttf"
+            "./assets/fonts/lexend/Lexend_400Regular.ttf",
+            "./assets/fonts/lexend/Lexend_500Medium.ttf",
+            "./assets/fonts/lexend/Lexend_600SemiBold.ttf",
+            "./assets/fonts/lexend/Lexend_700Bold.ttf"
           ]
         }
       ],

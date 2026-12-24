@@ -1,0 +1,146 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useGenerateModelProblems } from "~/api/mathgen/generate";
+import { useBestScores } from "~/api/scores";
+import { useTrick } from "~/api/tricks";
+import { MathProblem } from "~/api/types";
+import NotFoundScreen from "~/app/+not-found";
+import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
+import QuizResults from "~/components/screens/results/QuizResults";
+import { Loading } from "~/components/ui/Loading";
+import useGoBack from "~/hooks/use-go-back";
+import { useLocalSearchParams } from "expo-router";
+import { View } from "react-native";
+
+const PROBLEM_COUNT = 20;
+const QUIZ_MS = 5 * 60 * 1000;
+
+interface Quiz {
+  /** Each quiz on this page has its own. */
+  number: number;
+  problems: MathProblem[];
+  isPractice: boolean;
+  startedAt: number;
+  /** Before this quiz, so that the results can compare. */
+  oldBest?: number;
+}
+
+export default function QuizRoute() {
+  const { category, model, clock } = useLocalSearchParams<{
+    category: string;
+    model: string;
+    clock?: string;
+  }>();
+  const isPractice = clock === "off";
+  const goBack = useGoBack(`/practice/${category}/${model}`);
+
+  const { data: trick, isError: trickFailed, refetch } = useTrick(model);
+  const { data: best } = useBestScores();
+  const oldBest = trick ? best?.[trick.id] : undefined;
+  const latestBest = useRef(oldBest);
+  useEffect(() => {
+    latestBest.current = oldBest;
+  });
+
+  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [result, setResult] = useState<(QuizResult & { time: number }) | null>(
+    null,
+  );
+  const [failed, setFailed] = useState(false);
+
+  const start = useCallback((problems: MathProblem[], isPractice: boolean) => {
+    setResult(null);
+    setQuiz((previous) => ({
+      number: (previous?.number ?? 0) + 1,
+      problems,
+      isPractice,
+      startedAt: Date.now(),
+      oldBest: latestBest.current,
+    }));
+  }, []);
+
+  // Only the newest request may start a quiz, so that a late answer to an older
+  // one cannot replace the problems of a quiz that is under way.
+  const latestRequest = useRef<symbol | null>(null);
+  const generateProblems = useGenerateModelProblems();
+  const load = useCallback(async () => {
+    const request = Symbol();
+    latestRequest.current = request;
+    setQuiz(null);
+    setFailed(false);
+    try {
+      const { problems } = await generateProblems(model, PROBLEM_COUNT);
+      if (latestRequest.current !== request) return;
+      if (!problems.length) throw new Error("the server sent no problems");
+      start(problems, isPractice);
+    } catch (error) {
+      console.error(error);
+      if (latestRequest.current === request) setFailed(true);
+    }
+  }, [generateProblems, isPractice, model, start]);
+
+  // The clock starts with the problems, so everything else has to be here first.
+  const isReady = !!trick;
+  useEffect(() => {
+    if (isReady) void load();
+    return () => {
+      latestRequest.current = null;
+    };
+  }, [isReady, load]);
+
+  if (trick === null) return <NotFoundScreen />;
+  if (!trick || !quiz) {
+    return (
+      <View className="flex-1 bg-page">
+        <Loading
+          failed={failed || (trickFailed && !trick)}
+          onRetry={() => {
+            if (trick) void load();
+            else void refetch();
+          }}
+        />
+      </View>
+    );
+  }
+
+  const elapsed = () => {
+    const passed = Date.now() - quiz.startedAt;
+    return (quiz.isPractice ? passed : Math.min(passed, QUIZ_MS)) / 1000;
+  };
+
+  if (!result) {
+    return (
+      <QuizView
+        key={quiz.number}
+        title={trick.title}
+        problems={quiz.problems}
+        typing={trick.typing}
+        endsAt={quiz.isPractice ? undefined : quiz.startedAt + QUIZ_MS}
+        onFinish={(result) => {
+          setResult({ ...result, time: elapsed() });
+        }}
+        onLeave={goBack}
+      />
+    );
+  }
+
+  return (
+    <QuizResults
+      key={quiz.number}
+      trick={trick}
+      oldBest={quiz.oldBest}
+      problems={quiz.problems}
+      answers={result.answers}
+      times={result.times}
+      time={result.time}
+      timeRanOut={result.reason === "time"}
+      isPractice={quiz.isPractice}
+      onRedo={(problems) => {
+        start(problems, true);
+      }}
+      onNew={() => {
+        void load();
+      }}
+      onSeeTrick={goBack}
+    />
+  );
+}

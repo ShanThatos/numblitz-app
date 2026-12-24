@@ -1,0 +1,87 @@
+import { useEffect, useState } from "react";
+import { Button } from "~/components/ui/Button";
+import { Text } from "~/components/ui/Text";
+import { supabase } from "~/lib/clients";
+import { Pressable, View } from "react-native";
+
+const WAIT_SECONDS = 5;
+
+/** Asks twice, and makes people wait before the second answer counts. */
+export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
+  const [state, setState] = useState<
+    "closed" | "asking" | "deleting" | "failed"
+  >("closed");
+  const [wait, setWait] = useState(WAIT_SECONDS);
+
+  const isAsking = state === "asking";
+  useEffect(() => {
+    if (!isAsking) return;
+    const interval = setInterval(() => {
+      setWait((wait) => Math.max(0, wait - 1));
+    }, 1000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, [isAsking]);
+
+  const deleteAccount = async () => {
+    setState("deleting");
+    const { error } = await supabase.rpc("delete_user");
+    if (error) {
+      console.error(error);
+      setState("failed");
+      return;
+    }
+    await supabase.auth.signOut({ scope: "local" });
+    onDeleted();
+  };
+
+  if (state === "closed") {
+    return (
+      <Pressable
+        role="button"
+        className="self-center p-3 active:opacity-60"
+        onPress={() => {
+          setWait(WAIT_SECONDS);
+          setState("asking");
+        }}
+      >
+        <Text className="font-medium text-alert">Delete account</Text>
+      </Pressable>
+    );
+  }
+
+  return (
+    <View
+      role="alert"
+      className="gap-3 rounded-[18px] border-2 border-alert bg-card p-4"
+    >
+      <Text className="text-lg font-bold">Delete your account?</Text>
+      <Text className="leading-[22px]">
+        {state === "failed"
+          ? "It was not deleted. Check your internet connection and try again."
+          : "This deletes your account and all your scores. It cannot be undone."}
+      </Text>
+      <View className="flex-row gap-2.5">
+        <Button
+          look="outline"
+          className="flex-1"
+          disabled={state === "deleting"}
+          onPress={() => {
+            setState("closed");
+          }}
+        >
+          Keep it
+        </Button>
+        <Button
+          className="flex-1"
+          disabled={state === "deleting" || (isAsking && wait > 0)}
+          loading={state === "deleting"}
+          onPress={() => void deleteAccount()}
+        >
+          {isAsking && wait ? `Delete (${wait.toString()})` : "Delete"}
+        </Button>
+      </View>
+    </View>
+  );
+}

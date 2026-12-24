@@ -1,0 +1,367 @@
+import { useEffect, useReducer, useRef, useState } from "react";
+import { Typing } from "~/api/tricks";
+import { MathProblem } from "~/api/types";
+import { ProblemText } from "~/components/math/ProblemText";
+import { Button } from "~/components/ui/Button";
+import { IconButton } from "~/components/ui/IconButton";
+import { Text } from "~/components/ui/Text";
+import useKeyPresses from "~/hooks/use-key-presses";
+import useStatusBar from "~/hooks/use-status-bar";
+import { isCorrectAnswer } from "~/lib/answers";
+import { explainMistake } from "~/lib/quiz/feedback";
+import { boxCount, hasPoint, isSkipped } from "~/lib/quiz/input";
+import { quizReducer, startQuiz } from "~/lib/quiz/session";
+import { cn } from "~/lib/utils";
+import { Check, X } from "lucide-react-native";
+import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AnswerBoxes } from "./AnswerBoxes";
+import { Choices, LETTERS } from "./Choices";
+import { Keypad } from "./Keypad";
+
+const INK = "#121014";
+
+const clamp = (value: number, low: number, high: number) =>
+  Math.min(Math.max(value, low), high);
+
+const TimeLeft = ({
+  endsAt,
+  onTimeUp,
+}: {
+  endsAt: number;
+  onTimeUp: () => void;
+}) => {
+  const [now, setNow] = useState(Date.now);
+  const latestOnTimeUp = useRef(onTimeUp);
+  useEffect(() => {
+    latestOnTimeUp.current = onTimeUp;
+  });
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setNow(Date.now());
+      if (Date.now() < endsAt) return;
+      clearInterval(interval);
+      latestOnTimeUp.current();
+    }, 250);
+    return () => {
+      clearInterval(interval);
+    };
+  }, [endsAt]);
+
+  const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
+  return (
+    <Text role="timer" className="text-[19px] font-bold text-ink">
+      {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, "0")}
+    </Text>
+  );
+};
+
+const Progress = ({ index, count }: { index: number; count: number }) => (
+  <View className="flex-row gap-1 px-4" aria-hidden>
+    {Array.from({ length: count }, (_, i) => (
+      <View
+        key={i}
+        className="h-2.5 flex-1 rounded"
+        style={{
+          backgroundColor:
+            i < index ? INK : i === index ? "#fff" : "rgba(18,16,20,0.18)",
+        }}
+      />
+    ))}
+  </View>
+);
+
+/** What a laptop's keys do, in place of keys on the screen. */
+const KeyHints = ({ format }: { format: MathProblem["format"] }) => {
+  const hints =
+    format === "multiplechoice"
+      ? [
+          ["A, B, …", "choose"],
+          ["Enter", "next question"],
+        ]
+      : [
+          ...(boxCount(format) > 1 ? [["Tab", "next box"]] : []),
+          ["−", "sign"],
+          ...(hasPoint(format) ? [[".", "point"]] : []),
+          ["← →", "move"],
+          ["Home / End", "front, end"],
+          ["C", "clear"],
+          ["Enter", "next question"],
+        ];
+  return (
+    <View className="flex-row flex-wrap items-center justify-center gap-x-7 gap-y-3 px-8 pb-8">
+      {hints.map(([key, action]) => (
+        <View key={key} className="flex-row items-center gap-2">
+          <View className="rounded-lg bg-[#fff] px-2.5 py-1">
+            <Text className="text-[15px] font-semibold text-ink">{key}</Text>
+          </View>
+          <Text className="text-ink">{action}</Text>
+        </View>
+      ))}
+    </View>
+  );
+};
+
+/** In practice: right or wrong, and what the answer is. */
+const Checked = ({
+  problem,
+  answer,
+}: {
+  problem: MathProblem;
+  answer: string;
+}) => {
+  const isRight = isCorrectAnswer(answer, problem.answer);
+  const isChoice = problem.format === "multiplechoice";
+  const expected = isChoice
+    ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
+    : problem.answer;
+  const Icon = isRight ? Check : X;
+  const hint = isSkipped(answer) ? "" : explainMistake(answer, problem.answer);
+  return (
+    <View
+      role="status"
+      className="w-full max-w-[420px] gap-1.5 rounded-[18px] bg-[#fff] px-4 py-3"
+    >
+      <View className="flex-row items-center gap-3">
+        <View
+          className={cn(
+            "h-9 w-9 items-center justify-center rounded-xl",
+            isRight ? "bg-[#BBF7D0]" : "bg-[#FECACA]",
+          )}
+        >
+          <Icon size={22} strokeWidth={3} color={INK} />
+        </View>
+        <Text className="flex-1 text-lg font-semibold text-ink">
+          {isRight ? "Right" : "The answer is"}
+        </Text>
+        {!isRight && (
+          <ProblemText size={26} weight={700} color={INK}>
+            {expected}
+          </ProblemText>
+        )}
+      </View>
+      {!!hint && <Text className="leading-[22px] text-ink">{hint}</Text>}
+    </View>
+  );
+};
+
+export interface QuizResult {
+  answers: string[];
+  /** Seconds spent on each answered problem. */
+  times: number[];
+  reason: "end" | "time";
+}
+
+interface QuizViewProps {
+  title: string;
+  problems: MathProblem[];
+  typing: Record<string, Typing | undefined>;
+  /** When the clock runs out, in milliseconds. Without it there is no clock. */
+  endsAt?: number;
+  onFinish: (result: QuizResult) => void;
+  onLeave: () => void;
+}
+
+export default function QuizView({
+  title,
+  problems,
+  typing,
+  endsAt,
+  onFinish,
+  onLeave,
+}: QuizViewProps) {
+  useStatusBar("coral");
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const typingOf = (problem: MathProblem) =>
+    typing[problem.name] ?? typing["*"];
+
+  const [state, dispatch] = useReducer(quizReducer, undefined, () =>
+    startQuiz(
+      {
+        problems,
+        rightToLeft: problems.map(
+          (problem) => typingOf(problem) === "right-to-left",
+        ),
+        checksEach: endsAt === undefined,
+      },
+      Date.now(),
+    ),
+  );
+  const { index, answers, times, finished, checking } = state;
+
+  const reported = useRef(false);
+  const finish = (reason: QuizResult["reason"]) => {
+    if (reported.current) return;
+    reported.current = true;
+    onFinish({ answers, times, reason });
+  };
+  useEffect(() => {
+    if (finished) finish("end");
+  });
+
+  const enter = () => {
+    dispatch({ type: "enter", now: Date.now() });
+  };
+  const choose = (letter: string) => {
+    dispatch({ type: "choose", letter });
+  };
+  const problem = problems[index];
+  const isChoice = problem.format === "multiplechoice";
+  useKeyPresses({
+    onInput: (event) => {
+      dispatch({ type: "input", event });
+    },
+    onEnter: enter,
+    onLetter: isChoice ? choose : undefined,
+  });
+
+  // Phone browsers have less height than the app, because of their toolbars.
+  const space = height - insets.top - insets.bottom;
+  const sideways = space < 500 && width > height;
+  const hasKeyboard =
+    Platform.OS === "web" &&
+    width >= 900 &&
+    space >= 500 &&
+    window.matchMedia("(pointer: fine)").matches;
+  const keyHeight = sideways
+    ? clamp((space - 24) / 4 - 8, 34, 58)
+    : clamp((space - 270) / 5 - 8, 36, 58);
+  const questionHeight = hasKeyboard
+    ? space - 180
+    : sideways
+      ? space - 60
+      : space - 90 - keyHeight * 5 - 44;
+  const questionWidth = (sideways ? width / 2 : Math.min(width, 1000)) - 32;
+  const scale = clamp(questionHeight / 330, 0.68, hasKeyboard ? 1.7 : 1.15);
+
+  const answer = checking ? (
+    <Checked problem={problem} answer={answers[index]} />
+  ) : (
+    !isChoice && (
+      <View className="flex-row flex-wrap items-center justify-center gap-3">
+        <AnswerBoxes
+          state={state.input}
+          scale={Math.min(scale, questionWidth / 300)}
+          onPressBox={(box) => {
+            dispatch({ type: "input", event: { type: "box", box } });
+          }}
+        />
+        {!!problem.units && (
+          <ProblemText size={20 * Math.max(1, scale)} weight={500} color={INK}>
+            {problem.units.replace(/^\((.*)\)$/, "$1")}
+          </ProblemText>
+        )}
+      </View>
+    )
+  );
+
+  const question = (
+    <ScrollView
+      className="flex-1"
+      bounces={false}
+      contentContainerClassName="grow items-center justify-center px-4 py-3"
+      contentContainerStyle={{ gap: 20 * scale }}
+    >
+      <ProblemText
+        size={(digits) =>
+          clamp(questionWidth / (digits * 0.68), 28 * scale, 62 * scale)
+        }
+        weight={700}
+        color={INK}
+        align="center"
+        lineHeight={1.2}
+      >
+        {problem.question}
+      </ProblemText>
+      {answer}
+    </ScrollView>
+  );
+
+  const choiceHeight = clamp(
+    (space * (sideways ? 0.9 : 0.5)) / ((problem.choices?.length ?? 0) + 1) - 8,
+    44,
+    64,
+  );
+  const controls = checking ? (
+    <Button look="ink" onPress={enter}>
+      {index + 1 === problems.length ? "Finish" : "Next"}
+    </Button>
+  ) : isChoice ? (
+    <View className="gap-3">
+      <Choices
+        choices={problem.choices ?? []}
+        selected={state.choice}
+        height={choiceHeight}
+        onSelect={choose}
+      />
+      <Button look="ink" onPress={enter}>
+        Enter
+      </Button>
+    </View>
+  ) : (
+    !hasKeyboard && (
+      <Keypad
+        format={problem.format}
+        state={state.input}
+        twoParts={typingOf(problem) === "two-parts"}
+        keyHeight={keyHeight}
+        flat={sideways}
+        onInput={(event) => {
+          dispatch({ type: "input", event });
+        }}
+        onEnter={enter}
+      />
+    )
+  );
+
+  return (
+    <View
+      className="flex-1 bg-coral"
+      style={{
+        paddingTop: insets.top,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
+    >
+      <View
+        className="flex-row items-center justify-between px-2"
+        style={{ paddingVertical: sideways ? 0 : 6 }}
+      >
+        <View className="w-20">
+          <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
+        </View>
+        <Text className="text-[17px] font-semibold text-ink">
+          {hasKeyboard && `${title}, `}
+          {index + 1} of {problems.length}
+        </Text>
+        <View className="w-20 items-end pr-2.5">
+          {endsAt === undefined ? (
+            <Text className="text-[15px] font-medium text-ink">No clock</Text>
+          ) : (
+            <TimeLeft
+              endsAt={endsAt}
+              onTimeUp={() => {
+                finish("time");
+              }}
+            />
+          )}
+        </View>
+      </View>
+      <Progress index={index} count={problems.length} />
+      <View className={cn("flex-1", sideways && "flex-row")}>
+        {question}
+        <View
+          className={cn(
+            "mx-auto w-full max-w-[560px] px-3",
+            sideways && "max-w-[50%] justify-center",
+          )}
+          style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+        >
+          {controls}
+        </View>
+      </View>
+      {hasKeyboard && <KeyHints format={problem.format} />}
+    </View>
+  );
+}
