@@ -128,7 +128,7 @@ class Phone {
       .sort((a, b) => a.width * a.height - b.width * b.height)[0];
   }
 
-  async find(wanted, timeout = 30_000) {
+  async find(wanted, timeout = 60_000) {
     const end = Date.now() + timeout;
     for (;;) {
       const found = this.pick(await this.elements(), wanted);
@@ -150,7 +150,7 @@ class Phone {
     throw new Error(`${wanted} keeps moving`);
   }
 
-  async waitUntil(what, test, timeout = 30_000) {
+  async waitUntil(what, test, timeout = 60_000) {
     const end = Date.now() + timeout;
     while (!test(await this.elements())) {
       if (Date.now() > end) throw new Error(`${what} did not appear`);
@@ -182,8 +182,12 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
-  type(text) {
-    return this.call("POST", `${this.session}/wda/keys`, { value: [...text] });
+  // One key at a time, because a slow simulator loses keys typed all at once.
+  async type(text) {
+    for (const key of text) {
+      await this.call("POST", `${this.session}/wda/keys`, { value: [key] });
+      await sleep(200);
+    }
   }
 
   async scroll(share = 0.5) {

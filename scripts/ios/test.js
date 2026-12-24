@@ -218,6 +218,16 @@ const main = async () => {
     await phone.saveTree("home signed out");
   });
 
+  state.delay = 15_000;
+  await check("placeholders while tricks load", async () => {
+    await tab("Practice");
+    await phone.find("Categories");
+    phone.shot("placeholders");
+    state.delay = 0;
+    await phone.find(/Multiplying by X/);
+  });
+  state.delay = 0;
+
   await check("browse to a trick and back", async () => {
     await tab("Practice");
     await phone.find("Categories");
@@ -338,9 +348,9 @@ const main = async () => {
     await phone.find("Test Learner");
     phone.shot("profile");
     await phone.tap(/^History/);
-    await phone.find("85%");
+    await phone.find(/^85%, Multiplying by 11/);
     phone.shot("history");
-    await phone.tap("85%");
+    await phone.tap(/^85%, Multiplying by 11/);
     await phone.find(`17/${TOTAL}`);
     await sleep(2000);
     phone.shot("history quiz");

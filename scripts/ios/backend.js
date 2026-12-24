@@ -41,6 +41,8 @@ const state = {
   quizzes: [],
   // Set to a list of problems to give the app those for its next quiz.
   nextProblems: null,
+  // Milliseconds to hold back lists of tricks, as a slow connection would.
+  delay: 0,
   // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
   // Requests the app made that this file does not know.
@@ -208,6 +210,7 @@ const handle = async (request, body) => {
     PUBLIC_READS.test(pathname) &&
     (method === "GET" || table.startsWith("rpc/"))
   ) {
+    await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
       method,
       headers: { accept: request.headers.accept ?? "*/*" },
