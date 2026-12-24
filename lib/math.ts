@@ -1,204 +1,171 @@
+import { Box, layoutTex } from "./latex/layout";
+import { parseTex, texToSpeech } from "./latex/parse";
+
 /**
- * Maths as a small tree, so that it can be drawn with the app's own font on
- * every platform. It is read from two notations:
- *
- * - Ours, for explanations: {3/5} is a fraction, x^2 a power, 14_5 a base,
- *   and {.3~} a digit that repeats.
- * - The part of LaTeX that the problem generator uses. Anything else gives
- *   null, and is then shown with KaTeX.
+ * Text with LaTeX between dollar signs and **bold** words. The explanations
+ * and the problems from the server are written this way.
  */
-export type MathNode =
-  | { type: "text"; text: string }
-  | { type: "over"; text: string }
-  | { type: "sup"; text: string }
-  | { type: "sub"; text: string }
-  | { type: "frac"; top: MathNode[]; bottom: MathNode[] };
+export interface MathLine {
+  /** Between two words, a line may continue on the next one. */
+  words: MathPiece[][];
+  speech: string;
+}
 
-const text = (value: string): MathNode => ({ type: "text", text: value });
+export type MathPiece =
+  { type: "text"; text: string; bold: boolean } | { type: "tex"; boxes: Box[] };
 
-const NOTATION =
-  /\{([^{}/~]*)\/([^{}]*)\}|\{([\d.]*)~(\d+)\}|\^(\d+|[a-z])|_(\d+)/g;
+// Stands for a dollar sign that is money.
+const DOLLAR = "\uE000";
 
-export const parseNotation = (source: string): MathNode[] => {
-  const nodes: MathNode[] = [];
-  let from = 0;
-  for (const match of source.matchAll(NOTATION)) {
-    if (match.index > from) nodes.push(text(source.slice(from, match.index)));
-    from = match.index + match[0].length;
-    const [, top, bottom, start, repeats, power, base] = match as (
-      string | undefined
-    )[];
-    if (top !== undefined && bottom !== undefined) {
-      nodes.push({
-        type: "frac",
-        top: parseNotation(top),
-        bottom: parseNotation(bottom),
-      });
-    } else if (repeats !== undefined) {
-      if (start) nodes.push(text(start));
-      nodes.push({ type: "over", text: repeats });
-    } else if (power !== undefined) nodes.push({ type: "sup", text: power });
-    else if (base !== undefined) nodes.push({ type: "sub", text: base });
-  }
-  if (from < source.length) nodes.push(text(source.slice(from)));
-  return nodes;
-};
-
-const SYMBOLS: Record<string, string | undefined> = {
-  times: " × ",
-  div: " ÷ ",
-  cdot: " · ",
-  dots: "…",
-  ldots: "…",
-  cdots: "…",
-  "%": "%",
-  $: "$",
-  ",": " ",
-  " ": " ",
-};
-
-/** The contents of the braces that open at `start`, and where they end. */
-const readBraces = (source: string, start: number) => {
-  if (source[start] !== "{") return null;
-  let depth = 0;
-  for (let i = start; i < source.length; i++) {
-    if (source[i] === "{") depth++;
-    else if (source[i] === "}" && --depth === 0) {
-      return { inside: source.slice(start + 1, i), end: i + 1 };
-    }
-  }
-  return null;
-};
-
-const plainText = (nodes: MathNode[]) =>
-  nodes.every((node) => node.type === "text")
-    ? nodes.map((node) => node.text).join("")
-    : null;
-
-const parseFormula = (source: string): MathNode[] | null => {
-  const nodes: MathNode[] = [];
-  let line = "";
-  const flush = () => {
-    if (line) nodes.push(text(line));
-    line = "";
-  };
-  let i = 0;
-  while (i < source.length) {
-    const char = source[i];
-    if (char === "\\") {
-      const name = /^\\([a-zA-Z]+|.)/.exec(source.slice(i))?.[1];
-      if (!name) return null;
-      i += name.length + 1;
-      const symbol = SYMBOLS[name];
-      if (symbol !== undefined) {
-        line += symbol;
-        continue;
-      }
-      const first = readBraces(source, i);
-      if (!first) return null;
-      i = first.end;
-      if (name === "text") line += first.inside;
-      else if (name === "overline" && /^\d+$/.test(first.inside)) {
-        flush();
-        nodes.push({ type: "over", text: first.inside });
-      } else if (name === "frac") {
-        const second = readBraces(source, i);
-        const top = parseFormula(first.inside);
-        const bottom = second && parseFormula(second.inside);
-        if (!second || !top || !bottom) return null;
-        i = second.end;
-        flush();
-        nodes.push({ type: "frac", top, bottom });
-      } else return null;
-    } else if (char === "^" || char === "_") {
-      const group = readBraces(source, i + 1);
-      const inside = parseFormula(group ? group.inside : (source[i + 1] ?? ""));
-      const value = inside && plainText(inside);
-      if (!value) return null;
-      i = group ? group.end : i + 2;
-      flush();
-      nodes.push({ type: char === "^" ? "sup" : "sub", text: value });
-    } else if (char === "{" || char === "}") return null;
-    else {
-      // LaTeX decides about spaces itself, so the ones in the source mean nothing.
-      if (char === "-") {
-        const before = line.trimEnd().at(-1);
-        const signOnly = before
-          ? /[(+=×÷·−,]/.test(before)
-          : nodes.length === 0;
-        line += signOnly ? "−" : " − ";
-      } else if ("+=<>".includes(char)) line += ` ${char} `;
-      else if (char === ",") line += ", ";
-      else if (char !== " ") line += char;
-      i++;
-    }
-  }
-  flush();
-  return nodes;
-};
-
-const tidy = (nodes: MathNode[]) => {
-  const joined: MathNode[] = [];
-  for (const node of nodes) {
-    const last = joined.at(-1);
-    if (node.type === "text" && last?.type === "text") last.text += node.text;
-    else joined.push(node.type === "text" ? { ...node } : node);
-  }
-  for (const node of joined) {
-    if (node.type === "text") node.text = node.text.replace(/ {2,}/g, " ");
-  }
-  return joined.filter((node) => node.type !== "text" || node.text);
-};
-
-/** Text with formulas between dollar signs, the way the server sends problems. */
-export const parseLatex = (source: string): MathNode[] | null => {
-  if (/[<>&]/.test(source.replace(/\$[^$]*\$/g, ""))) return null;
-  const parts = source.split("$");
+/** Null when a formula needs KaTeX. */
+const parseLine = (source: string): MathLine | null => {
+  const parts = source.replace(/\\\$/g, DOLLAR).split("$");
   if (parts.length % 2 === 0) return null;
-  const nodes: MathNode[] = [];
+  const words: MathPiece[][] = [[]];
+  let speech = "";
+  let bold = false;
   for (const [index, part] of parts.entries()) {
-    if (index % 2 === 0) {
-      if (part) nodes.push(text(part));
+    if (index % 2) {
+      const nodes = parseTex(part.replaceAll(DOLLAR, "\\$"));
+      if (!nodes) return null;
+      if (nodes.length) {
+        words[words.length - 1].push({ type: "tex", boxes: layoutTex(nodes) });
+      }
+      speech += texToSpeech(nodes);
       continue;
     }
-    const formula = parseFormula(part);
-    if (!formula) return null;
-    nodes.push(...formula);
+    // HTML, which only some old problems have.
+    if (/[<>]|&\w+;/.test(part)) return null;
+    const text = part.replaceAll(DOLLAR, "$");
+    speech += text.replaceAll("**", "");
+    for (const [i, word] of text.split(" ").entries()) {
+      if (i) words.push([]);
+      for (const [j, run] of word.split("**").entries()) {
+        if (j) bold = !bold;
+        if (run) {
+          words[words.length - 1].push({ type: "text", text: run, bold });
+        }
+      }
+    }
   }
-  return tidy(nodes);
+  return {
+    words: words.filter((word) => word.length),
+    speech: speech.replace(/\s+/g, " ").trim(),
+  };
 };
 
-/** What a screen reader says, and what lengths are measured on. */
-export const toSpeech = (nodes: MathNode[]): string =>
-  nodes
-    .map((node) => {
-      switch (node.type) {
-        case "frac":
-          return ` ${toSpeech(node.top)} over ${toSpeech(node.bottom)} `;
-        case "sup":
-          return /^\d+$/.test(node.text)
-            ? ` to the power ${node.text}`
-            : node.text;
-        case "sub":
-          return ` base ${node.text}`;
-        case "over":
-          return `${node.text} repeating`;
-        case "text":
-          return node.text;
-      }
-    })
-    .join("")
-    .replace(/\s+/g, " ")
-    .trim();
+const cache = new Map<string, MathLine | null>();
 
-/** Roughly how many digits wide it is drawn. */
-export const mathWidth = (nodes: MathNode[]): number =>
-  nodes.reduce((sum, node) => {
-    if (node.type === "frac") {
-      return (
-        sum + 0.3 + 0.85 * Math.max(mathWidth(node.top), mathWidth(node.bottom))
-      );
+export const parseMathText = (source: string) => {
+  let line = cache.get(source);
+  if (line === undefined) {
+    line = parseLine(source);
+    if (cache.size > 2000) cache.clear();
+    cache.set(source, line);
+  }
+  return line;
+};
+
+/** Formulas are drawn this much larger, to look as large as the words. */
+export const TEX_SCALE = 1.12;
+
+const pieceWidth = (piece: MathPiece) =>
+  piece.type === "text"
+    ? piece.text.length * 0.56
+    : piece.boxes.reduce((sum, box) => sum + box.width, 0) * TEX_SCALE;
+
+/** Roughly how wide it is on one line, as a multiple of the font size. */
+export const mathWidth = (source: string) => {
+  const line = parseMathText(source);
+  if (!line) return source.length * 0.56;
+  return line.words.reduce(
+    (sum, word) =>
+      sum + 0.27 + word.reduce((width, piece) => width + pieceWidth(piece), 0),
+    -0.27,
+  );
+};
+
+const NOTATION =
+  /\{([^{}/~]*)\/([^{}]*)\}|\{([\d.]*)~(\d+)\}|\^(\w+)|_(\w+)|([a-zA-Z]{2,})|([$&])/g;
+
+const notationToTex = (source: string): string =>
+  source
+    .replace(
+      NOTATION,
+      (
+        _,
+        top?: string,
+        bottom?: string,
+        start?: string,
+        repeats?: string,
+        power?: string,
+        base?: string,
+        letters?: string,
+        sign?: string,
+      ) => {
+        if (top !== undefined && bottom !== undefined) {
+          return `\\frac{${notationToTex(top)}}{${notationToTex(bottom)}}`;
+        }
+        if (repeats !== undefined)
+          return `${start ?? ""}\\overline{${repeats}}`;
+        if (power !== undefined) return `^{${power}}`;
+        if (base !== undefined) return `_{${base}}`;
+        return letters ? `\\text{${letters}}` : `\\${sign ?? ""}`;
+      },
+    )
+    // A remainder, such as 13R1.
+    .replace(/(\d)R(?=\d)/g, "$1\\text{ R}");
+
+const OPERATION = /^[+−×÷·=<>≈≠≤≥→…-]+$/;
+
+/** 32, x^2 or 4{2/5}, but not a word, 1st or 36s. */
+const isMath = (token: string, before = "", after = "") => {
+  if (OPERATION.test(token)) return true;
+  const bare = token.replace(/\{[^}]*\}|\^\w+|_\w+/g, "0");
+  // Capitals are Roman numerals and units, apart from a remainder: 13R1.
+  if (/[A-Z]/.test(bare) && !/^\d+R\d+$/.test(bare)) return false;
+  if (/^[(]*[a-z][)]*$/.test(bare)) {
+    // "a" is also a word.
+    return bare !== "a" || OPERATION.test(before) || OPERATION.test(after);
+  }
+  if (bare !== token && /^\w+$/.test(bare)) return true;
+  return !/[a-zA-Z]{2,}|\d[a-z]\b|[“”’"]/.test(bare) && /[\d(]/.test(bare);
+};
+
+/**
+ * Turns our short notation into text with LaTeX: {3/5} is a fraction, x^2 a
+ * power, 14_5 a base, and {.3~6} digits that repeat. The tiles and the search
+ * use it. In prose, a number on its own stays a word.
+ */
+export const fromNotation = (source: string, prose = false) => {
+  // A comma or a point after a number belongs to the sentence.
+  const tokens = [
+    ...source.matchAll(/((?:\{[^}]*\}|\S)+?)([,.:;?!]*)(?:\s+|$)/g),
+  ].map(([, text, end]) => ({ text, end }));
+  const parts: string[] = [];
+  let formula: string[] = [];
+  let end = "";
+  const flush = () => {
+    const joined = formula.join(" ");
+    if (prose && /^[\d.][\d,.…%]*$/.test(joined)) parts.push(joined + end);
+    else if (joined) {
+      parts.push(`$${notationToTex(joined)}$${end}`);
     }
-    const small = node.type === "sup" || node.type === "sub";
-    return sum + node.text.length * (small ? 0.62 : 1);
-  }, 0);
+    formula = [];
+    end = "";
+  };
+  tokens.forEach((token, i) => {
+    const before = tokens[i - 1] as typeof token | undefined;
+    const after = tokens[i + 1] as typeof token | undefined;
+    if (!isMath(token.text, before?.text, after?.text)) {
+      flush();
+      parts.push(token.text.replaceAll("$", "\\$") + token.end);
+      return;
+    }
+    formula.push(token.text);
+    end = token.end;
+    if (end) flush();
+  });
+  flush();
+  return parts.join(" ");
+};

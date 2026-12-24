@@ -1,0 +1,217 @@
+# converting_between_bases
+> Each place of a number is worth a power of its base.
+## To base 10
+= $abc_{n} = a \times n^2 + b \times n + c$
+picture places
+? Write 125_6 in base 10 ==> 53
+check from(125,6)
+1. Number the places from the right: 0, 1, 2, …
+- 5: place 0 ; 2: place 1 ; 1: place 2
+2. Multiply each digit by the base to that power.
+- 5 × 6^0 = 5 ; 2 × 6^1 = 12 ; 1 × 6^2 = 36
+3. Add. In your head, add as you go.
+- 5 + 12 + 36 = 53
++ Base 2: only add the places with a 1 : Write 10110_2 in base 10 ==> 22
+check from(10110,2)
+- The 1s are in places 1, 2 and 4
+- 2^1 = 2 ; 2^2 = 4 ; 2^4 = 16
+- 2 + 4 + 16 = 22
++ Four digits : Write 2374_9 in base 10 ==> 1768
+check from(2374,9)
+- 4: place 0 ; 7: place 1 ; 3: place 2 ; 2: place 3
+- 4 × 9^0 = 4 ; 7 × 9^1 = 63 ; 3 × 9^2 = 243 ; 2 × 9^3 = 1458
+- 4 + 63 + 243 + 1458 = 1768
+## From base 10
+= Divide by the base. Write the remainder. Repeat.
+rtl
+? Write 204 in base 5 ==> 1304_5
+check 204
+1. Divide the number by the base.
+- 204 ÷ 5 = 40R4
+2. Write the remainder.
+- w 4
+3. Repeat with the whole number, until it is 0.
+- 40 ÷ 5 = 8R0 ; w 0 ; 8 ÷ 5 = 1R3 ; w 3 ; 1 ÷ 5 = 0R1 ; w 1
++ Two digits : Write 59 in base 8 ==> 73_8
+check 59
+- 59 ÷ 8 = 7R3
+- w 3
+- 7 ÷ 8 = 0R7 ; w 7
++ A small base needs many digits : Write 289 in base 3 ==> 101201_3
+check 289
+- 289 ÷ 3 = 96R1
+- w 1
+- 96 ÷ 3 = 32R0 ; w 0 ; 32 ÷ 3 = 10R2 ; w 2 ; 10 ÷ 3 = 3R1 ; w 1 ; 3 ÷ 3 = 1R0 ; w 0 ; 1 ÷ 3 = 0R1 ; w 1
+tip To go from one base to another, go through base 10. Bases 2, 4 and 8, or 3 and 9, have a shortcut: Special Base Conversions.
+## What is a base?
+chart count
+
+# special_base_conversions
+> Bases 2, 4 and 8, or 3 and 9, turn into each other in groups of digits.
+## 2 → 4
+= 2^2 = 4, so 2 digits become 1
+groups 1 > 1 , 10 > 2 , 01 > 1 , 11 > 3
+rtl
+? 1100111_2 in base 4 ==> 1213_4
+check from(1100111,2)
+1. Make groups of 2 digits, from right to left.
+- $1\ \ 10\ \ 01\ \ 11$
+2. Turn each group into one digit. Write it down.
+- $11 \rightarrow 3$ ; s 3 ; $01 \rightarrow 1$ ; s 1 ; $10 \rightarrow 2$ ; s 2 ; $1 \rightarrow 1$ ; s 1
+table Groups : 00 > 0 ; 01 > 1 ; 10 > 2 ; 11 > 3
++ Every group is full : 101110_2 in base 4 ==> 232_4
+check from(101110,2)
+- $10\ \ 11\ \ 10$
+- $10 \rightarrow 2$ ; s 2 ; $11 \rightarrow 3$ ; s 3 ; $10 \rightarrow 2$ ; s 2
++ A group of 0s: write 0 : 10111000_2 in base 4 ==> 2320_4
+check from(10111000,2)
+- $10\ \ 11\ \ 10\ \ 00$
+- $00 \rightarrow 0$ ; s 0 ; $10 \rightarrow 2$ ; s 2 ; $11 \rightarrow 3$ ; s 3 ; $10 \rightarrow 2$ ; s 2
+## 4 → 2
+= 4 = 2^2, so 1 digit becomes 2
+groups 2 > 10 , 3 > 11 , 1 > 01 , 3 > 11
+? 2313_4 in base 2 ==> 10110111_2
+check from(2313,4)
+1. Turn each digit into 2 digits.
+- $2 \rightarrow 10$ ; $3 \rightarrow 11$ ; $1 \rightarrow 01$ ; $3 \rightarrow 11$
+2. Write them down. Leave out any 0 at the front.
+- $10\ \ 11\ \ 01\ \ 11$
+table Digits : 0 > 00 ; 1 > 01 ; 2 > 10 ; 3 > 11
++ A 0 at the front : 1031_4 in base 2 ==> 1001101_2
+check from(1031,4)
+- $1 \rightarrow 01$ ; $0 \rightarrow 00$ ; $3 \rightarrow 11$ ; $1 \rightarrow 01$
+- $\cancel{0}1\ \ 00\ \ 11\ \ 01$
++ A short one : 32_4 in base 2 ==> 1110_2
+check from(32,4)
+- $3 \rightarrow 11$ ; $2 \rightarrow 10$
+- $11\ \ 10$
+## 2 → 8
+= 2^3 = 8, so 3 digits become 1
+groups 10 > 2 , 111 > 7 , 001 > 1
+rtl
+? 10111001_2 in base 8 ==> 271_8
+check from(10111001,2)
+1. Make groups of 3 digits, from right to left.
+- $10\ \ 111\ \ 001$
+2. Turn each group into one digit. Write it down.
+- $001 \rightarrow 1$ ; s 1 ; $111 \rightarrow 7$ ; s 7 ; $10 \rightarrow 2$ ; s 2
+table Groups : 000 > 0 ; 001 > 1 ; 010 > 2 ; 011 > 3 ; 100 > 4 ; 101 > 5 ; 110 > 6 ; 111 > 7
++ Every group is full : 110101_2 in base 8 ==> 65_8
+check from(110101,2)
+- $110\ \ 101$
+- $101 \rightarrow 5$ ; s 5 ; $110 \rightarrow 6$ ; s 6
++ One digit is left over : 1011100_2 in base 8 ==> 134_8
+check from(1011100,2)
+- $1\ \ 011\ \ 100$
+- $100 \rightarrow 4$ ; s 4 ; $011 \rightarrow 3$ ; s 3 ; $1 \rightarrow 1$ ; s 1
+## 8 → 2
+= 8 = 2^3, so 1 digit becomes 3
+groups 1 > 001 , 7 > 111 , 2 > 010 , 5 > 101
+? 1725_8 in base 2 ==> 1111010101_2
+check from(1725,8)
+1. Turn each digit into 3 digits.
+- $1 \rightarrow 001$ ; $7 \rightarrow 111$ ; $2 \rightarrow 010$ ; $5 \rightarrow 101$
+2. Write them down. Leave out any 0s at the front.
+- $\cancel{00}1\ \ 111\ \ 010\ \ 101$
+table Digits : 0 > 000 ; 1 > 001 ; 2 > 010 ; 3 > 011 ; 4 > 100 ; 5 > 101 ; 6 > 110 ; 7 > 111
++ Nothing to leave out : 64_8 in base 2 ==> 110100_2
+check from(64,8)
+- $6 \rightarrow 110$ ; $4 \rightarrow 100$
+- $110\ \ 100$
++ A 0 in the middle: write 000 : 305_8 in base 2 ==> 11000101_2
+check from(305,8)
+- $3 \rightarrow 011$ ; $0 \rightarrow 000$ ; $5 \rightarrow 101$
+- $\cancel{0}11\ \ 000\ \ 101$
+## 3 → 9
+= 3^2 = 9, so 2 digits become 1
+groups 22 > 8 , 01 > 1 , 20 > 6
+rtl
+? 220120_3 in base 9 ==> 816_9
+check from(220120,3)
+1. Make groups of 2 digits, from right to left.
+- $22\ \ 01\ \ 20$
+2. Turn each group into one digit. Write it down.
+- $20 \rightarrow 6$ ; s 6 ; $01 \rightarrow 1$ ; s 1 ; $22 \rightarrow 8$ ; s 8
+table Groups : 00 > 0 ; 01 > 1 ; 02 > 2 ; 10 > 3 ; 11 > 4 ; 12 > 5 ; 20 > 6 ; 21 > 7 ; 22 > 8
++ One digit is left over : 21102_3 in base 9 ==> 242_9
+check from(21102,3)
+- $2\ \ 11\ \ 02$
+- $02 \rightarrow 2$ ; s 2 ; $11 \rightarrow 4$ ; s 4 ; $2 \rightarrow 2$ ; s 2
++ A group of 0s: write 0 : 1200_3 in base 9 ==> 50_9
+check from(1200,3)
+- $12\ \ 00$
+- $00 \rightarrow 0$ ; s 0 ; $12 \rightarrow 5$ ; s 5
+## 9 → 3
+= 9 = 3^2, so 1 digit becomes 2
+groups 1 > 01 , 6 > 20 , 8 > 22 , 4 > 11
+? 1684_9 in base 3 ==> 1202211_3
+check from(1684,9)
+1. Turn each digit into 2 digits.
+- $1 \rightarrow 01$ ; $6 \rightarrow 20$ ; $8 \rightarrow 22$ ; $4 \rightarrow 11$
+2. Write them down. Leave out any 0 at the front.
+- $\cancel{0}1\ \ 20\ \ 22\ \ 11$
+table Digits : 0 > 00 ; 1 > 01 ; 2 > 02 ; 3 > 10 ; 4 > 11 ; 5 > 12 ; 6 > 20 ; 7 > 21 ; 8 > 22
++ Nothing to leave out : 57_9 in base 3 ==> 1221_3
+check from(57,9)
+- $5 \rightarrow 12$ ; $7 \rightarrow 21$
+- $12\ \ 21$
++ A 0 in the middle: write 00 : 302_9 in base 3 ==> 100002_3
+check from(302,9)
+- $3 \rightarrow 10$ ; $0 \rightarrow 00$ ; $2 \rightarrow 02$
+- $10\ \ 00\ \ 02$
+
+# addition_subtraction_bases
+> Add and subtract as usual, but carry and borrow the base instead of 10.
+## Adding
+= Divide each sum by the base: write the remainder, carry the rest
+picture addcol
+rtl
+? 68_9 + 57_9 ==> 136_9
+1. Add the last digits. Divide by the base. Write the remainder and carry the rest.
+- 8 + 7 = 15 ; 15 ÷ 9 = 1R6 ; w 6 1
+2. Move left and do the same, plus any carry. At the front, write it all.
+- 6 + 5 + [1] = 12 ; 12 ÷ 9 = 1R3 ; w 13
++ No carry : 23_5 + 11_5 ==> 34_5
+- 3 + 1 = 4 ; w 4
+- 2 + 1 = 3 ; w 3
++ Base 2 : 101_2 + 11_2 ==> 1000_2
+- 1 + 1 = 2 ; 2 ÷ 2 = 1R0 ; w 0 1
+- 0 + 1 + [1] = 2 ; 2 ÷ 2 = 1R0 ; w 0 1 ; 1 + [1] = 2 ; 2 ÷ 2 = 1R0 ; w 10
++ Three digits : 246_8 + 135_8 ==> 403_8
+- 6 + 5 = 11 ; 11 ÷ 8 = 1R3 ; w 3 1
+- 4 + 3 + [1] = 8 ; 8 ÷ 8 = 1R0 ; w 0 1 ; 2 + 1 + [1] = 4 ; w 4
+## Subtracting
+= Too small? Borrow the base
+picture subcol
+rtl
+? 123_5 − 44_5 ==> 24_5
+1. Subtract the last digits. If the top one is too small, borrow one base from the next digit.
+- 3 is less than 4: borrow 5 ; 3 + 5 − 4 = 4 ; w 4
+2. Move left and do the same. The digit you borrowed from is 1 less.
+- 2 is now 1: borrow 5 ; 1 + 5 − 4 = 2 ; w 2
++ No borrowing : 76_8 − 24_8 ==> 52_8
+- 6 − 4 = 2 ; w 2
+- 7 − 2 = 5 ; w 5
++ Borrow once : 52_7 − 16_7 ==> 33_7
+- 2 is less than 6: borrow 7 ; 2 + 7 − 6 = 3 ; w 3
+- 5 is now 4 ; 4 − 1 = 3 ; w 3
+## Different bases
+= Go through base 10
+? 21_3 + 14_5, in base 4 ==> 100_4
+check 16
+1. Change both numbers to base 10.
+- 21_3 = 7 ; 14_5 = 9
+2. Add or subtract as usual.
+- 7 + 9 = 16
+3. Change it to the base they ask for.
+- 16 = 100_4
++ Subtracting : 34_6 − 12_7, in base 2 ==> 1101_2
+check 13
+- 34_6 = 22 ; 12_7 = 9
+- 22 − 9 = 13
+- 13 = 1101_2
++ The answer stays in base 10 : 111_2 + 23_4, in base 10 ==> 18
+check 18
+- 111_2 = 7 ; 23_4 = 11
+- 7 + 11 = 18
+- 18

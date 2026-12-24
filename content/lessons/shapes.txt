@@ -1,0 +1,178 @@
+# area_perimeter_volume
+> Know the formula, find the missing side, then put it in.
+## Rectangles
+= $\text{area} = \text{long} \times \text{wide}$
+= $\text{perimeter} = 2 \times (\text{long} + \text{wide})$
+? A square has area 144. What is its perimeter? ==> 48
+check 4*Math.sqrt(144)
+1. Use what you know to find the missing side.
+- 12 × 12 = 144, so the side is 12
+2. Put the sides in the formula they ask for.
+- 2 × (12 + 12) = 48
++ From area to perimeter : A rectangle has area 96 and length 12. What is its perimeter? ==> 40
+check 2*(12+96/12)
+- 96 ÷ 12 = 8
+- 2 × (12 + 8) = 40
++ From perimeter to area : A rectangle has perimeter 30 and length 9. What is its area? ==> 54
+check 9*(15-9)
+- 30 ÷ 2 = 15 ; 15 − 9 = 6
+- 9 × 6 = 54
++ A square’s diagonal: area is half of its square : A square has diagonal 10. What is its area? ==> 50
+check 10*10/2
+- No side needed
+- {10 × 10/2} = 50
+## Triangles & more
+= $\text{triangle} = \frac{\text{base} \times \text{height}}{2}$
+= $\text{trapezoid} = \frac{\text{base} + \text{base}}{2} \times \text{height}$
+= $\text{rhombus} = \frac{\text{diagonal} \times \text{diagonal}}{2}$
+? A trapezoid has bases 8 and 14, and height 5. What is its area? ==> 55
+check (8+14)/2*5
+1. Take half of what is easy to halve. For a trapezoid, add the bases first.
+- {8 + 14/2} = 11
+2. Multiply by the other length.
+- 11 × 5 = 55
++ Triangle : A triangle has base 14 and height 9. What is its area? ==> 63
+check 14*9/2
+- 14 ÷ 2 = 7
+- 7 × 9 = 63
++ Rhombus : A rhombus has diagonals 10 and 16. What is its area? ==> 80
+check 10*16/2
+- 10 ÷ 2 = 5
+- 5 × 16 = 80
+why Two copies of a trapezoid, one upside down, fit together. They make a shape 8 + 14 long and 5 high.
+## Cubes & boxes
+= $\text{volume} = \text{long} \times \text{wide} \times \text{high}$
+= $\text{cube volume} = \text{edge}^3$
+= $\text{cube surface} = 6 \times \text{edge}^2$
+? A cube has surface area 54. What is its volume? ==> 27
+check Math.sqrt(54/6)**3
+1. Use what you know to find the edges.
+- 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
+2. Put the edges in the formula they ask for.
+- 3 × 3 × 3 = 27
+table Know these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
++ From volume to surface : A cube has volume 125. What is its surface area? ==> 150
+check 6*25
+- 5 × 5 × 5 = 125, so the edge is 5
+- 6 × 5^2 = 150
++ A box: start with the easy pair : A box is 5 by 8 by 3. What is its volume? ==> 120
+check 5*8*3
+- 5, 8 and 3
+- 5 × 8 = 40 ; 40 × 3 = 120
++ A box has 3 pairs of sides : A box is 5 by 8 by 3. What is its surface area? ==> 158
+check 2*(40+24+15)
+- 5, 8 and 3
+- 5 × 8 + 8 × 3 + 5 × 3 = 79 ; 79 × 2 = 158
+## Circles
+= $\text{area} = \pi \times r^2$
+= $\text{circumference} = \pi \times d$
+@ $r$ = radius, $d$ = diameter = 2 × $r$
+? A circle has diameter 14. Its area is $k\pi$. What is $k$? ==> 49
+check 49
+1. Find the radius: half of the diameter.
+- 14 ÷ 2 = 7
+2. Put it in the formula they ask for.
+- $\pi \times 7^2 = 49\pi$
++ From circumference to area : A circle has circumference $18\pi$. What is its area? ==> $81\pi$
+check '81pi'
+- 18 ÷ 2 = 9
+- $\pi \times 9^2 = 81\pi$
++ From area to circumference : A circle has area $36\pi$. What is its circumference? ==> $12\pi$
+check '12pi'
+- 6 × 6 = 36, so the radius is 6
+- $\pi \times 12 = 12\pi$
+
+# unit_conversions
+> To a smaller unit, multiply. To a bigger unit, divide.
+## Everyday
+? How many feet are in 90 inches? ==> 7{1/2}
+check 90/12
+1. Find the number that joins the units.
+- 1 foot = 12 inches
+2. To a smaller unit, multiply. To a bigger unit, divide.
+- 90 ÷ 12 = 7R6
+3. Turn any remainder into a fraction.
+- {6/12} = {1/2}
+table Know these : 1 foot > 12 in ; 1 yard > 3 ft ; 1 mile > 5280 ft ; 1 pound > 16 oz ; 1 ton > 2000 lb ; 1 cup > 8 fl oz ; 1 pint > 2 cups ; 1 quart > 2 pints ; 1 gallon > 4 quarts ; 1 hour > 60 min ; 1 day > 24 hours ; 1 week > 7 days
++ To a smaller unit, no remainder : How many ounces are in 9 pounds? ==> 144
+check 9*16
+- 1 pound = 16 ounces
+- 9 × 16 = 144
+- No remainder
++ Several units, and a fraction : How many cups are in 3{1/2} gallons? ==> 56
+check 3.5*16
+- 1 gallon = 4 × 2 × 2 = 16 cups
+- 3 × 16 = 48 ; {1/2} × 16 = 8 ; 48 + 8 = 56
+- No remainder
+## Two units
+? How many minutes are in 2 hours 25 minutes? ==> 145
+check 145
+1. Change the bigger unit.
+- 2 × 60 = 120
+2. Add the rest.
+- 120 + 25 = 145
++ Pounds and ounces : How many ounces are in 5 pounds 7 ounces? ==> 87
+check 5*16+7
+- 5 × 16 = 80
+- 80 + 7 = 87
++ Yards and feet : How many feet are in 11 yards 2 feet? ==> 35
+check 11*3+2
+- 11 × 3 = 33
+- 33 + 2 = 35
+## Metric
+? How many centimeters are in 2.5 meters? ==> 250
+check 250
+1. Find the number that joins the units: 10, 100 or 1000.
+- 1 meter = 100 centimeters
+2. Move the decimal point once for each 0. To a smaller unit, move it right. To a bigger unit, move it left.
+- 2.5 × 100 = 250
+table What the name says : kilo > 1000 ; centi > {1/100} ; milli > {1/1000}
++ To a bigger unit : How many kilograms are in 340 grams? ==> .34
+check .34
+- 1 kilogram = 1000 grams
+- 340 ÷ 1000 = .34
++ Neither is the plain unit : How many millimeters are in 6.2 centimeters? ==> 62
+check 62
+- 1 centimeter = 10 millimeters
+- 6.2 × 10 = 62
+## Temperature
+= $F = \frac{9}{5} \times C + 32$
+? What is $35^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 95
+check 35*9/5+32
+1. Double it.
+- 35 × 2 = 70
+2. Subtract a tenth of that.
+- 70 − 7 = 63
+3. Add 32.
+- 63 + 32 = 95
++ A 2-digit tenth : What is $100^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 212
+check 212
+- 100 × 2 = 200
+- 200 − 20 = 180
+- 180 + 32 = 212
++ Go back: do the opposite, in the opposite order : What is $77^{\circ}\text{F}$ in $^{\circ}\text{C}$? ==> 25
+check (77-32)*5/9
+- 77 − 32 = 45
+- 45 ÷ 9 = 5
+- 5 × 5 = 25
+why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
+## Speed & area
+? How many feet per second is 60 miles per hour? ==> 88
+check 60/15*22
+1. Find the number that joins the units.
+- 15 miles per hour = 22 feet per second
+2. See how many times bigger your number is.
+- 60 ÷ 15 = 4
+3. Multiply.
+- 4 × 22 = 88
+table Know these : 15 mph > 22 ft per second ; 1 square foot > 144 sq in ; 1 square yard > 9 sq ft ; 1 cubic yard > 27 cu ft ; 1 square meter > 10,000 sq cm
++ Square units: square the number too : How many square feet are in 5 square yards? ==> 45
+check 45
+- 1 square yard = 3 × 3 = 9 square feet
+- 5 ÷ 1 = 5
+- 5 × 9 = 45
++ Cubic units: use it three times : How many cubic feet are in 4 cubic yards? ==> 108
+check 4*27
+- 1 cubic yard = 3 × 3 × 3 = 27 cubic feet
+- 4 ÷ 1 = 4
+- 4 × 27 = 108

@@ -1,115 +1,68 @@
-import { AnswerTiles } from "~/components/math/AnswerTiles";
-import { Maths } from "~/components/math/Maths";
-import { parseSoFar, TrickSection } from "~/lib/trickPage";
-import { ArrowDown } from "lucide-react-native";
+import { MathText } from "~/components/math/MathText";
+import { Text } from "~/components/ui/Text";
+import { mathWidth } from "~/lib/math";
+import { LessonSection } from "~/lib/trickPage";
+import { cn } from "~/lib/utils";
+import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { PICTURES } from "./pictures";
 
 // This part of the page is coral in light and dark, so its colors are fixed.
 const INK = "#121014";
 const WHITE = "#fff";
-const WIDTH = 330;
+// Room for a formula on a small phone.
+const WIDTH = 284;
 
-const digitWidth = (digits: string) =>
-  digits.includes("{") ? 1.4 : digits.length;
+/** A size at which the formula stays on one line. A sentence may take two. */
+const sizeOf = (line: string) =>
+  /[=$^{]/.test(line) ? Math.min(28, WIDTH / mathWidth(line)) : 19;
 
-const Pieces = ({ pieces }: { pieces: [string, string][] }) => {
-  const count = pieces.reduce((sum, [digits]) => sum + digitWidth(digits), 0);
-  const gaps = 14 * (pieces.length - 1) + 5 * count;
-  const size = Math.min(60, Math.floor((WIDTH - gaps) / count));
-  const tall = pieces.some(([digits]) => digits.includes("{"));
+const Parts = ({ parts }: { parts: [string, string][] }) => {
+  const total = parts.reduce(
+    (sum, [name, math]) =>
+      sum + Math.max(mathWidth(name) * 0.92, mathWidth(math)),
+    0,
+  );
+  const size = Math.min(17, (WIDTH - 20 * (parts.length - 1)) / total);
   return (
-    <View className="flex-row justify-center gap-3.5">
-      {pieces.map(([digits, from], index) => (
-        <View key={index} className="items-center gap-2">
-          <View
-            style={{
-              height: size * (tall ? 1.75 : 1.2),
-              justifyContent: "center",
-            }}
-          >
-            <AnswerTiles
-              tiles={parseSoFar(`[${digits}]`)}
-              size={size}
-              color={WHITE}
-              background={INK}
-            />
-          </View>
-          <Maths
-            size={pieces.length > 3 ? 14 : 15.5}
-            weight={500}
-            color={INK}
-            align="center"
-          >
-            {from}
-          </Maths>
+    <View className="flex-row justify-center">
+      {parts.map(([name, math], i) => (
+        <View
+          key={i}
+          className={cn(
+            "items-center gap-0.5 px-2.5",
+            i > 0 && "border-l-2 border-ink",
+          )}
+        >
+          <MathText size={size * 0.9} weight={600} color={INK} align="center">
+            {name}
+          </MathText>
+          <MathText size={size} color={INK} align="center">
+            {math}
+          </MathText>
         </View>
       ))}
     </View>
   );
 };
 
-const Arrow = () => <ArrowDown size={20} strokeWidth={3} color={INK} />;
-
-const Chain = ({ chain }: { chain: string[] }) => (
-  <View className="items-center">
-    {chain.map((text, index) => {
-      if (index % 2) {
-        return (
-          <View key={index} className="h-8 flex-row items-center gap-2">
-            <Arrow />
-            {!!text && (
-              <Maths size={15} weight={500} color={INK}>
-                {text}
-              </Maths>
-            )}
-          </View>
-        );
-      }
-      const isLast = index === chain.length - 1;
-      const isLong = text.replace(/[{}]/g, "").length > 17;
-      return (
-        <View
-          key={index}
-          className="min-h-[46px] justify-center rounded-[14px] px-[18px] py-1"
-          style={{ backgroundColor: isLast ? INK : WHITE }}
-        >
-          <Maths
-            size={isLong ? 18 : 23}
-            weight={700}
-            color={isLast ? WHITE : INK}
-            align="center"
-          >
-            {text}
-          </Maths>
-        </View>
-      );
-    })}
-  </View>
-);
-
 const Groups = ({ groups }: { groups: [string, string][] }) => {
-  const gap = 10;
-  const width = Math.min(
-    62,
-    (WIDTH + 10 - gap * (groups.length - 1)) / groups.length,
-  );
   const box = (digits: string, color: string, background: string) => (
     <View
-      className="h-[52px] items-center justify-center rounded-[14px]"
-      style={{ width, backgroundColor: background }}
+      className="h-[50px] w-[62px] items-center justify-center rounded-[14px]"
+      style={{ backgroundColor: background }}
     >
-      <Maths size={23} weight={700} color={color}>
+      <MathText size={22} color={color}>
         {digits}
-      </Maths>
+      </MathText>
     </View>
   );
   return (
-    <View className="flex-row justify-center" style={{ gap }}>
+    <View className="flex-row justify-center gap-2.5">
       {groups.map(([from, to], index) => (
         <View key={index} className="items-center gap-1.5">
           {box(from, INK, WHITE)}
-          <Arrow />
+          <ArrowDown size={20} strokeWidth={3} color={INK} />
           {box(to, WHITE, INK)}
         </View>
       ))}
@@ -118,10 +71,52 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
 };
 
 /** Shows the whole trick at a glance, above the steps. */
-export function Lead({ section }: { section: TrickSection }) {
-  const { pieces, chain, groups, picture } = section;
-  if (pieces) return <Pieces pieces={pieces} />;
-  if (chain) return <Chain chain={chain} />;
-  if (groups) return <Groups groups={groups} />;
-  return (picture && PICTURES[picture]) ?? null;
+export function Lead({ section }: { section: LessonSection }) {
+  const { formula, parts, letters, groups, picture, caption, rightToLeft } =
+    section;
+  const smallest = Math.min(...(formula ?? []).map(sizeOf));
+  const drawing = picture && PICTURES[picture];
+  return (
+    <View className="gap-4">
+      {(formula ?? parts) && (
+        <View className="items-center gap-2.5 rounded-[18px] bg-[#fff] px-3 py-4">
+          {formula?.map((line) => (
+            <MathText
+              key={line}
+              size={Math.min(sizeOf(line), Math.max(18, smallest))}
+              color={INK}
+              align="center"
+            >
+              {line}
+            </MathText>
+          ))}
+          {parts && <Parts parts={parts} />}
+          {letters && (
+            <View className="items-center gap-0.5">
+              {letters.map((letter) => (
+                <MathText key={letter} size={15.5} color={INK} align="center">
+                  {letter}
+                </MathText>
+              ))}
+            </View>
+          )}
+        </View>
+      )}
+      {groups && <Groups groups={groups} />}
+      {drawing}
+      {caption && (
+        <MathText size={16} color={INK} align="center">
+          {caption}
+        </MathText>
+      )}
+      {rightToLeft && (
+        <View className="flex-row items-center justify-center gap-2">
+          <ArrowLeft size={20} strokeWidth={2.4} color={INK} />
+          <Text className="text-[15px] text-ink font-medium">
+            Write the answer from right to left
+          </Text>
+        </View>
+      )}
+    </View>
+  );
 }

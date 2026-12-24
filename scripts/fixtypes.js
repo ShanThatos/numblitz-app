@@ -29,6 +29,7 @@ function fixFieldsForInstance(instance) {
     "name",
     "order",
     "id",
+    "lesson",
     "page",
     "title",
     "typing",

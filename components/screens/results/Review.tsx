@@ -33,8 +33,10 @@ const written = ({ format, choices, units }: MathProblem, answer: string) => {
     const index = answer ? "ABCDEFG".indexOf(answer) : -1;
     return choices?.[index] ?? answer;
   }
+  // A box that was left empty.
+  const filled = answer.replace(/\{\}/g, "{\\text{?}}");
   // Units in brackets only say how to write the answer.
-  return units && !units.startsWith("(") ? `${answer} ${units}` : answer;
+  return units && !units.startsWith("(") ? `${filled} ${units}` : filled;
 };
 
 const Line = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -86,7 +88,7 @@ const Mistake = ({
       <View className="flex-row items-center gap-2.5 pb-1">
         <Number number={number} mark={mark} />
         <View className="flex-1">
-          <ProblemText size={(width) => (width > 20 ? 17 : 21)} weight={700}>
+          <ProblemText size={(width) => (width > 11 ? 17 : 21)} weight={700}>
             {problem.question}
           </ProblemText>
         </View>
@@ -116,7 +118,11 @@ const Mistake = ({
           </ProblemText>
         )}
       </Line>
-      {!!hint && <Maths size={16}>{hint}</Maths>}
+      {!!hint && (
+        <Maths prose size={16}>
+          {hint}
+        </Maths>
+      )}
     </View>
   );
 };

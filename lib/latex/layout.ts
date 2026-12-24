@@ -1,0 +1,373 @@
+import GLYPHS from "./glyphs.json";
+import { Kind, TexNode } from "./parse";
+
+/**
+ * Places the characters of a formula the way TeX does, and returns outlines to
+ * draw. Lengths are in em: 1 is the font size. y is the distance above the
+ * baseline.
+ */
+export interface Box {
+  width: number;
+  /** Above the baseline. */
+  height: number;
+  /** Below the baseline. */
+  depth: number;
+  shapes: Shape[];
+}
+
+interface Shape {
+  x: number;
+  y: number;
+  scale: number;
+  /** An outline in thousandths of an em. */
+  path: string;
+  /** The character it draws, and its size. Lines have none. */
+  char?: string;
+  width: number;
+  height: number;
+  /** Part of what the step is about. */
+  marked?: boolean;
+}
+
+type Font = keyof typeof GLYPHS;
+type Glyph = [width: number, height: number, depth: number, path: string];
+
+const glyphOf = (font: Font, char: string) =>
+  (GLYPHS[font] as unknown as Record<string, Glyph | undefined>)[char];
+
+const AXIS = 0.25;
+const RULE = 0.05;
+const EMPTY: Box = { width: 0, height: 0, depth: 0, shapes: [] };
+
+const rectangle = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): Shape => {
+  const [w, h] = [width, height].map((n) => Math.round(n * 1000));
+  return {
+    x,
+    y,
+    scale: 1,
+    width,
+    height,
+    path: `M0 0L${w.toString()} 0L${w.toString()} ${h.toString()}L0 ${h.toString()}Z`,
+  };
+};
+
+const character = (font: Font, char: string): Box => {
+  const glyph = glyphOf(font, char);
+  if (!glyph) return EMPTY;
+  const [width, height, depth] = glyph.map((n) => Number(n) / 1000);
+  return {
+    width,
+    height,
+    depth,
+    shapes: [{ x: 0, y: 0, scale: 1, path: glyph[3], char, width, height }],
+  };
+};
+
+const place = (box: Box, x: number, y: number, scale = 1): Box => ({
+  width: box.width * scale,
+  height: box.height * scale + y,
+  depth: box.depth * scale - y,
+  shapes: box.shapes.map((shape) => ({
+    ...shape,
+    x: shape.x * scale + x,
+    y: shape.y * scale + y,
+    scale: shape.scale * scale,
+    width: shape.width * scale,
+    height: shape.height * scale,
+  })),
+});
+
+const overlay = (width: number, ...boxes: Box[]): Box => ({
+  width,
+  height: Math.max(0, ...boxes.map((box) => box.height)),
+  depth: Math.max(0, ...boxes.map((box) => box.depth)),
+  shapes: boxes.flatMap((box) => box.shapes),
+});
+
+const SIZES = ["main", "size1", "size2", "size3", "size4"] as const;
+
+/** The smallest version of a bracket or root sign that is tall enough. */
+const tallEnough = (char: string, tall: number) => {
+  const boxes = SIZES.map((font) => character(font, char));
+  return boxes.find((box) => box.height + box.depth >= tall) ?? boxes[4];
+};
+
+const THIN = 0.1667;
+const MEDIUM = 0.2222;
+const THICK = 0.2778;
+
+const spaceBetween = (left: Kind, right: Kind, small: boolean) => {
+  if (small) return 0;
+  if (left === "rel" || right === "rel") {
+    return left === right || left === "open" || right === "close" ? 0 : THICK;
+  }
+  if (left === "bin" || right === "bin") return MEDIUM;
+  if (left === "punct") return THIN;
+  if (left === "inner") return right === "close" ? 0 : THIN;
+  if (right === "inner") return left === "open" ? 0 : THIN;
+  return 0;
+};
+
+const kindOf = (node: TexNode): Kind => {
+  switch (node.type) {
+    case "symbol":
+      return node.kind;
+    case "delimited":
+      return "inner";
+    case "script":
+      return kindOf(node.base);
+    case "marked":
+      return node.body.length === 1 ? kindOf(node.body[0]) : "ord";
+    default:
+      return "ord";
+  }
+};
+
+/** The kinds of a row. A sign with nothing before it is not an operation. */
+const kindsOf = (nodes: TexNode[]) => {
+  const kinds: Kind[] = [];
+  for (const node of nodes) {
+    const kind = kindOf(node);
+    const previous = kinds.at(-1);
+    const isSign =
+      kind === "bin" &&
+      (previous === undefined ||
+        ["bin", "rel", "open", "punct"].includes(previous));
+    if (kind === "rel" && previous === "bin") kinds[kinds.length - 1] = "ord";
+    kinds.push(isSign ? "ord" : kind);
+  }
+  return kinds;
+};
+
+const nodeBox = (node: TexNode, small: boolean): Box => {
+  switch (node.type) {
+    case "symbol":
+      return character(node.italic ? "italic" : "main", node.char);
+    case "text": {
+      let width = 0;
+      const boxes = Array.from(node.text, (char) => {
+        const box =
+          char === " " ? { ...EMPTY, width: 0.25 } : character("main", char);
+        const placed = place(box, width, 0);
+        width += box.width;
+        return placed;
+      });
+      return overlay(width, ...boxes);
+    }
+    case "space":
+      return { ...EMPTY, width: node.width };
+    case "group":
+      return rowBox(node.body, small);
+    case "marked": {
+      const box = rowBox(node.body, small);
+      return {
+        ...box,
+        shapes: box.shapes.map((shape) => ({ ...shape, marked: true })),
+      };
+    }
+    case "frac": {
+      // A little larger than in TeX, so that it stays readable on a phone.
+      const scale = node.large ? 1 : 0.8;
+      const gap = node.large ? 0.2 : 0.13;
+      const top = place(rowBox(node.top, !node.large), 0, 0, scale);
+      const bottom = place(rowBox(node.bottom, !node.large), 0, 0, scale);
+      const width = Math.max(top.width, bottom.width) + 0.1;
+      const side = 0.1;
+      return overlay(
+        width + 2 * side,
+        place(
+          top,
+          side + (width - top.width) / 2,
+          AXIS + RULE / 2 + gap + top.depth,
+        ),
+        place(
+          bottom,
+          side + (width - bottom.width) / 2,
+          AXIS - RULE / 2 - gap - Math.max(bottom.height, 0.666 * scale),
+        ),
+        {
+          ...EMPTY,
+          shapes: [rectangle(side, AXIS - RULE / 2, width, RULE)],
+        },
+      );
+    }
+    case "script": {
+      const base = nodeBox(node.base, small);
+      const isSymbol = node.base.type === "symbol";
+      const boxes = [base];
+      let width = base.width;
+      const add = (nodes: TexNode[], y: number) => {
+        const box = place(rowBox(nodes, true), base.width + 0.03, y, 0.7);
+        boxes.push(box);
+        width = Math.max(width, base.width + 0.03 + box.width + 0.05);
+      };
+      if (node.sup) {
+        add(node.sup, isSymbol ? 0.4 : Math.max(0.4, base.height - 0.34));
+      }
+      if (node.sub) add(node.sub, isSymbol ? -0.2 : -base.depth - 0.15);
+      return overlay(width, ...boxes);
+    }
+    case "delimited": {
+      const body = rowBox(node.body, small);
+      const tall = 2 * Math.max(body.height - AXIS, body.depth + AXIS);
+      const [open, close] = [node.open, node.close].map((char) => {
+        const box = tallEnough(char, tall * 0.88);
+        return { box, y: AXIS - (box.height - box.depth) / 2 };
+      });
+      return overlay(
+        open.box.width + body.width + close.box.width,
+        place(open.box, 0, open.y),
+        place(body, open.box.width, 0),
+        place(close.box, open.box.width + body.width, close.y),
+      );
+    }
+    case "sqrt": {
+      const body = rowBox(node.body, small);
+      const height = Math.max(body.height, 0.65) + 0.13;
+      const sign = tallEnough("√", height + Math.max(body.depth, 0.05));
+      return overlay(
+        sign.width + body.width + 0.05,
+        place(sign, 0, height + 0.04 - sign.height),
+        place(body, sign.width, 0),
+        {
+          ...EMPTY,
+          shapes: [
+            rectangle(sign.width - 0.01, height, body.width + 0.05, 0.04),
+          ],
+        },
+      );
+    }
+    case "over": {
+      const body = rowBox(node.body, small);
+      const line = rectangle(0.02, body.height + 0.09, body.width - 0.04, RULE);
+      return {
+        ...body,
+        height: body.height + 0.09 + RULE,
+        shapes: [...body.shapes, line],
+      };
+    }
+    case "under": {
+      const body = rowBox(node.body, small);
+      const y = -body.depth - (body.depth > 0.2 ? 0.17 : 0.1) - RULE;
+      return {
+        ...body,
+        depth: -y,
+        shapes: [...body.shapes, rectangle(0, y, body.width, RULE)],
+      };
+    }
+    case "boxed": {
+      const body = rowBox(node.body, small);
+      const pad = 0.16;
+      const width = body.width + 2 * pad;
+      const [bottom, top] = [-body.depth - pad, body.height + pad];
+      const side = top - bottom;
+      return {
+        width: width + 0.08,
+        height: top,
+        depth: -bottom,
+        shapes: [
+          ...place(body, pad + 0.04, 0).shapes,
+          rectangle(0.04, bottom, width, RULE),
+          rectangle(0.04, top - RULE, width, RULE),
+          rectangle(0.04, bottom, RULE, side),
+          rectangle(0.04 + width - RULE, bottom, RULE, side),
+        ],
+      };
+    }
+    case "cancel": {
+      const body = rowBox(node.body, small);
+      const [w, h] = [body.width + 0.06, body.height + 0.1].map((n) =>
+        Math.round(n * 1000),
+      );
+      return {
+        ...body,
+        shapes: [
+          ...body.shapes,
+          {
+            x: -0.03,
+            y: -0.05,
+            scale: 1,
+            width: body.width,
+            height: body.height,
+            path: `M0 0L40 -30L${(w + 20).toString()} ${(h - 30).toString()}L${(w - 20).toString()} ${h.toString()}Z`,
+            marked: true,
+          },
+        ],
+      };
+    }
+  }
+};
+
+const rowBox = (nodes: TexNode[], small: boolean): Box => {
+  const kinds = kindsOf(nodes);
+  let width = 0;
+  const boxes = nodes.map((node, i) => {
+    if (i && node.type !== "space" && nodes[i - 1].type !== "space") {
+      width += spaceBetween(kinds[i - 1], kinds[i], small);
+    }
+    const box = nodeBox(node, small);
+    const placed = place(box, width, 0);
+    width += box.width;
+    return placed;
+  });
+  return overlay(width, ...boxes);
+};
+
+/**
+ * The formula in one piece, or in several when it is long, so that it can
+ * continue on the next line after a sign.
+ */
+export const layoutTex = (nodes: TexNode[], longest = 7): Box[] => {
+  const whole = rowBox(nodes, false);
+  if (whole.width <= longest) return [whole];
+  const kinds = kindsOf(nodes);
+  const pieces: TexNode[][] = [[]];
+  let depth = 0;
+  nodes.forEach((node, i) => {
+    pieces[pieces.length - 1].push(node);
+    if (kinds[i] === "open") depth++;
+    if (kinds[i] === "close") depth--;
+    const breaks = !depth && ["bin", "rel", "punct"].includes(kinds[i]);
+    if (breaks && i < nodes.length - 1) pieces.push([]);
+  });
+  return pieces.map((piece, i) => {
+    const isLast = i === pieces.length - 1;
+    const body: TexNode[] = [...piece];
+    const sign = piece.at(-1);
+    // The space that TeX puts around the sign.
+    const space = (node?: TexNode): TexNode => ({
+      type: "space",
+      width:
+        node && kindOf(node) === "rel"
+          ? THICK
+          : node && kindOf(node) === "punct"
+            ? THIN
+            : MEDIUM,
+    });
+    if (isLast || !sign) return rowBox(body, false);
+    if (kindOf(sign) !== "punct" && body.length > 1) {
+      body.splice(-1, 0, space(sign));
+    }
+    return rowBox([...body, space(sign)], false);
+  });
+};
+
+/** One outline for all shapes, `top` em above the baseline being y = 0. */
+export const toPath = (shapes: Shape[], top: number) =>
+  shapes
+    .map(({ path, x, y, scale }) => {
+      let isY = false;
+      return path.replace(/-?\d+/g, (number) => {
+        const value = isY
+          ? (top - y) * 1000 - Number(number) * scale
+          : x * 1000 + Number(number) * scale;
+        isY = !isY;
+        return Math.round(value).toString();
+      });
+    })
+    .join("");

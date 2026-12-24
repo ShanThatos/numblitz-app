@@ -53,6 +53,7 @@ const Picture = ({
       width={width}
       height={height}
       viewBox={`0 0 ${width.toString()} ${height.toString()}`}
+      style={{ maxWidth: "100%" }}
     >
       {children}
     </Svg>
@@ -136,21 +137,21 @@ const NeighborSums = () => {
   const size = 54;
   const gap = 10;
   const step = size + gap;
-  const width = 5 * size + 4 * gap;
-  const offset = (width - 4 * size - 3 * gap) / 2;
+  const width = 4 * size + 3 * gap;
+  const offset = (width - 3 * size - 2 * gap) / 2;
   return (
     <View className="items-center gap-1.5">
       <View className="flex-row" style={{ gap }}>
-        {[8, 4, 2, 5].map((digit, i) => (
+        {[4, 3, 2].map((digit, i) => (
           <Square key={i} size={size}>
             {digit}
           </Square>
         ))}
       </View>
       <Svg width={width} height={24} aria-hidden>
-        {[0, 1, 2, 3, 4].flatMap((to) =>
+        {[0, 1, 2, 3].flatMap((to) =>
           [to - 1, to]
-            .filter((from) => from >= 0 && from < 4)
+            .filter((from) => from >= 0 && from < 3)
             .map((from) => (
               <Path
                 key={`${from.toString()}-${to.toString()}`}
@@ -164,11 +165,10 @@ const NeighborSums = () => {
       </Svg>
       <View className="flex-row" style={{ gap }}>
         {[
-          [9, "8+1"],
-          [2, "8+4=12"],
-          [6, "4+2"],
-          [7, "2+5"],
-          [5, "5"],
+          [4, "4"],
+          [7, "4 + 3"],
+          [5, "3 + 2"],
+          [2, "2"],
         ].map(([digit, sum], i) => (
           <View
             key={i}
@@ -217,7 +217,11 @@ const Columns = ({
             (carry) =>
               !!carry && (
                 <View className="h-7 min-w-[44px] items-center justify-center rounded-lg bg-coral px-1">
-                  <Maths size={18} weight={700} color={INK}>
+                  <Maths
+                    size={carry.length > 1 ? 15 : 18}
+                    weight={700}
+                    color={INK}
+                  >
                     {carry}
                   </Maths>
                 </View>
@@ -254,10 +258,10 @@ const Columns = ({
   );
 };
 
-/** The dots of the 4th polygonal number, layer by layer from one corner. */
-const polygonDots = (sides: number) => {
+/** The dots of a polygonal number, layer by layer from one corner. */
+const polygonDots = (sides: number, layers: number) => {
   const dots = [{ x: 0, y: 0, layer: 1 }];
-  for (let layer = 2; layer <= 4; layer++) {
+  for (let layer = 2; layer <= layers; layer++) {
     const length = layer - 1;
     const corners = [{ x: 0, y: 0 }];
     let angle = Math.PI * 1.5 + (Math.PI * (sides - 2)) / sides / 2;
@@ -590,26 +594,31 @@ export const PICTURES: Record<string, ReactNode> = {
   ),
   poly: (
     <Picture
-      width={344}
-      height={150}
-      label="The 4th triangle, square and pentagon have 10, 16 and 22 dots"
+      width={320}
+      height={158}
+      label="The first four pentagonal numbers are 1, 5, 12 and 22"
     >
       {[
-        { sides: 3, x: 52, count: 10 },
-        { sides: 4, x: 165, count: 16 },
-        { sides: 5, x: 286, count: 22 },
-      ].flatMap(({ sides, x, count }) => [
-        ...polygonDots(sides).map((dot, i) => (
+        { x: 18, count: 1, place: "1st" },
+        { x: 72, count: 5, place: "2nd" },
+        { x: 151, count: 12, place: "3rd" },
+        { x: 260, count: 22, place: "4th" },
+      ].flatMap(({ x, count, place }, index) => [
+        ...polygonDots(5, index + 1).map((dot, i) => (
           <Circle
-            key={`${sides.toString()}-${i.toString()}`}
-            cx={x + dot.x * 21}
-            cy={112 + dot.y * 21}
-            r={6.5}
-            fill={LAYERS[dot.layer - 1]}
+            key={`${place}-${i.toString()}`}
+            cx={x + dot.x * 18}
+            cy={104 + dot.y * 18}
+            r={5.8}
+            // White dots are the ones that are new.
+            fill={dot.layer === index + 1 ? WHITE : INK}
           />
         )),
-        <Label key={sides} x={x} y={142} size={18}>
+        <Label key={`${place}c`} x={x} y={134} size={18}>
           {count}
+        </Label>,
+        <Label key={place} x={x} y={153} size={13}>
+          {place}
         </Label>,
       ])}
     </Picture>

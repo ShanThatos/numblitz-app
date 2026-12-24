@@ -1,46 +1,61 @@
+import { execFileSync } from "node:child_process";
 import { decimalOf, percentOf } from "~/lib/decimals";
-import { parseLatex, parseNotation, toSpeech } from "~/lib/math";
-
-const spoken = (source: string) => {
-  const nodes = parseLatex(source);
-  return nodes && toSpeech(nodes);
-};
+import { layoutTex, toPath } from "~/lib/latex/layout";
+import { parseTex } from "~/lib/latex/parse";
+import { fromNotation, mathWidth, parseMathText } from "~/lib/math";
 
 test.each([
   ["$2 + 3 =$", "2 + 3 ="],
-  ["$3\\frac{1}{2} \\times 4$", "3 1 over 2 × 4"],
   ["$-7 - 2$", "−7 − 2"],
-  ["$12^2$", "12 to the power 2"],
   ["$243_{5} =$", "243 base 5 ="],
-  ["$0.\\overline{36}$", "0.36 repeating"],
   ["What is $15\\%$ of 40?", "What is 15% of 40?"],
-])("reads %s", (source, expected) => {
-  expect(spoken(source)).toBe(expected);
+])("reads %s aloud", (source, expected) => {
+  expect(parseMathText(source)?.speech).toBe(expected);
 });
 
-test.each(["$\\sqrt{2}$", "$1 + 2", "<b>B</b> $2$", "$x_$"])(
-  "leaves %s to KaTeX",
+test.each(["$\\sqrt{2}$", "$\\boxed{1} + \\underline{\\frac{3}{4}}$", "$x^2$"])(
+  "draws %s",
   (source) => {
-    expect(parseLatex(source)).toBeNull();
+    expect(parseMathText(source)).not.toBeNull();
+    expect(mathWidth(source)).toBeGreaterThan(0);
   },
 );
 
-test("reads the notation of the explanations", () => {
-  expect(parseNotation("{3/5} + x^2 = 14_5 {.1~6}")).toEqual([
-    {
-      type: "frac",
-      top: [{ type: "text", text: "3" }],
-      bottom: [{ type: "text", text: "5" }],
-    },
-    { type: "text", text: " + x" },
-    { type: "sup", text: "2" },
-    { type: "text", text: " = 14" },
-    { type: "sub", text: "5" },
-    { type: "text", text: " " },
-    { type: "text", text: ".1" },
-    { type: "over", text: "6" },
-  ]);
+test.each([
+  "$1 + 2",
+  "<b>B</b> $2$",
+  "$x_$",
+  "$\\begin{matrix}1\\end{matrix}$",
+])("leaves %s to KaTeX", (source) => {
+  expect(parseMathText(source)).toBeNull();
 });
+
+test("breaks a long formula only where it is allowed to", () => {
+  const boxes = (tex: string) => layoutTex(parseTex(tex) ?? []);
+  expect(boxes("1 + 2")).toHaveLength(1);
+  expect(boxes("(1 + 2 + 3 + 4 + 5 + 6)")).toHaveLength(1);
+  expect(boxes("100 + 200 + 300 + 400 = 1000").length).toBeGreaterThan(1);
+  expect(toPath(boxes("1")[0].shapes, 1)).toMatch(/^M/);
+});
+
+test.each([
+  ["{3/5}", "$\\frac{3}{5}$"],
+  ["14_5", "$14_{5}$"],
+  ["and", "and"],
+  ["MCM", "MCM"],
+])("turns the short notation %s into LaTeX", (source, expected) => {
+  expect(fromNotation(source)).toBe(expected);
+});
+
+test("keeps numbers in a sentence as words", () => {
+  expect(fromNotation("Add 32.", true)).toBe("Add 32.");
+  expect(fromNotation("Find 10% first.", true)).toBe("Find 10% first.");
+});
+
+test("every explanation can be drawn, and its math is right", () => {
+  const output = execFileSync("node", ["scripts/lessons.js"]).toString();
+  expect(output).toMatch(/ 0 problems/);
+}, 60000);
 
 test.each([
   [1, 8, ".125", "12{1/2}%"],

@@ -1,0 +1,206 @@
+# sum_1_to_n
+> Add all numbers from 1 up to any number.
+= 1 + 2 + 3 + … + n = {n × (n + 1)/2}
+picture stairs
+? 1 + 2 + 3 + … + 50 ==> 1275
+given $n = 50$
+check total(range(1,50))
+1. Put the last number in the formula.
+- {50 × 51/2}
+2. Take half of the even number.
+- 50 ÷ 2 = 25
+3. Multiply.
+- 25 × 51 = 1275
++ $n$ is odd, so $n + 1$ is even : 1 + 2 + 3 + … + 19 ==> 190
+given $n = 19$
+check total(range(1,19))
+- {19 × 20/2}
+- 20 ÷ 2 = 10
+- 19 × 10 = 190
++ Use another trick to multiply : 1 + 2 + 3 + … + 22 ==> 253
+given $n = 22$
+check total(range(1,22))
+- {22 × 23/2}
+- 22 ÷ 2 = 11
+- 11 × 23 = 253
+
+# sum_odds_1_to_n
+> Add the odd numbers from 1 up to any odd number.
+= $1 + 3 + 5 + \dots + n = \left(\frac{n + 1}{2}\right)^2$
+picture odds
+? 1 + 3 + 5 + … + 51 ==> 676
+given $n = 51$
+check total(range(1,51,2))
+1. Add 1 to the last number, and take half.
+- {51 + 1/2} = 26
+2. Square it.
+- 26^2 = 676
++ A small sum : 1 + 3 + 5 + … + 17 ==> 81
+given $n = 17$
+check total(range(1,17,2))
+- {17 + 1/2} = 9
+- 9^2 = 81
++ Use a squaring trick : 1 + 3 + 5 + … + 89 ==> 2025
+given $n = 89$
+check total(range(1,89,2))
+- {89 + 1/2} = 45
+- 45^2 = 2025
+
+# sum_evens_2_to_n
+> Add the even numbers from 2 up to any even number.
+= $2 + 4 + 6 + \dots + n = \frac{n}{2} \times \left(\frac{n}{2} + 1\right)$
+picture evens
+? 2 + 4 + 6 + … + 44 ==> 506
+given $n = 44$
+check total(range(2,44,2))
+1. Take half of the last number.
+- 44 ÷ 2 = 22
+2. Multiply by the number after it.
+- 22 × 23 = 506
++ A small sum : 2 + 4 + 6 + … + 18 ==> 90
+given $n = 18$
+check total(range(2,18,2))
+- 18 ÷ 2 = 9
+- 9 × 10 = 90
++ Three digits : 2 + 4 + 6 + … + 178 ==> 8010
+given $n = 178$
+check total(range(2,178,2))
+- 178 ÷ 2 = 89
+- 89 × 90 = 8010
+tip Know the square? Add the number once more: 22 × 23 = 22^2 + 22 = 484 + 22 = 506
+why It is double the Sum of 1 to n: 2 + 4 + 6 = 2 × (1 + 2 + 3)
+
+# sum_arithmetic_sequence
+> Add numbers that go up by the same step each time.
+= $\frac{(\text{first} + \text{last}) \times \text{terms}}{2}$
+= $\text{terms} = \frac{\text{last} - \text{first}}{\text{step}} + 1$
+picture pairs : Pairs from the two ends always have the same sum
+? 8 + 14 + 20 + … + 32 ==> 100
+check total(range(8,32,6))
+1. Find the step, then count the terms.
+- 14 − 8 = 6 ; {32 − 8/6} + 1 = 5
+2. Add the first and the last term.
+- 8 + 32 = 40
+3. Multiply by the number of terms, and take half.
+- {40 × 5/2} = 100
++ An odd sum: halve the terms : 5 + 15 + 25 + … + 55 ==> 180
+check total(range(5,55,10))
+- 15 − 5 = 10 ; {55 − 5/10} + 1 = 6
+- 5 + 55 = 60
+- {60 × 6/2} = 180
++ An odd number of terms : 3 + 9 + 15 + … + 39 ==> 147
+check total(range(3,39,6))
+- 9 − 3 = 6 ; {39 − 3/6} + 1 = 7
+- 3 + 39 = 42
+- {42 × 7/2} = 147
+
+# sum_squares_cubes_1_to_n
+> Add the squares, or the cubes, of the numbers from 1 up.
+## Squares
+= $1^2 + 2^2 + 3^2 + \dots + n^2$
+= $\frac{n(n + 1)(2n + 1)}{6}$
+? 1^2 + 2^2 + 3^2 + … + 9^2 ==> 285
+given $n = 9$
+check total(range(1,9).map(n=>n*n))
+1. Put $n$ in the formula.
+- {9 × 10 × 19/6}
+2. Cancel the 6 before you multiply.
+- 9 ÷ 3 = 3 ; 10 ÷ 2 = 5
+3. Multiply what is left.
+- 3 × 5 × 19 = 285
++ One number cancels the whole 6 : 1^2 + 2^2 + 3^2 + … + 11^2 ==> 506
+given $n = 11$
+check total(range(1,11).map(n=>n*n))
+- {11 × 12 × 23/6}
+- 12 ÷ 6 = 2
+- 11 × 2 × 23 = 506
++ The last number cancels the 3 : 1^2 + 2^2 + 3^2 + … + 10^2 ==> 385
+given $n = 10$
+check total(range(1,10).map(n=>n*n))
+- {10 × 11 × 21/6}
+- 10 ÷ 2 = 5 ; 21 ÷ 3 = 7
+- 5 × 11 × 7 = 385
+## Cubes
+= $1^3 + 2^3 + 3^3 + \dots + n^3$
+= $\left(\frac{n(n + 1)}{2}\right)^2$
+picture cubes
+? 1^3 + 2^3 + 3^3 + … + 20^3 ==> 44100
+given $n = 20$
+check total(range(1,20).map(n=>n**3))
+1. Find the sum of 1 to $n$.
+- {20 × 21/2} = 210
+2. Square it.
+- 210^2 = 44100
++ A small sum : 1^3 + 2^3 + 3^3 + … + 5^3 ==> 225
+given $n = 5$
+check total(range(1,5).map(n=>n**3))
+- {5 × 6/2} = 15
+- 15^2 = 225
++ Use a squaring trick : 1^3 + 2^3 + 3^3 + … + 10^3 ==> 3025
+given $n = 10$
+check total(range(1,10).map(n=>n**3))
+- {10 × 11/2} = 55
+- 55^2 = 3025
+tip It is the Sum of 1 to n trick, squared.
+
+# arithmetic_sequence_nth_term
+> Jump straight to any term of a sequence that goes up by the same step.
+= $\text{first} + \text{step} \times (n - 1)$
+@ $n$ = which term you want
+picture jumps : The 8th term is 7 steps after the first
+? 8th term of 3, 13, 23, … ==> 73
+given first = 3, $n = 8$
+check 3+10*7
+1. Find the step from one term to the next.
+- 13 − 3 = 10
+2. Take 1 less than $n$. That is how many steps you need.
+- 8 − 1 = 7
+3. Multiply, and add the first term.
+- 7 × 10 = 70 ; 3 + 70 = 73
++ A 2-digit $n$ : 12th term of 13, 22, 31, … ==> 112
+given first = 13, $n = 12$
+check 13+9*11
+- 22 − 13 = 9
+- 12 − 1 = 11
+- 11 × 9 = 99 ; 13 + 99 = 112
++ The sequence goes down : 9th term of 50, 46, 42, … ==> 18
+given first = 50, $n = 9$
+check 50-4*8
+- 46 − 50 = −4
+- 9 − 1 = 8
+- 8 × (−4) = −32 ; 50 − 32 = 18
+
+# polygonal_numbers
+> How many dots make a polygon pattern? Triangular, square, pentagonal and other numbers all use one formula.
+= {n(n − 1)/2} × (s − 2) + n
+@ $n$ = which number in the pattern
+@ $s$ = how many sides the polygon has
+picture poly : Pentagonal numbers: the 4th has 4 dots on each side, and 22 in all.
+? 6th pentagonal number ==> 51
+given $n = 6$, and a pentagon has $s = 5$ sides
+check polygonal(5,6)
+1. Multiply $n$ by the number before it, and take half.
+- {6 × 5/2} = 15
+2. Multiply by 2 less than the number of sides, $s - 2$.
+- 5 − 2 = 3 ; 15 × 3 = 45
+3. Add $n$.
+- 45 + 6 = 51
+table Sides to know : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8
++ Triangular: step 2 changes nothing : 9th triangular number ==> 45
+given $n = 9$, $s = 3$
+check polygonal(3,9)
+- {9 × 8/2} = 36
+- 3 − 2 = 1 ; 36 × 1 = 36
+- 36 + 9 = 45
++ More sides : 7th hexagonal number ==> 91
+given $n = 7$, $s = 6$
+check polygonal(6,7)
+- {7 × 6/2} = 21
+- 6 − 2 = 4 ; 21 × 4 = 84
+- 84 + 7 = 91
++ Bigger numbers : 12th octagonal number ==> 408
+given $n = 12$, $s = 8$
+check polygonal(8,12)
+- {12 × 11/2} = 66
+- 8 − 2 = 6 ; 66 × 6 = 396
+- 396 + 12 = 408

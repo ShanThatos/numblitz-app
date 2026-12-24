@@ -264,8 +264,8 @@ export default function QuizView({
       contentContainerStyle={{ gap: 20 * scale }}
     >
       <ProblemText
-        size={(digits) =>
-          clamp(questionWidth / (digits * 0.68), 28 * scale, 62 * scale)
+        size={(width) =>
+          clamp(questionWidth / (width * 1.1), 26 * scale, 60 * scale)
         }
         weight={700}
         color={INK}
