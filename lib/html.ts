@@ -1,4 +1,5 @@
 import { MathProblem } from "~/api/types";
+import { isCorrectAnswer } from "~/lib/answers";
 
 /* eslint-disable */
 export const buildModelExplanationHtmlPage = (explanation: string) => {
@@ -205,7 +206,7 @@ export const buildQuestionsAnswersHtmlPage = (
             <div class="problem-label problem-${
               index >= answers.length
                 ? "skipped"
-                : answers[index] === problem.answer
+                : isCorrectAnswer(answers[index], problem.answer)
                   ? "correct"
                   : "incorrect"
             }">${index + 1}</div>
@@ -231,7 +232,8 @@ export const buildQuestionsAnswersHtmlPage = (
             <div class="problem-answer">
               <div>${problem.answer} ${problem.units}</div>
               ${
-                index < answers.length && answers[index] !== problem.answer
+                index < answers.length &&
+                !isCorrectAnswer(answers[index], problem.answer)
                   ? `<div style="color: red;">${
                       ["", "$$", "$\\frac{}{}$"].includes(answers[index])
                         ? "No answer"

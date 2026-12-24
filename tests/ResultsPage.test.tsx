@@ -1,9 +1,4 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { useUser } from "~/components/contexts/session";
 import ResultsPage from "~/components/screens/quiz/ResultsPage";
 import { Tables } from "~/lib/database.types";
@@ -47,16 +42,17 @@ const model = {
 } as Tables<"mathgen_models_view">;
 const problems = [1, 2, 3, 4].map(() => makeProblem());
 
-const renderResults = (answers: string[], time = { seconds: 90 }) =>
-  render(
-    <ResultsPage
-      model={model}
-      problems={problems}
-      answers={answers}
-      time={Duration.fromObject(time)}
-      onRetry={jest.fn()}
-    />,
-  );
+const resultsPage = (answers: string[], time = { seconds: 90 }) => (
+  <ResultsPage
+    model={model}
+    problems={problems}
+    answers={answers}
+    time={Duration.fromObject(time)}
+    onRetry={jest.fn()}
+  />
+);
+const renderResults = (answers: string[], time?: { seconds: number }) =>
+  render(resultsPage(answers, time));
 
 const mockInsert = (save: () => Promise<unknown>) => {
   const insert = jest.fn(() => ({ throwOnError: save }));
@@ -78,15 +74,23 @@ test("shows a zero average when time ran out before any answer", async () => {
   screen.getByText("0.0s");
 });
 
-test("saves the result for a signed-in user, only once", async () => {
-  jest.mocked(useUser).mockReturnValue({ id: "user-1" } as never);
+const signIn = () =>
+  jest.mocked(useUser).mockImplementation(() => ({ id: "user-1" }) as never);
+
+test("counts an equivalent answer as correct", async () => {
+  await renderResults(["$05$", "$5.0$", "$6$"]);
+  screen.getByText("2/4");
+});
+
+test("saves the result by itself for a signed-in user, only once", async () => {
+  signIn();
   const insert = mockInsert(() => Promise.resolve());
   const answers = ["$5$", "$5$", "$5$", "$6$"];
-  await renderResults(answers);
+  const view = await renderResults(answers);
 
-  await fireEvent.press(screen.getByText("Save"));
-  await screen.findByText("Your quiz results have been saved.");
-  await fireEvent.press(screen.getByText("Save"));
+  await screen.findByText("Saved");
+  await fireEvent.press(screen.getByText("Saved"));
+  await view.rerender(resultsPage([...answers]));
 
   expect(mockFrom).toHaveBeenCalledWith("scores");
   expect(insert).toHaveBeenCalledTimes(1);
@@ -98,20 +102,43 @@ test("saves the result for a signed-in user, only once", async () => {
   });
 });
 
+test("saves once the session has loaded", async () => {
+  jest.mocked(useUser).mockReturnValue(undefined);
+  const insert = mockInsert(() => Promise.resolve());
+  const view = await renderResults(["$5$"]);
+  expect(insert).not.toHaveBeenCalled();
+  signIn();
+  await view.rerender(resultsPage(["$5$"]));
+  await screen.findByText("Saved");
+  expect(insert).toHaveBeenCalledTimes(1);
+});
+
+test.each([[[]], [["$$", "$\\frac{}{}$", ""]]])(
+  "leaves saving an unanswered quiz to the user: %j",
+  async (answers) => {
+    signIn();
+    const insert = mockInsert(() => Promise.resolve());
+    await renderResults(answers);
+    expect(insert).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByText("Save"));
+    await screen.findByText("Saved");
+    expect(insert).toHaveBeenCalledTimes(1);
+  },
+);
+
 test("lets the user try again when saving fails", async () => {
-  jest.mocked(useUser).mockReturnValue({ id: "user-1" } as never);
+  signIn();
   const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
   const insert = mockInsert(() => Promise.reject(new Error("offline")));
   await renderResults(["$5$"]);
 
-  await fireEvent.press(screen.getByText("Save"));
-  await waitFor(() => {
-    expect(logged).toHaveBeenCalled();
-  });
-  await fireEvent.press(screen.getByText("Save"));
-  await waitFor(() => {
-    expect(insert).toHaveBeenCalledTimes(2);
-  });
+  await screen.findByText(/could not be saved/);
+  expect(insert).toHaveBeenCalledTimes(1);
+  insert.mockReturnValue({ throwOnError: () => Promise.resolve() });
+  await fireEvent.press(screen.getByText("Try again"));
+  await screen.findByText("Saved");
+  expect(insert).toHaveBeenCalledTimes(2);
+  expect(screen.queryByText(/could not be saved/)).toBeNull();
   logged.mockRestore();
 });
 

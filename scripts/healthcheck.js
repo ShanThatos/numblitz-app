@@ -160,7 +160,7 @@ const checkPage = (context, name, url, run) =>
     }
   });
 
-const typeAnswer = async (page, { format, answer }) => {
+const typeAnswer = async (page, { format, answer }, isPhone) => {
   if (format === "multiplechoice") {
     // The label is an iframe that ignores the mouse, so click where it is. Boxes
     // move while they load, so repeat until the choice is highlighted.
@@ -173,7 +173,9 @@ const typeAnswer = async (page, { format, answer }) => {
     for (let tries = 0; !(await selected.count()); tries++) {
       expect(tries < 10, `choice ${answer} cannot be selected`);
       const box = await label.boundingBox();
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      const middle = [box.x + box.width / 2, box.y + box.height / 2];
+      if (isPhone) await page.touchscreen.tap(...middle);
+      else await page.mouse.click(...middle);
       await page.waitForTimeout(200);
     }
     return;
@@ -184,18 +186,24 @@ const typeAnswer = async (page, { format, answer }) => {
     .replace(/\\frac\{(.+)\}\{(.+)\}/, " $1 $2")
     .trim()
     .split(" ");
-  if (text.startsWith("-")) await page.keyboard.press("-");
+  // On a phone, tap the keys on the screen, and the box to type in.
+  const press = (key, label = key) =>
+    isPhone
+      ? page.getByText(label, { exact: true }).last().tap()
+      : page.keyboard.press(key);
+  if (text.startsWith("-")) await press("-", "+/−");
   for (const [index, part] of parts.entries()) {
-    if (index) await page.keyboard.press("Tab");
-    for (const key of part) await page.keyboard.press(key);
+    if (index && isPhone) await page.getByTestId("answer-box").nth(index).tap();
+    else if (index) await page.keyboard.press("Tab");
+    for (const key of part) await press(key);
   }
 };
 
 // Takes a whole quiz, answers everything correctly and expects 100%.
-const takeQuiz = (context, trick) =>
+const takeQuiz = (context, trick, isPhone = false) =>
   checkPage(
     context,
-    `quiz ${trick.name}`,
+    `${isPhone ? "phone quiz" : "quiz"} ${trick.name}`,
     `/practice/${trick.category_name}/${trick.name}`,
     async (page) => {
       await page
@@ -234,11 +242,13 @@ const takeQuiz = (context, trick) =>
           !(await question.locator(".katex-error").count()),
           `question ${index + 1} does not display`,
         );
-        await typeAnswer(page, problem);
+        await typeAnswer(page, problem, isPhone);
         // Enter must submit even right after a click on a choice.
-        if (problem.format === "multiplechoice") {
+        const submit = page.getByText("Submit", { exact: true });
+        if (isPhone) await submit.tap();
+        else if (problem.format === "multiplechoice") {
           await page.keyboard.press("Enter");
-        } else await page.getByText("Submit", { exact: true }).click();
+        } else await submit.click();
       }
       await page.getByText("Quiz Results").waitFor();
       await page.getByText("100%", { exact: true }).waitFor();
@@ -340,6 +350,7 @@ const main = async () => {
     return `version ${results[0].version}`;
   });
 
+  let cdnBlocked = false;
   await check("maths display files (CDN)", async () => {
     try {
       const response = await context.request.get(
@@ -348,7 +359,8 @@ const main = async () => {
       );
       expectOk(response);
     } catch (error) {
-      if (isBlocked(error)) await serveFromNpm(context);
+      cdnBlocked = isBlocked(error);
+      if (cdnBlocked) await serveFromNpm(context);
       throw error;
     }
   });
@@ -371,6 +383,18 @@ const main = async () => {
     tricks.filter(isChoice),
   ]) {
     if (list.length) await takeQuiz(context, list[day % list.length]);
+  }
+
+  // A small Android phone, with the browser's own bars taken off its height.
+  const phone = await browser.newContext({
+    viewport: { width: 360, height: 560 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  if (cdnBlocked) await serveFromNpm(phone);
+  const withProblems = tricks.filter((trick) => samples[trick.name]);
+  if (withProblems.length) {
+    await takeQuiz(phone, withProblems[day % withProblems.length], true);
   }
 
   await browser.close();
