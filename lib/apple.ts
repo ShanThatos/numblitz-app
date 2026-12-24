@@ -46,11 +46,11 @@ export const disconnectApple = async (): Promise<
 > => {
   try {
     const { authorizationCode } = await AppleAuthentication.signInAsync();
-    const { error } = await supabase.functions.invoke("disconnect-apple", {
+    const answer = await supabase.functions.invoke<object>("disconnect-apple", {
       body: { code: authorizationCode },
       timeout: 20_000,
     });
-    if (error) throw error;
+    if (answer.error) throw answer.error;
     return "disconnected";
   } catch (error) {
     if (isCanceled(error)) return "canceled";

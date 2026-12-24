@@ -78,13 +78,17 @@ const SignIn = () => (
 
 const Person = () => {
   const { data: profile } = useProfile();
-  const { full_name: name, avatar_url: picture } = profile?.data ?? {};
+  const picture = profile?.data.avatar_url;
+  // Apple gives no name to someone who connected before, and older versions of
+  // the app saved that as a blank one.
+  const name = profile?.data.full_name?.trim() ?? "";
+  const hasName = name.length > 0;
   return (
     <View className="flex-row items-center gap-3.5">
       <View className="h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-coral">
-        {name ? (
+        {hasName ? (
           <Text className="text-2xl text-ink font-bold">
-            {name.trim().charAt(0).toUpperCase()}
+            {name.charAt(0).toUpperCase()}
           </Text>
         ) : (
           profile && <User size={32} color="#121014" />
@@ -97,7 +101,7 @@ const Person = () => {
         )}
       </View>
       <Text className="flex-1 text-2xl leading-8 font-bold">
-        {name ? name : profile && "You're signed in"}
+        {hasName ? name : profile && "You're signed in"}
       </Text>
     </View>
   );
