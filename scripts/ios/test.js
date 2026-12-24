@@ -213,6 +213,7 @@ const main = async () => {
     await phone.scroll();
     phone.shot("trick page scrolled");
     await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
     await phone.tap("Back");
     await phone.tap(/^Fractions and percents, 0 of/);
     await phone.tapWhenStill("Fractions, Decimals & Percents");

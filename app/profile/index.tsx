@@ -104,11 +104,11 @@ export default function ProfileScreen() {
   const { session, loading } = useSession();
 
   return (
-    <ScrollView className="flex-1 bg-page">
+    <ScrollView className="flex-1 bg-page" style={{ marginTop: insets.top }}>
       <View
         className="mx-auto w-full max-w-[640px] gap-7 px-4"
         style={{
-          paddingTop: insets.top + 8,
+          paddingTop: 8,
           paddingBottom: insets.bottom + 28,
         }}
       >

@@ -12,7 +12,6 @@ import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
 import Head from "expo-router/head";
-import { StatusBar } from "expo-status-bar";
 import { AppState, Platform } from "react-native";
 
 export {
@@ -42,7 +41,6 @@ function Screens() {
   if (!isReady) return null;
   return (
     <>
-      <StatusBar style="auto" />
       <Stack
         screenOptions={{
           headerShown: false,

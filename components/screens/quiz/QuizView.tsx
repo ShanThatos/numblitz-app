@@ -328,14 +328,14 @@ export default function QuizView({
         className="flex-row items-center justify-between px-2"
         style={{ paddingVertical: sideways ? 0 : 6 }}
       >
-        <View className="w-20">
+        <View className="w-24">
           <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
         </View>
         <Text className="text-[17px] text-ink font-semibold">
           {hasKeyboard && `${title}, `}
           {index + 1} of {problems.length}
         </Text>
-        <View className="w-20 items-end pr-2.5">
+        <View className="w-24 items-end pr-2.5">
           {endsAt === undefined ? (
             <Text className="text-[15px] text-ink font-medium">No clock</Text>
           ) : (

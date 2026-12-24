@@ -26,7 +26,6 @@ export function SplitPage({
     <RefreshControl
       refreshing={false}
       onRefresh={onRefresh}
-      progressViewOffset={insets.top}
       tintColor="#121014"
     />
   );
@@ -56,8 +55,10 @@ export function SplitPage({
 
   return (
     <View className="flex-1 bg-page">
+      {/* Keeps the page from sliding under the phone's clock. */}
+      <View className="bg-coral" style={{ height: insets.top }} />
       <ScrollView className="flex-1" refreshControl={refreshControl}>
-        <View className="bg-coral" style={{ paddingTop: insets.top }}>
+        <View className="bg-coral">
           {/* Pulling the page down shows more coral, not a gap. */}
           <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />
           <View className="mx-auto w-full max-w-[640px] px-4 pb-5 pt-2">

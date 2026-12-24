@@ -181,6 +181,8 @@ export default function SearchScreen() {
     <KeyboardAvoidingView
       className="flex-1 bg-page"
       behavior="padding"
+      // The keyboard covers the space that is kept free at the bottom.
+      keyboardVerticalOffset={Math.min(0, 8 - insets.bottom)}
       enabled={Platform.OS === "ios"}
     >
       <View

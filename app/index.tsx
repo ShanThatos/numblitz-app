@@ -189,11 +189,11 @@ export default function HomeScreen() {
   return (
     <ScrollView
       className="flex-1 bg-page"
+      style={{ marginTop: insets.top }}
       contentContainerClassName="min-h-full"
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
-          progressViewOffset={insets.top}
           onRefresh={() => {
             setRefreshing(true);
             void refresh().finally(() => {
@@ -206,7 +206,7 @@ export default function HomeScreen() {
       <View
         className="mx-auto w-full max-w-[640px] flex-1 px-4"
         style={{
-          paddingTop: insets.top + 8,
+          paddingTop: 8,
           paddingBottom: insets.bottom + 20,
         }}
       >

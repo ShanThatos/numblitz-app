@@ -33,7 +33,8 @@ const written = ({ format, choices, units }: MathProblem, answer: string) => {
     const index = answer ? "ABCDEFG".indexOf(answer) : -1;
     return choices?.[index] ?? answer;
   }
-  return units ? `${answer} ${units}` : answer;
+  // Units in brackets only say how to write the answer.
+  return units && !units.startsWith("(") ? `${answer} ${units}` : answer;
 };
 
 const Line = ({ label, children }: { label: string; children: ReactNode }) => (
