@@ -43,15 +43,13 @@ flowchart LR
     app["iOS app and website<br>(this repo)"]
     db[("Supabase<br>tricks, scores, sign-in")]
     gen["Problem generator<br>Supabase Edge Function"]
-    pi["Backup generator<br>Raspberry Pi"]
 
     app -->|"tricks, scores, generator address"| db
     app -->|"20 new problems"| gen
-    app -.->|"if the main one is down"| pi
 ```
 
 - **Tricks are data.** Each trick is a set of database rows holding its explanation and a short program, in a small language made for NumBlitz, that describes its problems. A new trick needs no app release.
-- **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The production generator is a private TypeScript function. The original Python engine is public in [numblitz-server](https://github.com/ShanThatos/numblitz-server) and still runs as the backup.
+- **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The production generator is a private TypeScript function. The original Python engine is public in [numblitz-server](https://github.com/ShanThatos/numblitz-server).
 - **The app looks up the generator's address** when it runs, so problems can move to another server without an update from the App Store.
 - **Math is drawn by the app itself**, from the generator's LaTeX, so it is instant and looks the same on iOS and the website. KaTeX in a web view is there for formulas the app can't draw.
 - **Search rules are data too.** Each trick has a private rule that says which problems it works on. The server reads what was typed and applies the rules.
@@ -101,7 +99,7 @@ npm test
 ## Related projects
 
 - [numblitz-server](https://github.com/ShanThatos/numblitz-server): the original problem engine and its trick language
-- [PiCtrl](https://github.com/ShanThatos/pictrl): deploys the backup server to a Raspberry Pi
+- [PiCtrl](https://github.com/ShanThatos/pictrl): ran the original server on a Raspberry Pi
 
 ## Credits
 
