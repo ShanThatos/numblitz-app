@@ -1,0 +1,23 @@
+name: App Store version
+
+# Started by hand only. Shows what App Store Connect holds. With both
+# values below filled in, it first sends that build to Apple's review.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  app_store:
+    name: App Store version
+    runs_on: linux-medium
+    env:
+      SUBMIT_VERSION: ""
+      SUBMIT_BUILD: ""
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: App Store version
+        run: |
+          npm install --prefix /tmp/eas eas-cli@28.5.0
+          export EAS_CLI_ROOT=/tmp/eas/node_modules/eas-cli
+          NODE_OPTIONS="--require $PWD/scripts/ios/app-store.js" \
+            "$EAS_CLI_ROOT/bin/run" credentials:configure-build --platform ios --profile production

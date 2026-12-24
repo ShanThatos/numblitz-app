@@ -1,0 +1,242 @@
+// Preloaded into eas-cli 28.5.0 by .eas/workflows/ios-app-store.yml.
+//
+// Expo can upload a build but can't send a version to Apple's review. This
+// signs in to Apple with the App Store Connect key saved in the Expo account
+// and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
+// set, it first sends that build to review. It prints no secrets.
+
+const path = require("path");
+
+const root = process.env.EAS_CLI_ROOT;
+const APP_ID = "6737863219";
+
+// The library's objects carry the private key they were fetched with, also when
+// nested inside another object's attributes. Print none of them.
+const withoutModels = (_, value) =>
+  value && typeof value === "object" && "context" in value
+    ? "(not shown)"
+    : value;
+
+const show = (label, value) =>
+  console.log(`${label}: ${JSON.stringify(value, withoutModels, 2)}`);
+
+async function attempt(label, get) {
+  try {
+    show(label, await get());
+  } catch (error) {
+    console.log(`${label}: could not read (${error.message})`);
+  }
+}
+
+async function inspect(apple, context) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+  const versions = await app.getAppStoreVersionsAsync();
+  for (const version of versions) {
+    show("Version", {
+      id: version.id,
+      ...version.attributes,
+      build: undefined,
+    });
+    await attempt("Version build", async () => {
+      const build = await version.getBuildAsync();
+      return build && { id: build.id, version: build.attributes.version };
+    });
+    await attempt("Texts", async () =>
+      Promise.all(
+        (await version.getLocalizationsAsync()).map(async (text) => ({
+          ...text.attributes,
+          screenshots: (await text.getAppScreenshotSetsAsync()).map((set) => [
+            set.attributes.screenshotDisplayType,
+            set.attributes.appScreenshots?.length,
+          ]),
+        })),
+      ),
+    );
+    await attempt("Review details filled in", async () => {
+      const detail = await version.getAppStoreReviewDetailAsync();
+      return (
+        detail &&
+        Object.fromEntries(
+          Object.entries(detail.attributes).map(([key, value]) => [
+            key,
+            typeof value === "boolean" ? value : Boolean(value),
+          ]),
+        )
+      );
+    });
+  }
+  await attempt("Builds", async () =>
+    (await app.getBuildsAsync()).map((build) => ({
+      id: build.id,
+      ...build.attributes,
+      iconAssetToken: undefined,
+    })),
+  );
+  await attempt("Age rating", async () => {
+    const info =
+      (await app.getEditAppInfoAsync()) ?? (await app.getLiveAppInfoAsync());
+    return (await info.getAgeRatingDeclarationAsync()).attributes;
+  });
+  await attempt("Reviews in progress", async () =>
+    (await app.getReviewSubmissionsAsync()).map((review) => review.attributes),
+  );
+}
+
+const WHATS_NEW = `- Rebuilt for the latest iPhones and iPads.
+- Your quiz results are saved automatically.
+- Corrected mistakes in several trick explanations.
+- Questions load more reliably, and quick taps no longer skip or repeat them.`;
+
+// Apple added these questions after version 1.0. NumBlitz has no ads, chat,
+// posts from users, location sharing or web browsing.
+const NEW_AGE_RATING_ANSWERS = {
+  advertising: false,
+  ageAssurance: false,
+  datingAndRelationships: false,
+  gunsOrOtherWeapons: "NONE",
+  healthOrWellnessTopics: false,
+  messagingAndChat: false,
+  parentalControls: false,
+  sharedLocation: false,
+  socialMedia: false,
+  socialMediaAgeRestricted: false,
+  userGeneratedContent: false,
+};
+
+// The library doesn't know the newest questions, so ask Apple directly.
+async function answerAgeRating(context, id, attributes) {
+  const response = await fetch(
+    `https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/${id}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${await context.token.getToken()}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        data: { type: "ageRatingDeclarations", id, attributes },
+      }),
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Age rating refused: ${await response.text()}`);
+  }
+}
+
+async function submit(apple, context, versionString, buildNumber) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+
+  const build = (await app.getBuildsAsync()).find(
+    (candidate) => candidate.attributes.version === buildNumber,
+  );
+  if (build?.attributes.processingState !== "VALID") {
+    throw new Error(`Apple hasn't finished processing build ${buildNumber}.`);
+  }
+  if (build.attributes.usesNonExemptEncryption !== false) {
+    throw new Error(
+      "The build doesn't say that it uses only exempt encryption.",
+    );
+  }
+
+  const underReview = await app.getInProgressReviewSubmissionAsync();
+  if (underReview) {
+    throw new Error(`A review is already ${underReview.attributes.state}.`);
+  }
+
+  // Apple refuses the filters in the library's own helpers for this.
+  const versions = await app.getAppStoreVersionsAsync();
+  const version =
+    versions.find(
+      (candidate) => candidate.attributes.versionString === versionString,
+    ) ??
+    (await apple.AppStoreVersion.createAsync(context, {
+      id: APP_ID,
+      versionString,
+      platform: "IOS",
+    }));
+  await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
+
+  // An update blanks every text it leaves out, so carry over the live ones.
+  const live = versions.find(
+    ({ attributes }) => attributes.appStoreState === "READY_FOR_SALE",
+  );
+  const liveTexts = await live.getLocalizationsAsync();
+  for (const text of await version.getLocalizationsAsync()) {
+    const { locale } = text.attributes;
+    const same = liveTexts.find((old) => old.attributes.locale === locale);
+    if (!same?.attributes.description) {
+      throw new Error(`The live version has no ${locale} description to keep.`);
+    }
+    await text.updateAsync({ ...same.attributes, whatsNew: WHATS_NEW });
+  }
+  await version.updateBuildAsync({ buildId: build.id });
+
+  const info = await app.getEditAppInfoAsync();
+  const rating = await info.getAgeRatingDeclarationAsync();
+  const unanswered = Object.fromEntries(
+    Object.entries(NEW_AGE_RATING_ANSWERS).filter(
+      ([question]) => rating.attributes[question] === null,
+    ),
+  );
+  if (Object.keys(unanswered).length) {
+    await answerAgeRating(context, rating.id, unanswered);
+  }
+
+  const reviews = await app.getReviewSubmissionsAsync();
+  const review =
+    reviews.find(({ attributes }) => attributes.state === "READY_FOR_REVIEW") ??
+    (await app.createReviewSubmissionAsync({ platform: "IOS" }));
+  const items = await review.getReviewSubmissionItemsAsync();
+  if (!items.length) await review.addAppStoreVersionToReviewItems(version.id);
+  await review.submitForReviewAsync();
+  console.log(`Sent ${versionString} (build ${buildNumber}) to review.`);
+}
+
+if (root && (process.argv[1] ?? "").includes("eas-cli")) {
+  const load = (file) => require(path.join(root, "build/credentials", file));
+  const { CredentialsContext } = load("context.js");
+  const { SetUpDistributionCertificate } = load(
+    "ios/actions/SetUpDistributionCertificate.js",
+  );
+  const { tryAuthenticateAppStoreWithEasAscApiKeyAsync } = load(
+    "ios/actions/AscApiKeyUtils.js",
+  );
+  const { AppleTeamType } = load("ios/appstore/authenticateTypes.js");
+  const { getRequestContext } = load("ios/appstore/authenticate.js");
+  const apple = require(
+    require.resolve("@expo/apple-utils", { paths: [root] }),
+  );
+
+  CredentialsContext.prototype.bestEffortAppStoreAuthenticateAsync =
+    async function () {
+      this.nonInteractive = true;
+    };
+
+  // The first step of the command that needs Apple. Do our work here and stop,
+  // so the signing setup itself stays as it is.
+  SetUpDistributionCertificate.prototype.runAsync = async function (ctx) {
+    try {
+      const signedIn = await tryAuthenticateAppStoreWithEasAscApiKeyAsync(
+        ctx,
+        this.app,
+        AppleTeamType.COMPANY_OR_ORGANIZATION,
+      );
+      if (!signedIn) throw new Error("Could not sign in to Apple.");
+      const context = getRequestContext(ctx.appStore.authCtx);
+      const { SUBMIT_VERSION, SUBMIT_BUILD } = process.env;
+      try {
+        if (SUBMIT_VERSION && SUBMIT_BUILD) {
+          await submit(apple, context, SUBMIT_VERSION, SUBMIT_BUILD);
+        }
+      } finally {
+        await inspect(apple, context);
+      }
+      process.exit(0);
+    } catch (error) {
+      // Not the error itself: it can hold objects that carry the key.
+      console.error(error.stack);
+      console.error(JSON.stringify(error.data?.errors, withoutModels));
+      process.exit(1);
+    }
+  };
+}
