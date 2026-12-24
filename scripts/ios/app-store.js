@@ -2,7 +2,8 @@
 //
 // Expo can upload a build but can't send a version to Apple's review. This
 // signs in to Apple with the App Store Connect key saved in the Expo account
-// and prints what App Store Connect holds. It prints no secrets.
+// and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
+// set, it first sends that build to review. It prints no secrets.
 
 const path = require("path");
 
@@ -74,6 +75,75 @@ async function inspect(apple, context) {
   );
 }
 
+const WHATS_NEW = `- Rebuilt for the latest iPhones and iPads.
+- Your quiz results are saved automatically.
+- Corrected mistakes in several trick explanations.
+- Questions load more reliably, and quick taps no longer skip or repeat them.`;
+
+// Apple added these questions after version 1.0. NumBlitz has no ads, chat,
+// posts from users, location sharing or web browsing.
+const NEW_AGE_RATING_ANSWERS = {
+  advertising: false,
+  ageAssurance: false,
+  gunsOrOtherWeapons: "NONE",
+  healthOrWellnessTopics: false,
+  messagingAndChat: false,
+  parentalControls: false,
+  sharedLocation: false,
+  socialMedia: false,
+  socialMediaAgeRestricted: false,
+  userGeneratedContent: false,
+};
+
+async function submit(apple, context, versionString, buildNumber) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+
+  const build = (await app.getBuildsAsync()).find(
+    (candidate) => candidate.attributes.version === buildNumber,
+  );
+  if (build?.attributes.processingState !== "VALID") {
+    throw new Error(`Apple hasn't finished processing build ${buildNumber}.`);
+  }
+  if (build.attributes.usesNonExemptEncryption !== false) {
+    throw new Error(
+      "The build doesn't say that it uses only exempt encryption.",
+    );
+  }
+
+  const underReview = await app.getInProgressReviewSubmissionAsync();
+  if (underReview) {
+    throw new Error(`A review is already ${underReview.attributes.state}.`);
+  }
+
+  await app.ensureVersionAsync(versionString, { platform: "IOS" });
+  const version = await app.getEditAppStoreVersionAsync();
+  if (version?.attributes.versionString !== versionString) {
+    throw new Error(`App Store Connect has no editable ${versionString}.`);
+  }
+  await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
+  for (const text of await version.getLocalizationsAsync()) {
+    await text.updateAsync({ whatsNew: WHATS_NEW });
+  }
+  await version.updateBuildAsync({ buildId: build.id });
+
+  const info = await app.getEditAppInfoAsync();
+  const rating = await info.getAgeRatingDeclarationAsync();
+  const unanswered = Object.fromEntries(
+    Object.entries(NEW_AGE_RATING_ANSWERS).filter(
+      ([question]) => rating.attributes[question] === null,
+    ),
+  );
+  if (Object.keys(unanswered).length) await rating.updateAsync(unanswered);
+
+  const review =
+    (await app.getReadyReviewSubmissionAsync()) ??
+    (await app.createReviewSubmissionAsync({ platform: "IOS" }));
+  const items = await review.getReviewSubmissionItemsAsync();
+  if (!items.length) await review.addAppStoreVersionToReviewItems(version.id);
+  await review.submitForReviewAsync();
+  console.log(`Sent ${versionString} (build ${buildNumber}) to review.`);
+}
+
 if (root && (process.argv[1] ?? "").includes("eas-cli")) {
   const load = (file) => require(path.join(root, "build/credentials", file));
   const { CredentialsContext } = load("context.js");
@@ -104,7 +174,15 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
         AppleTeamType.COMPANY_OR_ORGANIZATION,
       );
       if (!signedIn) throw new Error("Could not sign in to Apple.");
-      await inspect(apple, getRequestContext(ctx.appStore.authCtx));
+      const context = getRequestContext(ctx.appStore.authCtx);
+      const { SUBMIT_VERSION, SUBMIT_BUILD } = process.env;
+      try {
+        if (SUBMIT_VERSION && SUBMIT_BUILD) {
+          await submit(apple, context, SUBMIT_VERSION, SUBMIT_BUILD);
+        }
+      } finally {
+        await inspect(apple, context);
+      }
       process.exit(0);
     } catch (error) {
       console.error(error);

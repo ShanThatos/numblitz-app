@@ -1,7 +1,7 @@
 name: App Store version
 
-# Started by hand only. Shows what App Store Connect holds for this version.
-
+# Started by hand only. Shows what App Store Connect holds. With both
+# values below filled in, it first sends that build to Apple's review.
 on:
   workflow_dispatch: {}
 
@@ -9,6 +9,9 @@ jobs:
   app_store:
     name: App Store version
     runs_on: linux-medium
+    env:
+      SUBMIT_VERSION: "1.1.0"
+      SUBMIT_BUILD: "8"
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules
