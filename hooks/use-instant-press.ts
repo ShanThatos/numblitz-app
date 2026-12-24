@@ -2,6 +2,27 @@ import { useRef } from "react";
 import { Platform, PressableProps } from "react-native";
 
 /**
+ * Acting at the start of a touch can put something new under the finger, such as
+ * the results after the last question. The browser's click at the end of the
+ * touch would then press that, so it is dropped unless it is on `pressed`.
+ */
+const ignoreClickOutside = (pressed: Element) => {
+  const stop = () => {
+    window.removeEventListener("click", onClick, true);
+    window.removeEventListener("pointerdown", stop, true);
+  };
+  const onClick = (event: MouseEvent) => {
+    stop();
+    const isFromKeyboard = event.detail === 0;
+    if (isFromKeyboard || pressed.contains(event.target as Node)) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  window.addEventListener("click", onClick, true);
+  window.addEventListener("pointerdown", stop, true);
+};
+
+/**
  * Props that make a Pressable act the moment it is touched.
  *
  * On the web, React Native handles one touch at a time and waits 50 ms before
@@ -19,6 +40,7 @@ export default function useInstantPress(
     onPointerDown: (event) => {
       if (event.nativeEvent.button !== 0) return;
       handled.current = true;
+      ignoreClickOutside(event.currentTarget as unknown as Element);
       action();
     },
     onPress: () => {

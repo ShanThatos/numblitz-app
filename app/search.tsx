@@ -67,7 +67,7 @@ const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
 
 const NothingFits = ({ problem }: { problem: string }) => (
   <View className="gap-2.5">
-    <Text role="heading" className="text-[17px] font-semibold">
+    <Text role="heading" aria-level={2} className="text-[17px] font-semibold">
       No trick fits this one
     </Text>
     <View className="gap-1 rounded-[18px] bg-pale p-4">

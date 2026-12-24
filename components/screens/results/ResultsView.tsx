@@ -113,7 +113,7 @@ export default function ResultsView({
         {notice}
         <View className="gap-2.5">
           <View className="flex-row items-baseline justify-between">
-            <Text role="heading" className="text-xl font-bold">
+            <Text role="heading" aria-level={2} className="text-xl font-bold">
               {timeRanOut ? "Time ran out" : `${clock(time)} in all`}
             </Text>
             <Text className="text-[15px] text-soft">

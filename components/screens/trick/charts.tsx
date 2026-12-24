@@ -8,7 +8,7 @@ import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
 const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" className="text-lg font-bold">
+  <Text role="heading" aria-level={2} className="text-lg font-bold">
     {children}
   </Text>
 );

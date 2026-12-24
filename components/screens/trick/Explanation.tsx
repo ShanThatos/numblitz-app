@@ -9,7 +9,7 @@ import { View } from "react-native";
 import { CHARTS } from "./charts";
 
 const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" className="text-xl font-bold">
+  <Text role="heading" aria-level={2} className="text-xl font-bold">
     {children}
   </Text>
 );

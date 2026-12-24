@@ -27,7 +27,7 @@ const Colors = () => {
   const { mode, setMode } = useColorMode();
   return (
     <View className="gap-2.5">
-      <Text role="heading" className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="text-xl font-bold">
         Colors
       </Text>
       <View

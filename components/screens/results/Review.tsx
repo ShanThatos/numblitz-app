@@ -148,7 +148,7 @@ export function Review({ problems, answers, marks, times }: ReviewProps) {
     <View className="gap-5">
       {!!mistakes.length && (
         <View className="gap-2.5">
-          <Text role="heading" className="text-xl font-bold">
+          <Text role="heading" aria-level={2} className="text-xl font-bold">
             Look at these
           </Text>
           {shown.map((i) => (

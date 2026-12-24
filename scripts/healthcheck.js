@@ -160,24 +160,16 @@ const checkPage = (context, name, url, run) =>
     }
   });
 
-const typeAnswer = async (page, { format, answer }, isPhone) => {
+// The digits of a trick that works from right to left are typed last one first.
+const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
   if (format === "multiplechoice") {
-    // The label is an iframe that ignores the mouse, so click where it is. Boxes
-    // move while they load, so repeat until the choice is highlighted.
-    const label = page
-      .locator("iframe:visible")
-      .nth(1 + "ABCDEFG".indexOf(answer));
-    const selected = label.locator(
-      "xpath=ancestor::*[contains(@class, 'border-sky-600')]",
+    const choice = page.getByRole("radio").nth("ABCDEFG".indexOf(answer));
+    if (isPhone) await choice.tap();
+    else await choice.click();
+    expect(
+      (await choice.getAttribute("aria-checked")) === "true",
+      `choice ${answer} cannot be selected`,
     );
-    for (let tries = 0; !(await selected.count()); tries++) {
-      expect(tries < 10, `choice ${answer} cannot be selected`);
-      const box = await label.boundingBox();
-      const middle = [box.x + box.width / 2, box.y + box.height / 2];
-      if (isPhone) await page.touchscreen.tap(...middle);
-      else await page.mouse.click(...middle);
-      await page.waitForTimeout(200);
-    }
     return;
   }
   const text = answer.replace(/^\$|\$$/g, "");
@@ -186,16 +178,45 @@ const typeAnswer = async (page, { format, answer }, isPhone) => {
     .replace(/\\frac\{(.+)\}\{(.+)\}/, " $1 $2")
     .trim()
     .split(" ");
-  // On a phone, tap the keys on the screen, and the box to type in.
+  // On a phone, tap the keys on the screen.
   const press = (key, label = key) =>
     isPhone
-      ? page.getByText(label, { exact: true }).last().tap()
+      ? page.getByRole("button", { name: label, exact: true }).tap()
       : page.keyboard.press(key);
-  if (text.startsWith("-")) await press("-", "+/−");
+  if (text.startsWith("-")) await press("-", "Plus or minus");
   for (const [index, part] of parts.entries()) {
-    if (index && isPhone) await page.getByTestId("answer-box").nth(index).tap();
-    else if (index) await page.keyboard.press("Tab");
-    for (const key of part) await press(key);
+    if (index) await press("Tab", "Next box");
+    const keys = Array.from(part);
+    if (isRightToLeft) keys.reverse();
+    for (const key of keys) {
+      await press(key, key === "." ? "Decimal point" : key);
+    }
+  }
+  const typed = await page
+    .getByTestId("answer-box")
+    .evaluateAll((boxes) => boxes.map((box) => box.textContent).join(" "));
+  expect(
+    typed === parts.join(" ").replace(/^/, text.startsWith("-") ? "−" : ""),
+    `typing ${text} shows ${typed}`,
+  );
+};
+
+const expectQuestion = async (page, { question }, number) => {
+  // Most questions are drawn by the app itself. The rest need a frame with KaTeX.
+  const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, "")) ?? [];
+  const frame = page.locator("iframe:visible").first();
+  if (await frame.count()) {
+    const content = frame.contentFrame();
+    await content.locator(".katex").first().waitFor();
+    expect(
+      !(await content.locator(".katex-error").count()),
+      `question ${number} does not display`,
+    );
+  } else if (digits) {
+    expect(
+      (await page.locator("body").innerText()).includes(digits),
+      `question ${number} does not display`,
+    );
   }
 };
 
@@ -206,11 +227,6 @@ const takeQuiz = (context, trick, isPhone = false) =>
     `${isPhone ? "phone quiz" : "quiz"} ${trick.name}`,
     `/practice/${trick.category_name}/${trick.name}`,
     async (page) => {
-      await page
-        .frameLocator("iframe")
-        .locator(".ql-editor")
-        .filter({ hasText: /\S/ })
-        .waitFor();
       const responses = [];
       page.on("response", (response) => {
         if (
@@ -220,8 +236,9 @@ const takeQuiz = (context, trick, isPhone = false) =>
           responses.push(response);
         }
       });
-      await page.getByText("Practice", { exact: true }).last().click();
-      await page.getByText("20 questions").waitFor();
+      await page.getByRole("heading", { name: trick.title }).first().waitFor();
+      await page.getByRole("button", { name: "Quiz, 5:00" }).click();
+      await page.getByText(`1 of ${QUIZ_LENGTH}`).waitFor();
       // Lets a second request start, which would change the questions.
       await page.waitForTimeout(5000);
       expect(
@@ -230,28 +247,19 @@ const takeQuiz = (context, trick, isPhone = false) =>
       );
       const { problems } = await responses[0].json();
       validateProblems(problems, QUIZ_LENGTH);
-      await page.getByText("Start", { exact: true }).click();
 
       for (const [index, problem] of problems.entries()) {
-        await page.getByText(`${index + 1}/${QUIZ_LENGTH}`).waitFor();
-        const question = page.locator("iframe:visible").first().contentFrame();
-        if (problem.question.includes("$")) {
-          await question.locator(".katex").first().waitFor();
-        }
-        expect(
-          !(await question.locator(".katex-error").count()),
-          `question ${index + 1} does not display`,
-        );
-        await typeAnswer(page, problem, isPhone);
-        // Enter must submit even right after a click on a choice.
-        const submit = page.getByText("Submit", { exact: true });
-        if (isPhone) await submit.tap();
-        else if (problem.format === "multiplechoice") {
-          await page.keyboard.press("Enter");
-        } else await submit.click();
+        await page.getByText(`${index + 1} of ${QUIZ_LENGTH}`).waitFor();
+        await expectQuestion(page, problem, index + 1);
+        const typing = trick.typing[problem.name] ?? trick.typing["*"];
+        await typeAnswer(page, problem, typing === "right-to-left", isPhone);
+        // The Enter key must submit even right after a click on a choice.
+        if (isPhone) {
+          await page.getByRole("button", { name: "Enter", exact: true }).tap();
+        } else await page.keyboard.press("Enter");
       }
-      await page.getByText("Quiz Results").waitFor();
-      await page.getByText("100%", { exact: true }).waitFor();
+      await page.getByRole("heading", { name: "100%" }).waitFor();
+      await page.getByText("Sign in to keep this score.").waitFor();
       return `${QUIZ_LENGTH} questions answered, scored 100%`;
     },
   );
@@ -305,16 +313,27 @@ const main = async () => {
   });
 
   let tricks = [];
+  let drawer;
+  let firstInDrawer;
   await check("trick list", async () => {
-    const [models, categories] = await Promise.all([
-      table("mathgen_models_view?select=name,category_name&order=name"),
-      table("mathgen_categories?select=name"),
+    const [visible, families, all] = await Promise.all([
+      table("tricks_view?select=name,category_name,title,family,typing"),
+      table("trick_families?select=name,display_name&order=order"),
+      table("mathgen_models_view?select=name"),
     ]);
-    tricks = models;
+    tricks = visible.sort((a, b) => (a.name < b.name ? -1 : 1));
     expect(tricks.length, "there are no visible tricks");
-    const known = new Set(categories.map(({ name }) => name));
-    const lost = tricks.filter((trick) => !known.has(trick.category_name));
-    expect(!lost.length, `no category for ${lost.map((x) => x.name)}`);
+    const missing = all.filter(
+      ({ name }) => !tricks.some((trick) => trick.name === name),
+    );
+    expect(
+      !missing.length,
+      `no trick page for ${missing.map(({ name }) => name)}`,
+    );
+    drawer = families.at(-1).display_name;
+    firstInDrawer = tricks.find(
+      ({ family }) => family === families.at(-1).name,
+    ).title;
     return `${tricks.length} visible`;
   });
 
@@ -365,13 +384,35 @@ const main = async () => {
     }
   });
 
-  await checkPage(context, "home page", "/", async (page) => {
-    await page.getByText("Dashboard", { exact: true }).waitFor();
-    await page.getByText("Sign in with Google").waitFor();
+  // Knowing which tricks fit a problem is what the search is for.
+  await check("problem search", async () => {
+    const search = async (text) =>
+      (
+        await getJson(`${api}/search?text=${encodeURIComponent(text)}`)
+      ).tricks.map(({ name }) => name);
+    const found = await search("32x25");
+    expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);
+    const none = await search("237 × 64");
+    expect(!none.length, `237 × 64 finds ${none}`);
   });
-  await checkPage(context, "practice page", "/practice", async (page) => {
-    await page.getByText("Multiplying by X").click();
-    await page.getByText("Multiplying by 11", { exact: true }).waitFor();
+
+  await checkPage(context, "home page", "/", async (page) => {
+    await page.getByRole("heading", { name: "Tricks", exact: true }).waitFor();
+    await page.getByRole("button", { name: `${drawer}, 0 of` }).click();
+    await page.getByRole("link", { name: firstInDrawer, exact: true }).click();
+    await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
+  });
+  await checkPage(context, "search page", "/", async (page) => {
+    await page.getByText("Type a problem or a trick").click();
+    const input = page.getByRole("textbox");
+    await input.fill("32x25");
+    await page.getByText(/tricks work on/).waitFor();
+    await input.fill("roman");
+    await page.getByRole("link", { name: "Roman Numerals" }).click();
+    await page.getByRole("button", { name: "Quiz, 5:00" }).waitFor();
+  });
+  await checkPage(context, "sign-in page", "/profile", async (page) => {
+    await page.getByText("Sign in with Google").waitFor();
   });
 
   // One typed quiz and one multiple choice quiz, different ones each day.
