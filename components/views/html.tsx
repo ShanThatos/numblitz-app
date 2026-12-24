@@ -19,7 +19,7 @@ export const AutoHeightWebView = ({
       <WebView
         injectedJavaScriptBeforeContentLoaded={`
           window.onerror = function(message, sourcefile, lineno, colno, error) {
-            alert("Message: " + message + " - Source: " + sourcefile + " Line: " + lineno + ":" + colno);
+            window.ReactNativeWebView.postMessage("error:" + message + " at " + lineno + ":" + colno);
             return true;
           };
           true;
@@ -45,7 +45,13 @@ export const AutoHeightWebView = ({
         scrollEnabled={false}
         pointerEvents="none"
         onMessage={(event) => {
-          const [type, value] = event.nativeEvent.data.split(":");
+          const { data } = event.nativeEvent;
+          if (data.startsWith("error:")) {
+            // The iOS app workflow fails when it finds this in the log.
+            console.error("Math page", data);
+            return;
+          }
+          const [type, value] = data.split(":");
           if (type === "width") setWidth(parseInt(value, 10));
           if (type === "height") setHeight(parseInt(value, 10));
         }}

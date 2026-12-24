@@ -168,6 +168,10 @@ jobs:
             --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR messageType == fault)' > pictures/app.log || true
           tail -c 200000 wda.log > pictures/driver.log
           cp ~/Library/Logs/DiagnosticReports/NumBlitz* pictures/ 2>/dev/null || true
+          if grep "Math page" pictures/app.log; then
+            echo "::error::A page that shows maths had an error"
+            exit 1
+          fi
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:

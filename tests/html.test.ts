@@ -1,4 +1,9 @@
-import { buildKatexHtmlPage, buildQuestionsAnswersHtmlPage } from "~/lib/html";
+import {
+  buildKatexHtmlPage,
+  buildModelExplanationHtmlPage,
+  buildQuestionsAnswersHtmlPage,
+} from "~/lib/html";
+import * as webHead from "~/lib/mathPage/head.web";
 import { makeProblem } from "./problems";
 
 const labels = (html: string) =>
@@ -54,4 +59,18 @@ test("buildKatexHtmlPage applies its options", () => {
   expect(html).toContain("font-size: 2em");
   expect(html).toContain("margin-left: auto; margin-right: auto;");
   expect(html).toContain("$x$");
+});
+
+test("the app's pages need no downloads", () => {
+  const pages = [
+    buildKatexHtmlPage("$x$"),
+    buildModelExplanationHtmlPage("[]"),
+  ];
+  for (const html of pages) {
+    expect(html).not.toMatch(/<script[^>]+src=|<link|url\((?!["']?data:)/);
+    expect(html.match(/<script>/g)?.length).toBe(
+      html.match(/<\/script>/g)?.length,
+    );
+  }
+  expect(webHead.KATEX_HEAD).toContain("katex.min.js");
 });
