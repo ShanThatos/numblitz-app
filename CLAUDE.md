@@ -10,10 +10,9 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 | iOS app, App Store ID 6737863219 | App Store | `npm run build:ios:prod` builds and submits |
 | Problem API | Supabase Edge Function `problems` | Deployed with the Supabase connector from `numblitz-server` |
 | Ending an Apple sign-in link when an account is deleted | Supabase Edge Function `disconnect-apple` | Deployed with the Supabase connector from `supabase/functions` here, `verify_jwt` on |
-| Backup problem API | Raspberry Pi, through a Cloudflare tunnel | Merging to `main` in `numblitz-server` |
 | Database and sign-in | Supabase project `uhfwvrttwkpkezltxzpv` | Changed directly; no migrations are in git yet |
 
-- The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. It gives out the backup when the Edge Function does not answer.
+- The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. There is no backup server. The app and the function each try again after a brief failure.
 - Adding a trick is a database change, not a code change. A trick needs a row in each of:
   - `mathgen_models`: its name, code and `hidden` flag. Its category is only part of its address now.
   - `trick_pages`: its drawer (`trick_families`), example problem, typing direction and explanation, as blocks that `lib/trickPage.ts` describes.

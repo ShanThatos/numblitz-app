@@ -24,8 +24,7 @@ export const useProblemSearch = (text: string) => {
         path: "/search",
         params: { text },
       })) as Partial<ProblemSearch>;
-      // The backup server only makes problems.
-      if (!answer.tricks) throw new Error("this server cannot search");
+      if (!answer.tricks) throw new Error("the server sent no tricks");
       return answer as ProblemSearch;
     },
     enabled: !!text,
