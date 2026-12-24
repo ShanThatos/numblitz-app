@@ -72,7 +72,7 @@ const Result = ({
             {trick.title}
           </Text>
           {!!why && (
-            <Maths size={16} color={color}>
+            <Maths prose size={16} color={color}>
               {why}
             </Maths>
           )}

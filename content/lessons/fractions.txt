@@ -1,0 +1,332 @@
+# fractions_decimals_percents
+> The same amount, written three ways. Learn this table by heart.
+= {3/8} = .375 = 37{1/2}%
+chart fdp
+? {3/8} as a percent ==> 37{1/2}%
+1. Forgot one? Start from the fraction with 1 on top.
+- {1/8} = 12{1/2}%
+2. Multiply by the top.
+- 12{1/2}% × 3 = 37{1/2}%
+check .375
++ Ninths repeat the top : {4/9} as a decimal ==> {.~4}
+check 4/9
+- {1/9} = {.~1}
+- {.~1} × 4 = {.~4}
++ Elevenths repeat the top times 9 : {4/11} as a decimal ==> {.~36}
+check 4/11
+- {1/11} = {.~09}
+- {.~09} × 4 = {.~36}
++ From a percent back to a fraction : 60% as a fraction ==> {3/5}
+check .6
+- 20% = {1/5}
+- {1/5} × 3 = {3/5}
+
+# adding_subtracting_fractions
+> Fractions need the same denominator, the bottom number, before you add or subtract.
+## Fractions
+= {a/c} + {b/c} = {a + b/c}
+? {1/2} + {1/3} ==> {5/6}
+1. Find the least common multiple (LCM) of the denominators.
+- $\text{LCM}(2, 3) = 6$
+2. Change both fractions to that denominator.
+- {1/2} = {3/6} ; {1/3} = {2/6}
+3. Add or subtract the numerators, the top numbers.
+- {3/6} + {2/6} = {5/6}
+4. Simplify. Write it as a mixed number if they ask for one.
+- {5/6} is in simplest form
++ Subtract, answer as a mixed number : {8/3} − {1/2} ==> 2{1/6}
+- $\text{LCM}(3, 2) = 6$
+- {8/3} = {16/6} ; {1/2} = {3/6}
+- {16/6} − {3/6} = {13/6}
+- {13/6} = 2{1/6}
++ The denominators share a factor : {5/6} + {3/4} ==> 1{7/12}
+- $\text{LCM}(6, 4) = 12$
+- {5/6} = {10/12} ; {3/4} = {9/12}
+- {10/12} + {9/12} = {19/12}
+- {19/12} = 1{7/12}
++ Simplify at the end : {1/6} + {3/10} ==> {7/15}
+- $\text{LCM}(6, 10) = 30$
+- {1/6} = {5/30} ; {3/10} = {9/30}
+- {5/30} + {9/30} = {14/30}
+- {14/30} = {7/15}
+## Mixed numbers
+? 2{1/2} + 1{3/4} ==> 4{1/4}
+1. Work from right to left. First check if you need to borrow. This is only for subtracting.
+- Adding: no need
+2. Add or subtract the fractions. Write the fraction and carry any whole number.
+- {1/2} + {3/4} = 1{1/4} ; Write $\underline{\frac{1}{4}}$, carry $\boxed{1}$
+3. Add or subtract the whole numbers, plus any carry. Write it down.
+- 2 + 1 + [1] = 4 ; Write $\underline{4}$
++ Subtract, no borrowing : 5{2/3} − 2{1/4} ==> 3{5/12}
+- {2/3} is more than {1/4}: no need
+- {8/12} − {3/12} = {5/12} ; Write $\underline{\frac{5}{12}}$
+- 5 − 2 = 3 ; Write $\underline{3}$
++ Subtract, borrow 1 : 3{1/4} − 1{3/4} ==> 1{1/2}
+- {1/4} is less than {3/4}: borrow ; 3{1/4} = 2{5/4}
+- {5/4} − {3/4} = {2/4} = {1/2} ; Write $\underline{\frac{1}{2}}$
+- 2 − 1 = 1 ; Write $\underline{1}$
+tip You can also change both to improper fractions and use the first method.
+
+# comparing_fractions
+> Which fraction is larger, or smaller? Cross multiply upwards and compare.
+= {a/b} or {c/d}
+| left : $a \times d$
+| right : $b \times c$
+picture cross
+? Which is larger, {3/5} or {5/9}? ==> {3/5}
+check Math.max(3/5,5/9)
+1. Multiply the left top by the right bottom. Write it above the left fraction.
+- 3 × 9 = 27
+2. Multiply the right top by the left bottom. Write it above the right fraction.
+- 5 × 5 = 25
+3. Compare. The larger product is above the larger fraction.
+- 27 > 25, so {3/5} is larger
++ Improper fractions : Which is larger, {4/3} or {19/13}? ==> {19/13}
+check Math.max(4/3,19/13)
+- 4 × 13 = 52
+- 19 × 3 = 57
+- 57 > 52, so {19/13} is larger
++ They ask for the smaller one : Which is smaller, {11/16} or {2/3}? ==> {2/3}
+check Math.min(11/16,2/3)
+- 11 × 3 = 33
+- 2 × 16 = 32
+- 32 < 33, so {2/3} is smaller
+why Over the same denominator, $b \times d$, the tops become $a \times d$ and $b \times c$.
+
+# sum_of_reciprocals
+> Add a fraction and its reciprocal, the same fraction upside down.
+= $\frac{a}{b} + \frac{b}{a} = 2 + \frac{(a - b)^2}{a \times b}$
+? {5/8} + {8/5} ==> 2{9/40}
+1. Square the difference of $a$ and $b$. This is the numerator.
+- $(8 - 5)^2 = 3^2 = 9$
+2. Multiply $a$ and $b$. This is the denominator.
+- 5 × 8 = 40
+3. Simplify the fraction and add 2.
+- 2 + {9/40} = 2{9/40}
++ The difference is 1 : {6/7} + {7/6} ==> 2{1/42}
+- $(7 - 6)^2 = 1^2 = 1$
+- 6 × 7 = 42
+- 2 + {1/42} = 2{1/42}
++ The fraction is more than 1 : {2/7} + {7/2} ==> 3{11/14}
+- $(7 - 2)^2 = 5^2 = 25$
+- 2 × 7 = 14
+- {25/14} = 1{11/14} ; 2 + 1{11/14} = 3{11/14}
++ The fraction can be simplified : {3/9} + {9/3} ==> 3{1/3}
+- $(9 - 3)^2 = 6^2 = 36$
+- 3 × 9 = 27
+- {36/27} = 1{1/3} ; 2 + 1{1/3} = 3{1/3}
+why $\frac{a}{b} + \frac{b}{a} = \frac{a^2 + b^2}{ab}$
+why $= \frac{a^2 - 2ab + b^2}{ab} + 2$
+why $= \frac{(a - b)^2}{ab} + 2$
+
+# multiplying_fractions_same_number_numerator
+> The number is the same as the numerator, the top of the fraction.
+= $a \times \frac{a}{b} = a + (a - b) + \frac{(a - b)^2}{b}$
+when The number and the numerator are the same: 8 and 8
+? 8 × {8/11} ==> 5{9/11}
+1. Square the difference of $a$ and $b$. Put it over $b$.
+- $(11 - 8)^2 = 3^2 = 9$ ; {9/11}
+2. If that is more than 1, change it to a mixed number. Write the fraction and carry the rest.
+- Write $\underline{\frac{9}{11}}$, no carry
+3. If $a < b$, subtract the difference from $a$. If $a > b$, add it. Then add any carry.
+- 8 − 3 = 5 ; Write $\underline{5}$
++ $a > b$, with a carry : 16 × {16/11} ==> 23{3/11}
+- $(16 - 11)^2 = 5^2 = 25$ ; {25/11}
+- {25/11} = 2{3/11} ; Write $\underline{\frac{3}{11}}$, carry $\boxed{2}$
+- 16 + 5 = 21 ; 21 + [2] = 23 ; Write $\underline{23}$
++ $a < b$, with a carry : {7/12} × 7 ==> 4{1/12}
+- $(12 - 7)^2 = 5^2 = 25$ ; {25/12}
+- {25/12} = 2{1/12} ; Write $\underline{\frac{1}{12}}$, carry $\boxed{2}$
+- 7 − 5 = 2 ; 2 + [2] = 4 ; Write $\underline{4}$
+why $a \times \frac{a}{b} = \frac{a^2}{b}$
+why $= \frac{(a - b)^2 + 2ab - b^2}{b}$
+why $= \frac{(a - b)^2}{b} + 2a - b$
+why $2a - b$ is the same as $a + (a - b)$.
+
+# multiplying_mixed_numbers_same_whole_numbers_fractions_add_to_1
+> The whole numbers are the same, and the fractions add to 1.
+= $a\frac{b}{d} \times a\frac{c}{d}$
+| whole number : $a \times (a + 1)$
+| fraction : $\frac{b}{d} \times \frac{c}{d}$
+when The whole numbers are the same: 4 and 4
+when The fractions add to 1: {2/5} + {3/5} = 1
+? 4{2/5} × 4{3/5} ==> 20{6/25}
+1. Multiply the fractions. Write it down.
+- {2/5} × {3/5} = {6/25} ; Write $\underline{\frac{6}{25}}$
+2. Multiply the whole number by itself plus 1. Write it down.
+- 4 × (4 + 1) = 20 ; Write $\underline{20}$
++ Two halves : 7{1/2} × 7{1/2} ==> 56{1/4}
+- {1/2} × {1/2} = {1/4} ; Write $\underline{\frac{1}{4}}$
+- 7 × (7 + 1) = 56 ; Write $\underline{56}$
++ Bigger fractions : 9{7/11} × 9{4/11} ==> 90{28/121}
+- {7/11} × {4/11} = {28/121} ; Write $\underline{\frac{28}{121}}$
+- 9 × (9 + 1) = 90 ; Write $\underline{90}$
+why $a$ times the two fractions makes $a \times 1$, one more $a$. So $a \times a + a = a \times (a + 1)$.
+
+# foil_multiplying_mixed_numbers_easy
+> FOIL, with the fractions as the ones digits and the whole numbers as the tens digits.
+= $a\frac{b}{c} \times d\frac{e}{f}$
+| Last : $a \times d$
+| Outer + Inner : $a \times \frac{e}{f} + \frac{b}{c} \times d$
+| First : $\frac{b}{c} \times \frac{e}{f}$
+? 5{2/3} × 6{1/5} ==> 35{2/15}
+1. **First:** multiply the fractions. Write it down.
+- {2/3} × {1/5} = {2/15} ; Write $\underline{\frac{2}{15}}$
+2. **Outer and Inner:** multiply each whole number by the other fraction. Add them and carry it.
+- 5 × {1/5} = 1 ; {2/3} × 6 = 4 ; 1 + 4 = 5 ; Carry $\boxed{5}$
+3. **Last:** multiply the whole numbers. Add the carry and write it down.
+- 5 × 6 = 30 ; 30 + [5] = 35 ; Write $\underline{35}$
++ Simplify the fraction : 4{4/5} × 10{1/4} ==> 49{1/5}
+- {4/5} × {1/4} = {1/5} ; Write $\underline{\frac{1}{5}}$
+- 4 × {1/4} = 1 ; {4/5} × 10 = 8 ; 1 + 8 = 9 ; Carry $\boxed{9}$
+- 4 × 10 = 40 ; 40 + [9] = 49 ; Write $\underline{49}$
++ Step 2 is not a whole number: write the fraction after step 2 : 3{1/2} × 5{1/4} ==> 18{3/8}
+- {1/2} × {1/4} = {1/8}
+- 3 × {1/4} = {3/4} ; {1/2} × 5 = 2{1/2} ; {3/4} + 2{1/2} = 3{1/4} ; {1/8} + {1/4} = {3/8} ; Write $\underline{\frac{3}{8}}$, carry $\boxed{3}$
+- 3 × 5 = 15 ; 15 + [3] = 18 ; Write $\underline{18}$
+tip Check first that step 2 gives whole numbers: here 5 divides 5, and 3 divides 6.
+
+# percent_of_number
+> Percent means out of 100. Pick the quick way that fits the numbers.
+## As a fraction
+= $p\%\text{ of }n = \frac{a}{b} \times n$
+@ {a/b} = the percent as a fraction
+picture bar
+? 75% of 48 ==> 36
+check .75*48
+1. Turn the percent into a fraction.
+- 75% = {3/4}
+2. Divide by the denominator.
+- 48 ÷ 4 = 12
+3. Multiply by the numerator.
+- 12 × 3 = 36
+table Know these : 50% > {1/2} ; 25% > {1/4} ; 20% > {1/5} ; 33{1/3}% > {1/3} ; 16{2/3}% > {1/6} ; 12{1/2}% > {1/8}
++ The numerator is 1 : 25% of 84 ==> 21
+check .25*84
+- 25% = {1/4}
+- 84 ÷ 4 = 21
+- 21 × 1 = 21
++ A percent with a fraction : 37{1/2}% of 64 ==> 24
+check .375*64
+- 37{1/2}% = {3/8}
+- 64 ÷ 8 = 8
+- 8 × 3 = 24
++ More than 100% : 150% of 26 ==> 39
+check 1.5*26
+- 150% = {3/2}
+- 26 ÷ 2 = 13
+- 13 × 3 = 39
+## From 10%
+= $10\%\text{ of }n = n \div 10$
+? 35% of 60 ==> 21
+check .35*60
+1. Find 10%: divide by 10.
+- 60 ÷ 10 = 6
+2. Multiply to get the tens of the percent.
+- 30% is 6 × 3 = 18
+3. Find what is left. 5% is half of 10%, and 1% is a tenth of it.
+- 5% is 6 ÷ 2 = 3
+4. Add.
+- 18 + 3 = 21
++ Nothing left : 40% of 70 ==> 28
+check .4*70
+- 70 ÷ 10 = 7
+- 40% is 7 × 4 = 28
+- Nothing is left
+- 28
++ 1% instead of 5% : 21% of 300 ==> 63
+check .21*300
+- 300 ÷ 10 = 30
+- 20% is 30 × 2 = 60
+- 1% is 30 ÷ 10 = 3
+- 60 + 3 = 63
+## Swap
+= $a\%\text{ of }b = b\%\text{ of }a$
+when The number after “of” is an easy percent, such as 25, 50 or 75
+? 36% of 25 ==> 9
+check .36*25
+1. Swap the two numbers.
+- 25% of 36
+2. Work out the easier one.
+- 36 ÷ 4 = 9
++ The number is 50 : 18% of 50 ==> 9
+check .18*50
+- 50% of 18
+- 18 ÷ 2 = 9
++ The number is 75 : 24% of 75 ==> 18
+check .24*75
+- 75% of 24
+- 24 ÷ 4 = 6 ; 6 × 3 = 18
+why $\frac{a}{100} \times b = \frac{b}{100} \times a$
+## Backwards
+= $m = \frac{a}{b} \times n$, so $n = m \div a \times b$
+? 45 is 62{1/2}% of what? ==> 72
+check 45/.625
+1. Turn the percent into a fraction.
+- 62{1/2}% = {5/8}
+2. Divide by the numerator.
+- 45 ÷ 5 = 9
+3. Multiply by the denominator.
+- 9 × 8 = 72
++ The numerator is 1 : 12 is 20% of what? ==> 60
+check 12/.2
+- 20% = {1/5}
+- 12 ÷ 1 = 12
+- 12 × 5 = 60
++ More than 100% : 30 is 125% of what? ==> 24
+check 30/1.25
+- 125% = {5/4}
+- 30 ÷ 5 = 6
+- 6 × 4 = 24
+
+# repeating_decimals
+> Put 9s under the digits that repeat.
+## All repeat
+= $.\overline{ab} = \frac{ab}{99}$
+when The line is over every digit
+? {.~57} ==> {19/33}
+1. Write the repeating digits as the numerator.
+- 57
+2. Write a 9 in the denominator for each of them.
+- {57/99}
+3. Simplify.
+- 57 ÷ 3 = 19 ; 99 ÷ 3 = 33
++ One digit : {.~6} ==> {2/3}
+- 6
+- {6/9}
+- 6 ÷ 3 = 2 ; 9 ÷ 3 = 3
++ A 0 in front counts too : {.~08} ==> {8/99}
+- 08
+- {8/99}
+- {8/99} is in simplest form
++ Three digits : {.~259} ==> {7/27}
+- 259
+- {259/999}
+- 259 ÷ 37 = 7 ; 999 ÷ 37 = 27
+tip Digits that add to a multiple of 9 can be divided by 9. If they add to a multiple of 3, divide by 3.
+why 100 of it is 57.5757…, and 1 of it is .5757…
+why Take one from the other: 99 of it is 57.
+## Some repeat
+= $.a\overline{b} = \frac{ab - a}{90}$
+when A digit before the line does not repeat
+? {.8~1} ==> {73/90}
+1. Write all the digits. Subtract the ones that don’t repeat. This is the numerator.
+- 81 − 8 = 73
+2. Write a 9 for each digit that repeats, then a 0 for each one that doesn’t.
+- {73/90}
+3. Simplify.
+- {73/90} is in simplest form
++ Simplify at the end : {.1~6} ==> {1/6}
+- 16 − 1 = 15
+- {15/90}
+- 15 ÷ 15 = 1 ; 90 ÷ 15 = 6
++ Two digits repeat : {.1~36} ==> {3/22}
+- 136 − 1 = 135
+- {135/990}
+- 135 ÷ 45 = 3 ; 990 ÷ 45 = 22
++ Two digits don’t repeat : {.41~6} ==> {5/12}
+- 416 − 41 = 375
+- {375/900}
+- 375 ÷ 75 = 5 ; 900 ÷ 75 = 12
+why 100 of it is 81.111…, and 10 of it is 8.111…
+why Take one from the other: 90 of it is 73.

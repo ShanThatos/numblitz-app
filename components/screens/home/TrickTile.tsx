@@ -2,7 +2,7 @@ import { memo } from "react";
 import { trickPath, TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { Text } from "~/components/ui/Text";
-import { mathWidth, parseNotation } from "~/lib/math";
+import { fromNotation, mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
@@ -21,7 +21,7 @@ export const TrickTile = memo(function TrickTile({
   large,
 }: TrickTileProps) {
   const colors = useColors();
-  const isLong = mathWidth(parseNotation(trick.example)) > 11.5;
+  const isLong = mathWidth(fromNotation(trick.example)) > 6.5;
   return (
     <Link href={trickPath(trick)} asChild>
       <Pressable
@@ -33,8 +33,8 @@ export const TrickTile = memo(function TrickTile({
         )}
       >
         <Maths
-          size={large ? (isLong ? 21 : 24) : isLong ? 15.5 : 19}
-          weight={700}
+          size={large ? (isLong ? 21 : 24) : isLong ? 16 : 19}
+          weight={600}
           color={done ? colors.ink : undefined}
         >
           {trick.example}

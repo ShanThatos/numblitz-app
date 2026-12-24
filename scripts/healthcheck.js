@@ -213,10 +213,17 @@ const expectQuestion = async (page, { question }, number) => {
       `question ${number} does not display`,
     );
   } else if (digits) {
-    expect(
-      (await page.locator("body").innerText()).includes(digits),
-      `question ${number} does not display`,
-    );
+    // Math is a drawing, with what it says as its label.
+    const math = page.getByRole("img", { name: digits });
+    const words = page.getByText(digits);
+    await math
+      .or(words)
+      .filter({ visible: true })
+      .first()
+      .waitFor()
+      .catch(() => {
+        throw new Error(`question ${number} does not display`);
+      });
   }
 };
 
@@ -327,6 +334,8 @@ const main = async () => {
       !missing.length,
       `no trick page for ${missing.map(({ name }) => name)}`,
     );
+    const [blank] = await table("tricks_view?select=name&lesson=is.null");
+    expect(!blank, `no explanation for ${blank?.name}`);
     drawer = families.at(-1).display_name;
     firstInDrawer = tricks.find(
       ({ family }) => family === families.at(-1).name,
@@ -405,7 +414,7 @@ const main = async () => {
     await page.getByText("Type a problem or a trick").click();
     const input = page.getByRole("textbox");
     await input.fill("32x25");
-    await page.getByText(/tricks work on/).waitFor();
+    await page.getByRole("img", { name: /tricks work on/ }).waitFor();
     await input.fill("roman");
     await page.getByRole("link", { name: "Roman Numerals" }).click();
     await page.getByRole("button", { name: "Quiz, 5:00" }).waitFor();

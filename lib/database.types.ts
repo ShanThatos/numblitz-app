@@ -192,6 +192,7 @@ export type Database = {
           family: string;
           model_id: number;
           order: number;
+          lesson: Json | null;
           page: Json;
           title: string;
           typing: Json;
@@ -201,6 +202,7 @@ export type Database = {
           family: string;
           model_id: number;
           order: number;
+          lesson: Json | null;
           page: Json;
           title: string;
           typing?: Json;
@@ -210,6 +212,7 @@ export type Database = {
           family?: string;
           model_id?: number;
           order?: number;
+          lesson?: Json | null;
           page?: Json;
           title?: string;
           typing?: Json;
@@ -330,6 +333,7 @@ export type Database = {
           id: number;
           name: string;
           order: number;
+          lesson: Json | null;
           page: Json;
           title: string;
           typing: Json;

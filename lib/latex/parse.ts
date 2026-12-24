@@ -1,0 +1,264 @@
+/**
+ * Reads the part of LaTeX that school maths needs. Anything it doesn't know
+ * gives null, and the formula is then shown with KaTeX in a web view.
+ */
+
+/** Decides the space between two neighbours, as in TeX. */
+export type Kind = "ord" | "bin" | "rel" | "open" | "close" | "punct" | "inner";
+
+export type TexNode =
+  | { type: "symbol"; char: string; italic?: boolean; kind: Kind }
+  | { type: "text"; text: string }
+  | { type: "space"; width: number }
+  | { type: "group"; body: TexNode[] }
+  | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
+  | { type: "script"; base: TexNode; sup?: TexNode[]; sub?: TexNode[] }
+  | { type: "delimited"; open: string; close: string; body: TexNode[] }
+  | { type: "sqrt" | "over" | "under" | "boxed" | "cancel"; body: TexNode[] }
+  | { type: "marked"; body: TexNode[] };
+
+const symbol = (char: string, kind: Kind, italic?: boolean): TexNode => ({
+  type: "symbol",
+  char,
+  kind,
+  italic,
+});
+
+const COMMANDS: Record<string, TexNode | undefined> = {
+  times: symbol("×", "bin"),
+  div: symbol("÷", "bin"),
+  cdot: symbol("⋅", "bin"),
+  pm: symbol("±", "bin"),
+  dots: symbol("…", "inner"),
+  ldots: symbol("…", "inner"),
+  cdots: symbol("⋯", "inner"),
+  to: symbol("→", "rel"),
+  rightarrow: symbol("→", "rel"),
+  leftarrow: symbol("←", "rel"),
+  Rightarrow: symbol("⇒", "rel"),
+  approx: symbol("≈", "rel"),
+  le: symbol("≤", "rel"),
+  leq: symbol("≤", "rel"),
+  ge: symbol("≥", "rel"),
+  geq: symbol("≥", "rel"),
+  lt: symbol("<", "rel"),
+  gt: symbol(">", "rel"),
+  circ: symbol("∘", "ord"),
+  pi: symbol("π", "ord", true),
+  "%": symbol("%", "ord"),
+  $: symbol("$", "ord"),
+  "&": symbol("&", "ord"),
+  ",": { type: "space", width: 0.1667 },
+  ":": { type: "space", width: 0.2222 },
+  ";": { type: "space", width: 0.2778 },
+  " ": { type: "space", width: 0.25 },
+  quad: { type: "space", width: 1 },
+};
+
+const KINDS: Record<string, Kind | undefined> = {
+  "+": "bin",
+  "−": "bin",
+  "=": "rel",
+  "<": "rel",
+  ">": "rel",
+  "(": "open",
+  "[": "open",
+  ")": "close",
+  "]": "close",
+  ",": "punct",
+  ";": "punct",
+  "×": "bin",
+  "÷": "bin",
+  "⋅": "bin",
+  "…": "inner",
+  "≈": "rel",
+  "≤": "rel",
+  "≥": "rel",
+  "→": "rel",
+};
+
+const WRAPPERS: Record<string, "over" | "under" | "boxed" | "cancel" | "sqrt"> =
+  {
+    overline: "over",
+    underline: "under",
+    boxed: "boxed",
+    cancel: "cancel",
+    sqrt: "sqrt",
+  };
+
+class Unknown extends Error {}
+
+class Reader {
+  private at = 0;
+  constructor(private source: string) {}
+
+  private skipSpaces() {
+    while (this.source[this.at] === " ") this.at++;
+  }
+
+  /** The raw text of a group in braces. */
+  private raw() {
+    const end = this.source.indexOf("}", this.at);
+    if (this.source[this.at] !== "{" || end < 0) throw new Unknown();
+    const inside = this.source.slice(this.at + 1, end);
+    this.at = end + 1;
+    return inside;
+  }
+
+  /** What a command or a script applies to: a group, or the next symbol. */
+  private argument(): TexNode[] {
+    this.skipSpaces();
+    if (this.source[this.at] === "{") {
+      this.at++;
+      return this.list("}");
+    }
+    const node = this.atom();
+    return node.type === "group" ? node.body : [node];
+  }
+
+  private command(): TexNode {
+    const name = /^(?:[a-zA-Z]+|.)/.exec(this.source.slice(this.at))?.[0];
+    if (!name) throw new Unknown();
+    this.at += name.length;
+    const known = COMMANDS[name];
+    if (known) return known;
+    if (name in WRAPPERS) {
+      if (this.source[this.at] === "[") throw new Unknown();
+      return { type: WRAPPERS[name], body: this.argument() };
+    }
+    switch (name) {
+      case "text":
+        return { type: "text", text: this.raw() };
+      case "frac":
+      case "dfrac":
+      case "tfrac": {
+        const top = this.argument();
+        const bottom = this.argument();
+        return { type: "frac", top, bottom, large: name === "dfrac" };
+      }
+      // Our own command, for the digits that a step is about.
+      case "mark":
+        return { type: "marked", body: this.argument() };
+      case "left": {
+        const open = this.source[this.at++];
+        const body = this.list("\\right");
+        const close = this.source[this.at++];
+        if (open !== "(" || close !== ")") throw new Unknown();
+        return { type: "delimited", open, close, body };
+      }
+      default:
+        throw new Unknown();
+    }
+  }
+
+  private atom(): TexNode {
+    const char = this.source[this.at++] as string | undefined;
+    if (char === undefined) throw new Unknown();
+    if (char === "\\") return this.command();
+    if (char === "{") return { type: "group", body: this.list("}") };
+    if ("}^_&#~$".includes(char)) throw new Unknown();
+    if (/[a-zA-Z]/.test(char)) return symbol(char, "ord", true);
+    if (char === ",") {
+      // A comma inside a number, as in 1,250, has no space after it.
+      const inNumber =
+        /\d,$/.test(this.source.slice(0, this.at)) &&
+        /^\d{3}(?!\d)/.test(this.source.slice(this.at));
+      return symbol(char, inNumber ? "ord" : "punct");
+    }
+    const shown = char === "-" ? "−" : char === "·" ? "⋅" : char;
+    const kind = KINDS[shown];
+    if (!kind && !/[\d.:/!?'’%°]/.test(shown)) throw new Unknown();
+    return symbol(shown, kind ?? "ord");
+  }
+
+  /** Everything up to `end`, or to the end of the source. */
+  list(end = ""): TexNode[] {
+    const nodes: TexNode[] = [];
+    for (;;) {
+      this.skipSpaces();
+      if (this.at >= this.source.length) {
+        if (end) throw new Unknown();
+        return nodes;
+      }
+      if (end && this.source.startsWith(end, this.at)) {
+        this.at += end.length;
+        return nodes;
+      }
+      const char = this.source[this.at];
+      if (char !== "^" && char !== "_") {
+        nodes.push(this.atom());
+        continue;
+      }
+      this.at++;
+      const script = this.argument();
+      const base = nodes.pop() ?? { type: "group", body: [] };
+      const node =
+        base.type === "script" ? base : ({ type: "script", base } as const);
+      nodes.push(
+        char === "^" ? { ...node, sup: script } : { ...node, sub: script },
+      );
+    }
+  }
+}
+
+/** The contents of a formula, without its dollar signs. */
+export const parseTex = (source: string): TexNode[] | null => {
+  try {
+    return new Reader(source).list();
+  } catch (error) {
+    if (error instanceof Unknown) return null;
+    throw error;
+  }
+};
+
+const SPOKEN: Record<string, string | undefined> = {
+  "⋅": "·",
+  "⋯": "…",
+  "∘": " degrees",
+  "→": "to",
+};
+
+/** What a screen reader says. */
+export const texToSpeech = (nodes: TexNode[]): string =>
+  nodes
+    .map((node): string => {
+      switch (node.type) {
+        case "symbol": {
+          const char = SPOKEN[node.char] ?? node.char;
+          return ["bin", "rel"].includes(node.kind)
+            ? ` ${char} `
+            : node.kind === "punct"
+              ? `${char} `
+              : char;
+        }
+        case "text":
+          return node.text;
+        case "space":
+          return " ";
+        case "frac":
+          return ` ${texToSpeech(node.top)} over ${texToSpeech(node.bottom)} `;
+        case "script": {
+          const base = texToSpeech([node.base]);
+          const isNumber = node.base.type === "symbol" && !node.base.italic;
+          const sub = node.sub
+            ? ` ${isNumber ? "base" : "sub"} ${texToSpeech(node.sub)}`
+            : "";
+          const sup = node.sup ? texToSpeech(node.sup) : "";
+          return `${base}${sub}${
+            !sup || sup.includes("degrees") ? sup : ` to the power ${sup}`
+          }`;
+        }
+        case "delimited":
+          return `${node.open}${texToSpeech(node.body)}${node.close}`;
+        case "sqrt":
+          return `the square root of ${texToSpeech(node.body)}`;
+        case "over":
+          return `${texToSpeech(node.body)} repeating`;
+        default:
+          return texToSpeech(node.body);
+      }
+    })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/(^|[(=×÷+,] ?)− /g, "$1−");

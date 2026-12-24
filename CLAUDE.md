@@ -15,7 +15,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 - The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. There is no backup server. The app and the function each try again after a brief failure.
 - Adding a trick is a database change, not a code change. A trick needs a row in each of:
   - `mathgen_models`: its name, code and `hidden` flag. Its category is only part of its address now.
-  - `trick_pages`: its drawer (`trick_families`), example problem, typing direction and explanation, as blocks that `lib/trickPage.ts` describes.
+  - `trick_pages`: its drawer (`trick_families`), example problem, typing direction and explanation (`lesson`). Write the explanation in `content/lessons` (see its README), then `node scripts/lessons.js new.sql <name>` checks its math and writes the SQL. `page` is an older form that nothing reads.
   - `trick_search`: the private rule for which typed problems it works on. The healthcheck fails if a visible trick has no page.
 - The app reads tricks from `tricks_view`. Apps released before the redesign read `mathgen_models_view` with the old explanations, so keep those working.
 - Merging to `main` in this repo ships nothing by itself.

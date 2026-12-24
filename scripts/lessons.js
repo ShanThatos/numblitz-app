@@ -1,0 +1,505 @@
+// Turns the explanations in content/lessons into the JSON that the app reads
+// from trick_pages.lesson, after checking the arithmetic in every line.
+//
+//   node scripts/lessons.js                       checks all of them
+//   node scripts/lessons.js lessons.json          also writes the JSON
+//   node scripts/lessons.js new.sql name name     writes a migration for these
+//
+// The form is described in content/lessons/README.md.
+const fs = require("node:fs");
+const path = require("node:path");
+require("sucrase/register/ts");
+const { fromNotation, parseMathText } = require("../lib/math.ts");
+const { parseTex } = require("../lib/latex/parse.ts");
+
+const problems = [];
+let trick = "";
+const complain = (message) => problems.push(`${trick}: ${message}`);
+
+// --- Reading ---------------------------------------------------------------
+
+/** Notation to LaTeX. [1] is a carried number, and $…$ is LaTeX already. */
+const tex = (source, prose = false) => {
+  const result = source
+    .split(/(\$[^$]+\$)/)
+    .map((part, i) => {
+      if (i % 2) return part;
+      const spaces = [/^\s/.test(part), /\s$/.test(part)].map((s) =>
+        s ? " " : "",
+      );
+      const text = fromNotation(
+        part.trim().replace(/\[(\d+)\]/g, "⟦$1⟧"),
+        prose,
+      );
+      return text ? spaces[0] + text + spaces[1] : part;
+    })
+    .join("")
+    .replace(/⟦/g, "\\boxed{")
+    .replace(/⟧/g, "}")
+    // Fractions with work in them are drawn large.
+    .replace(/\\frac(?=\{[^{}]*[×+−])/g, "\\dfrac");
+  if (!parseMathText(result)) complain(`can't draw "${source}"`);
+  return result;
+};
+
+const words = (source) => tex(source, true);
+
+const split = (line, separator = " : ") => {
+  const at = line.indexOf(separator);
+  if (at < 0) {
+    complain(`"${separator.trim()}" missing in "${line}"`);
+    return [line, ""];
+  }
+  return [line.slice(0, at).trim(), line.slice(at + separator.length).trim()];
+};
+
+/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2". */
+const readStep = (source, rightToLeft) => {
+  const step = { math: [] };
+  for (const line of source.split(" ; ").map((line) => line.trim())) {
+    const written = /^([ws]) (\S+)(?: (\d+))?$/.exec(line);
+    const arcs = /^arcs (.+)$/.exec(line);
+    if (written) {
+      const [, kind, digits, carry] = written;
+      const before = step.written ?? "";
+      step.written = rightToLeft ? digits + before : before + digits;
+      if (kind === "w")
+        step.math.push(
+          `Write $\\underline{${digits}}$${carry ? `, carry $\\boxed{${carry}}$` : ""}`,
+        );
+    } else if (arcs) {
+      step.arcs = arcs[1]
+        .split(" ")
+        .map((pair) => pair.split("-").map((digit) => Number(digit)));
+    } else if (line) {
+      step.math.push(tex(line));
+    }
+  }
+  return step;
+};
+
+/** Fills the answer's boxes with the digits that the steps write. */
+const addTiles = (worked, rightToLeft) => {
+  const steps = worked.steps.filter((step) => step.written);
+  const all = steps.map((step) => step.written);
+  if (rightToLeft) all.reverse();
+  const total = all.join("");
+  if (steps.length && total !== worked.answer.replace(/[$,]|_\{\d+\}/g, "")) {
+    complain(`the steps write ${total}, not ${worked.answer}`);
+  }
+  let before = "";
+  for (const step of steps) {
+    const blank = "_".repeat(
+      total.length - before.length - step.written.length,
+    );
+    const now = `[${step.written}]`;
+    step.soFar = rightToLeft ? blank + now + before : before + now + blank;
+    before = rightToLeft ? step.written + before : before + step.written;
+    delete step.written;
+  }
+};
+
+const FORMULA_KEYS = { "=": "formula", "@": "letters" };
+
+const read = (source) => {
+  const lesson = { idea: "", sections: [] };
+  let section;
+  let worked;
+  const newSection = (label) => {
+    section = { ...(label && { label }), steps: [], examples: [] };
+    lesson.sections.push(section);
+    worked = undefined;
+  };
+  const start = (line) => {
+    const [problem, answer] = split(line, " ==> ");
+    return { problem: tex(problem), answer: tex(answer), steps: [] };
+  };
+  for (const line of source.split("\n")) {
+    if (!line.trim()) continue;
+    const [, key, rest] = /^(\S+)\s*(.*)$/.exec(line.trim());
+    if (key === ">") lesson.idea = words(rest);
+    else if (key === "##") newSection(tex(rest));
+    else {
+      if (!section) newSection();
+      if (key in FORMULA_KEYS) {
+        const text = tex(rest, key === "@");
+        (section[FORMULA_KEYS[key]] ??= []).push(
+          key === "=" ? text.replaceAll("\\frac", "\\dfrac") : text,
+        );
+      } else if (key === "|") {
+        (section.parts ??= []).push(split(rest).map((part) => tex(part)));
+      } else if (key === "rtl") section.rightToLeft = true;
+      else if (key === "groups") {
+        section.groups = rest
+          .split(" , ")
+          .map((g) => split(g, " > ").map((part) => tex(part)));
+      } else if (key === "picture") {
+        const [name, caption] = rest.split(" : ");
+        section.picture = name;
+        if (caption) section.caption = words(caption);
+      } else if (key === "chart") section.chart = rest;
+      else if (key === "when") (section.useWhen ??= []).push(words(rest));
+      else if (key === "table") {
+        const [title, rows] = split(rest);
+        section.table = {
+          title,
+          rows: rows
+            .split(" ; ")
+            .map((row) => split(row, " > ").map((part) => tex(part))),
+        };
+      } else if (key === "tip") section.tip = words(rest);
+      else if (key === "why") (section.why ??= []).push(words(rest));
+      else if (key === "?") {
+        worked = start(rest);
+        Object.assign(section, worked);
+        worked = section;
+      } else if (key === "+") {
+        const [when, example] = split(rest);
+        worked = { when: words(when), ...start(example) };
+        section.examples.push(worked);
+      } else if (key === "given") worked.given = tex(rest);
+      else if (key === "check") {
+        Object.defineProperty(worked, "check", { value: rest });
+      } else if (/^\d+\.$/.test(key))
+        worked.steps.push({ do: words(rest), math: [] });
+      else if (key === "-") {
+        const step = readStep(rest, section.rightToLeft);
+        const last = worked.steps.at(-1);
+        // The first "-" after a step in words belongs to it.
+        if (worked === section) {
+          Object.assign(last, step, { math: [...last.math, ...step.math] });
+        } else worked.steps.push(step);
+      } else complain(`what is "${line}"?`);
+    }
+  }
+  return lesson;
+};
+
+// --- Checking --------------------------------------------------------------
+
+class CannotTell extends Error {}
+
+/** The number that a formula stands for. */
+const evaluate = (nodes) => {
+  let at = 0;
+  const peek = () => nodes[at];
+  const isChar = (...chars) =>
+    peek()?.type === "symbol" && chars.includes(peek().char);
+
+  const digitsOf = (list) => {
+    if (!list.every((n) => n.type === "symbol" && /^[\d.]$/.test(n.char))) {
+      throw new CannotTell();
+    }
+    return list.map((n) => n.char).join("");
+  };
+
+  const number = () => {
+    // Digits, perhaps with an exponent, a base or repeating digits at the end.
+    let digits = "";
+    while (at < nodes.length) {
+      const node = peek();
+      if (
+        node.type === "symbol" &&
+        /^[\d.,]$/.test(node.char) &&
+        !node.italic
+      ) {
+        if (node.char === "," && node.kind === "punct") break;
+        if (node.char !== ",") digits += node.char;
+        at++;
+      } else if (node.type === "under") {
+        digits += digitsOf(node.body);
+        at++;
+      } else if (node.type === "over") {
+        at++;
+        const repeats = digitsOf(node.body);
+        return Number(digits + repeats.repeat(20).slice(0, 30));
+      } else if (
+        node.type === "script" &&
+        node.base.type === "symbol" &&
+        /^\d$/.test(node.base.char)
+      ) {
+        at++;
+        digits += node.base.char;
+        const value = node.sub
+          ? parseInt(digits, evaluate(node.sub))
+          : Number(digits);
+        return node.sup ? value ** evaluate(node.sup) : value;
+      } else break;
+    }
+    if (!digits || Number.isNaN(Number(digits))) throw new CannotTell();
+    return Number(digits);
+  };
+
+  const single = () => {
+    const node = peek();
+    if (!node) throw new CannotTell();
+    if (isChar("−")) {
+      at++;
+      return -factor();
+    }
+    if (isChar("$")) {
+      at++;
+      return single();
+    }
+    if (isChar("(")) {
+      at++;
+      const value = sum();
+      const close = peek();
+      if (isChar(")")) {
+        at++;
+        return value;
+      }
+      if (close?.type === "script" && close.base.char === ")" && close.sup) {
+        at++;
+        return value ** evaluate(close.sup);
+      }
+      throw new CannotTell();
+    }
+    switch (node.type) {
+      case "frac":
+        at++;
+        return evaluate(node.top) / evaluate(node.bottom);
+      case "delimited":
+      case "group":
+      case "boxed":
+      case "marked":
+        at++;
+        return evaluate(node.body);
+      case "sqrt":
+        at++;
+        return Math.sqrt(evaluate(node.body));
+      case "script":
+        if (/^\d$/.test(node.base.char ?? "")) return number();
+        if (!node.sup) throw new CannotTell();
+        at++;
+        return evaluate([node.base]) ** evaluate(node.sup);
+      default: {
+        const value = number();
+        // A mixed number, such as 3 1/2.
+        if (peek()?.type === "frac") return value + single();
+        return value;
+      }
+    }
+  };
+
+  const factor = () => {
+    let value = single();
+    while (isChar("%", "!")) {
+      if (isChar("!")) throw new CannotTell();
+      value /= 100;
+      at++;
+    }
+    return value;
+  };
+
+  const product = () => {
+    let value = factor();
+    for (;;) {
+      if (isChar("×", "⋅")) {
+        at++;
+        value *= factor();
+      } else if (isChar("÷")) {
+        at++;
+        value /= factor();
+      } else if (isChar("(")) value *= factor();
+      else return value;
+    }
+  };
+
+  const sum = () => {
+    let value = product();
+    for (;;) {
+      if (isChar("+")) {
+        at++;
+        value += product();
+      } else if (isChar("−")) {
+        at++;
+        value -= product();
+      } else return value;
+    }
+  };
+
+  const result = sum();
+  if (at < nodes.length || !Number.isFinite(result)) throw new CannotTell();
+  return result;
+};
+
+const valueOf = (nodes) => {
+  try {
+    return evaluate(nodes);
+  } catch (error) {
+    if (error instanceof CannotTell) return undefined;
+    throw error;
+  }
+};
+
+const close = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a));
+
+const formulasIn = (text) =>
+  text
+    .replaceAll("\\$", "")
+    .split("$")
+    .filter((_, i) => i % 2);
+
+const unchecked = [];
+
+const checkLine = (line) => {
+  for (const formula of formulasIn(line)) {
+    const sides = [[]];
+    for (const node of parseTex(formula) ?? []) {
+      if (node.type === "symbol" && "=≈".includes(node.char)) sides.push([]);
+      else sides.at(-1).push(node);
+    }
+    if (sides.length < 2) continue;
+    const remainder = /^(\d+) ÷ (\d+) = (\d+)\\text\{ R\}(\d+)$/.exec(formula);
+    if (remainder) {
+      const [a, b, whole, rest] = remainder.slice(1).map(Number);
+      if (a !== b * whole + rest || rest >= b) complain(`wrong: ${line}`);
+      continue;
+    }
+    const values = sides.map(valueOf);
+    if (values.includes(undefined)) unchecked.push(`${trick}: ${line}`);
+    const known = values.filter((value) => value !== undefined);
+    const tolerance = formula.includes("≈")
+      ? (a, b) => Math.abs(a - b) <= 0.2 * Math.abs(a)
+      : close;
+    if (!known.every((value) => tolerance(known[0], value))) {
+      complain(`wrong: ${line} (${known.join(", ")})`);
+    }
+  }
+};
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const HELPERS = {
+  gcd,
+  lcm: (a, b) => (a * b) / gcd(a, b),
+  range: (from, to, step = 1) =>
+    Array.from(
+      { length: Math.floor((to - from) / step) + 1 },
+      (_, i) => from + i * step,
+    ),
+  total: (list) => list.reduce((a, b) => a + b, 0),
+  divisors: (n) => HELPERS.range(1, n).filter((d) => n % d === 0),
+  base: (n, b) => Number(n.toString(b)),
+  from: (n, b) => parseInt(String(n), b),
+  roman: (n) =>
+    [
+      ["M", 1000],
+      ["CM", 900],
+      ["D", 500],
+      ["CD", 400],
+      ["C", 100],
+      ["XC", 90],
+      ["L", 50],
+      ["XL", 40],
+      ["X", 10],
+      ["IX", 9],
+      ["V", 5],
+      ["IV", 4],
+      ["I", 1],
+    ].reduce((text, [letters, value]) => {
+      const times = Math.floor(n / value);
+      n -= times * value;
+      return text + letters.repeat(times);
+    }, ""),
+  polygonal: (s, n) => ((n * (n - 1)) / 2) * (s - 2) + n,
+  mixed: (a, b, c) => a + b / c,
+};
+
+const plain = (text) => text.replace(/[$\\]/g, "").replaceAll("\\ ", "");
+
+const checkWorked = (worked) => {
+  const { problem, answer, steps } = worked;
+  for (const step of steps) step.math.forEach(checkLine);
+  const name = plain(problem);
+  const answerFormula = formulasIn(answer);
+  const answerValue =
+    answerFormula.length === 1
+      ? valueOf(parseTex(answerFormula[0]))
+      : undefined;
+  if (worked.check) {
+    // A check gives a number or a text.
+    const names = Object.keys(HELPERS);
+    const value = new Function(...names, `return (${worked.check});`)(
+      ...Object.values(HELPERS),
+    );
+    const isRight =
+      typeof value === "string"
+        ? value === plain(answer)
+        : close(value, answerValue ?? NaN);
+    if (!isRight) {
+      complain(`${name}: the check gives ${value}, not ${plain(answer)}`);
+    }
+  } else {
+    const formulas = formulasIn(problem);
+    const text = problem.replace(/\$[^$]*\$/g, "").trim();
+    const value =
+      formulas.length === 1 && !text
+        ? valueOf(parseTex(formulas[0]))
+        : undefined;
+    if (value === undefined || answerValue === undefined) {
+      complain(`${name} needs a check`);
+    } else if (!close(value, answerValue)) {
+      complain(`${name} is ${value}, not ${plain(answer)}`);
+    }
+  }
+};
+
+const FOLDER = path.join(__dirname, "../content/lessons");
+const lessons = {};
+for (const file of fs.readdirSync(FOLDER).sort()) {
+  if (!file.endsWith(".txt")) continue;
+  const parts = fs.readFileSync(path.join(FOLDER, file), "utf8").split(/^# /m);
+  for (const part of parts.slice(1)) {
+    const end = part.indexOf("\n");
+    trick = part.slice(0, end).trim();
+    const lesson = read(part.slice(end));
+    if (!lesson.idea) complain("no idea");
+    for (const section of lesson.sections) {
+      const label = section.label ?? "";
+      if (section.problem === undefined) {
+        if (!section.chart) complain(`${label} has no worked problem`);
+      } else {
+        for (const worked of [section, ...section.examples]) {
+          addTiles(worked, section.rightToLeft);
+          checkWorked(worked);
+          if (worked.steps.length !== section.steps.length) {
+            complain(
+              `${plain(worked.problem)}: ${worked.steps.length} steps, not ${section.steps.length}`,
+            );
+          }
+        }
+        if (section.examples.length < 2) complain(`${label}: under 2 examples`);
+      }
+      if (!section.examples.length) delete section.examples;
+    }
+    lessons[trick] = lesson;
+  }
+}
+
+if (process.env.UNCHECKED) console.log(unchecked.join("\n"));
+console.log(
+  `${Object.keys(lessons).length} explanations, ${problems.length} problems`,
+);
+if (problems.length) {
+  console.log(problems.join("\n"));
+  process.exitCode = 1;
+}
+
+const [target, ...names] = process.argv.slice(2);
+if (target?.endsWith(".sql")) {
+  const rows = (names.length ? names : Object.keys(lessons)).map(
+    (name) => `('${name}', $lesson$${JSON.stringify(lessons[name])}$lesson$)`,
+  );
+  fs.writeFileSync(
+    target,
+    `update public.trick_pages as page set lesson = new.lesson::jsonb
+from public.mathgen_models as trick, (values
+${rows.join(",\n")}
+) as new (name, lesson)
+where trick.name = new.name and page.model_id = trick.id;
+`,
+  );
+} else if (target) {
+  fs.writeFileSync(target, `${JSON.stringify(lessons, null, 1)}\n`);
+}

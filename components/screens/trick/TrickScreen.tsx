@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Trick } from "~/api/tricks";
-import { Maths } from "~/components/math/Maths";
+import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { SplitPage } from "~/components/ui/SplitPage";
@@ -8,17 +8,12 @@ import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
-import { ArrowLeft, ChevronLeft } from "lucide-react-native";
+import { ChevronLeft } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Explanation } from "./Explanation";
 import { Lead } from "./Lead";
 
 const INK = "#121014";
-
-const problemSize = (problem: string) => {
-  const length = problem.replace(/[{}]/g, "").length;
-  return length > 24 ? 20 : length > 15 ? 25 : 33;
-};
 
 interface TrickScreenProps {
   trick: Trick;
@@ -36,14 +31,9 @@ export default function TrickScreen({
   onRefresh,
 }: TrickScreenProps) {
   const goBack = useGoBack("/");
-  const { idea, sections } = trick.page;
+  const { idea, sections } = trick.lesson;
   const [current, setCurrent] = useState(0);
   const section = sections[current] ?? sections[0];
-  // A chart comes first, and a chain already starts with the problem.
-  const problem =
-    section.chart || section.chain?.[0] === section.problem
-      ? undefined
-      : section.problem;
 
   return (
     <SplitPage
@@ -76,9 +66,9 @@ export default function TrickScreen({
             >
               {trick.title}
             </Text>
-            <Maths size={17} color={INK}>
+            <MathText size={17} color={INK}>
               {idea}
-            </Maths>
+            </MathText>
           </View>
           {sections.length > 1 && (
             <View role="tablist" className="flex-row flex-wrap gap-2">
@@ -95,37 +85,18 @@ export default function TrickScreen({
                     i === current && "bg-ink",
                   )}
                 >
-                  <Maths
+                  <MathText
                     size={15}
                     weight={600}
                     color={i === current ? "#fff" : INK}
                   >
                     {label ?? ""}
-                  </Maths>
+                  </MathText>
                 </Pressable>
               ))}
             </View>
           )}
-          {problem && (
-            <Maths
-              size={problemSize(problem)}
-              weight={700}
-              color={INK}
-              align="center"
-              lineHeight={1.15}
-            >
-              {problem}
-            </Maths>
-          )}
           <Lead section={section} />
-          {section.rightToLeft && (
-            <View className="flex-row items-center justify-center gap-2">
-              <ArrowLeft size={20} strokeWidth={2.4} color={INK} />
-              <Text className="text-[15px] text-ink font-medium">
-                Write the answer from right to left
-              </Text>
-            </View>
-          )}
         </View>
       }
       footer={<Footer onPractice={onPractice} onQuiz={onQuiz} />}

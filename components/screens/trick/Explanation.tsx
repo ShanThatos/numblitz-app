@@ -1,22 +1,21 @@
 import { ReactNode } from "react";
-import { AnswerTiles } from "~/components/math/AnswerTiles";
-import { Maths } from "~/components/math/Maths";
+import { MathText } from "~/components/math/MathText";
 import { Text } from "~/components/ui/Text";
+import useWideScreen from "~/hooks/use-wide-screen";
+import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
-import { parseSoFar, TrickSection, TrickStep } from "~/lib/trickPage";
+import { LessonSection } from "~/lib/trickPage";
+import { cn } from "~/lib/utils";
 import { Check } from "lucide-react-native";
 import { View } from "react-native";
 import { CHARTS } from "./charts";
+import { ExampleCard, StepsCard } from "./WorkedCard";
 
-const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" aria-level={2} className="text-xl font-bold">
-    {children}
-  </Text>
-);
-
-const Box = ({ title, children }: { title: string; children: ReactNode }) => (
-  <View className="gap-2.5 rounded-2xl border border-line bg-card px-4 py-3.5">
-    <Text className="font-bold">{title}</Text>
+const Part = ({ title, children }: { title: string; children: ReactNode }) => (
+  <View className="gap-3">
+    <Text role="heading" aria-level={2} className="text-xl font-bold">
+      {title}
+    </Text>
     {children}
   </View>
 );
@@ -30,7 +29,7 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
         <View key={reason} className="flex-row items-center gap-2">
           <Check size={18} strokeWidth={3} color={colors.fg} />
           <View className="flex-1">
-            <Maths size={16}>{reason}</Maths>
+            <MathText size={16}>{reason}</MathText>
           </View>
         </View>
       ))}
@@ -38,134 +37,89 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
   );
 };
 
-const Step = ({ step, number }: { step: TrickStep; number: number }) => {
-  const tiles = step.soFar ? parseSoFar(step.soFar) : [];
-  const size = tiles.length > 7 ? 20 : tiles.length > 5 ? 25 : 29;
+const Table = ({ rows }: { rows: [string, string][] }) => {
+  const widest = Math.max(...rows.flat().map(mathWidth));
+  const columns = widest > 9 ? 1 : widest > 6.5 ? 2 : Math.min(rows.length, 3);
+  // The outer gap makes up for the half gap around each cell.
   return (
-    <View className="flex-row gap-3">
-      <View className="h-[30px] w-[30px] items-center justify-center rounded-[10px] bg-coral">
-        <Text className="text-ink font-bold">{number}</Text>
-      </View>
-      <View className="flex-1 gap-[7px] pt-[3px]">
-        <Maths size={17}>{step.do}</Maths>
-        <View className="flex-row flex-wrap items-center justify-between gap-2.5">
-          <View className="gap-1">
-            {step.math?.map((line, i) => (
-              <Maths key={i} size={19} weight={600}>
-                {line}
-              </Maths>
-            ))}
+    <View className="rounded-[18px] border border-line bg-card p-3">
+      <View className="-m-1 flex-row flex-wrap">
+        {rows.map(([when, value]) => (
+          <View
+            key={when}
+            className="p-1"
+            style={{ width: `${(100 / columns).toString()}%` as `${number}%` }}
+          >
+            <View
+              className={cn(
+                "grow items-center justify-center gap-1 rounded-[10px] bg-pale px-2 py-1.5",
+                columns === 1 &&
+                  "flex-row flex-wrap justify-between gap-x-3 px-3",
+              )}
+            >
+              <MathText size={15} align={columns === 1 ? "left" : "center"}>
+                {when}
+              </MathText>
+              <MathText size={18} align={columns === 1 ? "right" : "center"}>
+                {value}
+              </MathText>
+            </View>
           </View>
-          {!!tiles.length && <AnswerTiles tiles={tiles} size={size} />}
-        </View>
+        ))}
       </View>
     </View>
   );
 };
 
 /** Everything under the coral part of a trick's page. */
-export function Explanation({ section }: { section: TrickSection }) {
-  const colors = useColors();
-  const { steps, answer, table, rule, tip, examples, why, useWhen } = section;
+export function Explanation({ section }: { section: LessonSection }) {
+  const wide = useWideScreen();
+  const { table, tip, examples, why, useWhen } = section;
   const Chart = section.chart ? CHARTS[section.chart] : undefined;
 
   return (
-    <View className="gap-[18px]">
+    <View className="gap-6">
       {useWhen && <UseWhen reasons={useWhen} />}
       {Chart && <Chart />}
-      {steps && (
-        <>
-          {Chart ? (
-            <View className="gap-1.5 pt-2">
-              <Heading>Try one</Heading>
-              <Maths size={24} weight={700}>
-                {section.problem ?? ""}
-              </Maths>
-            </View>
-          ) : (
-            <Heading>How to do it</Heading>
-          )}
-          {steps.map((step, i) => (
-            <Step key={i} step={step} number={i + 1} />
-          ))}
-        </>
-      )}
-      {steps && answer && (
-        <View className="min-h-[54px] flex-row items-center justify-between gap-3 rounded-2xl bg-strong px-[18px] py-2.5">
-          <Text className="text-[17px] text-onstrong">Answer</Text>
-          <Maths size={26} weight={700} color={colors.onstrong}>
-            {answer}
-          </Maths>
-        </View>
+      {!!section.steps.length && (
+        <Part title={Chart ? "How to use it" : "Steps"}>
+          <StepsCard worked={section} />
+        </Part>
       )}
       {table && (
-        <Box title={table.title}>
-          <View className="-m-1 flex-row flex-wrap">
-            {table.rows.map(([when, value]) => (
-              <View
-                key={when}
-                className="p-1"
-                style={{
-                  width:
-                    table.rows.length > 4
-                      ? "33.33%"
-                      : (`${(100 / table.rows.length).toString()}%` as `${number}%`),
-                }}
-              >
-                <View className="min-h-[52px] items-center justify-center rounded-[10px] bg-pale py-1">
-                  <Maths size={14}>{when}</Maths>
-                  <Maths size={18} weight={700}>
-                    {value}
-                  </Maths>
-                </View>
-              </View>
-            ))}
-          </View>
-        </Box>
-      )}
-      {rule && (
-        <Box title="The rule">
-          <Maths size={20} weight={600}>
-            {rule}
-          </Maths>
-        </Box>
+        <Part title={table.title}>
+          <Table rows={table.rows} />
+        </Part>
       )}
       {tip && (
         <View className="gap-1 rounded-2xl bg-pale px-4 py-3">
           <Text className="font-bold">Tip</Text>
-          <Maths size={16} lineHeight={1.45}>
+          <MathText size={16} lineHeight={1.45}>
             {tip}
-          </Maths>
+          </MathText>
         </View>
       )}
-      {examples?.map(({ problem, lines, answer }) => (
-        <View key={problem} className="gap-2 border-t border-line pt-3.5">
-          <View className="flex-row items-center justify-between gap-2.5">
-            <View className="shrink">
-              <Maths size={20} weight={700}>
-                {problem}
-              </Maths>
-            </View>
-            <Maths size={20} weight={700}>
-              {answer}
-            </Maths>
-          </View>
-          <View className="gap-1">
-            {lines.map((line, i) => (
-              <Maths key={i} size={17} color={colors.soft}>
-                {line}
-              </Maths>
+      {!!examples?.length && (
+        <Part title="More examples">
+          <View className="-m-1.5 flex-row flex-wrap">
+            {examples.map((example, i) => (
+              <View key={i} className={cn("p-1.5", wide ? "w-1/2" : "w-full")}>
+                <ExampleCard worked={example} />
+              </View>
             ))}
           </View>
-        </View>
-      ))}
+        </Part>
+      )}
       {why && (
-        <View className="gap-2 border-t border-line pt-3.5">
-          <Text className="text-[17px] font-bold">Why it works</Text>
-          <Maths size={16} lineHeight={1.5}>
-            {why}
-          </Maths>
-        </View>
+        <Part title="Why it works">
+          <View className="gap-1">
+            {why.map((line) => (
+              <MathText key={line} size={16} lineHeight={1.5}>
+                {line}
+              </MathText>
+            ))}
+          </View>
+        </Part>
       )}
     </View>
   );

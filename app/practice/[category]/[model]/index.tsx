@@ -3,6 +3,7 @@ import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
+import { parseMathText } from "~/lib/math";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { Platform, View } from "react-native";
@@ -37,7 +38,10 @@ export default function TrickRoute() {
       {Platform.OS === "web" && (
         <Head>
           <title>{`${trick.title} | NumBlitz`}</title>
-          <meta name="description" content={trick.page.idea} />
+          <meta
+            name="description"
+            content={parseMathText(trick.lesson.idea)?.speech}
+          />
         </Head>
       )}
       <TrickScreen

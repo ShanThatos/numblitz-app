@@ -1,5 +1,5 @@
 import { supabase } from "~/lib/clients";
-import { TrickPage } from "~/lib/trickPage";
+import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
 
 /** How the answer comes out of a trick, which decides where typing starts. */
@@ -18,7 +18,7 @@ export interface TrickSummary {
 export interface Trick extends TrickSummary {
   /** By the name of the kind of problem, with "*" for all others. */
   typing: Record<string, Typing | undefined>;
-  page: TrickPage;
+  lesson: Lesson;
 }
 
 export interface TrickFamily {
@@ -62,7 +62,7 @@ export const useTrick = (name: string) =>
       (
         await supabase
           .from("tricks_view")
-          .select(`${SUMMARY}, typing, page`)
+          .select(`${SUMMARY}, typing, lesson`)
           .eq("name", name)
           .maybeSingle()
           .throwOnError()

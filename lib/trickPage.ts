@@ -1,49 +1,65 @@
+import { layoutTex } from "./latex/layout";
+import { parseTex } from "./latex/parse";
+
 /**
- * An explanation, made of blocks. It is stored in trick_pages.page.
- * All text can hold maths in the notation of `lib/math.ts`.
+ * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
+ * trick made of these blocks needs no release. All text can hold LaTeX between
+ * dollar signs and **bold** words. `scripts/lessons.js` writes it from a
+ * shorter form and checks the arithmetic.
  */
-export interface TrickPage {
-  /** The whole trick in one line. */
+export interface Lesson {
+  /** What the trick is for, in one or two sentences. */
   idea: string;
   /** More than one when the trick has kinds that work differently. */
-  sections: TrickSection[];
+  sections: LessonSection[];
 }
 
-export interface TrickSection {
+export interface LessonSection extends WorkedProblem {
   /** The name on the tab, when there are more sections. */
   label?: string;
-  /** The problem that this section works out. */
-  problem?: string;
 
-  // At most one of these shows the trick at a glance.
-  /** The parts of the answer, each with where it comes from. */
-  pieces?: [digits: string, from: string][];
-  /** Takes turns between a number and what is done to it. */
-  chain?: string[];
+  // The trick at a glance.
+  /** Each on a line of its own. */
+  formula?: string[];
+  /** The parts of the answer, from left to right. */
+  parts?: [name: string, math: string][];
+  /** What the letters in the formula stand for. */
+  letters?: string[];
   /** Digits that turn into other digits, group by group. */
   groups?: [from: string, to: string][];
   /** A drawing from `components/screens/trick/pictures.tsx`. */
   picture?: string;
+  caption?: string;
+  /** The answer is written from its last digit to its first. */
+  rightToLeft?: boolean;
 
   /** A table to learn, from `components/screens/trick/charts.tsx`. */
   chart?: string;
-  /** The answer is written from its last digit to its first. */
-  rightToLeft?: boolean;
   useWhen?: string[];
-  steps?: TrickStep[];
-  answer?: string;
   table?: { title: string; rows: [when: string, value: string][] };
-  rule?: string;
   tip?: string;
-  examples?: { problem: string; lines: string[]; answer: string }[];
-  why?: string;
+  /** Each on a line of its own. */
+  why?: string[];
+  /** Each shows a different situation, with the same steps. */
+  examples?: (WorkedProblem & { when: string })[];
 }
 
-export interface TrickStep {
-  do: string;
-  math?: string[];
+export interface WorkedProblem {
+  problem: string;
+  /** What is known before the first step. */
+  given?: string;
+  steps: LessonStep[];
+  answer: string;
+}
+
+export interface LessonStep {
+  /** In words. Examples leave it out: their steps are the same. */
+  do?: string;
+  math: string[];
   /** The answer so far: "_" is a digit still to come, "[7]" was just written. */
   soFar?: string;
+  /** Pairs of digits in the problem that are multiplied, counted from 0. */
+  arcs?: [number, number][];
 }
 
 export interface AnswerTile {
@@ -66,4 +82,10 @@ export const parseSoFar = (soFar: string): AnswerTile[] => {
     }
   }
   return tiles;
+};
+
+/** A problem that is one formula, for drawing arcs between its digits. */
+export const layoutProblem = (problem: string) => {
+  const nodes = parseTex(problem.replaceAll("$", ""));
+  return nodes && layoutTex(nodes, Infinity)[0];
 };

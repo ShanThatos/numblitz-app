@@ -1,0 +1,261 @@
+# squares
+> Squaring means multiplying a number by itself. Learn these by heart.
+= a^2 = a × a
+chart squares
+? 21^2 ==> 441
+1. Forgot one? Start from the square before it.
+- 20^2 = 400
+2. Add that number and the next one.
+- 400 + 20 + 21 = 441
++ Go up one : 31^2 ==> 961
+- 30^2 = 900
+- 900 + 30 + 31 = 961
++ Go down one: subtract instead : 29^2 ==> 841
+- 30^2 = 900
+- 900 − 30 − 29 = 841
+why $(a + 1)^2 = a^2 + a + (a + 1)$
+
+# cubes_higher_powers
+> A cube is a number multiplied by itself, and by itself again. Learn these by heart.
+= a^3 = a × a × a
+chart cubes
+? 7^3 ==> 343
+1. Forgot one? Square the number first.
+- 7^2 = 49
+2. Multiply by the number once more.
+- 49 × 7 = 343
++ A 2-digit number : 12^3 ==> 1728
+- 12^2 = 144
+- 144 × 12 = 1728
++ A power of 2: split it into two you know : 2^11 ==> 2048
+- 2^10 = 1024
+- 1024 × 2 = 2048
+tip Each power of 2 is double the one before.
+
+# exponent_rules
+> Work with the exponents, the small numbers. You never need the big answer.
+## Same base
+= $a^m \times a^n = a^{m + n}$
+= $a^m \div a^n = a^{m - n}$
+= $(a^m)^n = a^{m \times n}$
+? $2^5 \times 2^7 = 2^k$ ==> 12
+check 5+7
+1. Check that the bases, the big numbers, are the same.
+- 2 and 2
+2. Multiplying? Add the exponents. Dividing? Subtract them. A power of a power? Multiply them.
+- 5 + 7 = 12
++ Dividing : $3^9 \div 3^4 = 3^k$ ==> 5
+check 9-4
+- 3 and 3
+- 9 − 4 = 5
++ A power of a power : $(5^3)^4 = 5^k$ ==> 12
+check 3*4
+- Only one base, 5
+- 3 × 4 = 12
+why $2^5$ is five 2s multiplied, and $2^7$ is seven more. That makes twelve 2s.
+## Different bases
+= $(a^m)^n = a^{m \times n}$
+when One base is a power of the other: $4 = 2^2$
+? $4^5 \times 2^3 = 2^k$ ==> 13
+check Math.log2(4**5*8)
+1. Write the bigger base as a power of the smaller one.
+- 4 = 2^2
+2. A power of a power: multiply the exponents.
+- $4^5 = (2^2)^5 = 2^{10}$
+3. Now the bases match. Add or subtract the exponents.
+- 10 + 3 = 13
+table Know these : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
++ Only one power : $27^4 = 3^k$ ==> 12
+check 3*4
+- 27 = 3^3
+- $27^4 = (3^3)^4 = 3^{12}$
+- Nothing to add
++ Dividing : $9^6 \div 3^5 = 3^k$ ==> 7
+check 12-5
+- 9 = 3^2
+- $9^6 = (3^2)^6 = 3^{12}$
+- 12 − 5 = 7
++ The unknown is on the bigger base : $2^{12} = 8^k$ ==> 4
+check 12/3
+- 8 = 2^3
+- $8^k = 2^{3 \times k}$
+- 12 ÷ 3 = 4
+## Hidden power
+= $(a^m)^x = (a^x)^m$
+when You know $3^x$, and they ask for $9^x$. You never need $x$.
+? $3^x = 5$. What is $9^x$? ==> 25
+check 5**2
+1. Write the new base with the old one.
+- $9 = 3^2$
+2. So $9^x$ is $3^x$ squared. Put in the number you know.
+- $9^x = (3^x)^2$ ; 5^2 = 25
++ A cube : $2^x = 7$. What is $8^x$? ==> 343
+check 7**3
+- $8 = 2^3$
+- $8^x = (2^x)^3$ ; 7^3 = 343
++ 2 more in the power : $3^x = 5$. What is $3^{x + 2}$? ==> 45
+check 5*9
+- $3^{x + 2} = 3^x \times 3^2$
+- 5 × 9 = 45
++ 1 less in the power : $2^x = 12$. What is $2^{x - 1}$? ==> 6
+check 12/2
+- $2^{x - 1} = 2^x \div 2$
+- 12 ÷ 2 = 6
+## Last digit
+when They ask for the last digit or the units digit
+? Units digit of $7^{43}$ ==> 3
+check Number(7n**43n%10n)
+1. Divide the exponent by 4. Only the remainder matters.
+- 43 ÷ 4 = 10R3
+2. Use the remainder as the exponent.
+- 7^3 = 343
+3. Keep the last digit.
+- 3
+table Last digits, in order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
++ No remainder: use 4 : Units digit of $2^{40}$ ==> 6
+check Number(2n**40n%10n)
+- 40 ÷ 4 = 10R0
+- 2^4 = 16
+- 6
++ A bigger base: only its last digit matters : Units digit of $18^{21}$ ==> 8
+check Number(18n**21n%10n)
+- 21 ÷ 4 = 5R1
+- 8^1 = 8
+- 8
+tip Numbers that end in 0, 1, 5 or 6 always keep that last digit.
+
+# squaring_ending_in_5
+> The answer always ends in 25.
+= $a5^2$
+| tens : $a \times (a + 1)$
+| ones : $25$
+rtl
+? 65^2 ==> 4225
+1. Write 25.
+- w 25
+2. Ignore the 5. Multiply what is left by itself plus 1. Write it down.
+- 6 × (6 + 1) = 42 ; w 42
++ A small number : 15^2 ==> 225
+- w 25
+- 1 × (1 + 1) = 2 ; w 2
++ Three digits: 20 is left : 205^2 ==> 42025
+- w 25
+- 20 × (20 + 1) = 420 ; w 420
+why $(10a + 5)^2$
+why $= 100a^2 + 100a + 25$
+why $= 100a(a + 1) + 25$
+
+# squaring_40_to_50
+> Use how far the number is from 50.
+= $(50 - a)^2$
+| Left : $25 - a$
+| Right : $a^2$
+@ $a$ = how far the number is from 50
+rtl
+? 46^2 ==> 2116
+1. Find how far the number is from 50.
+- 50 − 46 = 4
+2. Square it. Write it as 2 digits.
+- 4^2 = 16 ; w 16
+3. Subtract the distance from 25. Write it down.
+- 25 − 4 = 21 ; w 21
++ The square is only one digit: write 04 : 48^2 ==> 2304
+- 50 − 48 = 2
+- 2^2 = 4 ; w 04
+- 25 − 2 = 23 ; w 23
++ Farther from 50 : 41^2 ==> 1681
+- 50 − 41 = 9
+- 9^2 = 81 ; w 81
+- 25 − 9 = 16 ; w 16
+why $(50 - a)^2$
+why $= 2500 - 100a + a^2$
+why $= 100(25 - a) + a^2$
+
+# squaring_50_to_60
+> Square the ones digit, then add it to 25.
+= $(50 + a)^2$
+| Left : $25 + a$
+| Right : $a^2$
+@ $a$ = the ones digit
+rtl
+? 57^2 ==> 3249
+1. Square the ones digit. Write it as 2 digits.
+- 7^2 = 49 ; w 49
+2. Add the ones digit to 25. Write it down.
+- 25 + 7 = 32 ; w 32
++ The square is only one digit: write 09 : 53^2 ==> 2809
+- 3^2 = 9 ; w 09
+- 25 + 3 = 28 ; w 28
++ The biggest ones digit : 59^2 ==> 3481
+- 9^2 = 81 ; w 81
+- 25 + 9 = 34 ; w 34
+why $(50 + a)^2$
+why $= 2500 + 100a + a^2$
+why $= 100(25 + a) + a^2$
+
+# difference_of_squares
+> Turn two squares into one product, or one product into two squares.
+## $a^2 - b^2$
+= a^2 − b^2 = (a + b)(a − b)
+? 39^2 − 31^2 ==> 560
+1. Add the two numbers.
+- 39 + 31 = 70
+2. Subtract them.
+- 39 − 31 = 8
+3. Multiply the sum and the difference.
+- 70 × 8 = 560
++ The second number is bigger: negative : 72^2 − 78^2 ==> −900
+- 72 + 78 = 150
+- 72 − 78 = −6
+- 150 × (−6) = −900
++ The numbers are 1 apart: only add : 46^2 − 45^2 ==> 91
+- 46 + 45 = 91
+- 46 − 45 = 1
+- 91 × 1 = 91
+## 47 × 53
+= (a − b)(a + b) = a^2 − b^2
+@ $a$ = the number in the middle
+@ $b$ = how far both are from the middle
+when Both numbers are equally far from an easy number
+? 47 × 53 ==> 2491
+1. Find the number in the middle.
+- 50
+2. Find how far both numbers are from it.
+- 53 − 50 = 3
+3. Square both, and subtract.
+- 50^2 − 3^2 = 2500 − 9 = 2491
++ The bigger number comes first : 89 × 71 ==> 6319
+- 80
+- 89 − 80 = 9
+- 80^2 − 9^2 = 6400 − 81 = 6319
++ The middle ends in 5 : 23 × 27 ==> 621
+- 25
+- 27 − 25 = 2
+- 25^2 − 2^2 = 625 − 4 = 621
+
+# adding_squares
+> The bigger number is 2, 3, 7 or 10 times the smaller one.
+= $a^2 + (2a)^2 = 5a^2$
+= $a^2 + (3a)^2 = 10a^2$
+= $a^2 + (7a)^2 = 50a^2$
+= $a^2 + (10a)^2 = 101a^2$
+? 4^2 + 12^2 ==> 160
+1. See how many times bigger the bigger number is. That picks the formula.
+- 12 ÷ 4 = 3, so $10a^2$
+2. Square the smaller number.
+- 4^2 = 16
+3. Multiply by the number in the formula.
+- 10 × 16 = 160
++ 2 times bigger : 13^2 + 26^2 ==> 845
+- 26 ÷ 13 = 2, so $5a^2$
+- 13^2 = 169
+- 5 × 169 = 845
++ 7 times bigger : 21^2 + 147^2 ==> 22050
+- 147 ÷ 21 = 7, so $50a^2$
+- 21^2 = 441
+- 50 × 441 = 22050
++ 10 times bigger, bigger number first : 80^2 + 8^2 ==> 6464
+- 80 ÷ 8 = 10, so $101a^2$
+- 8^2 = 64
+- 101 × 64 = 6464
+why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
