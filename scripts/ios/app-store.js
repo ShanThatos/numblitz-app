@@ -115,11 +115,17 @@ async function submit(apple, context, versionString, buildNumber) {
     throw new Error(`A review is already ${underReview.attributes.state}.`);
   }
 
-  await app.ensureVersionAsync(versionString, { platform: "IOS" });
-  const version = await app.getEditAppStoreVersionAsync();
-  if (version?.attributes.versionString !== versionString) {
-    throw new Error(`App Store Connect has no editable ${versionString}.`);
-  }
+  // Apple refuses the filters in the library's own helpers for this.
+  const versions = await app.getAppStoreVersionsAsync();
+  const version =
+    versions.find(
+      (candidate) => candidate.attributes.versionString === versionString,
+    ) ??
+    (await apple.AppStoreVersion.createAsync(context, {
+      id: APP_ID,
+      versionString,
+      platform: "IOS",
+    }));
   await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
   for (const text of await version.getLocalizationsAsync()) {
     await text.updateAsync({ whatsNew: WHATS_NEW });
@@ -135,8 +141,9 @@ async function submit(apple, context, versionString, buildNumber) {
   );
   if (Object.keys(unanswered).length) await rating.updateAsync(unanswered);
 
+  const reviews = await app.getReviewSubmissionsAsync();
   const review =
-    (await app.getReadyReviewSubmissionAsync()) ??
+    reviews.find(({ attributes }) => attributes.state === "READY_FOR_REVIEW") ??
     (await app.createReviewSubmissionAsync({ platform: "IOS" }));
   const items = await review.getReviewSubmissionItemsAsync();
   if (!items.length) await review.addAppStoreVersionToReviewItems(version.id);
