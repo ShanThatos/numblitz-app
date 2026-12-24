@@ -1,11 +1,17 @@
 # Uses the iOS app on a simulated iPhone and iPad, the way a learner would.
 # Free, because this repo is public. Pictures of every screen are saved with the run.
+# Run it by hand on the exact commit of every App Store release:
+#   gh api -X POST repos/ShanThatos/numblitz-app/actions/workflows/ios.yml/dispatches -f ref=main
 name: iOS app
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-krw6l9]
+  pull_request:
+    paths:
+      - package-lock.json
+      - app.json
+      - scripts/ios/**
+      - .github/workflows/ios.yml
 
 permissions:
   contents: read
