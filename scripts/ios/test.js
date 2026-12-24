@@ -52,18 +52,20 @@ const back = async (title) => {
   await phone.tapAt(x - 25, y + height / 2);
 };
 
-const tapSearch = async () => {
-  await phone.waitUntil("the search box", (elements) =>
-    elements.some(({ type }) => type === "TextField"),
-  );
-  await phone.tapElement(
-    (await phone.elements()).find(({ type }) => type === "TextField"),
+const search = async (text) => {
+  const box = (elements) => elements.find(({ type }) => type === "TextField");
+  await phone.waitUntil("the search box", box);
+  await phone.tapElement(box(await phone.elements()));
+  await sleep(1000);
+  await phone.type(text);
+  await phone.waitUntil(
+    `"${text}" in the search box`,
+    (elements) => box(elements)?.value === text,
   );
 };
 
-const openTrick = async (search, title) => {
-  await tapSearch();
-  await phone.type(search);
+const openTrick = async (words, title) => {
+  await search(words);
   await phone.find(title);
   await sleep(1500);
   phone.shot("search results");
@@ -226,8 +228,7 @@ const main = async () => {
     await phone.find(/Multiplying by 11/);
     await sleep(1000);
     phone.shot("category");
-    await tapSearch();
-    await phone.type("25");
+    await search("25");
     await sleep(1500);
     phone.shot("category search");
     const card = await phone.find(/^Multiplying by 25/);

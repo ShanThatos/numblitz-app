@@ -87,6 +87,7 @@ class Phone {
       list.push({
         type: node.type,
         label: String(node.label ?? node.value ?? "").trim(),
+        value: node.value,
         x,
         y,
         width,
@@ -127,7 +128,7 @@ class Phone {
       .sort((a, b) => a.width * a.height - b.width * b.height)[0];
   }
 
-  async find(wanted, timeout = 20_000) {
+  async find(wanted, timeout = 30_000) {
     const end = Date.now() + timeout;
     for (;;) {
       const found = this.pick(await this.elements(), wanted);
@@ -149,7 +150,7 @@ class Phone {
     throw new Error(`${wanted} keeps moving`);
   }
 
-  async waitUntil(what, test, timeout = 20_000) {
+  async waitUntil(what, test, timeout = 30_000) {
     const end = Date.now() + timeout;
     while (!test(await this.elements())) {
       if (Date.now() > end) throw new Error(`${what} did not appear`);

@@ -35,6 +35,8 @@ export default function SearchResultsPage({
       showsVerticalScrollIndicator={false}
     >
       <Pressable
+        // Otherwise VoiceOver reads all results as one button.
+        accessible={false}
         className="flex flex-1 cursor-default flex-col items-stretch gap-2"
         onPress={dismissSearch}
       >
