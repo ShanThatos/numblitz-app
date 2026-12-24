@@ -71,6 +71,8 @@ export default function ResultsView({
     skipped && `${skipped.toString()} skipped`,
   ].filter(Boolean);
 
+  const average = Math.round(time / Math.max(answers.length, 1));
+
   return (
     <SplitPage
       footer={footer}
@@ -120,7 +122,7 @@ export default function ResultsView({
               {timeRanOut
                 ? `${answers.length.toString()} of ${problems.length.toString()} reached`
                 : answers.length > 0
-                  ? `about ${Math.round(time / answers.length).toString()} seconds each`
+                  ? `about ${average.toString()} ${average === 1 ? "second" : "seconds"} each`
                   : ""}
             </Text>
           </View>

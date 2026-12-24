@@ -10,16 +10,16 @@
 
 <table>
   <tr>
-    <td><img src="docs/practice.png" alt="Trick categories, such as Memorization and Fraction Strategies"></td>
-    <td><img src="docs/trick.png" alt="Step-by-step explanation of multiplying mixed numbers"></td>
+    <td><img src="docs/home.png" alt="Tricks in drawers, each with an example problem and a name"></td>
+    <td><img src="docs/trick.png" alt="Multiplying by 11, shown digit by digit"></td>
     <td><img src="docs/quiz.png" alt="Quiz question with boxes for a mixed number answer"></td>
-    <td><img src="docs/results.png" alt="Quiz results with a score of 95 percent"></td>
+    <td><img src="docs/results.png" alt="Quiz results with a score of 95 percent and the one wrong digit marked"></td>
   </tr>
   <tr align="center">
-    <td>Pick a topic</td>
-    <td>Learn the trick</td>
+    <td>Pick a trick</td>
+    <td>See how it works</td>
     <td>Beat the clock</td>
-    <td>Review every answer</td>
+    <td>Learn from mistakes</td>
   </tr>
 </table>
 
@@ -27,13 +27,14 @@ NumBlitz is for students preparing for number sense contests, where every proble
 
 ## Features
 
-- **More than 40 tricks** in seven categories, from multiplying by 11 to adding in other bases. Each has a written explanation with worked examples.
-- **Endless practice.** Every quiz is 20 new problems in 5 minutes, generated to fit the trick being practiced.
-- **An answer pad made for math**, with separate boxes for whole numbers, numerators and denominators. A physical keyboard works too.
-- **Progress tracking** for signed-in users: best scores, quiz history, completion and average score.
-- **Search and a trick of the day** to find something new to learn.
+- **More than 40 tricks** in seven drawers, from multiplying by 11 to adding in other bases. Each one is drawn step by step on a worked example.
+- **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why.
+- **Endless practice.** Every quiz is 20 new problems in 5 minutes, generated to fit the trick. Practice without a clock checks each answer right away.
+- **An answer pad made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
+- **Results that teach**: which digit is off, how long each question took, and a redo of only the missed ones.
+- **Scores and finished tricks** for signed-in users, and a dark mode.
 
-![Fraction tricks on the website, each with a difficulty label](docs/website.png)
+![Fraction tricks on the website](docs/website.png)
 
 ## How it works
 
@@ -49,10 +50,11 @@ flowchart LR
     app -.->|"if the main one is down"| pi
 ```
 
-- **Tricks are data.** Each trick is a database row holding its explanation and a short program, in a small language made for NumBlitz, that describes its problems. A new trick needs no app release.
+- **Tricks are data.** Each trick is a set of database rows holding its explanation and a short program, in a small language made for NumBlitz, that describes its problems. A new trick needs no app release.
 - **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The production generator is a private TypeScript function. The original Python engine is public in [numblitz-server](https://github.com/ShanThatos/numblitz-server) and still runs as the backup.
 - **The app looks up the generator's address** when it runs, so problems can move to another server without an update from the App Store.
-- **Math looks the same everywhere.** KaTeX and Quill render questions and explanations in a web view on iOS and an iframe on the website, behind one shared component.
+- **Math is drawn by the app itself**, from the generator's LaTeX, so it is instant and looks the same on iOS and the website. KaTeX in a web view is there for formulas the app can't draw.
+- **Search rules are data too.** Each trick has a private rule that says which problems it works on. The server reads what was typed and applies the rules.
 
 ## Built with
 
@@ -61,7 +63,7 @@ flowchart LR
 | App | React Native, Expo, Expo Router, TypeScript |
 | Styling | NativeWind (Tailwind CSS) |
 | Data | Supabase (Postgres, sign-in, Edge Functions), TanStack Query |
-| Math display | KaTeX, Quill |
+| Math display | React Native views, with KaTeX as the fallback |
 | Quality | Jest, React Native Testing Library, ESLint, GitHub Actions |
 | Hosting | EAS Hosting behind Cloudflare, App Store |
 
@@ -92,7 +94,7 @@ npm test
 | `app/` | Pages. Each file is a route |
 | `components/` | Screens, quiz parts and shared UI |
 | `api/` | Database and problem generator requests |
-| `lib/` | Answer checking, math pages and helpers |
+| `lib/` | Quiz logic, math drawing and helpers |
 | `supabase/migrations/` | Database changes |
 | `tests/` | Jest tests |
 
