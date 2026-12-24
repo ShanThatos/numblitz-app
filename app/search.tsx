@@ -196,7 +196,7 @@ export default function SearchScreen() {
               ref={input}
               autoFocus
               aria-label="Type a problem or a trick"
-              placeholder="Type the problem you’re stuck on"
+              placeholder="Type your problem"
               placeholderTextColor={colors.soft}
               value={text}
               onChangeText={setText}
@@ -215,10 +215,12 @@ export default function SearchScreen() {
               autoCapitalize="none"
               autoCorrect={false}
               className="h-full min-w-0 flex-1 web:outline-none"
+              // Always the same: on iOS, a style that changes with the text
+              // makes the box lose letters that are typed quickly.
               style={{
                 color: colors.fg,
-                fontFamily: fontFamily(text ? 700 : 400),
-                fontSize: text ? 21 : 16,
+                fontFamily: fontFamily(600),
+                fontSize: 20,
               }}
             />
             {!!text && (

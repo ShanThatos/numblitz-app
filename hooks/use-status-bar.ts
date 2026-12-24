@@ -10,6 +10,13 @@ export default function useStatusBar(behind: "coral" | "page") {
   useFocusEffect(
     useCallback(() => {
       StatusBar.setStyle(style);
+      // Changing between light and dark resets it on iOS a moment later.
+      const again = setTimeout(() => {
+        StatusBar.setStyle(style);
+      }, 300);
+      return () => {
+        clearTimeout(again);
+      };
     }, [style]),
   );
 }
