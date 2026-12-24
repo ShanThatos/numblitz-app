@@ -38,6 +38,8 @@ const state = {
   accountsDeleted: 0,
   // Every set of problems given to the app, newest last.
   quizzes: [],
+  // Everything the app searched for.
+  searches: [],
   // Set to a list of problems to give the app those for its next quiz.
   nextProblems: null,
   // Milliseconds to hold back lists of tricks, as a slow connection would.
@@ -139,6 +141,7 @@ const handle = async (request, body) => {
   }
 
   if (pathname === "/api/search") {
+    state.searches.push(searchParams.get("text"));
     const response = await fromProblemServer(`/search${search}`);
     return { status: response.status, json: await response.json() };
   }
