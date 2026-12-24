@@ -85,6 +85,7 @@ const WHATS_NEW = `- Rebuilt for the latest iPhones and iPads.
 const NEW_AGE_RATING_ANSWERS = {
   advertising: false,
   ageAssurance: false,
+  datingAndRelationships: false,
   gunsOrOtherWeapons: "NONE",
   healthOrWellnessTopics: false,
   messagingAndChat: false,
@@ -94,6 +95,26 @@ const NEW_AGE_RATING_ANSWERS = {
   socialMediaAgeRestricted: false,
   userGeneratedContent: false,
 };
+
+// The library doesn't know the newest questions, so ask Apple directly.
+async function answerAgeRating(context, id, attributes) {
+  const response = await fetch(
+    `https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/${id}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${await context.token.getToken()}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        data: { type: "ageRatingDeclarations", id, attributes },
+      }),
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Age rating refused: ${await response.text()}`);
+  }
+}
 
 async function submit(apple, context, versionString, buildNumber) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
@@ -127,8 +148,19 @@ async function submit(apple, context, versionString, buildNumber) {
       platform: "IOS",
     }));
   await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
+
+  // An update blanks every text it leaves out, so carry over the live ones.
+  const live = versions.find(
+    ({ attributes }) => attributes.appStoreState === "READY_FOR_SALE",
+  );
+  const liveTexts = await live.getLocalizationsAsync();
   for (const text of await version.getLocalizationsAsync()) {
-    await text.updateAsync({ whatsNew: WHATS_NEW });
+    const { locale } = text.attributes;
+    const same = liveTexts.find((old) => old.attributes.locale === locale);
+    if (!same?.attributes.description) {
+      throw new Error(`The live version has no ${locale} description to keep.`);
+    }
+    await text.updateAsync({ ...same.attributes, whatsNew: WHATS_NEW });
   }
   await version.updateBuildAsync({ buildId: build.id });
 
@@ -139,7 +171,9 @@ async function submit(apple, context, versionString, buildNumber) {
       ([question]) => rating.attributes[question] === null,
     ),
   );
-  if (Object.keys(unanswered).length) await rating.updateAsync(unanswered);
+  if (Object.keys(unanswered).length) {
+    await answerAgeRating(context, rating.id, unanswered);
+  }
 
   const reviews = await app.getReviewSubmissionsAsync();
   const review =
@@ -192,7 +226,7 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       }
       process.exit(0);
     } catch (error) {
-      console.error(error);
+      console.error(error, JSON.stringify(error.data));
       process.exit(1);
     }
   };
