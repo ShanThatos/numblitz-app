@@ -27,16 +27,34 @@ interface Shape {
   height: number;
   /** Part of what the step is about. */
   marked?: boolean;
+  /** Letters that stand for numbers lean to the right. */
+  slanted?: boolean;
+  /** Comes in one weight only, so it needs help to look bold. */
+  thin?: boolean;
 }
 
-type Font = keyof typeof GLYPHS;
+/** The app's font, Lexend, comes in these weights. */
+export type MathWeight = 400 | 500 | 600 | 700;
 type Glyph = [width: number, height: number, depth: number, path: string];
+type Glyphs = Record<string, Glyph | undefined>;
+const OUTLINES = GLYPHS as unknown as Record<string, Glyphs>;
 
-const glyphOf = (font: Font, char: string) =>
-  (GLYPHS[font] as unknown as Record<string, Glyph | undefined>)[char];
+interface Style {
+  weight: MathWeight;
+  /** Inside a small fraction, a power or a base. */
+  small: boolean;
+}
 
-const AXIS = 0.25;
-const RULE = 0.05;
+/** Halfway up a plus sign. */
+const AXIS = 0.292;
+const SLANT = 0.18;
+/** How thick lines are. */
+const RULES: Record<MathWeight, number> = {
+  400: 0.08,
+  500: 0.09,
+  600: 0.1,
+  700: 0.11,
+};
 const EMPTY: Box = { width: 0, height: 0, depth: 0, shapes: [] };
 
 const rectangle = (
@@ -56,15 +74,33 @@ const rectangle = (
   };
 };
 
-const character = (font: Font, char: string): Box => {
-  const glyph = glyphOf(font, char);
+const character = (
+  char: string,
+  font: keyof typeof GLYPHS,
+  slanted = false,
+): Box => {
+  const own = OUTLINES[font][char];
+  const glyph = own ?? OUTLINES.signs[char];
   if (!glyph) return EMPTY;
   const [width, height, depth] = glyph.map((n) => Number(n) / 1000);
+  const thin = !own || font.startsWith("size");
   return {
     width,
     height,
     depth,
-    shapes: [{ x: 0, y: 0, scale: 1, path: glyph[3], char, width, height }],
+    shapes: [
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        path: glyph[3],
+        char,
+        width,
+        height,
+        slanted,
+        thin,
+      },
+    ],
   };
 };
 
@@ -89,11 +125,13 @@ const overlay = (width: number, ...boxes: Box[]): Box => ({
   shapes: boxes.flatMap((box) => box.shapes),
 });
 
-const SIZES = ["main", "size1", "size2", "size3", "size4"] as const;
+const SIZES = ["size1", "size2", "size3", "size4"] as const;
 
 /** The smallest version of a bracket or root sign that is tall enough. */
-const tallEnough = (char: string, tall: number) => {
-  const boxes = SIZES.map((font) => character(font, char));
+const tallEnough = (char: string, tall: number, weight: MathWeight) => {
+  const boxes = [`${weight}` as const, ...SIZES].map((font) =>
+    character(char, font),
+  );
   return boxes.find((box) => box.height + box.depth >= tall) ?? boxes[4];
 };
 
@@ -144,15 +182,19 @@ const kindsOf = (nodes: TexNode[]) => {
   return kinds;
 };
 
-const nodeBox = (node: TexNode, small: boolean): Box => {
+const nodeBox = (node: TexNode, style: Style): Box => {
+  const { weight } = style;
+  const rule = RULES[weight];
   switch (node.type) {
     case "symbol":
-      return character(node.italic ? "italic" : "main", node.char);
+      return character(node.char, `${weight}`, node.italic);
     case "text": {
       let width = 0;
       const boxes = Array.from(node.text, (char) => {
         const box =
-          char === " " ? { ...EMPTY, width: 0.25 } : character("main", char);
+          char === " "
+            ? { ...EMPTY, width: 0.25 }
+            : character(char, `${weight}`);
         const placed = place(box, width, 0);
         width += box.width;
         return placed;
@@ -162,9 +204,9 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
     case "space":
       return { ...EMPTY, width: node.width };
     case "group":
-      return rowBox(node.body, small);
+      return rowBox(node.body, style);
     case "marked": {
-      const box = rowBox(node.body, small);
+      const box = rowBox(node.body, style);
       return {
         ...box,
         shapes: box.shapes.map((shape) => ({ ...shape, marked: true })),
@@ -173,9 +215,10 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
     case "frac": {
       // A little larger than in TeX, so that it stays readable on a phone.
       const scale = node.large ? 1 : 0.8;
+      const inside = { weight, small: !node.large };
       const gap = node.large ? 0.2 : 0.13;
-      const top = place(rowBox(node.top, !node.large), 0, 0, scale);
-      const bottom = place(rowBox(node.bottom, !node.large), 0, 0, scale);
+      const top = place(rowBox(node.top, inside), 0, 0, scale);
+      const bottom = place(rowBox(node.bottom, inside), 0, 0, scale);
       const width = Math.max(top.width, bottom.width) + 0.1;
       const side = 0.1;
       return overlay(
@@ -183,26 +226,31 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
         place(
           top,
           side + (width - top.width) / 2,
-          AXIS + RULE / 2 + gap + top.depth,
+          AXIS + rule / 2 + gap + top.depth,
         ),
         place(
           bottom,
           side + (width - bottom.width) / 2,
-          AXIS - RULE / 2 - gap - Math.max(bottom.height, 0.666 * scale),
+          AXIS - rule / 2 - gap - Math.max(bottom.height, 0.666 * scale),
         ),
         {
           ...EMPTY,
-          shapes: [rectangle(side, AXIS - RULE / 2, width, RULE)],
+          shapes: [rectangle(side, AXIS - rule / 2, width, rule)],
         },
       );
     }
     case "script": {
-      const base = nodeBox(node.base, small);
+      const base = nodeBox(node.base, style);
       const isSymbol = node.base.type === "symbol";
       const boxes = [base];
       let width = base.width;
       const add = (nodes: TexNode[], y: number) => {
-        const box = place(rowBox(nodes, true), base.width + 0.03, y, 0.7);
+        const box = place(
+          rowBox(nodes, { weight, small: true }),
+          base.width + 0.03,
+          y,
+          0.7,
+        );
         boxes.push(box);
         width = Math.max(width, base.width + 0.03 + box.width + 0.05);
       };
@@ -213,10 +261,10 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
       return overlay(width, ...boxes);
     }
     case "delimited": {
-      const body = rowBox(node.body, small);
+      const body = rowBox(node.body, style);
       const tall = 2 * Math.max(body.height - AXIS, body.depth + AXIS);
       const [open, close] = [node.open, node.close].map((char) => {
-        const box = tallEnough(char, tall * 0.88);
+        const box = tallEnough(char, tall * 0.88, weight);
         return { box, y: AXIS - (box.height - box.depth) / 2 };
       });
       return overlay(
@@ -227,9 +275,9 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
       );
     }
     case "sqrt": {
-      const body = rowBox(node.body, small);
+      const body = rowBox(node.body, style);
       const height = Math.max(body.height, 0.65) + 0.13;
-      const sign = tallEnough("√", height + Math.max(body.depth, 0.05));
+      const sign = tallEnough("√", height + Math.max(body.depth, 0.05), weight);
       return overlay(
         sign.width + body.width + 0.05,
         place(sign, 0, height + 0.04 - sign.height),
@@ -243,25 +291,25 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
       );
     }
     case "over": {
-      const body = rowBox(node.body, small);
-      const line = rectangle(0.02, body.height + 0.09, body.width - 0.04, RULE);
+      const body = rowBox(node.body, style);
+      const line = rectangle(0.02, body.height + 0.09, body.width - 0.04, rule);
       return {
         ...body,
-        height: body.height + 0.09 + RULE,
+        height: body.height + 0.09 + rule,
         shapes: [...body.shapes, line],
       };
     }
     case "under": {
-      const body = rowBox(node.body, small);
-      const y = -body.depth - (body.depth > 0.2 ? 0.17 : 0.1) - RULE;
+      const body = rowBox(node.body, style);
+      const y = -body.depth - (body.depth > 0.2 ? 0.17 : 0.1) - rule;
       return {
         ...body,
         depth: -y,
-        shapes: [...body.shapes, rectangle(0, y, body.width, RULE)],
+        shapes: [...body.shapes, rectangle(0, y, body.width, rule)],
       };
     }
     case "boxed": {
-      const body = rowBox(node.body, small);
+      const body = rowBox(node.body, style);
       const pad = 0.16;
       const width = body.width + 2 * pad;
       const [bottom, top] = [-body.depth - pad, body.height + pad];
@@ -272,15 +320,15 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
         depth: -bottom,
         shapes: [
           ...place(body, pad + 0.04, 0).shapes,
-          rectangle(0.04, bottom, width, RULE),
-          rectangle(0.04, top - RULE, width, RULE),
-          rectangle(0.04, bottom, RULE, side),
-          rectangle(0.04 + width - RULE, bottom, RULE, side),
+          rectangle(0.04, bottom, width, rule),
+          rectangle(0.04, top - rule, width, rule),
+          rectangle(0.04, bottom, rule, side),
+          rectangle(0.04 + width - rule, bottom, rule, side),
         ],
       };
     }
     case "cancel": {
-      const body = rowBox(node.body, small);
+      const body = rowBox(node.body, style);
       const [w, h] = [body.width + 0.06, body.height + 0.1].map((n) =>
         Math.round(n * 1000),
       );
@@ -303,14 +351,14 @@ const nodeBox = (node: TexNode, small: boolean): Box => {
   }
 };
 
-const rowBox = (nodes: TexNode[], small: boolean): Box => {
+const rowBox = (nodes: TexNode[], style: Style): Box => {
   const kinds = kindsOf(nodes);
   let width = 0;
   const boxes = nodes.map((node, i) => {
     if (i && node.type !== "space" && nodes[i - 1].type !== "space") {
-      width += spaceBetween(kinds[i - 1], kinds[i], small);
+      width += spaceBetween(kinds[i - 1], kinds[i], style.small);
     }
-    const box = nodeBox(node, small);
+    const box = nodeBox(node, style);
     const placed = place(box, width, 0);
     width += box.width;
     return placed;
@@ -322,8 +370,13 @@ const rowBox = (nodes: TexNode[], small: boolean): Box => {
  * The formula in one piece, or in several when it is long, so that it can
  * continue on the next line after a sign.
  */
-export const layoutTex = (nodes: TexNode[], longest = 7): Box[] => {
-  const whole = rowBox(nodes, false);
+export const layoutTex = (
+  nodes: TexNode[],
+  weight: MathWeight = 400,
+  longest = 7.8,
+): Box[] => {
+  const style = { weight, small: false };
+  const whole = rowBox(nodes, style);
   if (whole.width <= longest) return [whole];
   const kinds = kindsOf(nodes);
   const pieces: TexNode[][] = [[]];
@@ -349,25 +402,27 @@ export const layoutTex = (nodes: TexNode[], longest = 7): Box[] => {
             ? THIN
             : MEDIUM,
     });
-    if (isLast || !sign) return rowBox(body, false);
+    if (isLast || !sign) return rowBox(body, style);
     if (kindOf(sign) !== "punct" && body.length > 1) {
       body.splice(-1, 0, space(sign));
     }
-    return rowBox([...body, space(sign)], false);
+    return rowBox([...body, space(sign)], style);
   });
 };
 
 /** One outline for all shapes, `top` em above the baseline being y = 0. */
 export const toPath = (shapes: Shape[], top: number) =>
   shapes
-    .map(({ path, x, y, scale }) => {
-      let isY = false;
-      return path.replace(/-?\d+/g, (number) => {
-        const value = isY
-          ? (top - y) * 1000 - Number(number) * scale
-          : x * 1000 + Number(number) * scale;
-        isY = !isY;
-        return Math.round(value).toString();
-      });
-    })
+    .map(({ path, x, y, scale, slanted }) =>
+      path.replace(/(-?\d+) (-?\d+)/g, (_, across: string, up: string) => {
+        // Leans around the middle of a small letter, so that it stays centered.
+        const lean = slanted ? (Number(up) - 260) * SLANT : 0;
+        return [
+          x * 1000 + (Number(across) + lean) * scale,
+          (top - y) * 1000 - Number(up) * scale,
+        ]
+          .map((value) => Math.round(value).toString())
+          .join(" ");
+      }),
+    )
     .join("");

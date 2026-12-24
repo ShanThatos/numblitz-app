@@ -38,7 +38,7 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
 };
 
 const Table = ({ rows }: { rows: [string, string][] }) => {
-  const widest = Math.max(...rows.flat().map(mathWidth));
+  const widest = Math.max(...rows.flat().map((cell) => mathWidth(cell)));
   const columns = widest > 9 ? 1 : widest > 6.5 ? 2 : Math.min(rows.length, 3);
   // The outer gap makes up for the half gap around each cell.
   return (

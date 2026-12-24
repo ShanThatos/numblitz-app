@@ -2,7 +2,7 @@ import { Fragment, memo } from "react";
 import { fontFamily, FontWeight, Text } from "~/components/ui/Text";
 import { KatexWebView } from "~/components/views/katex";
 import { Box, toPath } from "~/lib/latex/layout";
-import { MathPiece, parseMathText, TEX_SCALE } from "~/lib/math";
+import { MathPiece, parseMathText } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { Text as NativeText, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -22,19 +22,29 @@ export const Formula = ({
   box,
   size,
   color,
-  bold,
+  weight,
   top = Math.max(0.75, box.height + 0.05),
   bottom = Math.max(0.1, box.depth + 0.05),
 }: {
   box: Box;
   size: number;
   color: string;
-  bold?: boolean;
+  weight: FontWeight;
   top?: number;
   bottom?: number;
 }) => {
   const colors = useColors();
-  const marked = box.shapes.filter((shape) => shape.marked);
+  const groups = [false, true].flatMap((marked) =>
+    [false, true].map((isThin) => ({
+      ink: marked ? colors.tick : color,
+      isThin,
+      shapes: box.shapes.filter(
+        (shape) =>
+          !!shape.marked === marked &&
+          (!!shape.thin && weight >= 600) === isThin,
+      ),
+    })),
+  );
   const height = top + bottom;
   return (
     <Svg
@@ -43,17 +53,14 @@ export const Formula = ({
       viewBox={`0 0 ${(box.width * 1000).toString()} ${(height * 1000).toString()}`}
       style={{ overflow: "visible" }}
     >
-      {[box.shapes.filter((shape) => !shape.marked), marked].map(
-        (shapes, i) =>
+      {groups.map(
+        ({ shapes, ink, isThin }, i) =>
           !!shapes.length && (
             <Path
               key={i}
               d={toPath(shapes, top)}
-              fill={i ? colors.tick : color}
-              {...(bold && {
-                stroke: i ? colors.tick : color,
-                strokeWidth: 24,
-              })}
+              fill={ink}
+              {...(isThin && { stroke: ink, strokeWidth: 30 })}
             />
           ),
       )}
@@ -82,14 +89,14 @@ export const MathText = memo(function MathText({
 }: MathTextProps) {
   const colors = useColors();
   const ink = color ?? colors.fg;
-  const line = parseMathText(children);
+  const line = parseMathText(children, weight);
   if (!line) {
     return (
       <View className="w-full">
         <KatexWebView
           source={children}
           options={{
-            fontSize: `${(size * TEX_SCALE).toString()}px`,
+            fontSize: `${(size * 1.12).toString()}px`,
             color: ink,
             align,
             textAlign: align,
@@ -132,13 +139,9 @@ export const MathText = memo(function MathText({
   }
 
   // The same for every line, so that all baselines match.
-  const texSize = size * TEX_SCALE;
-  const top = Math.max(
-    BASELINE / TEX_SCALE,
-    ...boxes.map((box) => box.height + 0.04),
-  );
+  const top = Math.max(BASELINE, ...boxes.map((box) => box.height + 0.04));
   const bottom = Math.max(
-    (LINE - BASELINE) / TEX_SCALE,
+    LINE - BASELINE,
     ...boxes.map((box) => box.depth + 0.04),
   );
   const draw = (piece: MathPiece, key: number) =>
@@ -149,7 +152,7 @@ export const MathText = memo(function MathText({
           ...style,
           ...(piece.bold && { fontFamily: fontFamily(700) }),
           lineHeight: size * LINE,
-          marginTop: top * texSize - size * BASELINE,
+          marginTop: size * (top - BASELINE),
         }}
       >
         {piece.text}
@@ -159,9 +162,9 @@ export const MathText = memo(function MathText({
         <Formula
           key={`${key.toString()}-${i.toString()}`}
           box={box}
-          size={texSize}
+          size={size}
           color={ink}
-          bold={weight >= 600}
+          weight={weight}
           top={top}
           bottom={bottom}
         />

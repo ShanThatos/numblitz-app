@@ -21,7 +21,7 @@ export const TrickTile = memo(function TrickTile({
   large,
 }: TrickTileProps) {
   const colors = useColors();
-  const isLong = mathWidth(fromNotation(trick.example)) > 6.5;
+  const isLong = mathWidth(fromNotation(trick.example), 700) > 6.5;
   return (
     <Link href={trickPath(trick)} asChild>
       <Pressable
@@ -34,7 +34,7 @@ export const TrickTile = memo(function TrickTile({
       >
         <Maths
           size={large ? (isLong ? 21 : 24) : isLong ? 16 : 19}
-          weight={600}
+          weight={700}
           color={done ? colors.ink : undefined}
         >
           {trick.example}
