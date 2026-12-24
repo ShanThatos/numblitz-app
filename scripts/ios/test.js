@@ -6,6 +6,7 @@
 // .github/workflows/ios.yml does that and runs this. Exits 1 if anything failed.
 // --time-limit also lets a quiz run out of time, which takes 5 minutes.
 const fs = require("node:fs");
+const os = require("node:os");
 const backend = require("./backend");
 const { Phone, sleep } = require("./phone");
 
@@ -26,15 +27,19 @@ const expect = (condition, message) => {
 const check = async (name, run) => {
   const started = Date.now();
   const seconds = () => `${((Date.now() - started) / 1000).toFixed(0)}s`;
+  let opened = "never";
   try {
     await phone.launch();
-    await phone.find("Dashboard", 40_000);
+    await phone.find("Dashboard");
+    opened = seconds();
     await run();
     expect(phone.isRunning(), "the app closed itself");
-    console.log(`OK    ${name} (${seconds()})`);
+    console.log(`OK    ${name} (${seconds()}, opened in ${opened})`);
   } catch (error) {
     failures++;
-    console.log(`FAIL  ${name} (${seconds()}): ${error.message}`);
+    console.log(
+      `FAIL  ${name} (${seconds()}, opened in ${opened}, load ${os.loadavg()[0].toFixed(1)}): ${error.message}`,
+    );
     try {
       phone.shot(`FAIL ${name}`);
       await phone.saveTree(`FAIL ${name}`);
@@ -191,6 +196,8 @@ const signIn = async () => {
 const main = async () => {
   await backend.start();
   await phone.connect();
+  await phone.launch();
+  await phone.settle();
 
   // Some of every kind of answer, from tricks that are live.
   const mixedQuiz = (

@@ -1,6 +1,7 @@
 // Drives an iPhone or iPad simulator through WebDriverAgent, the way a finger does.
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 
 const WDA = "http://127.0.0.1:8100";
@@ -64,6 +65,22 @@ class Phone {
         snapshotMaxDepth: 80,
       },
     });
+  }
+
+  // A new simulator is busy setting itself up for minutes. The app then stalls
+  // in ways it never would on a phone, so wait until the screen answers quickly.
+  async settle() {
+    const started = Date.now();
+    let quick = 0;
+    while (quick < 5 && Date.now() - started < 300_000) {
+      const asked = Date.now();
+      await this.elements();
+      quick = Date.now() - asked < 1500 ? quick + 1 : 0;
+      await sleep(2000);
+    }
+    console.log(
+      `Settled after ${((Date.now() - started) / 1000).toFixed(0)}s, load ${os.loadavg()[0].toFixed(1)}`,
+    );
   }
 
   async launch() {
