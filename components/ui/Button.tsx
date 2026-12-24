@@ -42,11 +42,11 @@ export function Button({
     >
       {loading && <ActivityIndicator size="small" color="#E49D8E" />}
       <Text
-        numberOfLines={1}
+        numberOfLines={small ? 1 : 2}
         className={cn(
-          "font-semibold web:select-none",
+          "text-center font-semibold web:select-none",
           color,
-          !small && "text-[17px]",
+          !small && "text-[17px] leading-tight",
         )}
       >
         {children}

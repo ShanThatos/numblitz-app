@@ -1,34 +1,20 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import ModelQuizScreen from "~/app/(tabs)/practice/[category]/[model]/quiz";
+import { act, render, screen } from "@testing-library/react-native";
+import QuizRoute from "~/app/practice/[category]/[model]/quiz";
 import { makeProblem } from "./problems";
 
 const mockParams = { category: "multiplying", model: "mult_11" };
-const mockNavigation = { getParent: () => undefined };
 jest.mock("expo-router", () => ({
-  useFocusEffect: (effect: React.EffectCallback) => {
-    jest
-      .requireActual<typeof import("react")>("react")
-      .useEffect(effect, [effect]);
-  },
   useLocalSearchParams: () => ({ ...mockParams }),
-  useNavigation: () => mockNavigation,
+  useNavigation: () => ({}),
+  useRouter: () => ({}),
 }));
 jest.mock("expo-haptics");
-jest.mock("~/api/models", () => ({
-  useModel: () => ({
-    status: "success",
-    data: { data: { id: 7, display_name: "Multiplying by 11" } },
-  }),
+jest.mock("~/api/tricks", () => ({
+  useTrick: () => ({ data: { id: 7, title: "Times 11", typing: {} } }),
 }));
-jest.mock("~/components/contexts/session", () => ({ useUser: jest.fn() }));
-jest.mock("~/components/views/katex", () => {
-  const { Text } =
-    jest.requireActual<typeof import("react-native")>("react-native");
-  return {
-    KatexWebView: ({ source }: { source: string }) => <Text>{source}</Text>,
-  };
-});
+jest.mock("~/api/scores", () => ({ useBestScores: () => ({}) }));
+jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 const mockRpc = jest.fn();
 jest.mock("~/lib/clients", () => ({
   supabase: { rpc: (name: string) => mockRpc(name) as unknown },
@@ -40,7 +26,7 @@ const client = new QueryClient({
 const wait = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 const app = () => (
   <QueryClientProvider client={client}>
-    <ModelQuizScreen />
+    <QuizRoute />
   </QueryClientProvider>
 );
 
@@ -77,7 +63,6 @@ test("asks for problems once, even if the server address changes", async () => {
 
   requests[0].answer("first");
   await wait();
-  await fireEvent.press(screen.getByText("Start"));
   screen.getByText("first");
 
   await act(() => {
@@ -102,7 +87,6 @@ test("ignores a late answer to an older request", async () => {
 
   requests[1].answer("newer");
   await wait();
-  await fireEvent.press(screen.getByText("Start"));
   requests[0].answer("older");
   await wait();
   screen.getByText("newer");

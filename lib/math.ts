@@ -112,7 +112,7 @@ const parseFormula = (source: string): MathNode[] | null => {
       } else return null;
     } else if (char === "^" || char === "_") {
       const group = readBraces(source, i + 1);
-      const inside = parseFormula(group ? group.inside : source[i + 1]);
+      const inside = parseFormula(group ? group.inside : (source[i + 1] ?? ""));
       const value = inside && plainText(inside);
       if (!value) return null;
       i = group ? group.end : i + 2;
