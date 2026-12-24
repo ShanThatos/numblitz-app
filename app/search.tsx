@@ -40,7 +40,7 @@ const EXAMPLES = [
 
 const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
   <View className="gap-3.5">
-    <Text className="text-[19px] font-semibold leading-[27px]">
+    <Text className="text-[19px] leading-[27px] font-semibold">
       {"Type it the way you see it.\nWe’ll show the tricks that work on it."}
     </Text>
     <View className="flex-row flex-wrap gap-2">

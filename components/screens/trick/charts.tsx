@@ -79,7 +79,7 @@ function FractionChart() {
           >
             <Text
               className={cn(
-                "text-center text-sm font-medium leading-[15px]",
+                "text-center text-sm leading-[15px] font-medium",
                 covered === i && "text-onstrong",
               )}
             >
@@ -148,7 +148,7 @@ function FractionChart() {
                               aria-label="Covered. Press to look."
                               className="h-9 w-[70%] items-center justify-center rounded-lg bg-pale"
                             >
-                              <Text className="font-bold text-soft">?</Text>
+                              <Text className="text-soft font-bold">?</Text>
                             </View>
                           ) : (
                             <Maths size={i ? 19 : 22} weight={i ? 400 : 700}>
@@ -274,7 +274,7 @@ const Divisibility = () => (
           className="min-h-[54px] flex-row items-center gap-3 py-1.5 pl-2 pr-3"
         >
           <View className="h-[42px] w-[42px] items-center justify-center rounded-[10px] bg-coral">
-            <Text className="text-[19px] font-bold text-ink">{divisor}</Text>
+            <Text className="text-[19px] text-ink font-bold">{divisor}</Text>
           </View>
           <Text className="flex-1 leading-[21px]">{rule}</Text>
           {remainder && (

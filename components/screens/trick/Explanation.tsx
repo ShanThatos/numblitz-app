@@ -44,7 +44,7 @@ const Step = ({ step, number }: { step: TrickStep; number: number }) => {
   return (
     <View className="flex-row gap-3">
       <View className="h-[30px] w-[30px] items-center justify-center rounded-[10px] bg-coral">
-        <Text className="font-bold text-ink">{number}</Text>
+        <Text className="text-ink font-bold">{number}</Text>
       </View>
       <View className="flex-1 gap-[7px] pt-[3px]">
         <Maths size={17}>{step.do}</Maths>

@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/unbound-method */
 import { useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useColorScheme } from "nativewind";
+import { colorScheme, useColorScheme } from "nativewind";
+import { Platform } from "react-native";
 import palettes from "./theme.json";
 
 /** `theme.json` also gives Tailwind its colors, such as `bg-page`. */
@@ -20,7 +20,6 @@ const QUERY_KEY = ["color-mode"];
 
 export const useColorMode = () => {
   const queryClient = useQueryClient();
-  const { setColorScheme } = useColorScheme();
   const { data: mode } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: async (): Promise<ColorMode> => {
@@ -35,7 +34,6 @@ export const useColorMode = () => {
     setMode: (next: ColorMode) => {
       void AsyncStorage.setItem(STORAGE_KEY, next);
       queryClient.setQueryData(QUERY_KEY, next);
-      setColorScheme(next);
     },
   };
 };
@@ -43,9 +41,14 @@ export const useColorMode = () => {
 /** Shows the colors chosen earlier. Used once, at the root. */
 export const useSavedColorMode = () => {
   const { mode } = useColorMode();
-  const { setColorScheme } = useColorScheme();
+  const { colorScheme: shown } = useColorScheme();
   useEffect(() => {
-    if (mode) setColorScheme(mode);
-  }, [mode, setColorScheme]);
+    if (!mode) return;
+    colorScheme.set(mode);
+    if (Platform.OS === "web") {
+      // NativeWind sets this class for "dark", but not for a device in dark mode.
+      document.documentElement.classList.toggle("dark", shown === "dark");
+    }
+  }, [mode, shown]);
   return mode !== undefined;
 };

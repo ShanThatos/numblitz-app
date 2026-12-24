@@ -46,7 +46,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           setState("asking");
         }}
       >
-        <Text className="font-medium text-alert">Delete account</Text>
+        <Text className="text-alert font-medium">Delete account</Text>
       </Pressable>
     );
   }

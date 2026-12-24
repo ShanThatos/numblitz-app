@@ -38,7 +38,7 @@ const Choice = ({
     >
       <Text
         className={cn(
-          "text-lg font-semibold text-ink web:select-none",
+          "text-lg text-ink font-semibold web:select-none",
           selected && "text-[#fff]",
         )}
       >

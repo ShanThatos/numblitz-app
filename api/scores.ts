@@ -18,8 +18,8 @@ export const useBestScores = () => {
         .eq("user_id", id)
         .throwOnError();
       const best: Record<number, number | undefined> = {};
-      for (const { model_id, topscores } of data) {
-        if (model_id !== null) best[model_id] = topscores?.[0];
+      for (const { model_id: id, topscores } of data) {
+        if (id !== null) best[id] = topscores?.[0];
       }
       return best;
     },

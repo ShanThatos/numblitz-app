@@ -56,7 +56,7 @@ const Key = ({
       {children ?? (
         <Text
           className={cn(
-            "font-semibold text-ink web:select-none",
+            "text-ink font-semibold web:select-none",
             textClassName,
           )}
           style={{
@@ -118,7 +118,7 @@ const Helper = ({
         {height >= 44 && (
           <Text
             numberOfLines={1}
-            className="text-xs font-semibold leading-4 web:select-none"
+            className="text-xs leading-4 font-semibold web:select-none"
             style={{ color }}
           >
             {name}
@@ -190,7 +190,7 @@ export function Keypad({
       className="bg-ink"
       onPress={onEnter}
     >
-      <Text className="text-xl font-semibold text-[#fff] web:select-none">
+      <Text className="text-xl text-[#fff] font-semibold web:select-none">
         Enter
       </Text>
     </Key>

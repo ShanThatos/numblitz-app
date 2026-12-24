@@ -65,8 +65,6 @@ export default function QuizRoute() {
   const load = useCallback(async () => {
     const request = Symbol();
     latestRequest.current = request;
-    setQuiz(null);
-    setFailed(false);
     try {
       const { problems } = await generateProblems(model, PROBLEM_COUNT);
       if (latestRequest.current !== request) return;
@@ -81,11 +79,19 @@ export default function QuizRoute() {
   // The clock starts with the problems, so everything else has to be here first.
   const isReady = !!trick;
   useEffect(() => {
+    // Every state change in it happens after the problems arrive.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isReady) void load();
     return () => {
       latestRequest.current = null;
     };
   }, [isReady, load]);
+
+  const loadAgain = () => {
+    setQuiz(null);
+    setFailed(false);
+    void load();
+  };
 
   if (trick === null) return <NotFoundScreen />;
   if (!trick || !quiz) {
@@ -94,7 +100,7 @@ export default function QuizRoute() {
         <Loading
           failed={failed || (trickFailed && !trick)}
           onRetry={() => {
-            if (trick) void load();
+            if (trick) loadAgain();
             else void refetch();
           }}
         />
@@ -138,7 +144,7 @@ export default function QuizRoute() {
         start(problems, true);
       }}
       onNew={() => {
-        void load();
+        loadAgain();
       }}
       onSeeTrick={goBack}
     />

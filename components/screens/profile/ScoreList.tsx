@@ -36,10 +36,14 @@ export function ScoreList() {
       <View className="overflow-hidden rounded-[18px] border border-line bg-card">
         {scores
           .slice(0, shown)
-          .map(({ id, created_at, model_id, score }, i) => {
+          .map(({ id, created_at: createdAt, model_id: trickId, score }, i) => {
             const value = Number(score);
             return (
-              <Link key={id} href={`/profile/history/quiz/${id}`} asChild>
+              <Link
+                key={id}
+                href={`/profile/history/quiz/${id.toString()}`}
+                asChild
+              >
                 <Pressable
                   className={cn(
                     "min-h-[62px] flex-row items-center gap-3 py-2 pl-2.5 pr-3 active:opacity-70",
@@ -62,12 +66,12 @@ export function ScoreList() {
                     </Text>
                   </View>
                   <View className="flex-1">
-                    <Text className="font-semibold leading-5">
-                      {tricks?.find((trick) => trick.id === model_id)?.title ??
+                    <Text className="leading-5 font-semibold">
+                      {tricks?.find((trick) => trick.id === trickId)?.title ??
                         "Quiz"}
                     </Text>
                     <Text className="text-sm text-soft">
-                      {DateTime.fromISO(created_at).toLocaleString({
+                      {DateTime.fromISO(createdAt).toLocaleString({
                         month: "short",
                         day: "numeric",
                         year: "numeric",

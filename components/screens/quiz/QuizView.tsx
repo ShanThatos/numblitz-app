@@ -50,7 +50,7 @@ const TimeLeft = ({
 
   const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
   return (
-    <Text role="timer" className="text-[19px] font-bold text-ink">
+    <Text role="timer" className="text-[19px] text-ink font-bold">
       {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, "0")}
     </Text>
   );
@@ -93,7 +93,7 @@ const KeyHints = ({ format }: { format: MathProblem["format"] }) => {
       {hints.map(([key, action]) => (
         <View key={key} className="flex-row items-center gap-2">
           <View className="rounded-lg bg-[#fff] px-2.5 py-1">
-            <Text className="text-[15px] font-semibold text-ink">{key}</Text>
+            <Text className="text-[15px] text-ink font-semibold">{key}</Text>
           </View>
           <Text className="text-ink">{action}</Text>
         </View>
@@ -131,7 +131,7 @@ const Checked = ({
         >
           <Icon size={22} strokeWidth={3} color={INK} />
         </View>
-        <Text className="flex-1 text-lg font-semibold text-ink">
+        <Text className="flex-1 text-lg text-ink font-semibold">
           {isRight ? "Right" : "The answer is"}
         </Text>
         {!isRight && (
@@ -331,13 +331,13 @@ export default function QuizView({
         <View className="w-20">
           <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
         </View>
-        <Text className="text-[17px] font-semibold text-ink">
+        <Text className="text-[17px] text-ink font-semibold">
           {hasKeyboard && `${title}, `}
           {index + 1} of {problems.length}
         </Text>
         <View className="w-20 items-end pr-2.5">
           {endsAt === undefined ? (
-            <Text className="text-[15px] font-medium text-ink">No clock</Text>
+            <Text className="text-[15px] text-ink font-medium">No clock</Text>
           ) : (
             <TimeLeft
               endsAt={endsAt}

@@ -66,7 +66,7 @@ const Colors = () => {
 
 const SignIn = () => (
   <View className="gap-4 rounded-[18px] bg-pale p-5">
-    <Text className="text-center text-lg font-semibold leading-6">
+    <Text className="text-center text-lg leading-6 font-semibold">
       Sign in to keep your scores and see which tricks are done.
     </Text>
     <View className="mx-auto w-full max-w-[340px] gap-3">
@@ -82,7 +82,7 @@ const Person = () => {
   return (
     <View className="flex-row items-center gap-3.5">
       <View className="h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-coral">
-        <Text className="text-2xl font-bold text-ink">
+        <Text className="text-2xl text-ink font-bold">
           {name?.trim().charAt(0).toUpperCase()}
         </Text>
         {!!picture && (
@@ -92,7 +92,7 @@ const Person = () => {
           />
         )}
       </View>
-      <Text className="flex-1 text-2xl font-bold leading-8">{name}</Text>
+      <Text className="flex-1 text-2xl leading-8 font-bold">{name}</Text>
     </View>
   );
 };
@@ -117,7 +117,7 @@ export default function ProfileScreen() {
           <Text
             role="heading"
             aria-level={1}
-            className="text-[25px] font-bold leading-8 tracking-tight"
+            className="text-[25px] leading-8 tracking-tight font-bold"
           >
             My scores
           </Text>

@@ -80,7 +80,7 @@ export default function ResultsView({
             <IconButton icon={X} label="Close" color={INK} onPress={onClose} />
             <Text
               numberOfLines={2}
-              className="shrink pr-2.5 text-right font-semibold text-ink"
+              className="shrink pr-2.5 text-right text-ink font-semibold"
             >
               {title}
             </Text>
@@ -89,15 +89,15 @@ export default function ResultsView({
             <Text
               role="heading"
               aria-level={1}
-              className="text-[80px] font-bold leading-[84px] tracking-tighter text-ink"
+              className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
             >
               {score.toFixed(0)}%
             </Text>
             <View className="pb-2">
-              <Text className="text-[17px] font-medium leading-[23px] text-ink">
+              <Text className="text-[17px] leading-[23px] text-ink font-medium">
                 {right} right
               </Text>
-              <Text className="text-[17px] font-medium leading-[23px] text-ink">
+              <Text className="text-[17px] leading-[23px] text-ink font-medium">
                 {missed.join(", ") || "Every one!"}
               </Text>
             </View>
@@ -105,7 +105,7 @@ export default function ResultsView({
           <View className="py-1">
             <ScoreBar score={score} />
           </View>
-          <Text className="font-medium text-ink">{note}</Text>
+          <Text className="text-ink font-medium">{note}</Text>
         </View>
       }
     >

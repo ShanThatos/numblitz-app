@@ -40,11 +40,11 @@ const useFamilies = () => {
       families:
         tricks &&
         families
-          ?.map(({ name, display_name }): FamilyWithTricks => {
+          ?.map(({ name, display_name: title }): FamilyWithTricks => {
             const own = tricks.filter((trick) => trick.family === name);
             return {
               name,
-              title: display_name,
+              title,
               tricks: own,
               done: own.filter(isDone).length,
             };
@@ -103,7 +103,7 @@ export default function HomeScreen() {
         role="heading"
         aria-level={1}
         className={cn(
-          "font-bold tracking-tight",
+          "tracking-tight font-bold",
           wide ? "text-3xl" : "text-[25px] leading-8",
         )}
       >
@@ -166,7 +166,7 @@ export default function HomeScreen() {
                 <Text
                   role="heading"
                   aria-level={2}
-                  className="text-[26px] font-bold leading-9"
+                  className="text-[26px] leading-9 font-bold"
                 >
                   {selected.title}
                 </Text>

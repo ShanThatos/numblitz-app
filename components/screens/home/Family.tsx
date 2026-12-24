@@ -66,7 +66,7 @@ export function Family({
         onPress={onPress}
       >
         <View className="flex-row items-center justify-between gap-2">
-          <Text className="shrink text-lg font-bold leading-6">{title}</Text>
+          <Text className="shrink text-lg leading-6 font-bold">{title}</Text>
           <View className="flex-row items-center gap-2">
             <Text className="text-[15px] text-soft">
               {done} of {count}

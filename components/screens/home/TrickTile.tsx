@@ -71,7 +71,7 @@ export function TrickTiles({
           <View
             key={trick.name}
             className={large ? "p-1.5" : "p-1"}
-            style={{ width: `${100 / columns}%` as `${number}%` }}
+            style={{ width: `${(100 / columns).toString()}%` as `${number}%` }}
           >
             <TrickTile trick={trick} done={isDone(trick)} large={large} />
           </View>

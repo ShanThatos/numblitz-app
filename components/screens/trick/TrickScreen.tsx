@@ -58,7 +58,7 @@ export default function TrickScreen({
               onPress={goBack}
             />
             {bestScore !== undefined && (
-              <Text className="pr-2 text-[15px] font-medium text-ink">
+              <Text className="pr-2 text-[15px] text-ink font-medium">
                 Best score {bestScore.toFixed(0)}%
               </Text>
             )}
@@ -68,7 +68,7 @@ export default function TrickScreen({
               role="heading"
               aria-level={1}
               className={cn(
-                "font-bold tracking-tight text-ink",
+                "tracking-tight text-ink font-bold",
                 trick.title.length > 30
                   ? "text-[27px] leading-[30px]"
                   : "text-[31px] leading-[34px]",
@@ -121,7 +121,7 @@ export default function TrickScreen({
           {section.rightToLeft && (
             <View className="flex-row items-center justify-center gap-2">
               <ArrowLeft size={20} strokeWidth={2.4} color={INK} />
-              <Text className="text-[15px] font-medium text-ink">
+              <Text className="text-[15px] text-ink font-medium">
                 Write the answer from right to left
               </Text>
             </View>

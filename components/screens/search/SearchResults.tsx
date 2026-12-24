@@ -66,7 +66,7 @@ const Result = ({
       >
         <View className="flex-1 gap-[5px]">
           <Text
-            className="text-xl font-bold leading-6 tracking-tight"
+            className="text-xl leading-6 tracking-tight font-bold"
             style={{ color }}
           >
             {trick.title}
