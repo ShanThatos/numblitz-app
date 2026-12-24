@@ -22,11 +22,20 @@ class Phone {
   }
 
   async call(method, route, body) {
-    const response = await fetch(WDA + route, {
-      method,
-      headers: { "content-type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(120_000),
+    const send = () =>
+      fetch(WDA + route, {
+        method,
+        // The driver drops idle connections after 30 seconds, and a call that
+        // reuses one just then fails. So each call opens its own.
+        headers: { "content-type": "application/json", connection: "close" },
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: AbortSignal.timeout(120_000),
+      });
+    const response = await send().catch((error) => {
+      // Looking again is harmless. A tap could happen twice, so it is not sent again.
+      if (method !== "GET" || error.cause?.code !== "ECONNRESET") throw error;
+      console.log(`      the driver dropped a connection, asking again`);
+      return send();
     });
     const { value } = await response.json();
     if (!response.ok)
