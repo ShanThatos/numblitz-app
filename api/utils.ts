@@ -16,6 +16,8 @@ export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
   // };
   const result = useQuery(options);
   const { refetch } = result;
+  // refetch() runs even a query that is turned off, such as scores without a user.
+  const isOff = options.enabled === false;
 
   useFocusEffect(
     useCallback(() => {
@@ -24,8 +26,8 @@ export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
         return;
       }
 
-      void refetch();
-    }, [refetch]),
+      if (!isOff) void refetch();
+    }, [isOff, refetch]),
   );
 
   return result;

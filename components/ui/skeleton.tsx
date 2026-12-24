@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "~/lib/utils";
+import { StyleProp, View, ViewProps, ViewStyle } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -10,10 +11,12 @@ import Animated, {
 
 const duration = 1000;
 
-function Skeleton({
-  className,
-  ...props
-}: Omit<React.ComponentPropsWithoutRef<typeof Animated.View>, "style">) {
+interface SkeletonProps extends Omit<ViewProps, "style"> {
+  /** Places the placeholder in its parent, for example with flexGrow. */
+  containerStyle?: StyleProp<ViewStyle>;
+}
+
+function Skeleton({ className, containerStyle, ...props }: SkeletonProps) {
   const sv = useSharedValue(1);
 
   React.useEffect(() => {
@@ -28,11 +31,13 @@ function Skeleton({
   }));
 
   return (
-    <Animated.View
-      style={style}
-      className={cn("rounded-md bg-secondary dark:bg-muted", className)}
-      {...props}
-    />
+    // On iOS, an animated view loses its class names, so a plain one has them.
+    <Animated.View style={[containerStyle, style]}>
+      <View
+        className={cn("rounded-md bg-secondary dark:bg-muted", className)}
+        {...props}
+      />
+    </Animated.View>
   );
 }
 
