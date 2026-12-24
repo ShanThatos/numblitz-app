@@ -187,6 +187,23 @@ const expectResult = async (correct) => {
   await phone.find(`${correct}/${TOTAL}`);
 };
 
+// The number of the last question must come into view above the buttons.
+const expectListEnd = async (button) => {
+  for (let tries = 0; tries < 6; tries++) {
+    const elements = await phone.elements();
+    const buttons = phone.pick(elements, button);
+    const last = elements.find(
+      ({ label, x, y, height }) =>
+        label === String(TOTAL) &&
+        x < phone.screen.width * 0.2 &&
+        y + height <= buttons.y,
+    );
+    if (last) return;
+    await phone.scroll();
+  }
+  throw new Error("the end of the list of questions is cut off");
+};
+
 const signIn = async () => {
   await phone.tap("Sign in with Google");
   await phone.tap("Continue");
@@ -330,6 +347,7 @@ const main = async () => {
       await phone.scroll();
       phone.shot(`results list ${part}`);
     }
+    await expectListEnd("Try again");
     await phone.tap("Try again");
     await phone.find("Saved");
     phone.shot("saved");

@@ -25,14 +25,16 @@ export const AutoHeightWebView = ({
           true;
         `}
         injectedJavaScript={`
-          window.ReactNativeWebView.postMessage("width:" + document.body.scrollWidth);
-          window.ReactNativeWebView.postMessage("height:" + document.body.scrollHeight);
-          for (const time of [0, 100, 500]) {
-            setTimeout(function() {
-              window.ReactNativeWebView.postMessage("height:" + document.body.scrollHeight);
-              window.ReactNativeWebView.postMessage("width:" + document.body.scrollWidth);
-            }, time);
+          function sendSize() {
+            window.ReactNativeWebView.postMessage("width:" + document.body.scrollWidth);
+            window.ReactNativeWebView.postMessage("height:" + document.body.scrollHeight);
           }
+          sendSize();
+          // Formulas and fonts can settle late, and a page that is measured only
+          // before that loses its end.
+          new ResizeObserver(sendSize).observe(document.body);
+          document.fonts.ready.then(sendSize);
+          for (const time of [0, 100, 500]) setTimeout(sendSize, time);
           true;
         `}
         style={{
