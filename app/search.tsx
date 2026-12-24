@@ -14,6 +14,7 @@ import { fontFamily, Text } from "~/components/ui/Text";
 import useDebounced from "~/hooks/use-debounced";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
+import useTypedText from "~/hooks/use-typed-text";
 import { useColors } from "~/lib/theme";
 import { useRouter } from "expo-router";
 import { ChevronLeft, X } from "lucide-react-native";
@@ -27,6 +28,11 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+// Only the app that scripts/ios tests on a simulator, never a released one: it
+// writes down what the box reports, to tell where a lost letter went missing.
+const LOG_TYPING =
+  !!process.env.EXPO_PUBLIC_SUPABASE_API_URL?.startsWith("http://localhost");
 
 /** What is typed, and how it is drawn. */
 const EXAMPLES = [
@@ -105,7 +111,7 @@ export default function SearchScreen() {
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
   const input = useRef<TextInputInstance>(null);
-  const [text, setText] = useState("");
+  const { text, write, boxProps } = useTypedText();
   const [cursor, setCursor] = useState(0);
 
   const query = useDebounced(text.trim(), 250);
@@ -127,7 +133,7 @@ export default function SearchScreen() {
       / {2,}/g,
       " ",
     );
-    setText(next);
+    write(next);
     setCursor(cursor + added.length);
     input.current?.focus();
   };
@@ -138,7 +144,7 @@ export default function SearchScreen() {
       return (
         <Examples
           onPick={(example) => {
-            setText(example);
+            write(example);
             setCursor(example.length);
           }}
         />
@@ -198,8 +204,11 @@ export default function SearchScreen() {
               aria-label="Type a problem or a trick"
               placeholder="Type your problem"
               placeholderTextColor={colors.soft}
-              value={text}
-              onChangeText={setText}
+              {...boxProps}
+              onChangeText={(typed) => {
+                if (LOG_TYPING) console.error(`Search box: ${typed}`);
+                boxProps.onChangeText(typed);
+              }}
               onSelectionChange={({ nativeEvent: { selection } }) => {
                 setCursor(selection.end);
               }}
@@ -223,17 +232,19 @@ export default function SearchScreen() {
                 fontSize: 20,
               }}
             />
-            {!!text && (
-              <IconButton
-                icon={X}
-                label="Clear"
-                onPress={() => {
-                  setText("");
-                  setCursor(0);
-                  input.current?.focus();
-                }}
-              />
-            )}
+            {/* Always there, so that the box keeps its size while you type. */}
+            <IconButton
+              icon={X}
+              label="Clear"
+              disabled={!text}
+              aria-hidden={!text}
+              className={text ? undefined : "opacity-0"}
+              onPress={() => {
+                write("");
+                setCursor(0);
+                input.current?.focus();
+              }}
+            />
           </View>
         </View>
         {Platform.OS === "web" && <View className="px-4 pb-3">{keys}</View>}

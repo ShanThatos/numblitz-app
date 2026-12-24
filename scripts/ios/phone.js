@@ -93,9 +93,10 @@ class Phone {
         await this.elements();
         return;
       } catch (error) {
-        const starting = /is not running|kAXErrorServerNotFound/.test(
-          error.message,
-        );
+        const starting =
+          /is not running|kAXErrorServerNotFound|is not present in the current view/.test(
+            error.message,
+          );
         if (!starting || Date.now() > end) throw error;
         await sleep(1000);
       }
@@ -104,6 +105,15 @@ class Phone {
 
   isRunning() {
     return simctl("spawn", this.udid, "launchctl", "list").includes(BUNDLE);
+  }
+
+  // What the app logged lately, such as "3m" for 3 minutes.
+  log(last) {
+    return simctl(
+      ...["spawn", this.udid, "log", "show", "--last", last],
+      ...["--style", "compact", "--predicate"],
+      'process == "NumBlitz" AND subsystem == "com.facebook.react.log"',
+    );
   }
 
   // Everything on the screen as a flat list, in drawing order.

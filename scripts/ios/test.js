@@ -51,25 +51,53 @@ const check = async (name, run) => {
   }
 };
 
-const search = async (text) => {
-  const box = (elements) => elements.find(({ type }) => type === "TextField");
+// What the search box reported to the app, one entry for each change.
+const typedLately = () => {
+  try {
+    const log = phone.log("3m");
+    return [...log.matchAll(/Search box: (.*)$/gm)]
+      .map(([, text]) => text)
+      .slice(-12);
+  } catch (error) {
+    return `unknown: ${error.message}`;
+  }
+};
+
+const searchBox = (elements) =>
+  elements.find(({ type }) => type === "TextField");
+
+const openSearch = async () => {
   await phone.tap(HOME);
-  await phone.waitUntil("the search box", box);
+  await phone.waitUntil("the search box", searchBox);
   await sleep(1000);
-  state.searches = [];
-  await phone.type(text);
+};
+
+const boxShows = async (text) => {
   let shown;
   try {
     await phone.waitUntil(`"${text}" in the search box`, (elements) => {
-      shown = box(elements)?.value;
+      shown = searchBox(elements)?.value;
       return shown === text;
     });
   } catch (error) {
-    // A search for more letters than are shown means that the app lost them,
-    // not the simulator's keyboard.
+    // More letters here than are shown means that the app lost them. The same
+    // letters means that they never reached the app's code.
     throw new Error(
-      `${error.message}: it shows "${shown}", and the app searched for ${JSON.stringify(state.searches)}`,
+      `${error.message}: it shows "${shown}", the app was told ${JSON.stringify(typedLately())} and searched for ${JSON.stringify(state.searches)}`,
     );
+  }
+};
+
+// Taps the keys on the screen, as a learner does. The driver's own typing goes
+// around them, and when the Mac is busy its letters reach the app all at once
+// and get lost.
+const tapKeyboard = async (digits) => {
+  const elements = await phone.elements();
+  for (const digit of digits) {
+    const key = elements.find((x) => x.type === "Key" && x.label === digit);
+    expect(key, `no ${digit} on the keyboard`);
+    await phone.tapElement(key);
+    await sleep(200);
   }
 };
 
@@ -172,6 +200,22 @@ const signIn = async () => {
   await phone.tap("Continue");
 };
 
+// A simulator that has just started is so busy that it can drop the first tap.
+// So before the checks, open the app until that is quick, and tap once where
+// nothing happens.
+const warmUp = async () => {
+  for (let tries = 1; tries <= 10; tries++) {
+    const started = Date.now();
+    await phone.launch();
+    await phone.find(HOME, 180_000);
+    const seconds = (Date.now() - started) / 1000;
+    console.log(`warming up: opened in ${seconds.toFixed(0)}s`);
+    await phone.tap("Tricks");
+    await sleep(3000);
+    if (seconds < 10) return;
+  }
+};
+
 const main = async () => {
   await backend.start();
   await phone.connect();
@@ -191,6 +235,7 @@ const main = async () => {
     )
   ).flat();
 
+  await warmUp();
   await check("home page and its drawers", async () => {
     await phone.find(ELEVEN);
     await sleep(1000);
@@ -235,7 +280,12 @@ const main = async () => {
   });
 
   await check("search for a problem and a name", async () => {
-    await search("32x25");
+    await openSearch();
+    state.searches = [];
+    await tapKeyboard("32");
+    await phone.tap("Times");
+    await tapKeyboard("25");
+    await boxShows("32 × 25");
     await phone.find(/^3 tricks work on/);
     await sleep(500);
     phone.shot("search for a problem");
@@ -243,12 +293,37 @@ const main = async () => {
     await phone.tap("Clear");
     await phone.find(/^Type it the way you see it/);
     phone.shot("search with nothing typed");
-    await phone.type("roman");
+    for (const typed of ["r", "ro", "rom", "roma", "roman"]) {
+      await phone.type(typed.slice(-1));
+      await boxShows(typed);
+    }
     await phone.tapWhenStill("Roman Numerals");
     await phone.find("Quiz, 5:00");
     await phone.tap("Back");
     await phone.tap("Back");
     await phone.find(HOME);
+  });
+
+  // The second letter is the one at risk, just after the app was opened.
+  await check("search box keeps every letter", async () => {
+    for (let round = 1; round <= 8; round++) {
+      if (round > 1) await phone.launch();
+      await openSearch();
+      state.searches = [];
+      await tapKeyboard("32425");
+      await boxShows("32425");
+    }
+  });
+
+  await check("search box takes the same text from the app twice", async () => {
+    await openSearch();
+    for (let round = 1; round <= 3; round++) {
+      await tapKeyboard("46");
+      await phone.tap("Squared");
+      await boxShows("46^2");
+      await phone.tap("Clear");
+      await phone.waitGone("Clear");
+    }
   });
 
   await check("practice without a clock", async () => {
