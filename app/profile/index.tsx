@@ -13,7 +13,7 @@ import { supabase } from "~/lib/clients";
 import { ColorMode, useColorMode } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Image } from "expo-image";
-import { ChevronLeft } from "lucide-react-native";
+import { ChevronLeft, User } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -82,9 +82,13 @@ const Person = () => {
   return (
     <View className="flex-row items-center gap-3.5">
       <View className="h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-coral">
-        <Text className="text-2xl text-ink font-bold">
-          {name?.trim().charAt(0).toUpperCase()}
-        </Text>
+        {name ? (
+          <Text className="text-2xl text-ink font-bold">
+            {name.trim().charAt(0).toUpperCase()}
+          </Text>
+        ) : (
+          profile && <User size={32} color="#121014" />
+        )}
         {!!picture && (
           <Image
             source={{ uri: picture }}
@@ -92,7 +96,9 @@ const Person = () => {
           />
         )}
       </View>
-      <Text className="flex-1 text-2xl leading-8 font-bold">{name}</Text>
+      <Text className="flex-1 text-2xl leading-8 font-bold">
+        {name ? name : profile && "You're signed in"}
+      </Text>
     </View>
   );
 };
