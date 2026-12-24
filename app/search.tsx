@@ -14,6 +14,7 @@ import { fontFamily, Text } from "~/components/ui/Text";
 import useDebounced from "~/hooks/use-debounced";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
+import useTypedText from "~/hooks/use-typed-text";
 import { useColors } from "~/lib/theme";
 import { useRouter } from "expo-router";
 import { ChevronLeft, X } from "lucide-react-native";
@@ -110,7 +111,7 @@ export default function SearchScreen() {
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
   const input = useRef<TextInputInstance>(null);
-  const [text, setText] = useState("");
+  const { text, write, boxProps } = useTypedText();
   const [cursor, setCursor] = useState(0);
 
   const query = useDebounced(text.trim(), 250);
@@ -132,7 +133,7 @@ export default function SearchScreen() {
       / {2,}/g,
       " ",
     );
-    setText(next);
+    write(next);
     setCursor(cursor + added.length);
     input.current?.focus();
   };
@@ -143,7 +144,7 @@ export default function SearchScreen() {
       return (
         <Examples
           onPick={(example) => {
-            setText(example);
+            write(example);
             setCursor(example.length);
           }}
         />
@@ -203,10 +204,10 @@ export default function SearchScreen() {
               aria-label="Type a problem or a trick"
               placeholder="Type your problem"
               placeholderTextColor={colors.soft}
-              value={text}
+              {...boxProps}
               onChangeText={(typed) => {
                 if (LOG_TYPING) console.error(`Search box: ${typed}`);
-                setText(typed);
+                boxProps.onChangeText(typed);
               }}
               onSelectionChange={({ nativeEvent: { selection } }) => {
                 setCursor(selection.end);
@@ -231,8 +232,7 @@ export default function SearchScreen() {
                 fontSize: 20,
               }}
             />
-            {/* Always there, so that the box keeps its size while you type:
-                changing it may also make iOS lose a letter. */}
+            {/* Always there, so that the box keeps its size while you type. */}
             <IconButton
               icon={X}
               label="Clear"
@@ -240,7 +240,7 @@ export default function SearchScreen() {
               aria-hidden={!text}
               className={text ? undefined : "opacity-0"}
               onPress={() => {
-                setText("");
+                write("");
                 setCursor(0);
                 input.current?.focus();
               }}

@@ -72,9 +72,7 @@ const openSearch = async () => {
   await sleep(1000);
 };
 
-const search = async (text) => {
-  state.searches = [];
-  await phone.type(text);
+const boxShows = async (text) => {
   let shown;
   try {
     await phone.waitUntil(`"${text}" in the search box`, (elements) => {
@@ -82,12 +80,18 @@ const search = async (text) => {
       return shown === text;
     });
   } catch (error) {
-    // More letters here than are shown means that the app lost them, not the
-    // simulator's keyboard.
+    // More letters here than are shown means that the app lost them. The same
+    // letters means that they never reached the app's code.
     throw new Error(
       `${error.message}: it shows "${shown}", the app was told ${JSON.stringify(typedLately())} and searched for ${JSON.stringify(state.searches)}`,
     );
   }
+};
+
+const search = async (text) => {
+  state.searches = [];
+  await phone.type(text);
+  await boxShows(text);
 };
 
 const openEleven = async () => {
@@ -269,13 +273,31 @@ const main = async () => {
     await phone.find(HOME);
   });
 
-  // It used to lose a letter now and then, so once is not enough.
+  // It used to lose the second letter now and then, but only when the app had
+  // just been opened, so that is tried several times.
   await check("search box keeps every letter", async () => {
-    await openSearch();
-    for (let round = 1; round <= 10; round++) {
+    for (let round = 1; round <= 8; round++) {
+      if (round > 1) await phone.launch();
+      await openSearch();
       await search("32x25");
+    }
+  });
+
+  await check("search box takes signs from the app's own keys", async () => {
+    await openSearch();
+    await phone.type("32");
+    await phone.tap("Times");
+    await boxShows("32 × ");
+    await phone.type("25");
+    await boxShows("32 × 25");
+    await phone.find(/^3 tricks work on/);
+    // The same again: the app writes the same text into the box twice.
+    for (let round = 1; round <= 2; round++) {
       await phone.tap("Clear");
       await phone.waitGone("Clear");
+      await phone.type("46");
+      await phone.tap("Squared");
+      await boxShows("46^2");
     }
   });
 
