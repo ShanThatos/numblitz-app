@@ -106,6 +106,15 @@ class Phone {
     return simctl("spawn", this.udid, "launchctl", "list").includes(BUNDLE);
   }
 
+  // What the app logged lately, such as "3m" for 3 minutes.
+  log(last) {
+    return simctl(
+      ...["spawn", this.udid, "log", "show", "--last", last],
+      ...["--style", "compact", "--predicate"],
+      'process == "NumBlitz" AND subsystem == "com.facebook.react.log"',
+    );
+  }
+
   // Everything on the screen as a flat list, in drawing order.
   async elements() {
     const tree = await this.call(

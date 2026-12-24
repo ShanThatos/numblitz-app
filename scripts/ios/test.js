@@ -51,6 +51,16 @@ const check = async (name, run) => {
   }
 };
 
+// What the search box reported to the app, one entry for each change.
+const typedLately = () => {
+  try {
+    const log = phone.log("3m");
+    return [...log.matchAll(/Search box: (.*)$/gm)].map(([, text]) => text);
+  } catch (error) {
+    return `unknown: ${error.message}`;
+  }
+};
+
 const search = async (text) => {
   const box = (elements) => elements.find(({ type }) => type === "TextField");
   await phone.tap(HOME);
@@ -65,10 +75,10 @@ const search = async (text) => {
       return shown === text;
     });
   } catch (error) {
-    // A search for more letters than are shown means that the app lost them,
-    // not the simulator's keyboard.
+    // More letters here than are shown means that the app lost them, not the
+    // simulator's keyboard.
     throw new Error(
-      `${error.message}: it shows "${shown}", and the app searched for ${JSON.stringify(state.searches)}`,
+      `${error.message}: it shows "${shown}", the app was told ${JSON.stringify(typedLately())} and searched for ${JSON.stringify(state.searches)}`,
     );
   }
 };

@@ -28,6 +28,11 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+// Only the app that scripts/ios tests on a simulator, never a released one: it
+// writes down what the box reports, to tell where a lost letter went missing.
+const LOG_TYPING =
+  !!process.env.EXPO_PUBLIC_SUPABASE_API_URL?.startsWith("http://localhost");
+
 /** What is typed, and how it is drawn. */
 const EXAMPLES = [
   ["32 × 25", "32 × 25"],
@@ -199,7 +204,10 @@ export default function SearchScreen() {
               placeholder="Type your problem"
               placeholderTextColor={colors.soft}
               value={text}
-              onChangeText={setText}
+              onChangeText={(typed) => {
+                if (LOG_TYPING) console.error(`Search box: ${typed}`);
+                setText(typed);
+              }}
               onSelectionChange={({ nativeEvent: { selection } }) => {
                 setCursor(selection.end);
               }}
@@ -223,17 +231,20 @@ export default function SearchScreen() {
                 fontSize: 20,
               }}
             />
-            {!!text && (
-              <IconButton
-                icon={X}
-                label="Clear"
-                onPress={() => {
-                  setText("");
-                  setCursor(0);
-                  input.current?.focus();
-                }}
-              />
-            )}
+            {/* Always there, so that the box keeps its size while you type:
+                changing it may also make iOS lose a letter. */}
+            <IconButton
+              icon={X}
+              label="Clear"
+              disabled={!text}
+              aria-hidden={!text}
+              className={text ? undefined : "opacity-0"}
+              onPress={() => {
+                setText("");
+                setCursor(0);
+                input.current?.focus();
+              }}
+            />
           </View>
         </View>
         {Platform.OS === "web" && <View className="px-4 pb-3">{keys}</View>}
