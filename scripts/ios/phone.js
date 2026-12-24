@@ -127,10 +127,25 @@ class Phone {
 
   // Everything on the screen as a flat list, in drawing order.
   async elements() {
-    const tree = await this.call(
-      "GET",
-      `${this.session}/source?format=json&excluded_attributes=visible,accessible`,
-    );
+    const read = () =>
+      this.call(
+        "GET",
+        `${this.session}/source?format=json&excluded_attributes=visible,accessible`,
+      );
+    const lookAt = (app) =>
+      this.call("POST", `${this.session}/appium/settings`, {
+        settings: { defaultActiveApplication: app },
+      });
+    const tree = await read().catch(async (error) => {
+      // On an iPad the driver can keep looking at a part of the dock that has
+      // closed, while the app is in front. Then name the app to look at.
+      if (
+        !/com\.apple\..* is not present in the current view/.test(error.message)
+      )
+        throw error;
+      await lookAt(BUNDLE);
+      return read().finally(() => lookAt("auto"));
+    });
     const list = [];
     const walk = (node) => {
       const { x, y, width, height } = node.rect ?? {};

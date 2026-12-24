@@ -38,6 +38,19 @@ test("breaks a long formula only where it is allowed to", () => {
   expect(toPath(boxes("1")[0].shapes, 1)).toMatch(/^M/);
 });
 
+test("has an outline for every sign, and heavier ones for bold", () => {
+  const paths = (tex: string, weight: 400 | 700) =>
+    layoutTex(parseTex(tex) ?? [], weight, Infinity)[0].shapes.map(
+      ({ path }) => path,
+    );
+  const signs =
+    "+ - = < > ( ) [ ] , ; . : ? ! / \\times \\div \\cdot \\pm \\dots \\cdots \\to \\leftarrow \\Rightarrow \\approx \\leq \\geq \\circ \\pi \\% \\$ \\&";
+  expect(paths(signs, 400)).toHaveLength(signs.split(" ").length);
+  expect(paths(signs, 700)).toHaveLength(signs.split(" ").length);
+  expect(paths("35^\\circ", 400)).toHaveLength(3);
+  expect(paths("7x", 700)).not.toEqual(paths("7x", 400));
+});
+
 test.each([
   ["{3/5}", "$\\frac{3}{5}$"],
   ["14_5", "$14_{5}$"],

@@ -1,4 +1,4 @@
-import { Box, layoutTex } from "./latex/layout";
+import { Box, layoutTex, MathWeight } from "./latex/layout";
 import { parseTex, texToSpeech } from "./latex/parse";
 
 /**
@@ -18,7 +18,7 @@ export type MathPiece =
 const DOLLAR = "\uE000";
 
 /** Null when a formula needs KaTeX. */
-const parseLine = (source: string): MathLine | null => {
+const parseLine = (source: string, weight: MathWeight): MathLine | null => {
   const parts = source.replace(/\\\$/g, DOLLAR).split("$");
   if (parts.length % 2 === 0) return null;
   const words: MathPiece[][] = [[]];
@@ -29,7 +29,10 @@ const parseLine = (source: string): MathLine | null => {
       const nodes = parseTex(part.replaceAll(DOLLAR, "\\$"));
       if (!nodes) return null;
       if (nodes.length) {
-        words[words.length - 1].push({ type: "tex", boxes: layoutTex(nodes) });
+        words[words.length - 1].push({
+          type: "tex",
+          boxes: layoutTex(nodes, weight),
+        });
       }
       speech += texToSpeech(nodes);
       continue;
@@ -56,27 +59,25 @@ const parseLine = (source: string): MathLine | null => {
 
 const cache = new Map<string, MathLine | null>();
 
-export const parseMathText = (source: string) => {
-  let line = cache.get(source);
+export const parseMathText = (source: string, weight: MathWeight = 400) => {
+  const key = weight.toString() + source;
+  let line = cache.get(key);
   if (line === undefined) {
-    line = parseLine(source);
+    line = parseLine(source, weight);
     if (cache.size > 2000) cache.clear();
-    cache.set(source, line);
+    cache.set(key, line);
   }
   return line;
 };
 
-/** Formulas are drawn this much larger, to look as large as the words. */
-export const TEX_SCALE = 1.12;
-
 const pieceWidth = (piece: MathPiece) =>
   piece.type === "text"
     ? piece.text.length * 0.56
-    : piece.boxes.reduce((sum, box) => sum + box.width, 0) * TEX_SCALE;
+    : piece.boxes.reduce((sum, box) => sum + box.width, 0);
 
 /** Roughly how wide it is on one line, as a multiple of the font size. */
-export const mathWidth = (source: string) => {
-  const line = parseMathText(source);
+export const mathWidth = (source: string, weight?: MathWeight) => {
+  const line = parseMathText(source, weight);
   if (!line) return source.length * 0.56;
   return line.words.reduce(
     (sum, word) =>

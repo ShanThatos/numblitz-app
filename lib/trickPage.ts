@@ -87,5 +87,5 @@ export const parseSoFar = (soFar: string): AnswerTile[] => {
 /** A problem that is one formula, for drawing arcs between its digits. */
 export const layoutProblem = (problem: string) => {
   const nodes = parseTex(problem.replaceAll("$", ""));
-  return nodes && layoutTex(nodes, Infinity)[0];
+  return nodes && layoutTex(nodes, 400, Infinity)[0];
 };
