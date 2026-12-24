@@ -132,6 +132,24 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl install "$udid" build/NumBlitz.app
+          # Without this, Xcode films the screen the whole time, which slows it down.
+          python3 - wda/products/*.xctestrun <<'PYTHON'
+          import plistlib, sys
+          def visit(node):
+              if isinstance(node, dict):
+                  if "TestBundlePath" in node:
+                      node["SystemAttachmentLifetime"] = "deleteAlways"
+                      node["PreferredScreenCaptureFormat"] = "screenshots"
+                  node = list(node.values())
+              if isinstance(node, list):
+                  for item in node:
+                      visit(item)
+          with open(sys.argv[1], "rb") as file:
+              run = plistlib.load(file)
+          visit(run)
+          with open(sys.argv[1], "wb") as file:
+              plistlib.dump(run, file)
+          PYTHON
           nohup xcodebuild test-without-building -xctestrun wda/products/*.xctestrun \
             -destination "id=$udid" -derivedDataPath wda/run > wda.log 2>&1 &
       - name: Use the app

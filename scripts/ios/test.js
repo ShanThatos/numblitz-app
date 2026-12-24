@@ -64,6 +64,10 @@ const tapSearch = async () => {
 const openTrick = async (search, title) => {
   await tapSearch();
   await phone.type(search);
+  await phone.find(title);
+  await sleep(1500);
+  phone.shot("search results");
+  await phone.saveTree("search results");
   await phone.tapWhenStill(title);
   await phone.find("Practice");
   await phone.waitGone("Dashboard");

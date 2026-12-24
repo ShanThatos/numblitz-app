@@ -25,7 +25,7 @@ class Phone {
       method,
       headers: { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(120_000),
     });
     const { value } = await response.json();
     if (!response.ok)
