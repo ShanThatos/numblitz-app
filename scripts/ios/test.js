@@ -229,6 +229,46 @@ const main = async () => {
   ).flat();
 
   await warmUp();
+  if (process.env.TYPING_ROUNDS) {
+    const ROUNDS = Number(process.env.TYPING_ROUNDS);
+    const lost = { driver: 0, finger: 0 };
+    for (let round = 0; round < ROUNDS * 2; round++) {
+      const how = round % 2 ? "finger" : "driver";
+      try {
+        await phone.launch();
+        await phone.find(HOME);
+        await phone.tap(HOME);
+        await phone.waitUntil("the search box", searchBox);
+        await sleep(1000);
+        const text = "32425";
+        const keys = await phone.elements();
+        if (how === "driver") await phone.type(text);
+        else
+          for (const digit of text) {
+            await phone.tapElement(
+              keys.find((x) => x.type === "Key" && x.label === digit),
+            );
+            await sleep(200);
+          }
+        await sleep(2500);
+        const shown = searchBox(await phone.elements())?.value;
+        if (shown !== text) {
+          lost[how]++;
+          const log = phone
+            .log("30s")
+            .split("\n")
+            .filter((line) => /Search (box|key)/.test(line))
+            .slice(-12)
+            .map((line) => line.replace(/^\S+ (\S+) .*Search/, "$1"));
+          console.log(`LOST ${how} round ${round}: "${shown}"`, log);
+        }
+      } catch (error) {
+        console.log(`round ${round} ${how}: ${error.message}`);
+      }
+    }
+    console.log(`lost of ${ROUNDS}:`, lost, `load ${os.loadavg()[0]}`);
+    return process.exit(0);
+  }
   await check("home page and its drawers", async () => {
     await phone.find(ELEVEN);
     await sleep(1000);

@@ -209,6 +209,9 @@ export default function SearchScreen() {
                 if (LOG_TYPING) console.error(`Search box: ${typed}`);
                 boxProps.onChangeText(typed);
               }}
+              onKeyPress={({ nativeEvent: { key } }) => {
+                if (LOG_TYPING) console.error(`Search key: ${key}`);
+              }}
               onSelectionChange={({ nativeEvent: { selection } }) => {
                 setCursor(selection.end);
               }}

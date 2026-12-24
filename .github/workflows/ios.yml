@@ -6,6 +6,9 @@ name: iOS app
 
 on:
   workflow_dispatch:
+    inputs:
+      typing:
+        default: ""
   pull_request:
     paths:
       - package-lock.json
@@ -159,6 +162,8 @@ jobs:
           nohup xcodebuild test-without-building -xctestrun wda/products/*.xctestrun \
             -destination "id=$udid" -derivedDataPath wda/run > wda.log 2>&1 &
       - name: Use the app
+        env:
+          TYPING_ROUNDS: ${{ inputs.typing }}
         run: node scripts/ios/test.js "$UDID" pictures ${{ matrix.options }}
       - if: ${{ !cancelled() }}
         name: Collect what the app logged
