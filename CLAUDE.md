@@ -9,10 +9,10 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 | Website, https://numblitz.shanthatos.dev | EAS Hosting, behind Cloudflare | `npm run build:web` |
 | iOS app, App Store ID 6737863219 | App Store | `npm run build:ios:prod` builds and submits |
 | Problem API | Supabase Edge Function `problems` | Deployed with the Supabase connector from `numblitz-server` |
-| Backup problem API | Raspberry Pi, through a Cloudflare tunnel | Merging to `main` in `numblitz-server` |
+| Ending an Apple sign-in link when an account is deleted | Supabase Edge Function `disconnect-apple` | Deployed with the Supabase connector from `supabase/functions` here, `verify_jwt` on |
 | Database and sign-in | Supabase project `uhfwvrttwkpkezltxzpv` | Changed directly; no migrations are in git yet |
 
-- The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. It gives out the backup when the Edge Function does not answer.
+- The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. There is no backup server. The app and the function each try again after a brief failure.
 - Adding a trick is a database change, not a code change. A trick needs a row in each of:
   - `mathgen_models`: its name, code and `hidden` flag. Its category is only part of its address now.
   - `trick_pages`: its drawer (`trick_families`), example problem, typing direction and explanation, as blocks that `lib/trickPage.ts` describes.
@@ -39,6 +39,7 @@ Ask the owner first only when something:
 - Before each App Store release, run the `iOS app` workflow on the exact commit, and look at its pictures as well as its result. A simulator cannot test Google's own sign-in page, Sign in with Apple or vibration.
 - Write database changes as migrations in git, and back up affected tables first.
 - Hide a new trick (`hidden = true`) until many generated problems have been checked for correct answers.
+- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link and gives the person's next account no name.
 
 ## Commands
 

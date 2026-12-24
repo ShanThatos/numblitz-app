@@ -5,6 +5,7 @@ import {
   UseQueryOptions,
 } from "@tanstack/react-query";
 import { supabase } from "~/lib/clients";
+import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { useFocusEffect } from "expo-router";
 
 export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
@@ -76,9 +77,8 @@ export const useMathgenFetchJson = () => {
         url.search = new URLSearchParams(params).toString();
       }
       console.log("fetching", url.toString());
-      return (await fetch(url.toString(), rest).then((response) =>
-        response.json(),
-      )) as unknown;
+      const response = await fetchWithRetry(url.toString(), rest);
+      return (await response.json()) as unknown;
     },
     [queryClient, refetchServerUrl],
   );

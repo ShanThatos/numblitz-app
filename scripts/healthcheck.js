@@ -33,7 +33,7 @@ const TIMEOUT = 30_000;
 const env = require("../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
 const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
-const USUAL_SERVER = `${SUPABASE}/functions/v1/problems`;
+const PROBLEM_SERVER = `${SUPABASE}/functions/v1/problems`;
 
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "numblitz-health-"));
 let failed = false;
@@ -295,21 +295,18 @@ const main = async () => {
   await check("database", async () => {
     expect((await table("rpc/health")) === "OK", "health() is not OK");
   });
-  // The database gives out the backup server's address when the usual one does
-  // not answer. Quizzes still work then, but the usual server needs fixing.
-  const server = await check("problem server address", async () => {
+  // The app asks the database where to get problems.
+  await check("problem server address", async () => {
     const url = await table("rpc/get_numblitz_server");
-    expect(
-      url,
-      "the database gives no address, so the app cannot load problems",
-    );
-    expect(url === USUAL_SERVER, `the app is using the backup, ${url}`);
+    expect(url === PROBLEM_SERVER, `the database gives "${url}"`);
     return url;
   });
-  const api = server ?? USUAL_SERVER;
   const serverUp = await check("problem server", async () => {
-    expect((await getJson(api)).status === "ok", "unexpected answer");
-    return api;
+    expect(
+      (await getJson(PROBLEM_SERVER)).status === "ok",
+      "unexpected answer",
+    );
+    return PROBLEM_SERVER;
   });
 
   let tricks = [];
@@ -347,7 +344,7 @@ const main = async () => {
       for (let trick; (trick = queue.shift());) {
         try {
           const { problems } = await getJson(
-            `${api}/generate/model/${trick.name}?amount=3`,
+            `${PROBLEM_SERVER}/generate/model/${trick.name}?amount=3`,
           );
           validateProblems(problems, 3);
           samples[trick.name] = problems;
@@ -388,7 +385,9 @@ const main = async () => {
   await check("problem search", async () => {
     const search = async (text) =>
       (
-        await getJson(`${api}/search?text=${encodeURIComponent(text)}`)
+        await getJson(
+          `${PROBLEM_SERVER}/search?text=${encodeURIComponent(text)}`,
+        )
       ).tricks.map(({ name }) => name);
     const found = await search("32x25");
     expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);

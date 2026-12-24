@@ -56,11 +56,21 @@ const search = async (text) => {
   await phone.tap(HOME);
   await phone.waitUntil("the search box", box);
   await sleep(1000);
+  state.searches = [];
   await phone.type(text);
-  await phone.waitUntil(
-    `"${text}" in the search box`,
-    (elements) => box(elements)?.value === text,
-  );
+  let shown;
+  try {
+    await phone.waitUntil(`"${text}" in the search box`, (elements) => {
+      shown = box(elements)?.value;
+      return shown === text;
+    });
+  } catch (error) {
+    // A search for more letters than are shown means that the app lost them,
+    // not the simulator's keyboard.
+    throw new Error(
+      `${error.message}: it shows "${shown}", and the app searched for ${JSON.stringify(state.searches)}`,
+    );
+  }
 };
 
 const openEleven = async () => {
@@ -192,7 +202,7 @@ const main = async () => {
       "the page title is behind the camera and clock",
     );
     await phone.tap(/^Fractions and percents, 0 of/);
-    await phone.find("Percent of a Number");
+    await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
     phone.shot("another drawer");

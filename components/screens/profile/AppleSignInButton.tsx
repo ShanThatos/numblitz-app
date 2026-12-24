@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { isCanceled, saveAppleName } from "~/lib/apple";
 import { supabase } from "~/lib/clients";
-import { CodedError } from "expo";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { Platform } from "react-native";
 import { SignInButton } from "./SignInButton";
@@ -31,36 +31,13 @@ export default function AppleSignInButton() {
             provider: "apple",
             token: credential.identityToken,
           });
-          if (!error && user) {
-            const userMetadata = user.user_metadata;
-            if (!userMetadata.full_name && credential.fullName) {
-              const fullName =
-                `${credential.fullName.givenName ?? ""} ${credential.fullName.familyName ?? ""}`.trim();
-              await supabase.auth.updateUser({
-                data: {
-                  ...userMetadata,
-                  full_name: fullName,
-                },
-              });
-              await supabase
-                .from("profiles")
-                .update({
-                  full_name: fullName,
-                  avatar_url: `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&size=256`,
-                })
-                .eq("id", user.id);
-              await supabase.auth.refreshSession();
-            }
-          }
+          if (error) throw error;
+          if (user) await saveAppleName(user, credential.fullName);
         } else {
           throw new Error("No identityToken.");
         }
       } catch (e) {
-        if (e instanceof CodedError && e.code === "ERR_REQUEST_CANCELED") {
-          // handle that the user canceled the sign-in flow
-        } else {
-          // handle other errors
-        }
+        if (!isCanceled(e)) console.error(e);
       } finally {
         setLoading(false);
       }

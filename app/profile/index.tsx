@@ -13,7 +13,7 @@ import { supabase } from "~/lib/clients";
 import { ColorMode, useColorMode } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Image } from "expo-image";
-import { ChevronLeft } from "lucide-react-native";
+import { ChevronLeft, User } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -78,13 +78,21 @@ const SignIn = () => (
 
 const Person = () => {
   const { data: profile } = useProfile();
-  const { full_name: name, avatar_url: picture } = profile?.data ?? {};
+  const picture = profile?.data.avatar_url;
+  // Apple gives no name to someone who connected before, and older versions of
+  // the app saved that as a blank one.
+  const name = profile?.data.full_name?.trim() ?? "";
+  const hasName = name.length > 0;
   return (
     <View className="flex-row items-center gap-3.5">
       <View className="h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-coral">
-        <Text className="text-2xl text-ink font-bold">
-          {name?.trim().charAt(0).toUpperCase()}
-        </Text>
+        {hasName ? (
+          <Text className="text-2xl text-ink font-bold">
+            {name.charAt(0).toUpperCase()}
+          </Text>
+        ) : (
+          profile && <User size={32} color="#121014" />
+        )}
         {!!picture && (
           <Image
             source={{ uri: picture }}
@@ -92,7 +100,9 @@ const Person = () => {
           />
         )}
       </View>
-      <Text className="flex-1 text-2xl leading-8 font-bold">{name}</Text>
+      <Text className="flex-1 text-2xl leading-8 font-bold">
+        {hasName ? name : profile && "You're signed in"}
+      </Text>
     </View>
   );
 };
