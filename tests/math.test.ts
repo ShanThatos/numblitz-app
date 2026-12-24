@@ -47,6 +47,7 @@ test("has an outline for every sign, and heavier ones for bold", () => {
     "+ - = < > ( ) [ ] , ; . : ? ! / \\times \\div \\cdot \\pm \\dots \\cdots \\to \\leftarrow \\Rightarrow \\approx \\leq \\geq \\circ \\pi \\% \\$ \\&";
   expect(paths(signs, 400)).toHaveLength(signs.split(" ").length);
   expect(paths(signs, 700)).toHaveLength(signs.split(" ").length);
+  expect(paths("35^\\circ", 400)).toHaveLength(3);
   expect(paths("7x", 700)).not.toEqual(paths("7x", 400));
 });
 

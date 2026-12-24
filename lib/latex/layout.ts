@@ -74,16 +74,18 @@ const rectangle = (
   };
 };
 
+const SIZES = ["size1", "size2", "size3", "size4"] as const;
+
 const character = (
   char: string,
-  font: keyof typeof GLYPHS,
+  font: MathWeight | (typeof SIZES)[number],
   slanted = false,
 ): Box => {
   const own = OUTLINES[font][char];
   const glyph = own ?? OUTLINES.signs[char];
   if (!glyph) return EMPTY;
   const [width, height, depth] = glyph.map((n) => Number(n) / 1000);
-  const thin = !own || font.startsWith("size");
+  const thin = !own || typeof font === "string";
   return {
     width,
     height,
@@ -125,13 +127,9 @@ const overlay = (width: number, ...boxes: Box[]): Box => ({
   shapes: boxes.flatMap((box) => box.shapes),
 });
 
-const SIZES = ["size1", "size2", "size3", "size4"] as const;
-
 /** The smallest version of a bracket or root sign that is tall enough. */
 const tallEnough = (char: string, tall: number, weight: MathWeight) => {
-  const boxes = [`${weight}` as const, ...SIZES].map((font) =>
-    character(char, font),
-  );
+  const boxes = [weight, ...SIZES].map((font) => character(char, font));
   return boxes.find((box) => box.height + box.depth >= tall) ?? boxes[4];
 };
 
@@ -187,14 +185,12 @@ const nodeBox = (node: TexNode, style: Style): Box => {
   const rule = RULES[weight];
   switch (node.type) {
     case "symbol":
-      return character(node.char, `${weight}`, node.italic);
+      return character(node.char, weight, node.italic);
     case "text": {
       let width = 0;
       const boxes = Array.from(node.text, (char) => {
         const box =
-          char === " "
-            ? { ...EMPTY, width: 0.25 }
-            : character(char, `${weight}`);
+          char === " " ? { ...EMPTY, width: 0.25 } : character(char, weight);
         const placed = place(box, width, 0);
         width += box.width;
         return placed;
@@ -240,6 +236,16 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       );
     }
     case "script": {
+      const mark = node.sup?.[0];
+      if (mark?.type === "symbol" && mark.char === "∘") {
+        const base = nodeBox(node.base, style);
+        const degree = character("°", weight);
+        return overlay(
+          base.width + degree.width,
+          base,
+          place(degree, base.width, 0),
+        );
+      }
       const base = nodeBox(node.base, style);
       const isSymbol = node.base.type === "symbol";
       const boxes = [base];
@@ -342,7 +348,7 @@ const nodeBox = (node: TexNode, style: Style): Box => {
             scale: 1,
             width: body.width,
             height: body.height,
-            path: `M0 0L40 -30L${(w + 20).toString()} ${(h - 30).toString()}L${(w - 20).toString()} ${h.toString()}Z`,
+            path: `M-20 0L40 -60L${(w + 20).toString()} ${(h - 60).toString()}L${(w - 40).toString()} ${h.toString()}Z`,
             marked: true,
           },
         ],

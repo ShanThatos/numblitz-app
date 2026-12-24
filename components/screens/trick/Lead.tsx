@@ -52,7 +52,7 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
       className="h-[50px] w-[62px] items-center justify-center rounded-[14px]"
       style={{ backgroundColor: background }}
     >
-      <MathText size={22} color={color}>
+      <MathText size={22} weight={700} color={color}>
         {digits}
       </MathText>
     </View>
