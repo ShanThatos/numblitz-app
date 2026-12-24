@@ -11,8 +11,7 @@ const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
 const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
-const PUBLIC_READS =
-  /^\/rest\/v1\/(mathgen_models_view|mathgen_categories|rpc\/get_trick_of_the_day|rpc\/health)$/;
+const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
 const USER = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -54,7 +53,6 @@ const reset = () => {
     id: USER.id,
     full_name: USER.user_metadata.full_name,
     avatar_url: null,
-    recently_viewed: "",
   };
   state.scores = [];
 };
@@ -77,54 +75,47 @@ const realJson = async (path, options) => {
   return response.json();
 };
 
-const getProblems = async (trick, amount) => {
+const fromProblemServer = async (path) => {
   const server = await realJson("/rest/v1/rpc/get_numblitz_server", {
     method: "POST",
     body: "{}",
   });
-  const response = await fetch(
-    `${server.replace(/\/$/, "")}/generate/model/${trick}?amount=${amount}`,
-    { signal: AbortSignal.timeout(30_000) },
+  return fetch(server.replace(/\/$/, "") + path, {
+    signal: AbortSignal.timeout(30_000),
+  });
+};
+
+const getProblems = async (trick, amount) => {
+  const response = await fromProblemServer(
+    `/generate/model/${trick}?amount=${amount}`,
   );
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${trick}`);
   return (await response.json()).problems;
 };
 
-const average = (list) => list.reduce((a, b) => a + b, 0) / list.length;
-
 // The parts of the database that belong to one account.
 const accountRows = (table, params) => {
   const equals = (name) => params.get(name)?.replace(/^eq\./, "");
-  const scoreValues = state.scores.map(({ result }) => result.score);
   switch (table) {
     case "profiles":
       return [state.profile];
     case "scores":
       return state.scores
         .filter((row) => !equals("id") || String(row.id) === equals("id"))
+        .map((row) => ({ ...row, score: row.result.score }))
         .reverse();
-    case "dashboard_completed_scores_view":
-      return scoreValues.length ? [{ user_id: USER.id, complete: 2 }] : [];
-    case "dashboard_average_scores_view":
-      return scoreValues.length
-        ? [{ user_id: USER.id, average: average(scoreValues) }]
-        : [];
-    case "models_top_practice_quiz_scores_view": {
-      const top = state.scores
-        .filter((row) => String(row.model_id) === equals("model_id"))
-        .map(({ result }) => result.score)
-        .sort((a, b) => b - a)
-        .slice(0, 3);
-      return top.length
-        ? [
-            {
-              user_id: USER.id,
-              model_id: Number(equals("model_id")),
-              topscores: top,
-            },
-          ]
-        : [];
-    }
+    case "models_top_practice_quiz_scores_view":
+      return [...new Set(state.scores.map((row) => row.model_id))].map(
+        (id) => ({
+          user_id: USER.id,
+          model_id: id,
+          topscores: state.scores
+            .filter((row) => row.model_id === id)
+            .map(({ result }) => result.score)
+            .sort((a, b) => b - a)
+            .slice(0, 3),
+        }),
+      );
   }
   return null;
 };
@@ -145,6 +136,11 @@ const handle = async (request, body) => {
     state.nextProblems = null;
     state.quizzes.push({ trick, problems });
     return { json: { problems } };
+  }
+
+  if (pathname === "/api/search") {
+    const response = await fromProblemServer(`/search${search}`);
+    return { status: response.status, json: await response.json() };
   }
 
   // Google's own page is skipped: the browser goes straight back to the app.
@@ -189,10 +185,6 @@ const handle = async (request, body) => {
     }
     return { json: rows };
   }
-  if (signedIn && table === "profiles" && method === "PATCH") {
-    Object.assign(state.profile, JSON.parse(body));
-    return { status: 204 };
-  }
   if (signedIn && table === "scores" && method === "POST") {
     if (state.failNextSave) {
       state.failNextSave = false;
@@ -206,15 +198,10 @@ const handle = async (request, body) => {
     return { status: 201 };
   }
 
-  if (
-    PUBLIC_READS.test(pathname) &&
-    (method === "GET" || table.startsWith("rpc/"))
-  ) {
+  if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
-      method,
       headers: { accept: request.headers.accept ?? "*/*" },
-      ...(method === "POST" ? { body: body || "{}" } : {}),
     });
     return {
       status: response.status,

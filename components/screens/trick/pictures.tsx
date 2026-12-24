@@ -1,0 +1,661 @@
+// SVG shapes have an x and a y. Only the ones that every React Native view has are deprecated.
+/* eslint-disable @typescript-eslint/no-deprecated */
+import { ReactNode } from "react";
+import { Maths } from "~/components/math/Maths";
+import { fontFamily } from "~/components/ui/Text";
+import { View } from "react-native";
+import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
+
+// Pictures stand on coral, in light and in dark.
+const INK = "#121014";
+const WHITE = "#fff";
+const LAYERS = [INK, WHITE, "#D8735A", "#FBDDD6", "#7A3A2B"];
+
+const Label = ({
+  x,
+  y,
+  size = 16,
+  color = INK,
+  children,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+  color?: string;
+  children: string | number;
+}) => (
+  <SvgText
+    x={x}
+    y={y}
+    fontSize={size}
+    fontFamily={fontFamily(700)}
+    fill={color}
+    textAnchor="middle"
+  >
+    {children}
+  </SvgText>
+);
+
+const Picture = ({
+  width,
+  height,
+  label,
+  children,
+}: {
+  width: number;
+  height: number;
+  /** What a screen reader says. */
+  label: string;
+  children: ReactNode;
+}) => (
+  <View role="img" aria-label={label} className="self-center">
+    <Svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width.toString()} ${height.toString()}`}
+    >
+      {children}
+    </Svg>
+  </View>
+);
+
+const Caption = ({ children }: { children: string }) => (
+  <Maths size={16} weight={600} color={INK} align="center">
+    {children}
+  </Maths>
+);
+
+const Square = ({
+  size,
+  width = size,
+  color = INK,
+  background = WHITE,
+  children,
+}: {
+  size: number;
+  width?: number;
+  color?: string;
+  background?: string;
+  children: string | number;
+}) => (
+  <View
+    style={{
+      width,
+      height: size,
+      borderRadius: size * 0.24,
+      backgroundColor: background,
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <Maths size={size * 0.5} weight={700} color={color}>
+      {String(children)}
+    </Maths>
+  </View>
+);
+
+/** Squares in rows, each colored by its place. */
+const Grid = ({
+  rows,
+  columns,
+  size,
+  colorAt,
+  label,
+  caption,
+}: {
+  rows: number;
+  columns: number;
+  size: number;
+  colorAt: (row: number, column: number) => string;
+  label: string;
+  caption: string;
+}) => (
+  <View className="gap-3">
+    <Picture width={columns * size} height={rows * size} label={label}>
+      {Array.from({ length: rows * columns }, (_, i) => {
+        const row = Math.floor(i / columns);
+        const column = i % columns;
+        return (
+          <Rect
+            key={i}
+            x={column * size + 1}
+            y={row * size + 1}
+            width={size - 3}
+            height={size - 3}
+            rx={4}
+            fill={colorAt(row, column)}
+          />
+        );
+      })}
+    </Picture>
+    <Caption>{caption}</Caption>
+  </View>
+);
+
+const NeighborSums = () => {
+  const size = 54;
+  const gap = 10;
+  const step = size + gap;
+  const width = 5 * size + 4 * gap;
+  const offset = (width - 4 * size - 3 * gap) / 2;
+  return (
+    <View className="items-center gap-1.5">
+      <View className="flex-row" style={{ gap }}>
+        {[8, 4, 2, 5].map((digit, i) => (
+          <Square key={i} size={size}>
+            {digit}
+          </Square>
+        ))}
+      </View>
+      <Svg width={width} height={24} aria-hidden>
+        {[0, 1, 2, 3, 4].flatMap((to) =>
+          [to - 1, to]
+            .filter((from) => from >= 0 && from < 4)
+            .map((from) => (
+              <Path
+                key={`${from.toString()}-${to.toString()}`}
+                d={`M${(offset + from * step + size / 2).toString()} 2L${(to * step + size / 2).toString()} 21`}
+                stroke={INK}
+                strokeWidth={3}
+                strokeLinecap="round"
+              />
+            )),
+        )}
+      </Svg>
+      <View className="flex-row" style={{ gap }}>
+        {[
+          [9, "8+1"],
+          [2, "8+4=12"],
+          [6, "4+2"],
+          [7, "2+5"],
+          [5, "5"],
+        ].map(([digit, sum], i) => (
+          <View
+            key={i}
+            className="items-center gap-1.5"
+            style={{ width: size }}
+          >
+            <Square size={size} color={WHITE} background={INK}>
+              {digit}
+            </Square>
+            <View style={{ width: size + gap }}>
+              <Maths size={14} weight={500} color={INK} align="center">
+                {String(sum)}
+              </Maths>
+            </View>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+};
+
+/** Adding or subtracting in columns, with the carries on top. */
+const Columns = ({
+  carries,
+  rows,
+  answer,
+}: {
+  carries: string[];
+  rows: string[][];
+  answer: string[];
+}) => {
+  const line = (cells: ReactNode[]) => (
+    <View className="flex-row gap-1.5">
+      {cells.map((cell, i) => (
+        <View key={i} className="w-11 items-center">
+          {cell}
+        </View>
+      ))}
+    </View>
+  );
+  return (
+    <View className="gap-1 self-center rounded-[20px] bg-[#fff] px-[22px] py-3.5">
+      <View className="h-[30px]">
+        {line(
+          carries.map(
+            (carry) =>
+              !!carry && (
+                <View className="h-7 min-w-[44px] items-center justify-center rounded-lg bg-coral px-1">
+                  <Maths size={18} weight={700} color={INK}>
+                    {carry}
+                  </Maths>
+                </View>
+              ),
+          ),
+        )}
+      </View>
+      <View className="gap-1 border-b-[3px] border-ink pb-1.5">
+        {rows.map((row, i) => (
+          <View key={i}>
+            {line(
+              row.map((digit) => (
+                <Maths key={digit} size={34} weight={700} color={INK}>
+                  {digit}
+                </Maths>
+              )),
+            )}
+          </View>
+        ))}
+      </View>
+      <View className="pt-1">
+        {line(
+          answer.map(
+            (digit) =>
+              !!digit && (
+                <Square size={50} width={44} color={WHITE} background={INK}>
+                  {digit}
+                </Square>
+              ),
+          ),
+        )}
+      </View>
+    </View>
+  );
+};
+
+/** The dots of the 4th polygonal number, layer by layer from one corner. */
+const polygonDots = (sides: number) => {
+  const dots = [{ x: 0, y: 0, layer: 1 }];
+  for (let layer = 2; layer <= 4; layer++) {
+    const length = layer - 1;
+    const corners = [{ x: 0, y: 0 }];
+    let angle = Math.PI * 1.5 + (Math.PI * (sides - 2)) / sides / 2;
+    for (let side = 0; side < sides; side++) {
+      const { x, y } = corners[corners.length - 1];
+      corners.push({
+        x: x + length * Math.cos(angle),
+        y: y + length * Math.sin(angle),
+      });
+      angle -= (2 * Math.PI) / sides;
+    }
+    for (let side = 1; side < sides - 1; side++) {
+      const from = corners[side];
+      const to = corners[side + 1];
+      for (let i = 0; i < length; i++) {
+        dots.push({
+          x: from.x + ((to.x - from.x) * i) / length,
+          y: from.y + ((to.y - from.y) * i) / length,
+          layer,
+        });
+      }
+    }
+    dots.push({ ...corners[sides - 1], layer });
+  }
+  return dots;
+};
+
+/** By the name in a section's `picture`. */
+export const PICTURES: Record<string, ReactNode> = {
+  eleven: <NeighborSums />,
+  area: (
+    <Picture
+      width={340}
+      height={132}
+      label="Two rectangles 11 tall, 38 and 22 wide"
+    >
+      <Rect x={24} y={26} width={196} height={76} rx={10} fill={WHITE} />
+      <Rect x={224} y={26} width={112} height={76} rx={10} fill="#FBDDD6" />
+      <Label x={122} y={72} size={20}>
+        38 × 11
+      </Label>
+      <Label x={280} y={72} size={20}>
+        22 × 11
+      </Label>
+      <Label x={122} y={18}>
+        38
+      </Label>
+      <Label x={280} y={18}>
+        22
+      </Label>
+      <Label x={12} y={70}>
+        11
+      </Label>
+      <Label x={180} y={125}>
+        60 wide in all, so 11 × 60
+      </Label>
+    </Picture>
+  ),
+  cross: (
+    <Picture
+      width={320}
+      height={176}
+      label="3 times 9 is 27, 5 times 5 is 25, so three fifths is bigger"
+    >
+      <Path
+        d="M212 146L108 42M108 146L212 42M118 52l-11-11 1 15M202 52l11-11-1 15"
+        fill="none"
+        stroke={WHITE}
+        strokeWidth={5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {[
+        { x: 90, product: 27, top: 3, bottom: 5 },
+        { x: 230, product: 25, top: 5, bottom: 9 },
+      ].flatMap(({ x, product, top, bottom }) => [
+        <Label key={`${x.toString()}p`} x={x} y={26} size={26}>
+          {product}
+        </Label>,
+        <Label key={`${x.toString()}t`} x={x} y={96} size={40}>
+          {top}
+        </Label>,
+        <Rect
+          key={`${x.toString()}l`}
+          x={x - 24}
+          y={106}
+          width={48}
+          height={4}
+          rx={2}
+          fill={INK}
+        />,
+        <Label key={`${x.toString()}b`} x={x} y={148} size={40}>
+          {bottom}
+        </Label>,
+      ])}
+      <Path
+        d="M38 18l6 6 12-12"
+        fill="none"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Label x={90} y={172} size={14}>
+        bigger
+      </Label>
+    </Picture>
+  ),
+  bar: (
+    <Picture width={340} height={96} label="48 split in four parts of 12">
+      {[0, 1, 2, 3].flatMap((i) => [
+        <Rect
+          key={`${i.toString()}r`}
+          x={i * 85 + 2}
+          y={8}
+          width={81}
+          height={54}
+          rx={12}
+          fill={i < 3 ? INK : WHITE}
+        />,
+        <Label
+          key={`${i.toString()}t`}
+          x={i * 85 + 42}
+          y={43}
+          size={22}
+          color={i < 3 ? WHITE : INK}
+        >
+          12
+        </Label>,
+      ])}
+      <Label x={127} y={88}>
+        three quarters is 36
+      </Label>
+    </Picture>
+  ),
+  places: (
+    <View className="gap-3">
+      <View className="flex-row justify-center gap-3">
+        {[
+          ["36s", "1", "36"],
+          ["6s", "2", "12"],
+          ["1s", "5", "5"],
+        ].map(([place, digit, value]) => (
+          <View key={place} className="items-center gap-1.5">
+            <Maths size={16} weight={500} color={INK}>
+              {place}
+            </Maths>
+            <Square size={72}>{digit}</Square>
+            <Square size={50} width={72} color={WHITE} background={INK}>
+              {value}
+            </Square>
+          </View>
+        ))}
+      </View>
+      <Caption>36 + 12 + 5 = 53</Caption>
+    </View>
+  ),
+  addcol: (
+    <Columns
+      carries={["", "1", ""]}
+      rows={[
+        ["", "6", "8"],
+        ["+", "5", "7"],
+      ]}
+      answer={["1", "3", "6"]}
+    />
+  ),
+  subcol: (
+    <Columns
+      carries={["0", "1+5", "3+5"]}
+      rows={[
+        ["1", "2", "3"],
+        ["−", "4", "4"],
+      ]}
+      answer={["", "2", "4"]}
+    />
+  ),
+  stairs: (
+    <Grid
+      rows={5}
+      columns={6}
+      size={30}
+      colorAt={(row, column) => (column <= row ? INK : WHITE)}
+      label="Two equal staircases make a 5 by 6 rectangle"
+      caption="1 + 2 + 3 + 4 + 5 is half of 5 × 6"
+    />
+  ),
+  odds: (
+    <Grid
+      rows={4}
+      columns={4}
+      size={36}
+      colorAt={(row, column) => LAYERS[Math.max(row, column)]}
+      label="Odd numbers fill a 4 by 4 square"
+      caption="1 + 3 + 5 + 7 = 4 × 4"
+    />
+  ),
+  evens: (
+    <Grid
+      rows={4}
+      columns={5}
+      size={34}
+      colorAt={(row, column) => LAYERS[Math.max(row, column - 1)]}
+      label="Even numbers fill a 4 by 5 rectangle"
+      caption="2 + 4 + 6 + 8 = 4 × 5"
+    />
+  ),
+  cubes: (
+    <Grid
+      rows={6}
+      columns={6}
+      size={26}
+      colorAt={(row, column) => {
+        const layer = Math.max(row, column);
+        return LAYERS[layer < 1 ? 0 : layer < 3 ? 1 : 2];
+      }}
+      label="Cubes 1, 8 and 27 fill a 6 by 6 square"
+      caption="1^3 + 2^3 + 3^3 = (1 + 2 + 3)^2"
+    />
+  ),
+  pairs: (
+    <Picture
+      width={340}
+      height={126}
+      label="8, 14, 20, 26, 32. Pairs from the two ends each make 40."
+    >
+      {[8, 14, 20, 26, 32].flatMap((number, i) => [
+        <Rect
+          key={`${i.toString()}r`}
+          x={i * 68 + 6}
+          y={72}
+          width={56}
+          height={48}
+          rx={12}
+          fill={WHITE}
+        />,
+        <Label key={`${i.toString()}t`} x={i * 68 + 34} y={103} size={20}>
+          {number}
+        </Label>,
+      ])}
+      <Path
+        d="M34 66C34 6 306 6 306 66M102 66C102 36 238 36 238 66"
+        fill="none"
+        stroke={INK}
+        strokeWidth={3}
+      />
+      {[6, 38].flatMap((y) => [
+        <Rect
+          key={`${y.toString()}r`}
+          x={146}
+          y={y}
+          width={48}
+          height={26}
+          rx={8}
+          fill={INK}
+        />,
+        <Label key={`${y.toString()}t`} x={170} y={y + 19} color={WHITE}>
+          40
+        </Label>,
+      ])}
+    </Picture>
+  ),
+  cancel: (
+    <Picture
+      width={330}
+      height={172}
+      label="9 becomes 3, 10 becomes 5, and the 6 is gone"
+    >
+      <Label x={58} y={58} size={38}>
+        9
+      </Label>
+      <Label x={98} y={58} size={26}>
+        ×
+      </Label>
+      <Label x={150} y={58} size={38}>
+        10
+      </Label>
+      <Label x={203} y={58} size={26}>
+        ×
+      </Label>
+      <Label x={256} y={58} size={38}>
+        19
+      </Label>
+      <Rect x={24} y={76} width={282} height={4} rx={2} fill={INK} />
+      <Label x={165} y={122} size={38}>
+        6
+      </Label>
+      <Path
+        d="M40 62L78 26M124 62L178 26M146 126L184 90"
+        stroke="#7A3A2B"
+        strokeWidth={5}
+        strokeLinecap="round"
+      />
+      <Label x={84} y={24} size={22}>
+        3
+      </Label>
+      <Label x={186} y={24} size={22}>
+        5
+      </Label>
+      <Label x={165} y={164} size={18}>
+        leaves 3 × 5 × 19
+      </Label>
+    </Picture>
+  ),
+  jumps: (
+    <Picture width={344} height={96} label="Seven steps of ten from 3 to 73">
+      <Path d="M10 62H334" stroke={INK} strokeWidth={3} />
+      {[3, 13, 23, 33, 43, 53, 63, 73].flatMap((number, i) => {
+        const x = 20 + i * 43;
+        return [
+          <Circle key={`${i.toString()}c`} cx={x} cy={62} r={6} fill={INK} />,
+          <Label key={`${i.toString()}t`} x={x} y={88} size={15}>
+            {number}
+          </Label>,
+          i < 7 && (
+            <Path
+              key={`${i.toString()}p`}
+              d={`M${x.toString()} 52c6-28 37-28 43 0`}
+              fill="none"
+              stroke={WHITE}
+              strokeWidth={4}
+            />
+          ),
+        ];
+      })}
+      <Label x={170} y={18}>
+        7 steps of 10
+      </Label>
+    </Picture>
+  ),
+  poly: (
+    <Picture
+      width={344}
+      height={150}
+      label="The 4th triangle, square and pentagon have 10, 16 and 22 dots"
+    >
+      {[
+        { sides: 3, x: 52, count: 10 },
+        { sides: 4, x: 165, count: 16 },
+        { sides: 5, x: 286, count: 22 },
+      ].flatMap(({ sides, x, count }) => [
+        ...polygonDots(sides).map((dot, i) => (
+          <Circle
+            key={`${sides.toString()}-${i.toString()}`}
+            cx={x + dot.x * 21}
+            cy={112 + dot.y * 21}
+            r={6.5}
+            fill={LAYERS[dot.layer - 1]}
+          />
+        )),
+        <Label key={sides} x={x} y={142} size={18}>
+          {count}
+        </Label>,
+      ])}
+    </Picture>
+  ),
+  chop: (
+    <Picture
+      width={340}
+      height={160}
+      label="A 45 by 20 rectangle cut into squares of 20, then squares of 5"
+    >
+      {[0, 1].flatMap((i) => [
+        <Rect
+          key={`${i.toString()}r`}
+          x={i * 136 + 18}
+          y={8}
+          width={132}
+          height={132}
+          rx={10}
+          fill={WHITE}
+        />,
+        <Label key={`${i.toString()}t`} x={i * 136 + 84} y={82} size={26}>
+          20
+        </Label>,
+      ])}
+      {[0, 1, 2, 3].flatMap((i) => [
+        <Rect
+          key={`${i.toString()}s`}
+          x={290}
+          y={8 + i * 33.5}
+          width={31}
+          height={31}
+          rx={7}
+          fill={INK}
+        />,
+        <Label
+          key={`${i.toString()}f`}
+          x={305.5}
+          y={29 + i * 33.5}
+          color={WHITE}
+        >
+          5
+        </Label>,
+      ])}
+      <Label x={170} y={157} size={14}>
+        45 by 20: the smallest square fits everywhere
+      </Label>
+    </Picture>
+  ),
+};

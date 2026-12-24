@@ -7,8 +7,3 @@ export const KATEX_HEAD = `
 <script>${files.katexJs}</script>
 <script>${files.autoRenderJs}</script>
 `;
-
-export const QUILL_HEAD = `
-<script>${files.quillJs}</script>
-<style>${files.quillCss}</style>
-`;

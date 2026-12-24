@@ -1,0 +1,142 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { useSession } from "~/components/contexts/session";
+import QuizResults from "~/components/screens/results/QuizResults";
+import { makeProblem } from "./problems";
+
+const mockFrom = jest.fn();
+jest.mock("~/lib/clients", () => ({
+  supabase: { from: (table: string) => mockFrom(table) as unknown },
+}));
+jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
+const mockPush = jest.fn();
+jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
+
+const problems = [1, 2, 3, 4].map(() => makeProblem());
+const client = new QueryClient();
+type Props = React.ComponentProps<typeof QuizResults>;
+
+const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
+  <QueryClientProvider client={client}>
+    <QuizResults
+      trick={{ id: 7, title: "Times 11" }}
+      problems={problems}
+      answers={answers}
+      times={answers.map(() => 30)}
+      time={90}
+      timeRanOut={false}
+      isPractice={false}
+      onRedo={jest.fn()}
+      onNew={jest.fn()}
+      onSeeTrick={jest.fn()}
+      {...props}
+    />
+  </QueryClientProvider>
+);
+
+const mockSession = (session: object | null, loading = false) =>
+  jest.mocked(useSession).mockReturnValue({ session, loading } as never);
+const mockInsert = (save: () => Promise<unknown>) => {
+  const insert = jest.fn(() => ({ throwOnError: save }));
+  mockFrom.mockReturnValue({ insert });
+  return insert;
+};
+const signedIn = { user: { id: "user-1" } };
+const settle = () => act(() => Promise.resolve());
+
+beforeEach(() => {
+  mockSession(null);
+});
+
+test("scores unanswered problems as skipped", async () => {
+  await render(resultsPage(["$5$", "$5$", "$6$"]));
+  screen.getByText("50%");
+  screen.getByText("2 right");
+  screen.getByText("1 wrong, 1 skipped");
+  screen.getByText("1:30 in all");
+  screen.getByText("about 30 seconds each");
+});
+
+test("copes with time running out before any answer", async () => {
+  await render(resultsPage([], { time: 300, timeRanOut: true }));
+  screen.getByText("0%");
+  screen.getByText("Time ran out");
+  screen.getByText("0 of 4 reached");
+});
+
+test("saves the result by itself for a signed-in user, only once", async () => {
+  mockSession(signedIn);
+  const insert = mockInsert(() => Promise.resolve());
+  const answers = ["$5$", "$5$", "$5$", "$6$"];
+  const view = await render(resultsPage(answers));
+  await view.rerender(resultsPage([...answers]));
+
+  expect(mockFrom).toHaveBeenCalledWith("scores");
+  expect(insert).toHaveBeenCalledTimes(1);
+  expect(insert).toHaveBeenCalledWith({
+    user_id: "user-1",
+    model_id: 7,
+    type: "practice_quiz",
+    result: {
+      score: 75,
+      correct: 3,
+      total: 4,
+      time: 90,
+      problems,
+      answers,
+      times: [30, 30, 30, 30],
+    },
+  });
+});
+
+test("saves once the session has loaded", async () => {
+  mockSession(null, true);
+  const insert = mockInsert(() => Promise.resolve());
+  const view = await render(resultsPage(["$5$"]));
+  expect(insert).not.toHaveBeenCalled();
+  expect(screen.queryByText("Sign in")).toBeNull();
+  mockSession(signedIn);
+  await view.rerender(resultsPage(["$5$"]));
+  expect(insert).toHaveBeenCalledTimes(1);
+});
+
+test.each<[string, string[], Partial<Props>]>([
+  ["an untouched quiz", [], {}],
+  ["a quiz with only empty answers", ["$$", "$\\frac{}{}$", ""], {}],
+  ["practice", ["$5$"], { isPractice: true }],
+])("does not save %s", async (_name, answers, props) => {
+  mockSession(signedIn);
+  const insert = mockInsert(() => Promise.resolve());
+  await render(resultsPage(answers, props));
+  expect(insert).not.toHaveBeenCalled();
+});
+
+test("lets the user try again when saving fails", async () => {
+  mockSession(signedIn);
+  const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
+  const insert = mockInsert(() => Promise.reject(new Error("offline")));
+  await render(resultsPage(["$5$"]));
+  await screen.findByText(/was not saved/);
+
+  insert.mockReturnValue({ throwOnError: () => Promise.resolve() });
+  await fireEvent.press(screen.getByText("Try again"));
+  await settle();
+  expect(insert).toHaveBeenCalledTimes(2);
+  expect(screen.queryByText(/was not saved/)).toBeNull();
+  logged.mockRestore();
+});
+
+test("asks a signed-out user to sign in instead of saving", async () => {
+  const insert = mockInsert(() => Promise.resolve());
+  await render(resultsPage(["$5$"]));
+  await fireEvent.press(screen.getByText("Sign in"));
+  expect(mockPush).toHaveBeenCalledWith("/profile");
+  expect(insert).not.toHaveBeenCalled();
+});
+
+test("offers only the missed problems again after a good score", async () => {
+  const onRedo = jest.fn();
+  await render(resultsPage(["$5$", "$5$", "$5$", "$6$"], { onRedo }));
+  await fireEvent.press(screen.getByText("Redo this one"));
+  expect(onRedo).toHaveBeenCalledWith([problems[3]]);
+});

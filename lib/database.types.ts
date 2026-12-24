@@ -168,6 +168,54 @@ export type Database = {
           },
         ];
       };
+      trick_families: {
+        Row: {
+          display_name: string;
+          name: string;
+          order: number;
+        };
+        Insert: {
+          display_name: string;
+          name: string;
+          order: number;
+        };
+        Update: {
+          display_name?: string;
+          name?: string;
+          order?: number;
+        };
+        Relationships: [];
+      };
+      trick_pages: {
+        Row: {
+          example: string;
+          family: string;
+          model_id: number;
+          order: number;
+          page: Json;
+          title: string;
+          typing: Json;
+        };
+        Insert: {
+          example: string;
+          family: string;
+          model_id: number;
+          order: number;
+          page: Json;
+          title: string;
+          typing?: Json;
+        };
+        Update: {
+          example?: string;
+          family?: string;
+          model_id?: number;
+          order?: number;
+          page?: Json;
+          title?: string;
+          typing?: Json;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       dashboard_average_scores_view: {
@@ -274,6 +322,20 @@ export type Database = {
           },
         ];
       };
+      tricks_view: {
+        Row: {
+          category_name: string;
+          example: string;
+          family: string;
+          id: number;
+          name: string;
+          order: number;
+          page: Json;
+          title: string;
+          typing: Json;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       delete_user: {
@@ -318,10 +380,10 @@ export type Tables<
   PublicTableNameOrOptions extends
     | keyof (PublicSchema["Tables"] & PublicSchema["Views"])
     | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+  TableName extends (PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
         Database[PublicTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
       Database[PublicTableNameOrOptions["schema"]]["Views"])[TableName] extends {
@@ -341,11 +403,10 @@ export type Tables<
 
 export type TablesInsert<
   PublicTableNameOrOptions extends
-    | keyof PublicSchema["Tables"]
-    | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+    keyof PublicSchema["Tables"] | { schema: keyof Database },
+  TableName extends (PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? Database[PublicTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
@@ -362,11 +423,10 @@ export type TablesInsert<
 
 export type TablesUpdate<
   PublicTableNameOrOptions extends
-    | keyof PublicSchema["Tables"]
-    | { schema: keyof Database },
-  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+    keyof PublicSchema["Tables"] | { schema: keyof Database },
+  TableName extends (PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? Database[PublicTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
@@ -383,11 +443,10 @@ export type TablesUpdate<
 
 export type Enums<
   PublicEnumNameOrOptions extends
-    | keyof PublicSchema["Enums"]
-    | { schema: keyof Database },
-  EnumName extends PublicEnumNameOrOptions extends { schema: keyof Database }
+    keyof PublicSchema["Enums"] | { schema: keyof Database },
+  EnumName extends (PublicEnumNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = PublicEnumNameOrOptions extends { schema: keyof Database }
   ? Database[PublicEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : PublicEnumNameOrOptions extends keyof PublicSchema["Enums"]
@@ -396,13 +455,12 @@ export type Enums<
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof PublicSchema["CompositeTypes"]
-    | { schema: keyof Database },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    keyof PublicSchema["CompositeTypes"] | { schema: keyof Database },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof Database;
   }
     ? keyof Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends { schema: keyof Database }
   ? Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof PublicSchema["CompositeTypes"]

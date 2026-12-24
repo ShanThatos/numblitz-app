@@ -93,7 +93,9 @@ class Phone {
         await this.elements();
         return;
       } catch (error) {
-        const starting = error.message.includes("is not running");
+        const starting = /is not running|kAXErrorServerNotFound/.test(
+          error.message,
+        );
         if (!starting || Date.now() > end) throw error;
         await sleep(1000);
       }

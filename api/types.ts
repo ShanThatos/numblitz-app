@@ -16,4 +16,6 @@ export interface PracticeQuizScoreResult {
   time: number;
   problems: MathProblem[];
   answers: string[];
+  /** Seconds for each answer. Older scores don't have it. */
+  times?: number[];
 }

@@ -13,6 +13,8 @@ const { Phone, sleep } = require("./phone");
 const [udid, outDir] = process.argv.slice(2);
 const TIME_LIMIT = process.argv.includes("--time-limit");
 const TOTAL = 20;
+const HOME = "Type a problem or a trick";
+const ELEVEN = "Multiplying by 11";
 
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
@@ -30,7 +32,7 @@ const check = async (name, run) => {
   let opened = "never";
   try {
     await phone.launch();
-    await phone.find("Dashboard");
+    await phone.find(HOME);
     opened = seconds();
     await run();
     expect(phone.isRunning(), "the app closed itself");
@@ -49,18 +51,10 @@ const check = async (name, run) => {
   }
 };
 
-const tab = (name) => phone.tap(new RegExp(`^${name}, tab,`));
-
-// The back arrow has no words, so press where it is: left of the page title.
-const back = async (title) => {
-  const { x, y, height } = await phone.find(title);
-  await phone.tapAt(x - 25, y + height / 2);
-};
-
 const search = async (text) => {
   const box = (elements) => elements.find(({ type }) => type === "TextField");
+  await phone.tap(HOME);
   await phone.waitUntil("the search box", box);
-  await phone.tapElement(box(await phone.elements()));
   await sleep(1000);
   await phone.type(text);
   await phone.waitUntil(
@@ -69,56 +63,39 @@ const search = async (text) => {
   );
 };
 
-const openTrick = async (words, title) => {
-  await search(words);
-  await phone.find(title);
-  await sleep(1500);
-  phone.shot("search results");
-  await phone.saveTree("search results");
-  await phone.tapWhenStill(title);
-  await phone.find("Practice");
-  await phone.waitGone("Dashboard");
-  await phone.find(title);
+const openEleven = async () => {
+  // The first drawer is already open.
+  await phone.tapWhenStill(ELEVEN);
+  await phone.find("Quiz, 5:00");
+  await phone.waitGone(HOME);
 };
 
 const startQuiz = async () => {
   const before = state.quizzes.length;
-  // The button sits above the tab with the same word.
-  const buttons = (await phone.elements()).filter(
-    (x) => x.label === "Practice" && phone.isOnScreen(x),
-  );
-  buttons.sort((a, b) => b.width - a.width);
-  await phone.tapElement(buttons[0]);
-  await phone.find(/20 questions/);
-  while (state.quizzes.length === before) await sleep(200);
+  await phone.tap("Quiz, 5:00");
+  await phone.find(`1 of ${TOTAL}`);
   await sleep(1500);
   expect(
     state.quizzes.length === before + 1,
     `the quiz asked for problems ${state.quizzes.length - before} times`,
   );
-  phone.shot("quiz ready");
-  await phone.tap("Start");
   return state.quizzes.at(-1).problems;
 };
 
 const pressKeys = async (keys) => {
   const elements = await phone.elements();
-  const key = (label) => {
+  for (const label of keys) {
     // The question can hold the same digit, so take the lowest one.
-    const found = elements
+    const key = elements
       .filter((x) => x.label === label && phone.isOnScreen(x))
       .sort((a, b) => b.y + b.height / 2 - (a.y + a.height / 2))[0];
-    expect(found, `no ${label} key`);
-    return { x: found.x + found.width / 2, y: found.y + found.height / 2 };
-  };
-  for (const label of keys) {
-    // The "next box" key has only a picture. It is right of 0 and below 9.
-    const { x, y } =
-      label === "next" ? { x: key("9").x, y: key("0").y } : key(label);
-    await phone.tapAt(x, y);
+    expect(key, `no ${label} key`);
+    await phone.tapElement(key);
   }
 };
 
+// Every quiz here belongs to a trick that works from right to left, so the
+// digits are typed last one first.
 const keysFor = (answer) => {
   const text = answer.replace(/^\$|\$$/g, "");
   const parts = text
@@ -127,29 +104,12 @@ const keysFor = (answer) => {
     .trim()
     .split(" ");
   return [
-    ...(text.startsWith("-") ? ["+/−"] : []),
-    ...parts.flatMap((part, index) => [...(index ? ["next"] : []), ...part]),
+    ...(text.startsWith("-") ? ["Plus or minus"] : []),
+    ...parts.flatMap((part, index) => [
+      ...(index ? ["Next box"] : []),
+      ...[...part].reverse(),
+    ]),
   ];
-};
-
-const pressChoice = async (letter, count) => {
-  // Choices are boxes as wide as the screen, below the Submit button.
-  let boxes = [];
-  await phone.waitUntil(`all ${count} choices`, (elements) => {
-    const submit = phone.pick(elements, "Submit");
-    boxes = elements
-      .filter(
-        (x) =>
-          submit &&
-          x.label.includes("scroll bar") &&
-          x.y > submit.y + submit.height &&
-          x.width > phone.screen.width * 0.9 &&
-          x.height > 40,
-      )
-      .sort((a, b) => a.y - b.y);
-    return boxes.length === count;
-  });
-  await phone.tapElement(boxes["ABCDEFG".indexOf(letter)]);
 };
 
 // Answers every question. `mistakes` holds the question numbers to get wrong,
@@ -158,7 +118,7 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
   const pictured = new Set();
   for (const [index, problem] of problems.entries()) {
     const number = index + 1;
-    await phone.find(`${number}/${TOTAL}`);
+    await phone.find(`${number} of ${TOTAL}`);
     if (!blanks.includes(number)) {
       const wrong = mistakes.includes(number);
       if (problem.format === "multiplechoice") {
@@ -166,7 +126,8 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
         const letter = wrong
           ? [..."AB"].find((x) => x !== problem.answer)
           : problem.answer;
-        await pressChoice(letter, problem.choices.length);
+        // The letter is read out with the choice, such as "B, 3 over 4".
+        await phone.tap(new RegExp(`^${letter}\\b`));
       } else {
         const keys = keysFor(problem.answer);
         await pressKeys(wrong ? ["7", ...keys] : keys);
@@ -177,37 +138,28 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
       await sleep(700);
       phone.shot(`${name} question ${number} ${problem.format}`);
     }
-    await phone.tap("Submit");
+    await phone.tap("Enter");
   }
-  await phone.find("Quiz Results");
 };
 
-const expectResult = async (correct) => {
-  await phone.find(`${((correct * 100) / TOTAL).toFixed(0)}%`);
-  await phone.find(`${correct}/${TOTAL}`);
+const expectResult = async (correct, timeout) => {
+  await phone.find(`${((correct * 100) / TOTAL).toFixed(0)}%`, timeout);
+  await phone.find(`${correct} right`);
 };
 
-// The number of the last question must come into view above the buttons.
-const expectListEnd = async (button) => {
-  for (let tries = 0; tries < 6; tries++) {
-    const elements = await phone.elements();
-    const buttons = phone.pick(elements, button);
-    const last = elements.find(
-      ({ label, x, y, height }) =>
-        label === String(TOTAL) &&
-        x < phone.screen.width * 0.2 &&
-        y + height <= buttons.y,
-    );
-    if (last) return;
+const scrollTo = async (wanted) => {
+  for (let tries = 0; tries < 8; tries++) {
+    if (phone.pick(await phone.elements(), wanted)) return;
     await phone.scroll();
   }
-  throw new Error("the end of the list of questions is cut off");
+  throw new Error(`${wanted} is not on the page`);
 };
 
 const signIn = async () => {
   await phone.tap("Sign in with Google");
+  await phone.find("Continue");
+  phone.shot("sign in question");
   await phone.tap("Continue");
-  await phone.find("Trick of the Day");
 };
 
 const main = async () => {
@@ -229,200 +181,213 @@ const main = async () => {
     )
   ).flat();
 
-  await check("home page, signed out", async () => {
-    await phone.find("Sign in with Google");
-    await phone.find("Sign in with Apple");
+  await check("home page and its drawers", async () => {
+    await phone.find(ELEVEN);
     await sleep(1000);
-    phone.shot("home signed out");
-    const title = await phone.find("Dashboard");
+    phone.shot("home");
+    await phone.saveTree("home");
+    const title = await phone.find("Tricks");
     expect(
       phone.isTablet() || title.y > 50,
       "the page title is behind the camera and clock",
     );
-    await phone.saveTree("home signed out");
+    await phone.tap(/^Fractions and percents, 0 of/);
+    await phone.find("Percent of a Number");
+    await phone.waitGone(ELEVEN);
+    await sleep(500);
+    phone.shot("another drawer");
   });
 
-  state.delay = 15_000;
-  await check("placeholders while tricks load", async () => {
-    await tab("Practice");
-    await phone.find("Categories");
-    phone.shot("placeholders");
-    state.delay = 0;
-    await phone.find(/Multiplying by X/);
+  state.delay = 8000;
+  await check("a slow connection", async () => {
+    phone.shot("waiting for tricks");
+    await phone.find(ELEVEN);
   });
   state.delay = 0;
 
-  await check("browse to a trick and back", async () => {
-    await tab("Practice");
-    await phone.find("Categories");
-    await phone.find(/Multiplying by X/);
-    await sleep(1500);
-    phone.shot("categories");
-    await phone.tap(/Multiplying by X/);
-    await phone.find(/Multiplying by 11/);
+  await check("read tricks and go back", async () => {
+    await openEleven();
     await sleep(1000);
-    phone.shot("category");
-    await search("25");
-    await sleep(1500);
-    phone.shot("category search");
-    const card = await phone.find(/^Multiplying by 25/);
-    expect(card.height > 40, "the search results are squashed");
-    await phone.tapWhenStill(/Multiplying by 25/);
-    await phone.find("Multiplying by 25");
-    await sleep(4000);
     phone.shot("trick page");
     await phone.saveTree("trick page");
     await phone.scroll();
     phone.shot("trick page scrolled");
     await phone.scroll(-0.6);
-    await back("Multiplying by 25");
-    await phone.find(/Multiplying by X/);
-    await back(/Multiplying by X/);
-    await phone.find("Categories");
+    await phone.scroll(-0.6);
+    await phone.tap("Back");
+    await phone.tap(/^Fractions and percents, 0 of/);
+    await phone.tapWhenStill("Fractions, Decimals & Percents");
+    await phone.find("Quiz, 5:00");
+    await sleep(1000);
+    phone.shot("trick page with a chart");
+    await phone.tap("Back");
+    await phone.find(HOME);
   });
 
-  await check("quiz with every answer right", async () => {
-    await openTrick("by 11", /^Multiplying by 11\b/);
-    await sleep(2500);
-    phone.shot("trick from search");
+  await check("search for a problem and a name", async () => {
+    await search("32x25");
+    await phone.find(/^3 tricks work on/);
+    await sleep(500);
+    phone.shot("search for a problem");
+    await phone.saveTree("search");
+    await phone.tap("Clear");
+    await phone.find(/^Type it the way you see it/);
+    phone.shot("search with nothing typed");
+    await phone.type("roman");
+    await phone.tapWhenStill("Roman Numerals");
+    await phone.find("Quiz, 5:00");
+    await phone.tap("Back");
+    await phone.tap("Back");
+    await phone.find(HOME);
+  });
+
+  await check("practice without a clock", async () => {
+    await openEleven();
+    await phone.tap("Practice, no clock");
+    await phone.find("No clock");
+    const [problem] = state.quizzes.at(-1).problems;
+    await pressKeys(keysFor(problem.answer));
+    await phone.tap("Enter");
+    await phone.find("Right");
+    await phone.tap("Next");
+    await phone.find(`2 of ${TOTAL}`);
+    await phone.tap("Enter");
+    await phone.find("The answer is");
+    phone.shot("practice answer");
+    await phone.tap("Leave");
+    await phone.find("Practice, no clock");
+  });
+
+  await check("quiz with every answer right, then sign in", async () => {
+    await openEleven();
     const problems = await startQuiz();
-    await phone.find(`1/${TOTAL}`);
     await phone.saveTree("quiz page");
     await answerAll(problems, { name: "quiz" });
-    await sleep(1500);
-    phone.shot("results all right");
     await expectResult(TOTAL);
-    await phone.tap("Save");
-    await phone.find("Sign in!");
-    phone.shot("save signed out");
-    await phone.tap("Ok");
-    await phone.waitGone("Sign in!");
-    await phone.tap("Retry");
-    await phone.find(/20 questions/);
-    await phone.tap("Go Back");
-    await phone.find(/Multiplying by 11/);
-    await tab("Home");
-    await phone.find("Dashboard");
-  });
-
-  await check("leave a quiz early", async () => {
-    await openTrick("by 11", /^Multiplying by 11\b/);
-    const problems = await startQuiz();
-    await phone.find(`1/${TOTAL}`);
-    await pressKeys(keysFor(problems[0].answer));
-    await phone.tap("Submit");
-    await phone.find(`2/${TOTAL}`);
-    await phone.tap("Exit");
-    await phone.waitGone("Submit");
-    await sleep(800);
-    phone.shot("after leaving a quiz");
-    await tab("Home");
-    await phone.find("Dashboard");
-  });
-
-  await check("sign in", async () => {
-    await phone.tap("Sign in with Google");
-    await phone.find("Continue");
-    phone.shot("sign in question");
-    await phone.tap("Continue");
-    await phone.find("Trick of the Day");
-    await sleep(1500);
-    phone.shot("home signed in");
+    await sleep(1000);
+    phone.shot("results all right");
+    expect(state.scores.length === 0, "a score was saved without an account");
+    await phone.tap("Sign in");
+    await phone.find("Sign in with Apple");
+    await sleep(500);
+    phone.shot("signed out profile");
+    await signIn();
+    await phone.find("Test Learner");
+    await phone.tap("Back");
+    await phone.waitGone("Sign in to keep this score.");
+    await sleep(1000);
+    expect(state.scores.length === 1, `${state.scores.length} scores saved`);
+    await phone.tap("Back to the trick");
+    await phone.find("Best score 100%");
+    state.scores = [];
   });
 
   await check("quiz with mistakes, saved at the second try", async () => {
-    await phone.find("Trick of the Day");
-    await openTrick("by 11", /^Multiplying by 11\b/);
+    await openEleven();
     state.nextProblems = mixedQuiz;
     state.failNextSave = true;
     const problems = await startQuiz();
     const mistakes = [3, 13];
     const blanks = [6];
     await answerAll(problems, { mistakes, blanks, name: "mixed quiz" });
-    await sleep(1500);
-    phone.shot("results with mistakes");
     await expectResult(17);
-    await phone.find(/could not be saved/);
-    for (const part of [1, 2, 3]) {
-      await phone.scroll();
-      phone.shot(`results list ${part}`);
-    }
-    await expectListEnd("Try again");
+    await phone.find("2 wrong, 1 skipped");
+    await phone.find(/^This score was not saved/);
+    await sleep(500);
+    phone.shot("results with mistakes");
+    await phone.saveTree("results");
     await phone.tap("Try again");
-    await phone.find("Saved");
-    phone.shot("saved");
+    await phone.waitGone(/^This score was not saved/);
     const [saved] = state.scores;
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
     expect(
       saved.result.score === 85 && saved.result.correct === 17,
       `saved ${saved.result.correct} right, ${saved.result.score}%`,
     );
-    await phone.tap("Go Back");
-    await phone.find("Your Top Scores:");
-    await phone.find("85%");
+    await scrollTo("No answer");
+    phone.shot("results list");
+    await scrollTo("17 right answers");
+    await phone.tap("17 right answers");
+    await phone.scroll();
+    phone.shot("right answers");
+    await phone.tap("Redo these 3");
+    await phone.find("1 of 3");
+    await phone.tap("Leave");
+    await phone.find("Best score 85%");
     phone.shot("trick page with score");
   });
 
-  await check("still signed in after a restart, with history", async () => {
-    await phone.find("Trick of the Day");
-    await phone.find("85%");
-    await phone.find(/Multiplying by 11/);
-    phone.shot("home with score");
-    await tab("Profile");
-    await phone.find("Welcome!");
+  await check("still signed in after a restart, with scores", async () => {
+    await phone.find(/^Times one number, 1 of/);
+    await phone.find(`${ELEVEN}, done`);
+    await sleep(500);
+    phone.shot("home with a trick done");
+    await phone.tap("My scores");
     await phone.find("Test Learner");
-    phone.shot("profile");
-    await phone.tap(/^History/);
-    await phone.find(/^85%, Multiplying by 11/);
-    phone.shot("history");
-    await phone.tap(/^85%, Multiplying by 11/);
-    await phone.find(`17/${TOTAL}`);
-    await sleep(2000);
-    phone.shot("history quiz");
+    await phone.find(/^85%/);
+    phone.shot("my scores");
+    await phone.tap(/^85%/);
+    await phone.find("17 right");
+    await sleep(500);
+    phone.shot("an earlier quiz");
+    await phone.tap("Close");
+    await phone.find("Test Learner");
+  });
+
+  await check("dark colors", async () => {
+    await phone.tap("My scores");
+    await phone.tap("Dark");
+    await sleep(800);
+    phone.shot("dark scores");
+    await phone.tap("Back");
+    await phone.find(HOME);
+    phone.shot("dark home");
+    await phone.tapWhenStill(`${ELEVEN}, done`);
+    await phone.find("Quiz, 5:00");
+    await sleep(800);
+    phone.shot("dark trick page");
+    await phone.tap("Back");
+    await phone.tap("My scores");
+    await phone.tap("Like my device");
   });
 
   if (TIME_LIMIT) {
     await check("quiz that runs out of time", async () => {
-      await openTrick("by 11", /^Multiplying by 11\b/);
+      await phone.tapWhenStill(`${ELEVEN}, done`);
       const problems = await startQuiz();
       for (const index of [0, 1]) {
-        await phone.find(`${index + 1}/${TOTAL}`);
+        await phone.find(`${index + 1} of ${TOTAL}`);
         await pressKeys(keysFor(problems[index].answer));
-        await phone.tap("Submit");
+        await phone.tap("Enter");
       }
       await sleep(270_000);
-      await phone.find("Quiz Results", 60_000);
-      await sleep(1500);
+      await expectResult(2, 60_000);
+      await phone.find("Time ran out");
+      await sleep(500);
       phone.shot("results out of time");
-      await expectResult(2);
-      await phone.find("5 mins");
     });
   }
 
-  await check("log out and delete the account", async () => {
-    await phone.find("Trick of the Day");
-    await tab("Profile");
-    await phone.tap(/^Account/);
-    await phone.find("Delete Account");
-    await sleep(800);
-    phone.shot("account");
-    await phone.tap("Logout");
-    await phone.find("Sign in with Google");
+  await check("sign out and delete the account", async () => {
+    await phone.tap("My scores");
+    await phone.find("Test Learner");
+    await scrollTo("Sign out");
+    await phone.tap("Sign out");
     await signIn();
-    await tab("Profile");
-    await phone.tap(/^Account/);
-    await phone.tap("Delete Account");
-    await phone.find("Are you sure?");
+    await phone.find("Test Learner");
+    await scrollTo("Delete account");
+    await phone.tap("Delete account");
+    await scrollTo("Keep it");
     phone.shot("delete account question");
-    await phone.tap("Cancel");
-    await phone.waitGone("Are you sure?");
-    expect(!state.accountsDeleted, "Cancel deleted the account");
-    await phone.tap("Delete Account");
-    await phone.find("Are you sure?");
-    await sleep(5500);
-    await phone.tap("Yes, delete my account");
-    await phone.find("Sign in with Google");
+    await phone.tap("Keep it");
+    await phone.waitGone("Delete your account?");
+    expect(!state.accountsDeleted, "Keep it deleted the account");
+    await phone.tap("Delete account");
+    await scrollTo("Delete");
+    await phone.tap("Delete");
+    await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
+    await phone.find(ELEVEN);
     phone.shot("after deleting the account");
   });
 

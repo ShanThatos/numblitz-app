@@ -1,18 +1,22 @@
-import { Text } from "~/components/ui/text";
-import { Link, Stack } from "expo-router";
+import { Button } from "~/components/ui/Button";
+import { Text } from "~/components/ui/Text";
+import { useRouter } from "expo-router";
 import { View } from "react-native";
 
 export default function NotFoundScreen() {
+  const router = useRouter();
   return (
-    <>
-      <Stack.Screen options={{ title: "Oops!" }} />
-      <View className="flex-1 flex-col items-center justify-center">
-        <Text>This screen doesn't exist.</Text>
-
-        <Link href="/">
-          <Text>Go to home screen!</Text>
-        </Link>
-      </View>
-    </>
+    <View className="flex-1 items-center justify-center gap-5 bg-page p-8">
+      <Text role="heading" className="text-center text-2xl font-bold">
+        This page is not here
+      </Text>
+      <Button
+        onPress={() => {
+          router.replace("/");
+        }}
+      >
+        See all tricks
+      </Button>
+    </View>
   );
 }

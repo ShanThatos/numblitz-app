@@ -15,11 +15,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
     <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="google-site-verification"
           content="mloEoZOcH1UpYIQGgqJHmQxQWmVSrFGwn8f7WyVA8HM"
@@ -36,9 +32,9 @@ export default function Root({ children }: { children: React.ReactNode }) {
         */}
         <ScrollViewStyleReset />
 
-        {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
-        {/* <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} /> */}
-        {/* Add any additional <head> elements that you want globally available on web... */}
+        {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: showSavedColors }} />
+        <script dangerouslySetInnerHTML={{ __html: hideSession }} />
         {headNodes}
       </head>
       <body {...bodyAttributes}>
@@ -49,12 +45,22 @@ export default function Root({ children }: { children: React.ReactNode }) {
   );
 }
 
-// const responsiveBackground = `
-// body {
-//   background-color: #fff;
-// }
-// @media (prefers-color-scheme: dark) {
-//   body {
-//     background-color: #000;
-//   }
-// }`;
+// The same choice as in lib/theme.ts.
+const showSavedColors = `
+try {
+  var mode = localStorage.getItem("color-mode");
+  if (mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.documentElement.classList.add("dark");
+  }
+} catch (error) {}
+`;
+
+// After signing in, Google sends people back with their session in the address.
+// It must not stay there or in the browser's history, and the router would keep
+// it, so it goes before the router starts. components/contexts/session.tsx uses it.
+const hideSession = `
+if (location.hash.indexOf("access_token=") > 0) {
+  window.sessionFromAddress = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname + location.search);
+}
+`;

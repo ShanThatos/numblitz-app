@@ -1,73 +1,45 @@
 const { hairlineWidth } = require("nativewind/theme");
+const plugin = require("tailwindcss/plugin");
+const palettes = require("./lib/theme.json");
+
+const variables = (palette) =>
+  Object.fromEntries(
+    Object.entries(palette).map(([name, color]) => [`--${name}`, color]),
+  );
+
+// iOS needs a font family for each weight. So `font-bold` picks the bold font,
+// and nothing sets a weight, which would make browsers thicken it again.
+const fonts = {
+  ".font-normal": { "font-family": "Lexend_400Regular" },
+  ".font-medium": { "font-family": "Lexend_500Medium" },
+  ".font-semibold": { "font-family": "Lexend_600SemiBold" },
+  ".font-bold": { "font-family": "Lexend_700Bold" },
+};
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset")],
+  // Weights are fonts here, see `fonts` below.
+  corePlugins: { fontWeight: false },
   theme: {
     extend: {
-      fontFamily: {
-        Katex: ["Katex"],
-      },
-      colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        brand: {
-          DEFAULT: "hsl(var(--brand))",
-          background: "hsl(var(--brand-background))",
-          dark: "hsl(var(--brand-dark))",
-        },
-      },
+      colors: Object.fromEntries(
+        Object.keys(palettes.light).map((name) => [name, `var(--${name})`]),
+      ),
       borderWidth: {
         hairline: hairlineWidth(),
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    plugin(({ addBase, addUtilities }) => {
+      addBase({
+        ":root": variables(palettes.light),
+        ".dark:root": variables(palettes.dark),
+      });
+      addUtilities(fonts);
+    }),
+  ],
 };
