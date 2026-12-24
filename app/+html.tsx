@@ -34,6 +34,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
 
         {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
         <script dangerouslySetInnerHTML={{ __html: showSavedColors }} />
+        <script dangerouslySetInnerHTML={{ __html: hideSession }} />
         {headNodes}
       </head>
       <body {...bodyAttributes}>
@@ -52,4 +53,14 @@ try {
     document.documentElement.classList.add("dark");
   }
 } catch (error) {}
+`;
+
+// After signing in, Google sends people back with their session in the address.
+// It must not stay there or in the browser's history, and the router would keep
+// it, so it goes before the router starts. components/contexts/session.tsx uses it.
+const hideSession = `
+if (location.hash.indexOf("access_token=") > 0) {
+  window.sessionFromAddress = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname + location.search);
+}
 `;

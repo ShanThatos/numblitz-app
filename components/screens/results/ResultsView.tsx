@@ -71,7 +71,7 @@ export default function ResultsView({
     skipped && `${skipped.toString()} skipped`,
   ].filter(Boolean);
 
-  const average = Math.round(time / Math.max(answers.length, 1));
+  const average = Math.max(1, Math.round(time / Math.max(answers.length, 1)));
 
   return (
     <SplitPage

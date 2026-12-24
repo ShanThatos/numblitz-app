@@ -32,24 +32,17 @@ export function useUser() {
   return session?.user;
 }
 
-/** On the website, Google sends people back with their session in the address. */
-const readSessionFromAddress = async () => {
-  if (Platform.OS !== "web") return;
-  const params = new URLSearchParams(window.location.hash.slice(1));
+/** On the website, app/+html.tsx takes it from the address after signing in. */
+const takeSessionFromAddress = () => {
+  if (Platform.OS !== "web") return null;
+  const holder = window as { sessionFromAddress?: string };
+  const params = new URLSearchParams(holder.sessionFromAddress);
+  delete holder.sessionFromAddress;
   const accessToken = params.get("access_token");
   const refreshToken = params.get("refresh_token");
-  if (!accessToken || !refreshToken) return;
-  // The address must not keep the session, not even in the browser's history.
-  window.history.replaceState(
-    window.history.state,
-    "",
-    window.location.pathname + window.location.search,
-  );
-  const { error } = await supabase.auth.setSession({
-    access_token: accessToken,
-    refresh_token: refreshToken,
-  });
-  if (error) console.error(error);
+  return accessToken && refreshToken
+    ? { access_token: accessToken, refresh_token: refreshToken }
+    : null;
 };
 
 export const SessionProvider = ({ children }: { children: ReactNode }) => {
@@ -59,7 +52,11 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     void (async () => {
-      await readSessionFromAddress();
+      const sessionFromAddress = takeSessionFromAddress();
+      if (sessionFromAddress) {
+        const { error } = await supabase.auth.setSession(sessionFromAddress);
+        if (error) console.error(error);
+      }
       const {
         data: { session },
         error,

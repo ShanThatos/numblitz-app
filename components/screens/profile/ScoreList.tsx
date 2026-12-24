@@ -67,8 +67,10 @@ export function ScoreList() {
                   </View>
                   <View className="flex-1">
                     <Text className="leading-5 font-semibold">
-                      {tricks?.find((trick) => trick.id === trickId)?.title ??
-                        "Quiz"}
+                      {tricks
+                        ? (tricks.find((trick) => trick.id === trickId)
+                            ?.title ?? "Quiz")
+                        : " "}
                     </Text>
                     <Text className="text-sm text-soft">
                       {DateTime.fromISO(createdAt).toLocaleString({
