@@ -21,7 +21,9 @@ export const TrickTile = memo(function TrickTile({
   large,
 }: TrickTileProps) {
   const colors = useColors();
-  const isLong = mathWidth(fromNotation(trick.example), 700) > 6.5;
+  const width = mathWidth(fromNotation(trick.example), 700);
+  // Long examples get smaller, to fit a tile on the narrowest phones.
+  const small = Math.max(14.5, Math.min(19, 106 / width));
   return (
     <Link href={trickPath(trick)} asChild>
       <Pressable
@@ -33,7 +35,7 @@ export const TrickTile = memo(function TrickTile({
         )}
       >
         <Maths
-          size={large ? (isLong ? 21 : 24) : isLong ? 16 : 19}
+          size={large ? (width > 6.5 ? 21 : 24) : small}
           weight={700}
           color={done ? colors.ink : undefined}
         >
