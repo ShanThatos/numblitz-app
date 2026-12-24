@@ -86,6 +86,18 @@ class Phone {
   async launch() {
     simctl("launch", "--terminate-running-process", this.udid, BUNDLE);
     await sleep(1500);
+    // On a busy Mac the driver can still see the closed app for a while.
+    const end = Date.now() + 60_000;
+    for (;;) {
+      try {
+        await this.elements();
+        return;
+      } catch (error) {
+        const starting = error.message.includes("is not running");
+        if (!starting || Date.now() > end) throw error;
+        await sleep(1000);
+      }
+    }
   }
 
   isRunning() {
