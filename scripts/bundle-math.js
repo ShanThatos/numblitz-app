@@ -1,4 +1,4 @@
-// Puts KaTeX and Quill, with KaTeX's fonts, in lib/mathPage/files.json, so that
+// Puts KaTeX, with its fonts, in lib/mathPage/files.json, so that
 // the app can show maths without downloading anything first.
 //
 // To update a library, change its version and integrity here and in
@@ -14,11 +14,6 @@ const LIBRARIES = {
     version: "0.16.11",
     integrity:
       "sha512-RQrI8rlHY92OLf3rho/Ts8i/XvjgguEjOkO1BEXcU3N8BqPpSzBNwV/G0Ukr+P/l3ivvJUE/Fa/CwbS6HesGNQ==",
-  },
-  quill: {
-    version: "2.0.2",
-    integrity:
-      "sha512-QfazNrhMakEdRG57IoYFwffUIr04LWJxbS/ZkidRFXYCQt63c1gK6Z7IHUXMx/Vh25WgPBU42oBaNzQ0K1R/xw==",
   },
 };
 
@@ -46,7 +41,6 @@ const script = (...file) =>
 
 const main = async () => {
   const katex = await download("katex");
-  const quill = await download("quill");
   const katexCss = read(katex, "dist/katex.min.css").replace(
     /src:url\((fonts\/[\w-]+\.woff2)\)[^;}]*/g,
     (_, font) => {
@@ -56,15 +50,10 @@ const main = async () => {
   );
   if (katexCss.includes("url(fonts/")) throw new Error("a font was missed");
   const files = {
-    licenses: `KaTeX\n${read(katex, "LICENSE")}\nQuill\n${read(quill, "LICENSE")}`,
+    licenses: `KaTeX\n${read(katex, "LICENSE")}`,
     katexCss,
     katexJs: script(katex, "dist/katex.min.js"),
     autoRenderJs: script(katex, "dist/contrib/auto-render.min.js"),
-    quillCss: read(quill, "dist/quill.snow.css").replace(
-      /\/\*# sourceMappingURL=.*?\*\//g,
-      "",
-    ),
-    quillJs: script(quill, "dist/quill.js"),
   };
   const target = path.join(__dirname, "../lib/mathPage/files.json");
   fs.writeFileSync(target, `${JSON.stringify(files, null, 2)}\n`);

@@ -2,33 +2,39 @@ import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { useQueryFocusRefetch } from "./utils";
 
-export const useTopPracticeQuizScores = (modelId?: number) => {
-  const user = useUser();
-  const id = user?.id ?? "";
+/** A trick counts as done once one quiz reaches this score. */
+export const DONE_SCORE = 80;
+
+/** The learner's best score for each trick, by its id. Empty when signed out. */
+export const useBestScores = () => {
+  const id = useUser()?.id ?? "";
 
   return useQueryFocusRefetch({
-    queryKey: ["model-top-practice-quiz-scores", modelId, id],
-    queryFn: async () =>
-      await supabase
+    queryKey: ["best-scores", id],
+    queryFn: async () => {
+      const { data } = await supabase
         .from("models_top_practice_quiz_scores_view")
-        .select("*")
-        .eq("model_id", modelId ?? -1)
+        .select("model_id, topscores")
         .eq("user_id", id)
-        .maybeSingle()
-        .throwOnError(),
-    enabled: !!id && modelId !== undefined,
+        .throwOnError();
+      const best: Record<number, number | undefined> = {};
+      for (const { model_id: id, topscores } of data) {
+        if (id !== null) best[id] = topscores?.[0];
+      }
+      return best;
+    },
+    enabled: !!id,
   });
 };
 
 export const usePracticeQuizScores = () => {
-  const user = useUser();
-  const id = user?.id ?? "";
+  const id = useUser()?.id ?? "";
   return useQueryFocusRefetch({
     queryKey: ["practice-quiz-scores", id],
     queryFn: async () =>
       await supabase
         .from("scores")
-        .select("*")
+        .select("id, created_at, model_id, score:result->score")
         .eq("user_id", id)
         .eq("type", "practice_quiz")
         .order("created_at", { ascending: false })
@@ -38,8 +44,7 @@ export const usePracticeQuizScores = () => {
 };
 
 export const usePracticeQuizScore = (quizId: number) => {
-  const user = useUser();
-  const id = user?.id ?? "";
+  const id = useUser()?.id ?? "";
   return useQueryFocusRefetch({
     queryKey: ["practice-quiz-score", id, quizId],
     queryFn: async () =>

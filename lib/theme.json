@@ -1,0 +1,36 @@
+{
+  "light": {
+    "page": "#FFF5F6",
+    "card": "#FFFFFF",
+    "fg": "#121014",
+    "line": "#EDB9AD",
+    "pale": "#FBDDD6",
+    "coral": "#E49D8E",
+    "tick": "#D8735A",
+    "ink": "#121014",
+    "good": "#BBF7D0",
+    "bad": "#FECACA",
+    "alert": "#B91C1C",
+    "skip": "#FDE9A9",
+    "soft": "#5E4B47",
+    "strong": "#121014",
+    "onstrong": "#FFFFFF"
+  },
+  "dark": {
+    "page": "#1B1415",
+    "card": "#2D2223",
+    "fg": "#FFEFEB",
+    "line": "#5C4039",
+    "pale": "#46302B",
+    "coral": "#E49D8E",
+    "tick": "#D8735A",
+    "ink": "#121014",
+    "good": "#1F5135",
+    "bad": "#6B2424",
+    "alert": "#FCA5A5",
+    "skip": "#5A4715",
+    "soft": "#D3B8B1",
+    "strong": "#FFEFEB",
+    "onstrong": "#121014"
+  }
+}
