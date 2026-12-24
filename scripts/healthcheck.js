@@ -203,7 +203,7 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
 
 const expectQuestion = async (page, { question }, number) => {
   // Most questions are drawn by the app itself. The rest need a frame with KaTeX.
-  const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, "")) ?? [];
+  const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, " ")) ?? [];
   const frame = page.locator("iframe:visible").first();
   if (await frame.count()) {
     const content = frame.contentFrame();
