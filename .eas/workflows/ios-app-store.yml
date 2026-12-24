@@ -10,8 +10,8 @@ jobs:
     name: App Store version
     runs_on: linux-medium
     env:
-      SUBMIT_VERSION: "1.1.0"
-      SUBMIT_BUILD: "8"
+      SUBMIT_VERSION: ""
+      SUBMIT_BUILD: ""
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules

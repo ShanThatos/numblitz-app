@@ -10,8 +10,15 @@ const path = require("path");
 const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
 
+// The library's objects carry the private key they were fetched with, also when
+// nested inside another object's attributes. Print none of them.
+const withoutModels = (_, value) =>
+  value && typeof value === "object" && "context" in value
+    ? "(not shown)"
+    : value;
+
 const show = (label, value) =>
-  console.log(`${label}: ${JSON.stringify(value, null, 2)}`);
+  console.log(`${label}: ${JSON.stringify(value, withoutModels, 2)}`);
 
 async function attempt(label, get) {
   try {
