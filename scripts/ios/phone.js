@@ -33,21 +33,11 @@ class Phone {
     return value;
   }
 
+  // The workflow starts WebDriverAgent on the simulator before this runs.
   async connect() {
     // The first start after a new simulator boots can take minutes.
     const started = Date.now();
     for (let tries = 0; ; tries++) {
-      if (tries % 90 === 0) {
-        const app = "com.facebook.WebDriverAgentRunner.xctrunner";
-        console.log(
-          simctl(
-            "launch",
-            "--terminate-running-process",
-            this.udid,
-            app,
-          ).trim(),
-        );
-      }
       try {
         await this.call("GET", "/status");
         break;
@@ -145,6 +135,18 @@ class Phone {
       if (Date.now() > end) throw new Error(`${wanted} did not appear`);
       await sleep(300);
     }
+  }
+
+  // Lists move while they load, so wait until the match stays where it is.
+  async tapWhenStill(wanted) {
+    let last = await this.find(wanted);
+    for (let tries = 0; tries < 20; tries++) {
+      await sleep(400);
+      const now = await this.find(wanted);
+      if (now.x === last.x && now.y === last.y) return this.tapElement(now);
+      last = now;
+    }
+    throw new Error(`${wanted} keeps moving`);
   }
 
   async waitUntil(what, test, timeout = 20_000) {

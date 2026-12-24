@@ -64,8 +64,10 @@ const tapSearch = async () => {
 const openTrick = async (search, title) => {
   await tapSearch();
   await phone.type(search);
-  await phone.tap(title);
+  await phone.tapWhenStill(title);
   await phone.find("Practice");
+  await phone.waitGone("Dashboard");
+  await phone.find(title);
 };
 
 const startQuiz = async () => {
@@ -120,23 +122,23 @@ const keysFor = (answer) => {
 };
 
 const pressChoice = async (letter, count) => {
-  // Choices are drawn as web pages below the Submit button.
-  const elements = await phone.elements();
-  const submit = phone.pick(elements, "Submit");
-  const choices = elements.filter(
-    (x) =>
-      x.type === "WebView" &&
-      x.y > submit.y + submit.height &&
-      phone.isOnScreen(x),
-  );
-  const rows = choices
-    .sort((a, b) => a.y - b.y)
-    .filter((x, index) => !index || x.y - choices[index - 1].y > 5);
-  expect(
-    rows.length === count,
-    `${rows.length} of ${count} choices on the screen`,
-  );
-  await phone.tapElement(rows["ABCDEFG".indexOf(letter)]);
+  // Choices are boxes as wide as the screen, below the Submit button.
+  let boxes = [];
+  await phone.waitUntil(`all ${count} choices`, (elements) => {
+    const submit = phone.pick(elements, "Submit");
+    boxes = elements
+      .filter(
+        (x) =>
+          submit &&
+          x.label.includes("scroll bar") &&
+          x.y > submit.y + submit.height &&
+          x.width > phone.screen.width * 0.9 &&
+          x.height > 40,
+      )
+      .sort((a, b) => a.y - b.y);
+    return boxes.length === count;
+  });
+  await phone.tapElement(boxes["ABCDEFG".indexOf(letter)]);
 };
 
 // Answers every question. `mistakes` holds the question numbers to get wrong,
@@ -222,9 +224,11 @@ const main = async () => {
     phone.shot("category");
     await tapSearch();
     await phone.type("25");
-    await sleep(800);
+    await sleep(1500);
     phone.shot("category search");
-    await phone.tap(/Multiplying by 25/);
+    const card = await phone.find(/^Multiplying by 25/);
+    expect(card.height > 40, "the search results are squashed");
+    await phone.tapWhenStill(/Multiplying by 25/);
     await phone.find("Multiplying by 25");
     await sleep(4000);
     phone.shot("trick page");
@@ -239,7 +243,7 @@ const main = async () => {
   });
 
   await check("quiz with every answer right", async () => {
-    await openTrick("by 11", /Multiplying by 11/);
+    await openTrick("by 11", /^Multiplying by 11\b/);
     await sleep(2500);
     phone.shot("trick from search");
     const problems = await startQuiz();
@@ -263,7 +267,7 @@ const main = async () => {
   });
 
   await check("leave a quiz early", async () => {
-    await openTrick("by 11", /Multiplying by 11/);
+    await openTrick("by 11", /^Multiplying by 11\b/);
     const problems = await startQuiz();
     await phone.find(`1/${TOTAL}`);
     await pressKeys(keysFor(problems[0].answer));
@@ -289,7 +293,7 @@ const main = async () => {
 
   await check("quiz with mistakes, saved at the second try", async () => {
     await phone.find("Trick of the Day");
-    await openTrick("by 11", /Multiplying by 11/);
+    await openTrick("by 11", /^Multiplying by 11\b/);
     state.nextProblems = mixedQuiz;
     state.failNextSave = true;
     const problems = await startQuiz();
@@ -339,7 +343,7 @@ const main = async () => {
 
   if (TIME_LIMIT) {
     await check("quiz that runs out of time", async () => {
-      await openTrick("by 11", /Multiplying by 11/);
+      await openTrick("by 11", /^Multiplying by 11\b/);
       const problems = await startQuiz();
       for (const index of [0, 1]) {
         await phone.find(`${index + 1}/${TOTAL}`);

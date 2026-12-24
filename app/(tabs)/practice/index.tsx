@@ -30,9 +30,9 @@ export default function PracticeScreen() {
                     push
                     asChild
                   >
-                    <Pressable className="flex-1 rounded-md border border-input bg-white px-4 py-2 active:bg-accent web:hover:bg-accent">
+                    <Pressable className="grow rounded-md border border-input bg-white px-4 py-2 active:bg-accent web:hover:bg-accent">
                       <Text>{category.display_name}</Text>
-                      <View className="flex-1 p-1">
+                      <View className="grow p-1">
                         <Image
                           className="m-auto h-10 w-full"
                           source={{ uri: category.display_image }}

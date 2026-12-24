@@ -86,8 +86,8 @@ jobs:
       - id: wda
         uses: actions/cache@v5
         with:
-          path: wda/WebDriverAgentRunner-Runner.app
-          key: wda-${{ env.WDA_VERSION }}
+          path: wda/products
+          key: wda-products-${{ env.WDA_VERSION }}
       - if: steps.wda.outputs.cache-hit != 'true'
         run: |
           mkdir -p wda && cd wda
@@ -97,7 +97,7 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
             build-for-testing > wda.log 2>&1 || { tail -60 wda.log; exit 1; }
-          mv derived/Build/Products/Debug-iphonesimulator/WebDriverAgentRunner-Runner.app .
+          mv derived/Build/Products products
 
   use:
     name: Use the app on ${{ matrix.device }}
@@ -121,8 +121,8 @@ jobs:
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v5
         with:
-          path: wda/WebDriverAgentRunner-Runner.app
-          key: wda-${{ env.WDA_VERSION }}
+          path: wda/products
+          key: wda-products-${{ env.WDA_VERSION }}
           fail-on-cache-miss: true
       - name: Start the simulator
         run: |
@@ -132,7 +132,8 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl install "$udid" build/NumBlitz.app
-          xcrun simctl install "$udid" wda/WebDriverAgentRunner-Runner.app
+          nohup xcodebuild test-without-building -xctestrun wda/products/*.xctestrun \
+            -destination "id=$udid" -derivedDataPath wda/run > wda.log 2>&1 &
       - name: Use the app
         run: node scripts/ios/test.js "$UDID" pictures ${{ matrix.options }}
       - if: ${{ !cancelled() }}
@@ -141,6 +142,7 @@ jobs:
           mkdir -p pictures
           xcrun simctl spawn "$UDID" log show --last 30m --style compact \
             --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR messageType == fault)' > pictures/app.log || true
+          tail -c 200000 wda.log > pictures/driver.log
           cp ~/Library/Logs/DiagnosticReports/NumBlitz* pictures/ 2>/dev/null || true
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
