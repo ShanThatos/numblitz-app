@@ -59,7 +59,7 @@ const toQuiz = ({ questions }: RunningTest) => {
   const problems = questions.map(({ estimate, choices, ...question }, i) => {
     const name = i.toString();
     if (question.rtl) typing[name] = "right-to-left";
-    if (estimate) notes[name] = "Estimate. Within 5% is right.";
+    if (estimate) notes[name] = "* Estimate. Within 5% is right.";
     return { ...question, name, answer: "", choices: choices ?? undefined };
   });
   return { problems, typing, notes };

@@ -375,6 +375,8 @@ export default function QuizView({
         </View>
         <Text className="text-[17px] text-ink font-semibold">
           {hasKeyboard && `${title}, `}
+          {/* Contests put a star at the number of an estimate. */}
+          {note ? "*" : ""}
           {index + 1} of {problems.length}
         </Text>
         <View className="w-24 items-end pr-2.5">

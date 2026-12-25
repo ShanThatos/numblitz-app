@@ -1,6 +1,23 @@
-import { Box, layoutTex, MathWeight } from "~/lib/latex/layout";
+import { Box, layoutTex, MathFont, MathWeight } from "~/lib/latex/layout";
 import { parseMathText } from "~/lib/math";
+import GLYPHS from "./glyphs.json";
 import { Pdf } from "./pdf";
+
+/** Looks like Times New Roman, which real number sense tests use. It has two weights. */
+const SERIF: MathFont = {
+  outlines: {
+    ...GLYPHS,
+    500: GLYPHS[400],
+    600: GLYPHS[700],
+    italic500: GLYPHS.italic400,
+    italic600: GLYPHS.italic700,
+  } as unknown as MathFont["outlines"],
+  axis: 0.332,
+  rules: { 400: 0.05, 500: 0.05, 600: 0.07, 700: 0.07 },
+};
+
+/** Text, in its own weight if it has one. */
+export type Item = string | { text: string; weight: MathWeight };
 
 /** Text with formulas, broken into lines. Lengths are in points. */
 export interface Block {
@@ -29,14 +46,14 @@ interface Atom {
 /** Units stay with the number before them. */
 const UNIT = /^(sq|cu|cm|m|in|ft|yd)\b/;
 
-const SPACE = 0.27;
+const SPACE = 0.25;
 /** How much of a line is above and below its baseline, at least. */
 const ABOVE = 0.78;
 const BELOW = 0.24;
 const BETWEEN_LINES = 0.2;
 
 const textBox = (text: string, weight: MathWeight) => {
-  const [box] = layoutTex([{ type: "text", text }], weight, Infinity);
+  const [box] = layoutTex([{ type: "text", text }], weight, Infinity, SERIF);
   // The font has no outline for it, and a test must not lack a character.
   if (box.shapes.length < text.replaceAll(" ", "").length)
     throw new Error(`can't print "${text}"`);
@@ -44,7 +61,7 @@ const textBox = (text: string, weight: MathWeight) => {
 };
 
 const atomsOf = (source: string, weight: MathWeight): Atom[] => {
-  const line = parseMathText(source, weight);
+  const line = parseMathText(source, weight, SERIF);
   if (!line) throw new Error(`can't print "${source}"`);
   return line.words.flatMap((word) => {
     const isUnit = word[0].type === "text" && UNIT.test(word[0].text);
@@ -68,12 +85,19 @@ const atomsOf = (source: string, weight: MathWeight): Atom[] => {
 
 /** Each list starts a new line. What is in one list shares lines, but each item stays whole if it can. */
 export const typeset = (
-  source: string | string[][],
+  source: string | Item[][],
   {
     width,
     size,
     weight = 400,
-  }: { width: number; size: number; weight?: MathWeight },
+    gap = 2,
+  }: {
+    width: number;
+    size: number;
+    weight?: MathWeight;
+    /** How many more spaces there are between items than between words. */
+    gap?: number;
+  },
 ): Block => {
   const lines: Line[] = [];
   let boxes: Line["boxes"] = [];
@@ -116,9 +140,12 @@ export const typeset = (
 
   for (const items of typeof source === "string" ? [[source]] : source) {
     for (const item of items) {
-      const atoms = atomsOf(item, weight);
+      const atoms =
+        typeof item === "string"
+          ? atomsOf(item, weight)
+          : atomsOf(item.text, item.weight);
       if (boxes.length) {
-        end += SPACE * 2 * size;
+        end += SPACE * gap * size;
         if (end + SPACE * size + widthOf(atoms) > width) finishLine();
       }
       place(atoms);

@@ -150,7 +150,7 @@ test("goes on after earlier answers, and tells about each new one", async () => 
     ],
     { firstAnswers: ["$1$"], onAnswer, notes: { guess: "Estimate." } },
   );
-  screen.getByText("2 of 3");
+  screen.getByText("*2 of 3");
   screen.getByText("Estimate.");
   expect(onAnswer).not.toHaveBeenCalled();
   await type("7");
