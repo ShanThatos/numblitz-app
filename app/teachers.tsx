@@ -19,6 +19,7 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
 import { day, LEVELS } from "~/lib/tournament";
+import { Link } from "expo-router";
 import { Platform, View } from "react-native";
 
 const FILES = [
@@ -113,6 +114,32 @@ const Prints = () => {
   );
 };
 
+/** Made-up questions, so that anyone can see a test before signing in. */
+const Sample = () => {
+  const save = useMutation({
+    mutationFn: async () => {
+      const { default: sample } = await import("~/lib/print/sample.json");
+      const pdf = await makePdf("all", sample as unknown as PrintedTest);
+      download("number-sense-sample", pdf);
+    },
+  });
+  return (
+    <>
+      <Button
+        look="outline"
+        loading={save.isPending}
+        disabled={save.isPending}
+        onPress={() => {
+          save.mutate();
+        }}
+      >
+        Download a sample test
+      </Button>
+      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+    </>
+  );
+};
+
 /** For teachers and math club sponsors, or anyone who practices on paper. */
 export default function TeachersScreen() {
   const { session, loading } = useSession();
@@ -133,13 +160,21 @@ export default function TeachersScreen() {
         <Loading />
       ) : (
         <>
+          <Sample />
           <Text className="text-lg leading-7">
-            Sign in first, so that you can find your tests again.
+            Sign in to make your own, so that you can find them again.
           </Text>
           <GoogleSignInButton />
           <PrivacyLink />
         </>
       )}
+      <Text className="text-lg leading-7">
+        Students can also compete online on Saturdays. A parent signs each
+        student up.{" "}
+        <Link href="/tournament" className="underline">
+          See the competitions
+        </Link>
+      </Text>
     </PlainPage>
   );
 }

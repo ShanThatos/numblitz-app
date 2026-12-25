@@ -1,5 +1,6 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { Pdf } from "~/lib/print/pdf";
+import sample from "~/lib/print/sample.json";
 import {
   blankLabels,
   keyAnswer,
@@ -179,4 +180,12 @@ test("is an empty but whole file without pages' contents", () => {
   const pdf = new Pdf("Nothing");
   pdf.addPage();
   expect(pdf.toString()).toContain("/Count 1 ");
+});
+
+test("the sample has 80 problems, all with steps, and fits on its pages", () => {
+  const paper = sample as unknown as PrintedTest;
+  expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
+  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(80);
+  expect(printTest(paper)).toContain("/Count 2");
+  expect(printAll(paper)).toContain("/Count 8");
 });
