@@ -6,11 +6,11 @@ A second NumBlitz where anyone can sign in and pay with made-up cards. Real acco
 - Database: the Supabase branch `test-copy`, project `pflapmosecjnqxlnxpod`
 - Stripe: the same sandbox as before, always with a test key
 
-It costs about 1.3 cents an hour while it is on. **Pause it after testing**, in Supabase's dashboard under Branches.
+It costs about 1.3 cents an hour while it is on. **Pause it after testing**: open [its settings](https://supabase.com/dashboard/project/pflapmosecjnqxlnxpod/settings/general) and press "Pause branch". Paused, it can be resumed for one year. After that, make it again as below.
 
 ## Using it
 
-1. Resume the branch, and wait a few minutes.
+1. Resume the branch on [its page](https://supabase.com/dashboard/project/pflapmosecjnqxlnxpod), and wait a few minutes.
 2. Sign in on the website with any made-up address, such as `ann@example.com`, and an email code. No emails are sent: the code is always `000000`. Google and Apple don't work there.
 3. Pay on `/membership` with the card 4242 4242 4242 4242, any later date and any CVC. Everyone there is a tester and an owner.
 
@@ -25,6 +25,8 @@ To try a change:
 
 - Problems come from the live server, so the private code of the tricks isn't copied. Practice tests, printed tests, competitions and search don't work there.
 - No database jobs run, so late payments are only looked at when you call `POST /membership/chores`.
+
+- Stripe can turn off its messages to an address that didn't answer for days. If payments no longer update by themselves after a long pause, look at the webhooks in the sandbox.
 
 ## Making it again
 
