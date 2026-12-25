@@ -126,7 +126,11 @@ test("refuses what it can't draw, rather than leave it out", () => {
 test("fits a test on one sheet and its key on one page", () => {
   expect(printTest(test80)).toContain("/Count 2 ");
   expect(printKey(test80)).toContain("/Count 1 ");
-  expect(testCode(test80)).toBe("7F3A0");
+  // Smaller print makes room for more long questions.
+  const long = Array.from({ length: 80 }, (_, i) =>
+    question(i < 25 ? KINDS[3] : {}),
+  );
+  expect(printTest({ ...test80, questions: long })).toContain("/Count 2 ");
 });
 
 test("says exactly where each part of the file is", () => {

@@ -10,9 +10,13 @@ const MARGIN = 38;
 const WIDTH = PAGE.width - 2 * MARGIN;
 const BOTTOM = PAGE.height - 34;
 const COLUMN_GAP = 22;
+/** The columns on both sides of a sheet. */
+const SHEET = 4;
 const COLUMN = (WIDTH - COLUMN_GAP) / 2;
 
 const TEXT = 10.5;
+/** For a test with so many long questions that it needs more than one sheet. */
+const SMALLER_TEXTS = [10, 9.5, 9];
 const SMALL = 7.5;
 const NUMBER = 21;
 const BLANK = 72;
@@ -89,9 +93,9 @@ interface Row {
   height: number;
 }
 
-const readRow = (question: Question, i: number): Row => {
+const readRow = (question: Question, i: number, size: number): Row => {
   const text = typeset(questionLines(question), {
-    size: TEXT,
+    size,
     width: COLUMN - NUMBER - BLANK - BLANK_GAP,
   });
   const labels = blankLabels(question);
@@ -102,7 +106,7 @@ const readRow = (question: Question, i: number): Row => {
   const baseline = textTop + text.baseline;
   return {
     number: typeset(`${(i + 1).toString()}.`, {
-      size: TEXT,
+      size,
       width: NUMBER,
       weight: 600,
     }),
@@ -232,11 +236,22 @@ const firstPageTop = (pdf: Pdf, test: PrintedTest) => {
 /** The test, ready to copy. */
 export const printTest = (test: PrintedTest) => {
   const pdf = new Pdf(`Number sense test ${testCode(test)}`);
-  const rows = test.questions.map(readRow);
   pdf.addPage();
   const top = firstPageTop(pdf, test);
   const nextTop = 36;
-  const { counts, gap } = arrange(rows, top, nextTop);
+  const arrangeWith = (size: number) => {
+    const rows = test.questions.map((question, i) =>
+      readRow(question, i, size),
+    );
+    return { rows, ...arrange(rows, top, nextTop) };
+  };
+  const usual = arrangeWith(TEXT);
+  let best = usual;
+  for (const size of SMALLER_TEXTS)
+    if (best.counts.length > SHEET) best = arrangeWith(size);
+  // Small print that doesn't save a sheet helps nobody.
+  if (best.counts.length > SHEET) best = usual;
+  const { rows, counts, gap } = best;
   const pages = counts.length / 2;
   let next = 0;
   counts.forEach((count, column) => {
