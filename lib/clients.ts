@@ -7,7 +7,6 @@ import { Database } from "./database.types";
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? "";
 const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_API_KEY ?? "";
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
 export const supabase = createClient<Database>(supabaseUrl, supabaseKey, {
   auth: {
     ...Platform.select({

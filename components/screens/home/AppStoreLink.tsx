@@ -26,7 +26,7 @@ export function AppStoreLink() {
     >
       <Image
         contentFit="contain"
-        // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         source={require("~/assets/images/socials/appstore.png")}
         style={{ height: 48, aspectRatio: 3 }}
       />

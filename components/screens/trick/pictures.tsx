@@ -214,9 +214,12 @@ const Columns = ({
       <View className="h-[30px]">
         {line(
           carries.map(
-            (carry) =>
+            (carry, i) =>
               !!carry && (
-                <View className="h-7 min-w-[44px] items-center justify-center rounded-lg bg-coral px-1">
+                <View
+                  key={i}
+                  className="h-7 min-w-[44px] items-center justify-center rounded-lg bg-coral px-1"
+                >
                   <Maths
                     size={carry.length > 1 ? 15 : 18}
                     weight={700}
@@ -245,9 +248,15 @@ const Columns = ({
       <View className="pt-1">
         {line(
           answer.map(
-            (digit) =>
+            (digit, i) =>
               !!digit && (
-                <Square size={50} width={44} color={WHITE} background={INK}>
+                <Square
+                  key={i}
+                  size={50}
+                  width={44}
+                  color={WHITE}
+                  background={INK}
+                >
                   {digit}
                 </Square>
               ),
