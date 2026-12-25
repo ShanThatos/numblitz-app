@@ -1,0 +1,237 @@
+# factorials
+> $n!$ means: multiply all the whole numbers from $n$ down to 1.
+## Dividing
+= $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
+? 7! ÷ 5! ==> 42
+1. Write the bigger factorial, and stop at the smaller one.
+- 7! = 7 × 6 × 5!
+2. The smaller one cancels. Multiply what is left.
+- 7 × 6 = 42
++ Only 1 apart : 30! ÷ 29! ==> 30
+- 30! = 30 × 29!
+- 30
++ Three numbers left : 10! ÷ 7! ==> 720
+- 10! = 10 × 9 × 8 × 7!
+- 10 × 9 = 90 ; 90 × 8 = 720
++ The smaller one is first: what is left goes on the bottom : 8! ÷ 10! ==> {1/90}
+- 10! = 10 × 9 × 8!
+- {1/10 × 9} = {1/90}
+## Adding
+= $n! + m! = m! \times \left(\frac{n!}{m!} + 1\right)$
+? 6! + 5! ==> 840
+1. Write the bigger one with the smaller one in it.
+- 6! = 6 × 5!
+2. Count how many of the smaller one there are.
+- 6 + 1 = 7
+3. Multiply.
+- 7 × 5! = 7 × 120 = 840
++ Subtracting takes one away : 5! − 4! ==> 96
+- 5! = 5 × 4!
+- 5 − 1 = 4
+- 4 × 4! = 4 × 24 = 96
++ 2 apart : 6! + 4! ==> 744
+- 6! = 6 × 5 × 4! = 30 × 4!
+- 30 + 1 = 31
+- 31 × 4! = 31 × 24 = 744
+## Adding & dividing
+? (7! + 6!) ÷ 5! ==> 48
+1. Divide the first factorial by the one at the end.
+- 7! ÷ 5! = 7 × 6 = 42
+2. Divide the second one too.
+- 6! ÷ 5! = 6
+3. Add or subtract.
+- 42 + 6 = 48
++ Subtracting : (6! − 5!) ÷ 4! ==> 25
+- 6! ÷ 4! = 6 × 5 = 30
+- 5! ÷ 4! = 5
+- 30 − 5 = 25
++ The same factorial twice : (9! + 8!) ÷ 8! ==> 10
+- 9! ÷ 8! = 9
+- 8! ÷ 8! = 1
+- 9 + 1 = 10
+## Small ones
+table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
+? 5! × 3! ==> 720
+1. Remember the factorials, or build each from the one before.
+- 5! = 5 × 24 = 120 ; 3! = 6
+2. Do what the problem asks.
+- 120 × 6 = 720
++ The same one twice : 4! × 4! ==> 576
+- 4! = 24
+- 24 × 24 = 576
++ Backwards: divide by 2, 3, 4 and so on until you reach 1 : If $n! = 720$, what is $n$? ==> 6
+check 6
+- 720 ÷ 2 = 360 ; 360 ÷ 3 = 120 ; 120 ÷ 4 = 30 ; 30 ÷ 5 = 6 ; 6 ÷ 6 = 1
+- The last number was 6, so $n = 6$
+
+# counting_probability
+> Count without making a list. Probability puts one count over another.
+## Subsets
+= $\text{subsets} = 2^n$
+= $\text{proper subsets} = 2^n - 1$
+@ $n$ = how many elements the set has
+? How many subsets does a set with 6 elements have? ==> 64
+check 2**6
+1. Find the power of 2.
+- 2^6 = 64
+2. Proper subsets leave out the whole set, so take away 1. If not, stop.
+- 64
++ Proper subsets : How many proper subsets does a set with 5 elements have? ==> 31
+check 2**5-1
+- 2^5 = 32
+- 32 − 1 = 31
++ Backwards : A set has 128 subsets. How many elements does it have? ==> 7
+check Math.log2(128)
+- 128 = 2^7
+- 7
+why Each element is either in or out. That is 2 choices for each one. The empty set counts too.
+## Choosing
+= $\text{choose 2} = \frac{n \times (n - 1)}{2}$
+= $\text{choose 3} = \frac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
+when The order does not matter, as for a team
+? How many ways can you choose 3 of 8 players? ==> 56
+check 8*7*6/6
+1. Start at $n$ and count down, one number for each choice.
+- 8 × 7 × 6
+2. Divide by the factorial of how many you choose. Cancel first.
+- 3! = 6
+3. Multiply what is left.
+- 8 × 7 × 6 ÷ 6 = 8 × 7 = 56
++ Choose 2: take half : How many ways can you choose 2 of 9 players? ==> 36
+check 9*8/2
+- 9 × 8
+- 2! = 2
+- 9 × 8 ÷ 2 = 9 × 4 = 36
++ Handshakes: each one is a choice of 2 people : 12 people all shake hands with each other once. How many handshakes is that? ==> 66
+check 12*11/2
+- 12 × 11
+- 2! = 2
+- 12 × 11 ÷ 2 = 6 × 11 = 66
+tip Choosing 7 of 10 is the same as leaving out 3 of 10.
+## In order
+when The order matters, as in a race or a line
+? 9 runners race. How many ways can first, second and third place turn out? ==> 504
+check 9*8*7
+1. Write the number of choices for each place. Someone who has a place can’t have another.
+- 9, then 8, then 7
+2. Multiply.
+- 9 × 8 = 72 ; 72 × 7 = 504
++ Everyone gets a place: a factorial : How many ways can 5 people stand in a line? ==> 120
+check 120
+- 5, then 4, 3, 2 and 1
+- 5! = 120
++ One of each kind: all choices stay open : You have 4 shirts, 3 pants and 5 hats. How many outfits with one of each can you make? ==> 60
+check 60
+- 4, 3 and 5
+- 4 × 5 = 20 ; 20 × 3 = 60
+## Probability
+= $\text{probability} = \frac{\text{ways you want}}{\text{all ways}}$
+? You roll two dice. What is the probability that they add to 9? ==> {1/9}
+check total(range(1,6).map(a=>range(1,6).filter(b=>a+b===9).length))/36
+1. Count all the ways.
+- 6 × 6 = 36
+2. Count the ways you want.
+- 3 + 6, 4 + 5, 5 + 4 and 6 + 3, so 4
+3. Put it on top, in lowest terms.
+- {4/36} = {1/9}
+table Ways for two dice to add to : 2 or 12 > 1 ; 3 or 11 > 2 ; 4 or 10 > 3 ; 5 or 9 > 4 ; 6 or 8 > 5 ; 7 > 6
++ Marbles : A bag has 4 red and 6 blue marbles. What is the probability of taking a red one? ==> {2/5}
+check 4/10
+- 4 + 6 = 10
+- 4
+- {4/10} = {2/5}
++ Coins: 2 ways for each coin : You flip 4 coins. What is the probability of exactly 2 heads? ==> {3/8}
+check range(0,15).filter(x=>x.toString(2).replaceAll("0","").length===2).length/16
+- 2^4 = 16
+- Choose which 2 of the 4 are heads: 4 × 3 ÷ 2 = 6
+- {6/16} = {3/8}
++ Cards: 4 of each kind, 13 of each suit : You draw one card from a deck of 52. What is the probability that it is a king? ==> {1/13}
+check 4/52
+- 52
+- 4 kings
+- {4/52} = {1/13}
++ Odds: add the two numbers for the bottom : The odds of winning are 3 to 5. What is the probability of winning? ==> {3/8}
+check 3/8
+- 3 + 5 = 8
+- 3
+- {3/8}
+
+# averages
+> The mean, or average, is the number that all of them would be if they were shared evenly.
+## Mean
+= $\text{mean} = \text{guess} + \text{average of the differences}$
+? What is the mean of 86, 91, 88 and 99? ==> 91
+check total([86,91,88,99])/4
+1. Guess a number in the middle.
+- 90
+2. Write how far each number is from it. Below is −.
+- −4, +1, −2, +9
+3. Add these, and divide by how many numbers there are.
+- −4 + 1 − 2 + 9 = 4 ; 4 ÷ 4 = 1
+4. Add that to your guess.
+- 90 + 1 = 91
++ The guess is too low : What is the mean of 47, 51 and 58? ==> 52
+check total([47,51,58])/3
+- 50
+- −3, +1, +8
+- −3 + 1 + 8 = 6 ; 6 ÷ 3 = 2
+- 50 + 2 = 52
++ The guess is too high : What is the mean of 68, 71, 62, 73 and 66? ==> 68
+check total([68,71,62,73,66])/5
+- 70
+- −2, +1, −8, +3, −4
+- −2 + 1 − 8 + 3 − 4 = −10 ; −10 ÷ 5 = −2
+- 70 − 2 = 68
+why Any guess works. A close one keeps the numbers small.
+## A missing number
+? The mean of 84, 91, 88 and $x$ is 90. What is $x$? ==> 97
+check 4*90-84-91-88
+1. Write how far each number is from the mean.
+- −6, +1, −2
+2. Add them.
+- −6 + 1 − 2 = −7
+3. $x$ must cancel that, so it is as far on the other side.
+- 90 + 7 = 97
++ The others are too high : The mean of 57, 58 and $x$ is 53. What is $x$? ==> 44
+check 3*53-57-58
+- +4, +5
+- 4 + 5 = 9
+- 53 − 9 = 44
++ Some cancel already : The mean of 32, 38, 41 and $x$ is 35. What is $x$? ==> 29
+check 4*35-32-38-41
+- −3, +3, +6
+- −3 + 3 + 6 = 6
+- 35 − 6 = 29
+## Geometric mean
+= $\sqrt{a \times b}$
+? What is the geometric mean of 4 and 25? ==> 10
+check Math.sqrt(100)
+1. If both are squares, take the root of each. If not, split them into factors that match.
+- $\sqrt{4} = 2$ ; $\sqrt{25} = 5$
+2. Multiply.
+- 2 × 5 = 10
++ Not squares: take out what they share : What is the geometric mean of 8 and 18? ==> 12
+check Math.sqrt(144)
+- 8 = 2 × 4 ; 18 = 2 × 9
+- $2 \times \sqrt{4} \times \sqrt{9} = 2 \times 2 \times 3 = 12$
++ One divides the other : What is the geometric mean of 5 and 45? ==> 15
+check Math.sqrt(225)
+- 5 = 5 × 1 ; 45 = 5 × 9
+- $5 \times \sqrt{1} \times \sqrt{9} = 5 \times 1 \times 3 = 15$
+## Harmonic mean
+= $\frac{2 \times a \times b}{a + b}$
+? What is the harmonic mean of 6 and 3? ==> 4
+check 2*18/9
+1. Add the two numbers.
+- 6 + 3 = 9
+2. Put double their product on top, and cancel.
+- {2 × 6 × 3/9} = 4
++ The answer is a fraction : What is the harmonic mean of 4 and 6? ==> {24/5}
+check 48/10
+- 4 + 6 = 10
+- {2 × 4 × 6/10} = {24/5}
++ Bigger numbers: cancel before you multiply : What is the harmonic mean of 20 and 30? ==> 24
+check 1200/50
+- 20 + 30 = 50
+- {2 × 20 × 30/50} = 2 × 2 × 6 = 24
+why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$. It is the average speed when you go one way at one speed and come back at another.

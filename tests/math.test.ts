@@ -56,6 +56,7 @@ test.each([
   ["14_5", "$14_{5}$"],
   ["and", "and"],
   ["MCM", "MCM"],
+  ["(7! + 6!) ÷ 5!", "$(7! + 6!) ÷ 5!$"],
 ])("turns the short notation %s into LaTeX", (source, expected) => {
   expect(fromNotation(source)).toBe(expected);
 });

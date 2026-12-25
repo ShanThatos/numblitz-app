@@ -261,3 +261,113 @@ check (625+1)/2
 - 625 = 312 + 313
 - 313
 why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
+
+# angles_polygons
+> Most angle questions come from a few totals: 90°, 180° and 360°.
+## Pairs & triangles
+| complements : add to 90°
+| supplements : add to 180°
+| a triangle’s angles : add to 180°
+? Two angles of a triangle are 47° and 68°. What is the third angle? ==> 65°
+check '65°'
+1. Pick the total: 90° or 180°.
+- 180°, because it is a triangle
+2. Add what you know.
+- 47 + 68 = 115
+3. Subtract it from the total.
+- 180 − 115 = 65
++ Complement : What is the complement of a 35° angle? ==> 55°
+check '55°'
+- 90°
+- 35
+- 90 − 35 = 55
++ Supplement : What is the supplement of a 112° angle? ==> 68°
+check '68°'
+- 180°
+- 112
+- 180 − 112 = 68
++ Both: always 90° more : What is the supplement of the complement of a 20° angle? ==> 110°
+check '110°'
+- 90° first, then 180°
+- 90 − 20 = 70
+- 180 − 70 = 110 = 90 + 20
+## Ratios
+? The angles of a triangle are in the ratio 2:3:4. What is the largest angle? ==> 80°
+check '80°'
+1. Add the parts.
+- 2 + 3 + 4 = 9
+2. Divide 180 by that, to see how big one part is.
+- 180 ÷ 9 = 20
+3. Multiply by the part they ask for.
+- 4 × 20 = 80
++ The smallest angle : The angles of a triangle are in the ratio 1:5:6. What is the smallest angle? ==> 15°
+check '15°'
+- 1 + 5 + 6 = 12
+- 180 ÷ 12 = 15
+- 1 × 15 = 15
++ Bigger parts : The angles of a triangle are in the ratio 3:8:9. What is the largest angle? ==> 81°
+check '81°'
+- 3 + 8 + 9 = 20
+- 180 ÷ 20 = 9
+- 9 × 9 = 81
+## Polygons
+= $\text{exterior angle} = \frac{360}{n}$
+= $\text{interior angle} = 180 - \frac{360}{n}$
+= $\text{all interior angles} = (n - 2) \times 180$
+@ $n$ = how many sides it has
+? How big is each interior angle of a regular octagon? ==> 135°
+check '135°'
+1. Find $n$, and the formula they ask for.
+- An octagon has $n = 8$ sides
+2. Work it out.
+- 360 ÷ 8 = 45 ; 180 − 45 = 135
+table Sides to know : pentagon > 5 ; hexagon > 6 ; heptagon > 7 ; octagon > 8 ; nonagon > 9 ; decagon > 10 ; dodecagon > 12
++ All the angles together : What do the interior angles of a heptagon add to? ==> 900°
+check '900°'
+- A heptagon has $n = 7$ sides
+- (7 − 2) × 180 = 5 × 180 = 900
++ Backwards : Each exterior angle of a regular polygon is 24°. How many sides does it have? ==> 15
+check 360/24
+- $\frac{360}{n} = 24$
+- 360 ÷ 24 = 15
+why Walk once around any polygon and you turn 360° in all. The interior and exterior angle at a corner make a straight line, 180°.
+## Diagonals
+= $\frac{n \times (n - 3)}{2}$
+? How many diagonals does a decagon have? ==> 35
+check 10*7/2
+1. Subtract 3 from the number of sides.
+- 10 − 3 = 7
+2. Multiply by the number of sides, and take half.
+- 10 × 7 ÷ 2 = 35
++ An odd number of sides : How many diagonals does a heptagon have? ==> 14
+check 7*4/2
+- 7 − 3 = 4
+- 7 × 4 ÷ 2 = 14
++ More sides : How many diagonals does a polygon with 15 sides have? ==> 90
+check 15*12/2
+- 15 − 3 = 12
+- 15 × 12 ÷ 2 = 90
+why From a corner you can’t draw a diagonal to itself or to its 2 neighbors. Each diagonal has 2 ends, so take half.
+## Clock hands
+| each hour : 30°
+| hour hand : {1/2}° a minute
+| minute hand : 6° a minute
+? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
+check '10°'
+1. Find the hour hand: 30 for each hour, and half of the minutes.
+- 4 × 30 = 120 ; 120 + 10 = 130
+2. Find the minute hand: 6 for each minute.
+- 20 × 6 = 120
+3. Subtract. If you get more than 180, take it from 360.
+- 130 − 120 = 10
++ The minute hand is ahead : What is the smaller angle between the hands of a clock at 2:40? ==> 160°
+check '160°'
+- 2 × 30 = 60 ; 60 + 20 = 80
+- 40 × 6 = 240
+- 240 − 80 = 160
++ More than 180 : What is the smaller angle between the hands of a clock at 10:10? ==> 115°
+check '115°'
+- 10 × 30 = 300 ; 300 + 5 = 305
+- 10 × 6 = 60
+- 305 − 60 = 245 ; 360 − 245 = 115
+tip At 12, the hour hand starts from 0.
