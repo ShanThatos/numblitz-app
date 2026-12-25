@@ -316,6 +316,14 @@ const main = async () => {
     return PROBLEM_SERVER;
   });
 
+  // Asking for the list also deletes sign-ups that no parent answered in 7 days,
+  // even when nobody opens the page.
+  await check("tournaments", async () => {
+    const { contests } = await getJson(`${SUPABASE}/functions/v1/contest`);
+    expect(Array.isArray(contests), "unexpected answer");
+    return `${contests.length} shown`;
+  });
+
   let tricks = [];
   let drawer;
   let firstInDrawer;
