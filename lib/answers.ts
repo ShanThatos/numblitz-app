@@ -78,3 +78,31 @@ export const isCorrectAnswer = (
   const [mine, right] = [readNumber(given), readNumber(answer)];
   return !!mine && !!right && mine[0] * right[1] === right[0] * mine[1];
 };
+
+/** The right answer in the form that was tried, such as 2.5 for 2.50, if it has that form. */
+export const answerLike = (given: string, problem: MathProblem) => {
+  const value = problem.any_form && readNumber(problem.answer);
+  if (!value || !/\d/.test(given)) return problem.answer;
+  const [signed, bottom] = value;
+  const [top, sign] = signed < BigInt(0) ? [-signed, "-"] : [signed, ""];
+  const divisor = commonDivisor(top, bottom);
+  const [over, under] = [top / divisor, bottom / divisor];
+  const [whole, rest] = [over / under, over % under];
+  if (!rest) return `$${sign}${whole.toString()}$`;
+
+  const fraction = (x: bigint) =>
+    `\\frac{${x.toString()}}{${under.toString()}}`;
+  if (/^\$-?\\frac/.test(given) || (given.includes("\\frac") && !whole))
+    return `$${sign}${fraction(over)}$`;
+  if (given.includes("\\frac"))
+    return `$${sign}${whole.toString()}${fraction(rest)}$`;
+
+  let decimals = "";
+  let left = rest;
+  while (left && decimals.length < 8) {
+    decimals += ((left * BigInt(10)) / under).toString();
+    left = (left * BigInt(10)) % under;
+  }
+  if (left) return problem.answer;
+  return `$${sign}${whole ? whole.toString() : ""}.${decimals}$`;
+};

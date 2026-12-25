@@ -92,6 +92,43 @@ test("shows only the keys that an answer can use", async () => {
   expect(screen.getAllByTestId("answer-box")).toHaveLength(3);
 });
 
+test("lets the learner pick the form when the question names none", async () => {
+  const open3 = makeProblem({
+    answer: "$\\frac{5}{2}$",
+    format: "fraction",
+    any_form: true,
+  });
+  const onFinish = await open([open3, open3, open3, makeProblem()]);
+  const pick = (name: string) =>
+    fireEvent(screen.getByRole("radio", { name }), "pressIn");
+  expect(screen.getAllByTestId("answer-box")).toHaveLength(1);
+  await type("2");
+  await press("Decimal point");
+  await type("5");
+  await enter();
+
+  await type("5");
+  await pick("Fraction");
+  await type("2");
+  await enter();
+
+  expect(screen.getAllByTestId("answer-box")).toHaveLength(1);
+  await type("2");
+  await pick("Mixed number");
+  await type("1");
+  await press("Next box");
+  await type("2");
+  await enter();
+
+  expect(screen.queryByRole("radio")).toBeNull();
+  await enter();
+  expect(onFinish).toHaveBeenCalledWith(
+    expect.objectContaining({
+      answers: ["$2.5$", "$\\frac{5}{2}$", "$2\\frac{1}{2}$", "$$"],
+    }),
+  );
+});
+
 test("types from right to left where the trick works that way", async () => {
   const onFinish = await open([makeProblem({ name: "back" }), makeProblem()], {
     typing: { back: "right-to-left" },

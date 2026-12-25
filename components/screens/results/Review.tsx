@@ -2,6 +2,7 @@ import { ReactNode, useState } from "react";
 import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Text } from "~/components/ui/Text";
+import { answerLike } from "~/lib/answers";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
@@ -123,7 +124,7 @@ const Mistake = ({
           <Digits digits={digits.map(({ expected }) => ({ text: expected }))} />
         ) : (
           <ProblemText size={24} weight={700} align="right">
-            {written(problem, problem.answer)}
+            {written(problem, answerLike(answer, problem))}
           </ProblemText>
         )}
       </Line>

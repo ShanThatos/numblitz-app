@@ -1,6 +1,7 @@
 import { MathProblem } from "~/api/types";
 import {
   emptyInput,
+  formOf,
   InputEvent,
   InputState,
   toAnswer,
@@ -45,7 +46,7 @@ export const startQuiz = (
     ...options,
     index,
     input: emptyInput(
-      options.problems[index].format,
+      formOf(options.problems[index]),
       options.rightToLeft[index],
     ),
     choice: null,
@@ -63,7 +64,7 @@ const goOn = (state: QuizState, now: number): QuizState => {
   return {
     ...state,
     index,
-    input: emptyInput(state.problems[index].format, state.rightToLeft[index]),
+    input: emptyInput(formOf(state.problems[index]), state.rightToLeft[index]),
     choice: null,
     checking: false,
     shownAt: now,
@@ -102,5 +103,5 @@ export const quizReducer = (state: QuizState, event: QuizEvent): QuizState => {
   }
   return isChoice
     ? state
-    : { ...state, input: typeInto(state.input, event.event, problem.format) };
+    : { ...state, input: typeInto(state.input, event.event, formOf(problem)) };
 };

@@ -9,6 +9,7 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
+import { answerLike } from "~/lib/answers";
 import { useColors } from "~/lib/theme";
 import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
@@ -45,7 +46,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
         <View className="max-w-[45%] shrink-0 flex-row items-center gap-1">
           {exact !== undefined && <Text className="text-soft">about</Text>}
           <ProblemText size={20} weight={700} align="right">
-            {written(problem, problem.answer)}
+            {written(problem, answerLike(answer, problem))}
           </ProblemText>
         </View>
       </View>

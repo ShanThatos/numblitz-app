@@ -120,8 +120,10 @@ const startQuiz = async () => {
   return state.quizzes.at(-1).problems;
 };
 
+const FORMS = ["Number", "Fraction", "Mixed number"];
+
 const pressKeys = async (keys) => {
-  const elements = await phone.elements();
+  let elements = await phone.elements();
   for (const label of keys) {
     // The question can hold the same digit, so take the lowest one.
     const key = elements
@@ -129,12 +131,14 @@ const pressKeys = async (keys) => {
       .sort((a, b) => b.y + b.height / 2 - (a.y + a.height / 2))[0];
     expect(key, `no ${label} key`);
     await phone.tapElement(key);
+    // Another form has other keys.
+    if (FORMS.includes(label)) elements = await phone.elements();
   }
 };
 
 // Every quiz here belongs to a trick that works from right to left, so the
 // digits are typed last one first.
-const keysFor = (answer) => {
+const keysFor = ({ answer, any_form: isAnyForm }) => {
   const text = answer.replace(/^\$|\$$/g, "");
   const parts = text
     .replace("-", "")
@@ -142,6 +146,7 @@ const keysFor = (answer) => {
     .trim()
     .split(" ");
   return [
+    ...(isAnyForm ? [FORMS[parts.length - 1]] : []),
     ...(text.startsWith("-") ? ["Plus or minus"] : []),
     ...parts.flatMap((part, index) => [
       ...(index ? ["Next box"] : []),
@@ -167,7 +172,7 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
         // The letter is read out with the choice, such as "B, 3 over 4".
         await phone.tap(new RegExp(`^${letter}\\b`));
       } else {
-        const keys = keysFor(problem.answer);
+        const keys = keysFor(problem);
         await pressKeys(wrong ? ["7", ...keys] : keys);
       }
     }
@@ -331,7 +336,7 @@ const main = async () => {
     await phone.tap("Practice, no clock");
     await phone.find("No clock");
     const [problem] = state.quizzes.at(-1).problems;
-    await pressKeys(keysFor(problem.answer));
+    await pressKeys(keysFor(problem));
     await phone.tap("Enter");
     await phone.find("Right");
     await phone.tap("Next");
@@ -442,7 +447,7 @@ const main = async () => {
       const problems = await startQuiz();
       for (const index of [0, 1]) {
         await phone.find(`${index + 1} of ${TOTAL}`);
-        await pressKeys(keysFor(problems[index].answer));
+        await pressKeys(keysFor(problems[index]));
         await phone.tap("Enter");
       }
       await sleep(270_000);

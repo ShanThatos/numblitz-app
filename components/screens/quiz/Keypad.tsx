@@ -1,8 +1,7 @@
 import { ReactNode } from "react";
-import { MathProblem } from "~/api/types";
 import { Text } from "~/components/ui/Text";
 import useInstantPress from "~/hooks/use-instant-press";
-import { boxCount, hasPoint, InputEvent, InputState } from "~/lib/quiz/input";
+import { AnswerForm, hasPoint, InputEvent, InputState } from "~/lib/quiz/input";
 import { cn } from "~/lib/utils";
 import * as Haptics from "expo-haptics";
 import {
@@ -130,7 +129,7 @@ const Helper = ({
 };
 
 interface KeypadProps {
-  format: MathProblem["format"];
+  form: AnswerForm;
   state: InputState;
   /** The trick gives the end of the answer first, then the front. */
   twoParts: boolean;
@@ -142,7 +141,7 @@ interface KeypadProps {
 }
 
 export function Keypad({
-  format,
+  form,
   state,
   twoParts,
   keyHeight,
@@ -152,7 +151,7 @@ export function Keypad({
 }: KeypadProps) {
   const gap = keyHeight >= 50 ? 8 : 6;
   const helper = { height: Math.max(32, keyHeight - 6) };
-  const boxes = boxCount(format);
+  const boxes = state.boxes.length;
   const typed = state.boxes[state.box];
 
   const digit = (value: number) => (
@@ -220,7 +219,7 @@ export function Keypad({
             onInput({ type: "sign" });
           }}
         />
-        {hasPoint(format) && (
+        {hasPoint(form, boxes) && (
           <Helper
             {...helper}
             label="Decimal point"

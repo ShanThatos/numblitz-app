@@ -161,7 +161,8 @@ const checkPage = (context, name, url, run) =>
   });
 
 // The digits of a trick that works from right to left are typed last one first.
-const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
+const typeAnswer = async (page, problem, isRightToLeft, isPhone) => {
+  const { format, answer } = problem;
   if (format === "multiplechoice") {
     const choice = page.getByRole("radio").nth("ABCDEFG".indexOf(answer));
     if (isPhone) await choice.tap();
@@ -183,6 +184,14 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
     isPhone
       ? page.getByRole("button", { name: label, exact: true }).tap()
       : page.keyboard.press(key);
+  if (problem.any_form) {
+    const form = page.getByRole("radio", {
+      name: ["Number", "Fraction", "Mixed number"][parts.length - 1],
+      exact: true,
+    });
+    if (isPhone) await form.tap();
+    else await form.click();
+  }
   if (text.startsWith("-")) await press("-", "Plus or minus");
   for (const [index, part] of parts.entries()) {
     if (index) await press("Tab", "Next box");

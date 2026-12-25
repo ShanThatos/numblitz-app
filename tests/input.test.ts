@@ -1,5 +1,6 @@
 import { MathProblem } from "~/api/types";
 import {
+  AnswerForm,
   emptyInput,
   InputEvent,
   isSkipped,
@@ -19,14 +20,12 @@ const KEYS: Record<string, InputEvent["type"] | undefined> = {
   l: "left",
   r: "right",
   t: "turn-around",
+  "/": "slash",
+  _: "space",
 };
 
 /** Presses one key per character, and returns the answer that is submitted. */
-const typeAnswer = (
-  format: MathProblem["format"],
-  keys: string,
-  rightToLeft = false,
-) =>
+const typeAnswer = (format: AnswerForm, keys: string, rightToLeft = false) =>
   toAnswer(
     Array.from(keys).reduce(
       (state, key) =>
@@ -101,4 +100,37 @@ test.each(["", "$$", "$-$", "$\\frac{}{}$", undefined])(
 );
 test.each(["B", "$0$", "$\\frac{1}{}$"])("%j is an answer", (answer) => {
   expect(isSkipped(answer)).toBe(false);
+});
+
+test.each([
+  ["5/2", "$\\frac{5}{2}$"],
+  ["2_1/2", "$2\\frac{1}{2}$"],
+  ["-2_1/2", "$-2\\frac{1}{2}$"],
+  ["/5>2", "$\\frac{5}{2}$"],
+  [".5", "$.5$"],
+  ["2.5/3>4", "$\\frac{3}{4}$"],
+  ["5/2.1", "$\\frac{5}{21}$"],
+])("in any form, typing %s submits %s", (keys, expected) => {
+  expect(typeAnswer("any", keys)).toBe(expected);
+});
+
+test("a form that is asked for can't be changed", () => {
+  expect(typeAnswer("number", "5/2")).toBe("$52$");
+  expect(typeAnswer("mixed", "2_1/2")).toBe("$2\\frac{1}{2}$");
+});
+
+test("changing the form keeps what fits", () => {
+  const change = (...counts: (1 | 2 | 3)[]) =>
+    toAnswer(
+      counts.reduce(
+        (state, count) => typeInto(state, { type: "form", count }, "any"),
+        typeInto(emptyInput("any"), { type: "digit", value: "5" }, "any"),
+      ),
+    );
+  expect(change(2)).toBe("$\\frac{5}{}$");
+  expect(change(3)).toBe("$5\\frac{}{}$");
+  expect(change(3, 2)).toBe("$\\frac{5}{}$");
+  expect(change(2, 3)).toBe("$\\frac{5}{}$");
+  expect(change(2, 1)).toBe("$5$");
+  expect(change(3, 1)).toBe("$5$");
 });

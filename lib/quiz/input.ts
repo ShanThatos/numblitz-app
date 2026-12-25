@@ -1,10 +1,19 @@
 import { MathProblem } from "~/api/types";
 
-export type AnswerFormat = Exclude<MathProblem["format"], "multiplechoice">;
+/** "any" lets the learner choose, because the question doesn't name a form. */
+export type AnswerForm = MathProblem["format"] | "any";
+
+export const formOf = ({ format, any_form: anyForm }: MathProblem) =>
+  anyForm ? "any" : format;
+
+/** One box for a number, two for a fraction and three for a mixed number. */
+export type BoxCount = 1 | 2 | 3;
 
 export type InputEvent =
   | { type: "digit"; value: string }
   | { type: "box"; box: number }
+  /** Where the learner may choose the form. */
+  | { type: "form"; count: BoxCount }
   | {
       type:
         | "point"
@@ -13,6 +22,10 @@ export type InputEvent =
         | "delete"
         | "clear"
         | "next-box"
+        /** A fraction bar: what is typed goes on top. */
+        | "slash"
+        /** Between a whole number and its fraction. */
+        | "space"
         | "front"
         | "end"
         | "left"
@@ -35,18 +48,18 @@ export interface InputState {
 
 const MAX_LENGTH = 14;
 
-export const boxCount = (format: MathProblem["format"]) =>
-  format === "mixed" ? 3 : format === "fraction" ? 2 : 1;
+const boxCount = (form: AnswerForm): BoxCount =>
+  form === "mixed" ? 3 : form === "fraction" ? 2 : 1;
 
-export const hasPoint = (format: MathProblem["format"]) =>
-  format === "decimal" || format === "money";
+export const hasPoint = (form: AnswerForm, count: number) =>
+  form === "decimal" || form === "money" || (form === "any" && count === 1);
 
 export const emptyInput = (
-  format: MathProblem["format"],
+  form: AnswerForm,
   rightToLeft = false,
 ): InputState => ({
   negative: false,
-  boxes: Array.from({ length: boxCount(format) }, () => ""),
+  boxes: Array.from({ length: boxCount(form) }, () => ""),
   box: 0,
   cursor: 0,
   selected: false,
@@ -60,10 +73,36 @@ const goToBox = (state: InputState, box: number): InputState => ({
   selected: state.boxes[box].length > 0,
 });
 
+/** Goes on with what is typed, as far as it fits. */
+const changeForm = (state: InputState, count: BoxCount): InputState => {
+  if (state.boxes.length === count) return state;
+  const isMixed = state.boxes.length === 3;
+  const [top, bottom] =
+    state.boxes.length === 1 ? ["", ""] : state.boxes.slice(-2);
+  const first = state.boxes.length === 2 ? "" : state.boxes[0];
+  // A decimal doesn't become a part of a fraction.
+  const whole = first.includes(".") ? "" : first;
+  const boxes =
+    count === 1
+      ? [isMixed ? whole : top]
+      : count === 3
+        ? [whole, top, bottom]
+        : [top || (bottom ? "" : whole), bottom];
+  const empty = boxes.indexOf("");
+  const box = empty < 0 ? boxes.length - 1 : empty;
+  return {
+    ...state,
+    boxes,
+    box,
+    cursor: state.rightToLeft ? 0 : boxes[box].length,
+    selected: false,
+  };
+};
+
 export const typeInto = (
   state: InputState,
   event: InputEvent,
-  format: MathProblem["format"],
+  form: AnswerForm,
 ): InputState => {
   const text = state.boxes[state.box];
   const { cursor, selected, rightToLeft } = state;
@@ -98,7 +137,8 @@ export const typeInto = (
     case "digit":
       return insert(event.value);
     case "point":
-      return hasPoint(format) && (selected || !text.includes("."))
+      return hasPoint(form, state.boxes.length) &&
+        (selected || !text.includes("."))
         ? insert(".")
         : state;
     case "sign":
@@ -113,7 +153,23 @@ export const typeInto = (
     case "delete":
       return selected ? write("", 0) : removeAt(cursor);
     case "clear":
-      return emptyInput(format, rightToLeft);
+      return {
+        ...emptyInput(form, rightToLeft),
+        boxes: state.boxes.map(() => ""),
+      };
+    case "form":
+      return form === "any" ? changeForm(state, event.count) : state;
+    case "slash":
+      if (state.boxes.length > 1)
+        return state.box === state.boxes.length - 2
+          ? goToBox(state, state.box + 1)
+          : state;
+      return form === "any" ? changeForm(state, 2) : state;
+    case "space":
+      if (state.boxes.length === 3 && state.box === 0) return goToBox(state, 1);
+      return form === "any" && state.boxes.length === 1
+        ? changeForm(state, 3)
+        : state;
     case "next-box":
       return state.boxes.length === 1
         ? state

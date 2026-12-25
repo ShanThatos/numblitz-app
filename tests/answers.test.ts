@@ -1,4 +1,5 @@
-import { isCorrectAnswer } from "~/lib/answers";
+import { answerLike, isCorrectAnswer } from "~/lib/answers";
+import { makeProblem } from "./problems";
 
 // The contest function in numblitz-server has the same cases.
 test.each([
@@ -90,4 +91,18 @@ test.each([
   ["A", "B"],
 ])("an old score keeps %s wrong for %s", (given, expected) => {
   expect(isCorrectAnswer(given, { answer: expected })).toBe(false);
+});
+
+test.each([
+  ["$2.50$", "$\\frac{5}{2}$", "$2.5$"],
+  ["$\\frac{10}{4}$", "$2.5$", "$\\frac{5}{2}$"],
+  ["$2\\frac{2}{4}$", "$\\frac{5}{2}$", "$2\\frac{1}{2}$"],
+  ["$-0.25$", "$-\\frac{1}{4}$", "$-.25$"],
+  ["$1\\frac{1}{4}$", "$.25$", "$\\frac{1}{4}$"],
+  ["$.67$", "$\\frac{2}{3}$", "$\\frac{2}{3}$"],
+  ["$3.0$", "$3$", "$3$"],
+  ["$$", "$\\frac{5}{2}$", "$\\frac{5}{2}$"],
+])("after %s, the answer %s is shown as %s", (given, answer, shown) => {
+  const problem = makeProblem({ answer, any_form: true });
+  expect(answerLike(given, problem)).toBe(shown);
 });

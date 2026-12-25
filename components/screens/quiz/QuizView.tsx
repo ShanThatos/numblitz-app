@@ -7,8 +7,8 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useStatusBar from "~/hooks/use-status-bar";
-import { isCorrectAnswer } from "~/lib/answers";
-import { boxCount, hasPoint } from "~/lib/quiz/input";
+import { answerLike, isCorrectAnswer } from "~/lib/answers";
+import { formOf, hasPoint } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
@@ -16,6 +16,7 @@ import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerBoxes } from "./AnswerBoxes";
 import { Choices, LETTERS } from "./Choices";
+import { FormPicker } from "./FormPicker";
 import { Keypad } from "./Keypad";
 
 const INK = "#121014";
@@ -86,17 +87,30 @@ const Progress = ({ index, count }: { index: number; count: number }) =>
   );
 
 /** What a laptop's keys do, in place of keys on the screen. */
-const KeyHints = ({ format }: { format: MathProblem["format"] }) => {
+const KeyHints = ({
+  problem,
+  boxes,
+}: {
+  problem: MathProblem;
+  boxes: number;
+}) => {
+  const form = formOf(problem);
   const hints =
-    format === "multiplechoice"
+    form === "multiplechoice"
       ? [
           ["A, B, …", "choose"],
           ["Enter", "next question"],
         ]
       : [
-          ...(boxCount(format) > 1 ? [["Tab", "next box"]] : []),
+          ...(form === "any" && boxes === 1
+            ? [
+                ["/", "fraction"],
+                ["Space", "mixed number"],
+              ]
+            : []),
+          ...(boxes > 1 ? [["Tab", "next box"]] : []),
           ["−", "sign"],
-          ...(hasPoint(format) ? [[".", "point"]] : []),
+          ...(hasPoint(form, boxes) ? [[".", "point"]] : []),
           ["← →", "move"],
           ["Home / End", "front, end"],
           ["C", "clear"],
@@ -128,7 +142,7 @@ const Checked = ({
   const isChoice = problem.format === "multiplechoice";
   const expected = isChoice
     ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
-    : (problem.format === "money" ? "\\$" : "") + problem.answer;
+    : (problem.format === "money" ? "\\$" : "") + answerLike(answer, problem);
   const Icon = isRight ? Check : X;
   return (
     <View
@@ -290,6 +304,16 @@ export default function QuizView({
             {problem.units.replace(/^\((.*)\)$/, "$1")}
           </ProblemText>
         )}
+        {problem.any_form && (
+          <View className="w-full items-center">
+            <FormPicker
+              count={state.input.boxes.length}
+              onPick={(count) => {
+                dispatch({ type: "input", event: { type: "form", count } });
+              }}
+            />
+          </View>
+        )}
       </View>
     )
   );
@@ -346,7 +370,7 @@ export default function QuizView({
   ) : (
     !hasKeyboard && (
       <Keypad
-        format={problem.format}
+        form={formOf(problem)}
         state={state.input}
         twoParts={typingOf(problem) === "two-parts"}
         keyHeight={keyHeight}
@@ -405,7 +429,9 @@ export default function QuizView({
           {controls}
         </View>
       </View>
-      {hasKeyboard && <KeyHints format={problem.format} />}
+      {hasKeyboard && (
+        <KeyHints problem={problem} boxes={state.input.boxes.length} />
+      )}
     </View>
   );
 }

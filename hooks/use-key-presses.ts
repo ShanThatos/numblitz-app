@@ -14,6 +14,8 @@ const KEYS: Record<string, InputEvent["type"] | undefined> = {
   Home: "front",
   End: "end",
   Tab: "next-box",
+  "/": "slash",
+  " ": "space",
 };
 
 /** Lets a laptop's keyboard do everything the keys on the screen do. */
