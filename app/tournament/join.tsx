@@ -16,6 +16,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
+import useSentCode from "~/hooks/use-sent-code";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -106,7 +107,7 @@ export default function TournamentJoinScreen() {
   const { session, loading } = useSession();
   const profile = useProfile();
   const [signUp, setSignUp] = useState<SignUp | null>(null);
-  const [codeId, setCodeId] = useState<string>();
+  const { sent, setSent, forget } = useSentCode<SignUp>("join");
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
   /** Someone else's name, if the email had a student already. */
@@ -117,7 +118,7 @@ export default function TournamentJoinScreen() {
     setIsSending(true);
     setProblem("");
     try {
-      setCodeId((await sendCode(to)).id);
+      setSent({ ...(await sendCode(to)), to });
     } catch (error) {
       setProblem(messageFor(error));
     }
@@ -140,28 +141,32 @@ export default function TournamentJoinScreen() {
       </PlainPage>
     );
   }
-  if (signUp && codeId) {
-    const [firstName] = signUp.name.split(" ");
+  if (sent) {
+    const [firstName] = sent.to.name.split(" ");
     return (
       <PlainPage title="Check your email">
         <CodeStep
-          to={signUp}
-          id={codeId}
+          to={sent.to}
+          id={sent.id}
           action={`Yes, ${firstName} can compete`}
           onEntered={(student) => {
+            forget();
             const [name] = student?.split(" ") ?? [];
             if (name && name.toLowerCase() !== firstName.toLowerCase())
               setOther(name);
             else router.dismissTo("/tournament");
           }}
-          onNewCode={setCodeId}
+          onNewCode={(id) => {
+            setSent({ ...sent, id });
+          }}
           onChangeEmail={() => {
-            setCodeId(undefined);
+            setSignUp(sent.to);
+            setSent(null);
           }}
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{signUp.email}</Text>. Entering
+            <Text className="text-lg font-bold">{sent.to.email}</Text>. Entering
             it says that you’re {firstName}’s parent or guardian.
           </Text>
         </CodeStep>

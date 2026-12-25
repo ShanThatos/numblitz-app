@@ -269,7 +269,7 @@ export default function PrivacyScreen() {
           rows={[
             [
               "A code we emailed, with the sign-up it was for",
-              "Kept to wait for the answer. Deleted within 2 days.",
+              "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
             ],
             [
               "Account: email, the student’s name and grade, and sign-in details",

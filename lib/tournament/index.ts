@@ -25,9 +25,12 @@ const isTexasTime = (iso: string) =>
 export const hour = (iso: string) =>
   clock(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
 
-/** "Saturday 7 AM", or "Saturday 7:30 AM your time" outside Texas. */
+/**
+ * "January 2, 9 AM", or "January 2, 7:30 AM your time" outside Texas. With the date, because
+ * "Saturday" alone could mean this week's.
+ */
 export const dayAndHour = (iso: string) =>
-  `${DateTime.fromISO(iso).toFormat("cccc")} ${hour(iso)}`;
+  `${DateTime.fromISO(iso).toFormat("LLLL d")}, ${hour(iso)}`;
 
 /**
  * "Saturday, February 20, 9 AM to 5 PM Texas time". Outside Texas, "(10 AM to 6 PM your time)"

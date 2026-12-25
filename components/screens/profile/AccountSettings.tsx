@@ -96,7 +96,11 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
       <Colors />
       {session && (
         <View className="gap-3">
-          <Button look="outline" onPress={() => void supabase.auth.signOut()}>
+          <Button
+            look="outline"
+            // Only here: the student may be taking a test on another device.
+            onPress={() => void supabase.auth.signOut({ scope: "local" })}
+          >
             Sign out
           </Button>
           <DeleteAccount onDeleted={onDeleted} />
