@@ -12,6 +12,8 @@ export const useBestScores = () => {
   return useQueryFocusRefetch({
     queryKey: ["best-scores", id],
     queryFn: async () => {
+      // Pulling down to refresh runs this even when it is turned off below.
+      if (!id) return {};
       const { data } = await supabase
         .from("models_top_practice_quiz_scores_view")
         .select("model_id, topscores")
