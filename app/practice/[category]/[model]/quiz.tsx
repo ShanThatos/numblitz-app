@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGenerateModelProblems } from "~/api/mathgen/generate";
 import { useBestScores } from "~/api/scores";
-import { useTrick } from "~/api/tricks";
+import { trickPath, useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import NotFoundScreen from "~/app/+not-found";
 import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
 import QuizResults from "~/components/screens/results/QuizResults";
 import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
 const PROBLEM_COUNT = 20;
@@ -31,6 +31,7 @@ export default function QuizRoute() {
     clock?: string;
   }>();
   const isPractice = clock === "off";
+  const router = useRouter();
   const goBack = useGoBack(`/practice/${category}/${model}`);
 
   const { data: trick, isError: trickFailed, refetch } = useTrick(model);
@@ -146,7 +147,11 @@ export default function QuizRoute() {
       onNew={() => {
         loadAgain();
       }}
-      onSeeTrick={goBack}
+      // The page before may be the progress page.
+      onSeeTrick={() => {
+        router.dismissTo(trickPath(trick));
+      }}
+      onClose={goBack}
     />
   );
 }

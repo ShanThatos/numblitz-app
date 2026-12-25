@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useProgress } from "~/api/progress";
 import { DONE_SCORE } from "~/api/scores";
 import { MathProblem } from "~/api/types";
 import { useSession } from "~/components/contexts/session";
@@ -8,13 +9,17 @@ import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
-import { keepScoreForSignIn, saveScore } from "~/lib/quiz/pendingScore";
+import {
+  keepScoreForSignIn,
+  savePractice,
+  saveScore,
+} from "~/lib/quiz/pendingScore";
 import { useRouter } from "expo-router";
 import { Platform, View } from "react-native";
 import ResultsView from "./ResultsView";
 
 interface QuizResultsProps {
-  trick: { id: number; title: string };
+  trick: { id: number; name: string; title: string };
   /** The best score before this quiz. */
   oldBest?: number;
   problems: MathProblem[];
@@ -28,6 +33,7 @@ interface QuizResultsProps {
   onRedo: (problems: MathProblem[]) => void;
   onNew: () => void;
   onSeeTrick: () => void;
+  onClose: () => void;
 }
 
 const scoreNote = (score: number, right: number, total: number) => {
@@ -72,6 +78,7 @@ export default function QuizResults({
   onRedo,
   onNew,
   onSeeTrick,
+  onClose,
 }: QuizResultsProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -85,7 +92,14 @@ export default function QuizResults({
     "idle",
   );
   // An untouched quiz was most likely left alone, so its 0% is not worth keeping.
-  const isWorthSaving = !isPractice && !answers.every(isSkipped);
+  const isDone = !answers.every(isSkipped);
+  const isWorthSaving = !isPractice && isDone;
+  // A finished practice takes the trick off a member's list.
+  const { data: progress } = useProgress({ enabled: isPractice && isDone });
+  const isMember = isPractice && isDone && !!progress?.member;
+  const [wasOnList, setWasOnList] = useState(false);
+  const isOnList =
+    isMember && progress.to_fix.some((x) => x.trick === trick.name);
   const scoreToSave = {
     modelId: trick.id,
     result: {
@@ -107,21 +121,25 @@ export default function QuizResults({
     if (!userId) return;
     setSaveState("saving");
     try {
-      await saveScore(userId, latestScore.current);
+      if (isPractice) await savePractice(userId, trick.id);
+      else await saveScore(userId, latestScore.current);
       setSaveState("idle");
       void queryClient.invalidateQueries({ queryKey: ["best-scores"] });
+      void queryClient.invalidateQueries({ queryKey: ["progress"] });
     } catch (error) {
       console.error(error);
       setSaveState("failed");
     }
-  }, [queryClient, userId]);
+  }, [isPractice, queryClient, trick.id, userId]);
 
   const triedToSave = useRef(false);
   useEffect(() => {
-    if (!userId || !isWorthSaving || triedToSave.current) return;
+    if (!userId || !(isWorthSaving || isMember) || triedToSave.current) return;
     triedToSave.current = true;
+    // Saving takes it off the list, so this has to be known before.
+    setWasOnList(isOnList);
     void save();
-  }, [isWorthSaving, save, userId]);
+  }, [isMember, isOnList, isWorthSaving, save, userId]);
 
   const signIn = () => {
     void (async () => {
@@ -140,7 +158,7 @@ export default function QuizResults({
   const notice =
     saveState === "failed" ? (
       <Notice
-        text="This score was not saved. Check your connection."
+        text={`This ${isPractice ? "practice" : "score"} was not saved. Check your connection.`}
         action="Try again"
         onPress={() => void save()}
       />
@@ -164,11 +182,13 @@ export default function QuizResults({
       timeRanOut={timeRanOut}
       note={
         isPractice
-          ? "Practice scores are not kept."
+          ? wasOnList && saveState === "idle"
+            ? "This trick is off your list."
+            : "Practice scores are not kept."
           : scoreNote(score, right, problems.length) + comparison
       }
       notice={notice}
-      onClose={onSeeTrick}
+      onClose={onClose}
       footer={
         <View className="flex-row gap-2.5">
           <Button
