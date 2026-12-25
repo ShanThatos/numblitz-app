@@ -204,3 +204,68 @@ check polygonal(8,12)
 - {12 × 11/2} = 66
 - 8 − 2 = 6 ; 66 × 6 = 396
 - 396 + 12 = 408
+
+# telescoping_infinite_sums
+> Some long sums fold up into almost nothing. Look for the pattern before you add.
+## Telescoping
+= $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
+when Every top is 1, and the bottoms link up like 1 × 2, 2 × 3, 3 × 4
+? {1/2} + {1/6} + {1/12} + {1/20} ==> {4/5}
+1. Split each bottom into two numbers, so that each one starts where the last one stopped.
+- 1 × 2, 2 × 3, 3 × 4, 4 × 5
+2. Count the fractions for the top. Multiply the first and the last number for the bottom.
+- {4/1 × 5} = {4/5}
++ The numbers go up by 2 : {1/3} + {1/15} + {1/35} ==> {3/7}
+- 1 × 3, 3 × 5, 5 × 7
+- {3/1 × 7} = {3/7}
++ It starts later : {1/12} + {1/20} + {1/30} ==> {1/6}
+- 3 × 4, 4 × 5, 5 × 6
+- {3/3 × 6} = {1/6}
++ With dots: find the last pair : $\frac{1}{2} + \frac{1}{6} + \frac{1}{12} + \dots + \frac{1}{90}$ ==> {9/10}
+check total(range(1,9).map(n=>1/(n*(n+1))))
+- 1 × 2, 2 × 3, 3 × 4, up to 9 × 10
+- 9 fractions, so {9/1 × 10} = {9/10}
+why {1/2 × 3} = {1/2} − {1/3} and {1/3 × 4} = {1/3} − {1/4}. When you add them, the middle fractions cancel.
+## Infinite
+= $a + ar + ar^2 + \dots = \frac{a}{1 - r}$
+@ $a$ = the first number, $r$ = what you multiply by each time
+when It never ends, and $r$ is between −1 and 1
+? $8 + 4 + 2 + \dots$ ==> 16
+check 8/(1-1/2)
+1. Divide the second number by the first to find $r$.
+- $r$ = 4 ÷ 8 = {1/2}
+2. Subtract $r$ from 1.
+- 1 − {1/2} = {1/2}
+3. Divide the first number by that.
+- 8 ÷ {1/2} = 8 × 2 = 16
++ $r$ is not 1 over something : $9 + 6 + 4 + \dots$ ==> 27
+check 9/(1-2/3)
+- $r$ = 6 ÷ 9 = {2/3}
+- 1 − {2/3} = {1/3}
+- 9 ÷ {1/3} = 9 × 3 = 27
++ The signs change, so $r$ is negative : $18 - 6 + 2 - \dots$ ==> {27/2}
+check 18/(1+1/3)
+- $r$ = −6 ÷ 18 = −{1/3}
+- 1 + {1/3} = {4/3}
+- 18 ÷ {4/3} = 18 × {3/4} = {27/2}
+## Plus & minus
+when The signs go +, −, +, − and the numbers go up evenly
+? $1 - 2 + 3 - 4 + \dots + 25$ ==> 13
+check total(range(1,25).map(n=>n%2?n:-n))
+1. Pair the numbers from the left. Each pair gives the same.
+- 1 − 2 = −1 ; 3 − 4 = −1
+2. Count the numbers, then the pairs. With an odd count, the last number is left alone.
+- 25 numbers: 12 pairs, and 25 is left
+3. Multiply, and add the number that is left.
+- 12 × (−1) = −12 ; −12 + 25 = 13
++ Nothing is left alone : $2 - 4 + 6 - 8 + \dots - 40$ ==> −20
+check total(range(1,20).map(n=>n%2?2*n:-2*n))
+- 2 − 4 = −2 ; 6 − 8 = −2
+- 20 numbers: 10 pairs
+- 10 × (−2) = −20
++ Bigger steps : $5 - 8 + 11 - 14 + \dots + 29$ ==> 17
+check 5-8+11-14+17-20+23-26+29
+- 5 − 8 = −3 ; 11 − 14 = −3
+- 9 numbers: 4 pairs, and 29 is left
+- 4 × (−3) = −12 ; −12 + 29 = 17
+tip To count the numbers, subtract the first from the last, divide by the step, and add 1. For 5 to 29 by 3s: 24 ÷ 3 = 8, so 9 numbers.

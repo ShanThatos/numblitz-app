@@ -142,7 +142,12 @@ export const fromNotation = (source: string, prose = false) => {
   // A comma or a point after a number belongs to the sentence.
   const tokens = [
     ...source.matchAll(/((?:\{[^}]*\}|\S)+?)([,.:;?!]*)(?:\s+|$)/g),
-  ].map(([, text, end]) => ({ text, end }));
+  ].map(([, text, end]) =>
+    // 7! is a factorial, unless a sentence ends there.
+    !prose && end.startsWith("!") && /[\d)]$/.test(text)
+      ? { text: `${text}!`, end: end.slice(1) }
+      : { text, end },
+  );
   const parts: string[] = [];
   let formula: string[] = [];
   let end = "";

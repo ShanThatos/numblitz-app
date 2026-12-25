@@ -285,8 +285,10 @@ const evaluate = (nodes) => {
   const factor = () => {
     let value = single();
     while (isChar("%", "!")) {
-      if (isChar("!")) throw new CannotTell();
-      value /= 100;
+      if (isChar("%")) value /= 100;
+      else if (Number.isInteger(value) && value >= 0 && value <= 100) {
+        value = HELPERS.factorial(value);
+      } else throw new CannotTell();
       at++;
     }
     return value;
@@ -372,6 +374,7 @@ const checkLine = (line) => {
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const HELPERS = {
   gcd,
+  factorial: (n) => (n < 2 ? 1 : n * HELPERS.factorial(n - 1)),
   lcm: (a, b) => (a * b) / gcd(a, b),
   range: (from, to, step = 1) =>
     Array.from(
