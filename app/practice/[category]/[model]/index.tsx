@@ -1,6 +1,7 @@
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
+import { TrickPlaceholder } from "~/components/screens/trick/TrickPlaceholder";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
 import { loadPageData } from "~/lib/site/pageData";
@@ -31,7 +32,9 @@ export default function TrickRoute() {
   if (!trick) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()} />
+        <Loading failed={isError} onRetry={() => void refetch()}>
+          <TrickPlaceholder name={model} />
+        </Loading>
       </View>
     );
   }

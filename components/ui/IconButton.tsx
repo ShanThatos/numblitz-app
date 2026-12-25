@@ -24,7 +24,7 @@ export function IconButton({
       role="button"
       aria-label={label}
       className={cn(
-        "h-11 w-11 items-center justify-center rounded-xl active:opacity-60",
+        "h-11 w-11 items-center justify-center rounded-xl active:scale-90 active:opacity-60 web:transition web:duration-150",
         className,
       )}
       {...props}

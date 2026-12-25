@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { TrickSummary } from "~/api/tricks";
+import { prefetchTrick, TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { Text } from "~/components/ui/Text";
 import { fromNotation, mathWidth } from "~/lib/math";
@@ -29,8 +29,14 @@ export const TrickTile = memo(function TrickTile({
     <Link href={trickPath(trick)} asChild>
       <Pressable
         aria-label={`${trick.title}${done ? ", done" : ""}`}
+        onPressIn={() => {
+          prefetchTrick(trick.name);
+        }}
+        onHoverIn={() => {
+          prefetchTrick(trick.name);
+        }}
         className={cn(
-          "grow justify-between gap-1 rounded-[14px] border-[1.5px] active:opacity-70 web:transition-opacity web:hover:opacity-80",
+          "grow justify-between gap-1 rounded-[14px] border-[1.5px] active:scale-[0.98] active:opacity-70 web:transition web:duration-150 web:hover:opacity-80",
           large ? "min-h-[118px] px-4 py-3.5" : "min-h-[74px] px-2.5 py-2",
           done ? "border-coral bg-coral" : "border-line bg-card",
         )}

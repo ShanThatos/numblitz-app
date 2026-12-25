@@ -11,7 +11,7 @@ export const CompetitionsLink = ({ className }: { className?: string }) => {
     <Link href="/tournament" asChild>
       <Pressable
         className={cn(
-          "h-12 flex-row items-center gap-2.5 rounded-2xl border border-line bg-card px-3.5 active:opacity-70",
+          "h-12 flex-row items-center gap-2.5 rounded-2xl border border-line bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
           className,
         )}
       >

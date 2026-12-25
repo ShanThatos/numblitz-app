@@ -23,7 +23,7 @@ const Choice = ({
     role="radio"
     aria-checked={selected}
     className={cn(
-      "flex-row items-center gap-4 rounded-[18px] border-4 border-[#fff] bg-[#fff] px-2.5 active:opacity-70",
+      "flex-row items-center gap-4 rounded-[18px] border-4 border-[#fff] bg-[#fff] px-2.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
       selected && "border-ink",
     )}
     style={{ minHeight: height }}

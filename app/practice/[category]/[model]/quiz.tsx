@@ -4,6 +4,7 @@ import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import NotFoundScreen from "~/app/+not-found";
+import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
 import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
 import QuizResults from "~/components/screens/results/QuizResults";
 import { Loading } from "~/components/ui/Loading";
@@ -105,7 +106,9 @@ export default function QuizRoute() {
             if (trick) loadAgain();
             else void refetch();
           }}
-        />
+        >
+          <QuizPlaceholder onLeave={goBack} />
+        </Loading>
       </View>
     );
   }

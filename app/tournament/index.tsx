@@ -11,6 +11,7 @@ import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
+import { SplitPagePlaceholder } from "~/components/ui/Placeholders";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
@@ -222,7 +223,9 @@ export default function TournamentScreen() {
   if (!data || loading) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()} />
+        <Loading failed={isError} onRetry={() => void refetch()}>
+          <SplitPagePlaceholder />
+        </Loading>
       </View>
     );
   }

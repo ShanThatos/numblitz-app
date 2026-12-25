@@ -1,4 +1,5 @@
 import { HomeText, TrickText } from "~/components/site/PageText";
+import { SHAPE } from "~/components/ui/Logo";
 import { homeData, PageData, trickData } from "~/lib/site/pageData";
 import { pageHead, siteUrl, trickNameIn } from "~/lib/site/pageHead";
 import {
@@ -67,6 +68,7 @@ export default function Root({
 
         {/* Before the words of the page, so that they never flash. */}
         <style dangerouslySetInnerHTML={{ __html: pageTextStyle }} />
+        <style dangerouslySetInnerHTML={{ __html: startingStyle }} />
         <script dangerouslySetInnerHTML={{ __html: runsApp }} />
 
         {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
@@ -79,6 +81,12 @@ export default function Root({
       </head>
       <body {...bodyAttributes}>
         {children}
+        {/* Until the app has started, which takes seconds on a slow phone. */}
+        <div id="starting" aria-hidden>
+          <svg width="56" height="56" viewBox="0 0 44 44">
+            <path d={SHAPE} fill="#E49D8E" />
+          </svg>
+        </div>
         {(!!trick || home) && (
           <>
             <div id="page-text">
@@ -133,4 +141,14 @@ const pageTextStyle = `
 html:not(.runs-app), html:not(.runs-app) body { height: auto; overflow: auto; }
 html:not(.runs-app) #root { display: none; }
 #page-text { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
+`;
+
+// Fades in late, so that a quick start shows nothing. app/_layout.tsx removes it.
+const startingStyle = `
+#starting { display: none; }
+.runs-app #starting { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: starting 300ms 400ms ease-out backwards; }
+#starting svg { animation: beat 900ms 700ms ease-in-out infinite alternate; }
+@keyframes starting { from { opacity: 0; } }
+@keyframes beat { to { transform: scale(0.88); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { #starting svg { animation: none; } }
 `;

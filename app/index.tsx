@@ -8,6 +8,8 @@ import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
+import { Appear } from "~/components/ui/motion";
+import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
@@ -82,7 +84,7 @@ const SearchLink = ({ className }: { className?: string }) => {
     <Link href="/search" asChild>
       <Pressable
         className={cn(
-          "h-[54px] flex-row items-center gap-2.5 rounded-2xl border-2 border-fg bg-card px-3.5 active:opacity-70",
+          "h-[54px] flex-row items-center gap-2.5 rounded-2xl border-2 border-fg bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
           className,
         )}
       >
@@ -196,16 +198,22 @@ export default function HomeScreen() {
                 >
                   {selected.title}
                 </Text>
-                <TrickTiles
-                  large
-                  tricks={selected.tricks}
-                  isDone={isDone}
-                  columns={width >= 1150 ? 3 : 2}
-                />
+                <Appear key={selected.name}>
+                  <TrickTiles
+                    large
+                    tricks={selected.tricks}
+                    isDone={isDone}
+                    columns={width >= 1150 ? 3 : 2}
+                  />
+                </Appear>
               </ScrollView>
             </View>
           ) : (
-            <Loading failed={failed} onRetry={() => void refresh()} />
+            <Loading failed={failed} onRetry={() => void refresh()}>
+              <View className="max-w-[320px]">
+                <CardsPlaceholder count={8} />
+              </View>
+            </Loading>
           )}
         </View>
       </View>
@@ -258,13 +266,11 @@ export default function HomeScreen() {
                     setOpened(isOpen ? null : family.name);
                   }}
                 >
-                  {isOpen && (
-                    <TrickTiles
-                      tricks={family.tricks}
-                      isDone={isDone}
-                      columns={width >= 560 ? 3 : 2}
-                    />
-                  )}
+                  <TrickTiles
+                    tricks={family.tricks}
+                    isDone={isDone}
+                    columns={width >= 560 ? 3 : 2}
+                  />
                 </Family>
               );
             })}
@@ -272,7 +278,9 @@ export default function HomeScreen() {
             <HomeLinks className="mt-4 self-center" />
           </View>
         ) : (
-          <Loading failed={failed} onRetry={() => void refresh()} />
+          <Loading failed={failed} onRetry={() => void refresh()}>
+            <CardsPlaceholder count={8} />
+          </Loading>
         )}
       </View>
     </ScrollView>
