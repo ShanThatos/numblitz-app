@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { supabase } from "~/lib/clients";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
-import { Prepare, SignInButton } from "./SignInButton";
+import { SignInButton } from "./SignInButton";
 
-export default function GoogleSignInButton({ prepare }: { prepare?: Prepare }) {
+export default function GoogleSignInButton() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -17,7 +17,6 @@ export default function GoogleSignInButton({ prepare }: { prepare?: Prepare }) {
 
   const onPress = () => {
     void (async () => {
-      if (prepare && !(await prepare())) return;
       setLoading(true);
       try {
         if (Platform.OS === "web") {

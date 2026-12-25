@@ -49,7 +49,7 @@ const Membership = () => (
       <View className="flex-1">
         <Text className="text-[17px] font-semibold">Membership</Text>
         <Text className="text-[15px] leading-[21px] text-soft">
-          Every tournament, plus practice on what they miss
+          Every competition, plus practice on what they miss
         </Text>
       </View>
       <Text className="text-2xl font-bold">
@@ -167,7 +167,7 @@ export default function TournamentScreen() {
       aria-level={1}
       className="text-[33px] leading-[38px] tracking-tight text-ink font-bold"
     >
-      Weekend tournament
+      Virtual number sense competition
     </Text>
   );
 
@@ -181,7 +181,7 @@ export default function TournamentScreen() {
           </View>
         }
       >
-        <Text className="text-lg">No tournament is planned right now.</Text>
+        <Text className="text-lg">No competition is planned right now.</Text>
       </SplitPage>
     );
   }
@@ -198,12 +198,12 @@ export default function TournamentScreen() {
           <Text className="text-[17px] leading-6 text-ink">
             {isOver
               ? `${dates(shown.opens_at, shown.closes_at)}. This one has closed.`
-              : `${dates(shown.opens_at, shown.closes_at)}, from ${dayAndHour(shown.opens_at)} to ${dayAndHour(shown.closes_at)}. Start any time. It takes ${shown.minutes.toString()} minutes.`}
+              : `${dates(shown.opens_at, shown.closes_at)}, from ${dayAndHour(shown.opens_at)} to ${dayAndHour(shown.closes_at)}. Take it at home on a phone, tablet or computer, any time in those hours. It takes ${shown.minutes.toString()} minutes.`}
           </Text>
         </View>
       }
       footer={
-        !student?.agreed && data.open ? (
+        !student && data.open ? (
           <View className="gap-1">
             <Button
               look={look}
@@ -211,14 +211,14 @@ export default function TournamentScreen() {
                 router.push("/tournament/join");
               }}
             >
-              {student ? "Finish signing up" : "Sign up"}
+              Sign up
             </Button>
             {!session && (
               <Pressable
                 role="link"
                 className="h-11 items-center justify-center active:opacity-60"
                 onPress={() => {
-                  router.push("/profile");
+                  router.push("/tournament/sign-in");
                 }}
               >
                 <Text className={cn("font-semibold", wide && "text-ink")}>
@@ -231,7 +231,7 @@ export default function TournamentScreen() {
       }
     >
       <View className="gap-7">
-        {student?.agreed &&
+        {student &&
           (own ? (
             <Test
               tournament={own}

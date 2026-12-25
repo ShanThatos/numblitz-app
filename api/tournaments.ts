@@ -6,14 +6,10 @@ import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
-/** Each account has one student. */
+/** Each account has one student, signed up by a parent. */
 export interface TournamentStudent {
   name: string;
   grade: number;
-  /** The parent's. */
-  email: string;
-  /** Whether the parent said yes. */
-  agreed: boolean;
 }
 
 export interface Tournament {
@@ -80,6 +76,11 @@ export interface Ranking {
 /** The server said no, such as when a tournament has closed. */
 export class TournamentRefusal extends Error {}
 
+export const messageFor = (error: unknown) =>
+  error instanceof TournamentRefusal
+    ? `${error.message}.`
+    : "That didn’t work. Check your internet connection and try again.";
+
 /** Every request can be sent twice without harm, so all of them are tried again. */
 const ask = async <T>(path: string, body?: unknown): Promise<T> => {
   const { data } = await supabase.auth.getSession();
@@ -100,25 +101,37 @@ const ask = async <T>(path: string, body?: unknown): Promise<T> => {
   return answer;
 };
 
-export type SignUp = Pick<TournamentStudent, "name" | "grade" | "email">;
+/** The email is the parent's. */
+export type SignUp = TournamentStudent & { email: string };
 
-/** The parent then gets an email that asks for permission. */
-export const signUpStudent = (student: SignUp) => ask("/student", student);
+/** Emails a code that signs the student up, or that signs in if there is no student. */
+export const sendCode = (to: SignUp | { email: string }) =>
+  ask<{ id: string }>("/code", to);
 
-export const askParentAgain = () => ask("/ask", {});
+/** Signs in, and gives the name of the account's student. */
+export const enterCode = async (id: string, code: string) => {
+  const { token, student } = await ask<{
+    /** Null if the browser was signed in already. */
+    token: string | null;
+    student: string | null;
+  }>("/enter", { id, code });
+  if (token) {
+    const { error } = await supabase.auth.verifyOtp({
+      token_hash: token,
+      type: "email",
+    });
+    if (error) throw error;
+  }
+  return student;
+};
 
 /** These two are for the parent, whose email has the token. */
-export const givePermission = (token: string) => ask("/permission", { token });
-
 export const forgetStudent = (token: string) => ask("/forget", { token });
 
 export const usePermission = (token: string) =>
   useQuery({
     queryKey: ["permission", token],
-    queryFn: () =>
-      ask<Pick<TournamentStudent, "name" | "grade" | "agreed">>(
-        `/permission?token=${token}`,
-      ),
+    queryFn: () => ask<TournamentStudent>(`/permission?token=${token}`),
     retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 
@@ -144,9 +157,6 @@ export const useTournaments = () => {
   return useQueryFocusRefetch({
     queryKey: ["tournaments", user?.id],
     queryFn: () => ask<TournamentList>(""),
-    // The parent may say yes on another device.
-    refetchInterval: ({ state }) =>
-      state.data?.student?.agreed === false ? 10_000 : false,
   });
 };
 
