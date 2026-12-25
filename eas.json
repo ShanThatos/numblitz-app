@@ -12,6 +12,7 @@
       }
     },
     "production": {
+      "channel": "production",
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_SUPABASE_API_URL": "https://uhfwvrttwkpkezltxzpv.supabase.co",

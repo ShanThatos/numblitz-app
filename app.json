@@ -7,6 +7,12 @@
     "icon": "./assets/images/icon.png",
     "scheme": "numblitz",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2cf7091b-2b81-4049-8b16-92d24861a669"
+    },
     "ios": {
       "bundleIdentifier": "com.shanthatos.numblitz",
       "supportsTablet": true,

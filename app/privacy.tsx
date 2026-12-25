@@ -178,6 +178,7 @@ export default function PrivacyScreen() {
             [
               "Cloudflare and Expo",
               "Deliver the website. They receive internet addresses and the pages asked for.",
+              "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
             ],
             [
               "Google or Apple",

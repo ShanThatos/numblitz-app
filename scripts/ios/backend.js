@@ -3,7 +3,10 @@
 // Public reads (tricks, problems) pass through to production, so the app is
 // tested with what customers get. Everything about an account is made up here:
 // nothing in this file can write to production or read anyone's data.
+const crypto = require("node:crypto");
+const fs = require("node:fs");
 const http = require("node:http");
+const path = require("node:path");
 
 const env = require("../../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
@@ -46,6 +49,14 @@ const state = {
   delay: 0,
   // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
+  // What Expo would answer when the app asks for a new version of its code:
+  // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
+  update: null,
+  // Files of the update that the app has fetched.
+  updateFiles: new Set(),
+  // The versions of the code that the app says it runs and was built with.
+  runningUpdate: null,
+  builtInUpdate: null,
   // Requests the app made that this file does not know.
   unknown: [],
 };
@@ -123,9 +134,98 @@ const accountRows = (table, params) => {
   return null;
 };
 
+// Made by `expo export` in .github/workflows/ios.yml.
+const UPDATE_DIR = path.join(__dirname, "../../build/update");
+
+// The same answer as Expo's update service gives. With `code`, the update has
+// that instead of the app's real code.
+const makeUpdate = (code) => {
+  const { bundle, assets } = JSON.parse(
+    fs.readFileSync(path.join(UPDATE_DIR, "metadata.json"), "utf8"),
+  ).fileMetadata.ios;
+  const id = crypto.randomUUID();
+  const contents = new Map();
+  const describe = (content, contentType, ext) => {
+    const key = crypto.createHash("md5").update(content).digest("hex");
+    contents.set(key, content);
+    return {
+      key,
+      hash: crypto.createHash("sha256").update(content).digest("base64url"),
+      contentType,
+      ...(ext ? { fileExtension: `.${ext}` } : {}),
+      url: `${URL_BASE}/updates/${id}/${key}`,
+    };
+  };
+  const read = (file) => fs.readFileSync(path.join(UPDATE_DIR, file));
+  return {
+    id,
+    contents,
+    manifest: {
+      id,
+      createdAt: new Date().toISOString(),
+      launchAsset: describe(
+        code ? Buffer.from(code) : read(bundle),
+        "application/javascript",
+      ),
+      assets: assets.map((asset) =>
+        describe(read(asset.path), "application/octet-stream", asset.ext),
+      ),
+      metadata: {},
+      extra: { expoClient: require("../../app.json").expo },
+    },
+  };
+};
+
+const BACK_TO_BUILT_IN = "back to built in";
+
+const answerUpdate = (headers) => {
+  state.runningUpdate = headers["expo-current-update-id"]?.toLowerCase();
+  state.builtInUpdate = headers["expo-embedded-update-id"]?.toLowerCase();
+  const common = { "expo-protocol-version": "1", "expo-sfv-version": "0" };
+  if (!state.update) return { status: 204, headers: common };
+  if (state.update === BACK_TO_BUILT_IN) {
+    const directive = {
+      type: "rollBackToEmbedded",
+      parameters: { commitTime: new Date().toISOString() },
+    };
+    return {
+      headers: { ...common, "content-type": "multipart/mixed; boundary=part" },
+      text: [
+        "--part",
+        'content-disposition: form-data; name="directive"',
+        "content-type: application/json",
+        "",
+        JSON.stringify(directive),
+        "--part--",
+        "",
+      ].join("\r\n"),
+    };
+  }
+  return {
+    headers: { ...common, "content-type": "application/expo+json" },
+    text: JSON.stringify({
+      ...state.update.manifest,
+      runtimeVersion: headers["expo-runtime-version"],
+    }),
+  };
+};
+
 const handle = async (request, body) => {
   const { method } = request;
   const { pathname, searchParams, search } = new URL(request.url, URL_BASE);
+
+  if (pathname === "/updates") return answerUpdate(request.headers);
+  if (pathname.startsWith("/updates/")) {
+    const [, , id, key] = pathname.split("/");
+    const content = state.update?.id === id && state.update.contents.get(key);
+    if (!content) return { status: 404, json: {} };
+    state.updateFiles.add(key);
+    return {
+      headers: { "content-type": "application/octet-stream" },
+      text: content,
+    };
+  }
+
   const signedIn = request.headers.authorization === `Bearer ${TOKEN}`;
 
   if (pathname === "/rest/v1/rpc/get_numblitz_server") {
@@ -274,4 +374,12 @@ const start = () =>
     server.listen(PORT, () => resolve(server));
   });
 
-module.exports = { start, state, getProblems, realJson, URL_BASE };
+module.exports = {
+  start,
+  state,
+  getProblems,
+  realJson,
+  makeUpdate,
+  BACK_TO_BUILT_IN,
+  URL_BASE,
+};
