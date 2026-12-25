@@ -10,6 +10,9 @@ export const dayAndHour = (iso: string) => {
   return time.toFormat(time.minute ? "cccc h:mm a" : "cccc h a");
 };
 
+/** "March 31", in the time zone of the device. */
+export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");
+
 /** "February 20 to 21" */
 export const dates = (opens: string, closes: string) => {
   const [first, last] = [DateTime.fromISO(opens), DateTime.fromISO(closes)];

@@ -124,6 +124,9 @@ export const enterCode = async (id: string, code: string) => {
   return student;
 };
 
+/** Gives the account's student the membership for free, until a date. */
+export const redeemAccessCode = (code: string) => ask("/access", { code });
+
 /** These two are for the parent, whose email has the token. */
 export const forgetStudent = (token: string) => ask("/forget", { token });
 
@@ -145,6 +148,8 @@ export const finishTest = (entry: string, answers: string[]) =>
 
 interface TournamentList {
   member: boolean;
+  /** When free access ends. Null without free access. */
+  free_until: string | null;
   /** Whether students can sign up. */
   open: boolean;
   student: TournamentStudent | null;
