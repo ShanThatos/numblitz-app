@@ -96,6 +96,12 @@ export const withPlaces = <T extends { score: number; missed: number }>(
   return sorted.map((entry, i) => ({ ...entry, place: places[i] }));
 };
 
+/** The lowest and highest right answer. The server does the same (estimate.ts). */
+export const estimateRange = (exact: number) => [
+  Math.ceil(exact * 0.95 - 1e-9),
+  Math.floor(exact * 1.05 + 1e-9),
+];
+
 /** Questions without a trick of their own. */
 const NO_TRICK = ["estimate", "warmup"];
 

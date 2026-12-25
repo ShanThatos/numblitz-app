@@ -1,0 +1,159 @@
+import { PrintedTest } from "~/api/prints";
+import { Pdf } from "~/lib/print/pdf";
+import {
+  blankLabels,
+  keyAnswer,
+  printKey,
+  printTest,
+  testCode,
+  withEquals,
+} from "~/lib/print/test";
+import { typeset } from "~/lib/print/typeset";
+
+jest.mock("~/lib/clients", () => ({ supabase: {} }));
+
+type Question = PrintedTest["questions"][number];
+
+const question = (changes: Partial<Question> = {}): Question => ({
+  name: "made_up",
+  question: "$25 \\times 36$",
+  choices: null,
+  answer: "$900$",
+  format: "number",
+  units: "",
+  rtl: false,
+  any_form: false,
+  ...changes,
+});
+
+const KINDS: (Question | undefined)[] = [
+  question(),
+  question({ question: "$312 \\times 48$", exact: 14976 }),
+  question({
+    question: "Which is larger, $\\frac{1}{4}$ or $\\frac{2}{3}$?",
+    choices: ["$\\frac{1}{4}$", "$\\frac{2}{3}$"],
+    answer: "B",
+    format: "multiplechoice",
+  }),
+  question({
+    question:
+      "A right triangle has legs of $12$ cm and $16$ cm. How long is its hypotenuse?",
+    answer: "$20$",
+    units: "cm",
+  }),
+  question({
+    question: "If $6x^2 = 24$, what is $\\sqrt{x + 2}$?",
+    answer: "$\\frac{1}{2}$",
+    format: "fraction",
+    any_form: true,
+  }),
+];
+
+const test80: PrintedTest = {
+  id: "7f3a0b1c-0000-4000-8000-000000000001",
+  level: "middle",
+  created_at: "2026-12-25T14:00:00Z",
+  // Most questions of a real test are one formula.
+  questions: Array.from({ length: 80 }, (_, i) => KINDS[i % 10] ?? question()),
+};
+
+test.each([
+  [{ format: "fraction", units: "" }, ["(fraction)"]],
+  // The question can take any form in the app, but paper asks for one.
+  [
+    { format: "mixed", units: "miles", any_form: true },
+    ["miles", "(mixed number)"],
+  ],
+  [{ format: "mixed", units: "(mixed number)" }, ["(mixed number)"]],
+  [{ format: "number", units: "(base 3)" }, ["(base 3)"]],
+  [{ format: "multiplechoice" }, ["(letter)"]],
+  [{ exact: 3.7 }, ["(estimate)"]],
+  [{ format: "number", units: "" }, []],
+] as [Partial<Question>, string[]][])(
+  "names the form at the blank of %j",
+  (changes, below) => {
+    expect(blankLabels(question(changes)).below).toEqual(below);
+  },
+);
+
+test("puts signs beside the blank", () => {
+  expect(blankLabels(question({ units: "%" }))).toEqual({
+    before: "",
+    after: "%",
+    below: [],
+  });
+  expect(blankLabels(question({ format: "money" })).before).toBe("$");
+});
+
+test.each([
+  ["$25 \\times 36$", "$25 \\times 36 =$"],
+  ["$.\\overline{81}$", "$.\\overline{81} =$"],
+  ["$x + 2 = 5$", "$x + 2 = 5$"],
+  ["What is $2 + 2$?", "What is $2 + 2$?"],
+])("ends %s as %s", (source, expected) => {
+  expect(withEquals(source)).toBe(expected);
+});
+
+test("gives the range of an estimate, and the $ of money", () => {
+  expect(keyAnswer(question({ exact: 1000 }))).toBe("950 to 1050");
+  expect(keyAnswer(question({ answer: "$8.00$", format: "money" }))).toBe(
+    "\\$$8.00$",
+  );
+  expect(keyAnswer(question())).toBe("$900$");
+});
+
+test("breaks lines, but not between a number and its unit", () => {
+  const text = "The legs are $12$ cm and $16$ cm long.";
+  const widths = Array.from({ length: 30 }, (_, i) => 60 + 5 * i);
+  for (const width of widths) {
+    const block = typeset(text, { width, size: 10 });
+    expect(block.width).toBeLessThanOrEqual(width);
+    for (const { boxes } of block.lines) {
+      const first = boxes[0].box.shapes.map(({ char }) => char).join("");
+      expect(first).not.toBe("cm");
+    }
+  }
+});
+
+test("refuses what it can't draw, rather than leave it out", () => {
+  const style = { width: 200, size: 10 };
+  expect(() => typeset("5 €", style)).toThrow(/can't print/);
+  expect(() => typeset("$\\begin{matrix}1\\end{matrix}$", style)).toThrow(
+    /can't print/,
+  );
+});
+
+test("fits a test on one sheet and its key on one page", () => {
+  expect(printTest(test80)).toContain("/Count 2 ");
+  expect(printKey(test80)).toContain("/Count 1 ");
+  expect(testCode(test80)).toBe("7F3A0");
+  // Smaller print makes room for more long questions.
+  const long = Array.from({ length: 80 }, (_, i) =>
+    question(i < 25 ? KINDS[3] : {}),
+  );
+  expect(printTest({ ...test80, questions: long })).toContain("/Count 2 ");
+});
+
+test("says exactly where each part of the file is", () => {
+  for (const file of [printTest(test80), printKey(test80)]) {
+    // One byte for each character, or the numbers would be wrong.
+    // eslint-disable-next-line no-control-regex
+    expect(file).toMatch(/^[\x00-\x7f]*$/);
+    const start = Number(/startxref\n(\d+)/.exec(file)?.[1]);
+    expect(file.slice(start, start + 4)).toBe("xref");
+    [...file.matchAll(/^(\d{10}) 00000 n $/gm)].forEach(([, at], i) => {
+      const object = `${(i + 1).toString()} 0 obj\n`;
+      expect(file.slice(Number(at), Number(at) + object.length)).toBe(object);
+    });
+    for (const [, length, text] of file.matchAll(
+      /<< \/Length (\d+) >>\nstream\n([^]*?)\nendstream/g,
+    ))
+      expect(text).toHaveLength(Number(length));
+  }
+});
+
+test("is an empty but whole file without pages' contents", () => {
+  const pdf = new Pdf("Nothing");
+  pdf.addPage();
+  expect(pdf.toString()).toContain("/Count 1 ");
+});

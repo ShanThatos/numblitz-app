@@ -5,7 +5,12 @@ import { MarkNumber, written } from "~/components/screens/results/Review";
 import { WorkedSteps } from "~/components/screens/results/WorkedSteps";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
-import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
+import {
+  estimateRange,
+  Miss,
+  missedTrickNames,
+  missesOf,
+} from "~/lib/tournament";
 import { trickPath } from "~/lib/trickPage";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
@@ -14,7 +19,7 @@ import { Pressable, View } from "react-native";
 /** The trick in one line, or what an estimate can be. */
 const helpFor = ({ exact }: Miss, trick?: MissedTrick) => {
   if (exact !== undefined) {
-    const [low, high] = [Math.ceil(exact * 0.95), Math.floor(exact * 1.05)];
+    const [low, high] = estimateRange(exact);
     return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
   }
   const { idea, sections } = trick?.lesson ?? { idea: "", sections: [] };
