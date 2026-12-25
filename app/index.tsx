@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { isDone as isTrickDone, useBestScores } from "~/api/scores";
 import { TrickSummary, useTrickFamilies, useTricks } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
+import { CompetitionsLink } from "~/components/screens/home/CompetitionsLink";
 import { Family, FamilyWithTricks } from "~/components/screens/home/Family";
 import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { IconButton } from "~/components/ui/IconButton";
@@ -171,6 +172,7 @@ export default function HomeScreen() {
                 contentContainerClassName="gap-2 pb-8"
                 showsVerticalScrollIndicator={false}
               >
+                <CompetitionsLink className="mb-1" />
                 {families.map((family) => (
                   <Family
                     key={family.name}
@@ -240,7 +242,8 @@ export default function HomeScreen() {
             {status}
           </View>
         </View>
-        <SearchLink className="mb-3.5 mt-2" />
+        <SearchLink className="mb-2 mt-2" />
+        <CompetitionsLink className="mb-3.5" />
         {families ? (
           <View className="gap-2">
             {families.map((family) => {

@@ -59,12 +59,6 @@ export const hours = (
 export const competitionDay = (opens: string) =>
   DateTime.fromISO(opens, { zone: TEXAS }).toFormat("cccc, LLLL d");
 
-/** "A, B and C" */
-export const list = (items: string[]) =>
-  [items.slice(0, -1).join(", "), ...items.slice(-1)]
-    .filter(Boolean)
-    .join(" and ");
-
 /** "March 31", in the time zone of the device. */
 export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");
 
