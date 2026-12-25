@@ -246,6 +246,7 @@ const main = async () => {
       phone.isTablet() || title.y > 50,
       "the page title is behind the camera and clock",
     );
+    await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
@@ -270,12 +271,15 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
+    await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
     await phone.tapWhenStill("Fractions, Decimals & Percents");
     await phone.find("Quiz, 5:00");
     await sleep(1000);
     phone.shot("trick page with a chart");
     await phone.tap("Back");
+    await phone.waitGone("Quiz, 5:00");
+    await phone.scroll(-0.6);
     await phone.find(HOME);
   });
 
