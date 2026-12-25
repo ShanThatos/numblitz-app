@@ -86,6 +86,39 @@ const Card = ({
   </View>
 );
 
+/** A step in words, with what it does to one problem. */
+export const StepRow = ({
+  number,
+  step,
+  problem,
+  wide,
+}: {
+  number: number;
+  step: LessonStep;
+  problem: string;
+  /** Puts the words and the work side by side. */
+  wide?: boolean;
+}) => (
+  <View className="flex-row gap-3">
+    <Number number={number} />
+    <View className={cn("flex-1 gap-2.5", wide && "flex-row gap-5")}>
+      <View className={cn("pt-[3px]", wide && "flex-1")}>
+        <MathText size={17}>{step.do ?? ""}</MathText>
+      </View>
+      {!!step.math.length && (
+        <View
+          className={cn(
+            "flex-row border-l-[3px] border-coral pl-3",
+            wide && "flex-1",
+          )}
+        >
+          <Work step={step} problem={problem} />
+        </View>
+      )}
+    </View>
+  </View>
+);
+
 /** Each step in words, beside what it does to one problem. */
 export function StepsCard({ worked }: { worked: WorkedProblem }) {
   const { problem, given, steps, answer } = worked;
@@ -111,24 +144,13 @@ export function StepsCard({ worked }: { worked: WorkedProblem }) {
       }
     >
       {steps.map((step, i) => (
-        <View key={i} className="flex-row gap-3">
-          <Number number={i + 1} />
-          <View className={cn("flex-1 gap-2.5", wide && "flex-row gap-5")}>
-            <View className={cn("pt-[3px]", wide && "flex-1")}>
-              <MathText size={17}>{step.do ?? ""}</MathText>
-            </View>
-            {!!step.math.length && (
-              <View
-                className={cn(
-                  "flex-row border-l-[3px] border-coral pl-3",
-                  wide && "flex-1",
-                )}
-              >
-                <Work step={step} problem={problem} />
-              </View>
-            )}
-          </View>
-        </View>
+        <StepRow
+          key={i}
+          number={i + 1}
+          step={step}
+          problem={problem}
+          wide={wide}
+        />
       ))}
     </Card>
   );

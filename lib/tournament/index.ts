@@ -100,7 +100,13 @@ export const withPlaces = <T extends { score: number; missed: number }>(
 const NO_TRICK = ["estimate", "warmup"];
 
 /** The questions that cost points, in the order of the test. */
-export const missesOf = ({ marks, questions, answers, tricks }: TestReview) =>
+export const missesOf = ({
+  marks,
+  questions,
+  answers,
+  tricks,
+  steps,
+}: TestReview) =>
   marks.flatMap((mark, i) => {
     if (mark !== "wrong" && mark !== "skipped") return [];
     const { choices, exact, ...question } = questions[i];
@@ -115,6 +121,7 @@ export const missesOf = ({ marks, questions, answers, tricks }: TestReview) =>
         problem,
         exact,
         answer: answers[i] ?? "",
+        steps: steps?.[i] ?? undefined,
         trick: NO_TRICK.includes(tricks[i]) ? undefined : tricks[i],
       },
     ];
