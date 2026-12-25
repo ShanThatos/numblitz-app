@@ -47,7 +47,7 @@ const Key = ({
       role="button"
       aria-label={label}
       className={cn(
-        "flex-1 items-center justify-center rounded-[15px] bg-[#fff] active:opacity-60 web:touch-manipulation web:select-none",
+        "flex-1 items-center justify-center rounded-[15px] bg-[#fff] active:scale-95 active:opacity-60 web:touch-manipulation web:select-none web:transition web:duration-75",
         className,
       )}
       style={{ height }}

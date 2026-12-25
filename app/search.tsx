@@ -55,7 +55,7 @@ const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
         <Pressable
           key={text}
           role="button"
-          className="h-[46px] justify-center rounded-[14px] border-[1.5px] border-line bg-card px-3.5 active:opacity-70"
+          className="h-[46px] justify-center rounded-[14px] border-[1.5px] border-line bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150"
           onPress={() => {
             onPick(text);
           }}

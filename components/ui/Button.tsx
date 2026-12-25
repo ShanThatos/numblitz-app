@@ -32,7 +32,7 @@ export function Button({
       role="button"
       disabled={disabled ?? loading}
       className={cn(
-        "flex-row items-center justify-center gap-2 rounded-2xl px-4 active:opacity-75 web:transition-opacity web:hover:opacity-90",
+        "flex-row items-center justify-center gap-2 rounded-2xl px-4 active:scale-[0.98] active:opacity-75 web:transition web:duration-150 web:hover:opacity-90",
         small ? "h-11" : "h-14",
         background,
         disabled && "opacity-50",

@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { TrickSummary } from "~/api/tricks";
+import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -53,7 +54,7 @@ export function Family({
   return (
     <View
       className={cn(
-        "rounded-[18px] border border-line",
+        "rounded-[18px] border border-line web:transition-colors web:duration-200",
         selected ? "bg-pale" : "bg-card",
       )}
     >
@@ -72,15 +73,19 @@ export function Family({
               {done} of {count}
             </Text>
             {isDrawer && (
-              <View className={selected ? "rotate-180" : ""}>
+              <Turn on={selected}>
                 <ChevronDown size={20} color={colors.soft} />
-              </View>
+              </Turn>
             )}
           </View>
         </View>
         <Ticks count={count} done={done} />
       </Pressable>
-      {children && <View className="px-2.5 pb-3">{children}</View>}
+      {isDrawer && (
+        <Drawer open={selected}>
+          <View className="px-2.5 pb-3">{children}</View>
+        </Drawer>
+      )}
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { Grow } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
@@ -26,11 +27,19 @@ export function TimeChart({
     >
       <View className="flex-row items-end gap-[3px]" style={{ height: HEIGHT }}>
         {marks.map((mark, i) => (
-          <View
+          <Grow
             key={i}
-            className="flex-1 items-center justify-end rounded-t-[5px] pb-1"
+            side="height"
+            size={Math.max(26, ((times[i] ?? 0) / longest) * HEIGHT)}
+            delay={(i * 300) / marks.length}
             style={{
-              height: Math.max(26, ((times[i] ?? 0) / longest) * HEIGHT),
+              flex: 1,
+              alignItems: "center",
+              justifyContent: "flex-end",
+              overflow: "hidden",
+              paddingBottom: 4,
+              borderTopLeftRadius: 5,
+              borderTopRightRadius: 5,
               backgroundColor: fills[mark],
             }}
           >
@@ -40,7 +49,7 @@ export function TimeChart({
             {mark === "skipped" && (
               <Minus size={12} strokeWidth={3} color={colors.fg} />
             )}
-          </View>
+          </Grow>
         ))}
       </View>
       <View className="flex-row gap-[3px] border-t-2 border-fg pt-1">

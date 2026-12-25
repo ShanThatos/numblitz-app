@@ -2,6 +2,7 @@ import { ReactNode, useState } from "react";
 import { useSteps } from "~/api/steps";
 import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
+import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
@@ -136,9 +137,11 @@ const Mistake = ({
         )}
       </Line>
       {steps && (
-        <View className="-mb-2 pt-1">
-          <WorkedSteps steps={steps} problem={problem.question} />
-        </View>
+        <Appear from="still">
+          <View className="-mb-2 pt-1">
+            <WorkedSteps steps={steps} problem={problem.question} />
+          </View>
+        </Appear>
       )}
     </View>
   );
@@ -188,14 +191,15 @@ export function Review({
             Look at these
           </Text>
           {shown.map((i, at) => (
-            <Mistake
-              key={i}
-              problem={problems[i]}
-              answer={answers[i] ?? ""}
-              number={i + 1}
-              mark={marks[i]}
-              steps={steps[at]}
-            />
+            <Appear key={i} delay={(at % SHOWN_AT_FIRST) * 50}>
+              <Mistake
+                problem={problems[i]}
+                answer={answers[i] ?? ""}
+                number={i + 1}
+                mark={marks[i]}
+                steps={steps[at]}
+              />
+            </Appear>
           ))}
           {shown.length < mistakes.length && (
             <Pressable
@@ -225,12 +229,12 @@ export function Review({
             <Text className="text-[17px] font-bold">
               {right.length} right {right.length === 1 ? "answer" : "answers"}
             </Text>
-            <View className={showRight ? "rotate-180" : ""}>
+            <Turn on={showRight}>
               <ChevronDown size={24} color={colors.fg} />
-            </View>
+            </Turn>
           </Pressable>
-          {showRight &&
-            right.map((i) => (
+          <Drawer open={showRight}>
+            {right.map((i) => (
               <View
                 key={i}
                 className="min-h-[46px] flex-row items-center gap-2.5 border-t border-line py-1.5"
@@ -249,6 +253,7 @@ export function Review({
                 )}
               </View>
             ))}
+          </Drawer>
         </View>
       )}
     </View>

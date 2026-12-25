@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { StepRow } from "~/components/screens/trick/WorkedCard";
+import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { LessonStep } from "~/lib/trickPage";
-import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
@@ -18,7 +18,7 @@ export function WorkedSteps({
   const colors = useColors();
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <View className={cn("border-t border-line", isOpen && "pb-2")}>
+    <View className="border-t border-line">
       <Pressable
         role="button"
         aria-expanded={isOpen}
@@ -30,17 +30,17 @@ export function WorkedSteps({
         <Text className="text-[15px] font-semibold">
           {isOpen ? "Hide the steps" : "Show the steps"}
         </Text>
-        <View className={isOpen ? "rotate-180" : ""}>
+        <Turn on={isOpen}>
           <ChevronDown size={20} color={colors.fg} />
-        </View>
+        </Turn>
       </Pressable>
-      {isOpen && (
-        <View className="gap-4 pt-1">
+      <Drawer open={isOpen}>
+        <View className="gap-4 pb-2 pt-1">
           {steps.map((step, i) => (
             <StepRow key={i} number={i + 1} step={step} problem={problem} />
           ))}
         </View>
-      )}
+      </Drawer>
     </View>
   );
 }

@@ -4,15 +4,17 @@ import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
+import { Appear, Tint } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
+import useQuizSpace from "~/hooks/use-quiz-space";
 import useStatusBar from "~/hooks/use-status-bar";
 import { isCorrectAnswer } from "~/lib/answers";
 import { boxCount, hasPoint } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
-import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerBoxes } from "./AnswerBoxes";
 import { Choices, LETTERS } from "./Choices";
@@ -74,12 +76,10 @@ const Progress = ({ index, count }: { index: number; count: number }) =>
   ) : (
     <View className="flex-row gap-1 px-4" aria-hidden>
       {Array.from({ length: count }, (_, i) => (
-        <View
+        <Tint
           key={i}
-          className="h-2.5 flex-1 rounded"
-          style={{
-            backgroundColor: i < index ? INK : i === index ? "#fff" : TRACK,
-          }}
+          color={i < index ? INK : i === index ? "#fff" : TRACK}
+          style={{ height: 10, flex: 1, borderRadius: 4 }}
         />
       ))}
     </View>
@@ -192,7 +192,6 @@ export default function QuizView({
   onLeave,
 }: QuizViewProps) {
   useStatusBar("coral");
-  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const typingOf = (problem: MathProblem) =>
     typing[problem.name] ?? typing["*"];
@@ -249,17 +248,7 @@ export default function QuizView({
     onLetter: isChoice ? choose : undefined,
   });
 
-  // Phone browsers have less height than the app, because of their toolbars.
-  const space = height - insets.top - insets.bottom;
-  const sideways = space < 500 && width > height;
-  const hasKeyboard =
-    Platform.OS === "web" &&
-    width >= 900 &&
-    space >= 500 &&
-    window.matchMedia("(pointer: fine)").matches;
-  const keyHeight = sideways
-    ? clamp((space - 24) / 4 - 8, 34, 58)
-    : clamp((space - 270) / 5 - 8, 36, 58);
+  const { width, space, sideways, hasKeyboard, keyHeight } = useQuizSpace();
   const questionHeight = hasKeyboard
     ? space - 180
     : sideways
@@ -269,7 +258,13 @@ export default function QuizView({
   const scale = clamp(questionHeight / 330, 0.68, hasKeyboard ? 1.7 : 1.15);
 
   const answer = checking ? (
-    <Checked problem={problem} answer={answers[index]} />
+    <Appear
+      from="small"
+      duration={180}
+      style={{ width: "100%", maxWidth: 420 }}
+    >
+      <Checked problem={problem} answer={answers[index]} />
+    </Appear>
   ) : (
     !isChoice && (
       <View className="flex-row flex-wrap items-center justify-center gap-3">
@@ -302,17 +297,20 @@ export default function QuizView({
       contentContainerClassName="grow items-center justify-center px-4 py-3"
       contentContainerStyle={{ gap: 20 * scale }}
     >
-      <ProblemText
-        size={(width) =>
-          clamp(questionWidth / (width * 1.1), 26 * scale, 60 * scale)
-        }
-        weight={700}
-        color={INK}
-        align="center"
-        lineHeight={1.2}
-      >
-        {problem.question}
-      </ProblemText>
+      {/* Quick, because the clock is running. */}
+      <Appear key={index} from="right" duration={160}>
+        <ProblemText
+          size={(width) =>
+            clamp(questionWidth / (width * 1.1), 26 * scale, 60 * scale)
+          }
+          weight={700}
+          color={INK}
+          align="center"
+          lineHeight={1.2}
+        >
+          {problem.question}
+        </ProblemText>
+      </Appear>
       {answer}
       {!!note && (
         <Text className="text-center text-[17px] text-ink font-medium">
