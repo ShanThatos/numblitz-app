@@ -43,7 +43,8 @@ export const written = (
     return choices?.[index] ?? answer;
   }
   // A box that was left empty.
-  const filled = answer.replace(/\{\}/g, "{\\text{?}}");
+  const filled =
+    (format === "money" ? "\\$" : "") + answer.replace(/\{\}/g, "{\\text{?}}");
   // Units in brackets only say how to write the answer.
   return units && !units.startsWith("(") ? `${filled} ${units}` : filled;
 };

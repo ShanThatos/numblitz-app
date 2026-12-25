@@ -9,5 +9,6 @@ export const makeProblem = (
   format: "number",
   units: "",
   rtl: false,
+  any_form: false,
   ...overrides,
 });
