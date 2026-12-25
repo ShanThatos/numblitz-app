@@ -383,7 +383,12 @@ const main = async () => {
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
     await phone.tap("Back to the trick");
     await phone.find("Best score 100%");
+    expect(
+      Object.values(state.deviceScores).join() === "100",
+      "the new account did not take over the score on the device",
+    );
     state.scores = [];
+    state.deviceScores = {};
   });
 
   await check("quiz with mistakes, saved at the second try", async () => {
