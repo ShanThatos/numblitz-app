@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import "~/global.css";
 import "~/lib/interops";
+// It has to see which page was loaded, before anyone moves on to another.
+import "~/lib/quiz/keptResults";
 
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
