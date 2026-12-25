@@ -1,5 +1,6 @@
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { supabase } from "~/lib/clients";
 import { ColorMode, useColorMode } from "~/lib/theme";
@@ -66,6 +67,7 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
             Sign out
           </Button>
           <DeleteAccount onDeleted={onDeleted} />
+          <PrivacyLink className="self-center" />
         </View>
       )}
     </>

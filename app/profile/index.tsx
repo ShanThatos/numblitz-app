@@ -9,6 +9,7 @@ import { ScoreList } from "~/components/screens/profile/ScoreList";
 import { ProgressView } from "~/components/screens/progress/ProgressView";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
@@ -26,6 +27,7 @@ const SignIn = () => (
       <GoogleSignInButton />
       <AppleSignInButton />
     </View>
+    <PrivacyLink className="self-center" />
   </View>
 );
 

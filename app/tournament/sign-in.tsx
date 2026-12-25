@@ -7,6 +7,7 @@ import { CodeStep } from "~/components/screens/tournament/CodeStep";
 import { PlainPage } from "~/components/screens/tournament/PlainPage";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { looksLikeEmail } from "~/lib/tournament";
@@ -89,6 +90,7 @@ export default function TournamentSignInScreen() {
         <GoogleSignInButton />
         <AppleSignInButton />
       </View>
+      <PrivacyLink />
     </PlainPage>
   );
 }

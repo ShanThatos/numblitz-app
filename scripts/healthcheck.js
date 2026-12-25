@@ -10,7 +10,6 @@
 //   BLOCKED  this machine's network refused the address, so nothing was learned
 // Tricks split into 5 groups, one per day. The problems of today's group are
 // printed so that their answers can be worked out independently.
-const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -39,9 +38,9 @@ const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "numblitz-health-"));
 let failed = false;
 
 // A blocked host answers 403 or fails to resolve, just like a real failure. Only
-// the outside hosts count as blocked, so one of our own is never excused.
+// Apple's counts as blocked, so one of our own is never excused.
 const isBlocked = (error) =>
-  /(ENOTFOUND|HTTP 403 from) (itunes\.apple\.com|cdn\.jsdelivr\.net)/.test(
+  /(ENOTFOUND|HTTP 403 from) itunes\.apple\.com/.test(
     String(error?.message ?? error),
   );
 
@@ -96,39 +95,6 @@ const validateProblems = (problems, amount) => {
       );
     }
   }
-};
-
-// The maths libraries come from a CDN. Where that is blocked, serve the same
-// files from npm, so that pages can still be tested. Integrity hashes still apply.
-const packages = {};
-const serveFromNpm = async (context) => {
-  await context.route("https://cdn.jsdelivr.net/npm/**", async (route) => {
-    const { pathname } = new URL(route.request().url());
-    const [, name, version, file] =
-      /^\/npm\/([\w.-]+)@([\w.-]+)\/(.+)$/.exec(pathname) ?? [];
-    if (!name || file.includes("..")) return route.abort();
-    const id = `${name}-${version}`;
-    packages[id] ??= (async () => {
-      const dir = path.join(outDir, id);
-      fs.mkdirSync(dir);
-      const response = await context.request.get(
-        `https://registry.npmjs.org/${name}/-/${id}.tgz`,
-      );
-      expect(response.ok(), `npm answered ${response.status()}`);
-      const archive = path.join(dir, "package.tgz");
-      fs.writeFileSync(archive, await response.body());
-      execFileSync("tar", ["-xzf", archive, "-C", dir]);
-      return path.join(dir, "package");
-    })();
-    try {
-      await route.fulfill({
-        path: path.join(await packages[id], file),
-        headers: { "access-control-allow-origin": "*" },
-      });
-    } catch {
-      await route.abort();
-    }
-  });
 };
 
 const openPage = async (context, url) => {
@@ -383,18 +349,19 @@ const main = async () => {
     return `version ${results[0].version}`;
   });
 
-  let cdnBlocked = false;
-  await check("maths display files (CDN)", async () => {
-    try {
+  await check("maths display files", async () => {
+    for (const file of ["min.css", "min.js"]) {
       const response = await context.request.get(
-        "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
-        { timeout: TIMEOUT },
+        `${SITE}/katex/katex.${file}`,
+        {
+          timeout: TIMEOUT,
+        },
       );
       expectOk(response);
-    } catch (error) {
-      cdnBlocked = isBlocked(error);
-      if (cdnBlocked) await serveFromNpm(context);
-      throw error;
+      expect(
+        !response.headers()["content-type"].includes("html"),
+        `katex.${file} is missing`,
+      );
     }
   });
 
@@ -448,7 +415,6 @@ const main = async () => {
     isMobile: true,
     hasTouch: true,
   });
-  if (cdnBlocked) await serveFromNpm(phone);
   const withProblems = tricks.filter((trick) => samples[trick.name]);
   if (withProblems.length) {
     await takeQuiz(phone, withProblems[day % withProblems.length], true);
