@@ -1,53 +1,72 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { getPrint, PrintSummary, useMakePrint, usePrints } from "~/api/prints";
+import {
+  getPrint,
+  PrintedTest,
+  PrintSummary,
+  testCode,
+  useMakePrint,
+  usePrints,
+} from "~/api/prints";
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { Problem } from "~/components/screens/tournament/Problem";
-import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
-import { printKey, printTest, testCode } from "~/lib/print/test";
 import { day, LEVELS } from "~/lib/tournament";
 import { Platform, View } from "react-native";
 
+const FILES = [
+  { part: "test", label: "Test" },
+  { part: "key", label: "Key and solutions" },
+  { part: "all", label: "All in one" },
+] as const;
+type Part = (typeof FILES)[number]["part"];
+
+const makePdf = async (part: Part, test: PrintedTest) => {
+  // Only this page needs the font for paper, so others don't load it.
+  const { printAll, printKey, printTest } = await import("~/lib/print/test");
+  return { test: printTest, key: printKey, all: printAll }[part](test);
+};
+
 const PrintCard = ({ print }: { print: PrintSummary }) => {
   const save = useMutation({
-    mutationFn: async (part: "test" | "key") => {
-      const test = await getPrint(print.id);
+    mutationFn: async (part: Part) => {
+      const pdf = await makePdf(part, await getPrint(print.id));
       const name = `number-sense-${print.level}-${testCode(print)}`;
-      if (part === "key") download(`${name}-key`, printKey(test));
-      else download(name, printTest(test));
+      download(part === "test" ? name : `${name}-${part}`, pdf);
     },
   });
-  const button = (part: "test" | "key", label: string) => (
-    <Button
-      small
-      look={part === "test" ? "strong" : "outline"}
-      loading={save.isPending && save.variables === part}
-      disabled={save.isPending}
-      aria-label={`${label} ${testCode(print)}`}
-      onPress={() => {
-        save.mutate(part);
-      }}
-    >
-      {label}
-    </Button>
-  );
   return (
-    <View className="gap-2">
-      <TestCard
-        title={LEVELS[print.level]}
-        note={`${testCode(print)}, ${day(print.created_at)}`}
-      >
-        {button("test", "Test")}
-        {button("key", "Key")}
-      </TestCard>
+    <View className="gap-3 rounded-[18px] border border-line bg-card px-4 py-3.5">
+      <View>
+        <Text className="text-[19px] font-semibold">{LEVELS[print.level]}</Text>
+        <Text className="text-[15px] text-soft">
+          {testCode(print)}, {day(print.created_at)}
+        </Text>
+      </View>
+      <View className="flex-row flex-wrap gap-2">
+        {FILES.map(({ part, label }) => (
+          <Button
+            key={part}
+            small
+            look={part === "test" ? "strong" : "outline"}
+            loading={save.isPending && save.variables === part}
+            disabled={save.isPending}
+            aria-label={`${label} ${testCode(print)}`}
+            onPress={() => {
+              save.mutate(part);
+            }}
+          >
+            {label}
+          </Button>
+        ))}
+      </View>
       <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
     </View>
   );
@@ -101,8 +120,8 @@ export default function TeachersScreen() {
     <PlainPage title="Number sense tests to print" parent="/">
       <Text className="text-lg leading-7">
         Make a new test for your class, math club or practice at home. Each has
-        80 problems for 10 minutes, on both sides of one sheet of paper. Its
-        answer key is a separate file.
+        80 problems for 10 minutes, on both sides of one sheet of paper, and
+        comes with an answer key and solutions.
       </Text>
       {Platform.OS !== "web" ? (
         <Text className="text-lg leading-7">
