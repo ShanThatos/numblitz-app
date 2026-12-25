@@ -9,7 +9,6 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
-import { explainMistake } from "~/lib/quiz/feedback";
 import { useColors } from "~/lib/theme";
 import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -17,28 +16,23 @@ import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-/** What went wrong, and the trick in one line. */
-const helpFor = (
-  { mark, problem, answer, exact }: Miss,
-  trick?: MissedTrick,
-) => {
+/** The trick in one line, or what an estimate can be. */
+const helpFor = ({ exact }: Miss, trick?: MissedTrick) => {
   if (exact !== undefined) {
     const [low, high] = [Math.ceil(exact * 0.95), Math.floor(exact * 1.05)];
-    return [
-      `Any whole number from ${low.toString()} to ${high.toString()} is right.`,
-    ];
+    return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
   }
-  const slip = mark === "wrong" ? explainMistake(answer, problem.answer) : "";
   const { idea, sections } = trick?.lesson ?? { idea: "", sections: [] };
   // With more sections, there is no telling which one fits this problem.
   const formula = sections.length === 1 ? sections[0].formula?.[0] : undefined;
-  return [slip, formula ?? idea].filter(Boolean);
+  return formula ?? idea;
 };
 
 const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const router = useRouter();
   const colors = useColors();
   const { number, mark, problem, answer, exact } = miss;
+  const help = helpFor(miss, trick);
   return (
     <View className="gap-2.5 rounded-[18px] border border-line bg-card px-4 pb-2 pt-3.5">
       <View className="flex-row items-center gap-3">
@@ -55,11 +49,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           </ProblemText>
         </View>
       </View>
-      {helpFor(miss, trick).map((line) => (
-        <MathText key={line} size={16}>
-          {line}
-        </MathText>
-      ))}
+      {!!help && <MathText size={16}>{help}</MathText>}
       <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">
         {mark === "skipped" ? (
           <Text className="text-[15px] text-soft">Skipped</Text>
