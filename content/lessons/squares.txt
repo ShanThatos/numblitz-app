@@ -123,6 +123,24 @@ check Number(18n**21n%10n)
 - 8^1 = 8
 - 8
 tip Numbers that end in 0, 1, 5 or 6 always keep that last digit.
+## With letters
+= $(ka^mb^n)^p = k^pa^{mp}b^{np}$
+? $(3a^2b)^3$ ==> $27a^6b^3$
+check `${3**3}a^${2*3}b^${1*3}`
+1. Work out the number first. A power goes to the number too.
+- 3^3 = 27
+2. Then each letter: use the rules for the same base. A letter alone has the exponent 1.
+- $a$: 2 × 3 = 6 ; $b$: 1 × 3 = 3
++ Multiplying: add the exponents : $(3a^2b)(4ab^3)$ ==> $12a^3b^4$
+check `${3*4}a^${2+1}b^${1+3}`
+- 3 × 4 = 12
+- $a$: 2 + 1 = 3 ; $b$: 1 + 3 = 4
++ Dividing: subtract the exponents : $(12a^5b^3) \div (4a^2b)$ ==> $3a^3b^2$
+check `${12/4}a^${5-2}b^${3-1}`
+- 12 ÷ 4 = 3
+- $a$: 5 − 2 = 3 ; $b$: 3 − 1 = 2
+tip Multiply the numbers, but add the exponents. Mixing those up is the usual mistake.
+
 
 # squaring_ending_in_5
 > The answer always ends in 25.
