@@ -36,10 +36,12 @@ jest.mock("~/components/contexts/session", () => ({ useUser: jest.fn() }));
 jest.mock("expo-apple-authentication", () => ({ signInAsync: jest.fn() }));
 const mockSignIn = jest.mocked(AppleAuthentication.signInAsync);
 
-const useAccountFrom = (provider: string) =>
+const useAccountFrom = (...providers: string[]) =>
   jest.mocked(useUser).mockReturnValue({
     id: "user-1",
-    identities: [{ provider }],
+    app_metadata: { providers },
+    // What Supabase answers right after joining Apple to a Google account.
+    identities: [{ provider: providers[0] }],
   } as never);
 
 const onDeleted = jest.fn();
@@ -77,6 +79,12 @@ test("disconnects Apple, then deletes the account", async () => {
   expect(onDeleted).toHaveBeenCalled();
 });
 
+test("disconnects Apple from an account that began with Google", async () => {
+  useAccountFrom("google", "apple");
+  await openAndDelete();
+  expect(mockCalls).toEqual(["disconnect-apple", "delete_user"]);
+});
+
 test("deletes a Google account without asking Apple", async () => {
   useAccountFrom("google");
   await openAndDelete();
@@ -111,9 +119,7 @@ const appleName = (givenName: string | null, familyName: string | null) =>
 
 test("saves a new person's name and shows it straight away", async () => {
   await saveAppleName(person(), appleName("Made", "Up"));
-  expect(mockUpdate).toHaveBeenCalledWith(
-    expect.objectContaining({ full_name: "Made Up" }),
-  );
+  expect(mockUpdate).toHaveBeenCalledWith({ full_name: "Made Up" });
   expect(mockInvalidate).toHaveBeenCalledWith({
     queryKey: ["profile", "user-1"],
   });

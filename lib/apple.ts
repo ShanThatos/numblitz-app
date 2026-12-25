@@ -6,8 +6,12 @@ import type { User } from "@supabase/supabase-js";
 export const isCanceled = (error: unknown) =>
   (error as { code?: string } | null)?.code === "ERR_REQUEST_CANCELED";
 
+/**
+ * Reads the list of providers, not `identities`: Supabase leaves Apple out of
+ * `identities` right after it joins Apple to a Google account with the same email.
+ */
 export const usesApple = (user?: User) =>
-  !!user?.identities?.some(({ provider }) => provider === "apple");
+  user?.app_metadata.providers?.includes("apple") ?? false;
 
 /** Apple tells the name only the first time someone connects NumBlitz. */
 export const saveAppleName = async (
@@ -22,10 +26,7 @@ export const saveAppleName = async (
 
   const { error } = await supabase
     .from("profiles")
-    .update({
-      full_name: name,
-      avatar_url: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&size=256`,
-    })
+    .update({ full_name: name })
     .eq("id", user.id);
   if (error) console.error(error);
   // The page may have loaded the profile before it had a name.
