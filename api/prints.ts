@@ -13,13 +13,12 @@ export interface PrintedTest extends PrintSummary {
   questions: TestReview["questions"];
 }
 
-/** The tests that this account made, newest first. Refused unless it may make some. */
+/** The tests that this account made, newest first, and how many more it can make this month. */
 export const usePrints = () => {
   const user = useUser();
   return useQuery({
     queryKey: ["prints", user?.id],
-    queryFn: async () =>
-      (await ask<{ tests: PrintSummary[] }>("/prints")).tests,
+    queryFn: () => ask<{ tests: PrintSummary[]; left: number }>("/prints"),
     enabled: !!user,
     retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });

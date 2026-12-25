@@ -44,12 +44,11 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
     isListed: true,
   },
-  // For teachers, once the owner opens it.
   "/teachers": {
-    title: "Printable Number Sense Tests | NumBlitz",
+    title: "Printable Number Sense Tests with Answer Keys | NumBlitz",
     description:
-      "Number sense tests to print, with answer keys, for teachers and math club sponsors.",
-    isListed: false,
+      "Make number sense practice tests to print, for elementary and middle school: 80 new problems each, with an answer key. For teachers, math clubs and practice at home.",
+    isListed: true,
   },
 };
 
