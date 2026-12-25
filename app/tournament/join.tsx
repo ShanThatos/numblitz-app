@@ -81,7 +81,10 @@ const Form = ({
         label="Child’s name"
         // Not `value`: on iOS that can lose letters that are typed quickly.
         defaultValue={name}
-        onChangeText={setName}
+        onChangeText={(text) => {
+          setName(text);
+          setMissing("");
+        }}
         maxLength={40}
         autoCapitalize="words"
         autoCorrect={false}
@@ -97,6 +100,7 @@ const Form = ({
               aria-checked={grade === value}
               onPress={() => {
                 setGrade(value);
+                setMissing("");
               }}
               className={cn(
                 "h-12 flex-1 items-center justify-center rounded-xl border active:opacity-70",
@@ -120,7 +124,10 @@ const Form = ({
       <TextField
         label="Your email"
         defaultValue={email}
-        onChangeText={setEmail}
+        onChangeText={(text) => {
+          setEmail(text);
+          setMissing("");
+        }}
         maxLength={200}
         keyboardType="email-address"
         autoCapitalize="none"
