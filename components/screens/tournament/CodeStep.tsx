@@ -89,8 +89,8 @@ export const CodeStep = ({
       <Problem>{result}</Problem>
       {isSlow && (
         <Text accessibilityLiveRegion="polite">
-          Many people are signing in from here, so this can take a few minutes.
-          Keep this page open. It goes on by itself.
+          This can take a few minutes when many people sign in from the same
+          place. Keep this page open, and it goes on by itself.
         </Text>
       )}
       <View className="gap-3">
