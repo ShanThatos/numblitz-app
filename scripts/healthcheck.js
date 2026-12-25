@@ -290,6 +290,23 @@ const main = async () => {
   await check("tournaments", async () => {
     const { contests } = await getJson(`${SUPABASE}/functions/v1/contest`);
     expect(Array.isArray(contests), "unexpected answer");
+    // Each Saturday shows only after someone has read its questions, so this
+    // tells in time when nobody has.
+    const days = 14 * 24 * 3_600_000;
+    const levels = contests
+      .map(({ opens_at, level }) => ({
+        level,
+        in: Date.parse(opens_at) - Date.now(),
+      }))
+      .filter((contest) => contest.in > 0 && contest.in < days)
+      .map(({ level }) => level);
+    for (const level of ["elementary", "middle"]) {
+      const count = levels.filter((x) => x === level).length;
+      expect(
+        count >= 2,
+        `${count} of the next 2 Saturdays have their ${level} test. Read the hidden ones and show them`,
+      );
+    }
     return `${contests.length} shown`;
   });
 
@@ -386,7 +403,7 @@ const main = async () => {
       !missing.length,
       `not in the sitemap: ${missing.map(({ name }) => name)}`,
     );
-    expect(!/tournament|profile/.test(sitemap), "a private page is listed");
+    expect(!/tournament\/|profile/.test(sitemap), "a private page is listed");
     expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
     // Three at a time, to go easy on the server.
     const queue = [...tricks];
@@ -405,7 +422,7 @@ const main = async () => {
       }
     };
     await Promise.all([work(), work(), work()]);
-    for (const url of ["/tournament", "/tournament/join", "/profile"]) {
+    for (const url of ["/tournament/join", "/profile"]) {
       expect((await getText(url)).includes("noindex"), `${url} is listed`);
     }
     return `${tricks.length} trick pages`;

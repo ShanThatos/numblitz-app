@@ -38,19 +38,17 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     description: "Get help with NumBlitz, or ask a question.",
     isListed: true,
   },
-  // Not listed until the owner opens the competitions to the public.
   "/tournament": {
     title: "Virtual Number Sense Competitions | NumBlitz",
     description:
       "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
-    isListed: false,
+    isListed: true,
   },
-  // For teachers, once the owner opens it.
   "/teachers": {
-    title: "Printable Number Sense Tests | NumBlitz",
+    title: "Printable Number Sense Tests with Answer Keys | NumBlitz",
     description:
-      "Number sense tests to print, with answer keys, for teachers and math club sponsors.",
-    isListed: false,
+      "Make number sense practice tests to print, for elementary and middle school: 80 new problems each, with an answer key. For teachers, math clubs and practice at home.",
+    isListed: true,
   },
 };
 

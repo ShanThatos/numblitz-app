@@ -6,7 +6,6 @@ import {
   gradesOf,
   hour,
   hours,
-  list,
   missedTrickNames,
   missesOf,
   ordinal,
@@ -80,15 +79,10 @@ test("writes the days", () => {
   );
 });
 
-test("writes who can compete, and the later days", () => {
+test("writes who can compete, and the next day", () => {
   expect(gradesOf(["middle", "elementary"])).toBe("1 to 8");
   expect(gradesOf(["middle"])).toBe("6 to 8");
-  const days = ["2027-02-27T15:00:00Z", "2027-03-13T15:00:00Z"].map(
-    competitionDay,
-  );
-  expect(list(days.slice(0, 1))).toBe("Saturday, February 27");
-  expect(list(days)).toBe("Saturday, February 27 and Saturday, March 13");
-  expect(list(["A", "B", "C"])).toBe("A, B and C");
+  expect(competitionDay("2027-02-27T15:00:00Z")).toBe("Saturday, February 27");
 });
 
 test("writes places", () => {

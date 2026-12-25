@@ -25,18 +25,16 @@ test("search engines may not list a trick that doesn't exist", () => {
   expect(pageHead("/practice/misc/made_up").isListed).toBe(true);
 });
 
-// Children's sign-up and accounts, and competitions until the owner opens them.
+// Children's sign-up and accounts.
 test.each([
   "/practice/misc/made_up/quiz",
   "/profile",
   "/profile/account",
   "/profile/history",
-  "/tournament",
   "/tournament/join",
   "/tournament/sign-in",
   "/tournament/permission",
   "/tournament/mail-stop",
-  "/teachers",
   "/nope",
 ])("search engines may not list %s", (path) => {
   expect(pageHead(path, trick).isListed).toBe(false);

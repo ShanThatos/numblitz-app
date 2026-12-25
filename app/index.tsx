@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { isDone as isTrickDone, useBestScores } from "~/api/scores";
 import { TrickSummary, useTrickFamilies, useTricks } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
+import { CompetitionsLink } from "~/components/screens/home/CompetitionsLink";
 import { Family, FamilyWithTricks } from "~/components/screens/home/Family";
 import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { IconButton } from "~/components/ui/IconButton";
@@ -17,6 +18,7 @@ import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
 import { Search, UserRound } from "lucide-react-native";
 import {
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -91,6 +93,19 @@ const SearchLink = ({ className }: { className?: string }) => {
   );
 };
 
+/** At the end, so that they don't get in the way of the tricks. */
+const HomeLinks = ({ className }: { className?: string }) => (
+  <View className={cn("flex-row flex-wrap gap-x-5 gap-y-2", className)}>
+    {/* The app can't save the files. */}
+    {Platform.OS === "web" && (
+      <Link href="/teachers">
+        <Text className="text-[15px] text-soft underline">Tests to print</Text>
+      </Link>
+    )}
+    <PrivacyLink />
+  </View>
+);
+
 export default function HomeScreen() {
   useStatusBar("page");
   const router = useRouter();
@@ -157,6 +172,7 @@ export default function HomeScreen() {
                 contentContainerClassName="gap-2 pb-8"
                 showsVerticalScrollIndicator={false}
               >
+                <CompetitionsLink className="mb-1" />
                 {families.map((family) => (
                   <Family
                     key={family.name}
@@ -167,7 +183,7 @@ export default function HomeScreen() {
                     }}
                   />
                 ))}
-                <PrivacyLink className="mt-3 pl-4" />
+                <HomeLinks className="mt-3 pl-4" />
               </ScrollView>
               <ScrollView
                 className="flex-1"
@@ -226,7 +242,8 @@ export default function HomeScreen() {
             {status}
           </View>
         </View>
-        <SearchLink className="mb-3.5 mt-2" />
+        <SearchLink className="mb-2 mt-2" />
+        <CompetitionsLink className="mb-3.5" />
         {families ? (
           <View className="gap-2">
             {families.map((family) => {
@@ -252,7 +269,7 @@ export default function HomeScreen() {
               );
             })}
             <AppStoreLink />
-            <PrivacyLink className="mt-4 self-center" />
+            <HomeLinks className="mt-4 self-center" />
           </View>
         ) : (
           <Loading failed={failed} onRetry={() => void refresh()} />
