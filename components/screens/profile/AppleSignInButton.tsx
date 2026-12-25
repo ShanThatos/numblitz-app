@@ -47,7 +47,7 @@ export default function AppleSignInButton() {
   return (
     <SignInButton
       name="Apple"
-      // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       logo={require("~/assets/images/socials/apple.png")}
       loading={loading}
       onPress={onPress}

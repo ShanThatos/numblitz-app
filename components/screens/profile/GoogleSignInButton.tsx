@@ -77,7 +77,7 @@ export default function GoogleSignInButton() {
   return (
     <SignInButton
       name="Google"
-      // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       logo={require("~/assets/images/socials/google.png")}
       loading={loading}
       onPress={onPress}
