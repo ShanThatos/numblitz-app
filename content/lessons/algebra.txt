@@ -1,0 +1,291 @@
+# order_of_operations
+> Not always left to right. Some operations go first.
+## The order
+| 1st : brackets
+| 2nd : powers
+| 3rd : × ÷
+| 4th : + −
+? 6 + 81 ÷ 9 × 3 ==> 33
+1. Do the brackets first, then the powers.
+- None here
+2. Do × and ÷ together, from left to right.
+- 81 ÷ 9 = 9 ; 9 × 3 = 27
+3. Do + and − together, from left to right.
+- 6 + 27 = 33
++ Subtract, then add : 40 − 3 × 6 + 4 ==> 26
+- None here
+- 3 × 6 = 18
+- 40 − 18 = 22 ; 22 + 4 = 26
++ Two products : 56 ÷ 7 + 4 × 9 ==> 44
+- None here
+- 56 ÷ 7 = 8 ; 4 × 9 = 36
+- 8 + 36 = 44
+tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
+## Brackets & powers
+? 5 + (12 − 9)^2 × 4 ==> 41
+1. Do the brackets first, then the powers.
+- 12 − 9 = 3 ; 3^2 = 9
+2. Do × and ÷ together, from left to right.
+- 9 × 4 = 36
+3. Do + and − together, from left to right.
+- 5 + 36 = 41
++ Brackets change the answer : (7 + 4) × 6 − 20 ==> 46
+- 7 + 4 = 11
+- 11 × 6 = 66
+- 66 − 20 = 46
++ Only the 5 is squared : 3 × 5^2 − 8 ==> 67
+- 5^2 = 25
+- 3 × 25 = 75
+- 75 − 8 = 67
+## Negative numbers
+= a − (−b) = a + b
+| same signs : (−) × (−) = +
+| different signs : (−) × (+) = −
+? 14 − (−4) × 11 ==> 58
+1. Do × and ÷ first. The same signs give +, and different signs give −.
+- (−4) × 11 = −44
+2. Do + and −. Subtracting a negative is adding.
+- 14 − (−44) = 14 + 44 = 58
++ The answer is negative : −6 + 4 × (−3) ==> −18
+- 4 × (−3) = −12
+- −6 − 12 = −18
++ Subtract more than you have : 20 − 7 × 5 ==> −15
+- 7 × 5 = 35
+- 20 − 35 = −15
++ Divide a negative : −45 ÷ 9 − (−12) ==> 7
+- −45 ÷ 9 = −5
+- −5 + 12 = 7
+
+# solving_for_x
+> $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
+## Equations
+? $3x + 7 = 31$. What is $x$? ==> 8
+check (31-7)/3
+1. Get every $x$ on one side.
+- Only one $x$
+2. Undo the + or −: do the opposite to the other side.
+- 31 − 7 = 24
+3. Undo the × or ÷ last.
+- 24 ÷ 3 = 8
++ $x$ on both sides: subtract the smaller one : $5x - 4 = 2x + 17$. What is $x$? ==> 7
+check (17+4)/(5-2)
+- $5x - 2x = 3x$
+- 17 + 4 = 21
+- 21 ÷ 3 = 7
++ $x$ is divided : $\frac{x}{4} + 3 = 10$. What is $x$? ==> 28
+check (10-3)*4
+- Only one $x$
+- 10 − 3 = 7
+- 7 × 4 = 28
++ Brackets: undo the × first : $6(x - 4) = 42$. What is $x$? ==> 11
+check 42/6+4
+- Only one $x$
+- 42 ÷ 6 = 7, because the × is outside the brackets
+- 7 + 4 = 11
+tip Put your answer back in to check it: 3 × 8 + 7 = 31
+## Proportions
+= $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
+? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
+check 12*35/20
+1. Put the fraction you know in lowest terms.
+- {35/20} = {7/4}
+2. Multiply the two numbers that are across from each other.
+- $x \times 4 = 12 \times 7$
+3. Divide by the number across from $x$. Cancel before you multiply.
+- 12 ÷ 4 = 3 ; 3 × 7 = 21
++ $x$ is on the bottom : $\frac{14}{21} = \frac{20}{x}$. What is $x$? ==> 30
+check 21*20/14
+- {14/21} = {2/3}
+- $2 \times x = 3 \times 20$
+- 20 ÷ 2 = 10 ; 3 × 10 = 30
++ Prices: put dollars on top : 6 hats cost 15 dollars. How many dollars do 8 hats cost? ==> 20
+check 15/6*8
+- {15/6} = {5/2}, and $\frac{x}{8} = \frac{5}{2}$
+- $x \times 2 = 8 \times 5$
+- 8 ÷ 2 = 4 ; 4 × 5 = 20
+## Inequalities
+= < less than, > greater than
+= $\le$ and $\ge$ allow equal too
+? The largest whole number $x$ with $3x + 5 < 26$ ==> 6
+check range(0,99).filter(x=>3*x+5<26).at(-1)
+1. Solve it like an equation.
+- 26 − 5 = 21 ; 21 ÷ 3 = 7
+2. Is that number allowed? With < and > it is not, so move 1 over.
+- $x < 7$, so the largest is 6
++ The number itself is allowed : The largest whole number $x$ with $4x - 3 \le 45$ ==> 12
+check range(0,99).filter(x=>4*x-3<=45).at(-1)
+- 45 + 3 = 48 ; 48 ÷ 4 = 12
+- $x \le 12$, so the largest is 12
++ It is not a whole number : The smallest whole number $x$ with $5x + 2 > 49$ ==> 10
+check range(0,99).find(x=>5*x+2>49)
+- 49 − 2 = 47 ; 47 ÷ 5 = 9{2/5}
+- $x > 9\frac{2}{5}$, so the smallest is 10
+## Functions
+= $f(3)$ means: put 3 in place of $x$
+= $f^{-1}(10)$ means: which $x$ gives 10?
+? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
+check 2*16-5*4+1
+1. See what goes in place of $x$.
+- $x = 4$
+2. Work it out.
+- 2 × 4^2 = 32 ; 5 × 4 = 20 ; 32 − 20 + 1 = 13
++ A perfect square: big numbers get easy : $f(x) = x^2 + 6x + 9$. What is $f(47)$? ==> 2500
+check 47*47+6*47+9
+- $x^2 + 6x + 9 = (x + 3)^2$, and $x = 47$
+- (47 + 3)^2 = 50^2 = 2500
++ $f^{-1}$ goes backwards, so solve : $f(x) = 3x - 5$. What is $f^{-1}(10)$? ==> 5
+check (10+5)/3
+- $3x - 5 = 10$
+- 10 + 5 = 15 ; 15 ÷ 3 = 5
++ Two functions: start inside : $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $f(g(4))$? ==> 33
+check 2*(16-3)+7
+- $g(4) = 4^2 - 3 = 13$, so $x = 13$
+- 2 × 13 + 7 = 33
+tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
+
+# slope_midpoint_distance
+> A point $(x, y)$ is $x$ steps across and $y$ steps up. These use the two numbers of each point.
+## Slope
+= $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
+? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
+check (11-2)/(4-1)
+1. Subtract the $y$ numbers, the second ones.
+- 11 − 2 = 9
+2. Subtract the $x$ numbers in the same order.
+- 4 − 1 = 3
+3. Divide up by across.
+- 9 ÷ 3 = 3
++ The answer is a fraction : What is the slope of the line through $(2, 1)$ and $(8, 5)$? ==> {2/3}
+check 4/6
+- 5 − 1 = 4
+- 8 − 2 = 6
+- {4/6} = {2/3}
++ The line goes down : What is the slope of the line through $(-3, 7)$ and $(2, -8)$? ==> −3
+check (-8-7)/(2+3)
+- −8 − 7 = −15
+- 2 − (−3) = 5
+- −15 ÷ 5 = −3
+## Lines
+= $ax + by = c$
+| slope : $-\frac{a}{b}$
+| $x$-intercept : $\frac{c}{a}$
+| $y$-intercept : $\frac{c}{b}$
+? What is the slope of the line $3x + 4y = 24$? ==> −{3/4}
+check -3/4
+1. Find $a$, $b$ and $c$, with their signs.
+- $a = 3$, $b = 4$, $c = 24$
+2. Put them in the formula they ask for.
+- $-\frac{a}{b} = -\frac{3}{4}$
++ A minus in the line : What is the slope of the line $6x - 3y = 5$? ==> 2
+check -6/-3
+- $a = 6$, $b = -3$, $c = 5$
+- −6 ÷ (−3) = 2
++ Perpendicular: flip it and change the sign : What is the slope of a line perpendicular to $3x + 4y = 24$? ==> {4/3}
+check 4/3
+- $a = 3$, $b = 4$, $c = 24$
+- The slope is $-\frac{3}{4}$, so flip it: {4/3}
++ Where it crosses the $x$-axis : What is the $x$-intercept of the line $5x - 6y = 30$? ==> 6
+check 30/5
+- $a = 5$, $b = -6$, $c = 30$
+- $\frac{c}{a} = \frac{30}{5} = 6$
+tip Parallel lines have the same slope.
+why On the $x$-axis $y$ is 0, so only $ax = c$ is left.
+## Midpoint
+= $\text{midpoint} = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$
+? The midpoint of $(1, 3)$ and $(7, 9)$ is $(h, k)$. What is $h$? ==> 4
+check (1+7)/2
+1. $h$ is the first number of a point, and $k$ the second. Use only the ones you need.
+- 1 and 7
+2. Add them, and take half.
+- {1 + 7/2} = 4
++ One is negative : The midpoint of $(5, -8)$ and $(1, 2)$ is $(h, k)$. What is $k$? ==> −3
+check (-8+2)/2
+- −8 and 2
+- {−8 + 2/2} = −3
++ An end is missing: take the same step again : The midpoint of $(2, 5)$ and $(h, k)$ is $(6, 4)$. What is $h$? ==> 10
+check 6+(6-2)
+- From 2 to 6 is 4 steps
+- 6 + 4 = 10
+## Distance
+= $\text{distance} = \sqrt{\text{across}^2 + \text{up}^2}$
+? What is the distance between $(1, 2)$ and $(7, 10)$? ==> 10
+check Math.hypot(6,8)
+1. Find how far it is across, and how far up.
+- 7 − 1 = 6 ; 10 − 2 = 8
+2. They are the legs of a right triangle. The distance is its hypotenuse.
+- 6-8-10 is double 3-4-5, so it is 10
++ With negative numbers : What is the distance between $(-3, 4)$ and $(2, -8)$? ==> 13
+check Math.hypot(5,12)
+- 2 − (−3) = 5 ; 4 − (−8) = 12
+- 5-12-13, so it is 13
++ Not in the table: use the formula : What is the distance between $(-10, 9)$ and $(6, -3)$? ==> 20
+check Math.hypot(16,12)
+- 6 − (−10) = 16 ; 9 − (−3) = 12
+- $\sqrt{256 + 144} = \sqrt{400} = 20$
+tip The direction doesn’t matter for distance, so drop any minus sign.
+table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
+
+# quadratic_roots
+> The roots are the numbers for $x$ that make it true. You can often answer without finding them.
+## Sum & product
+= $ax^2 + bx + c = 0$
+| sum : $-\frac{b}{a}$
+| product : $\frac{c}{a}$
+? What is the sum of the roots of $2x^2 - 10x + 7 = 0$? ==> 5
+check 10/2
+1. Find $a$, $b$ and $c$, with their signs.
+- $a = 2$, $b = -10$, $c = 7$
+2. Put them in the formula they ask for.
+- $-\frac{b}{a} = \frac{10}{2} = 5$
++ The product : What is the product of the roots of $3x^2 + 8x - 6 = 0$? ==> −2
+check -6/3
+- $a = 3$, $b = 8$, $c = -6$
+- $\frac{c}{a} = \frac{-6}{3} = -2$
++ Sum of the reciprocals: sum ÷ product : What is the sum of the reciprocals of the roots of $x^2 - 5x + 6 = 0$? ==> {5/6}
+check 1/2+1/3
+- $a = 1$, $b = -5$, $c = 6$
+- The sum is 5 and the product is 6, so {5/6}
+why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there.
+## The other root
+= $\text{other root} = \text{sum} - \text{root}$
+? One root of $x^2 - 12x + 32 = 0$ is 4. What is the other? ==> 8
+check 12-4
+1. Find the sum of the roots, $-\frac{b}{a}$.
+- $b = -12$, so the sum is 12
+2. Subtract the root you know.
+- 12 − 4 = 8
+3. Check: they multiply to $\frac{c}{a}$.
+- 4 × 8 = 32
++ The other root is negative : One root of $x^2 - 3x - 40 = 0$ is 8. What is the other? ==> −5
+check 3-8
+- $b = -3$, so the sum is 3
+- 3 − 8 = −5
+- 8 × (−5) = −40
++ Both are negative : One root of $x^2 + 11x + 24 = 0$ is $-3$. What is the other? ==> −8
+check -11+3
+- $b = 11$, so the sum is −11
+- −11 − (−3) = −8
+- −3 × (−8) = 24
+## Discriminant
+= $b^2 - 4ac$
+| more than 0 : 2 roots
+| 0 : only 1 root
+| less than 0 : no real roots
+? What is the discriminant of $2x^2 - 5x + 3$? ==> 1
+check 25-24
+1. Find $a$, $b$ and $c$, with their signs.
+- $a = 2$, $b = -5$, $c = 3$
+2. Square $b$. It is never negative.
+- (−5)^2 = 25
+3. Subtract 4 × $a$ × $c$.
+- 4 × 2 × 3 = 24 ; 25 − 24 = 1
++ $c$ is negative, so add : What is the discriminant of $x^2 + 6x - 4$? ==> 52
+check 36+16
+- $a = 1$, $b = 6$, $c = -4$
+- 6^2 = 36
+- 4 × 1 × (−4) = −16 ; 36 + 16 = 52
++ Only one root: the discriminant is 0 : For what $k$ does $x^2 + 10x + k = 0$ have only one root? ==> 25
+check 100/4
+- $a = 1$, $b = 10$, $c = k$
+- 10^2 = 100
+- $4 \times k = 100$, so $k = 25$
