@@ -1,13 +1,12 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Platform, StyleProp, View, ViewStyle } from "react-native";
-import Animated, {
-  CSSAnimationProperties,
-  cubicBezier,
-  useReducedMotion,
-} from "react-native-reanimated";
+import { Animated, cubicBezier, useReducedMotion } from "./animated";
+
+import type { CSSAnimationProperties } from "react-native-reanimated";
 
 // All movement in the app is made here, so that it feels the same everywhere
-// and stops for people who turned on "Reduce Motion" on their device.
+// and stops for people who turned on "Reduce Motion" on their device. The app
+// moves things with Reanimated and the website with CSS, see `animated.web.tsx`.
 
 /** Fast at first, so that nobody waits for it. */
 const EASE_OUT = cubicBezier(0.2, 0.8, 0.2, 1);
