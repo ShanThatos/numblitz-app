@@ -5,12 +5,14 @@ import {
   useTestReview,
   useTournaments,
 } from "~/api/tournaments";
+import { Misses, missesTitle } from "~/components/screens/tournament/Misses";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
+import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
   dates,
@@ -97,6 +99,8 @@ export default function TournamentResultsScreen() {
   const { data: review, isError, refetch } = useTestReview(entry);
   const { data: tournaments } = useTournaments();
   const isOut = !!review?.out;
+  const isPractice = review?.contest === null;
+  const goBack = useGoBack(isPractice ? "/profile" : "/tournament");
   const {
     data: ranking,
     isError: rankingFailed,
@@ -127,13 +131,13 @@ export default function TournamentResultsScreen() {
                   icon={X}
                   label="Close"
                   color={INK}
-                  onPress={() => {
-                    router.dismissTo("/tournament");
-                  }}
+                  onPress={goBack}
                 />
-                {contest && (
+                {(isPractice || contest) && (
                   <Text className="shrink pr-2.5 text-right text-ink font-semibold">
-                    {dates(contest.opens_at, contest.closes_at)}
+                    {contest
+                      ? dates(contest.opens_at, contest.closes_at)
+                      : review.title}
                   </Text>
                 )}
               </View>
@@ -172,6 +176,7 @@ export default function TournamentResultsScreen() {
             </View>
           }
           footer={
+            !isPractice &&
             missed > 0 && (
               <Button
                 look={wide ? "ink" : "strong"}
@@ -186,7 +191,7 @@ export default function TournamentResultsScreen() {
             )
           }
         >
-          {!isOut ? (
+          {!review.out ? (
             <View className="gap-1 rounded-[18px] bg-pale p-4">
               <Text className="text-[17px] font-semibold">
                 The results come out {dayAndHour(review.results_at)}
@@ -196,6 +201,20 @@ export default function TournamentResultsScreen() {
                 rank, the questions and the trick behind each miss.
               </Text>
             </View>
+          ) : isPractice ? (
+            // Nobody else took it, so there are no places to show.
+            missed > 0 && (
+              <View className="gap-3">
+                <Text
+                  role="heading"
+                  aria-level={2}
+                  className="text-xl font-bold"
+                >
+                  {missesTitle(review)}
+                </Text>
+                <Misses review={review} />
+              </View>
+            )
           ) : ranking && grade !== undefined ? (
             <Places ranking={ranking} grade={grade} />
           ) : (

@@ -44,9 +44,9 @@ export interface RunningTest {
 export type TestMark = "right" | "wrong" | "skipped" | "not reached";
 
 interface Score {
-  contest: string;
+  /** Null for a practice test. */
+  contest: string | null;
   title: string;
-  results_at: string;
   score: number;
 }
 
@@ -146,6 +146,9 @@ export const usePermission = (token: string) =>
 export const startTest = (contest: string) =>
   ask<RunningTest>("/start", { contest });
 
+/** For members. Goes on with the one that is running, if there is one. */
+export const startPracticeTest = () => ask<RunningTest>("/practice", {});
+
 export const saveTest = (entry: string, answers: string[]) =>
   ask("/save", { entry, answers });
 
@@ -176,7 +179,9 @@ export const useTestReview = (entry: string) => {
     queryKey: ["test-review", entry, user?.id],
     queryFn: () =>
       // Until the results are out, there is only the score.
-      ask<TestReview | (Score & { out: false })>(`/review?entry=${entry}`),
+      ask<TestReview | (Score & { out: false; results_at: string })>(
+        `/review?entry=${entry}`,
+      ),
     enabled: !!user,
     // Nothing changes once the results are out.
     staleTime: ({ state }) => (state.data?.out ? Infinity : 0),
@@ -185,7 +190,10 @@ export const useTestReview = (entry: string) => {
   });
 };
 
-export const useRanking = (contest: string | undefined, isOut: boolean) => {
+export const useRanking = (
+  contest: string | null | undefined,
+  isOut: boolean,
+) => {
   const user = useUser();
   return useQuery({
     queryKey: ["ranking", contest, user?.id],

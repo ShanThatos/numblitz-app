@@ -11,6 +11,15 @@ export interface MemberProgress {
   to_fix: { trick: string }[];
   /** Past competitions, oldest first. */
   tests: { entry: string; opens_at: string; score: number }[];
+  practice: {
+    /** How many a practice test has, and how long it takes. */
+    questions: number;
+    minutes: number;
+    /** Whether one is started and its time isn't up. */
+    running: boolean;
+    /** The latest practice tests, oldest first. */
+    tests: { entry: string; started_at: string; score: number }[];
+  };
 }
 
 type Progress = MemberProgress | { member: false };
