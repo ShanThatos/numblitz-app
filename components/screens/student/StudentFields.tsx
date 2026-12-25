@@ -27,6 +27,7 @@ export function StudentFields({
       <TextField
         label="Student’s name"
         // Not `value`: on iOS that can lose letters that are typed quickly.
+        // Later changes of `name` don't reach the box (see `TextField`).
         defaultValue={name}
         onChangeText={onChangeName}
         maxLength={40}
