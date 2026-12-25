@@ -7,6 +7,7 @@ import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -158,6 +159,7 @@ export default function HomeScreen() {
                     }}
                   />
                 ))}
+                <PrivacyLink className="mt-3 pl-4" />
               </ScrollView>
               <ScrollView
                 className="flex-1"
@@ -242,6 +244,7 @@ export default function HomeScreen() {
               );
             })}
             <AppStoreLink />
+            <PrivacyLink className="mt-4 self-center" />
           </View>
         ) : (
           <Loading failed={failed} onRetry={() => void refresh()} />

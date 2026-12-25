@@ -1,8 +1,9 @@
 // Puts KaTeX, with its fonts, in lib/mathPage/files.json, so that
-// the app can show maths without downloading anything first.
+// the app can show maths without downloading anything first, and in public/katex
+// for the website.
 //
-// To update a library, change its version and integrity here and in
-// lib/mathPage/head.web.ts, then run: node scripts/bundle-math.js
+// To update a library, change its version and integrity here, then run:
+// node scripts/bundle-math.js
 const { execFileSync } = require("child_process");
 const { createHash } = require("crypto");
 const fs = require("fs");
@@ -57,6 +58,34 @@ const main = async () => {
   };
   const target = path.join(__dirname, "../lib/mathPage/files.json");
   fs.writeFileSync(target, `${JSON.stringify(files, null, 2)}\n`);
+
+  const site = path.join(__dirname, "../public/katex");
+  fs.rmSync(site, { recursive: true, force: true });
+  fs.mkdirSync(path.join(site, "fonts"), { recursive: true });
+  fs.writeFileSync(
+    path.join(site, "katex.min.css"),
+    // Every browser that runs the website reads woff2.
+    read(katex, "dist/katex.min.css").replace(
+      /(src:url\(fonts\/[\w-]+\.woff2\) format\("woff2"\))[^;}]*/g,
+      "$1",
+    ),
+  );
+  for (const font of fs.readdirSync(path.join(katex, "dist/fonts"))) {
+    if (font.endsWith(".woff2")) {
+      fs.copyFileSync(
+        path.join(katex, "dist/fonts", font),
+        path.join(site, "fonts", font),
+      );
+    }
+  }
+  for (const [from, to] of [
+    ["dist/katex.min.js", "katex.min.js"],
+    ["dist/contrib/auto-render.min.js", "auto-render.min.js"],
+    ["LICENSE", "LICENSE.txt"],
+  ]) {
+    fs.copyFileSync(path.join(katex, from), path.join(site, to));
+  }
+
   for (const [name, text] of Object.entries(files)) {
     console.log(name, `${Math.round(text.length / 1024)} KB`);
   }

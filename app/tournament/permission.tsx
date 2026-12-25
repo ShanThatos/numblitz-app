@@ -1,17 +1,25 @@
 import { useState } from "react";
+import { isAuthApiError } from "@supabase/supabase-js";
 import {
   forgetStudent,
   TournamentRefusal,
   usePermission,
 } from "~/api/tournaments";
 import { PlainPage } from "~/components/screens/tournament/PlainPage";
-import { PrivacyLink } from "~/components/screens/tournament/PrivacyLink";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import { supabase } from "~/lib/clients";
 import { publicName } from "~/lib/tournament";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
+
+/** This browser may be signed in to the account that was just deleted. */
+const signOutIfDeleted = async () => {
+  const { error } = await supabase.auth.getUser();
+  if (isAuthApiError(error)) await supabase.auth.signOut({ scope: "local" });
+};
 
 /** Where the second email to a parent leads. Nobody needs to be signed in here. */
 export default function TournamentPermissionScreen() {
@@ -38,8 +46,7 @@ export default function TournamentPermissionScreen() {
     return (
       <PlainPage title="Deleted">
         <Text className="text-lg leading-7">
-          The name, your email and all results are gone. To delete the sign-in
-          account too, sign in and open My scores.
+          The account is gone, with the name, your email and all results.
         </Text>
       </PlainPage>
     );
@@ -71,7 +78,8 @@ export default function TournamentPermissionScreen() {
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
-          This deletes {firstName}’s name and results for good.
+          This deletes {firstName}’s account and all results for good, quiz
+          scores too.
         </Text>
       )}
       {failed && (
@@ -88,6 +96,7 @@ export default function TournamentPermissionScreen() {
             else
               void send(async () => {
                 await forgetStudent(token);
+                await signOutIfDeleted();
                 setIsDeleted(true);
               });
           }}
