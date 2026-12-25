@@ -81,6 +81,32 @@ check '81pi'
 check '12pi'
 - 6 × 6 = 36, so the radius is 6
 - $\pi \times 12 = 12\pi$
+## Cylinders, cones & spheres
+= $\text{cylinder} = \pi r^2h$
+= $\text{cone} = \pi r^2h \div 3$
+= $\text{sphere} = 4\pi r^3 \div 3$
+| cylinder’s side : $2\pi rh$
+| sphere’s surface : $4\pi r^2$
+? A cylinder has radius 5 and height 8. Its volume is $k\pi$. What is $k$? ==> 200
+check 25*8
+1. Find the radius. It is half of the diameter.
+- The radius is 5
+2. Put it in the formula. Leave π out.
+- 5^2 = 25 ; 25 × 8 = 200
++ A cone: a third of a cylinder : A cone has diameter 12 and height 7. Its volume is $k\pi$. What is $k$? ==> 84
+check 36*7/3
+- 12 ÷ 2 = 6
+- 6^2 = 36 ; 36 ÷ 3 = 12 ; 12 × 7 = 84
++ A sphere : A sphere has radius 6. Its volume is $k\pi$. What is $k$? ==> 288
+check 216*4/3
+- The radius is 6
+- 6^3 = 216 ; 216 ÷ 3 = 72 ; 72 × 4 = 288
++ All of a cylinder’s surface: the side and 2 circles : A cylinder has radius 3 and height 7. Its surface area is $k\pi$. What is $k$? ==> 60
+check 2*9+2*3*7
+- The radius is 3
+- 2 × 3 × 7 = 42 ; 2 × 3^2 = 18 ; 42 + 18 = 60
+why Unroll the side of a cylinder and you get a rectangle: as long as the circle is around, and as high as the cylinder. That side is also called the lateral area.
+
 
 # unit_conversions
 > To a smaller unit, multiply. To a bigger unit, divide.
@@ -176,6 +202,23 @@ check 4*27
 - 1 cubic yard = 3 × 3 × 3 = 27 cubic feet
 - 4 ÷ 1 = 4
 - 4 × 27 = 108
+## Coins
+table Cents : quarter > 25 ; dime > 10 ; nickel > 5 ; penny > 1
+? How many cents are 13 quarters, 7 dimes and 9 nickels? ==> 440
+check 13*25+70+45
+1. Turn each kind of coin into cents. 4 quarters are 100.
+- 13 × 25 = 325 ; 7 × 10 = 70 ; 9 × 5 = 45
+2. Add them.
+- 325 + 70 + 45 = 440
++ The other way: divide : How many nickels make 4.35 dollars? ==> 87
+check 435/5
+- 4.35 × 100 = 435
+- 435 ÷ 5 = 87
++ Quarters: divide by 100, then times 4 : How many quarters make 6.75 dollars? ==> 27
+check 675/25
+- 6.75 × 100 = 675
+- 675 ÷ 25 = 27, or 6.75 × 4 = 27
+
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
@@ -371,3 +414,20 @@ check '115°'
 - 10 × 6 = 60
 - 305 − 60 = 245 ; 360 − 245 = 115
 tip At 12, the hour hand starts from 0.
+## Radians
+= $\pi \text{ radians} = 180^{\circ}$
+? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
+check `${2*180/5}°`
+1. Put 180 in place of π.
+- $\frac{2 \times 180}{5}$
+2. Divide first, then multiply.
+- 180 ÷ 5 = 36 ; 36 × 2 = 72
++ The numerator is 1 : How many degrees is $\frac{\pi}{12}$ radians? ==> 15°
+check `${180/12}°`
+- {180/12}
+- 180 ÷ 12 = 15
++ From degrees: put them over 180 : 40° is $k\pi$ radians. What is $k$? ==> {2/9}
+check 40/180
+- {40/180}
+- Divide both by 20: {2/9}
+table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
