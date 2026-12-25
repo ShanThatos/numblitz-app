@@ -57,6 +57,7 @@ test.each([
   ["and", "and"],
   ["MCM", "MCM"],
   ["(7! + 6!) ÷ 5!", "$(7! + 6!) ÷ 5!$"],
+  ["√72 = 6√2", "$\\sqrt{72} = 6\\sqrt{2}$"],
 ])("turns the short notation %s into LaTeX", (source, expected) => {
   expect(fromNotation(source)).toBe(expected);
 });

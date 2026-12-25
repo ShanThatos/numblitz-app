@@ -235,3 +235,68 @@ check 1200/50
 - 20 + 30 = 50
 - {2 × 20 × 30/50} = 2 × 2 × 6 = 24
 why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$. It is the average speed when you go one way at one speed and come back at another.
+# median_quartiles_spread
+> Put the numbers in order first. Then you can read off most answers.
+## Median & range
+| median : the middle number
+| range : largest − smallest
+? What is the median of 16, 7, 30, 12 and 21? ==> 16
+check [16,7,30,12,21].sort((a,b)=>a-b)[2]
+1. Put them in order.
+- 7, 12, 16, 21, 30
+2. Find the middle, with as many numbers on each side.
+- 7, 12 | 16 | 21, 30
++ Two in the middle: go halfway : What is the median of 25, 9, 14, 31, 18 and 22? ==> 20
+check (18+22)/2
+- 9, 14, 18, 22, 25, 31
+- (18 + 22) ÷ 2 = 20
++ The range : What is the range of 25, 9, 14, 31 and 18? ==> 22
+check 31-9
+- The largest is 31, and the smallest is 9
+- 31 − 9 = 22
+tip Cross out the smallest and the largest again and again. What is left is the middle.
+## Quartiles
+= $\text{quartile} = \text{middle of a half}$
+? What is the interquartile range of 15, 4, 22, 9, 30, 11 and 26? ==> 17
+check 26-9
+1. Put them in order.
+- 4, 9, 11, 15, 22, 26, 30
+2. Cut them in half. With an odd number of them, leave out the middle one.
+- 4, 9, 11 | 15 | 22, 26, 30
+3. Find the median of each half.
+- 9 and 26
+4. Subtract the lower one from the upper one.
+- 26 − 9 = 17
++ Only the lower quartile, with 4 in each half : What is the lower quartile of 8, 3, 20, 12, 5, 17, 25 and 14? ==> 6.5
+check (5+8)/2
+- 3, 5, 8, 12, 14, 17, 20, 25
+- 3, 5, 8, 12 | 14, 17, 20, 25
+- (5 + 8) ÷ 2 = 6.5
+- Nothing to subtract
++ Three in each half : What is the interquartile range of 40, 28, 33, 51, 36 and 45? ==> 12
+check 45-33
+- 28, 33, 36, 40, 45, 51
+- 28, 33, 36 | 40, 45, 51
+- 33 and 45
+- 45 − 33 = 12
+## Mean absolute deviation
+= $\text{average distance from the mean}$
+? What is the mean absolute deviation of 12, 20, 15 and 17? ==> 2.5
+check (4+4+1+1)/4
+1. Find the mean.
+- 12 + 20 + 15 + 17 = 64 ; 64 ÷ 4 = 16
+2. Write how far each number is from it. Leave out the signs.
+- 4, 4, 1, 1
+3. Find the mean of those.
+- 4 + 4 + 1 + 1 = 10 ; 10 ÷ 4 = 2.5
++ Five numbers : What is the mean absolute deviation of 31, 24, 28, 36 and 26? ==> 3.6
+check (2+5+1+7+3)/5
+- 31 + 24 + 28 + 36 + 26 = 145 ; 145 ÷ 5 = 29
+- 2, 5, 1, 7, 3
+- 2 + 5 + 1 + 7 + 3 = 18 ; 18 ÷ 5 = 3.6
++ One is the mean itself : What is the mean absolute deviation of 10, 13, 18 and 11? ==> 2.5
+check (3+0+5+2)/4
+- 10 + 13 + 18 + 11 = 52 ; 52 ÷ 4 = 13
+- 3, 0, 5, 2
+- 3 + 0 + 5 + 2 = 10 ; 10 ÷ 4 = 2.5
+tip The distances below the mean and above it add up to the same. If they don't, look for a mistake.
