@@ -9,6 +9,12 @@ jest.mock("~/lib/clients", () => ({
   supabase: { from: (table: string) => mockFrom(table) as unknown },
 }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
+const mockProgress = jest.fn();
+jest.mock("~/api/progress", () => ({
+  useProgress: ({ enabled }: { enabled: boolean }) => ({
+    data: enabled ? (mockProgress() as unknown) : undefined,
+  }),
+}));
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 
@@ -19,7 +25,7 @@ type Props = React.ComponentProps<typeof QuizResults>;
 const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
   <QueryClientProvider client={client}>
     <QuizResults
-      trick={{ id: 7, title: "Times 11" }}
+      trick={{ id: 7, name: "times_11", title: "Times 11" }}
       problems={problems}
       answers={answers}
       times={answers.map(() => 30)}
@@ -29,6 +35,7 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       onRedo={jest.fn()}
       onNew={jest.fn()}
       onSeeTrick={jest.fn()}
+      onClose={jest.fn()}
       {...props}
     />
   </QueryClientProvider>
@@ -46,6 +53,7 @@ const settle = () => act(() => Promise.resolve());
 
 beforeEach(() => {
   mockSession(null);
+  mockProgress.mockReturnValue({ member: false });
 });
 
 test("scores unanswered problems as skipped", async () => {
@@ -109,6 +117,31 @@ test.each<[string, string[], Partial<Props>]>([
   const insert = mockInsert(() => Promise.resolve());
   await render(resultsPage(answers, props));
   expect(insert).not.toHaveBeenCalled();
+});
+
+test("a member's practice takes the trick off the list, whatever the score", async () => {
+  mockSession(signedIn);
+  mockProgress.mockReturnValue(undefined);
+  const insert = mockInsert(() => Promise.resolve());
+  const view = await render(resultsPage(["$6$"], { isPractice: true }));
+  screen.getByText("Practice scores are not kept.");
+  mockProgress.mockReturnValue({
+    member: true,
+    to_fix: [{ trick: "times_11" }],
+  });
+  await view.rerender(resultsPage(["$6$"], { isPractice: true }));
+  await settle();
+  expect(insert).toHaveBeenCalledTimes(1);
+  expect(insert).toHaveBeenCalledWith({
+    user_id: "user-1",
+    model_id: 7,
+    type: "practice",
+    result: {},
+  });
+  // The list that arrives after saving no longer has it.
+  mockProgress.mockReturnValue({ member: true, to_fix: [] });
+  await view.rerender(resultsPage(["$6$"], { isPractice: true }));
+  screen.getByText("This trick is off your list.");
 });
 
 test("lets the user try again when saving fails", async () => {

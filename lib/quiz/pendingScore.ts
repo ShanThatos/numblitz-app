@@ -23,6 +23,19 @@ export const saveScore = async (userId: string, { modelId, result }: Score) => {
     .throwOnError();
 };
 
+/** Only that it was finished: it takes the trick off a member's list. */
+export const savePractice = async (userId: string, modelId: number) => {
+  await supabase
+    .from("scores")
+    .insert({
+      user_id: userId,
+      model_id: modelId,
+      type: "practice",
+      result: {},
+    })
+    .throwOnError();
+};
+
 /** On the website, signing in loads the page again, so the score waits here. */
 export const keepScoreForSignIn = (score: Score) =>
   AsyncStorage.setItem(KEY, JSON.stringify({ ...score, at: Date.now() }));

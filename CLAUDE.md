@@ -4,13 +4,13 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 
 ## How it fits together
 
-| Part | Where it runs | How it ships |
-|---|---|---|
-| Website, https://numblitz.shanthatos.dev | EAS Hosting, behind Cloudflare | `npm run build:web` |
-| iOS app, App Store ID 6737863219 | App Store | `npm run build:ios:prod` builds and submits |
-| Problem API | Supabase Edge Function `problems` | Deployed with the Supabase connector from `numblitz-server` |
+| Part                                                    | Where it runs                             | How it ships                                                                         |
+| ------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| Website, https://numblitz.shanthatos.dev                | EAS Hosting, behind Cloudflare            | `npm run build:web`                                                                  |
+| iOS app, App Store ID 6737863219                        | App Store                                 | `npm run build:ios:prod` builds and submits                                          |
+| Problem API                                             | Supabase Edge Function `problems`         | Deployed with the Supabase connector from `numblitz-server`                          |
 | Ending an Apple sign-in link when an account is deleted | Supabase Edge Function `disconnect-apple` | Deployed with the Supabase connector from `supabase/functions` here, `verify_jwt` on |
-| Database and sign-in | Supabase project `uhfwvrttwkpkezltxzpv` | Changed directly; no migrations are in git yet |
+| Database and sign-in                                    | Supabase project `uhfwvrttwkpkezltxzpv`   | Changed directly; no migrations are in git yet                                       |
 
 - The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. There is no backup server. The app and the function each try again after a brief failure.
 - Adding a trick is a database change, not a code change. A trick needs a row in each of:
@@ -26,6 +26,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 You own this product. Plan, build, test, merge your own pull requests, release, add tricks and look after the services without waiting for the owner.
 
 Ask the owner first only when something:
+
 - deletes or exposes user data (`profiles`, `scores`, accounts), or loosens database access rules
 - costs money or changes a paid plan
 - needs the owner's own sign-in, or accepts legal terms
@@ -57,7 +58,7 @@ Local runs need `EXPO_PUBLIC_SUPABASE_API_URL` and `EXPO_PUBLIC_SUPABASE_API_KEY
 ## Starting points
 
 - `app/tournament`: Saturday competitions, 9 AM to 5 PM Texas time. No page links to it yet, and `/tournament` says that none is planned unless a contest is shown. A parent signs up one child for each account on `/tournament/join`: entering a code from an email is their yes, and signs in. `/tournament/sign-in` works the same way later. The page calls it a competition, never a game. The server side is `supabase/functions/contest` in `numblitz-server`.
-- `components/screens/progress`: what members see on `/profile` in place of their scores. It lists the tricks they miss, and `/tournament/practice` makes 20 new problems from them. The function `contest` works out the list. Everyone else sees only the scores.
+- `components/screens/progress`: what members see on `/profile` in place of their scores. It lists at most five tricks they missed lately, each with a link to its practice. Finishing one practice or quiz takes a trick off the list. The function `contest` works out the list. Everyone else sees only the scores.
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
 - `node scripts/healthcheck.js` checks the live site: pages, every trick, and three whole quizzes, one of them on a phone screen. A scheduled task runs it daily. It needs Playwright with Chromium.

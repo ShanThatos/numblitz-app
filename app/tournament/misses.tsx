@@ -1,15 +1,9 @@
-import {
-  MissedTrick,
-  useMissedTricks,
-  useTestReview,
-  useTournaments,
-} from "~/api/tournaments";
+import { MissedTrick, useMissedTricks, useTestReview } from "~/api/tournaments";
 import { trickPath } from "~/api/tricks";
 import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
-import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
@@ -91,14 +85,11 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
 export default function TournamentMissesScreen() {
   useStatusBar("page");
   const { entry } = useLocalSearchParams<{ entry: string }>();
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const goBack = useGoBack(`/tournament/results?entry=${entry}`);
   const { data: review, isError, refetch } = useTestReview(entry);
   const misses = review?.out ? missesOf(review) : [];
-  const names = missedTrickNames(misses);
-  const { data: tricks } = useMissedTricks(names);
-  const { data: tournaments } = useTournaments();
+  const { data: tricks } = useMissedTricks(missedTrickNames(misses));
 
   if (review?.out === false)
     return <Redirect href={`/tournament/results?entry=${entry}`} />;
@@ -132,22 +123,6 @@ export default function TournamentMissesScreen() {
             ))}
           </View>
         </ScrollView>
-        {names.length > 0 && tournaments?.member && (
-          <View
-            className="bg-pale"
-            style={{ paddingBottom: Math.max(insets.bottom, 12) }}
-          >
-            <View className="mx-auto w-full max-w-[640px] px-4 pt-3">
-              <Button
-                onPress={() => {
-                  router.push("/tournament/practice");
-                }}
-              >
-                Practice my mistakes
-              </Button>
-            </View>
-          </View>
-        )}
       </View>
     </TournamentPage>
   );
