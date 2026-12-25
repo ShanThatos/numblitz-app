@@ -112,7 +112,7 @@ export const mathWidth = (source: string, weight?: MathWeight) => {
 };
 
 const NOTATION =
-  /\{([^{}/~]*)\/([^{}]*)\}|\{([\d.]*)~(\d+)\}|\^(\w+)|_(\w+)|([a-zA-Z]{2,})|([$&])/g;
+  /\{([^{}/~]*)\/([^{}]*)\}|\{([\d.]*)~(\d+)\}|\^(\w+)|_(\w+)|([a-zA-Z]{2,})|√(\d+)|([$&])/g;
 
 const notationToTex = (source: string): string =>
   source
@@ -127,6 +127,7 @@ const notationToTex = (source: string): string =>
         power?: string,
         base?: string,
         letters?: string,
+        root?: string,
         sign?: string,
       ) => {
         if (top !== undefined && bottom !== undefined) {
@@ -136,6 +137,7 @@ const notationToTex = (source: string): string =>
           return `${start ?? ""}\\overline{${repeats}}`;
         if (power !== undefined) return `^{${power}}`;
         if (base !== undefined) return `_{${base}}`;
+        if (root !== undefined) return `\\sqrt{${root}}`;
         return letters ? `\\text{${letters}}` : `\\${sign ?? ""}`;
       },
     )

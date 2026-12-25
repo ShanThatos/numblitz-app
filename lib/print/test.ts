@@ -166,13 +166,7 @@ const footer = (
     const text = `Page ${page.toString()} of ${pages.toString()}`;
     draw(pdf, typeset(text, style), PAGE.width / 2, y, "center");
   }
-  draw(
-    pdf,
-    typeset("numblitz.shanthatos.dev", style),
-    PAGE.width - MARGIN,
-    y,
-    "right",
-  );
+  draw(pdf, typeset("numblitz.app", style), PAGE.width - MARGIN, y, "right");
 };
 
 const heading = (pdf: Pdf, test: PrintedTest, title: string, note: string) => {

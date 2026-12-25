@@ -25,6 +25,14 @@ const expect = (condition, message) => {
   if (!condition) throw new Error(message);
 };
 
+const until = async (what, condition, timeout = 60_000) => {
+  const end = Date.now() + timeout;
+  while (!condition()) {
+    if (Date.now() > end) throw new Error(`waited too long for ${what}`);
+    await sleep(500);
+  }
+};
+
 // Each check starts the app again, so one failure does not cause the next.
 const check = async (name, run) => {
   const started = Date.now();
@@ -498,6 +506,58 @@ const main = async () => {
     expect(state.accountsDeleted === 1, "the account was not deleted");
     await phone.find(ELEVEN);
     phone.shot("after deleting the account");
+  });
+
+  // Expo sends new code to installed apps. An app fetches it while it runs, and
+  // uses it at the next start.
+  const started = async (update) => {
+    state.runningUpdate = null;
+    await phone.launch();
+    await phone.find(ELEVEN);
+    await until("the app to ask for updates", () => state.runningUpdate);
+    expect(
+      state.runningUpdate === update,
+      `the app runs ${state.runningUpdate}, not ${update}`,
+    );
+  };
+  const fetched = async (update) => {
+    state.updateFiles.clear();
+    state.update = update;
+    await phone.launch();
+    await until("the app to fetch the update", () =>
+      state.updateFiles.has(update.manifest.launchAsset.key),
+    );
+    await sleep(5000);
+  };
+  const newCode = backend.makeUpdate();
+
+  await check("new code arrives and is used at the next start", async () => {
+    await fetched(newCode);
+    await started(newCode.id);
+    phone.shot("home from an update");
+    await openEleven();
+    await sleep(1000);
+    phone.shot("trick page from an update");
+    const problems = await startQuiz();
+    await pressKeys(keysFor(problems[0].answer));
+    phone.shot("quiz from an update");
+  });
+
+  await check("code that can't start is thrown away", async () => {
+    await fetched(backend.makeUpdate('throw new Error("broken on purpose");'));
+    // The first start fails and goes back by itself.
+    await phone.launch();
+    await phone.find(ELEVEN);
+    await started(newCode.id);
+  });
+
+  await check("an update can be undone", async () => {
+    state.update = backend.BACK_TO_BUILT_IN;
+    await phone.launch();
+    await phone.find(ELEVEN);
+    await sleep(5000);
+    await started(state.builtInUpdate);
+    phone.shot("home after undoing an update");
   });
 
   for (const request of new Set(state.unknown)) {
