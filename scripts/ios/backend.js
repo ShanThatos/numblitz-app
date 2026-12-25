@@ -38,6 +38,10 @@ const TOKEN = [
 const state = {
   profile: null,
   scores: [],
+  // Whether the next sign-in is the first one of its account.
+  isNewAccount: true,
+  // The best scores that the account took over from the device, by trick id.
+  deviceScores: {},
   accountsDeleted: 0,
   // Every set of problems given to the app, newest last.
   quizzes: [],
@@ -68,6 +72,7 @@ const reset = () => {
     avatar_url: null,
   };
   state.scores = [];
+  state.deviceScores = {};
 };
 reset();
 
@@ -119,17 +124,21 @@ const accountRows = (table, params) => {
         .map((row) => ({ ...row, score: row.result.score }))
         .reverse();
     case "models_top_practice_quiz_scores_view":
-      return [...new Set(state.scores.map((row) => row.model_id))].map(
-        (id) => ({
-          user_id: USER.id,
-          model_id: id,
-          topscores: state.scores
-            .filter((row) => row.model_id === id)
-            .map(({ result }) => result.score)
-            .sort((a, b) => b - a)
-            .slice(0, 3),
-        }),
-      );
+      return [
+        ...new Set([
+          ...state.scores.map((row) => row.model_id),
+          ...Object.keys(state.deviceScores).map(Number),
+        ]),
+      ].map((id) => ({
+        user_id: USER.id,
+        model_id: id,
+        topscores: state.scores
+          .filter((row) => row.model_id === id)
+          .map(({ result }) => result.score)
+          .concat(state.deviceScores[id] ?? [])
+          .sort((a, b) => b - a)
+          .slice(0, 3),
+      }));
   }
   return null;
 };
@@ -282,6 +291,12 @@ const handle = async (request, body) => {
     };
   }
   if (pathname === "/auth/v1/logout") return { status: 204 };
+
+  // The real one is in the migration take_device_scores.
+  if (pathname === "/rest/v1/rpc/take_device_scores" && signedIn) {
+    if (state.isNewAccount) state.deviceScores = JSON.parse(body).best;
+    return { json: state.isNewAccount };
+  }
 
   if (pathname === "/rest/v1/rpc/delete_user" && signedIn) {
     state.accountsDeleted++;

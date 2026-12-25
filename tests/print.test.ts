@@ -1,11 +1,12 @@
-import { PrintedTest } from "~/api/prints";
+import { PrintedTest, testCode } from "~/api/prints";
 import { Pdf } from "~/lib/print/pdf";
 import {
   blankLabels,
   keyAnswer,
+  numberOf,
+  printAll,
   printKey,
   printTest,
-  testCode,
   withEquals,
 } from "~/lib/print/test";
 import { typeset } from "~/lib/print/typeset";
@@ -67,7 +68,7 @@ test.each([
   [{ format: "mixed", units: "(mixed number)" }, ["(mixed number)"]],
   [{ format: "number", units: "(base 3)" }, ["(base 3)"]],
   [{ format: "multiplechoice" }, ["(letter)"]],
-  [{ exact: 3.7 }, ["(estimate)"]],
+  [{ exact: 3.7 }, []],
   [{ format: "number", units: "" }, []],
 ] as [Partial<Question>, string[]][])(
   "names the form at the blank of %j",
@@ -115,6 +116,29 @@ test("breaks lines, but not between a number and its unit", () => {
   }
 });
 
+test("puts a star at an estimate", () => {
+  expect(numberOf(question({ exact: 3.7 }), 9)).toBe("*10.");
+  expect(numberOf(question(), 10)).toBe("11.");
+});
+
+test("prints the steps after the key, or only the answers without them", () => {
+  const pagesOf = (file: string) => Number(/Count (\d+) /.exec(file)?.[1]);
+  const step = (math: string) => ({ do: "Do this.", math: [math] });
+  const withSteps = (math: string) => ({
+    ...test80,
+    steps: test80.questions.map(() => [step(math), step(math), step(math)]),
+  });
+  const short = pagesOf(printKey(test80));
+  const long = pagesOf(printKey(withSteps("$25 \\times 4 = 100$")));
+  expect(long).toBeGreaterThan(short);
+  expect(pagesOf(printAll(withSteps("$25 \\times 4 = 100$")))).toBe(long + 2);
+  // A step that can't be drawn doesn't cost the teacher the rest.
+  const log = jest.spyOn(console, "error").mockImplementation();
+  expect(pagesOf(printKey(withSteps("5 €")))).toBe(short);
+  expect(log).toHaveBeenCalledTimes(80);
+  log.mockRestore();
+});
+
 test("refuses what it can't draw, rather than leave it out", () => {
   const style = { width: 200, size: 10 };
   expect(() => typeset("5 €", style)).toThrow(/can't print/);
@@ -123,9 +147,8 @@ test("refuses what it can't draw, rather than leave it out", () => {
   );
 });
 
-test("fits a test on one sheet and its key on one page", () => {
+test("fits a test on one sheet", () => {
   expect(printTest(test80)).toContain("/Count 2 ");
-  expect(printKey(test80)).toContain("/Count 1 ");
   expect(testCode(test80)).toBe("7F3A0");
   // Smaller print makes room for more long questions.
   const long = Array.from({ length: 80 }, (_, i) =>
@@ -135,7 +158,7 @@ test("fits a test on one sheet and its key on one page", () => {
 });
 
 test("says exactly where each part of the file is", () => {
-  for (const file of [printTest(test80), printKey(test80)]) {
+  for (const file of [printTest(test80), printAll(test80)]) {
     // One byte for each character, or the numbers would be wrong.
     // eslint-disable-next-line no-control-regex
     expect(file).toMatch(/^[\x00-\x7f]*$/);

@@ -392,6 +392,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      take_device_scores: {
+        Args: { best: Json };
+        Returns: boolean;
+      };
     };
     Enums: {
       [_ in never]: never;
