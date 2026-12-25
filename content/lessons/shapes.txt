@@ -176,3 +176,88 @@ check 4*27
 - 1 cubic yard = 3 × 3 × 3 = 27 cubic feet
 - 4 ÷ 1 = 4
 - 4 × 27 = 108
+
+# right_triangles
+> One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
+## 3-4-5 and friends
+= a^2 + b^2 = c^2
+@ $a$, $b$ = the legs, $c$ = the hypotenuse
+? The legs are 9 and 12. What is the hypotenuse? ==> 15
+check Math.hypot(9,12)
+1. Divide the two sides you know by their greatest common divisor.
+- 9 ÷ 3 = 3 ; 12 ÷ 3 = 4
+2. Find the missing side in the table.
+- 3-4-5, so it is 5
+3. Multiply back.
+- 5 × 3 = 15
+table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
++ A leg is missing : The hypotenuse is 26 and one leg is 10. What is the other leg? ==> 24
+check Math.sqrt(26**2-10**2)
+- 10 ÷ 2 = 5 ; 26 ÷ 2 = 13
+- 5-12-13, so it is 12
+- 12 × 2 = 24
++ Bigger numbers : The legs are 45 and 24. What is the hypotenuse? ==> 51
+check Math.hypot(45,24)
+- 45 ÷ 3 = 15 ; 24 ÷ 3 = 8
+- 8-15-17, so it is 17
+- 17 × 3 = 51
+tip Area is half of leg × leg. If you only know one leg and the hypotenuse, find the other leg first.
+## 45-45-90
+= $\text{hypotenuse} = \text{leg} \times \sqrt{2}$
+when The angles are 45°, 45° and 90°, or both legs are the same
+? The legs are 7. The hypotenuse is $k\sqrt{2}$. What is $k$? ==> 7
+check 7
+1. Put what you know in the formula.
+- $\text{hypotenuse} = 7 \times \sqrt{2}$
+2. Match it with what they ask.
+- $7\sqrt{2} = k\sqrt{2}$, so $k = 7$
++ The hypotenuse has a root : The hypotenuse is $9\sqrt{2}$. How long is each leg? ==> 9
+check 9
+- $9\sqrt{2} = \text{leg} \times \sqrt{2}$
+- The leg is 9
++ The hypotenuse has no root: take half : The hypotenuse is 10. Each leg is $k\sqrt{2}$. What is $k$? ==> 5
+check 5
+- $10 = k\sqrt{2} \times \sqrt{2} = k \times 2$
+- 10 ÷ 2 = 5
+why It is half of a square, cut from corner to corner. The legs are the same, so $c^2 = 2 \times \text{leg}^2$.
+## 30-60-90
+= $\text{hypotenuse} = 2 \times \text{short leg}$
+= $\text{long leg} = \text{short leg} \times \sqrt{3}$
+when The angles are 30°, 60° and 90°
+? The hypotenuse is 18. The long leg is $k\sqrt{3}$. What is $k$? ==> 9
+check 9
+1. Find the short leg.
+- 18 ÷ 2 = 9
+2. Use it to get the side they ask for.
+- $\text{long leg} = 9\sqrt{3}$, so $k = 9$
++ From the short leg : The short leg is 6. How long is the hypotenuse? ==> 12
+check 12
+- The short leg is 6
+- 2 × 6 = 12
++ From the long leg : The long leg is $5\sqrt{3}$. How long is the hypotenuse? ==> 10
+check 10
+- $5\sqrt{3} = \text{short leg} \times \sqrt{3}$, so it is 5
+- 2 × 5 = 10
+why It is half of a triangle with three equal sides. The short leg is half of one side.
+## Sides 1 apart
+= $\text{long leg} + \text{hypotenuse} = \text{short leg}^2$
+when The two longer sides are whole numbers that are 1 apart
+? The short leg is 9, and the other sides are 1 apart. What is the hypotenuse? ==> 41
+check (81+1)/2
+1. Square the short leg. The other two sides add to it.
+- 9^2 = 81
+2. Split it into two numbers that are 1 apart.
+- 81 = 40 + 41
+3. The bigger one is the hypotenuse.
+- 41
++ The longer leg : The short leg is 11, and the other sides are 1 apart. What is the longer leg? ==> 60
+check (121-1)/2
+- 11^2 = 121
+- 121 = 60 + 61
+- The smaller one: 60
++ A bigger square : The short leg is 25, and the other sides are 1 apart. What is the hypotenuse? ==> 313
+check (625+1)/2
+- 25^2 = 625
+- 625 = 312 + 313
+- 313
+why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
