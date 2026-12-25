@@ -10,6 +10,7 @@ module.exports = defineConfig([
   globalIgnores([
     ".expo/",
     "dist/",
+    "public/",
     "expo-env.d.ts",
     "eslint.config.js",
     "babel.config.js",
