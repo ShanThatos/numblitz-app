@@ -242,8 +242,9 @@ export default function TournamentScreen() {
         x.entry?.finished,
     )
     .reverse();
-  // Each level has its own test, and a student takes one.
-  const own = current.find(({ suits, entry }) => suits || entry);
+  // Each level has its own test, and a student takes one, also after a new grade.
+  const own =
+    current.find(({ entry }) => entry) ?? current.find(({ suits }) => suits);
   const { student } = data;
 
   const header = (
