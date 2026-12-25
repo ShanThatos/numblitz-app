@@ -38,7 +38,8 @@ export function TournamentPage({
           </Text>
           <Button
             onPress={() => {
-              router.push("/profile");
+              // Families sign in with a code by email. It leads to all their tests.
+              router.push("/tournament/sign-in");
             }}
           >
             Sign in

@@ -1,3 +1,4 @@
+import { useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
@@ -5,6 +6,7 @@ import { Text } from "~/components/ui/Text";
 import { supabase } from "~/lib/clients";
 import { ColorMode, useColorMode } from "~/lib/theme";
 import { cn } from "~/lib/utils";
+import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
 
@@ -55,11 +57,42 @@ const Colors = () => {
   );
 };
 
+const StudentRow = () => {
+  const router = useRouter();
+  const { data: profile } = useProfile();
+  if (!profile) return null;
+  const { full_name: name, grade } = profile.data;
+  return (
+    <View className="gap-2.5">
+      <Text role="heading" aria-level={2} className="text-xl font-bold">
+        Student
+      </Text>
+      <View className="flex-row items-center gap-3">
+        <Text className="flex-1 text-[17px]">
+          {name && grade
+            ? `${name}, grade ${grade.toString()}`
+            : "No name and grade yet"}
+        </Text>
+        <Button
+          small
+          look="outline"
+          onPress={() => {
+            router.push("/profile/student");
+          }}
+        >
+          {name && grade ? "Change" : "Add"}
+        </Button>
+      </View>
+    </View>
+  );
+};
+
 /** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
   const { session } = useSession();
   return (
     <>
+      {session && <StudentRow />}
       <Colors />
       {session && (
         <View className="gap-3">

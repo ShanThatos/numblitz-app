@@ -5,6 +5,7 @@ import "~/lib/interops";
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "~/components/contexts/session";
+import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import { PageFade } from "~/components/ui/motion";
 import usePageHead from "~/hooks/use-page-head";
 import { queryClient } from "~/lib/clients";
@@ -58,6 +59,7 @@ function Screens() {
         <Stack.Screen name="tournament/test" options={{ animation: "fade" }} />
         <Stack.Screen name="search" options={{ animation: "fade" }} />
       </Stack>
+      <AskForStudent />
     </>
   );
 }

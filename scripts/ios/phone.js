@@ -247,6 +247,20 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
+  // A text box shares its name with the words above it, which are smaller, so
+  // `tap` would find those and the keyboard would stay closed.
+  async tapBox(name) {
+    let box;
+    await this.waitUntil(`the text box ${name}`, (elements) => {
+      box = this.pick(
+        elements.filter(({ type }) => type === "TextField"),
+        name,
+      );
+      return box;
+    });
+    await this.tapElement(box);
+  }
+
   // One key at a time, because a slow simulator loses keys typed all at once.
   async type(text) {
     for (const key of text) {
