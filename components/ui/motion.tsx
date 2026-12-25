@@ -184,7 +184,8 @@ export function Drawer({
           // Its own height, also while less of it can be seen.
           className="shrink-0"
           onLayout={({ nativeEvent: { layout } }) => {
-            setHeight(layout.height);
+            // A page of the website that isn't on top is hidden, which makes it 0.
+            if (layout.height) setHeight(layout.height);
           }}
         >
           {children}
