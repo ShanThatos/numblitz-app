@@ -3,6 +3,16 @@ import { ask } from "./tournaments";
 import { TrickSummary } from "./tricks";
 import { useQueryFocusRefetch } from "./utils";
 
+export interface PracticeTests {
+  /** How many a practice test has, and how long it takes. */
+  questions: number;
+  minutes: number;
+  /** Whether one is started and its time isn't up. */
+  running: boolean;
+  /** The latest practice tests, oldest first. */
+  tests: { entry: string; started_at: string; score: number }[];
+}
+
 export interface MemberProgress {
   member: true;
   /** The student's. */
@@ -11,15 +21,10 @@ export interface MemberProgress {
   to_fix: { trick: string }[];
   /** Past competitions, oldest first. */
   tests: { entry: string; opens_at: string; score: number }[];
-  practice: {
-    /** How many a practice test has, and how long it takes. */
-    questions: number;
-    minutes: number;
-    /** Whether one is started and its time isn't up. */
-    running: boolean;
-    /** The latest practice tests, oldest first. */
-    tests: { entry: string; started_at: string; score: number }[];
-  };
+  /** Number sense. */
+  practice: PracticeTests;
+  /** Null for students below grade 6. */
+  math_practice: PracticeTests | null;
 }
 
 type Progress = MemberProgress | { member: false };

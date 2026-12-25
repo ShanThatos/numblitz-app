@@ -49,6 +49,8 @@ interface Score {
   contest: string | null;
   title: string;
   score: number;
+  /** What each answer adds. General math takes nothing off for a skipped question. */
+  points: { right: number; wrong: number; skipped: number };
 }
 
 /** What a student gets once the results are out. */
@@ -185,6 +187,10 @@ export const startTest = (contest: string) =>
 
 /** For members. Goes on with the one that is running, if there is one. */
 export const startPracticeTest = () => ask<RunningTest>("/practice", {});
+
+/** The same in general math, for grade 6 and up. */
+export const startMathPracticeTest = () =>
+  ask<RunningTest>("/practice", { subject: "math" });
 
 export const saveTest = (entry: string, answers: string[]) =>
   ask("/save", { entry, answers });

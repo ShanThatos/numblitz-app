@@ -1,15 +1,17 @@
-import { MemberProgress } from "~/api/progress";
+import { PracticeTests } from "~/api/progress";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
-import { useRouter } from "expo-router";
+import { Href, useRouter } from "expo-router";
 
-type PracticeTestProps = Pick<
-  MemberProgress["practice"],
-  "questions" | "minutes" | "running"
->;
+type PracticeTestProps = Omit<PracticeTests, "tests"> & {
+  title: string;
+  page: Href;
+};
 
 /** Starts a new test, made like the ones in competitions. */
 export function PracticeTest({
+  title,
+  page,
   questions,
   minutes,
   running,
@@ -17,7 +19,7 @@ export function PracticeTest({
   const router = useRouter();
   return (
     <TestCard
-      title="Practice test"
+      title={title}
       note={
         running
           ? "The clock is running"
@@ -27,7 +29,7 @@ export function PracticeTest({
       <Button
         small
         onPress={() => {
-          router.push("/tournament/practice");
+          router.push(page);
         }}
       >
         {running ? "Go on" : "Start"}

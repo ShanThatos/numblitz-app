@@ -69,7 +69,7 @@ test("submits the letter of the selected choice, or nothing", async () => {
   const onFinish = await open([problem, problem]);
   await fireEvent(screen.getAllByRole("radio")[1], "pressIn");
   await fireEvent.press(screen.getByText("Enter"));
-  await fireEvent.press(screen.getByText("Enter"));
+  await fireEvent.press(screen.getByText("Skip"));
   expect(onFinish).toHaveBeenCalledWith(
     expect.objectContaining({ answers: ["B", ""] }),
   );

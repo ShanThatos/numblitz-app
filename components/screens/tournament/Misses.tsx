@@ -57,7 +57,9 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           <Text className="text-[15px] text-soft">Skipped</Text>
         ) : (
           <View className="flex-row items-center gap-1.5">
-            <Text className="text-[15px] text-soft">You typed</Text>
+            <Text className="text-[15px] text-soft">
+              {problem.choices ? "You chose" : "You typed"}
+            </Text>
             <ProblemText size={16} color={colors.soft}>
               {written(problem, answer)}
             </ProblemText>

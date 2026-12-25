@@ -1,4 +1,4 @@
-import { MemberProgress, tricksToFix } from "~/api/progress";
+import { MemberProgress, PracticeTests, tricksToFix } from "~/api/progress";
 import { usePracticeQuizScores } from "~/api/scores";
 import { TrickSummary } from "~/api/tricks";
 import { AccountSettings } from "~/components/screens/profile/AccountSettings";
@@ -14,6 +14,17 @@ import { PracticeTest } from "./PracticeTest";
 import { TestScores } from "./TestScores";
 import { TricksToFix } from "./TricksToFix";
 
+const PracticeScores = ({
+  title,
+  tests,
+}: Pick<PracticeTests, "tests"> & { title: string }) =>
+  tests.length > 0 && (
+    <TestScores
+      title={title}
+      tests={tests.map((test) => ({ ...test, at: test.started_at }))}
+    />
+  );
+
 /** What a member should practice next, and how it is going. For the student and the parents alike. */
 export function ProgressView({
   progress,
@@ -26,10 +37,7 @@ export function ProgressView({
 }) {
   const { data: quizzes } = usePracticeQuizScores();
   const toFix = tricksToFix(progress, tricks);
-  const practiceTests = progress.practice.tests.map((test) => ({
-    ...test,
-    at: test.started_at,
-  }));
+  const { practice, math_practice: math } = progress;
   const competitions = progress.tests.map((test) => ({
     ...test,
     at: test.opens_at,
@@ -79,10 +87,25 @@ export function ProgressView({
           </View>
         )}
         <View className="gap-5">
-          <PracticeTest {...progress.practice} />
-          {practiceTests.length > 0 && (
-            <TestScores title="Practice scores" tests={practiceTests} />
-          )}
+          <View className="gap-2.5">
+            <PracticeTest
+              {...practice}
+              title={math ? "Number sense test" : "Practice test"}
+              page="/tournament/practice"
+            />
+            {math && (
+              <PracticeTest
+                {...math}
+                title="General math test"
+                page="/tournament/math-practice"
+              />
+            )}
+          </View>
+          <PracticeScores
+            title={math ? "Number sense practice" : "Practice scores"}
+            {...practice}
+          />
+          {math && <PracticeScores title="General math practice" {...math} />}
           {competitions.length > 0 && (
             <TestScores
               title="Competitions"
