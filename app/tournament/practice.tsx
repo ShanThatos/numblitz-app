@@ -1,66 +1,74 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGenerateModelProblems } from "~/api/mathgen/generate";
-import { MissedTrick, useMissedTricks, useTestReview } from "~/api/tournaments";
-import { Typing } from "~/api/tricks";
-import { MathProblem } from "~/api/types";
+import {
+  MemberProgress,
+  TrickToFix,
+  useProgress,
+  useSavePractice,
+  withTricks,
+} from "~/api/progress";
+import { MissedTrick, useMissedTricks } from "~/api/tournaments";
+import { Typing, useTricks } from "~/api/tricks";
+import { PracticeResults } from "~/components/screens/progress/PracticeResults";
 import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
-import ResultsView from "~/components/screens/results/ResultsView";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
-import { Button } from "~/components/ui/Button";
 import useGoBack from "~/hooks/use-go-back";
-import useWideScreen from "~/hooks/use-wide-screen";
-import { missedTrickNames, missesOf } from "~/lib/tournament";
-import { Redirect, useLocalSearchParams } from "expo-router";
-
-const PROBLEM_COUNT = 20;
-
-const shuffle = <T,>(items: T[]) =>
-  items
-    .map((item) => ({ item, at: Math.random() }))
-    .sort((a, b) => a.at - b.at)
-    .map(({ item }) => item);
+import { gradeQuiz } from "~/lib/quiz/grade";
+import {
+  PracticeProblem,
+  shareProblems,
+  shuffle,
+} from "~/lib/tournament/practice";
+import { Redirect } from "expo-router";
 
 interface Practice {
-  problems: MathProblem[];
+  problems: PracticeProblem[];
   typing: Record<string, Typing | undefined>;
+  /** The tricks in it, in the order of the list. */
+  tricks: TrickToFix["trick"][];
   startedAt: number;
 }
 
-export default function TournamentPracticeScreen() {
-  const { entry } = useLocalSearchParams<{ entry: string }>();
-  const goBack = useGoBack(`/tournament/misses?entry=${entry}`);
-  const wide = useWideScreen();
-  const review = useTestReview(entry);
-  const tricks = useMissedTricks(
-    review.data?.out ? missedTrickNames(missesOf(review.data)) : [],
-  );
+/** 20 new problems from the tricks that a member missed. */
+export default function MistakePracticeScreen() {
+  const goBack = useGoBack("/profile");
+  const progress = useProgress();
+  const allTricks = useTricks();
   const generate = useGenerateModelProblems();
+  const savePractice = useSavePractice();
+
+  const isMember = !!progress.data?.member;
+  const toFix =
+    progress.data?.member && allTricks.data
+      ? withTricks(progress.data, allTricks.data).toFix
+      : null;
+  const pages = useMissedTricks(toFix?.map(({ trick }) => trick.name) ?? []);
 
   const [practice, setPractice] = useState<Practice | null>(null);
-  const [result, setResult] = useState<(QuizResult & { time: number }) | null>(
-    null,
-  );
+  const [result, setResult] = useState<QuizResult | null>(null);
+  const [after, setAfter] = useState<MemberProgress | null>(null);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(
-    async (missed: MissedTrick[]) => {
+    async (toFix: TrickToFix[], pages: MissedTrick[]) => {
       try {
-        const chosen = shuffle(missed).slice(0, PROBLEM_COUNT);
-        const each = Math.ceil(PROBLEM_COUNT / chosen.length);
-        const sets = await Promise.all(
-          chosen.map(({ name }) => generate(name, each)),
-        );
+        const shares = shareProblems(toFix.map(({ trick }) => trick.name));
         const typing: Practice["typing"] = {};
-        sets.forEach(({ problems }, i) => {
-          const { typing: known } = chosen[i];
-          for (const { name } of problems)
-            typing[name] = known[name] ?? known["*"];
-        });
-        const problems = shuffle(sets.flatMap((set) => set.problems));
+        const sets = await Promise.all(
+          shares.map(async ([trick, count]) => {
+            const { problems } = await generate(trick, count);
+            const known = pages.find(({ name }) => name === trick)?.typing;
+            for (const { name } of problems)
+              typing[name] = known?.[name] ?? known?.["*"];
+            return problems.map((problem) => ({ trick, problem }));
+          }),
+        );
         setResult(null);
+        setAfter(null);
         setPractice({
-          problems: problems.slice(0, PROBLEM_COUNT),
+          problems: shuffle(sets.flat()),
           typing,
+          tricks: toFix.slice(0, shares.length).map(({ trick }) => trick),
           startedAt: Date.now(),
         });
       } catch (error) {
@@ -71,59 +79,83 @@ export default function TournamentPracticeScreen() {
     [generate],
   );
 
-  const missed = tricks.data;
   const isLoaded = useRef(false);
   useEffect(() => {
-    if (!missed?.length || isLoaded.current) return;
+    // A saved list may be older than the last quiz.
+    if (isLoaded.current || progress.isFetching) return;
+    if (!toFix?.length || !pages.data) return;
     isLoaded.current = true;
     // Every state change in it happens after the problems arrive.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    void load(missed);
-  }, [load, missed]);
+    void load(toFix, pages.data);
+  }, [load, pages.data, progress.isFetching, toFix]);
 
-  const loadAgain = () => {
-    setPractice(null);
-    setFailed(false);
-    if (review.isError) void review.refetch();
-    else if (missed) void load(missed);
-    else void tricks.refetch();
+  const save = async ({ problems, startedAt }: Practice, done: QuizResult) => {
+    const { marks } = gradeQuiz(
+      problems.map(({ problem }) => problem),
+      done.answers,
+    );
+    try {
+      setAfter(
+        await savePractice(
+          startedAt,
+          problems.map(({ trick }, i) => [trick, marks[i] === "right"]),
+        ),
+      );
+    } catch (error) {
+      console.error(error);
+      setFailed(true);
+    }
   };
 
-  if (review.data?.out === false)
-    return <Redirect href={`/tournament/results?entry=${entry}`} />;
+  const tryAgain = () => {
+    setFailed(false);
+    if (practice && result) {
+      void save(practice, result);
+      return;
+    }
+    for (const query of [progress, allTricks, pages])
+      if (query.isError) void query.refetch();
+    isLoaded.current = false;
+  };
+
+  // Nothing to practice, or not a member.
+  if (
+    !practice &&
+    !progress.isFetching &&
+    (toFix?.length === 0 || (progress.data && !isMember))
+  )
+    return <Redirect href="/profile" />;
   return (
     <TournamentPage
-      ready={!!practice}
-      failed={failed || review.isError || tricks.isError}
-      onRetry={loadAgain}
+      ready={!!practice && (!result || !!after)}
+      failed={failed || progress.isError || allTricks.isError || pages.isError}
+      onRetry={tryAgain}
     >
       {practice &&
-        (result ? (
-          <ResultsView
-            title="Practice"
-            problems={practice.problems}
+        (result && after ? (
+          <PracticeResults
+            tricks={practice.tricks}
+            problems={practice.problems.map(({ problem }) => problem)}
             answers={result.answers}
-            times={result.times}
-            time={result.time}
-            note="Practice scores are not kept."
+            after={after}
+            left={toFix?.length ?? 0}
             onClose={goBack}
-            footer={
-              <Button look={wide ? "ink" : "strong"} onPress={loadAgain}>
-                New practice
-              </Button>
-            }
+            onMore={() => {
+              setPractice(null);
+              // The list is new, so its pages may still have to load.
+              isLoaded.current = false;
+            }}
           />
         ) : (
           <QuizView
             key={practice.startedAt}
             title="Practice"
-            problems={practice.problems}
+            problems={practice.problems.map(({ problem }) => problem)}
             typing={practice.typing}
             onFinish={(result) => {
-              setResult({
-                ...result,
-                time: (Date.now() - practice.startedAt) / 1000,
-              });
+              setResult(result);
+              void save(practice, result);
             }}
             onLeave={goBack}
           />
