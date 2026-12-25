@@ -1,6 +1,7 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { enterCode, messageFor, sendCode, SignUp } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
+import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { View } from "react-native";
 import { Problem } from "./Problem";
@@ -32,6 +33,19 @@ export const CodeStep = ({
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<"entering" | "sending">();
   const [result, setResult] = useState("");
+
+  // When a whole class signs in from one connection, some have to wait.
+  const [isSlow, setIsSlow] = useState(false);
+  useEffect(() => {
+    if (busy !== "entering") return;
+    const timer = setTimeout(() => {
+      setIsSlow(true);
+    }, 5000);
+    return () => {
+      clearTimeout(timer);
+      setIsSlow(false);
+    };
+  }, [busy]);
 
   const run = async (what: typeof busy, work: () => Promise<void>) => {
     setBusy(what);
@@ -73,6 +87,12 @@ export const CodeStep = ({
         textContentType="oneTimeCode"
       />
       <Problem>{result}</Problem>
+      {isSlow && (
+        <Text accessibilityLiveRegion="polite">
+          Many people are signing in from here, so this can take a few minutes.
+          Keep this page open. It goes on by itself.
+        </Text>
+      )}
       <View className="gap-3">
         <Button loading={busy === "entering"} onPress={enter}>
           {action}
