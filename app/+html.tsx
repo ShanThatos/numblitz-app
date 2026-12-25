@@ -107,10 +107,16 @@ try {
 // After signing in, Google sends people back with their session in the address.
 // It must not stay there or in the browser's history, and the router would keep
 // it, so it goes before the router starts. components/contexts/session.tsx uses it.
+// GoogleSignInButton.tsx saved the page where they pressed the button.
 const hideSession = `
 if (location.hash.indexOf("access_token=") > 0) {
   window.sessionFromAddress = location.hash.slice(1);
-  history.replaceState(null, "", location.pathname + location.search);
+  var page = location.pathname + location.search;
+  try {
+    page = sessionStorage.getItem("sign-in-page") || page;
+    sessionStorage.removeItem("sign-in-page");
+  } catch (error) {}
+  history.replaceState(null, "", page);
 }
 `;
 

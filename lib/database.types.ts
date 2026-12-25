@@ -126,18 +126,21 @@ export type Database = {
         Row: {
           avatar_url: string | null;
           full_name: string | null;
+          grade: number | null;
           id: string;
           recently_viewed: string;
         };
         Insert: {
           avatar_url?: string | null;
           full_name?: string | null;
+          grade?: number | null;
           id: string;
           recently_viewed?: string;
         };
         Update: {
           avatar_url?: string | null;
           full_name?: string | null;
+          grade?: number | null;
           id?: string;
           recently_viewed?: string;
         };

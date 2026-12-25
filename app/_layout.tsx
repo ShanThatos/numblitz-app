@@ -5,6 +5,7 @@ import "~/lib/interops";
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "~/components/contexts/session";
+import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import usePageHead from "~/hooks/use-page-head";
 import { queryClient } from "~/lib/clients";
 import { useColors, useSavedColorMode } from "~/lib/theme";
@@ -51,6 +52,7 @@ function Screens() {
           options={{ gestureEnabled: false }}
         />
       </Stack>
+      <AskForStudent />
     </>
   );
 }

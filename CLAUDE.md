@@ -45,7 +45,7 @@ Ask the owner first only when something:
 - Before each App Store release, run the `iOS app` workflow on the exact commit, and look at its pictures as well as its result. A simulator cannot test Google's own sign-in page, Sign in with Apple or vibration.
 - Write database changes as migrations in git, and back up affected tables first.
 - Hide a new trick (`hidden = true`) until many generated problems have been checked for correct answers.
-- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link and gives the person's next account no name.
+- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link.
 
 ## Commands
 
@@ -66,11 +66,19 @@ The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never pu
 - The owner's address, phone and email are in the table `contact`. Never put them in git.
 - Before a copy of anyone's data is made, set the day it is deleted, within 30 days.
 
+## Accounts
+
+- An account keeps its email address and the student's name and grade that someone typed, nothing else about a person. Google and Apple send names and pictures: triggers named `save_no_person` on the sign-in tables, and `keep_typed_profile` on `profiles`, leave them out.
+- One account is for one student. `AskForStudent` opens `/profile/student` after the first sign-in, on the home and profile pages. Only the function `contest` can save the name and grade (`POST /contest/student`).
+- One email address is one account, whether people use Google, Apple or a code by email. Supabase joins them. Apple's "Hide My Email" is the exception.
+- The words must say that signing up is for parents and teachers to do for a student (the owner's wish), without more steps.
+- Before a competition test starts, `ConfirmStudent` shows the name and grade.
+
 ## Starting points
 
 - `app/tournament`: Saturday competitions, 9 AM to 5 PM Texas time. Open to everyone since December 2026, and free for now. The daily database job `add-competitions` adds the tests of the coming Saturdays, hidden. **Someone must read all their questions, then set `hidden` to false**, or that Saturday doesn't open. The healthcheck fails when the next two Saturdays aren't shown. It is also the page that explains the competitions to families: the dates, grades and price on it come from the contests, so showing contests is all it takes. A parent signs up one child for each account on `/tournament/join`: entering a code from an email is their yes, and signs in. `/tournament/sign-in` works the same way later. `/tournament/mail-stop` stops the reminder and results emails as soon as it opens. The page calls it a competition, never a game. The server side is `supabase/functions/contest` in `numblitz-server`.
 - `components/screens/progress`: what members see on `/profile` in place of their scores. It lists at most five tricks they missed lately, each with a link to its practice. Finishing one practice or quiz takes a trick off the list. The function `contest` works out the list. Everyone else sees only the scores. It also has the practice test (`/tournament/practice`): 80 new questions for the student's grade, made, timed and graded like a competition, with the same screens. Opening that page starts the clock.
-- `app/teachers.tsx`: tests to print with their answer keys and solutions, for teachers and math club sponsors. Anyone signed in can make 10 a month. The end of the home page links to it, on the website only. `lib/print` draws the PDFs in the browser: `test.ts` has the layout, `typeset.ts` breaks lines and `pdf.ts` writes the file. The font looks like Times New Roman, as on real tests, while the website keeps Lexend. A star marks an estimate, on paper and online, and no test has multiple choice. The solutions are the steps in the table `trick_steps`; a problem without steps shows only its answer. Every trick has steps since December 2026. On paper each blank names the one form that is right, even where the app takes any.
+- `app/teachers.tsx`: tests to print with their answer keys and solutions, for teachers and math club sponsors. Anyone signed in can make 10 a month. Everyone else can download a sample, `lib/print/sample.json`, whose questions were made for it and were in no contest prepared by December 25, 2026. The end of the home page links to it, on the website only. `lib/print` draws the PDFs in the browser: `test.ts` has the layout, `typeset.ts` breaks lines and `pdf.ts` writes the file. The font looks like Times New Roman, as on real tests, while the website keeps Lexend. A star marks an estimate, on paper and online, and no test has multiple choice. The solutions are the steps in the table `trick_steps`; a problem without steps shows only its answer. Every trick has steps since December 2026. On paper each blank names the one form that is right, even where the app takes any.
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
 - `node scripts/healthcheck.js` checks the live site: pages, every trick, and three whole quizzes, one of them on a phone screen. A scheduled task runs it daily. It needs Playwright with Chromium.

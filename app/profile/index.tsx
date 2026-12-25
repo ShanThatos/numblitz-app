@@ -3,9 +3,8 @@ import { useProgress } from "~/api/progress";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { AccountSettings } from "~/components/screens/profile/AccountSettings";
-import AppleSignInButton from "~/components/screens/profile/AppleSignInButton";
-import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { ScoreList } from "~/components/screens/profile/ScoreList";
+import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { ProgressView } from "~/components/screens/progress/ProgressView";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
@@ -13,34 +12,32 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
-import { Image } from "expo-image";
 import { ChevronLeft, User } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SignIn = () => (
   <View className="gap-4 rounded-[18px] bg-pale p-5">
-    <Text className="text-center text-lg leading-6 font-semibold">
-      Sign in to keep your scores and see them on any device.
-    </Text>
-    <View className="mx-auto w-full max-w-[340px] gap-3">
-      <GoogleSignInButton />
-      <AppleSignInButton />
+    <View className="gap-1">
+      <Text
+        role="heading"
+        aria-level={2}
+        className="text-center text-xl leading-7 font-bold"
+      >
+        Sign up your student
+      </Text>
+      <Text className="text-center leading-[22px]">
+        For parents and teachers. An account keeps the scores on every device.
+      </Text>
     </View>
+    <SignInChoices />
     <PrivacyLink className="self-center" />
   </View>
 );
 
 const Person = () => {
   const { data: profile } = useProfile();
-  // Older versions of the app saved a picture of the person's initials, made by
-  // a website that was sent their name. The circle below shows the initial.
-  const savedPicture = profile?.data.avatar_url;
-  const picture = savedPicture?.startsWith("https://ui-avatars.com/")
-    ? null
-    : savedPicture;
-  // Apple gives no name to someone who connected before, and older versions of
-  // the app saved that as a blank one.
+  // Older versions of the app could save a blank one.
   const name = profile?.data.full_name?.trim() ?? "";
   const hasName = name.length > 0;
   return (
@@ -52,12 +49,6 @@ const Person = () => {
           </Text>
         ) : (
           profile && <User size={32} color="#121014" />
-        )}
-        {!!picture && (
-          <Image
-            source={{ uri: picture }}
-            style={{ position: "absolute", width: 64, height: 64 }}
-          />
         )}
       </View>
       <Text className="flex-1 text-2xl leading-8 font-bold">

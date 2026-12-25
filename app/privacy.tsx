@@ -77,11 +77,13 @@ export default function PrivacyScreen() {
           for permission by email.
         </Paragraph>
         <Paragraph>
-          Signing in with Google or Apple does not ask a parent. It saves the
-          email address, name and picture of that Google or Apple account. If
-          your child is under 13, please decide for them whether to sign in. If
-          your child signed in without you and you don’t want that, use “Delete
-          account” in NumBlitz or contact us, and we will delete the account.
+          Other accounts are for parents and teachers to make for one student,
+          but signing in does not check who does it. We save the email address,
+          not the name or picture of a Google or Apple account. Then we ask for
+          the student’s name and grade, which you can leave out. If your child
+          is under 13, please sign up for them. If your child signed in without
+          you and you don’t want that, use “Delete account” in NumBlitz or
+          contact us, and we will delete the account.
         </Paragraph>
       </Section>
 
@@ -95,9 +97,14 @@ export default function PrivacyScreen() {
             ],
             [
               "You sign in",
-              "Your email address. With Google or Apple, also the name and picture they give us. For each sign-in: the time, internet address, and type of browser or device.",
+              "Your email address. For each sign-in: the time, internet address, and type of browser or device. Google and Apple can also send us a name and picture, which we don’t save.",
               "If the account is new, also the best score for each trick from this device.",
-              "Why: to sign you in, show whose account it is, keep it safe and keep your progress.",
+              "Why: to sign you in, keep the account safe and keep your progress.",
+            ],
+            [
+              "You tell us about your student",
+              "The student’s name and grade.",
+              "Why: to show whose account it is, choose the right tests and fill in the competition sign-up for you.",
             ],
             [
               "You finish a quiz while signed in",
@@ -121,7 +128,7 @@ export default function PrivacyScreen() {
             ],
             [
               "A student takes a competition test",
-              "The questions, answers, score, and start and end times.",
+              "The questions, answers, score, the student’s grade, and start and end times.",
               "Why: to grade and rank the test, and show what to practice.",
             ],
             [
@@ -174,7 +181,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Resend",
-              "Sends our emails. It receives the parent’s email, and the child’s name and grade.",
+              "Sends our emails, such as sign-in codes. It receives the email address and, for competitions, the child’s name and grade.",
             ],
             [
               "Cloudflare and Expo",
@@ -182,7 +189,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Google or Apple",
-              "Sign you in, if you choose it. Google also delivers its profile picture. They learn that you use NumBlitz, and your internet address.",
+              "Sign you in, if you choose it. They learn that you use NumBlitz, and your internet address.",
             ],
             [
               "UI Avatars",
@@ -261,11 +268,11 @@ export default function PrivacyScreen() {
         <Rows
           rows={[
             [
-              "A competition sign-up without the code",
-              "Kept to wait for the parent’s answer. Deleted within 2 days.",
+              "A code we emailed, with the sign-up it was for",
+              "Kept to wait for the answer. Deleted within 2 days.",
             ],
             [
-              "Account: email, name, picture and sign-in details",
+              "Account: email, the student’s name and grade, and sign-in details",
               "Kept to sign in and find the scores again. Deleted when you delete the account, or after 12 months without use.",
             ],
             [

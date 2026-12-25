@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useProfile } from "~/api/profile";
 import {
   messageFor,
   sendCode,
   SignUp,
   useTournaments,
 } from "~/api/tournaments";
+import { useSession } from "~/components/contexts/session";
+import { StudentFields } from "~/components/screens/student/StudentFields";
 import { CodeStep } from "~/components/screens/tournament/CodeStep";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
@@ -14,11 +17,8 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { looksLikeEmail } from "~/lib/tournament";
-import { cn } from "~/lib/utils";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { Pressable, View } from "react-native";
-
-const GRADES = [1, 2, 3, 4, 5, 6, 7, 8];
+import { View } from "react-native";
 
 const Form = ({
   first,
@@ -26,21 +26,21 @@ const Form = ({
   problem,
   onSend,
 }: {
-  first: SignUp | null;
+  first: Partial<SignUp>;
   isSending: boolean;
   problem: string;
   onSend: (signUp: SignUp) => void;
 }) => {
-  const [name, setName] = useState(first?.name ?? "");
-  const [grade, setGrade] = useState(first?.grade);
-  const [email, setEmail] = useState(first?.email ?? "");
+  const [name, setName] = useState(first.name ?? "");
+  const [grade, setGrade] = useState(first.grade);
+  const [email, setEmail] = useState(first.email ?? "");
   const [missing, setMissing] = useState("");
 
   const read = (): SignUp | null => {
     const hasEmail = looksLikeEmail(email);
     setMissing(
       !name.trim()
-        ? "Add your child’s name."
+        ? "Add the student’s name."
         : !grade
           ? "Pick a grade."
           : !hasEmail
@@ -53,50 +53,19 @@ const Form = ({
   };
   return (
     <>
-      <TextField
-        label="Child’s name"
-        // Not `value`: on iOS that can lose letters that are typed quickly.
-        defaultValue={name}
-        onChangeText={(text) => {
-          setName(text);
+      <StudentFields
+        name={name}
+        grade={grade}
+        highestGrade={8}
+        onChangeName={(name) => {
+          setName(name);
           setMissing("");
         }}
-        maxLength={40}
-        autoCapitalize="words"
-        autoCorrect={false}
-        autoComplete="off"
+        onChangeGrade={(grade) => {
+          setGrade(grade);
+          setMissing("");
+        }}
       />
-      <View className="gap-1.5">
-        <Text className="text-[17px] font-semibold">Grade</Text>
-        <View role="radiogroup" aria-label="Grade" className="flex-row gap-1.5">
-          {GRADES.map((value) => (
-            <Pressable
-              key={value}
-              role="radio"
-              aria-checked={grade === value}
-              onPress={() => {
-                setGrade(value);
-                setMissing("");
-              }}
-              className={cn(
-                "h-12 flex-1 items-center justify-center rounded-xl border active:opacity-70",
-                grade === value
-                  ? "border-strong bg-strong"
-                  : "border-line bg-card",
-              )}
-            >
-              <Text
-                className={cn(
-                  "text-[17px] font-semibold",
-                  grade === value && "text-onstrong",
-                )}
-              >
-                {value}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      </View>
       <TextField
         label="Your email"
         defaultValue={email}
@@ -125,11 +94,17 @@ const Form = ({
   );
 };
 
+/** Apple's "Hide My Email" makes up an address that our emails can't reach. */
+const reachable = (email?: string) =>
+  email?.endsWith("@privaterelay.appleid.com") ? undefined : email;
+
 export default function TournamentJoinScreen() {
   const router = useRouter();
   // Shows the form while the competition is hidden. The server still decides.
   const { early } = useLocalSearchParams<{ early?: string }>();
   const { data, isError, refetch } = useTournaments();
+  const { session, loading } = useSession();
+  const profile = useProfile();
   const [signUp, setSignUp] = useState<SignUp | null>(null);
   const [codeId, setCodeId] = useState<string>();
   const [isSending, setIsSending] = useState(false);
@@ -153,7 +128,7 @@ export default function TournamentJoinScreen() {
     return (
       <PlainPage title={`${other} is already signed up`}>
         <Text className="text-lg leading-7">
-          This email is for {other}. Another child needs their own email.
+          This email is for {other}. Another student needs their own email.
         </Text>
         <Button
           onPress={() => {
@@ -195,17 +170,24 @@ export default function TournamentJoinScreen() {
   }
   if (data?.student || (data && !data.open && !early))
     return <Redirect href="/tournament" />;
-  if (!data) {
+  if (!data || loading || (session && profile.isPending)) {
     return (
       <View className="flex-1 bg-page">
         <Loading failed={isError} onRetry={() => void refetch()} />
       </View>
     );
   }
+  const known = profile.data?.data;
   return (
-    <PlainPage title="Sign up your child">
+    <PlainPage title="Sign up your student">
       <Form
-        first={signUp}
+        first={
+          signUp ?? {
+            name: known?.full_name?.trim(),
+            grade: known?.grade ?? undefined,
+            email: reachable(session?.user.email),
+          }
+        }
         isSending={isSending}
         problem={problem}
         onSend={(to) => void send(to)}
