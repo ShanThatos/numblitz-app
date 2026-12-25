@@ -39,6 +39,8 @@ const ScoreBar = ({ score }: { score: number }) => (
 
 interface ResultsViewProps {
   title: string;
+  /** The name of the trick, for the steps of each mistake. */
+  trick?: string;
   problems: MathProblem[];
   answers: string[];
   times?: number[];
@@ -55,6 +57,7 @@ interface ResultsViewProps {
 
 export default function ResultsView({
   title,
+  trick,
   problems,
   answers,
   times,
@@ -129,6 +132,7 @@ export default function ResultsView({
           {!!times?.length && <TimeChart marks={marks} times={times} />}
         </View>
         <Review
+          trick={trick}
           problems={problems}
           answers={answers}
           marks={marks}

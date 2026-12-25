@@ -37,6 +37,7 @@ export default function PastQuizScreen() {
   return (
     <ResultsView
       title={trick?.title ?? "Quiz"}
+      trick={trick?.name}
       problems={problems}
       answers={answers}
       time={time}

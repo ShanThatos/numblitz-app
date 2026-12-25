@@ -175,6 +175,7 @@ export default function QuizResults({
   return (
     <ResultsView
       title={trick.title}
+      trick={trick.name}
       problems={problems}
       answers={answers}
       times={times}

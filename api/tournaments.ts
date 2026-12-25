@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
+import { LessonStep } from "~/lib/trickPage";
 import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
@@ -62,6 +63,8 @@ export interface TestReview extends Score {
   tricks: string[];
   questions: (SentProblem & { name: string; answer: string; exact?: number })[];
   answers: string[];
+  /** For each miss, how to work it out, or null where the trick has no steps. */
+  steps?: (LessonStep[] | null)[];
 }
 
 export interface Ranking {

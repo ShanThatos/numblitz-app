@@ -2,6 +2,7 @@ import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
 import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
+import { WorkedSteps } from "~/components/screens/results/WorkedSteps";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
@@ -25,8 +26,9 @@ const helpFor = ({ exact }: Miss, trick?: MissedTrick) => {
 const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const router = useRouter();
   const colors = useColors();
-  const { number, mark, problem, answer, exact } = miss;
-  const help = helpFor(miss, trick);
+  const { number, mark, problem, answer, exact, steps } = miss;
+  // Its own steps say more than the trick in general.
+  const help = steps ? "" : helpFor(miss, trick);
   return (
     <View className="gap-2.5 rounded-[18px] border border-line bg-card px-4 pb-2 pt-3.5">
       <View className="flex-row items-center gap-3">
@@ -44,6 +46,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
         </View>
       </View>
       {!!help && <MathText size={16}>{help}</MathText>}
+      {steps && <WorkedSteps steps={steps} problem={problem.question} />}
       <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">
         {mark === "skipped" ? (
           <Text className="text-[15px] text-soft">Skipped</Text>

@@ -1,13 +1,16 @@
 import { ReactNode, useState } from "react";
+import { useSteps } from "~/api/steps";
 import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Text } from "~/components/ui/Text";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
+import { LessonStep } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+import { WorkedSteps } from "./WorkedSteps";
 
 const MARK_COLORS: Record<Mark, string> = {
   right: "bg-good",
@@ -82,11 +85,13 @@ const Mistake = ({
   answer,
   number,
   mark,
+  steps,
 }: {
   problem: MathProblem;
   answer: string;
   number: number;
   mark: Mark;
+  steps?: LessonStep[] | null;
 }) => {
   const digits =
     mark === "wrong" && !problem.units
@@ -127,6 +132,11 @@ const Mistake = ({
           </ProblemText>
         )}
       </Line>
+      {steps && (
+        <View className="-mb-2 pt-1">
+          <WorkedSteps steps={steps} problem={problem.question} />
+        </View>
+      )}
     </View>
   );
 };
@@ -134,6 +144,8 @@ const Mistake = ({
 const SHOWN_AT_FIRST = 5;
 
 interface ReviewProps {
+  /** The name of the trick, if it still exists. */
+  trick?: string;
   problems: MathProblem[];
   answers: string[];
   marks: Mark[];
@@ -141,7 +153,13 @@ interface ReviewProps {
 }
 
 /** The mistakes to look at, then the right answers folded away. */
-export function Review({ problems, answers, marks, times }: ReviewProps) {
+export function Review({
+  trick,
+  problems,
+  answers,
+  marks,
+  times,
+}: ReviewProps) {
   const colors = useColors();
   const [showAll, setShowAll] = useState(false);
   const [showRight, setShowRight] = useState(false);
@@ -149,6 +167,10 @@ export function Review({ problems, answers, marks, times }: ReviewProps) {
   const byMark = (mark: Mark) => indexes.filter((i) => marks[i] === mark);
   const right = byMark("right");
   const mistakes = [...byMark("wrong"), ...byMark("skipped")];
+  const steps = useSteps(
+    trick,
+    mistakes.map((i) => problems[i]),
+  );
   // Folding away a single card would not save any room.
   const shown =
     showAll || mistakes.length <= SHOWN_AT_FIRST + 1
@@ -162,13 +184,14 @@ export function Review({ problems, answers, marks, times }: ReviewProps) {
           <Text role="heading" aria-level={2} className="text-xl font-bold">
             Look at these
           </Text>
-          {shown.map((i) => (
+          {shown.map((i, at) => (
             <Mistake
               key={i}
               problem={problems[i]}
               answer={answers[i] ?? ""}
               number={i + 1}
               mark={marks[i]}
+              steps={steps[at]}
             />
           ))}
           {shown.length < mistakes.length && (
