@@ -1,6 +1,10 @@
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
 
+/** The address of a trick's page. */
+export const trickPath = (trick: { category_name: string; name: string }) =>
+  `/practice/${trick.category_name}/${trick.name}` as const;
+
 /**
  * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
  * trick made of these blocks needs no release. All text can hold LaTeX between

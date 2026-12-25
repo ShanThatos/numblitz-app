@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGenerateModelProblems } from "~/api/mathgen/generate";
 import { useBestScores } from "~/api/scores";
-import { trickPath, useTrick } from "~/api/tricks";
+import { useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import NotFoundScreen from "~/app/+not-found";
 import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
 import QuizResults from "~/components/screens/results/QuizResults";
 import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
+import { trickPath } from "~/lib/trickPage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 

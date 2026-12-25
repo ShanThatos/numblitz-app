@@ -262,3 +262,60 @@ export const texToSpeech = (nodes: TexNode[]): string =>
     .replace(/\s+/g, " ")
     .trim()
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
+
+/** Written on one line, as people type it: 4 2/5, x^2 or 125 base 6. */
+export const texToPlain = (nodes: TexNode[]): string =>
+  nodes
+    .map((node, i): string => {
+      switch (node.type) {
+        case "symbol": {
+          const char =
+            node.char === "∘" ? "°" : (SPOKEN[node.char] ?? node.char);
+          if (node.char === "→") return " → ";
+          return ["bin", "rel"].includes(node.kind)
+            ? ` ${char} `
+            : node.kind === "punct"
+              ? `${char} `
+              : char;
+        }
+        case "text":
+          return node.text;
+        case "space":
+          return " ";
+        case "frac": {
+          const fraction = `${texToTerm(node.top)}/${texToTerm(node.bottom)}`;
+          // A mixed number, such as 4 2/5.
+          const before = nodes[i - 1] as TexNode | undefined;
+          return before?.type === "symbol" && /\w/.test(before.char)
+            ? ` ${fraction}`
+            : fraction;
+        }
+        case "script": {
+          const isNumber = node.base.type === "symbol" && !node.base.italic;
+          const sub = node.sub ? texToPlain(node.sub) : "";
+          const sup = node.sup ? texToPlain(node.sup) : "";
+          return `${texToPlain([node.base])}${sub && (isNumber ? ` base ${sub}` : `_${sub}`)}${
+            sup &&
+            (sup === "°" ? sup : `^${/^\w+$/.test(sup) ? sup : `(${sup})`}`)
+          }`;
+        }
+        case "delimited":
+          return `${node.open}${texToPlain(node.body)}${node.close}`;
+        case "sqrt":
+          return `√${texToTerm(node.body)}`;
+        case "over":
+          return `${texToPlain(node.body)} repeating`;
+        default:
+          return texToPlain(node.body);
+      }
+    })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
+
+/** In brackets when it is more than a number or a letter. */
+const texToTerm = (nodes: TexNode[]) => {
+  const plain = texToPlain(nodes);
+  return /^[\w.!°]*$/.test(plain) ? plain : `(${plain})`;
+};

@@ -71,9 +71,6 @@ You need Node.js 22.
 
 ```bash
 npm ci
-export EXPO_PUBLIC_SUPABASE_API_URL="$(node -p "require('./eas.json').build.production.env.EXPO_PUBLIC_SUPABASE_API_URL")"
-export EXPO_PUBLIC_SUPABASE_API_KEY="$(node -p "require('./eas.json').build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY")"
-export EXPO_PUBLIC_BASE_URL=https://numblitz.shanthatos.dev
 npx expo start --web
 ```
 

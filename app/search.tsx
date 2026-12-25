@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useProblemSearch } from "~/api/mathgen/search";
-import { trickPath, useTricks } from "~/api/tricks";
+import { useTricks } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { MathKeys } from "~/components/screens/search/MathKeys";
 import {
@@ -16,6 +16,7 @@ import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTypedText from "~/hooks/use-typed-text";
 import { useColors } from "~/lib/theme";
+import { trickPath } from "~/lib/trickPage";
 import { useRouter } from "expo-router";
 import { ChevronLeft, X } from "lucide-react-native";
 import {

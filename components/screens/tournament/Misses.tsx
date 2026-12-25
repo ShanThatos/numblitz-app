@@ -1,11 +1,11 @@
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
-import { trickPath } from "~/api/tricks";
 import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
+import { trickPath } from "~/lib/trickPage";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";

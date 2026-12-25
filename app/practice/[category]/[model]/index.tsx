@@ -3,10 +3,20 @@ import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
-import { parseMathText } from "~/lib/math";
+import { loadPageData } from "~/lib/site/pageData";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import Head from "expo-router/head";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
+
+import type { GenerateMetadataFunction } from "expo-router/server";
+
+/** Runs on the server. `app/+html.tsx` then writes the page with it. */
+export const generateMetadata: GenerateMetadataFunction = async (
+  _,
+  { model },
+) => {
+  await loadPageData(String(model));
+  return null;
+};
 
 export default function TrickRoute() {
   const router = useRouter();
@@ -34,31 +44,20 @@ export default function TrickRoute() {
   };
 
   return (
-    <>
-      {Platform.OS === "web" && (
-        <Head>
-          <title>{`${trick.title} | NumBlitz`}</title>
-          <meta
-            name="description"
-            content={parseMathText(trick.lesson.idea)?.speech}
-          />
-        </Head>
-      )}
-      <TrickScreen
-        key={trick.name}
-        trick={trick}
-        bestScore={best?.[trick.id]}
-        onPractice={() => {
-          startQuiz("off");
-        }}
-        onQuiz={() => {
-          startQuiz("on");
-        }}
-        onRefresh={() => {
-          void refetch();
-          void refetchBest();
-        }}
-      />
-    </>
+    <TrickScreen
+      key={trick.name}
+      trick={trick}
+      bestScore={best?.[trick.id]}
+      onPractice={() => {
+        startQuiz("off");
+      }}
+      onQuiz={() => {
+        startQuiz("on");
+      }}
+      onRefresh={() => {
+        void refetch();
+        void refetchBest();
+      }}
+    />
   );
 }

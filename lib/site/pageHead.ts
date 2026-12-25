@@ -1,0 +1,90 @@
+import { toPlainText } from "~/lib/math";
+import { trickPath } from "~/lib/trickPage";
+
+import type { Trick } from "~/api/tricks";
+
+export interface PageHead {
+  title: string;
+  description: string;
+  /** The one address of this page, for search engines. */
+  path: string;
+  /** Whether search engines may list it. */
+  isListed: boolean;
+}
+
+const HOME: PageHead = {
+  title: "NumBlitz | Number Sense Mental Math Tricks",
+  description:
+    "Learn mental math tricks for number sense competitions, step by step with worked examples. Then practice each one with unlimited problems and timed quizzes. Free.",
+  path: "/",
+  isListed: true,
+};
+
+const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
+  "/search": {
+    title: "Find a Trick for Any Math Problem | NumBlitz",
+    description:
+      "Type a problem, such as 32 × 25 or 15% of 80, and see the mental math tricks that solve it fast.",
+    isListed: true,
+  },
+  "/privacy": {
+    title: "Privacy Policy | NumBlitz",
+    description:
+      "What NumBlitz saves, why, for how long, and what parents can do. No ads, no tracking.",
+    isListed: true,
+  },
+  "/support": {
+    title: "Support | NumBlitz",
+    description: "Get help with NumBlitz, or ask a question.",
+    isListed: true,
+  },
+  // Not listed until the owner opens the competitions to the public.
+  "/tournament": {
+    title: "Virtual Number Sense Competitions | NumBlitz",
+    description:
+      "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
+    isListed: false,
+  },
+};
+
+/** The addresses that search engines may list, apart from the tricks. */
+export const LISTED_PATHS = [
+  HOME.path,
+  ...Object.keys(PAGES).filter((path) => PAGES[path]?.isListed),
+];
+
+export const siteUrl = (path: string) =>
+  `${process.env.EXPO_PUBLIC_BASE_URL ?? ""}${path}`;
+
+const TRICK = /^\/practice\/[^/]+\/([\w-]+)(\/quiz)?$/;
+
+/** The name of the trick that a page is about. */
+export const trickNameIn = (pathname: string) => TRICK.exec(pathname)?.[1];
+
+/** `trick` is null when there is no such trick, and undefined until it is known. */
+export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
+  const path = pathname.replace(/(.)\/$/, "$1");
+  const match = TRICK.exec(path);
+  if (match) {
+    const isListed = !match[2] && trick !== null;
+    if (!trick) return { ...HOME, path, isListed };
+    const { title, lesson } = trick;
+    return {
+      title: `${title}: Mental Math Trick | NumBlitz`,
+      description: `${toPlainText(lesson.idea)} Learn it step by step with worked examples, then practice with unlimited problems.`,
+      path: trickPath(trick),
+      isListed,
+    };
+  }
+  // The lists of categories were here. They lead to the home page now.
+  if (path === "/" || /^\/practice(\/[^/]+)?$/.test(path)) return HOME;
+  const page = PAGES[path];
+  if (page) return { ...page, path };
+  return {
+    ...(path.startsWith("/tournament/") && PAGES["/tournament"]
+      ? PAGES["/tournament"]
+      : HOME),
+    path,
+    isListed: false,
+  };
+};

@@ -5,12 +5,11 @@ import "~/lib/interops";
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "~/components/contexts/session";
-import useCanonicalLink from "~/hooks/use-canonical-link";
+import usePageHead from "~/hooks/use-page-head";
 import { queryClient } from "~/lib/clients";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
-import Head from "expo-router/head";
 import { AppState, Platform } from "react-native";
 
 export {
@@ -22,6 +21,7 @@ export {
 void SplashScreen.preventAutoHideAsync();
 
 function Screens() {
+  usePageHead();
   const colors = useColors();
   const hasColorMode = useSavedColorMode();
   const [hasFonts, fontError] = useFonts({
@@ -56,8 +56,6 @@ function Screens() {
 }
 
 export default function RootLayout() {
-  const canonicalLink = useCanonicalLink();
-
   useEffect(() => {
     if (Platform.OS === "web") return;
     const subscription = AppState.addEventListener("change", (status) => {
@@ -69,18 +67,10 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <>
-      {Platform.OS === "web" && (
-        <Head>
-          <title>NumBlitz | Number Sense Mental Math Tricks</title>
-          <link rel="canonical" href={canonicalLink} />
-        </Head>
-      )}
-      <QueryClientProvider client={queryClient}>
-        <SessionProvider>
-          <Screens />
-        </SessionProvider>
-      </QueryClientProvider>
-    </>
+    <QueryClientProvider client={queryClient}>
+      <SessionProvider>
+        <Screens />
+      </SessionProvider>
+    </QueryClientProvider>
   );
 }

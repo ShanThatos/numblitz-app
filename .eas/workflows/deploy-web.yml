@@ -1,7 +1,7 @@
 name: Deploy website
 
 # Started by hand only. From main it goes live; from any other branch it makes
-# a preview at its own address.
+# a preview at its own address. The settings come from .env.
 on:
   workflow_dispatch: {}
 
@@ -10,10 +10,5 @@ jobs:
     name: Deploy website
     type: deploy
     environment: production
-    env:
-      EXPO_PUBLIC_BASE_URL: https://numblitz.shanthatos.dev
-      # Public values, the same as in eas.json.
-      EXPO_PUBLIC_SUPABASE_API_URL: https://uhfwvrttwkpkezltxzpv.supabase.co
-      EXPO_PUBLIC_SUPABASE_API_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVoZnd2cnR0d2twa2V6bHR4enB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjM0MjYwOTcsImV4cCI6MjAzOTAwMjA5N30.a8_0HE9KrltZSzooLZwUmHsOPbK3cRVue6HZp9P3D4s
     params:
       prod: ${{ github.ref_name == 'main' }}

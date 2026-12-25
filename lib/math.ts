@@ -1,5 +1,5 @@
 import { Box, layoutTex, MathWeight } from "./latex/layout";
-import { parseTex, texToSpeech } from "./latex/parse";
+import { parseTex, texToPlain, texToSpeech } from "./latex/parse";
 
 /**
  * Text with LaTeX between dollar signs and **bold** words. The explanations
@@ -69,6 +69,21 @@ export const parseMathText = (source: string, weight: MathWeight = 400) => {
   }
   return line;
 };
+
+/** As plain text, for search engines and link previews. */
+export const toPlainText = (source: string) =>
+  source
+    .replace(/\\\$/g, DOLLAR)
+    .split("$")
+    .map((part, i) => {
+      if (i % 2 === 0) return part.replaceAll("**", "");
+      const nodes = parseTex(part.replaceAll(DOLLAR, "\\$"));
+      return nodes ? texToPlain(nodes) : part;
+    })
+    .join("")
+    .replaceAll(DOLLAR, "$")
+    .replace(/\s+/g, " ")
+    .trim();
 
 const pieceWidth = (piece: MathPiece) =>
   piece.type === "text"

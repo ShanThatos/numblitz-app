@@ -1,15 +1,35 @@
+import { HomeText, TrickText } from "~/components/site/PageText";
+import { homeData, PageData, trickData } from "~/lib/site/pageData";
+import { pageHead, siteUrl, trickNameIn } from "~/lib/site/pageHead";
 import {
   ScrollViewStyleReset,
   useServerDocumentContext,
 } from "expo-router/html";
 
-// This file is web-only and used to configure the root HTML for every
-// web page during static rendering.
-// The contents of this function only run in Node.js environments and
-// do not have access to the DOM or browser APIs.
-export default function Root({ children }: { children: React.ReactNode }) {
+/**
+ * The HTML that every page of the website arrives in, made on the server for
+ * each request. The app draws the page itself once it has started, because the
+ * layout and colors depend on the device. So this holds what must be there
+ * before: the title and link preview, the page's words, and the data it shows.
+ */
+export default function Root({
+  children,
+  pathname,
+}: {
+  children: React.ReactNode;
+  pathname: string;
+}) {
   const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } =
     useServerDocumentContext();
+  const trickName = trickNameIn(pathname);
+  const trick = trickName === undefined ? undefined : trickData(trickName);
+  const home = pathname === "/" ? homeData() : undefined;
+  const { title, description, path, isListed } = pageHead(pathname, trick);
+  const data: PageData = [];
+  if (trickName && trick) data.push([["trick", trick.name], trick]);
+  if (home) {
+    data.push([["tricks"], home.tricks], [["trick-families"], home.families]);
+  }
 
   return (
     <html lang="en" {...htmlAttributes}>
@@ -21,10 +41,23 @@ export default function Root({ children }: { children: React.ReactNode }) {
           content="mloEoZOcH1UpYIQGgqJHmQxQWmVSrFGwn8f7WyVA8HM"
         />
 
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={siteUrl(path)} />
+        {!isListed && <meta name="robots" content="noindex" />}
+        <meta property="og:site_name" content="NumBlitz" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={siteUrl(path)} />
+        <meta property="og:image" content={siteUrl("/preview.png")} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta
-          name="description"
-          content="NumBlitz, Level up your mental math skills for Number Sense competitions. Discover powerful math tricks to solve problems faster and with ease. Apply what you learn with unlimited random practice problems tailored to each trick."
+          property="og:image:alt"
+          content="NumBlitz: mental math tricks for number sense"
         />
+        <meta name="twitter:card" content="summary_large_image" />
 
         {/* 
           Disable body scrolling on web. This makes ScrollView components work closer to how they do on native. 
@@ -35,10 +68,20 @@ export default function Root({ children }: { children: React.ReactNode }) {
         {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
         <script dangerouslySetInnerHTML={{ __html: showSavedColors }} />
         <script dangerouslySetInnerHTML={{ __html: hideSession }} />
+        {data.length > 0 && (
+          <script dangerouslySetInnerHTML={{ __html: pageDataScript(data) }} />
+        )}
         {headNodes}
       </head>
       <body {...bodyAttributes}>
         {children}
+        {(!!trick || home) && (
+          <noscript>
+            <style dangerouslySetInnerHTML={{ __html: plainStyle }} />
+            {trick && <TrickText trick={trick} />}
+            {home && <HomeText {...home} description={description} />}
+          </noscript>
+        )}
         {bodyNodes}
       </body>
     </html>
@@ -63,4 +106,15 @@ if (location.hash.indexOf("access_token=") > 0) {
   window.sessionFromAddress = location.hash.slice(1);
   history.replaceState(null, "", location.pathname + location.search);
 }
+`;
+
+// lib/clients.ts reads it. "<" could end the script.
+const pageDataScript = (data: PageData) =>
+  `window.pageData = ${JSON.stringify(data).replaceAll("<", "\\u003c")};`;
+
+// How the plain words look to someone whose browser doesn't run the app.
+const plainStyle = `
+html, body { height: auto; overflow: auto; }
+#root { display: none; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
 `;
