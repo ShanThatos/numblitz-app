@@ -44,6 +44,17 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
     isListed: true,
   },
+  // Unlisted until the owner turns the paid membership on.
+  "/membership": {
+    title: "Membership | NumBlitz",
+    description: "What members of NumBlitz get.",
+    isListed: false,
+  },
+  "/terms": {
+    title: "Terms | NumBlitz",
+    description: "The terms of the NumBlitz membership.",
+    isListed: false,
+  },
   "/teachers": {
     title: "Printable Number Sense Tests with Answer Keys | NumBlitz",
     description:

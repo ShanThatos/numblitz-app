@@ -12,6 +12,7 @@ export type Database = {
       contact: {
         Row: {
           address: string;
+          company: string | null;
           email: string;
           name: string;
           only_row: boolean;
@@ -19,6 +20,7 @@ export type Database = {
         };
         Insert: {
           address: string;
+          company?: string | null;
           email: string;
           name: string;
           only_row?: boolean;
@@ -26,6 +28,7 @@ export type Database = {
         };
         Update: {
           address?: string;
+          company?: string | null;
           email?: string;
           name?: string;
           only_row?: boolean;

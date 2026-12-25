@@ -137,6 +137,11 @@ export default function PrivacyScreen() {
               "Why: to grade the test, and show progress and what to practice.",
             ],
             [
+              "We give you the membership for free",
+              "Your email address and the last day, or the access code you used.",
+              "Why: to open it for you when you sign in.",
+            ],
+            [
               "You make a test to print while signed in",
               "Its questions and answers, whether it is for elementary or middle school, and when you made it.",
               "Why: so that you can print it again, and to limit how many are made each month.",
@@ -298,6 +303,10 @@ export default function PrivacyScreen() {
             [
               "Tests made to print",
               "Kept so that you can print them again. Deleted with the account.",
+            ],
+            [
+              "Free memberships",
+              "Kept to open the membership. The email address is deleted within a month after the last day, and everything with the account.",
             ],
             [
               "Copies of emails we sent",

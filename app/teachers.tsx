@@ -80,8 +80,18 @@ const Prints = () => {
 
   if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
 
-  const { tests, left } = data;
-  return (
+  const { tests, left, locked } = data;
+  const maker = locked ? (
+    <View className="gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+      <Text className="leading-6">
+        Making new tests is part of the membership. You can still print the ones
+        you made.
+      </Text>
+      <Link href="/membership" className="self-start py-1">
+        <Text className="underline font-semibold">About the membership</Text>
+      </Link>
+    </View>
+  ) : (
     <>
       <View className="gap-3">
         {(["elementary", "middle"] as const).map((x) => (
@@ -107,6 +117,11 @@ const Prints = () => {
           : "You made all 10 for this month. You can make more next month."}
       </Text>
       <Problem>{make.error ? messageFor(make.error) : ""}</Problem>
+    </>
+  );
+  return (
+    <>
+      {maker}
       {tests.map((print) => (
         <PrintCard key={print.id} print={print} />
       ))}

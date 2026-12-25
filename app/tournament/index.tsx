@@ -1,12 +1,6 @@
-import { ReactNode, useState } from "react";
-import {
-  messageFor,
-  redeemAccessCode,
-  Tournament,
-  useTournaments,
-} from "~/api/tournaments";
+import { ReactNode } from "react";
+import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
-import { Problem } from "~/components/screens/tournament/Problem";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
@@ -14,7 +8,6 @@ import { Loading } from "~/components/ui/Loading";
 import { SplitPagePlaceholder } from "~/components/ui/Placeholders";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
-import { TextField } from "~/components/ui/TextField";
 import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -31,7 +24,7 @@ import {
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, View } from "react-native";
 
 const INK = "#121014";
 
@@ -61,59 +54,6 @@ const Step = ({
   </View>
 );
 
-/** For families who got a code from us, and so don't pay. */
-const AccessCode = ({ onRedeemed }: { onRedeemed: () => Promise<unknown> }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [code, setCode] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
-  const send = async () => {
-    setIsSending(true);
-    setProblem("");
-    try {
-      await redeemAccessCode(code);
-      await onRedeemed();
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
-  };
-
-  if (!isOpen) {
-    return (
-      <Button
-        look="outline"
-        onPress={() => {
-          setIsOpen(true);
-        }}
-      >
-        I have an access code
-      </Button>
-    );
-  }
-  return (
-    <View className="gap-3">
-      <TextField
-        label="Access code"
-        autoFocus
-        onChangeText={(text) => {
-          setCode(text);
-          setProblem("");
-        }}
-        onSubmitEditing={() => void send()}
-        maxLength={12}
-        autoCapitalize="characters"
-        autoCorrect={false}
-        autoComplete="off"
-      />
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
-        Use this code
-      </Button>
-    </View>
-  );
-};
-
 /** What a parent wants to know before signing up. */
 const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
   <View className="gap-2">
@@ -138,17 +78,29 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
+/** The iPhone app sells nothing, so it can't name a price or lead to one. */
 const Membership = () => (
-  <View className="flex-row items-center gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
-    <View className="flex-1">
-      <Text className="text-[17px] font-semibold">Membership</Text>
-      <Text className="text-[15px] leading-[21px] text-soft">
-        Every competition, plus practice on what they miss
-      </Text>
+  <View className="gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+    <View className="flex-row items-center gap-3">
+      <View className="flex-1">
+        <Text className="text-[17px] font-semibold">
+          {Platform.OS === "web" ? "Membership" : "This one is for members"}
+        </Text>
+        <Text className="text-[15px] leading-[21px] text-soft">
+          Practice on what they miss, timed tests and every competition
+        </Text>
+      </View>
+      {Platform.OS === "web" && (
+        <Text className="text-2xl font-bold">
+          $10 <Text className="text-[15px] font-medium">a month</Text>
+        </Text>
+      )}
     </View>
-    <Text className="text-2xl font-bold">
-      $10 <Text className="text-[15px] font-medium">a month</Text>
-    </Text>
+    {Platform.OS === "web" && (
+      <Link href="/membership" className="self-start py-1">
+        <Text className="underline font-semibold">About the membership</Text>
+      </Link>
+    )}
   </View>
 );
 
@@ -388,9 +340,6 @@ export default function TournamentScreen() {
             <ForParents>
               {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
               {needsMembership && <Membership />}
-              {needsMembership && student && (
-                <AccessCode onRedeemed={refetch} />
-              )}
             </ForParents>
           )
         )}
