@@ -4,6 +4,17 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 import { SignInButton } from "./SignInButton";
 
+/** Google leads back to the home page, and app/+html.tsx then opens this one. */
+const rememberPage = () => {
+  try {
+    const { pathname, search } = window.location;
+    sessionStorage.setItem("sign-in-page", pathname + search);
+  } catch (error) {
+    // The browser may refuse to store anything.
+    console.error(error);
+  }
+};
+
 export default function GoogleSignInButton() {
   const [loading, setLoading] = useState(false);
 
@@ -20,6 +31,7 @@ export default function GoogleSignInButton() {
       setLoading(true);
       try {
         if (Platform.OS === "web") {
+          rememberPage();
           await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { isCanceled, saveAppleName } from "~/lib/apple";
+import { isCanceled } from "~/lib/apple";
 import { supabase } from "~/lib/clients";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { Platform } from "react-native";
@@ -17,22 +17,15 @@ export default function AppleSignInButton() {
       setLoading(true);
       try {
         const credential = await AppleAuthentication.signInAsync({
-          requestedScopes: [
-            AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-            AppleAuthentication.AppleAuthenticationScope.EMAIL,
-          ],
+          requestedScopes: [AppleAuthentication.AppleAuthenticationScope.EMAIL],
         });
 
         if (credential.identityToken) {
-          const {
-            error,
-            data: { user },
-          } = await supabase.auth.signInWithIdToken({
+          const { error } = await supabase.auth.signInWithIdToken({
             provider: "apple",
             token: credential.identityToken,
           });
           if (error) throw error;
-          if (user) await saveAppleName(user, credential.fullName);
         } else {
           throw new Error("No identityToken.");
         }

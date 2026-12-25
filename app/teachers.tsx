@@ -10,7 +10,7 @@ import {
 } from "~/api/prints";
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
-import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
+import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -164,7 +164,7 @@ export default function TeachersScreen() {
           <Text className="text-lg leading-7">
             Sign in to make your own, so that you can find them again.
           </Text>
-          <GoogleSignInButton />
+          <SignInChoices to="/teachers" />
           <PrivacyLink />
         </>
       )}

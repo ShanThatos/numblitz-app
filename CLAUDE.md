@@ -45,7 +45,7 @@ Ask the owner first only when something:
 - Before each App Store release, run the `iOS app` workflow on the exact commit, and look at its pictures as well as its result. A simulator cannot test Google's own sign-in page, Sign in with Apple or vibration.
 - Write database changes as migrations in git, and back up affected tables first.
 - Hide a new trick (`hidden = true`) until many generated problems have been checked for correct answers.
-- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link and gives the person's next account no name.
+- `disconnect-apple` needs the function secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID` and `APPLE_PRIVATE_KEY` (a Sign in with Apple key). Without them accounts are still deleted, but Apple keeps the link.
 
 ## Commands
 
@@ -65,6 +65,14 @@ The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never pu
 - An account nobody uses for 12 months is deleted by the daily database job `delete-unused-accounts`. The owner's accounts are marked `keep` in `private.account_use`.
 - The owner's address, phone and email are in the table `contact`. Never put them in git.
 - Before a copy of anyone's data is made, set the day it is deleted, within 30 days.
+
+## Accounts
+
+- An account keeps its email address and the student's name and grade that someone typed, nothing else about a person. Google and Apple send names and pictures: triggers named `save_no_person` on the sign-in tables, and `keep_typed_profile` on `profiles`, leave them out.
+- One account is for one student. `AskForStudent` opens `/profile/student` after the first sign-in, on the home and profile pages. Only the function `contest` can save the name and grade (`POST /contest/student`).
+- One email address is one account, whether people use Google, Apple or a code by email. Supabase joins them. Apple's "Hide My Email" is the exception.
+- The words must say that signing up is for parents and teachers to do for a student (the owner's wish), without more steps.
+- Before a competition test starts, `ConfirmStudent` shows the name and grade.
 
 ## Starting points
 

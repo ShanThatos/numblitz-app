@@ -1,4 +1,4 @@
-import { queryClient, supabase } from "~/lib/clients";
+import { supabase } from "~/lib/clients";
 import * as AppleAuthentication from "expo-apple-authentication";
 
 import type { User } from "@supabase/supabase-js";
@@ -12,31 +12,6 @@ export const isCanceled = (error: unknown) =>
  */
 export const usesApple = (user?: User) =>
   user?.app_metadata.providers?.includes("apple") ?? false;
-
-/** Apple tells the name only the first time someone connects NumBlitz. */
-export const saveAppleName = async (
-  user: User,
-  apple: AppleAuthentication.AppleAuthenticationFullName | null,
-) => {
-  const name = [apple?.givenName, apple?.familyName]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
-  if (!name || user.user_metadata.full_name) return;
-
-  const { error } = await supabase
-    .from("profiles")
-    .update({ full_name: name })
-    .eq("id", user.id);
-  if (error) console.error(error);
-  // The page may have loaded the profile before it had a name.
-  await queryClient.invalidateQueries({ queryKey: ["profile", user.id] });
-
-  const { error: userError } = await supabase.auth.updateUser({
-    data: { full_name: name },
-  });
-  if (userError) console.error(userError);
-};
 
 /**
  * Has Apple confirm the person, then ends their link to NumBlitz, so that Apple

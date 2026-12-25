@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useColors } from "~/lib/theme";
 import { TextInput, TextInputProps, View } from "react-native";
 import { fontFamily, Text } from "./Text";
@@ -6,8 +7,11 @@ interface TextFieldProps extends Omit<TextInputProps, "aria-label"> {
   label: string;
 }
 
-export function TextField({ label, ...props }: TextFieldProps) {
+export function TextField({ label, defaultValue, ...props }: TextFieldProps) {
   const colors = useColors();
+  // On iOS a new `defaultValue` replaces the text, even while someone types.
+  // That moves the cursor and loses letters, so only the first one counts.
+  const [first] = useState(defaultValue);
   return (
     <View className="gap-1.5">
       <Text className="text-[17px] font-semibold">{label}</Text>
@@ -19,6 +23,7 @@ export function TextField({ label, ...props }: TextFieldProps) {
           fontFamily: fontFamily(500),
           fontSize: 19,
         }}
+        defaultValue={first}
         {...props}
       />
     </View>
