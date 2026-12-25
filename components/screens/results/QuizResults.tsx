@@ -34,6 +34,9 @@ interface QuizResultsProps {
   timeRanOut: boolean;
   /** Practice has no clock, so its score is not kept. */
   isPractice: boolean;
+  /** Whether the account has it already. */
+  isSaved: boolean;
+  onSaved: () => void;
   onRedo: (problems: MathProblem[]) => void;
   onNew: () => void;
   onSeeTrick: () => void;
@@ -82,6 +85,8 @@ export default function QuizResults({
   time,
   timeRanOut,
   isPractice,
+  isSaved,
+  onSaved,
   onRedo,
   onNew,
   onSeeTrick,
@@ -121,8 +126,10 @@ export default function QuizResults({
     },
   };
   const latestScore = useRef(scoreToSave);
+  const latestOnSaved = useRef(onSaved);
   useEffect(() => {
     latestScore.current = scoreToSave;
+    latestOnSaved.current = onSaved;
   });
 
   const save = useCallback(async () => {
@@ -132,6 +139,7 @@ export default function QuizResults({
       if (isPractice) await savePractice(userId, trick.id);
       else await saveScore(userId, latestScore.current);
       setSaveState("idle");
+      latestOnSaved.current();
       void refreshBestScores(queryClient);
       void queryClient.invalidateQueries({ queryKey: ["progress"] });
     } catch (error) {
@@ -140,7 +148,7 @@ export default function QuizResults({
     }
   }, [isPractice, queryClient, trick.id, userId]);
 
-  const triedToSave = useRef(false);
+  const triedToSave = useRef(isSaved);
   useEffect(() => {
     if (!userId || !(isWorthSaving || isMember) || triedToSave.current) return;
     triedToSave.current = true;

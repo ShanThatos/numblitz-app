@@ -92,7 +92,7 @@ export default function PrivacyScreen() {
           rows={[
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
+              "Nothing under your name. Your color choice and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
