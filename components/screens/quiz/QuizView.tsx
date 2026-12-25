@@ -8,8 +8,7 @@ import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useStatusBar from "~/hooks/use-status-bar";
 import { isCorrectAnswer } from "~/lib/answers";
-import { explainMistake } from "~/lib/quiz/feedback";
-import { boxCount, hasPoint, isSkipped } from "~/lib/quiz/input";
+import { boxCount, hasPoint } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
@@ -131,7 +130,6 @@ const Checked = ({
     ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
     : problem.answer;
   const Icon = isRight ? Check : X;
-  const hint = isSkipped(answer) ? "" : explainMistake(answer, problem.answer);
   return (
     <View
       role="status"
@@ -155,7 +153,6 @@ const Checked = ({
           </ProblemText>
         )}
       </View>
-      {!!hint && <Text className="leading-[22px] text-ink">{hint}</Text>}
     </View>
   );
 };

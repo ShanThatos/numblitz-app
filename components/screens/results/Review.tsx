@@ -1,9 +1,8 @@
 import { ReactNode, useState } from "react";
 import { MathProblem } from "~/api/types";
-import { Maths } from "~/components/math/Maths";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Text } from "~/components/ui/Text";
-import { explainMistake, wrongDigits } from "~/lib/quiz/feedback";
+import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -92,7 +91,6 @@ const Mistake = ({
     mark === "wrong" && !problem.units
       ? wrongDigits(answer, problem.answer)
       : null;
-  const hint = mark === "wrong" ? explainMistake(answer, problem.answer) : "";
   return (
     <View className="gap-1.5 rounded-[18px] border border-line bg-card px-4 py-3.5">
       <View className="flex-row items-center gap-2.5 pb-1">
@@ -128,11 +126,6 @@ const Mistake = ({
           </ProblemText>
         )}
       </Line>
-      {!!hint && (
-        <Maths prose size={16}>
-          {hint}
-        </Maths>
-      )}
     </View>
   );
 };
