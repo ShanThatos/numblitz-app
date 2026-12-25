@@ -3,9 +3,6 @@ import { cn } from "~/lib/utils";
 import { Image, ImageSource } from "expo-image";
 import { Pressable } from "react-native";
 
-/** Runs before signing in, which goes on only if this gives true. */
-export type Prepare = () => Promise<boolean>;
-
 interface SignInButtonProps {
   name: string;
   logo: ImageSource;

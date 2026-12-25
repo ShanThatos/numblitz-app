@@ -1,0 +1,100 @@
+import { ReactNode, useState } from "react";
+import { enterCode, messageFor, sendCode, SignUp } from "~/api/tournaments";
+import { Button } from "~/components/ui/Button";
+import { TextField } from "~/components/ui/TextField";
+import { View } from "react-native";
+import { Problem } from "./Problem";
+
+interface CodeStepProps {
+  /** Whom the code was sent to. */
+  to: SignUp | { email: string };
+  /** Of the code. */
+  id: string;
+  /** What the button says. */
+  action: string;
+  /** Gives the name of the account's student. */
+  onEntered: (student: string | null) => void;
+  onNewCode: (id: string) => void;
+  onChangeEmail: () => void;
+  children: ReactNode;
+}
+
+/** Asks for the code from the email. */
+export const CodeStep = ({
+  to,
+  id,
+  action,
+  onEntered,
+  onNewCode,
+  onChangeEmail,
+  children,
+}: CodeStepProps) => {
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState<"entering" | "sending">();
+  const [result, setResult] = useState("");
+
+  const run = async (what: typeof busy, work: () => Promise<void>) => {
+    setBusy(what);
+    setResult("");
+    try {
+      await work();
+    } catch (error) {
+      setResult(messageFor(error));
+    }
+    setBusy(undefined);
+  };
+  const enter = () => {
+    if (busy) return;
+    if (code.length < 6) {
+      setResult("Type all 6 digits of the code.");
+      return;
+    }
+    void run("entering", async () => {
+      onEntered(await enterCode(id, code));
+    });
+  };
+
+  return (
+    <>
+      {children}
+      <TextField
+        label="Code"
+        autoFocus
+        onChangeText={(text) => {
+          setCode(text.replace(/\D/g, ""));
+          setResult("");
+        }}
+        onSubmitEditing={enter}
+        // Room for a space in the middle.
+        maxLength={8}
+        keyboardType="number-pad"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        textContentType="oneTimeCode"
+      />
+      <Problem>{result}</Problem>
+      <View className="gap-3">
+        <Button loading={busy === "entering"} onPress={enter}>
+          {action}
+        </Button>
+        <Button
+          look="outline"
+          loading={busy === "sending"}
+          onPress={() =>
+            void run("sending", async () => {
+              onNewCode((await sendCode(to)).id);
+              setResult(
+                "We sent a new code. The old one no longer works here.",
+              );
+            })
+          }
+        >
+          Send a new code
+        </Button>
+        <Button look="outline" onPress={onChangeEmail}>
+          Change the email
+        </Button>
+      </View>
+    </>
+  );
+};
