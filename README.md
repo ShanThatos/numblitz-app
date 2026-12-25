@@ -3,7 +3,7 @@
   <h1>NumBlitz</h1>
   <p>Learn mental math tricks, then practice them on endless generated problems.</p>
   <p>
-    <a href="https://numblitz.shanthatos.dev"><b>Website</b></a> ·
+    <a href="https://numblitz.app"><b>Website</b></a> ·
     <a href="https://apps.apple.com/us/app/numblitz/id6737863219"><b>App Store</b></a>
   </p>
 </div>

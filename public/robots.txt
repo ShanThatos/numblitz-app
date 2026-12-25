@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://numblitz.shanthatos.dev/sitemap.xml
+Sitemap: https://numblitz.app/sitemap.xml

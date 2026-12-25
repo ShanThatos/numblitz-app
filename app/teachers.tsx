@@ -167,7 +167,7 @@ export default function TeachersScreen() {
       </Text>
       {Platform.OS !== "web" ? (
         <Text className="text-lg leading-7">
-          To make one, open numblitz.shanthatos.dev/teachers on a computer.
+          To make one, open numblitz.app/teachers on a computer.
         </Text>
       ) : session ? (
         <Prints />

@@ -47,6 +47,23 @@ check roman(444)==='CDXLIV'?444:0
 - CD = 400 ; XL = 40 ; IV = 4
 - 400 + 40 + 4 = 444
 tip A small letter before a bigger one always means subtraction. It makes a 4 or a 9.
+## Add & multiply
+when There is a sign between two Roman numerals
+? XXXIII × XXII ==> 726
+check 33*22
+1. Turn both into numbers.
+- XXXIII = 33 ; XXII = 22
+2. Work it out with the numbers.
+- 33 × 22 = 726
++ Subtracting : DCCVIII − XLIV ==> 664
+check 708-44
+- DCCVIII = 708 ; XLIV = 44
+- 708 − 44 = 664
++ Adding : CDXC + XVI ==> 506
+check 490+16
+- CDXC = 490 ; XVI = 16
+- 490 + 16 = 506
+
 
 # prime_numbers
 > A prime number is only divisible by 1 and itself. Learn these 25 by heart.
@@ -170,6 +187,46 @@ check range(1,26).filter(d=>gcd(d,27)===1).length
 - 27 × {2/3} = 18
 - No other primes
 why Relatively prime numbers share no factor except 1. So half of them, the even ones, are out for 36, and then every third one.
+## Prime factors
+? $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
+check 3+2
+1. Divide by the smallest prime as long as you can.
+- 72 ÷ 2 ÷ 2 ÷ 2 = 9
+2. Go on with the next prime, until you reach 1.
+- 9 ÷ 3 ÷ 3 = 1
+3. Write the primes, and answer what they ask.
+- 72 = 2^3 × 3^2 ; 3 + 2 = 5
++ The largest prime factor : What is the largest prime factor of 78? ==> 13
+check 13
+- 78 ÷ 2 = 39
+- 39 ÷ 3 ÷ 13 = 1
+- 78 = 2 × 3 × 13, and the largest is 13
++ Different ones: count each once : What is the sum of the different prime factors of 60? ==> 10
+check 2+3+5
+- 60 ÷ 2 ÷ 2 = 15
+- 15 ÷ 3 ÷ 5 = 1
+- 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
+## Zeros at the end
+when They ask how many zeros are at the end of a factorial
+? How many zeros are at the end of $60!$? ==> 14
+check 12+2
+1. Each zero needs a 2 and a 5, and the 5s are rare. Divide by 5, and ignore the remainder.
+- 60 ÷ 5 = 12
+2. 25 has two 5s, so divide by 25 too.
+- 60 ÷ 25 = 2R10
+3. Add.
+- 12 + 2 = 14
++ Less than 25 : How many zeros are at the end of $23!$? ==> 4
+check 4
+- 23 ÷ 5 = 4R3
+- Nothing to add
+- 4
++ 125 has three 5s : How many zeros are at the end of $130!$? ==> 32
+check 26+5+1
+- 130 ÷ 5 = 26
+- 130 ÷ 25 = 5R5 ; 130 ÷ 125 = 1R5
+- 26 + 5 + 1 = 32
+
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).

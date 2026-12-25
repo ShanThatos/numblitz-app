@@ -55,9 +55,9 @@ export default function PrivacyScreen() {
       <View className="gap-3">
         <Text className="text-soft">Last updated: December 25, 2026</Text>
         <Paragraph>
-          NumBlitz teaches mental math tricks on numblitz.shanthatos.dev and in
-          the NumBlitz app for iPhone and iPad. Many of our students are under
-          13. Tricks and quizzes need no account.
+          NumBlitz teaches mental math tricks on numblitz.app and in the
+          NumBlitz app for iPhone and iPad. Many of our students are under 13.
+          Tricks and quizzes need no account.
         </Paragraph>
         <Paragraph>
           We don’t show ads, sell information or use tracking tools.
@@ -191,6 +191,7 @@ export default function PrivacyScreen() {
             [
               "Cloudflare and Expo",
               "Deliver the website. They receive internet addresses and the pages asked for.",
+              "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
             ],
             [
               "Google or Apple",

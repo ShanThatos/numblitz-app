@@ -123,7 +123,102 @@ check Number(18n**21n%10n)
 - 8^1 = 8
 - 8
 tip Numbers that end in 0, 1, 5 or 6 always keep that last digit.
+## With letters
+= $(ka^mb^n)^p = k^pa^{mp}b^{np}$
+? $(3a^2b)^3$ ==> $27a^6b^3$
+check `${3**3}a^${2*3}b^${1*3}`
+1. Work out the number first. A power goes to the number too.
+- 3^3 = 27
+2. Then each letter: use the rules for the same base. A letter alone has the exponent 1.
+- $a$: 2 × 3 = 6 ; $b$: 1 × 3 = 3
++ Multiplying: add the exponents : $(3a^2b)(4ab^3)$ ==> $12a^3b^4$
+check `${3*4}a^${2+1}b^${1+3}`
+- 3 × 4 = 12
+- $a$: 2 + 1 = 3 ; $b$: 1 + 3 = 4
++ Dividing: subtract the exponents : $(12a^5b^3) \div (4a^2b)$ ==> $3a^3b^2$
+check `${12/4}a^${5-2}b^${3-1}`
+- 12 ÷ 4 = 3
+- $a$: 5 − 2 = 3 ; $b$: 3 − 1 = 2
+tip Multiply the numbers, but add the exponents. Mixing those up is the usual mistake.
 
+
+# simplifying_square_roots
+> A square inside a root can come out. The rest stays inside.
+## Simplify
+= $\sqrt{n^2 \times m} = n\sqrt{m}$
+? Which is equal to $\sqrt{72}$? ==> $6\sqrt{2}$
+check String.raw`6sqrt{2}`
+1. Find the largest square that divides it.
+- 72 = 36 × 2
+2. Its root goes in front. The rest stays inside.
+- $\sqrt{36} = 6$, so $6\sqrt{2}$
++ It ends in 5, so try 25 : Which is equal to $\sqrt{175}$? ==> $5\sqrt{7}$
+check String.raw`5sqrt{7}`
+- 175 = 25 × 7
+- $\sqrt{25} = 5$, so $5\sqrt{7}$
++ You took a smaller square: go on : Which is equal to $\sqrt{192}$? ==> $8\sqrt{3}$
+check String.raw`8sqrt{3}`
+- 192 = 16 × 12, and 12 = 4 × 3
+- $4 \times 2 = 8$, so $8\sqrt{3}$
+table Try these squares : 4 > 2 ; 9 > 3 ; 16 > 4 ; 25 > 5 ; 36 > 6 ; 49 > 7
+## Add & subtract
+when Both roots have the same number inside, after you simplify
+? $3\sqrt{8} + \sqrt{50} = k\sqrt{2}$. What is $k$? ==> 11
+check 6+5
+1. Simplify each root.
+- $\sqrt{8} = 2\sqrt{2}$ ; $\sqrt{50} = 5\sqrt{2}$
+2. Multiply by the numbers in front.
+- 3 × 2 = 6 ; 1 × 5 = 5
+3. Add or subtract the numbers in front.
+- 6 + 5 = 11
++ Subtract : $5\sqrt{12} - 2\sqrt{27} = k\sqrt{3}$. What is $k$? ==> 4
+check 10-6
+- $\sqrt{12} = 2\sqrt{3}$ ; $\sqrt{27} = 3\sqrt{3}$
+- 5 × 2 = 10 ; 2 × 3 = 6
+- 10 − 6 = 4
++ One is simple already : $4\sqrt{5} + \sqrt{45} = k\sqrt{5}$. What is $k$? ==> 7
+check 4+3
+- $\sqrt{5}$ stays ; $\sqrt{45} = 3\sqrt{5}$
+- 4 × 1 = 4 ; 1 × 3 = 3
+- 4 + 3 = 7
+tip It works like $6x + 5x = 11x$. The numbers inside are never added.
+## Multiply
+= $\sqrt{a} \times \sqrt{b} = \sqrt{a \times b}$
+= $\sqrt{a} \times \sqrt{a} = a$
+? $\sqrt{6} \times \sqrt{10} = k\sqrt{15}$. What is $k$? ==> 2
+check 2
+1. Find a number that divides both.
+- 6 = 2 × 3 ; 10 = 2 × 5
+2. Those two roots make a whole number.
+- $\sqrt{2} \times \sqrt{2} = 2$
+3. Multiply what is left. If it is a square, it comes out too.
+- 3 × 5 = 15 stays inside
++ What is left is a square : $\sqrt{5} \times \sqrt{45} = k$. What is $k$? ==> 15
+check 15
+- 5 = 5 × 1 ; 45 = 5 × 9
+- $\sqrt{5} \times \sqrt{5} = 5$
+- 1 × 9 = 9 ; $5 \times \sqrt{9} = 15$
++ A bigger number divides both : $\sqrt{14} \times \sqrt{21} = k\sqrt{6}$. What is $k$? ==> 7
+check 7
+- 14 = 7 × 2 ; 21 = 7 × 3
+- $\sqrt{7} \times \sqrt{7} = 7$
+- 2 × 3 = 6 stays inside
+## Divide by a root
+= $\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$
+? Which is equal to $\frac{18}{\sqrt{3}}$? ==> $6\sqrt{3}$
+check String.raw`6sqrt{3}`
+1. Multiply the top and the bottom by the root. The bottom turns into a whole number.
+- $\sqrt{3} \times \sqrt{3} = 3$
+2. Divide the numbers. The root stays on top.
+- 18 ÷ 3 = 6, so $6\sqrt{3}$
++ A two-digit root : Which is equal to $\frac{70}{\sqrt{10}}$? ==> $7\sqrt{10}$
+check String.raw`7sqrt{10}`
+- $\sqrt{10} \times \sqrt{10} = 10$
+- 70 ÷ 10 = 7, so $7\sqrt{10}$
++ A small number in front : Which is equal to $\frac{22}{\sqrt{11}}$? ==> $2\sqrt{11}$
+check String.raw`2sqrt{11}`
+- $\sqrt{11} \times \sqrt{11} = 11$
+- 22 ÷ 11 = 2, so $2\sqrt{11}$
 # squaring_ending_in_5
 > The answer always ends in 25.
 = $a5^2$
