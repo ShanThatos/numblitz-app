@@ -33,6 +33,7 @@ interface BoxProps {
   text: string;
   negative?: boolean;
   active: boolean;
+  onPaper?: boolean;
   cursor: number;
   selected: boolean;
   width: number;
@@ -46,6 +47,7 @@ const Box = ({
   text,
   negative,
   active,
+  onPaper,
   cursor,
   selected,
   width,
@@ -84,9 +86,13 @@ const Box = ({
         height: size * 1.55,
         paddingHorizontal: size * 0.3,
         borderRadius: size * 0.4,
-        borderWidth: 3,
+        borderWidth: onPaper ? 2 : 3,
         borderColor: active ? INK : "transparent",
-        backgroundColor: active ? "#fff" : "rgba(255,255,255,0.62)",
+        backgroundColor: active
+          ? "#fff"
+          : onPaper
+            ? "#F1EBEA"
+            : "rgba(255,255,255,0.62)",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: centered ? "center" : "flex-end",
@@ -116,10 +122,20 @@ interface AnswerBoxesProps {
   state: InputState;
   /** 1 on a normal phone. */
   scale: number;
+  /** Whether what is typed goes here. On a test there are more questions below each other. */
+  active?: boolean;
+  /** On white, empty boxes need a color of their own. */
+  onPaper?: boolean;
   onPressBox: (box: number) => void;
 }
 
-export function AnswerBoxes({ state, scale, onPressBox }: AnswerBoxesProps) {
+export function AnswerBoxes({
+  state,
+  scale,
+  active = true,
+  onPaper,
+  onPressBox,
+}: AnswerBoxesProps) {
   const { boxes } = state;
   const box = (
     index: number,
@@ -131,7 +147,8 @@ export function AnswerBoxes({ state, scale, onPressBox }: AnswerBoxesProps) {
     <Box
       text={boxes[index]}
       negative={index === 0 && state.negative}
-      active={index === state.box}
+      active={active && index === state.box}
+      onPaper={onPaper}
       cursor={index === state.box ? state.cursor : 0}
       selected={state.selected}
       width={width * scale}

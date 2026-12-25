@@ -37,25 +37,17 @@ export type QuizEvent =
 export const startQuiz = (
   options: Pick<QuizState, "problems" | "rightToLeft" | "checksEach">,
   now: number,
-  /** From before, to go on after the last of them. */
-  answers: string[] = [],
-): QuizState => {
-  const index = Math.min(answers.length, options.problems.length - 1);
-  return {
-    ...options,
-    index,
-    input: emptyInput(
-      options.problems[index].format,
-      options.rightToLeft[index],
-    ),
-    choice: null,
-    checking: false,
-    answers,
-    times: [],
-    shownAt: now,
-    finished: answers.length >= options.problems.length,
-  };
-};
+): QuizState => ({
+  ...options,
+  index: 0,
+  input: emptyInput(options.problems[0].format, options.rightToLeft[0]),
+  choice: null,
+  checking: false,
+  answers: [],
+  times: [],
+  shownAt: now,
+  finished: false,
+});
 
 const goOn = (state: QuizState, now: number): QuizState => {
   const index = state.index + 1;

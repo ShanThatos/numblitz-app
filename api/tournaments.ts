@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
+import { AnswerChanges } from "~/lib/tournament/paper";
 import { LessonStep } from "~/lib/trickPage";
 import { Platform } from "react-native";
 import { Trick } from "./tricks";
@@ -39,19 +40,27 @@ type SentProblem = Omit<MathProblem, "name" | "answer" | "choices"> & {
 export interface RunningTest {
   entry: string;
   milliseconds_left: number;
+  /** Up to the last question with an answer. The ones before it can be empty. */
   answers: string[];
+  points: Points;
   questions: (SentProblem & { estimate: boolean })[];
 }
 
 export type TestMark = "right" | "wrong" | "skipped" | "not reached";
+
+/** What each answer adds. General math takes nothing off for a skipped question. */
+export interface Points {
+  right: number;
+  wrong: number;
+  skipped: number;
+}
 
 interface Score {
   /** Null for a practice test. */
   contest: string | null;
   title: string;
   score: number;
-  /** What each answer adds. General math takes nothing off for a skipped question. */
-  points: { right: number; wrong: number; skipped: number };
+  points: Points;
 }
 
 /** What a student gets once the results are out. */
@@ -205,11 +214,12 @@ export const startPracticeTest = () => ask<RunningTest>("/practice", {});
 export const startMathPracticeTest = () =>
   ask<RunningTest>("/practice", { subject: "math" });
 
-export const saveTest = (entry: string, answers: string[]) =>
-  ask("/save", { entry, answers });
+/** Only new and changed answers are sent, so that a second device can't wipe any. */
+export const saveTest = (entry: string, changes: AnswerChanges) =>
+  ask("/save", { entry, changes });
 
-export const finishTest = (entry: string, answers: string[]) =>
-  ask("/finish", { entry, answers });
+export const finishTest = (entry: string, changes: AnswerChanges) =>
+  ask("/finish", { entry, changes });
 
 interface TournamentList {
   member: boolean;

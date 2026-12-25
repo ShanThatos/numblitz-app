@@ -6,16 +6,17 @@ import {
   saveTest,
   TournamentRefusal,
 } from "~/api/tournaments";
-import { Typing } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
-import QuizView from "~/components/screens/quiz/QuizView";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
+import { AnswerChanges } from "~/lib/tournament/paper";
 import { Href, useRouter } from "expo-router";
 import { View } from "react-native";
+import { PaperProblem } from "./PaperQuestion";
+import { TestPaper } from "./TestPaper";
 import { TournamentPage } from "./TournamentPage";
 
 /** The server takes answers for 10 seconds after the end, so this can't wait for a tap. */
@@ -24,46 +25,53 @@ const TRY_AGAIN_MS = 2000;
 const QUICK_TRIES = 10;
 const TRY_LATER_MS = 30_000;
 
-/** Sends the answers one at a time, so that an older set never arrives last. */
+/** Sends one request at a time, so that an older answer never arrives last. */
 const makeSaver = (
   entry: string,
   /** The test has ended, such as on a second device. */
-  onOver: (answers: string[]) => void,
+  onOver: () => void,
 ) => {
+  /** What the server doesn't have yet. */
+  let unsaved: AnswerChanges = {};
   let isBusy = false;
-  let waiting: string[] | null = null;
-  return (answers: string[]) => {
-    waiting = answers;
+  let isWaiting = false;
+  const save = (changes: AnswerChanges) => {
+    unsaved = { ...unsaved, ...changes };
+    isWaiting = true;
     if (isBusy) return;
     isBusy = true;
     void (async () => {
-      while (waiting) {
-        const next: string[] = waiting;
-        waiting = null;
-        // The next answer sends all of them again.
-        await saveTest(entry, next).catch((error: unknown) => {
+      while (isWaiting) {
+        isWaiting = false;
+        const sent = unsaved;
+        try {
+          await saveTest(entry, sent);
+          unsaved = Object.fromEntries(
+            Object.entries(unsaved).filter(
+              ([index, answer]) => sent[Number(index)] !== answer,
+            ),
+          );
+        } catch (error) {
           if (error instanceof TournamentRefusal && error.status === 409)
-            onOver(next);
+            onOver();
+          // The next answer sends these again.
           else console.error(error);
-        });
+        }
       }
       isBusy = false;
     })();
   };
+  return { save, unsaved: () => unsaved };
 };
 
 /** The browser gets no names, because they would give the tricks away. */
-const toQuiz = ({ questions }: RunningTest) => {
-  const typing: Record<string, Typing> = {};
-  const notes: Record<string, string> = {};
-  const problems = questions.map(({ estimate, choices, ...question }, i) => {
-    const name = i.toString();
-    if (question.rtl) typing[name] = "right-to-left";
-    if (estimate) notes[name] = "* Estimate. Within 5% is right.";
-    return { ...question, name, answer: "", choices: choices ?? undefined };
-  });
-  return { problems, typing, notes };
-};
+const toPaper = ({ questions }: RunningTest) =>
+  questions.map(({ choices, ...question }) => ({
+    ...question,
+    name: "",
+    answer: "",
+    choices: choices ?? undefined,
+  }));
 
 const Message = ({
   text,
@@ -104,25 +112,23 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
   const userId = session?.user.id;
 
   const [test, setTest] = useState<
-    | (ReturnType<typeof toQuiz> & {
-        entry: string;
+    | (Pick<RunningTest, "entry" | "answers" | "points"> & {
+        questions: PaperProblem[];
         endsAt: number;
-        answers: string[];
-        save: (answers: string[]) => void;
+        saver: ReturnType<typeof makeSaver>;
       })
     | null
   >(null);
   const [problem, setProblem] = useState<"" | "offline" | "unsent">("");
   const [refusal, setRefusal] = useState("");
-  const finalAnswers = useRef<string[]>([]);
   const [failedTries, setFailedTries] = useState(0);
   const [isSending, setIsSending] = useState(false);
 
   const send = useCallback(
-    async (entry: string) => {
+    async (entry: string, changes: AnswerChanges) => {
       setIsSending(true);
       try {
-        await finishTest(entry, finalAnswers.current);
+        await finishTest(entry, changes);
         void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
         void queryClient.invalidateQueries({ queryKey: ["progress"] });
         router.replace(`/tournament/results?entry=${entry}`);
@@ -140,15 +146,15 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     try {
       const running = await request();
       setProblem("");
+      const { entry, answers, points } = running;
+      const saver = makeSaver(entry, () => void send(entry, saver.unsaved()));
       setTest({
-        ...toQuiz(running),
-        entry: running.entry,
+        entry,
+        answers,
+        points,
+        questions: toPaper(running),
         endsAt: Date.now() + running.milliseconds_left,
-        answers: running.answers,
-        save: makeSaver(running.entry, (answers) => {
-          finalAnswers.current = answers;
-          void send(running.entry);
-        }),
+        saver,
       });
     } catch (error) {
       if (error instanceof TournamentRefusal) setRefusal(error.message);
@@ -163,11 +169,14 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     void start();
   }, [start, userId]);
 
-  const unsent = problem === "unsent" ? test?.entry : undefined;
+  const unsent = problem === "unsent" ? test : null;
   useEffect(() => {
     if (!unsent || isSending) return;
     const wait = failedTries <= QUICK_TRIES ? TRY_AGAIN_MS : TRY_LATER_MS;
-    const timer = setTimeout(() => void send(unsent), wait);
+    const timer = setTimeout(
+      () => void send(unsent.entry, unsent.saver.unsaved()),
+      wait,
+    );
     return () => {
       clearTimeout(timer);
     };
@@ -181,7 +190,7 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         text="Your last answers were not sent yet. Check your internet connection and stay on this page."
         action="Send again"
         loading={isSending}
-        onPress={() => void send(unsent)}
+        onPress={() => void send(unsent.entry, unsent.saver.unsaved())}
       />
     );
   }
@@ -201,18 +210,14 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         </View>
       ) : (
         test && (
-          <QuizView
+          <TestPaper
             title={title}
-            problems={test.problems}
-            typing={test.typing}
-            notes={test.notes}
+            problems={test.questions}
+            points={test.points}
             endsAt={test.endsAt}
             firstAnswers={test.answers}
-            onAnswer={test.save}
-            onFinish={({ answers }) => {
-              finalAnswers.current = answers;
-              void send(test.entry);
-            }}
+            onAnswer={test.saver.save}
+            onFinish={() => void send(test.entry, test.saver.unsaved())}
             onLeave={goBack}
           />
         )

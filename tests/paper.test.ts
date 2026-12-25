@@ -1,0 +1,115 @@
+import { MathProblem } from "~/api/types";
+import {
+  changesBetween,
+  PaperEvent,
+  paperReducer,
+  PaperState,
+  startPaper,
+} from "~/lib/tournament/paper";
+import { makeProblem } from "./problems";
+
+const CHOICES: Partial<MathProblem> = {
+  format: "multiplechoice",
+  choices: ["1", "2", "3", "4", "5"],
+};
+
+const paper = (problems: Partial<MathProblem>[], answers?: string[]) =>
+  startPaper(
+    {
+      problems: problems.map((problem) => makeProblem(problem)),
+      rightToLeft: problems.map(({ rtl }) => !!rtl),
+    },
+    answers,
+  );
+const run = (state: PaperState, ...events: PaperEvent[]) =>
+  events.reduce(paperReducer, state);
+const digits = (text: string) =>
+  Array.from(text, (value): PaperEvent => ({
+    type: "input",
+    event: { type: "digit", value },
+  }));
+const ENTER: PaperEvent = { type: "enter" };
+const go = (index: number, box?: number): PaperEvent => ({
+  type: "go",
+  index,
+  box,
+});
+
+test("lets a student skip, then comes back to what was skipped", () => {
+  const start = paper([{}, {}, {}]);
+  const atEnd = run(start, ENTER, ENTER);
+  expect(atEnd.active).toBe(2);
+  const back = run(atEnd, ...digits("7"), ENTER);
+  expect([back.active, back.answers]).toEqual([0, ["", "", "$7$"]]);
+  const done = run(back, ...digits("1"), ENTER, ...digits("2"), ENTER);
+  expect([done.active, done.answers]).toEqual([null, ["$1$", "$2$", "$7$"]]);
+});
+
+test("keeps an entered answer as it is, but not one that is still typed", () => {
+  const typed = run(
+    paper([{}, {}]),
+    ...digits("12"),
+    { type: "input", event: { type: "backspace" } },
+    ...digits("5"),
+  );
+  expect(typed.answers[0]).toBe("");
+  const entered = run(typed, ENTER);
+  expect(entered.answers[0]).toBe("$15$");
+  const again = run(entered, go(0), go(0, 0), ...digits("9"));
+  expect([again.active, again.answers[0]]).toEqual([1, "$15$"]);
+});
+
+test("enters what is typed when the student goes to another question", () => {
+  const state = run(paper([{}, {}, {}]), ...digits("4"), go(2));
+  expect([state.active, state.answers]).toEqual([2, ["$4$", "", ""]]);
+  const moved = run(state, ...digits("6"), { type: "move", step: -1 });
+  expect([moved.active, moved.answers]).toEqual([1, ["$4$", "", "$6$"]]);
+});
+
+test("doesn't take half a fraction or a lone sign as an answer", () => {
+  const top = run(paper([{ format: "fraction" }, {}]), ...digits("3"), ENTER);
+  expect([top.active, top.drafts[0]?.box]).toEqual([0, 1]);
+  const away = run(top, go(1));
+  expect(away.answers).toEqual(["", ""]);
+  const back = run(away, go(0, 1), ...digits("4"), ENTER);
+  expect(back.answers[0]).toBe("$\\frac{3}{4}$");
+
+  const sign: PaperEvent = { type: "input", event: { type: "sign" } };
+  expect(run(paper([{}, {}]), sign, ENTER)).toMatchObject({
+    active: 1,
+    answers: ["", ""],
+  });
+});
+
+test("changes and takes back choices at any time", () => {
+  const choose = (index: number, letter: string): PaperEvent => ({
+    type: "choose",
+    index,
+    letter,
+  });
+  const state = run(
+    paper([CHOICES, CHOICES]),
+    choose(1, "A"),
+    choose(0, "B"),
+    choose(1, "E"),
+    choose(1, "F"),
+  );
+  expect(state.answers).toEqual(["B", "E"]);
+  expect(run(state, choose(0, "B")).answers).toEqual(["", "E"]);
+  // With every question answered, the keys still work.
+  expect(run(state, ENTER).active).toBe(1);
+});
+
+test("goes on after the last answer from before", () => {
+  const state = paper([{}, {}, {}, {}], ["$1$", "", "$3$"]);
+  expect([state.active, state.answers.length]).toEqual([3, 4]);
+  expect(paper([{}, {}], ["", "$2$"]).active).toBe(0);
+  expect(paper([{}], ["$2$"]).active).toBeNull();
+});
+
+test("tells which answers are new", () => {
+  expect(changesBetween(["", "A", "B"], ["$1$", "A", ""])).toEqual({
+    0: "$1$",
+    2: "",
+  });
+});

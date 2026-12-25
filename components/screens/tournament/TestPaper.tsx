@@ -1,0 +1,502 @@
+import {
+  ComponentRef,
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
+import { Points } from "~/api/tournaments";
+import {
+  Hint,
+  KeyHints,
+  typingHints,
+} from "~/components/screens/quiz/KeyHints";
+import { Keypad } from "~/components/screens/quiz/Keypad";
+import { TimeLeft } from "~/components/screens/quiz/TimeLeft";
+import { useReducedMotion } from "~/components/ui/animated";
+import { Button } from "~/components/ui/Button";
+import { IconButton } from "~/components/ui/IconButton";
+import { Text } from "~/components/ui/Text";
+import useKeyPresses from "~/hooks/use-key-presses";
+import useQuizSpace from "~/hooks/use-quiz-space";
+import useStatusBar from "~/hooks/use-status-bar";
+import useWideScreen from "~/hooks/use-wide-screen";
+import { emptyInput, isEmpty } from "~/lib/quiz/input";
+import {
+  AnswerChanges,
+  changesBetween,
+  isChoice,
+  PaperEvent,
+  paperReducer,
+  startPaper,
+} from "~/lib/tournament/paper";
+import { cn } from "~/lib/utils";
+import { LayoutGrid, X } from "lucide-react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { PaperProblem, PaperQuestion } from "./PaperQuestion";
+
+const INK = "#121014";
+const clamp = (value: number, low: number, high: number) =>
+  Math.min(Math.max(value, low), high);
+
+const SIDE_WIDTH = 324;
+/** The number and the space around a question. */
+const AROUND_QUESTION = 58;
+
+const rulesFor = (isAllChoices: boolean, points: Points, hasStars: boolean) =>
+  [
+    "Answer in any order.",
+    isAllChoices
+      ? "You can change an answer until the test ends."
+      : "Once you press Enter or go to another question, your answer stays, as with a pen.",
+    `Each right answer adds ${points.right.toString()} points.`,
+    points.skipped === 0
+      ? `Each wrong one takes off ${(-points.wrong).toString()}, and a skipped one nothing.`
+      : `Each wrong one takes off ${(-points.wrong).toString()}, and so does each one you skip before your last answer.`,
+    ...(hasStars ? ["A star (*) marks an estimate: within 5% is right."] : []),
+  ].join(" ");
+
+/** All question numbers, dark where there is an answer. */
+const Numbers = ({
+  answers,
+  active,
+  onPress,
+}: {
+  answers: string[];
+  active: number | null;
+  onPress: (index: number) => void;
+}) => (
+  <View className="flex-row flex-wrap">
+    {answers.map((answer, i) => (
+      <View key={i} className="w-[10%] p-0.5">
+        <Pressable
+          role="button"
+          aria-label={`Question ${(i + 1).toString()}, ${answer ? "answered" : "no answer"}`}
+          onPress={() => {
+            onPress(i);
+          }}
+          className={cn(
+            "h-9 items-center justify-center rounded-lg border-2 border-transparent bg-[rgba(255,255,255,0.62)] active:opacity-60",
+            answer && "bg-ink",
+            i === active && "border-ink",
+            i === active && !answer && "bg-[#fff]",
+          )}
+        >
+          <Text
+            className={cn(
+              "text-[13px] text-ink font-semibold web:select-none",
+              answer && "text-[#fff]",
+            )}
+          >
+            {i + 1}
+          </Text>
+        </Pressable>
+      </View>
+    ))}
+  </View>
+);
+
+const Finish = ({
+  open,
+  asking,
+  onAsk,
+  onFinish,
+}: {
+  /** How many questions have no answer. */
+  open: number;
+  asking: boolean;
+  onAsk: (asking: boolean) => void;
+  onFinish: () => void;
+}) => {
+  if (open && !asking) {
+    return (
+      <Button
+        look="ink"
+        onPress={() => {
+          onAsk(true);
+        }}
+      >
+        Finish
+      </Button>
+    );
+  }
+  return (
+    <View role="alert" className="gap-3">
+      <Text className="text-center text-[17px] text-ink font-semibold">
+        {open === 0
+          ? "Every question has an answer."
+          : open === 1
+            ? "1 question has no answer. Finish now?"
+            : `${open.toString()} questions have no answer. Finish now?`}
+      </Text>
+      <View className="flex-row gap-2">
+        {open > 0 && (
+          <Button
+            look="white"
+            className="flex-1"
+            onPress={() => {
+              onAsk(false);
+            }}
+          >
+            Go on
+          </Button>
+        )}
+        <Button look="ink" className="flex-1" onPress={onFinish}>
+          Finish test
+        </Button>
+      </View>
+    </View>
+  );
+};
+
+interface TestPaperProps {
+  title: string;
+  problems: PaperProblem[];
+  points: Points;
+  /** When the clock runs out, in milliseconds. */
+  endsAt: number;
+  /** Given before, to go on with them. */
+  firstAnswers: string[];
+  onAnswer: (changes: AnswerChanges) => void;
+  /** Called once. */
+  onFinish: () => void;
+  onLeave: () => void;
+}
+
+/** A test like one on paper: many questions at once, answered in any order. */
+export function TestPaper({
+  title,
+  problems,
+  points,
+  endsAt,
+  firstAnswers,
+  onAnswer,
+  onFinish,
+  onLeave,
+}: TestPaperProps) {
+  useStatusBar("coral");
+  const insets = useSafeAreaInsets();
+  const isStill = useReducedMotion();
+  const wide = useWideScreen();
+  const { width, space, sideways, hasKeyboard } = useQuizSpace();
+
+  const [state, dispatch] = useReducer(paperReducer, undefined, () =>
+    startPaper(
+      { problems, rightToLeft: problems.map(({ rtl }) => rtl) },
+      firstAnswers,
+    ),
+  );
+  const { answers, active, drafts } = state;
+  const [blanks] = useState(() =>
+    problems.map(({ format, rtl }) => emptyInput(format, rtl)),
+  );
+  const isAllChoices = problems.every(isChoice);
+  const open = answers.filter((answer) => !answer).length;
+
+  /** Whether the numbers cover the questions. On a wide screen they stand beside them. */
+  const [showsNumbers, setShowsNumbers] = useState(false);
+  const [isAsking, setIsAsking] = useState(false);
+
+  const latestOnAnswer = useRef(onAnswer);
+  useEffect(() => {
+    latestOnAnswer.current = onAnswer;
+  });
+  const reported = useRef(answers);
+  useEffect(() => {
+    if (reported.current === answers) return;
+    latestOnAnswer.current(changesBetween(reported.current, answers));
+    reported.current = answers;
+  }, [answers]);
+
+  const isFinished = useRef(false);
+  const finish = () => {
+    if (isFinished.current) return;
+    isFinished.current = true;
+    onFinish();
+  };
+
+  const list = useRef<ComponentRef<typeof ScrollView>>(null);
+  const paper = useRef<ComponentRef<typeof View>>(null);
+  const rows = useRef<(ComponentRef<typeof View> | null)[]>([]);
+  const view = useRef({ top: 0, height: 0 });
+  /** Scrolls only when the question isn't in view, or when it was picked by its number. */
+  const reveal = useCallback(
+    (index: number, always = false, moves = true) => {
+      if (!paper.current) return;
+      rows.current[index]?.measureLayout(paper.current, (_x, y, _w, height) => {
+        const { top, height: room } = view.current;
+        const isInView = y >= top + 8 && y + height <= top + room - 8;
+        if (isInView && !always) return;
+        // Leaves the questions that follow in view.
+        const y0 = Math.max(0, y - Math.min(room / 5, 120));
+        list.current?.scrollTo({ y: y0, animated: moves && !isStill });
+      });
+    },
+    [isStill],
+  );
+  const isShown = useRef(false);
+  useEffect(() => {
+    // A test that goes on opens at the right place, without scrolling there.
+    if (active !== null) reveal(active, false, isShown.current);
+    isShown.current = true;
+  }, [active, reveal]);
+
+  // The same function every time, so that only the questions that change are drawn again.
+  const act = useCallback(
+    (event: PaperEvent) => {
+      setIsAsking(false);
+      dispatch(event);
+    },
+    [setIsAsking],
+  );
+  const enter = () => {
+    act({ type: "enter" });
+  };
+  const goToNumber = (index: number) => {
+    setShowsNumbers(false);
+    act({ type: "go", index });
+    reveal(index, true);
+  };
+  const problem = active === null ? null : problems[active];
+  useKeyPresses({
+    onInput: (event) => {
+      act({ type: "input", event });
+    },
+    onEnter: enter,
+    onLetter:
+      active !== null && isAllChoices
+        ? (letter) => {
+            act({ type: "choose", index: active, letter });
+          }
+        : undefined,
+    onMove: (step) => {
+      act({ type: "move", step });
+    },
+    off: active === null || isAsking || showsNumbers,
+  });
+
+  const listWidth = wide
+    ? width - SIDE_WIDTH
+    : sideways && !isAllChoices
+      ? width / 2
+      : width;
+  const columns = wide && listWidth >= 700 ? 2 : 1;
+  const paperWidth = Math.min(listWidth - 16, columns === 2 ? 1080 : 700);
+  const questionWidth = (paperWidth - 16) / columns - AROUND_QUESTION;
+  // Like the pages of a test: down the left side first, then down the right.
+  const inColumn = columns === 1 ? problems.length : isAllChoices ? 5 : 10;
+  const starts = (from: number, to: number, step: number) =>
+    Array.from(
+      { length: Math.ceil((to - from) / step) },
+      (_, i) => from + i * step,
+    );
+
+  const questions = (
+    <ScrollView
+      ref={list}
+      className="flex-1"
+      scrollEventThrottle={32}
+      onScroll={({ nativeEvent }) => {
+        view.current.top = nativeEvent.contentOffset.y;
+      }}
+      onLayout={({ nativeEvent }) => {
+        view.current.height = nativeEvent.layout.height;
+      }}
+      contentContainerClassName="items-center px-2 pb-3"
+    >
+      <View
+        ref={paper}
+        collapsable={false}
+        className="rounded-[18px] bg-[#fff] px-2 py-3"
+        style={{ width: paperWidth }}
+      >
+        <Text className="px-3 pb-3 text-[15px] leading-[21px] text-[#5E4B47]">
+          {rulesFor(
+            isAllChoices,
+            points,
+            problems.some(({ estimate }) => estimate),
+          )}
+        </Text>
+        {starts(0, problems.length, inColumn * columns).map((page) => (
+          <View
+            key={page}
+            className={cn(
+              "flex-row",
+              page > 0 && "mt-3 border-t border-[#EDB9AD] pt-3",
+            )}
+          >
+            {starts(page, page + inColumn * columns, inColumn).map((first) => (
+              <View key={first} style={{ width: (paperWidth - 16) / columns }}>
+                {problems.slice(first, first + inColumn).map((question, i) => {
+                  const index = first + i;
+                  return (
+                    <View
+                      key={index}
+                      collapsable={false}
+                      ref={(row) => {
+                        rows.current[index] = row;
+                      }}
+                    >
+                      <PaperQuestion
+                        index={index}
+                        problem={question}
+                        answer={answers[index]}
+                        draft={drafts[index] ?? blanks[index]}
+                        active={index === active}
+                        width={questionWidth}
+                        dispatch={act}
+                      />
+                    </View>
+                  );
+                })}
+              </View>
+            ))}
+          </View>
+        ))}
+        {!wide && (open > 0 || isAllChoices) && (
+          <View className="px-2 pt-4">
+            <Button
+              look="ink"
+              onPress={() => {
+                setShowsNumbers(true);
+                setIsAsking(true);
+              }}
+            >
+              Finish
+            </Button>
+          </View>
+        )}
+      </View>
+    </ScrollView>
+  );
+
+  const numbers = (
+    <Numbers answers={answers} active={active} onPress={goToNumber} />
+  );
+  const finishing = (
+    <Finish
+      open={open}
+      asking={isAsking}
+      onAsk={(asking) => {
+        setIsAsking(asking);
+        if (!asking) setShowsNumbers(false);
+      }}
+      onFinish={finish}
+    />
+  );
+  const draft = active === null ? null : (drafts[active] ?? blanks[active]);
+  const keys =
+    problem && draft && !isChoice(problem) ? (
+      <Keypad
+        format={problem.format}
+        state={draft}
+        twoParts={false}
+        keyHeight={
+          sideways
+            ? clamp((space - 80) / 4 - 8, 34, 58)
+            : clamp((space - 330) / 5 - 8, 36, 50)
+        }
+        flat={sideways}
+        enterLabel={isEmpty(draft) ? "Skip" : "Enter"}
+        onInput={(event) => {
+          act({ type: "input", event });
+        }}
+        onEnter={enter}
+      />
+    ) : null;
+  const hints: Hint[] = isAllChoices
+    ? [
+        ["A, B, …", "choose"],
+        ["↑ ↓", "other question"],
+        ["Enter", "next empty one"],
+      ]
+    : [
+        ...(problem ? typingHints(problem.format) : []),
+        ["C", "clear"],
+        ["↑ ↓", "other question"],
+        ["Enter", "enter or skip"],
+      ];
+
+  const count = `${(problems.length - open).toString()} of ${problems.length.toString()}`;
+  const header = (
+    <View
+      className="flex-row items-center justify-between px-2"
+      style={{ paddingVertical: sideways ? 0 : 6 }}
+    >
+      <View className="w-24">
+        <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
+      </View>
+      {wide ? (
+        <Text className="text-[17px] text-ink font-semibold">
+          {title}, {count} answered
+        </Text>
+      ) : (
+        <Pressable
+          role="button"
+          aria-expanded={showsNumbers}
+          aria-label={`${count} answered. All questions`}
+          onPress={() => {
+            setIsAsking(false);
+            setShowsNumbers(!showsNumbers);
+          }}
+          className="h-10 flex-row items-center gap-2 rounded-xl bg-[rgba(255,255,255,0.62)] px-3.5 active:opacity-60"
+        >
+          <LayoutGrid size={18} strokeWidth={2.4} color={INK} />
+          <Text className="text-ink font-semibold">{count}</Text>
+        </Pressable>
+      )}
+      <View className="w-24 items-end pr-2.5">
+        <TimeLeft endsAt={endsAt} onTimeUp={finish} />
+      </View>
+    </View>
+  );
+
+  return (
+    <View
+      className="flex-1 bg-coral"
+      style={{
+        paddingTop: insets.top,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+      }}
+    >
+      {header}
+      <View className={cn("flex-1", (wide || sideways) && "flex-row")}>
+        {questions}
+        {wide ? (
+          <ScrollView
+            style={{ width: SIDE_WIDTH, flexGrow: 0 }}
+            contentContainerClassName="gap-5 px-3 pb-4"
+          >
+            {numbers}
+            {finishing}
+            {hasKeyboard ? <KeyHints hints={hints} /> : keys}
+          </ScrollView>
+        ) : (
+          (!!keys || open === 0) && (
+            <View
+              className={cn(
+                "mx-auto w-full max-w-[560px] px-3 pt-2",
+                sideways && "w-1/2 justify-center",
+              )}
+              style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+            >
+              {keys ?? finishing}
+            </View>
+          )
+        )}
+        {!wide && showsNumbers && (
+          <ScrollView
+            className="absolute inset-0 bg-coral"
+            contentContainerClassName="mx-auto w-full max-w-[560px] gap-5 px-3 pb-8 pt-2"
+          >
+            {numbers}
+            {finishing}
+          </ScrollView>
+        )}
+      </View>
+    </View>
+  );
+}
