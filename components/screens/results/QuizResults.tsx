@@ -17,6 +17,7 @@ import {
   savePractice,
   saveScore,
 } from "~/lib/quiz/pendingScore";
+import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
 import { useRouter } from "expo-router";
 import { Platform, View } from "react-native";
 import ResultsView from "./ResultsView";
@@ -131,7 +132,7 @@ export default function QuizResults({
       if (isPractice) await savePractice(userId, trick.id);
       else await saveScore(userId, latestScore.current);
       setSaveState("idle");
-      void queryClient.invalidateQueries({ queryKey: ["best-scores"] });
+      void refreshBestScores(queryClient);
       void queryClient.invalidateQueries({ queryKey: ["progress"] });
     } catch (error) {
       console.error(error);
@@ -155,7 +156,7 @@ export default function QuizResults({
     if (triedToSave.current || keptOnDevice.current) return;
     keptOnDevice.current = true;
     void keepDeviceScore(trick.id, score)
-      .then(() => queryClient.invalidateQueries({ queryKey: ["best-scores"] }))
+      .then(() => refreshBestScores(queryClient))
       .catch((error: unknown) => {
         console.error(error);
       });

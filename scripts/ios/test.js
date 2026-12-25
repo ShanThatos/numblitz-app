@@ -246,6 +246,7 @@ const main = async () => {
       phone.isTablet() || title.y > 50,
       "the page title is behind the camera and clock",
     );
+    await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
@@ -270,12 +271,15 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
+    await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
     await phone.tapWhenStill("Fractions, Decimals & Percents");
     await phone.find("Quiz, 5:00");
     await sleep(1000);
     phone.shot("trick page with a chart");
     await phone.tap("Back");
+    await phone.waitGone("Quiz, 5:00");
+    await phone.scroll(-0.6);
     await phone.find(HOME);
   });
 
@@ -370,7 +374,12 @@ const main = async () => {
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
     await phone.tap("Back to the trick");
     await phone.find("Best score 100%");
+    expect(
+      Object.values(state.deviceScores).join() === "100",
+      "the new account did not take over the score on the device",
+    );
     state.scores = [];
+    state.deviceScores = {};
   });
 
   await check("quiz with mistakes, saved at the second try", async () => {

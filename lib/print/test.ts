@@ -1,8 +1,9 @@
-import { PrintedTest } from "~/api/prints";
+import { PrintedTest, testCode } from "~/api/prints";
 import { parseTex } from "~/lib/latex/parse";
 import { estimateRange, LEVELS } from "~/lib/tournament";
+import { LessonStep } from "~/lib/trickPage";
 import { PAGE, Pdf } from "./pdf";
-import { Block, draw, typeset } from "./typeset";
+import { Block, draw, Item, typeset } from "./typeset";
 
 type Question = PrintedTest["questions"][number];
 
@@ -14,10 +15,10 @@ const COLUMN_GAP = 22;
 const SHEET = 4;
 const COLUMN = (WIDTH - COLUMN_GAP) / 2;
 
-const TEXT = 10.5;
+const TEXT = 11.5;
 /** For a test with so many long questions that it needs more than one sheet. */
-const SMALLER_TEXTS = [10, 9.5, 9];
-const SMALL = 7.5;
+const SMALLER_TEXTS = [11, 10.5, 10];
+const SMALL = 8.5;
 const NUMBER = 21;
 const BLANK = 72;
 const BLANK_GAP = 8;
@@ -36,18 +37,14 @@ const FORMS: Partial<Record<Question["format"], string>> = {
   multiplechoice: "(letter)",
 };
 
-/** Short enough to tell tests apart, and on both the test and its key. */
-export const testCode = ({ id }: Pick<PrintedTest, "id">) =>
-  id.slice(0, 5).toUpperCase();
-
 /**
  * What stands at the blank: what the answer counts and how to write it. On
  * paper only one way to write an answer is right, so that a key can have it.
  */
-export const blankLabels = ({ format, units, exact }: Question) => {
+export const blankLabels = ({ format, units }: Question) => {
   // Signs such as % follow the blank. Words go below it.
   const isSign = /^[%°]$/.test(units);
-  const form = exact !== undefined ? "(estimate)" : (FORMS[format] ?? "");
+  const form = FORMS[format] ?? "";
   return {
     before: format === "money" ? "$" : "",
     after: isSign ? units : "",
@@ -64,6 +61,10 @@ export const withEquals = (question: string) => {
   );
   return hasRelation ? question : `$${formula} =$`;
 };
+
+/** Contests put a star at each estimate. */
+export const numberOf = ({ exact }: Question, i: number) =>
+  `${exact === undefined ? "" : "*"}${(i + 1).toString()}.`;
 
 const questionLines = ({ question, choices }: Question) => [
   [withEquals(question)],
@@ -105,7 +106,7 @@ const readRow = (question: Question, i: number, size: number): Row => {
   const textTop = Math.max(ROW_TOP, WRITING - text.baseline);
   const baseline = textTop + text.baseline;
   return {
-    number: typeset(`${(i + 1).toString()}.`, {
+    number: typeset(numberOf(question, i), {
       size,
       width: NUMBER,
       weight: 600,
@@ -155,11 +156,11 @@ const arrange = (rows: Row[], top: number, nextTop: number) => {
 const footer = (
   pdf: Pdf,
   test: PrintedTest,
-  { key = false, page = 0, pages = 0 } = {},
+  { part = "", page = 0, pages = 0 } = {},
 ) => {
   const y = PAGE.height - 28;
   const style = { size: SMALL, width: WIDTH };
-  const name = `${LEVELS[test.level]} test ${testCode(test)}${key ? ", answer key" : ""}`;
+  const name = `${LEVELS[test.level]} test ${testCode(test)}${part && `, ${part}`}`;
   draw(pdf, typeset(name, style), MARGIN, y);
   if (pages > 1) {
     const text = `Page ${page.toString()} of ${pages.toString()}`;
@@ -190,7 +191,7 @@ const DIRECTIONS = [
   "**Don’t start until you are told to.** Solve each problem in your head and write only its answer. Scratch work isn’t allowed.",
   "**Go in order.** A right answer earns 5 points. A wrong or skipped one costs 4 points, up to the last problem you answer.",
   "**Write each answer as its blank asks.** If the blank names no form, the answer is a whole number, sometimes a negative one. Leave out zeros that aren’t needed: .5, not 0.5 or .50. Write fractions in lowest terms, and money with two decimal places, such as 8.00.",
-  "**(estimate)** takes any whole number within 5% of the exact answer.",
+  "**A star (*)** marks an estimate. Any whole number within 5% of the exact answer is right.",
 ];
 
 /** Gives where the questions can start. */
@@ -205,7 +206,7 @@ const firstPageTop = (pdf: Pdf, test: PrintedTest) => {
 
   let x = MARGIN;
   for (const [label, width] of [
-    ["Name", 164],
+    ["Name", 168],
     ["Grade", 38],
     ["School", 112],
     ["Score", 57],
@@ -219,7 +220,7 @@ const firstPageTop = (pdf: Pdf, test: PrintedTest) => {
 
   let y = 106;
   for (const text of DIRECTIONS) {
-    const block = typeset(text, { size: 8, width: WIDTH - 16 });
+    const block = typeset(text, { size: 9, width: WIDTH - 16 });
     draw(pdf, block, MARGIN + 8, y);
     y += block.height + 3.5;
   }
@@ -227,9 +228,7 @@ const firstPageTop = (pdf: Pdf, test: PrintedTest) => {
   return y + 14;
 };
 
-/** The test, ready to copy. */
-export const printTest = (test: PrintedTest) => {
-  const pdf = new Pdf(`Number sense test ${testCode(test)}`);
+const drawTest = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   const top = firstPageTop(pdf, test);
   const nextTop = 36;
@@ -293,7 +292,6 @@ export const printTest = (test: PrintedTest) => {
     }
     next += count;
   });
-  return pdf.toString();
 };
 
 const GRADING = [
@@ -302,8 +300,7 @@ const GRADING = [
 ];
 
 /** One page with every answer. */
-export const printKey = (test: PrintedTest) => {
-  const pdf = new Pdf(`Answer key for test ${testCode(test)}`);
+const drawKey = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   heading(pdf, test, "Answer key", `${LEVELS[test.level]} number sense test`);
   let top = 82;
@@ -322,9 +319,9 @@ export const printKey = (test: PrintedTest) => {
     const x = MARGIN + Math.floor(i / perColumn) * width;
     const row = i % perColumn;
     const middle = top + (row + 0.5) * height;
-    const number = typeset(`${(i + 1).toString()}.`, { size: 9.5, width });
+    const number = typeset(numberOf(question, i), { size: 10.5, width });
     const answer = typeset(keyAnswer(question), {
-      size: 11,
+      size: 12,
       width: width - 30,
       weight: 600,
     });
@@ -335,6 +332,120 @@ export const printKey = (test: PrintedTest) => {
     if (row % 5 === 4 && row < perColumn - 1)
       pdf.line(x, top + (row + 1) * height, width - 12, 0.4);
   });
-  footer(pdf, test, { key: true });
+  footer(pdf, test, { part: "answer key" });
+};
+
+const SOLUTION_TEXT = 10;
+const SOLUTION_GAP = 9;
+const INDENT = 25;
+
+/** The question and its answer, such as "25 × 36 = 900". */
+const solvedQuestion = (question: Question): Item[] => {
+  const { units, exact } = question;
+  const { after } = blankLabels(question);
+  // How to write the answer can be seen, but not what base it is in.
+  const isUnit = units !== after && !/^\((?!base)/.test(units);
+  const answer = [`${keyAnswer(question)}${after}`, isUnit ? units : ""];
+  return [
+    exact === undefined ? withEquals(question.question) : question.question,
+    { text: answer.filter(Boolean).join(" "), weight: 700 },
+  ];
+};
+
+const readSteps = (steps: LessonStep[], question: Question) => {
+  const style = { size: SOLUTION_TEXT - 0.5, width: COLUMN - INDENT };
+  try {
+    return steps.map(({ do: words = "", math }) =>
+      typeset([[words, ...math].filter(Boolean)], style),
+    );
+  } catch (error) {
+    // The other solutions are still worth printing.
+    console.error(`no steps for ${question.question}`, error);
+    return [];
+  }
+};
+
+const LINE_GAP = 2.5;
+
+const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
+  const solutions = test.questions.map((question, i) => {
+    const blocks = [
+      typeset([solvedQuestion(question)], {
+        size: SOLUTION_TEXT + 1,
+        width: COLUMN - INDENT,
+        // The answer belongs right after "=".
+        gap: 0.5,
+      }),
+      ...readSteps(test.steps?.[i] ?? [], question),
+    ];
+    const height = blocks.reduce((sum, x) => sum + x.height + LINE_GAP, 0);
+    return { question, blocks, height };
+  });
+
+  const [top, nextTop] = [84, 36];
+  const columns: { page: number; first: number }[] = [];
+  let y = Infinity;
+  const places = solutions.map(({ height }, i) => {
+    if (y + height > BOTTOM) {
+      const page = Math.floor(columns.length / 2);
+      columns.push({ page, first: i });
+      y = page ? nextTop : top;
+    }
+    const place = { column: columns.length - 1, y };
+    y += height + SOLUTION_GAP;
+    return place;
+  });
+
+  const pages = Math.ceil(columns.length / 2);
+  solutions.forEach(({ question, blocks }, i) => {
+    const { column, y: start } = places[i];
+    if (columns[column].first === i && column % 2 === 0) {
+      pdf.addPage();
+      if (!column)
+        heading(
+          pdf,
+          test,
+          "Solutions",
+          "One way to work out each problem in your head.",
+        );
+      footer(pdf, test, { part: "solutions", page: column / 2 + 1, pages });
+    }
+    const x = MARGIN + (column % 2) * (COLUMN + COLUMN_GAP);
+    const number = typeset(numberOf(question, i), {
+      size: SOLUTION_TEXT + 1,
+      width: INDENT,
+      weight: 700,
+    });
+    let line = start;
+    const baseline = line + blocks[0].lines[0].baseline;
+    draw(pdf, number, x + INDENT - 5, baseline - number.baseline, "right");
+    for (const block of blocks) {
+      draw(pdf, block, x + INDENT, line);
+      line += block.height + LINE_GAP;
+    }
+  });
+};
+
+/** The test, ready to copy. */
+export const printTest = (test: PrintedTest) => {
+  const pdf = new Pdf(`Number sense test ${testCode(test)}`);
+  drawTest(pdf, test);
+  return pdf.toString();
+};
+
+/** One page of answers for quick grading, and then the solutions. */
+export const printKey = (test: PrintedTest) => {
+  const pdf = new Pdf(`Answer key and solutions for test ${testCode(test)}`);
+  drawKey(pdf, test);
+  drawSolutions(pdf, test);
+  return pdf.toString();
+};
+
+/** The test, its key and the solutions in one file. */
+export const printAll = (test: PrintedTest) => {
+  const pdf = new Pdf(`Number sense test ${testCode(test)} with solutions`);
+  drawTest(pdf, test);
+  drawKey(pdf, test);
+  drawSolutions(pdf, test);
   return pdf.toString();
 };

@@ -1,4 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { supabase } from "~/lib/clients";
+import { Json } from "~/lib/database.types";
 
 const KEY = "best-scores";
 
@@ -6,9 +8,9 @@ const KEY = "best-scores";
 export type BestScores = Record<number, number | undefined>;
 
 /**
- * The best scores of whoever uses this device without an account. They never
- * leave it, and signing in deletes them, because a shared computer can't tell
- * whose they are.
+ * The best scores of whoever uses this device without an account. A new account
+ * takes them over. Any other sign-in only deletes them, because a shared
+ * computer can't tell whose they are.
  */
 export const getDeviceScores = async (): Promise<BestScores> => {
   try {
@@ -32,4 +34,14 @@ export const keepDeviceScore = async (trickId: number, score: number) => {
   );
 };
 
-export const deleteDeviceScores = () => AsyncStorage.removeItem(KEY);
+/** For the account that just signed in. The database knows whether it is new. */
+export const handOverDeviceScores = async () => {
+  const best = await getDeviceScores();
+  if (Object.keys(best).length) {
+    // If this fails they stay here, and the next visit tries again.
+    await supabase
+      .rpc("take_device_scores", { best: best as Json })
+      .throwOnError();
+  }
+  await AsyncStorage.removeItem(KEY);
+};
