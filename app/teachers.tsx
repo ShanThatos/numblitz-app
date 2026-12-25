@@ -1,21 +1,20 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { getPrint, PrintSummary, useMakePrint, usePrints } from "~/api/prints";
-import { messageFor, TournamentRefusal } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
 import { printKey, printTest, testCode } from "~/lib/print/test";
 import { day, LEVELS } from "~/lib/tournament";
-import { useRouter } from "expo-router";
 import { Platform, View } from "react-native";
-
-const TITLE = "Tests to print";
 
 const PrintCard = ({ print }: { print: PrintSummary }) => {
   const save = useMutation({
@@ -55,28 +54,22 @@ const PrintCard = ({ print }: { print: PrintSummary }) => {
 };
 
 const Prints = () => {
-  const { data: tests, error, refetch } = usePrints();
+  const { data, isError, refetch } = usePrints();
   const make = useMakePrint();
   const [level, setLevel] = useState<PrintSummary["level"]>();
 
-  if (error instanceof TournamentRefusal && error.status === 403)
-    return <Text className="text-lg leading-7">This page isn’t open yet.</Text>;
-  if (!tests)
-    return <Loading failed={!!error} onRetry={() => void refetch()} />;
+  if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
 
+  const { tests, left } = data;
   return (
     <>
-      <Text className="text-lg leading-7">
-        Each test has 80 new problems for 10 minutes, on both sides of one sheet
-        of paper. Its answer key is a separate file.
-      </Text>
       <View className="gap-3">
         {(["elementary", "middle"] as const).map((x) => (
           <Button
             key={x}
             look={x === "elementary" ? "strong" : "outline"}
             loading={make.isPending && level === x}
-            disabled={make.isPending}
+            disabled={make.isPending || !left}
             onPress={() => {
               setLevel(x);
               make.mutate(x);
@@ -88,6 +81,11 @@ const Prints = () => {
           </Button>
         ))}
       </View>
+      <Text className="text-center text-[15px] text-soft">
+        {left
+          ? `${left.toString()} of 10 left this month`
+          : "You made all 10 for this month. You can make more next month."}
+      </Text>
       <Problem>{make.error ? messageFor(make.error) : ""}</Problem>
       {tests.map((print) => (
         <PrintCard key={print.id} print={print} />
@@ -96,15 +94,19 @@ const Prints = () => {
   );
 };
 
-/** For teachers and math club sponsors. Nothing links here until the owner opens it. */
+/** For teachers and math club sponsors, or anyone who practices on paper. */
 export default function TeachersScreen() {
-  const router = useRouter();
   const { session, loading } = useSession();
   return (
-    <PlainPage title={TITLE} parent="/">
+    <PlainPage title="Number sense tests to print" parent="/">
+      <Text className="text-lg leading-7">
+        Make a new test for your class, math club or practice at home. Each has
+        80 problems for 10 minutes, on both sides of one sheet of paper. Its
+        answer key is a separate file.
+      </Text>
       {Platform.OS !== "web" ? (
         <Text className="text-lg leading-7">
-          Open numblitz.shanthatos.dev/teachers on a computer to print tests.
+          To make one, open numblitz.shanthatos.dev/teachers on a computer.
         </Text>
       ) : session ? (
         <Prints />
@@ -112,14 +114,11 @@ export default function TeachersScreen() {
         <Loading />
       ) : (
         <>
-          <Text className="text-lg leading-7">Sign in to make tests.</Text>
-          <Button
-            onPress={() => {
-              router.push("/profile");
-            }}
-          >
-            Sign in
-          </Button>
+          <Text className="text-lg leading-7">
+            Sign in first, so that you can find your tests again.
+          </Text>
+          <GoogleSignInButton />
+          <PrivacyLink />
         </>
       )}
     </PlainPage>

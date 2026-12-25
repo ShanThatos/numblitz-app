@@ -128,6 +128,11 @@ export default function PrivacyScreen() {
               "The questions, answers, score, and start and end times. Only the member’s account can see them.",
               "Why: to grade the test, and show progress and what to practice.",
             ],
+            [
+              "You make a test to print while signed in",
+              "Its questions and answers, whether it is for elementary or middle school, and when you made it.",
+              "Why: so that you can print it again, and to limit how many are made each month.",
+            ],
           ]}
         />
         <Paragraph>
@@ -281,6 +286,10 @@ export default function PrivacyScreen() {
             [
               "Practice tests",
               "Kept to show solutions and progress. We keep the latest 10 of each student. A new one replaces the oldest. All are deleted with the account.",
+            ],
+            [
+              "Tests made to print",
+              "Kept so that you can print them again. Deleted with the account.",
             ],
             [
               "Copies of emails we sent",
