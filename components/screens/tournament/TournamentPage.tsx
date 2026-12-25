@@ -1,0 +1,44 @@
+import { ReactNode } from "react";
+import { useSession } from "~/components/contexts/session";
+import { Button } from "~/components/ui/Button";
+import { Loading } from "~/components/ui/Loading";
+import { Text } from "~/components/ui/Text";
+import { useRouter } from "expo-router";
+import { View } from "react-native";
+
+/** Shows a student's own page once it is loaded, to people who are signed in. */
+export function TournamentPage({
+  ready,
+  failed,
+  onRetry,
+  children,
+}: {
+  ready: boolean;
+  failed: boolean;
+  onRetry: () => void;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const { session, loading } = useSession();
+  if (ready && session) return children;
+  return (
+    <View className="flex-1 bg-page">
+      {session || loading ? (
+        <Loading failed={failed} onRetry={onRetry} />
+      ) : (
+        <View className="flex-1 items-center justify-center gap-4 p-10">
+          <Text className="text-center text-lg">
+            Sign in to see this student’s test.
+          </Text>
+          <Button
+            onPress={() => {
+              router.push("/profile");
+            }}
+          >
+            Sign in
+          </Button>
+        </View>
+      )}
+    </View>
+  );
+}

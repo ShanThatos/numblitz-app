@@ -139,3 +139,25 @@ test("practice checks each answer and has no clock", async () => {
   await fireEvent.press(screen.getByText("Finish"));
   expect(onFinish).toHaveBeenCalledTimes(1);
 });
+
+test("goes on after earlier answers, and tells about each new one", async () => {
+  const onAnswer = jest.fn();
+  const onFinish = await open(
+    [
+      makeProblem({ question: "first" }),
+      makeProblem({ question: "second", name: "guess" }),
+      makeProblem({ question: "third" }),
+    ],
+    { firstAnswers: ["$1$"], onAnswer, notes: { guess: "Estimate." } },
+  );
+  screen.getByText("2 of 3");
+  screen.getByText("Estimate.");
+  expect(onAnswer).not.toHaveBeenCalled();
+  await type("7");
+  await enter();
+  expect(onAnswer).toHaveBeenLastCalledWith(["$1$", "$7$"]);
+  expect(screen.queryByText("Estimate.")).toBeNull();
+  await enter();
+  expect(onAnswer).toHaveBeenCalledTimes(2);
+  expect(onFinish).toHaveBeenCalledTimes(1);
+});
