@@ -15,7 +15,10 @@ const os = require("node:os");
 const path = require("node:path");
 const { chromium } = require("playwright");
 
-const SITE = process.env.SITE ?? "https://numblitz.shanthatos.dev";
+const LIVE_SITE = "https://numblitz.app";
+const SITE = process.env.SITE ?? LIVE_SITE;
+// Its links are in emails, search results and older apps, so they must keep working.
+const OLD_SITE = "https://numblitz.shanthatos.dev";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
 const FORMATS = [
   "number",
@@ -429,6 +432,18 @@ const main = async () => {
   });
 
   // Knowing which tricks fit a problem is what the search is for.
+  if (SITE === LIVE_SITE) {
+    await check("links to the old address", async () => {
+      const page = "/practice/multiplying/multiplying_by_25?from=old";
+      const response = await context.request.get(OLD_SITE + page, {
+        maxRedirects: 0,
+      });
+      expect(response.status() === 301, `HTTP ${response.status()}, not 301`);
+      const { location } = response.headers();
+      expect(location === LIVE_SITE + page, `they lead to ${location}`);
+    });
+  }
+
   await check("problem search", async () => {
     const search = async (text) =>
       (
