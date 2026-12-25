@@ -10,7 +10,7 @@ import { Button } from "~/components/ui/Button";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { missedTrickNames, missesOf } from "~/lib/tournament";
-import { useLocalSearchParams } from "expo-router";
+import { Redirect, useLocalSearchParams } from "expo-router";
 
 const PROBLEM_COUNT = 20;
 
@@ -32,7 +32,7 @@ export default function TournamentPracticeScreen() {
   const wide = useWideScreen();
   const review = useTestReview(entry);
   const tricks = useMissedTricks(
-    review.data ? missedTrickNames(missesOf(review.data)) : [],
+    review.data?.out ? missedTrickNames(missesOf(review.data)) : [],
   );
   const generate = useGenerateModelProblems();
 
@@ -89,6 +89,8 @@ export default function TournamentPracticeScreen() {
     else void tricks.refetch();
   };
 
+  if (review.data?.out === false)
+    return <Redirect href={`/tournament/results?entry=${entry}`} />;
   return (
     <TournamentPage
       ready={!!practice}

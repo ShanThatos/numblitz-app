@@ -11,7 +11,6 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
-import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
   dates,
@@ -97,8 +96,7 @@ export default function TournamentResultsScreen() {
   const wide = useWideScreen();
   const { data: review, isError, refetch } = useTestReview(entry);
   const { data: tournaments } = useTournaments();
-  const now = useNow();
-  const isOut = !!review && Date.parse(review.results_at) <= now;
+  const isOut = !!review?.out;
   const {
     data: ranking,
     isError: rankingFailed,
@@ -112,8 +110,7 @@ export default function TournamentResultsScreen() {
     ranking?.entries.filter((x) => x.grade === grade) ?? [],
   );
   const place = sameGrade.find((x) => x.you)?.place;
-  const missed = review?.missed ?? 0;
-  const hasAnswers = !!review?.questions.length;
+  const missed = review?.out ? review.missed : 0;
 
   return (
     <TournamentPage
@@ -166,16 +163,16 @@ export default function TournamentResultsScreen() {
                 </View>
               </View>
               <Text className="leading-[23px] text-ink">
-                {review.reached
-                  ? `Reached question ${review.reached.toString()}: ${review.right.toString()} right, ${missed.toString()} missed.`
-                  : "No questions answered."}
-                {"\n5 points for each right, 4 off for each miss."}
+                {review.out &&
+                  (review.reached
+                    ? `Reached question ${review.reached.toString()}: ${review.right.toString()} right, ${missed.toString()} missed.\n`
+                    : "No questions answered.\n")}
+                {"5 points for each right, 4 off for each miss."}
               </Text>
             </View>
           }
           footer={
-            missed > 0 &&
-            hasAnswers && (
+            missed > 0 && (
               <Button
                 look={wide ? "ink" : "strong"}
                 onPress={() => {
@@ -192,12 +189,11 @@ export default function TournamentResultsScreen() {
           {!isOut ? (
             <View className="gap-1 rounded-[18px] bg-pale p-4">
               <Text className="text-[17px] font-semibold">
-                Ranks come out {dayAndHour(review.results_at)}
+                The results come out {dayAndHour(review.results_at)}
               </Text>
               <Text className="leading-[22px]">
-                {hasAnswers
-                  ? "Everyone gets the same questions."
-                  : "Everyone gets the same questions, so the answers come out then too."}
+                Others may still take the same test. Come back then for your
+                rank, the questions and the trick behind each miss.
               </Text>
             </View>
           ) : ranking && grade !== undefined ? (

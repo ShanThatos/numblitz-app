@@ -2,17 +2,70 @@ import { TestReview } from "~/api/tournaments";
 import {
   dates,
   dayAndHour,
+  hour,
+  hours,
   missedTrickNames,
   missesOf,
   ordinal,
   publicName,
   withPlaces,
 } from "~/lib/tournament";
+import { Settings } from "luxon";
 
-test("writes when a tournament is, in the reader's own time", () => {
-  // Without a time zone these are local, like the reader's clock.
-  expect(dayAndHour("2027-02-20T07:00:00")).toBe("Saturday 7 AM");
-  expect(dayAndHour("2027-02-21T19:30:00")).toBe("Sunday 7:30 PM");
+describe("in Texas and outside", () => {
+  const { defaultZone } = Settings;
+  afterEach(() => {
+    Settings.defaultZone = defaultZone;
+  });
+  const saturday = {
+    opens_at: "2027-02-20T15:00:00Z",
+    closes_at: "2027-02-20T22:50:00Z",
+    minutes: 10,
+  };
+  const results = "2027-02-20T23:00:10+00:00";
+
+  test.each([
+    [
+      "America/Chicago",
+      "Saturday, February 20, 9 AM to 5 PM Texas time",
+      "4:50 PM",
+      "Saturday 5 PM",
+    ],
+    [
+      "America/New_York",
+      "Saturday, February 20, 9 AM to 5 PM Texas time (10 AM to 6 PM your time)",
+      "5:50 PM your time",
+      "Saturday 6 PM your time",
+    ],
+    [
+      "Asia/Kolkata",
+      "Saturday, February 20, 9 AM to 5 PM Texas time (8:30 PM to Sunday, February 21, 4:30 AM your time)",
+      "4:20 AM your time",
+      "Sunday 4:30 AM your time",
+    ],
+  ])("writes when a competition is, in %s", (zone, day, lastStart, out) => {
+    Settings.defaultZone = zone;
+    expect(hours(saturday)).toBe(day);
+    expect(hour(saturday.closes_at)).toBe(lastStart);
+    expect(dayAndHour(results)).toBe(out);
+  });
+
+  test("keeps 9 to 5 in summer time, and writes longer ones", () => {
+    Settings.defaultZone = "America/Chicago";
+    expect(
+      hours({
+        opens_at: "2027-04-10T14:00:00Z",
+        closes_at: "2027-04-10T21:50:00Z",
+        minutes: 10,
+      }),
+    ).toBe("Saturday, April 10, 9 AM to 5 PM Texas time");
+    expect(hours({ ...saturday, closes_at: "2027-02-22T00:50:00Z" })).toBe(
+      "Saturday, February 20, 9 AM to Sunday, February 21, 7 PM Texas time",
+    );
+  });
+});
+
+test("writes the days", () => {
   expect(dates("2027-02-20T07:00:00", "2027-02-21T19:00:00")).toBe(
     "February 20 to 21",
   );

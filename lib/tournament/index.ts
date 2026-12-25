@@ -1,13 +1,49 @@
-import { TestReview } from "~/api/tournaments";
+import { TestReview, Tournament } from "~/api/tournaments";
 import { MathProblem } from "~/api/types";
 import { DateTime } from "luxon";
 
 export const LEVELS = { elementary: "Elementary", middle: "Middle school" };
 
-/** "Saturday 7 AM", or "7:30 AM" when it isn't a full hour. */
-export const dayAndHour = (iso: string) => {
-  const time = DateTime.fromISO(iso);
-  return time.toFormat(time.minute ? "cccc h:mm a" : "cccc h a");
+const TEXAS = "America/Chicago";
+
+const clock = (time: DateTime) => time.toFormat(time.minute ? "h:mm a" : "h a");
+
+const isTexasTime = (iso: string) =>
+  DateTime.fromISO(iso).offset ===
+  DateTime.fromISO(iso, { zone: TEXAS }).offset;
+
+/** "4:50 PM", or "5:50 PM your time" outside Texas. */
+export const hour = (iso: string) =>
+  clock(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
+
+/** "Saturday 7 AM", or "Saturday 7:30 AM your time" outside Texas. */
+export const dayAndHour = (iso: string) =>
+  `${DateTime.fromISO(iso).toFormat("cccc")} ${hour(iso)}`;
+
+/**
+ * "Saturday, February 20, 9 AM to 5 PM Texas time". Outside Texas, "(10 AM to 6 PM your time)"
+ * follows.
+ */
+export const hours = (
+  tournament: Pick<Tournament, "opens_at" | "closes_at" | "minutes">,
+) => {
+  const { opens_at: opens, closes_at: closes, minutes } = tournament;
+  const write = (zone?: string) => {
+    const first = DateTime.fromISO(opens, { zone });
+    // The last test ends this long after the last start.
+    const last = DateTime.fromISO(closes, { zone }).plus({ minutes });
+    const lastDay = first.hasSame(last, "day")
+      ? ""
+      : `${last.toFormat("cccc, LLLL d")}, `;
+    return [
+      `${first.toFormat("cccc, LLLL d")}, `,
+      `${clock(first)} to ${lastDay}${clock(last)}`,
+    ];
+  };
+  const [day, time] = write(TEXAS);
+  const [ownDay, ownTime] = write();
+  if (isTexasTime(opens)) return `${day}${time} Texas time`;
+  return `${day}${time} Texas time (${ownDay === day ? "" : ownDay}${ownTime} your time)`;
 };
 
 /** "March 31", in the time zone of the device. */
