@@ -173,6 +173,95 @@ check 2*(16-3)+7
 - 2 × 13 + 7 = 33
 tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
 
+# two_equations
+> Two equations and two letters. Put the equations together so that one letter goes away.
+## Add or subtract
+when The same letter has the same number in both equations
+? If $3x - 2y = 5$ and $4x + 2y = 30$, what is $x$? ==> 5
+check 35/7
+1. The numbers with $y$ have opposite signs, so add. With the same sign, subtract.
+- 5 + 30 = 35 ; $3x + 4x = 7x$, and $y$ is gone
+2. Divide by the number with $x$.
+- 35 ÷ 7 = 5
++ The same sign, so subtract : If $6x + 5y = 39$ and $2x + 5y = 23$, what is $x$? ==> 4
+check 16/4
+- 39 − 23 = 16 ; $6x - 2x = 4x$, and $y$ is gone
+- 16 ÷ 4 = 4
++ They ask for $y$: lose $x$ : If $x + y = 25$ and $x - y = 7$, what is $y$? ==> 9
+check (25-7)/2
+- 25 − 7 = 18 ; $y$ is there twice, and $x$ is gone
+- 18 ÷ 2 = 9
+## Find $x + y$
+when They ask for $x + y$, so you never need $x$ or $y$ alone
+? If $2x + 5y = 31$ and $4x + y = 17$, what is $x + y$? ==> 8
+check 48/6
+1. Add the equations. If that doesn't give $x$ and $y$ the same number, subtract them.
+- 31 + 17 = 48 ; $6x + 6y = 48$
+2. Divide by that number.
+- 48 ÷ 6 = 8
++ Subtract : If $5x + 7y = 46$ and $2x + 4y = 22$, what is $x + y$? ==> 8
+check 24/3
+- 46 − 22 = 24 ; $3x + 3y = 24$
+- 24 ÷ 3 = 8
++ Prices work the same way : 2 pens and 3 books cost 32 dollars. 3 pens and 2 books cost 23 dollars. How many dollars do one of each cost together? ==> 11
+check 55/5
+- 32 + 23 = 55, for 5 pens and 5 books
+- 55 ÷ 5 = 11
+## Two kinds
+when You know how many there are in all, and what they are worth
+? A jar has 20 coins, all quarters and dimes. They are worth 320 cents. How many quarters are there? ==> 8
+check (320-200)/15
+1. Pretend that all of them are the cheaper kind.
+- 20 × 10 = 200
+2. Find how much is missing.
+- 320 − 200 = 120
+3. Divide by the difference in price. That is how many of the other kind there are.
+- 25 − 10 = 15 ; 120 ÷ 15 = 8
++ They ask for the cheaper kind: subtract at the end : Adult tickets cost 9 dollars and child tickets cost 5 dollars. 30 tickets cost 190 dollars. How many child tickets are there? ==> 20
+check 30-(190-150)/4
+- 30 × 5 = 150
+- 190 − 150 = 40
+- 9 − 5 = 4 ; 40 ÷ 4 = 10 adults ; 30 − 10 = 20
++ Quarters and nickels : A jar has 18 coins, all quarters and nickels. They are worth 250 cents. How many quarters are there? ==> 8
+check (250-90)/20
+- 18 × 5 = 90
+- 250 − 90 = 160
+- 25 − 5 = 20 ; 160 ÷ 20 = 8
+## Sum & difference
+= $\text{larger} = \frac{\text{sum} + \text{difference}}{2}$
+= $\text{smaller} = \frac{\text{sum} - \text{difference}}{2}$
+? Two numbers add up to 46. One is 12 more than the other. What is the larger number? ==> 29
+check (46+12)/2
+1. Add for the larger number, subtract for the smaller.
+- 46 + 12 = 58
+2. Take half.
+- 58 ÷ 2 = 29
++ The smaller number : Two numbers add up to 35. One is 9 more than the other. What is the smaller number? ==> 13
+check (35-9)/2
+- 35 − 9 = 26
+- 26 ÷ 2 = 13
++ An odd sum : Two numbers add up to 51. One is 17 more than the other. What is the larger number? ==> 34
+check (51+17)/2
+- 51 + 17 = 68
+- 68 ÷ 2 = 34
+## Squares
+= $a^2 + b^2 = (a + b)^2 - 2ab$
+= $a^2 + b^2 = (a - b)^2 + 2ab$
+= $a^2 - b^2 = (a + b)(a - b)$
+? If $a + b = 12$ and $ab = 35$, what is $a^2 + b^2$? ==> 74
+check 144-70
+1. Square the sum.
+- 12^2 = 144
+2. Take away twice the product.
+- 2 × 35 = 70 ; 144 − 70 = 74
++ You know the difference: add instead : If $a - b = 4$ and $ab = 45$, what is $a^2 + b^2$? ==> 106
+check 16+90
+- 4^2 = 16
+- 2 × 45 = 90 ; 16 + 90 = 106
++ A difference of squares: divide : If $x^2 - y^2 = 48$ and $x + y = 12$, what is $x - y$? ==> 4
+check 48/12
+- 48 is the sum times the difference
+- 48 ÷ 12 = 4
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. These use the two numbers of each point.
 ## Slope
@@ -338,3 +427,87 @@ check -8
 - $x + 8 = 0$ when $x = -8$
 - $k$ is the number at the end, −11
 tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
+# factoring_expanding
+> Multiply two brackets, or go back and find them.
+## Multiply
+= $(ax + b)(cx + d)$
+| $x^2$ : $ac$
+| $x$ : $ad + bc$
+| last : $bd$
+? If $2x^2 + kx - 15$ is $(2x + 3)(x - 5)$, what is $k$? ==> −7
+check 2*-5+3*1
+1. $k$ goes with $x$. Multiply the two outer numbers.
+- 2 × (−5) = −10
+2. Multiply the two inner numbers.
+- 3 × 1 = 3
+3. Add them.
+- −10 + 3 = −7
++ Just $x$ in front: add the numbers : $x^2 + kx - 28 = (x + 7)(x - 4)$. What is $k$? ==> 3
+check 7-4
+- 1 × (−4) = −4
+- 7 × 1 = 7
+- −4 + 7 = 3
++ Both are negative : $x^2 + kx + 18 = (x - 6)(x - 3)$. What is $k$? ==> −9
+check -9
+- 1 × (−3) = −3
+- −6 × 1 = −6
+- −3 − 6 = −9
+tip $k$ can be negative. Use the +/− key.
+## Perfect squares
+= $(x + n)^2 = x^2 + 2nx + n^2$
+? $x^2 + 14x + k$ is a perfect square. What is $k$? ==> 49
+check 7*7
+1. Take half of the middle number.
+- 14 ÷ 2 = 7
+2. Square it. The answer is never negative.
+- 7^2 = 49
++ With $4x^2$, that is $(2x)^2$: divide by 2 again : $4x^2 - 20x + k$ is a perfect square. What is $k$? ==> 25
+check 25
+- 20 ÷ 2 = 10 ; 10 ÷ 2 = 5
+- 5^2 = 25
++ The middle number: go the other way : $9x^2 + kx + 16 = (3x - 4)^2$. What is $k$? ==> −24
+check 2*3*-4
+- 3 × (−4) = −12
+- 2 × (−12) = −24
+## Find a factor
+= $x^2 + (m + n)x + mn = (x + m)(x + n)$
+? Which is a factor of $x^2 - 5x - 14$? ==> $x - 7$
+check String.raw`x - 7`
+1. Find two numbers that multiply to the last number.
+- −7 × 2 = −14
+2. They must add up to the middle number.
+- −7 + 2 = −5
+3. Put each one in a bracket with $x$.
+- $(x - 7)(x + 2)$
++ Plus at the end, minus in the middle: both are negative : Which is a factor of $x^2 - 9x + 20$? ==> $x - 5$
+check String.raw`x - 5`
+- −4 × (−5) = 20
+- −4 − 5 = −9
+- $(x - 4)(x - 5)$
++ A number in front: multiply it by the last one first : Which is a factor of $2x^2 + 7x - 15$? ==> $x + 5$
+check String.raw`x + 5`
+- 2 × (−15) = −30, and 10 × (−3) = −30
+- 10 − 3 = 7
+- 10 ÷ 2 = 5, so $(x + 5)(2x - 3)$
+tip You can also test the choices. If $x - 7$ is a factor, then 7 in place of $x$ gives 0.
+## Remainder
+= $\text{divide by } x - r \text{: put in } r$
+? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
+check 9+18-10
+1. Find the number that makes the divisor 0.
+- $x - 3 = 0$ when $x = 3$
+2. Put it in place of $x$.
+- 3^2 = 9 ; 6 × 3 = 18
+3. Add all of it.
+- 9 + 18 − 10 = 17
++ Divided by $x + 2$: put in $-2$ : What is the remainder when $x^3 - 5x + 4$ is divided by $x + 2$? ==> 6
+check -8+10+4
+- $x + 2 = 0$ when $x = -2$
+- (−2)^3 = −8 ; −5 × (−2) = 10
+- −8 + 10 + 4 = 6
++ A number in front of $x^2$ : What is the remainder when $2x^2 - 3x + 1$ is divided by $x - 4$? ==> 21
+check 32-12+1
+- $x - 4 = 0$ when $x = 4$
+- 2 × 4^2 = 32 ; 3 × 4 = 12
+- 32 − 12 + 1 = 21
+why Dividing by $x - 3$ leaves $(x - 3) \times \text{something} + \text{remainder}$. With 3 in place of $x$, the first part is 0.
