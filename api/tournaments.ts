@@ -79,7 +79,14 @@ export interface Ranking {
 }
 
 /** The server said no, such as when a tournament has closed. */
-export class TournamentRefusal extends Error {}
+export class TournamentRefusal extends Error {
+  constructor(
+    message: string | undefined,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
 
 export const messageFor = (error: unknown) =>
   error instanceof TournamentRefusal
@@ -102,7 +109,7 @@ export const ask = async <T>(path: string, body?: unknown): Promise<T> => {
     },
   );
   const answer = (await response.json()) as T & { detail?: string };
-  if (!response.ok) throw new TournamentRefusal(answer.detail);
+  if (!response.ok) throw new TournamentRefusal(answer.detail, response.status);
   return answer;
 };
 

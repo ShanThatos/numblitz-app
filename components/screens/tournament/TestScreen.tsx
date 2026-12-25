@@ -17,8 +17,18 @@ import { Href, useRouter } from "expo-router";
 import { View } from "react-native";
 import { TournamentPage } from "./TournamentPage";
 
+/** The server takes answers for 10 seconds after the end, so this can't wait for a tap. */
+const TRY_AGAIN_MS = 2000;
+/** After this many tries it is too late anyway, so they get rarer. */
+const QUICK_TRIES = 10;
+const TRY_LATER_MS = 30_000;
+
 /** Sends the answers one at a time, so that an older set never arrives last. */
-const makeSaver = (entry: string) => {
+const makeSaver = (
+  entry: string,
+  /** The test has ended, such as on a second device. */
+  onOver: (answers: string[]) => void,
+) => {
   let isBusy = false;
   let waiting: string[] | null = null;
   return (answers: string[]) => {
@@ -30,7 +40,11 @@ const makeSaver = (entry: string) => {
         const next: string[] = waiting;
         waiting = null;
         // The next answer sends all of them again.
-        await saveTest(entry, next).catch(console.error);
+        await saveTest(entry, next).catch((error: unknown) => {
+          if (error instanceof TournamentRefusal && error.status === 409)
+            onOver(next);
+          else console.error(error);
+        });
       }
       isBusy = false;
     })();
@@ -53,10 +67,12 @@ const toQuiz = ({ questions }: RunningTest) => {
 const Message = ({
   text,
   action,
+  loading,
   onPress,
 }: {
   text: string;
   action: string;
+  loading?: boolean;
   onPress: () => void;
 }) => (
   <View
@@ -64,7 +80,9 @@ const Message = ({
     className="flex-1 items-center justify-center gap-4 bg-page p-10"
   >
     <Text className="max-w-[440px] text-center text-lg">{text}</Text>
-    <Button onPress={onPress}>{action}</Button>
+    <Button loading={loading} onPress={onPress}>
+      {action}
+    </Button>
   </View>
 );
 
@@ -96,7 +114,26 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
   const [problem, setProblem] = useState<"" | "offline" | "unsent">("");
   const [refusal, setRefusal] = useState("");
   const finalAnswers = useRef<string[]>([]);
+  const [failedTries, setFailedTries] = useState(0);
   const [isSending, setIsSending] = useState(false);
+
+  const send = useCallback(
+    async (entry: string) => {
+      setIsSending(true);
+      try {
+        await finishTest(entry, finalAnswers.current);
+        void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
+        void queryClient.invalidateQueries({ queryKey: ["progress"] });
+        router.replace(`/tournament/results?entry=${entry}`);
+      } catch (error) {
+        console.error(error);
+        setIsSending(false);
+        setFailedTries((tries) => tries + 1);
+        setProblem("unsent");
+      }
+    },
+    [queryClient, router],
+  );
 
   const start = useCallback(async () => {
     try {
@@ -107,13 +144,16 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         entry: running.entry,
         endsAt: Date.now() + running.milliseconds_left,
         answers: running.answers,
-        save: makeSaver(running.entry),
+        save: makeSaver(running.entry, (answers) => {
+          finalAnswers.current = answers;
+          void send(running.entry);
+        }),
       });
     } catch (error) {
       if (error instanceof TournamentRefusal) setRefusal(error.message);
       else setProblem("offline");
     }
-  }, [request]);
+  }, [request, send]);
 
   const isStarted = useRef(false);
   useEffect(() => {
@@ -122,29 +162,25 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     void start();
   }, [start, userId]);
 
-  const send = async (entry: string) => {
-    setProblem("");
-    setIsSending(true);
-    try {
-      await finishTest(entry, finalAnswers.current);
-      void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
-      void queryClient.invalidateQueries({ queryKey: ["progress"] });
-      router.replace(`/tournament/results?entry=${entry}`);
-    } catch (error) {
-      console.error(error);
-      setIsSending(false);
-      setProblem("unsent");
-    }
-  };
+  const unsent = problem === "unsent" ? test?.entry : undefined;
+  useEffect(() => {
+    if (!unsent || isSending) return;
+    const wait = failedTries <= QUICK_TRIES ? TRY_AGAIN_MS : TRY_LATER_MS;
+    const timer = setTimeout(() => void send(unsent), wait);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [unsent, isSending, failedTries, send]);
 
   if (refusal)
     return <Message text={`${refusal}.`} action="Back" onPress={goBack} />;
-  if (test && problem === "unsent") {
+  if (unsent) {
     return (
       <Message
-        text="Your last answers were not sent. Check your internet connection and stay on this page."
+        text="Your last answers were not sent yet. Check your internet connection and stay on this page."
         action="Send again"
-        onPress={() => void send(test.entry)}
+        loading={isSending}
+        onPress={() => void send(unsent)}
       />
     );
   }
