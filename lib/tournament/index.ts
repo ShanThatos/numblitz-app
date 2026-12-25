@@ -4,6 +4,15 @@ import { DateTime } from "luxon";
 
 export const LEVELS = { elementary: "Elementary", middle: "Middle school" };
 
+/** The grades that take each test. The server has the same (`GRADES` in handler.ts). */
+const GRADES = { elementary: [1, 5], middle: [6, 8] };
+
+/** "1 to 8" */
+export const gradesOf = (levels: Tournament["level"][]) => {
+  const grades = levels.flatMap((level) => GRADES[level]);
+  return `${Math.min(...grades).toString()} to ${Math.max(...grades).toString()}`;
+};
+
 const TEXAS = "America/Chicago";
 
 const clock = (time: DateTime) => time.toFormat(time.minute ? "h:mm a" : "h a");
@@ -45,6 +54,16 @@ export const hours = (
   if (isTexasTime(opens)) return `${day}${time} Texas time`;
   return `${day}${time} Texas time (${ownDay === day ? "" : ownDay}${ownTime} your time)`;
 };
+
+/** "Saturday, February 27", in Texas. */
+export const competitionDay = (opens: string) =>
+  DateTime.fromISO(opens, { zone: TEXAS }).toFormat("cccc, LLLL d");
+
+/** "A, B and C" */
+export const list = (items: string[]) =>
+  [items.slice(0, -1).join(", "), ...items.slice(-1)]
+    .filter(Boolean)
+    .join(" and ");
 
 /** "March 31", in the time zone of the device. */
 export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");

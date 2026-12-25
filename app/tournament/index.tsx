@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import {
   messageFor,
   redeemAccessCode,
@@ -17,11 +17,22 @@ import { TextField } from "~/components/ui/TextField";
 import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { dates, day, dayAndHour, hour, hours, LEVELS } from "~/lib/tournament";
+import {
+  competitionDay,
+  dates,
+  day,
+  dayAndHour,
+  gradesOf,
+  hour,
+  hours,
+  LEVELS,
+  list,
+} from "~/lib/tournament";
 import { cn } from "~/lib/utils";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
+import Head from "expo-router/head";
 import { ChevronLeft } from "lucide-react-native";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, View } from "react-native";
 
 const INK = "#121014";
 
@@ -104,20 +115,41 @@ const AccessCode = ({ onRedeemed }: { onRedeemed: () => Promise<unknown> }) => {
   );
 };
 
-const Membership = () => (
+/** What a parent wants to know before signing up. */
+const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
+  <View className="gap-2">
+    <Text className="leading-6">
+      {isSeveral && "Sign up once for all dates. "}
+      We email you a code, and entering it gives your permission.
+    </Text>
+    <Text className="leading-6">
+      Others see only a first name and initial, such as “Maya P.”, with the
+      grade and score.
+    </Text>
+    <Link href="/support" className="self-start py-2">
+      <Text className="underline font-semibold">Ask us a question</Text>
+    </Link>
+  </View>
+);
+
+const ForParents = ({ children }: { children: ReactNode }) => (
   <View className="gap-3">
     <Heading>For parents</Heading>
-    <View className="flex-row items-center gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
-      <View className="flex-1">
-        <Text className="text-[17px] font-semibold">Membership</Text>
-        <Text className="text-[15px] leading-[21px] text-soft">
-          Every competition, plus practice on what they miss
-        </Text>
-      </View>
-      <Text className="text-2xl font-bold">
-        $10 <Text className="text-[15px] font-medium">a month</Text>
+    {children}
+  </View>
+);
+
+const Membership = () => (
+  <View className="flex-row items-center gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+    <View className="flex-1">
+      <Text className="text-[17px] font-semibold">Membership</Text>
+      <Text className="text-[15px] leading-[21px] text-soft">
+        Every competition, plus practice on what they miss
       </Text>
     </View>
+    <Text className="text-2xl font-bold">
+      $10 <Text className="text-[15px] font-medium">a month</Text>
+    </Text>
   </View>
 );
 
@@ -181,7 +213,7 @@ const Test = ({
   );
 };
 
-export default function TournamentScreen() {
+const Competitions = () => {
   const router = useRouter();
   const wide = useWideScreen();
   const goBack = useGoBack("/");
@@ -232,7 +264,7 @@ export default function TournamentScreen() {
       aria-level={1}
       className="text-[33px] leading-[38px] tracking-tight text-ink font-bold"
     >
-      Virtual number sense competition
+      Virtual number sense competitions
     </Text>
   );
 
@@ -253,6 +285,13 @@ export default function TournamentScreen() {
 
   const isOver = Date.parse(shown.closes_at) <= now;
   const look = wide ? "ink" : "strong";
+  const later = byTime.filter(
+    (x) => Date.parse(x.opens_at) > Date.parse(shown.opens_at),
+  );
+  const laterDays = [...new Set(later.map((x) => competitionDay(x.opens_at)))];
+  const isFree = ![...current, ...later].some((x) => x.members_only);
+  const canSignUp = !student && data.open;
+  const needsMembership = shown.members_only && !data.member;
   return (
     <SplitPage
       onRefresh={() => void refetch()}
@@ -268,10 +307,21 @@ export default function TournamentScreen() {
               ? "\nThis one has closed."
               : `\nIt takes ${shown.minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(shown.closes_at)}.`}
           </Text>
+          {laterDays.length > 0 && (
+            <Text className="text-[17px] leading-6 text-ink font-bold">
+              Next: {list(laterDays)}
+            </Text>
+          )}
+          {canSignUp && (
+            <Text className="self-start rounded-xl bg-ink px-3 py-1.5 text-[17px] text-coral font-semibold">
+              {isFree ? "Free for" : "For"} grades{" "}
+              {gradesOf([...current, ...later].map(({ level }) => level))}
+            </Text>
+          )}
         </View>
       }
       footer={
-        !student && data.open ? (
+        canSignUp ? (
           <View className="gap-1">
             <Button
               look={look}
@@ -315,7 +365,7 @@ export default function TournamentScreen() {
           <Step
             number={1}
             title="One timed test"
-            text={`${shown.questions.toString()} questions, and your score right away`}
+            text={`${shown.questions.toString()} questions such as 25 × 32, solved in your head. Your score comes right away.`}
           />
           <Step
             number={2}
@@ -325,7 +375,7 @@ export default function TournamentScreen() {
           <Step
             number={3}
             title="Learn from it"
-            text="Then every miss shows the trick that solves it"
+            text="Then go over your misses, with the answers and the tricks"
           />
         </View>
         {data.free_until ? (
@@ -333,12 +383,14 @@ export default function TournamentScreen() {
             Your free membership lasts until {day(data.free_until)}.
           </Text>
         ) : (
-          shown.members_only &&
-          !data.member && (
-            <View className="gap-3">
-              <Membership />
-              {student && <AccessCode onRedeemed={refetch} />}
-            </View>
+          (needsMembership || canSignUp) && (
+            <ForParents>
+              {canSignUp && <SignUpNotes isSeveral={laterDays.length > 0} />}
+              {needsMembership && <Membership />}
+              {needsMembership && student && (
+                <AccessCode onRedeemed={refetch} />
+              )}
+            </ForParents>
           )
         )}
         {past.length > 0 && (
@@ -356,5 +408,18 @@ export default function TournamentScreen() {
         )}
       </View>
     </SplitPage>
+  );
+};
+
+export default function TournamentScreen() {
+  return (
+    <>
+      {Platform.OS === "web" && (
+        <Head>
+          <title>Virtual number sense competitions | NumBlitz</title>
+        </Head>
+      )}
+      <Competitions />
+    </>
   );
 }
