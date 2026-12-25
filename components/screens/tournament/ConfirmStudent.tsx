@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TournamentStudent } from "~/api/tournaments";
+import { Tournament, TournamentStudent } from "~/api/tournaments";
 import { StudentForm } from "~/components/screens/student/StudentForm";
 import { Button } from "~/components/ui/Button";
 import { PlainPage } from "~/components/ui/PlainPage";
@@ -9,11 +9,11 @@ import { View } from "react-native";
 /** The last page before the clock starts. */
 export function ConfirmStudent({
   student,
-  minutes,
+  tournament: { minutes, subject },
   onConfirm,
 }: {
   student: TournamentStudent;
-  minutes: number;
+  tournament: Pick<Tournament, "minutes" | "subject">;
   onConfirm: () => void;
 }) {
   const [isChanging, setIsChanging] = useState(false);
@@ -37,7 +37,10 @@ export function ConfirmStudent({
       </View>
       <Text className="text-lg leading-7">
         The {minutes} minutes begin as soon as you start. You can skip questions
-        and come back to them. An answer you have entered can’t be changed.
+        and come back to them.{" "}
+        {subject === "math"
+          ? "You can change any answer until the end. No calculators."
+          : "An answer you have entered can’t be changed."}
       </Text>
       <View className="gap-3">
         <Button onPress={onConfirm}>Yes, start the test</Button>

@@ -13,6 +13,12 @@ export interface PracticeTests {
   tests: { entry: string; started_at: string; score: number }[];
 }
 
+interface PastTest {
+  entry: string;
+  opens_at: string;
+  score: number;
+}
+
 export interface MemberProgress {
   member: true;
   /** The student's. */
@@ -20,7 +26,9 @@ export interface MemberProgress {
   /** A few tricks to practice, by their names, the most missed lately first. */
   to_fix: { trick: string }[];
   /** Past competitions, oldest first. */
-  tests: { entry: string; opens_at: string; score: number }[];
+  tests: PastTest[];
+  /** The same in general math. */
+  math_tests: PastTest[];
   /** Number sense. */
   practice: PracticeTests;
   /** Null for students below grade 6. */

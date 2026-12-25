@@ -14,6 +14,9 @@ export default function TournamentTestScreen() {
   const { data, isError, refetch } = useTournaments();
   const [isConfirmed, setIsConfirmed] = useState(false);
 
+  const isMath =
+    data?.contests.find(({ id }) => id === contest)?.subject === "math";
+
   if (session && !isConfirmed) {
     if (!data) {
       return (
@@ -30,7 +33,7 @@ export default function TournamentTestScreen() {
       return (
         <ConfirmStudent
           student={data.student}
-          minutes={tournament.minutes}
+          tournament={tournament}
           onConfirm={() => {
             setIsConfirmed(true);
           }}
@@ -39,5 +42,11 @@ export default function TournamentTestScreen() {
     }
   }
   if (loading) return <View className="flex-1 bg-page" />;
-  return <TestScreen title="Competition" start={start} parent="/tournament" />;
+  return (
+    <TestScreen
+      title={isMath ? "General math" : "Competition"}
+      start={start}
+      parent="/tournament"
+    />
+  );
 }
