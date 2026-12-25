@@ -84,7 +84,7 @@ The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never pu
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
 - `node scripts/healthcheck.js` checks the live site: pages, every trick, and three whole quizzes, one of them on a phone screen. A scheduled task runs it daily. It needs Playwright with Chromium.
-- `components/ui/motion.tsx`: all movement in the app. Use its parts for new screens, because they stop for people who turned on Reduce Motion. `components/ui/Placeholders.tsx` has the shapes shown while something loads.
+- `components/ui/motion.tsx`: all movement in the app. Use its parts for new screens, because they stop for people who turned on Reduce Motion. Never import `react-native-reanimated` elsewhere: `animated.web.tsx` keeps it out of the website's download. `components/ui/Placeholders.tsx` has the shapes shown while something loads.
 - Tests are in `tests/`. Keep them out of `app/`, where every file becomes a page.
 - `.github/workflows/ios.yml` uses the iOS app on a simulated iPhone and iPad: every page, three quizzes, saving, history and accounts. Accounts are made up by `scripts/ios/backend.js`, so no real data is touched.
 - `.github/workflows/checks.yml` runs types, lint, tests and a website build on every pull request.
