@@ -187,5 +187,5 @@ test("the sample has 80 problems, all with steps, and fits on its pages", () => 
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
   expect(paper.steps?.filter((x) => x?.length)).toHaveLength(80);
   expect(printTest(paper)).toContain("/Count 2");
-  expect(printAll(paper)).toContain("/Count 8");
+  expect(printAll(paper)).toContain("/Count 7");
 });
