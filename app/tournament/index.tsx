@@ -26,7 +26,6 @@ import {
   hour,
   hours,
   LEVELS,
-  list,
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
@@ -287,7 +286,6 @@ export default function TournamentScreen() {
   const later = byTime.filter(
     (x) => Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
-  const laterDays = [...new Set(later.map((x) => competitionDay(x.opens_at)))];
   const isFree = ![...current, ...later].some((x) => x.members_only);
   const canSignUp = !student && data.open;
   const needsMembership = shown.members_only && !data.member;
@@ -306,9 +304,9 @@ export default function TournamentScreen() {
               ? "\nThis one has closed."
               : `\nIt takes ${shown.minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(shown.closes_at)}.`}
           </Text>
-          {laterDays.length > 0 && (
+          {later.length > 0 && (
             <Text className="text-[17px] leading-6 text-ink font-bold">
-              Next: {list(laterDays)}
+              Next: {competitionDay(later[0].opens_at)}
             </Text>
           )}
           {canSignUp && (
@@ -384,7 +382,7 @@ export default function TournamentScreen() {
         ) : (
           (needsMembership || canSignUp) && (
             <ForParents>
-              {canSignUp && <SignUpNotes isSeveral={laterDays.length > 0} />}
+              {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
               {needsMembership && <Membership />}
               {needsMembership && student && (
                 <AccessCode onRedeemed={refetch} />
