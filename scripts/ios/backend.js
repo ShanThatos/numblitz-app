@@ -178,6 +178,10 @@ const handle = async (request, body) => {
     return { status: 204 };
   }
 
+  // Nobody here is a member, so the profile page shows the scores.
+  if (pathname === "/functions/v1/contest/progress" && signedIn)
+    return { json: { member: false } };
+
   const table = pathname.replace("/rest/v1/", "");
   const rows = signedIn ? accountRows(table, searchParams) : null;
   if (rows && method === "GET") {

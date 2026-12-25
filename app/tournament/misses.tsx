@@ -1,4 +1,9 @@
-import { MissedTrick, useMissedTricks, useTestReview } from "~/api/tournaments";
+import {
+  MissedTrick,
+  useMissedTricks,
+  useTestReview,
+  useTournaments,
+} from "~/api/tournaments";
 import { trickPath } from "~/api/tricks";
 import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
@@ -93,6 +98,7 @@ export default function TournamentMissesScreen() {
   const misses = review?.out ? missesOf(review) : [];
   const names = missedTrickNames(misses);
   const { data: tricks } = useMissedTricks(names);
+  const { data: tournaments } = useTournaments();
 
   if (review?.out === false)
     return <Redirect href={`/tournament/results?entry=${entry}`} />;
@@ -126,27 +132,18 @@ export default function TournamentMissesScreen() {
             ))}
           </View>
         </ScrollView>
-        {names.length > 0 && (
+        {names.length > 0 && tournaments?.member && (
           <View
             className="bg-pale"
             style={{ paddingBottom: Math.max(insets.bottom, 12) }}
           >
-            <View className="mx-auto w-full max-w-[640px] gap-3 px-4 pt-4">
-              <View className="gap-1">
-                <Text className="text-[17px] font-semibold">
-                  Practice just these kinds
-                </Text>
-                <Text className="text-[15px] leading-[21px] text-soft">
-                  20 new problems from the tricks you missed. Part of
-                  membership.
-                </Text>
-              </View>
+            <View className="mx-auto w-full max-w-[640px] px-4 pt-3">
               <Button
                 onPress={() => {
-                  router.push(`/tournament/practice?entry=${entry}`);
+                  router.push("/tournament/practice");
                 }}
               >
-                Start practice
+                Practice my mistakes
               </Button>
             </View>
           </View>

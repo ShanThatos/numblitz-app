@@ -1,68 +1,21 @@
 import { useProfile } from "~/api/profile";
+import { useProgress } from "~/api/progress";
+import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
+import { AccountSettings } from "~/components/screens/profile/AccountSettings";
 import AppleSignInButton from "~/components/screens/profile/AppleSignInButton";
-import { DeleteAccount } from "~/components/screens/profile/DeleteAccount";
 import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { ScoreList } from "~/components/screens/profile/ScoreList";
-import { Button } from "~/components/ui/Button";
+import { ProgressView } from "~/components/screens/progress/ProgressView";
 import { IconButton } from "~/components/ui/IconButton";
+import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
-import { supabase } from "~/lib/clients";
-import { ColorMode, useColorMode } from "~/lib/theme";
-import { cn } from "~/lib/utils";
 import { Image } from "expo-image";
 import { ChevronLeft, User } from "lucide-react-native";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-const MODES: [ColorMode, string][] = [
-  ["system", "Like my device"],
-  ["light", "Light"],
-  ["dark", "Dark"],
-];
-
-const Colors = () => {
-  const { mode, setMode } = useColorMode();
-  return (
-    <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Colors
-      </Text>
-      <View
-        role="radiogroup"
-        aria-label="Colors"
-        className="flex-row gap-1 rounded-2xl border border-line bg-card p-1"
-      >
-        {MODES.map(([value, name]) => (
-          <Pressable
-            key={value}
-            role="radio"
-            aria-checked={mode === value}
-            onPress={() => {
-              setMode(value);
-            }}
-            className={cn(
-              "h-11 items-center justify-center rounded-xl px-2 active:opacity-70",
-              value === "system" ? "flex-[1.5]" : "flex-1",
-              mode === value && "bg-strong",
-            )}
-          >
-            <Text
-              className={cn(
-                "text-[15px] font-semibold",
-                mode === value && "text-onstrong",
-              )}
-            >
-              {name}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-    </View>
-  );
-};
 
 const SignIn = () => (
   <View className="gap-4 rounded-[18px] bg-pale p-5">
@@ -112,10 +65,9 @@ const Person = () => {
   );
 };
 
-export default function ProfileScreen() {
+const ScoresPage = ({ onBack }: { onBack: () => void }) => {
   useStatusBar("page");
   const insets = useSafeAreaInsets();
-  const goBack = useGoBack("/");
   const { session, loading } = useSession();
 
   return (
@@ -128,7 +80,7 @@ export default function ProfileScreen() {
         }}
       >
         <View className="-mb-3 -ml-2 flex-row items-center gap-1">
-          <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+          <IconButton icon={ChevronLeft} label="Back" onPress={onBack} />
           <Text
             role="heading"
             aria-level={1}
@@ -145,16 +97,30 @@ export default function ProfileScreen() {
         ) : (
           !loading && <SignIn />
         )}
-        <Colors />
-        {session && (
-          <View className="gap-3">
-            <Button look="outline" onPress={() => void supabase.auth.signOut()}>
-              Sign out
-            </Button>
-            <DeleteAccount onDeleted={goBack} />
-          </View>
-        )}
+        <AccountSettings onDeleted={onBack} />
       </View>
     </ScrollView>
+  );
+};
+
+/** Members get their progress. For everyone else there are only the scores. */
+export default function ProfileScreen() {
+  const goBack = useGoBack("/");
+  const { session } = useSession();
+  const { data: progress, isError } = useProgress();
+  const { data: tricks, isError: tricksFailed } = useTricks();
+
+  // Without an answer, the scores still work.
+  if (session && !isError && !tricksFailed && (!progress || !tricks)) {
+    return (
+      <View className="flex-1 bg-page">
+        <Loading />
+      </View>
+    );
+  }
+  return session && progress?.member && tricks ? (
+    <ProgressView progress={progress} tricks={tricks} onBack={goBack} />
+  ) : (
+    <ScoresPage onBack={goBack} />
   );
 }

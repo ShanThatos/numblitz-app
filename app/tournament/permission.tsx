@@ -38,8 +38,8 @@ export default function TournamentPermissionScreen() {
     return (
       <PlainPage title="Deleted">
         <Text className="text-lg leading-7">
-          The name, your email and the test results are gone. To delete the
-          sign-in account too, sign in and open My scores.
+          The name, your email and all results are gone. To delete the sign-in
+          account too, sign in and open My scores.
         </Text>
       </PlainPage>
     );
@@ -65,13 +65,13 @@ export default function TournamentPermissionScreen() {
   return (
     <PlainPage title={`${firstName} can compete`}>
       <Text className="text-lg leading-7">
-        We save {firstName}’s name, grade, sign-in email and test results, and
-        your email. Others see “{publicName(student.name)}”, the grade and the
-        score.
+        We save {firstName}’s name, grade, sign-in email, test and practice
+        results, and your email. Others see “{publicName(student.name)}”, the
+        grade and the score.
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
-          This deletes {firstName}’s name and test results for good.
+          This deletes {firstName}’s name and results for good.
         </Text>
       )}
       {failed && (

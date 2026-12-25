@@ -87,7 +87,7 @@ export const messageFor = (error: unknown) =>
     : "That didn’t work. Check your internet connection and try again.";
 
 /** Every request can be sent twice without harm, so all of them are tried again. */
-const ask = async <T>(path: string, body?: unknown): Promise<T> => {
+export const ask = async <T>(path: string, body?: unknown): Promise<T> => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const response = await fetchWithRetry(
