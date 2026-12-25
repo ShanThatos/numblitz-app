@@ -16,7 +16,7 @@ import { TextField } from "~/components/ui/TextField";
 import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { dates, day, dayAndHour, LEVELS } from "~/lib/tournament";
+import { dates, day, dayAndHour, hour, hours, LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
@@ -197,12 +197,12 @@ export default function TournamentScreen() {
     );
   }
 
-  // The one to show is the next to close, or else the newest that has closed.
+  // The one to show is the next to end, or else the newest that has ended.
   const byTime = [...data.contests].sort(
     (a, b) => Date.parse(a.closes_at) - Date.parse(b.closes_at),
   );
   const shown =
-    byTime.find((x) => Date.parse(x.closes_at) > now) ?? byTime.at(-1);
+    byTime.find((x) => Date.parse(x.results_at) > now) ?? byTime.at(-1);
   const current = byTime.filter((x) => x.opens_at === shown?.opens_at);
   const past = byTime
     .filter(
@@ -261,9 +261,12 @@ export default function TournamentScreen() {
           {header}
           {title}
           <Text className="text-[17px] leading-6 text-ink">
+            <Text className="text-[17px] text-ink font-bold">
+              {hours(shown)}
+            </Text>
             {isOver
-              ? `${dates(shown.opens_at, shown.closes_at)}. This one has closed.`
-              : `${dates(shown.opens_at, shown.closes_at)}, from ${dayAndHour(shown.opens_at)} to ${dayAndHour(shown.closes_at)}. Take it at home on a phone, tablet or computer, any time in those hours. It takes ${shown.minutes.toString()} minutes.`}
+              ? "\nThis one has closed."
+              : `\nIt takes ${shown.minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(shown.closes_at)}.`}
           </Text>
         </View>
       }
@@ -312,17 +315,17 @@ export default function TournamentScreen() {
           <Step
             number={1}
             title="One timed test"
-            text={`${shown.questions.toString()} questions, scored like a real contest`}
+            text={`${shown.questions.toString()} questions, and your score right away`}
           />
           <Step
             number={2}
             title="See your rank"
-            text={`By grade, ${dayAndHour(shown.results_at)}`}
+            text={`By grade, once it ends ${dayAndHour(shown.results_at)}`}
           />
           <Step
             number={3}
             title="Learn from it"
-            text="Every miss shows the trick that solves it"
+            text="Then every miss shows the trick that solves it"
           />
         </View>
         {data.free_until ? (

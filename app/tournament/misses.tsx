@@ -11,7 +11,7 @@ import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
 import { useColors } from "~/lib/theme";
 import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -90,10 +90,12 @@ export default function TournamentMissesScreen() {
   const insets = useSafeAreaInsets();
   const goBack = useGoBack(`/tournament/results?entry=${entry}`);
   const { data: review, isError, refetch } = useTestReview(entry);
-  const misses = review ? missesOf(review) : [];
+  const misses = review?.out ? missesOf(review) : [];
   const names = missedTrickNames(misses);
   const { data: tricks } = useMissedTricks(names);
 
+  if (review?.out === false)
+    return <Redirect href={`/tournament/results?entry=${entry}`} />;
   return (
     <TournamentPage
       ready={!!review}

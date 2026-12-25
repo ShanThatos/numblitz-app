@@ -19,6 +19,7 @@ export interface Tournament {
   questions: number;
   minutes: number;
   opens_at: string;
+  /** The last moment to start. */
   closes_at: string;
   results_at: string;
   members_only: boolean;
@@ -42,16 +43,20 @@ export interface RunningTest {
 
 export type TestMark = "right" | "wrong" | "skipped" | "not reached";
 
-export interface TestReview {
+interface Score {
   contest: string;
   title: string;
   results_at: string;
   score: number;
+}
+
+/** What a student gets once the results are out. */
+export interface TestReview extends Score {
+  out: true;
   right: number;
   /** Wrong or skipped. */
   missed: number;
   reached: number;
-  /** This and the lists below stay empty until the results are out. */
   marks: TestMark[];
   /** The trick for each question, "estimate" or "warmup". */
   tricks: string[];
@@ -169,10 +174,14 @@ export const useTestReview = (entry: string) => {
   const user = useUser();
   return useQuery({
     queryKey: ["test-review", entry, user?.id],
-    queryFn: () => ask<TestReview>(`/review?entry=${entry}`),
+    queryFn: () =>
+      // Until the results are out, there is only the score.
+      ask<TestReview | (Score & { out: false })>(`/review?entry=${entry}`),
     enabled: !!user,
-    // Nothing changes once the answers are there.
-    staleTime: ({ state }) => (state.data?.questions.length ? Infinity : 0),
+    // Nothing changes once the results are out.
+    staleTime: ({ state }) => (state.data?.out ? Infinity : 0),
+    refetchInterval: ({ state }) =>
+      state.data?.out === false ? 30_000 : false,
   });
 };
 
