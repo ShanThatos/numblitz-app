@@ -5,6 +5,7 @@ import {
   missedTrickNames,
   missesOf,
   ordinal,
+  publicName,
   withPlaces,
 } from "~/lib/tournament";
 
@@ -61,4 +62,12 @@ test("collects the misses and the tricks behind them", () => {
     [4, undefined],
   ]);
   expect(missedTrickNames(misses)).toEqual(["b"]);
+});
+
+test("shows others a first name and an initial", () => {
+  expect(["Maya Patel", "Mary Ann smith", "Leo"].map(publicName)).toEqual([
+    "Maya P.",
+    "Mary S.",
+    "Leo",
+  ]);
 });

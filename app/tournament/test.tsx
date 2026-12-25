@@ -70,10 +70,7 @@ const Message = ({
 );
 
 export default function TournamentTestScreen() {
-  const { contest, student } = useLocalSearchParams<{
-    contest: string;
-    student: string;
-  }>();
+  const { contest } = useLocalSearchParams<{ contest: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
   const goBack = useGoBack("/tournament");
@@ -96,7 +93,7 @@ export default function TournamentTestScreen() {
 
   const start = useCallback(async () => {
     try {
-      const running = await startTest(contest, student);
+      const running = await startTest(contest);
       setProblem("");
       setTest({
         ...toQuiz(running),
@@ -109,7 +106,7 @@ export default function TournamentTestScreen() {
       if (error instanceof TournamentRefusal) setRefusal(error.message);
       else setProblem("offline");
     }
-  }, [contest, student]);
+  }, [contest]);
 
   const isStarted = useRef(false);
   useEffect(() => {

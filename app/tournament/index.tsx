@@ -1,8 +1,4 @@
-import {
-  Tournament,
-  TournamentStudent,
-  useTournaments,
-} from "~/api/tournaments";
+import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
@@ -13,9 +9,10 @@ import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { dates, dayAndHour, LEVELS } from "~/lib/tournament";
+import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 
 const INK = "#121014";
 
@@ -62,26 +59,27 @@ const Membership = () => (
   </View>
 );
 
-const Student = ({
+/** One tournament of the student's, with what to do next. */
+const Test = ({
   tournament,
-  student,
+  title,
 }: {
   tournament: Tournament;
-  student: TournamentStudent;
+  title: string;
 }) => {
   const router = useRouter();
   const now = useNow();
-  const isOpen =
-    now >= Date.parse(tournament.opens_at) &&
-    now < Date.parse(tournament.closes_at);
-  const isStarted = !!student.entry && !student.finished;
+  const { id, level, entry } = tournament;
+  const [opens, closes] = [tournament.opens_at, tournament.closes_at];
+  const isStarted = !!entry && !entry.finished;
+  const isOpen = now >= Date.parse(opens) && now < Date.parse(closes);
 
-  const action = student.finished ? (
+  const action = entry?.finished ? (
     <Button
       small
       look="outline"
       onPress={() => {
-        router.push(`/tournament/results?entry=${student.entry ?? ""}`);
+        router.push(`/tournament/results?entry=${entry.id}`);
       }}
     >
       See results
@@ -90,48 +88,33 @@ const Student = ({
     <Button
       small
       onPress={() => {
-        router.push(
-          `/tournament/test?contest=${tournament.id}&student=${student.id}`,
-        );
+        router.push(`/tournament/test?contest=${id}`);
       }}
     >
       {isStarted ? "Go on" : "Start"}
     </Button>
   ) : (
     <Text className="text-[15px] text-soft">
-      {now < Date.parse(tournament.opens_at)
-        ? `Opens ${dayAndHour(tournament.opens_at)}`
-        : "Not taken"}
+      {now < Date.parse(opens) ? `Opens ${dayAndHour(opens)}` : "Not taken"}
     </Text>
   );
 
   return (
-    <View className="min-h-[68px] flex-row items-center gap-3 rounded-[18px] border border-line bg-card px-4 py-2.5">
+    <View className="min-h-[72px] flex-row items-center gap-3 rounded-[18px] border border-line bg-card px-4 py-2.5">
       <View className="flex-1">
-        <Text className="text-[17px] font-semibold">{student.nickname}</Text>
+        <Text className="text-[19px] font-semibold">{title}</Text>
         <Text className="text-[15px] text-soft">
           {isStarted
             ? "The clock is running"
-            : student.score === null
-              ? `Grade ${student.grade.toString()}, ${LEVELS[tournament.level].toLowerCase()} test`
-              : `${student.score.toString()} points`}
+            : entry?.finished
+              ? `${(entry.score ?? 0).toString()} points`
+              : `${LEVELS[level]} test`}
         </Text>
       </View>
       {action}
     </View>
   );
 };
-
-const Students = ({ tournaments }: { tournaments: Tournament[] }) =>
-  tournaments.flatMap((tournament) =>
-    tournament.students.map((student) => (
-      <Student
-        key={tournament.id + student.id}
-        tournament={tournament}
-        student={student}
-      />
-    )),
-  );
 
 export default function TournamentScreen() {
   const router = useRouter();
@@ -155,17 +138,18 @@ export default function TournamentScreen() {
   );
   const shown =
     byTime.find((x) => Date.parse(x.closes_at) > now) ?? byTime.at(-1);
-  // Each level has its own test on the same weekend.
   const current = byTime.filter((x) => x.opens_at === shown?.opens_at);
   const past = byTime
     .filter(
       (x) =>
         !!shown &&
         Date.parse(x.opens_at) < Date.parse(shown.opens_at) &&
-        x.students.some(({ finished }) => finished),
+        x.entry?.finished,
     )
     .reverse();
-  const hasStudents = current.some(({ students }) => students.length > 0);
+  // Each level has its own test, and a student takes one.
+  const own = current.find(({ suits, entry }) => suits || entry);
+  const { student } = data;
 
   const header = (
     <View className="-ml-2 flex-row">
@@ -219,31 +203,45 @@ export default function TournamentScreen() {
         </View>
       }
       footer={
-        !session ? (
-          <Button
-            look={look}
-            onPress={() => {
-              router.push("/profile");
-            }}
-          >
-            Sign in
-          </Button>
-        ) : (
-          !hasStudents && (
-            <Button look={look} disabled>
-              Sign-ups open soon
+        !student?.agreed && data.open ? (
+          <View className="gap-1">
+            <Button
+              look={look}
+              onPress={() => {
+                router.push("/tournament/join");
+              }}
+            >
+              {student ? "Finish signing up" : "Sign up"}
             </Button>
-          )
-        )
+            {!session && (
+              <Pressable
+                role="link"
+                className="h-11 items-center justify-center active:opacity-60"
+                onPress={() => {
+                  router.push("/profile");
+                }}
+              >
+                <Text className={cn("font-semibold", wide && "text-ink")}>
+                  Already signed up? Sign in
+                </Text>
+              </Pressable>
+            )}
+          </View>
+        ) : null
       }
     >
       <View className="gap-7">
-        {hasStudents && (
-          <View className="gap-3">
-            <Heading>Your students</Heading>
-            <Students tournaments={current} />
-          </View>
-        )}
+        {student?.agreed &&
+          (own ? (
+            <Test
+              tournament={own}
+              title={`Hi, ${student.name.split(" ")[0]}!`}
+            />
+          ) : (
+            <Text className="text-lg">
+              There is no test for grade {student.grade} this time.
+            </Text>
+          ))}
         <View className="gap-4">
           <Step
             number={1}
@@ -253,7 +251,7 @@ export default function TournamentScreen() {
           <Step
             number={2}
             title="See your rank"
-            text={`By grade, ${dayAndHour(shown.results_at)}, by nickname`}
+            text={`By grade, ${dayAndHour(shown.results_at)}`}
           />
           <Step
             number={3}
@@ -262,21 +260,18 @@ export default function TournamentScreen() {
           />
         </View>
         {shown.members_only && !data.member && <Membership />}
-        {past.map((tournament) => (
-          <View key={tournament.id} className="gap-3">
-            <Heading>
-              {dates(tournament.opens_at, tournament.closes_at)}
-            </Heading>
-            <Students
-              tournaments={[
-                {
-                  ...tournament,
-                  students: tournament.students.filter((x) => x.finished),
-                },
-              ]}
-            />
+        {past.length > 0 && (
+          <View className="gap-3">
+            <Heading>Before</Heading>
+            {past.map((tournament) => (
+              <Test
+                key={tournament.id}
+                tournament={tournament}
+                title={dates(tournament.opens_at, tournament.closes_at)}
+              />
+            ))}
           </View>
-        ))}
+        )}
       </View>
     </SplitPage>
   );

@@ -65,3 +65,10 @@ export type Miss = ReturnType<typeof missesOf>[number];
 export const missedTrickNames = (misses: Miss[]) => [
   ...new Set(misses.flatMap(({ trick }) => trick ?? [])),
 ];
+
+/** What others see, such as "Maya P.". The server does the same (names.ts). */
+export const publicName = (name: string) => {
+  const words = name.split(" ");
+  const last = words.length > 1 ? Array.from(words[words.length - 1])[0] : "";
+  return last ? `${words[0]} ${last.toUpperCase()}.` : words[0];
+};

@@ -3,9 +3,9 @@ import { isCanceled, saveAppleName } from "~/lib/apple";
 import { supabase } from "~/lib/clients";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { Platform } from "react-native";
-import { SignInButton } from "./SignInButton";
+import { Prepare, SignInButton } from "./SignInButton";
 
-export default function AppleSignInButton() {
+export default function AppleSignInButton({ prepare }: { prepare?: Prepare }) {
   const [loading, setLoading] = useState(false);
 
   if (Platform.OS !== "ios") {
@@ -14,6 +14,7 @@ export default function AppleSignInButton() {
 
   const onPress = () => {
     void (async () => {
+      if (prepare && !(await prepare())) return;
       setLoading(true);
       try {
         const credential = await AppleAuthentication.signInAsync({
