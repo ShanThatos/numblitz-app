@@ -6,7 +6,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 
 | Part                                                    | Where it runs                             | How it ships                                                                         |
 | ------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------ |
-| Website, https://numblitz.shanthatos.dev                | EAS Hosting, behind Cloudflare            | `npm run build:web`                                                                  |
+| Website, https://numblitz.app                           | EAS Hosting, behind Cloudflare            | `npm run build:web`                                                                  |
 | iOS app, App Store ID 6737863219                        | App Store                                 | `npm run build:ios:prod` builds and submits                                          |
 | Quick updates to installed iPhone apps (after 1.2.0)    | Expo Update, channel `production`         | Expo workflow `update-app.yml`, undone by `undo-app-update.yml`                      |
 | Problem API                                             | Supabase Edge Function `problems`         | Deployed with the Supabase connector from `numblitz-server`                          |
