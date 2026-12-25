@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import { queryClient, supabase } from "~/lib/clients";
+import { deleteDeviceScores } from "~/lib/quiz/deviceScores";
 import { saveKeptScore } from "~/lib/quiz/pendingScore";
 import { Platform } from "react-native";
 
@@ -80,6 +81,14 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const userId = session?.user.id;
   useEffect(() => {
     if (!userId) return;
+    // From here on only the account's scores count, also after signing out.
+    void deleteDeviceScores()
+      .then(() => {
+        queryClient.removeQueries({ queryKey: ["best-scores", ""] });
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+      });
     void saveKeptScore(userId)
       .then(() => queryClient.invalidateQueries({ queryKey: ["best-scores"] }))
       .catch((error: unknown) => {

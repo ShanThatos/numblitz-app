@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useNextTrick } from "~/api/nextTrick";
 import { useProgress } from "~/api/progress";
 import { DONE_SCORE } from "~/api/scores";
+import { TrickSummary } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
 import {
@@ -33,6 +36,7 @@ interface QuizResultsProps {
   onRedo: (problems: MathProblem[]) => void;
   onNew: () => void;
   onSeeTrick: () => void;
+  onNextTrick: (trick: TrickSummary) => void;
   onClose: () => void;
 }
 
@@ -47,16 +51,18 @@ const scoreNote = (score: number, right: number, total: number) => {
 };
 
 const Notice = ({
+  role,
   text,
   action,
   onPress,
 }: {
+  role?: "alert";
   text: string;
   action: string;
   onPress: () => void;
 }) => (
   <View
-    role="alert"
+    role={role}
     className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5"
   >
     <Text className="flex-1 leading-[22px]">{text}</Text>
@@ -78,6 +84,7 @@ export default function QuizResults({
   onRedo,
   onNew,
   onSeeTrick,
+  onNextTrick,
   onClose,
 }: QuizResultsProps) {
   const router = useRouter();
@@ -141,6 +148,22 @@ export default function QuizResults({
     void save();
   }, [isMember, isOnList, isWorthSaving, save, userId]);
 
+  // Without an account, the device remembers the best score.
+  const keptOnDevice = useRef(false);
+  useEffect(() => {
+    if (sessionLoading || userId || !isWorthSaving) return;
+    if (triedToSave.current || keptOnDevice.current) return;
+    keptOnDevice.current = true;
+    void keepDeviceScore(trick.id, score)
+      .then(() => queryClient.invalidateQueries({ queryKey: ["best-scores"] }))
+      .catch((error: unknown) => {
+        console.error(error);
+      });
+  }, [isWorthSaving, queryClient, score, sessionLoading, trick.id, userId]);
+
+  const nextTrick = useNextTrick(trick.id);
+  const isPassed = !isPractice && score >= DONE_SCORE;
+
   const signIn = () => {
     void (async () => {
       if (Platform.OS === "web") await keepScoreForSignIn(scoreToSave);
@@ -158,13 +181,15 @@ export default function QuizResults({
   const notice =
     saveState === "failed" ? (
       <Notice
+        role="alert"
         text={`This ${isPractice ? "practice" : "score"} was not saved. Check your connection.`}
         action="Try again"
         onPress={() => void save()}
       />
     ) : isWorthSaving && !sessionLoading && !userId ? (
       <Notice
-        text="Sign in to keep this score."
+        role="alert"
+        text="Sign in to keep this score on all your devices."
         action="Sign in"
         onPress={signIn}
       />
@@ -188,7 +213,20 @@ export default function QuizResults({
             : "Practice scores are not kept."
           : scoreNote(score, right, problems.length) + comparison
       }
-      notice={notice}
+      notice={
+        <>
+          {isPassed && nextTrick && (
+            <Notice
+              text={`Next trick: ${nextTrick.title}`}
+              action="Open"
+              onPress={() => {
+                onNextTrick(nextTrick);
+              }}
+            />
+          )}
+          {notice}
+        </>
+      }
       onClose={onClose}
       footer={
         <View className="flex-row gap-2.5">

@@ -1,7 +1,11 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { useNextTrick } from "~/api/nextTrick";
+import { TrickSummary } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import QuizResults from "~/components/screens/results/QuizResults";
+import { getDeviceScores } from "~/lib/quiz/deviceScores";
 import { makeProblem } from "./problems";
 
 const mockFrom = jest.fn();
@@ -9,6 +13,7 @@ jest.mock("~/lib/clients", () => ({
   supabase: { from: (table: string) => mockFrom(table) as unknown },
 }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
+jest.mock("~/api/nextTrick", () => ({ useNextTrick: jest.fn() }));
 const mockProgress = jest.fn();
 jest.mock("~/api/progress", () => ({
   useProgress: ({ enabled }: { enabled: boolean }) => ({
@@ -39,6 +44,7 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       onRedo={jest.fn()}
       onNew={jest.fn()}
       onSeeTrick={jest.fn()}
+      onNextTrick={jest.fn()}
       onClose={jest.fn()}
       {...props}
     />
@@ -55,7 +61,9 @@ const mockInsert = (save: () => Promise<unknown>) => {
 const signedIn = { user: { id: "user-1" } };
 const settle = () => act(() => Promise.resolve());
 
-beforeEach(() => {
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  jest.mocked(useNextTrick).mockReturnValue(undefined);
   mockSession(null);
   mockProgress.mockReturnValue({ member: false });
   mockSteps.mockReturnValue([]);
@@ -194,4 +202,44 @@ test("shows how to work out a missed problem, when asked", async () => {
   screen.getByText("Count on from 2.");
   await fireEvent.press(screen.getByText("Hide the steps"));
   expect(screen.queryByText("Count on from 2.")).toBeNull();
+});
+
+test("the device keeps the score only when signed out", async () => {
+  await render(resultsPage(["$5$"]));
+  await settle();
+  expect(await getDeviceScores()).toEqual({ 7: 25 });
+
+  await AsyncStorage.clear();
+  mockSession(signedIn);
+  mockInsert(() => Promise.resolve());
+  const view = await render(resultsPage(["$5$"]));
+  await settle();
+  // Signing out here must not leave the account's score behind.
+  mockSession(null);
+  await view.rerender(resultsPage(["$5$"]));
+  await settle();
+  expect(await getDeviceScores()).toEqual({});
+});
+
+test.each<[string, string[], Partial<Props>]>([
+  ["an untouched quiz", [], {}],
+  ["practice", ["$5$"], { isPractice: true }],
+])("the device does not keep %s", async (_name, answers, props) => {
+  await render(resultsPage(answers, props));
+  await settle();
+  expect(await getDeviceScores()).toEqual({});
+});
+
+test("offers the next trick after a passed quiz, not otherwise", async () => {
+  const next = { title: "Times 12" } as TrickSummary;
+  jest.mocked(useNextTrick).mockReturnValue(next);
+  const onNextTrick = jest.fn();
+  const right = ["$5$", "$5$", "$5$", "$5$"];
+  const view = await render(resultsPage(right, { onNextTrick }));
+  await fireEvent.press(screen.getByText("Open"));
+  expect(onNextTrick).toHaveBeenCalledWith(next);
+  await view.rerender(resultsPage([...right.slice(1), "$6$"]));
+  expect(screen.queryByText("Next trick: Times 12")).toBeNull();
+  await view.rerender(resultsPage(right, { isPractice: true }));
+  expect(screen.queryByText("Next trick: Times 12")).toBeNull();
 });

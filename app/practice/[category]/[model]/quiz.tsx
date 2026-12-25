@@ -152,6 +152,9 @@ export default function QuizRoute() {
       onSeeTrick={() => {
         router.dismissTo(trickPath(trick));
       }}
+      onNextTrick={(next) => {
+        router.dismissTo(trickPath(next));
+      }}
       onClose={goBack}
     />
   );

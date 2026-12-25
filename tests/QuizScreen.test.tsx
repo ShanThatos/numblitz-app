@@ -14,6 +14,7 @@ jest.mock("~/api/tricks", () => ({
   useTrick: () => ({ data: { id: 7, title: "Times 11", typing: {} } }),
 }));
 jest.mock("~/api/scores", () => ({ useBestScores: () => ({}) }));
+jest.mock("~/api/nextTrick", () => ({}));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 const mockRpc = jest.fn();
 jest.mock("~/lib/clients", () => ({

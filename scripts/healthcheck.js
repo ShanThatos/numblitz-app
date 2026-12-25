@@ -232,7 +232,10 @@ const takeQuiz = (context, trick, isPhone = false) =>
         } else await page.keyboard.press("Enter");
       }
       await page.getByRole("heading", { name: "100%" }).waitFor();
-      await page.getByText("Sign in to keep this score.").waitFor();
+      await page.getByText("Sign in to keep this score").waitFor();
+      // The device remembers it without an account.
+      await page.goto(SITE);
+      await page.getByText(/^[1-9]\d* of \d+ done$/).waitFor();
       return `${QUIZ_LENGTH} questions answered, scored 100%`;
     },
   );

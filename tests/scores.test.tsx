@@ -1,11 +1,17 @@
 import { ReactNode } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react-native";
 import { useBestScores } from "~/api/scores";
+import { deleteDeviceScores, keepDeviceScore } from "~/lib/quiz/deviceScores";
 
 const mockUser = jest.fn<{ id: string } | null, []>();
 jest.mock("~/components/contexts/session", () => ({
   useUser: () => mockUser(),
+  useSession: () => {
+    const user = mockUser();
+    return { session: user && { user }, loading: false };
+  },
 }));
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
 
@@ -34,7 +40,8 @@ const refresh = async () => {
   return act(() => result.current.refetch());
 };
 
-beforeEach(() => {
+beforeEach(async () => {
+  await AsyncStorage.clear();
   client.clear();
   mockScores.mockReset();
   mockScores.mockResolvedValue({
@@ -55,4 +62,28 @@ test("refreshing while signed in gets the best score for each trick", async () =
   const { data } = await refresh();
   expect(mockScores).toHaveBeenCalledWith("someone");
   expect(data).toEqual({ 7: 90 });
+});
+
+test("the device keeps the best score of each trick while signed out", async () => {
+  await keepDeviceScore(7, 85);
+  await keepDeviceScore(7, 60);
+  await keepDeviceScore(8, 0);
+  mockUser.mockReturnValue(null);
+  expect((await refresh()).data).toEqual({ 7: 85, 8: 0 });
+  await deleteDeviceScores();
+  expect((await refresh()).data).toEqual({});
+});
+
+test("an account never shows the scores of the device", async () => {
+  await keepDeviceScore(8, 100);
+  mockUser.mockReturnValue({ id: "someone" });
+  expect((await refresh()).data).toEqual({ 7: 90 });
+});
+
+test("damaged scores on the device count as none", async () => {
+  const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
+  await AsyncStorage.setItem("best-scores", "{oops");
+  mockUser.mockReturnValue(null);
+  expect((await refresh()).data).toEqual({});
+  logged.mockRestore();
 });

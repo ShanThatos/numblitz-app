@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const SignIn = () => (
   <View className="gap-4 rounded-[18px] bg-pale p-5">
     <Text className="text-center text-lg leading-6 font-semibold">
-      Sign in to keep your scores and see which tricks are done.
+      Sign in to keep your scores and see them on any device.
     </Text>
     <View className="mx-auto w-full max-w-[340px] gap-3">
       <GoogleSignInButton />
