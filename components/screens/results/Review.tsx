@@ -48,8 +48,11 @@ export const written = (
   // A box that was left empty.
   const filled =
     (format === "money" ? "\\$" : "") + answer.replace(/\{\}/g, "{\\text{?}}");
-  // Units in brackets only say how to write the answer.
-  return units && !units.startsWith("(") ? `${filled} ${units}` : filled;
+  // Units in brackets only say how to write the answer, except for a base: a
+  // number means nothing without it.
+  return units && (!units.startsWith("(") || units.startsWith("(base "))
+    ? `${filled} ${units}`
+    : filled;
 };
 
 const Line = ({ label, children }: { label: string; children: ReactNode }) => (
