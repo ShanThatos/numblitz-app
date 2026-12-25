@@ -16,7 +16,14 @@ const MARK_COLORS: Record<Mark, string> = {
   skipped: "bg-skip",
 };
 
-const Number = ({ number, mark }: { number: number; mark: Mark }) => (
+/** The number of a problem, colored by how it went. */
+export const MarkNumber = ({
+  number,
+  mark,
+}: {
+  number: number;
+  mark: Mark;
+}) => (
   <View
     className={cn(
       "h-[30px] min-w-[30px] items-center justify-center rounded-[9px]",
@@ -28,7 +35,10 @@ const Number = ({ number, mark }: { number: number; mark: Mark }) => (
 );
 
 /** An answer as text: a choice stands for its letter. */
-const written = ({ format, choices, units }: MathProblem, answer: string) => {
+export const written = (
+  { format, choices, units }: MathProblem,
+  answer: string,
+) => {
   if (format === "multiplechoice") {
     const index = answer ? "ABCDEFG".indexOf(answer) : -1;
     return choices?.[index] ?? answer;
@@ -86,7 +96,7 @@ const Mistake = ({
   return (
     <View className="gap-1.5 rounded-[18px] border border-line bg-card px-4 py-3.5">
       <View className="flex-row items-center gap-2.5 pb-1">
-        <Number number={number} mark={mark} />
+        <MarkNumber number={number} mark={mark} />
         <View className="flex-1">
           <ProblemText size={(width) => (width > 11 ? 17 : 21)} weight={700}>
             {problem.question}
@@ -205,7 +215,7 @@ export function Review({ problems, answers, marks, times }: ReviewProps) {
                 key={i}
                 className="min-h-[46px] flex-row items-center gap-2.5 border-t border-line py-1.5"
               >
-                <Number number={i + 1} mark="right" />
+                <MarkNumber number={i + 1} mark="right" />
                 <View className="flex-1">
                   <ProblemText size={18}>{problems[i].question}</ProblemText>
                 </View>

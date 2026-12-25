@@ -56,20 +56,35 @@ const TimeLeft = ({
   );
 };
 
-const Progress = ({ index, count }: { index: number; count: number }) => (
-  <View className="flex-row gap-1 px-4" aria-hidden>
-    {Array.from({ length: count }, (_, i) => (
-      <View
-        key={i}
-        className="h-2.5 flex-1 rounded"
-        style={{
-          backgroundColor:
-            i < index ? INK : i === index ? "#fff" : "rgba(18,16,20,0.18)",
-        }}
-      />
-    ))}
-  </View>
-);
+const TRACK = "rgba(18,16,20,0.18)";
+/** With more problems, a piece for each would be too thin to see. */
+const MOST_PIECES = 30;
+
+const Progress = ({ index, count }: { index: number; count: number }) =>
+  count > MOST_PIECES ? (
+    <View className="px-4" aria-hidden>
+      <View className="h-2.5 rounded" style={{ backgroundColor: TRACK }}>
+        <View
+          className="h-full rounded bg-ink"
+          style={{
+            width: `${((index * 100) / count).toString()}%` as `${number}%`,
+          }}
+        />
+      </View>
+    </View>
+  ) : (
+    <View className="flex-row gap-1 px-4" aria-hidden>
+      {Array.from({ length: count }, (_, i) => (
+        <View
+          key={i}
+          className="h-2.5 flex-1 rounded"
+          style={{
+            backgroundColor: i < index ? INK : i === index ? "#fff" : TRACK,
+          }}
+        />
+      ))}
+    </View>
+  );
 
 /** What a laptop's keys do, in place of keys on the screen. */
 const KeyHints = ({ format }: { format: MathProblem["format"] }) => {
@@ -158,6 +173,12 @@ interface QuizViewProps {
   typing: Record<string, Typing | undefined>;
   /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
+  /** Under the answer to some problems, by the name of the kind of problem. */
+  notes?: Record<string, string | undefined>;
+  /** Given before, to go on after the last of them. */
+  firstAnswers?: string[];
+  /** After each new answer, with all of them so far. */
+  onAnswer?: (answers: string[]) => void;
   onFinish: (result: QuizResult) => void;
   onLeave: () => void;
 }
@@ -167,6 +188,9 @@ export default function QuizView({
   problems,
   typing,
   endsAt,
+  notes,
+  firstAnswers,
+  onAnswer,
   onFinish,
   onLeave,
 }: QuizViewProps) {
@@ -186,6 +210,7 @@ export default function QuizView({
         checksEach: endsAt === undefined,
       },
       Date.now(),
+      firstAnswers,
     ),
   );
   const { index, answers, times, finished, checking } = state;
@@ -199,6 +224,17 @@ export default function QuizView({
   useEffect(() => {
     if (finished) finish("end");
   });
+
+  const latestOnAnswer = useRef(onAnswer);
+  useEffect(() => {
+    latestOnAnswer.current = onAnswer;
+  });
+  const reportedAnswers = useRef(answers);
+  useEffect(() => {
+    if (reportedAnswers.current === answers) return;
+    reportedAnswers.current = answers;
+    latestOnAnswer.current?.(answers);
+  }, [answers]);
 
   const enter = () => {
     dispatch({ type: "enter", now: Date.now() });
@@ -256,6 +292,7 @@ export default function QuizView({
     )
   );
 
+  const note = notes?.[problem.name];
   const question = (
     <ScrollView
       className="flex-1"
@@ -275,6 +312,11 @@ export default function QuizView({
         {problem.question}
       </ProblemText>
       {answer}
+      {!!note && (
+        <Text className="text-center text-[17px] text-ink font-medium">
+          {note}
+        </Text>
+      )}
     </ScrollView>
   );
 

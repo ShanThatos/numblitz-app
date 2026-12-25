@@ -55,6 +55,7 @@ Local runs need `EXPO_PUBLIC_SUPABASE_API_URL` and `EXPO_PUBLIC_SUPABASE_API_KEY
 
 ## Starting points
 
+- `app/tournament`: weekend tournaments. No page links to it yet, and `/tournament` says that none is planned unless a contest is shown. The server side is `supabase/functions/contest` in `numblitz-server`.
 - `todo.txt`: the owner's feature and trick ideas.
 - Branch `wip/april-2025-web`: small unfinished web fixes, never released as far as we know.
 - `node scripts/healthcheck.js` checks the live site: pages, every trick, and three whole quizzes, one of them on a phone screen. A scheduled task runs it daily. It needs Playwright with Chromium.
