@@ -30,9 +30,8 @@ import {
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
-import Head from "expo-router/head";
 import { ChevronLeft } from "lucide-react-native";
-import { Platform, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 const INK = "#121014";
 
@@ -213,7 +212,7 @@ const Test = ({
   );
 };
 
-const Competitions = () => {
+export default function TournamentScreen() {
   const router = useRouter();
   const wide = useWideScreen();
   const goBack = useGoBack("/");
@@ -408,18 +407,5 @@ const Competitions = () => {
         )}
       </View>
     </SplitPage>
-  );
-};
-
-export default function TournamentScreen() {
-  return (
-    <>
-      {Platform.OS === "web" && (
-        <Head>
-          <title>Virtual number sense competitions | NumBlitz</title>
-        </Head>
-      )}
-      <Competitions />
-    </>
   );
 }

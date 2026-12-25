@@ -365,6 +365,49 @@ const main = async () => {
     }
   });
 
+  // What Google and link previews get, before the app runs.
+  await check("search engines", async () => {
+    const getText = async (url) => {
+      const response = await context.request.get(SITE + url, {
+        timeout: TIMEOUT,
+      });
+      expectOk(response);
+      return response.text();
+    };
+    const sitemap = await getText("/sitemap.xml");
+    const missing = tricks.filter(
+      ({ category_name, name }) =>
+        !sitemap.includes(`/practice/${category_name}/${name}<`),
+    );
+    expect(
+      !missing.length,
+      `not in the sitemap: ${missing.map(({ name }) => name)}`,
+    );
+    expect(!/tournament|profile/.test(sitemap), "a private page is listed");
+    expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
+    // Three at a time, to go easy on the server.
+    const queue = [...tricks];
+    const work = async () => {
+      for (let trick; (trick = queue.shift());) {
+        const html = await getText(
+          `/practice/${trick.category_name}/${trick.name}`,
+        );
+        const title = trick.title.replaceAll("&", "&amp;");
+        expect(
+          html.includes(`<title>${title}:`) &&
+            html.includes(`<h1>${title}</h1>`) &&
+            !html.includes("noindex"),
+          `${trick.name} arrives without its title or words`,
+        );
+      }
+    };
+    await Promise.all([work(), work(), work()]);
+    for (const url of ["/tournament", "/tournament/join", "/profile"]) {
+      expect((await getText(url)).includes("noindex"), `${url} is listed`);
+    }
+    return `${tricks.length} trick pages`;
+  });
+
   // Knowing which tricks fit a problem is what the search is for.
   await check("problem search", async () => {
     const search = async (text) =>

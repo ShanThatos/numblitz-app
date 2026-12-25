@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- The picture of link previews, public/preview.png. To make it again:
+     npx playwright screenshot --viewport-size=1200,630 file://$PWD/scripts/preview.html public/preview.png -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Lexend;
+    font-weight: 400;
+    src: url(../assets/fonts/lexend/Lexend_400Regular.ttf);
+  }
+  @font-face {
+    font-family: Lexend;
+    font-weight: 700;
+    src: url(../assets/fonts/lexend/Lexend_700Bold.ttf);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    width: 1200px;
+    height: 630px;
+    padding: 70px 80px;
+    background: #e49d8e;
+    color: #121014;
+    font: 400 36px/1.35 Lexend;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-weight: 700;
+    font-size: 46px;
+  }
+  header img {
+    width: 84px;
+    height: 84px;
+  }
+  h1 {
+    font-size: 82px;
+    line-height: 1.08;
+    letter-spacing: -2px;
+  }
+  div {
+    display: flex;
+    gap: 20px;
+  }
+  span {
+    padding: 18px 30px;
+    border-radius: 24px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 38px;
+    white-space: nowrap;
+  }
+  sup {
+    font-size: 0.6em;
+    line-height: 0;
+  }
+</style>
+<header><img src="../assets/images/icon-rounded.png" alt="" />NumBlitz</header>
+<h1>Mental math tricks<br />for number sense</h1>
+<div>
+  <span>32 × 25</span><span>65<sup>2</sup></span
+  ><span>8425 × 11</span><span>43 × 47</span>
+</div>

@@ -11,6 +11,7 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { loadPageData } from "~/lib/site/pageData";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
@@ -23,6 +24,14 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import type { GenerateMetadataFunction } from "expo-router/server";
+
+/** Runs on the server. `app/+html.tsx` then writes the page with it. */
+export const generateMetadata: GenerateMetadataFunction = async () => {
+  await loadPageData();
+  return null;
+};
 
 const useFamilies = () => {
   const { data: tricks, isError: tricksFailed, refetch } = useTricks();

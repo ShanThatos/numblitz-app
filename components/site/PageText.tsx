@@ -1,0 +1,122 @@
+import { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
+import { fromNotation, toPlainText } from "~/lib/math";
+import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
+
+// Plain HTML with the words of a page, for search engines and link previews that
+// don't run the app. Only `app/+html.tsx` uses it, on the server.
+
+const Lines = ({ lines = [] }: { lines?: string[] }) =>
+  lines.map((line, i) => <p key={i}>{toPlainText(line)}</p>);
+
+const Worked = ({ problem, given, steps, answer }: WorkedProblem) => (
+  <>
+    <p>
+      <strong>{toPlainText(problem)}</strong>
+    </p>
+    {given && <p>{toPlainText(given)}</p>}
+    {steps.length > 0 && (
+      <ol>
+        {steps.map((step, i) => (
+          <li key={i}>
+            {[step.do ?? "", ...step.math].filter(Boolean).map((line, j) => (
+              <div key={j}>{toPlainText(line)}</div>
+            ))}
+          </li>
+        ))}
+      </ol>
+    )}
+    {answer && <p>Answer: {toPlainText(answer)}</p>}
+  </>
+);
+
+const Section = ({ section }: { section: LessonSection }) => (
+  <section>
+    {section.label && <h2>{toPlainText(section.label)}</h2>}
+    <Lines lines={section.formula} />
+    <Lines lines={section.parts?.map(([name, math]) => `${name}: ${math}`)} />
+    <Lines lines={section.letters} />
+    <Lines lines={section.groups?.map(([from, to]) => `${from} → ${to}`)} />
+    {section.caption && <Lines lines={[section.caption]} />}
+    {section.useWhen && (
+      <>
+        <h3>Use it when</h3>
+        <Lines lines={section.useWhen} />
+      </>
+    )}
+    {section.steps.length > 0 && (
+      <>
+        <h3>Steps</h3>
+        <Worked {...section} />
+      </>
+    )}
+    {section.table && (
+      <>
+        <h3>{toPlainText(section.table.title)}</h3>
+        <Lines
+          lines={section.table.rows.map(([when, value]) => `${when}: ${value}`)}
+        />
+      </>
+    )}
+    {section.tip && <Lines lines={[`Tip: ${section.tip}`]} />}
+    {!!section.examples?.length && <h3>More examples</h3>}
+    {section.examples?.map((example, i) => (
+      <div key={i}>
+        <Lines lines={[example.when]} />
+        <Worked {...example} />
+      </div>
+    ))}
+    {section.why && (
+      <>
+        <h3>Why it works</h3>
+        <Lines lines={section.why} />
+      </>
+    )}
+  </section>
+);
+
+export const TrickText = ({ trick }: { trick: Trick }) => (
+  <main>
+    <h1>{trick.title}</h1>
+    <Lines lines={[trick.lesson.idea]} />
+    {trick.lesson.sections.map((section, i) => (
+      <Section key={i} section={section} />
+    ))}
+    <p>
+      <a href="/">All mental math tricks</a>
+    </p>
+  </main>
+);
+
+export const HomeText = ({
+  tricks,
+  families,
+  description,
+}: {
+  tricks: TrickSummary[];
+  families: TrickFamily[];
+  description: string;
+}) => (
+  <main>
+    <h1>NumBlitz: mental math tricks for number sense</h1>
+    <p>{description}</p>
+    {families.map((family) => (
+      <section key={family.name}>
+        <h2>{family.display_name}</h2>
+        <ul>
+          {tricks
+            .filter((trick) => trick.family === family.name)
+            .map((trick) => (
+              <li key={trick.name}>
+                <a href={trickPath(trick)}>{trick.title}</a>:{" "}
+                {toPlainText(fromNotation(trick.example))}
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+    <p>
+      <a href="/search">Find a trick for a problem</a>,{" "}
+      <a href="/support">support</a>, <a href="/privacy">privacy policy</a>
+    </p>
+  </main>
+);

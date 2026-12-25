@@ -26,14 +26,22 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "static",
+      "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       [
         "expo-router",
         {
-          "apiRoutes": true,
+          "pageHeaders": [
+            {
+              "source": "/[...path]",
+              "headers": {
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "CDN-Cache-Control": "max-age=60"
+              }
+            }
+          ],
           "asyncRoutes": {
             "web": false
           }

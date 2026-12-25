@@ -1,5 +1,5 @@
 import { usePracticeQuizScore } from "~/api/scores";
-import { trickPath, useTricks } from "~/api/tricks";
+import { useTricks } from "~/api/tricks";
 import { PracticeQuizScoreResult } from "~/api/types";
 import { useSession } from "~/components/contexts/session";
 import ResultsView from "~/components/screens/results/ResultsView";
@@ -7,6 +7,7 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { trickPath } from "~/lib/trickPage";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { DateTime } from "luxon";
 import { View } from "react-native";

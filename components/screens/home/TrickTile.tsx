@@ -1,9 +1,10 @@
 import { memo } from "react";
-import { trickPath, TrickSummary } from "~/api/tricks";
+import { TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { Text } from "~/components/ui/Text";
 import { fromNotation, mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
+import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
 import { Pressable, View } from "react-native";

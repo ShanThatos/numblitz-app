@@ -1,3 +1,4 @@
+import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "~/lib/clients";
 import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
@@ -55,9 +56,9 @@ export const useTrickFamilies = () =>
   });
 
 /** Null when there is no such trick. */
-export const useTrick = (name: string) =>
-  useQueryFocusRefetch({
-    queryKey: ["trick", name],
+export const trickQuery = (name: string) =>
+  queryOptions({
+    queryKey: ["trick", name] as readonly unknown[],
     queryFn: async () =>
       (
         await supabase
@@ -69,5 +70,5 @@ export const useTrick = (name: string) =>
       ).data as unknown as Trick | null,
   });
 
-export const trickPath = (trick: Pick<Trick, "category_name" | "name">) =>
-  `/practice/${trick.category_name}/${trick.name}` as const;
+export const useTrick = (name: string) =>
+  useQueryFocusRefetch(trickQuery(name));
