@@ -1,86 +1,14 @@
-import { MissedTrick, useMissedTricks, useTestReview } from "~/api/tournaments";
-import { trickPath } from "~/api/tricks";
-import { MathText } from "~/components/math/MathText";
-import { ProblemText } from "~/components/math/ProblemText";
-import { MarkNumber, written } from "~/components/screens/results/Review";
+import { useTestReview } from "~/api/tournaments";
+import { Misses, missesTitle } from "~/components/screens/tournament/Misses";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
-import { useColors } from "~/lib/theme";
-import { Miss, missedTrickNames, missesOf } from "~/lib/tournament";
-import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { ChevronLeft, ChevronRight } from "lucide-react-native";
-import { Pressable, ScrollView, View } from "react-native";
+import { Redirect, useLocalSearchParams } from "expo-router";
+import { ChevronLeft } from "lucide-react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-/** The trick in one line, or what an estimate can be. */
-const helpFor = ({ exact }: Miss, trick?: MissedTrick) => {
-  if (exact !== undefined) {
-    const [low, high] = [Math.ceil(exact * 0.95), Math.floor(exact * 1.05)];
-    return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
-  }
-  const { idea, sections } = trick?.lesson ?? { idea: "", sections: [] };
-  // With more sections, there is no telling which one fits this problem.
-  const formula = sections.length === 1 ? sections[0].formula?.[0] : undefined;
-  return formula ?? idea;
-};
-
-const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
-  const router = useRouter();
-  const colors = useColors();
-  const { number, mark, problem, answer, exact } = miss;
-  const help = helpFor(miss, trick);
-  return (
-    <View className="gap-2.5 rounded-[18px] border border-line bg-card px-4 pb-2 pt-3.5">
-      <View className="flex-row items-center gap-3">
-        <MarkNumber number={number} mark={mark} />
-        <View className="flex-1">
-          <ProblemText size={(width) => (width > 9 ? 17 : 21)} weight={700}>
-            {problem.question}
-          </ProblemText>
-        </View>
-        <View className="max-w-[45%] shrink-0 flex-row items-center gap-1">
-          {exact !== undefined && <Text className="text-soft">about</Text>}
-          <ProblemText size={20} weight={700} align="right">
-            {written(problem, problem.answer)}
-          </ProblemText>
-        </View>
-      </View>
-      {!!help && <MathText size={16}>{help}</MathText>}
-      <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">
-        {mark === "skipped" ? (
-          <Text className="text-[15px] text-soft">Skipped</Text>
-        ) : (
-          <View className="flex-row items-center gap-1.5">
-            <Text className="text-[15px] text-soft">You typed</Text>
-            <ProblemText size={16} color={colors.soft}>
-              {written(problem, answer)}
-            </ProblemText>
-          </View>
-        )}
-        {trick && (
-          <Pressable
-            role="link"
-            className="ml-auto h-11 shrink flex-row items-center gap-0.5 active:opacity-60"
-            onPress={() => {
-              router.push(trickPath(trick));
-            }}
-          >
-            <Text
-              numberOfLines={1}
-              className="shrink text-[15px] font-semibold"
-            >
-              {trick.title}
-            </Text>
-            <ChevronRight size={18} strokeWidth={2.4} color={colors.fg} />
-          </Pressable>
-        )}
-      </View>
-    </View>
-  );
-};
 
 export default function TournamentMissesScreen() {
   useStatusBar("page");
@@ -88,8 +16,6 @@ export default function TournamentMissesScreen() {
   const insets = useSafeAreaInsets();
   const goBack = useGoBack(`/tournament/results?entry=${entry}`);
   const { data: review, isError, refetch } = useTestReview(entry);
-  const misses = review?.out ? missesOf(review) : [];
-  const { data: tricks } = useMissedTricks(missedTrickNames(misses));
 
   if (review?.out === false)
     return <Redirect href={`/tournament/results?entry=${entry}`} />;
@@ -109,18 +35,10 @@ export default function TournamentMissesScreen() {
                 aria-level={1}
                 className="text-[25px] leading-8 tracking-tight font-bold"
               >
-                {misses.length === 1
-                  ? "Your miss"
-                  : `Your ${misses.length.toString()} misses`}
+                {review && missesTitle(review)}
               </Text>
             </View>
-            {misses.map((miss) => (
-              <MissCard
-                key={miss.number}
-                miss={miss}
-                trick={tricks?.find(({ name }) => name === miss.trick)}
-              />
-            ))}
+            {review && <Misses review={review} />}
           </View>
         </ScrollView>
       </View>

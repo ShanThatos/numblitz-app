@@ -122,6 +122,11 @@ export default function PrivacyScreen() {
               "The questions, answers, score, and start and end times.",
               "Why: to grade and rank the test, and show what to practice.",
             ],
+            [
+              "A member takes a practice test",
+              "The questions, answers, score, and start and end times. Only the member’s account can see them.",
+              "Why: to grade the test, and show progress and what to practice.",
+            ],
           ]}
         />
         <Paragraph>
@@ -261,6 +266,10 @@ export default function PrivacyScreen() {
             [
               "Competition tests and results",
               "Kept to show results and solutions, and compare over a school year. Deleted with the account.",
+            ],
+            [
+              "Practice tests",
+              "Kept to show solutions and progress. We keep the latest 10 of each student. A new one replaces the oldest. All are deleted with the account.",
             ],
             [
               "Copies of emails we sent",

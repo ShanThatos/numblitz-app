@@ -7,6 +7,7 @@ import {
 } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { Problem } from "~/components/screens/tournament/Problem";
+import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
@@ -165,19 +166,18 @@ const Test = ({
   );
 
   return (
-    <View className="min-h-[72px] flex-row items-center gap-3 rounded-[18px] border border-line bg-card px-4 py-2.5">
-      <View className="flex-1">
-        <Text className="text-[19px] font-semibold">{title}</Text>
-        <Text className="text-[15px] text-soft">
-          {isStarted
-            ? "The clock is running"
-            : entry?.finished
-              ? `${(entry.score ?? 0).toString()} points`
-              : `${LEVELS[level]} test`}
-        </Text>
-      </View>
+    <TestCard
+      title={title}
+      note={
+        isStarted
+          ? "The clock is running"
+          : entry?.finished
+            ? `${(entry.score ?? 0).toString()} points`
+            : `${LEVELS[level]} test`
+      }
+    >
       {action}
-    </View>
+    </TestCard>
   );
 };
 

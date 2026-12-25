@@ -10,6 +10,7 @@ import { Text } from "~/components/ui/Text";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { BigCount } from "./BigCount";
+import { PracticeTest } from "./PracticeTest";
 import { TestScores } from "./TestScores";
 import { TricksToFix } from "./TricksToFix";
 
@@ -25,6 +26,14 @@ export function ProgressView({
 }) {
   const { data: quizzes } = usePracticeQuizScores();
   const toFix = tricksToFix(progress, tricks);
+  const practiceTests = progress.practice.tests.map((test) => ({
+    ...test,
+    at: test.started_at,
+  }));
+  const competitions = progress.tests.map((test) => ({
+    ...test,
+    at: test.opens_at,
+  }));
   const [firstName] = progress.name.split(" ");
 
   return (
@@ -64,12 +73,24 @@ export function ProgressView({
         ) : (
           <View className="rounded-[18px] bg-pale p-4">
             <Text className="leading-[22px]">
-              Nothing to work on right now. Tricks you miss in a quiz or a
-              competition show up here.
+              Nothing to work on right now. Tricks you miss in a quiz or a test
+              show up here.
             </Text>
           </View>
         )}
-        {progress.tests.length > 0 && <TestScores tests={progress.tests} />}
+        <View className="gap-5">
+          <PracticeTest {...progress.practice} />
+          {practiceTests.length > 0 && (
+            <TestScores title="Practice scores" tests={practiceTests} />
+          )}
+          {competitions.length > 0 && (
+            <TestScores
+              title="Competitions"
+              tests={competitions}
+              note={`best ${Math.max(...competitions.map(({ score }) => score)).toString()}`}
+            />
+          )}
+        </View>
         <View className="gap-2.5">
           <Fold
             title="Quizzes"
