@@ -9,6 +9,30 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      contact: {
+        Row: {
+          address: string;
+          email: string;
+          name: string;
+          only_row: boolean;
+          phone: string;
+        };
+        Insert: {
+          address: string;
+          email: string;
+          name: string;
+          only_row?: boolean;
+          phone: string;
+        };
+        Update: {
+          address?: string;
+          email?: string;
+          name?: string;
+          only_row?: boolean;
+          phone?: string;
+        };
+        Relationships: [];
+      };
       mathgen_categories: {
         Row: {
           display_image: string;

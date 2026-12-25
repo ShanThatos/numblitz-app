@@ -356,6 +356,11 @@ const main = async () => {
     await phone.find("Sign in with Apple");
     await sleep(500);
     phone.shot("signed out profile");
+    await phone.tap("Privacy policy");
+    await phone.find("owner@example.com");
+    phone.shot("privacy policy");
+    await phone.tap("Back");
+    await phone.find("Sign in with Apple");
     await signIn();
     await phone.find("Test Learner");
     await phone.tap("Back");

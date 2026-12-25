@@ -5,9 +5,9 @@ import {
   TournamentRefusal,
   usePermission,
 } from "~/api/tournaments";
-import { PlainPage } from "~/components/screens/tournament/PlainPage";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
+import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { supabase } from "~/lib/clients";
