@@ -1,0 +1,21 @@
+name: Deploy test website
+
+# Started by hand only. Puts the branch's code on https://numblitz--test.expo.app,
+# connected to the test copy of the database. See supabase/test-copy/README.md.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    name: Deploy test website
+    runs_on: linux-medium
+    environment: production
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Connect to the test copy
+        run: cp supabase/test-copy/website.env .env
+      - name: Make the website
+        run: npx expo export -p web
+      - name: Put it on the test address
+        run: npx eas-cli@28.5.0 deploy --alias test --non-interactive
