@@ -156,7 +156,7 @@ export default function TournamentTestScreen() {
       ) : (
         test && (
           <QuizView
-            title="Tournament"
+            title="Competition"
             problems={test.problems}
             typing={test.typing}
             notes={test.notes}

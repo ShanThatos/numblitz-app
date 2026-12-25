@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   forgetStudent,
-  givePermission,
   TournamentRefusal,
   usePermission,
 } from "~/api/tournaments";
@@ -14,7 +13,7 @@ import { publicName } from "~/lib/tournament";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
-/** Where the email to a parent leads. Nobody needs to be signed in here. */
+/** Where the second email to a parent leads. Nobody needs to be signed in here. */
 export default function TournamentPermissionScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const { data: student, error, refetch } = usePermission(token);
@@ -49,7 +48,7 @@ export default function TournamentPermissionScreen() {
     return (
       <PlainPage title="This link no longer works">
         <Text className="text-lg leading-7">
-          Use the newest email from us, or sign up again.
+          What it was for is already deleted.
         </Text>
       </PlainPage>
     );
@@ -63,32 +62,8 @@ export default function TournamentPermissionScreen() {
   }
 
   const [firstName] = student.name.split(" ");
-  const remove = (
-    <Button
-      look="outline"
-      disabled={isSending}
-      onPress={() => {
-        if (!isSure) setIsSure(true);
-        else
-          void send(async () => {
-            await forgetStudent(token);
-            setIsDeleted(true);
-          });
-      }}
-    >
-      {isSure
-        ? "Yes, delete it"
-        : student.agreed
-          ? "Take back and delete"
-          : "No, delete it"}
-    </Button>
-  );
   return (
-    <PlainPage
-      title={
-        student.agreed ? `${firstName} can play` : `Can ${firstName} play?`
-      }
-    >
+    <PlainPage title={`${firstName} can compete`}>
       <Text className="text-lg leading-7">
         We save {firstName}’s name, grade, sign-in email and test results, and
         your email. Others see “{publicName(student.name)}”, the grade and the
@@ -96,7 +71,7 @@ export default function TournamentPermissionScreen() {
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
-          This deletes {firstName}’s name and tournament results for good.
+          This deletes {firstName}’s name and test results for good.
         </Text>
       )}
       {failed && (
@@ -105,20 +80,20 @@ export default function TournamentPermissionScreen() {
         </Text>
       )}
       <View className="gap-3">
-        {!student.agreed && !isSure && (
-          <Button
-            disabled={isSending}
-            onPress={() =>
+        <Button
+          look="outline"
+          disabled={isSending}
+          onPress={() => {
+            if (!isSure) setIsSure(true);
+            else
               void send(async () => {
-                await givePermission(token);
-                await refetch();
-              })
-            }
-          >
-            Yes, I’m the parent or guardian
-          </Button>
-        )}
-        {remove}
+                await forgetStudent(token);
+                setIsDeleted(true);
+              });
+          }}
+        >
+          {isSure ? "Yes, delete it" : "Take back and delete"}
+        </Button>
         {isSure && (
           <Button
             disabled={isSending}

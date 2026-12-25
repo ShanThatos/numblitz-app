@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { DONE_SCORE, useBestScores } from "~/api/scores";
 import { TrickSummary, useTrickFamilies, useTricks } from "~/api/tricks";
-import { useSession } from "~/components/contexts/session";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
 import { Family, FamilyWithTricks } from "~/components/screens/home/Family";
 import { TrickTiles } from "~/components/screens/home/TrickTile";
@@ -12,7 +11,6 @@ import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useColors } from "~/lib/theme";
-import { hasKeptSignUp } from "~/lib/tournament/keptSignUp";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
 import { Search, UserRound } from "lucide-react-native";
@@ -84,22 +82,8 @@ const SearchLink = ({ className }: { className?: string }) => {
   );
 };
 
-/** Google sends people back to this page, also when they were signing up. */
-const useGoOnSigningUp = () => {
-  const router = useRouter();
-  const { session } = useSession();
-  const isSignedIn = !!session;
-  useEffect(() => {
-    if (!isSignedIn) return;
-    void hasKeptSignUp().then((isKept) => {
-      if (isKept) router.replace("/tournament/join");
-    });
-  }, [isSignedIn, router]);
-};
-
 export default function HomeScreen() {
   useStatusBar("page");
-  useGoOnSigningUp();
   const router = useRouter();
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
