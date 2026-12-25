@@ -113,6 +113,7 @@ export default function TournamentResultsScreen() {
   );
   const place = sameGrade.find((x) => x.you)?.place;
   const missed = review?.missed ?? 0;
+  const hasAnswers = !!review?.questions.length;
 
   return (
     <TournamentPage
@@ -173,7 +174,8 @@ export default function TournamentResultsScreen() {
             </View>
           }
           footer={
-            missed > 0 && (
+            missed > 0 &&
+            hasAnswers && (
               <Button
                 look={wide ? "ink" : "strong"}
                 onPress={() => {
@@ -193,8 +195,9 @@ export default function TournamentResultsScreen() {
                 Ranks come out {dayAndHour(review.results_at)}
               </Text>
               <Text className="leading-[22px]">
-                Everyone gets the same kinds of questions, with different
-                numbers.
+                {hasAnswers
+                  ? "Everyone gets the same questions."
+                  : "Everyone gets the same questions, so the answers come out then too."}
               </Text>
             </View>
           ) : ranking && grade !== undefined ? (
