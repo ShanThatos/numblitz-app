@@ -78,7 +78,12 @@ const SignIn = () => (
 
 const Person = () => {
   const { data: profile } = useProfile();
-  const picture = profile?.data.avatar_url;
+  // Older versions of the app saved a picture of the person's initials, made by
+  // a website that was sent their name. The circle below shows the initial.
+  const savedPicture = profile?.data.avatar_url;
+  const picture = savedPicture?.startsWith("https://ui-avatars.com/")
+    ? null
+    : savedPicture;
   // Apple gives no name to someone who connected before, and older versions of
   // the app saved that as a blank one.
   const name = profile?.data.full_name?.trim() ?? "";
