@@ -363,7 +363,16 @@ const main = async () => {
     await phone.tap("Back");
     await phone.find("Sign in with Apple");
     await signIn();
+    await phone.find("About your student");
+    await phone.tap("5");
+    await phone.tap("Student’s name");
+    await phone.type("Test Learner");
+    await sleep(500);
+    phone.shot("first sign-in");
+    await phone.tap("Save");
+    await phone.waitGone("About your student");
     await phone.find("Test Learner");
+    expect(state.profile.grade === 5, "the grade was not saved");
     await phone.tap("Back");
     await phone.waitGone(/^Sign in to keep this score/);
     await sleep(1000);

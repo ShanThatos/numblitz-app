@@ -20,7 +20,7 @@ const USER = {
   email: "tester@example.com",
   created_at: "2026-01-15T12:00:00Z",
   app_metadata: { provider: "google", providers: ["google"] },
-  user_metadata: { full_name: "Test Learner" },
+  user_metadata: {},
 };
 
 const base64 = (value) =>
@@ -53,8 +53,9 @@ const state = {
 const reset = () => {
   state.profile = {
     id: USER.id,
-    full_name: USER.user_metadata.full_name,
+    full_name: null,
     avatar_url: null,
+    grade: null,
   };
   state.scores = [];
 };
@@ -192,6 +193,16 @@ const handle = async (request, body) => {
   // Nobody here is a member, so the profile page shows the scores.
   if (pathname === "/functions/v1/contest/progress" && signedIn)
     return { json: { member: false } };
+
+  if (
+    pathname === "/functions/v1/contest/student" &&
+    method === "POST" &&
+    signedIn
+  ) {
+    const { name, grade } = JSON.parse(body);
+    Object.assign(state.profile, { full_name: name, grade });
+    return { json: { name, grade } };
+  }
 
   const table = pathname.replace("/rest/v1/", "");
   const rows = signedIn ? accountRows(table, searchParams) : null;

@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { getPrint, PrintSummary, useMakePrint, usePrints } from "~/api/prints";
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
-import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
+import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
@@ -117,7 +117,7 @@ export default function TeachersScreen() {
           <Text className="text-lg leading-7">
             Sign in first, so that you can find your tests again.
           </Text>
-          <GoogleSignInButton />
+          <SignInChoices to="/teachers" />
           <PrivacyLink />
         </>
       )}

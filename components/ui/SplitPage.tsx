@@ -13,6 +13,12 @@ interface SplitPageProps {
   onRefresh?: () => void;
 }
 
+/** On iOS a button works at the first tap while the keyboard is open, and can be scrolled to. */
+const FORMS = {
+  keyboardShouldPersistTaps: "handled",
+  automaticallyAdjustKeyboardInsets: true,
+} as const;
+
 export function SplitPage({
   panel,
   children,
@@ -45,6 +51,7 @@ export function SplitPage({
         </View>
         <ScrollView
           className="flex-1"
+          {...FORMS}
           contentContainerClassName="mx-auto w-full max-w-[760px] px-10 pb-12 pt-9"
         >
           {children}
@@ -57,7 +64,7 @@ export function SplitPage({
     <View className="flex-1 bg-page">
       {/* Keeps the page from sliding under the phone's clock. */}
       <View className="bg-coral" style={{ height: insets.top }} />
-      <ScrollView className="flex-1" refreshControl={refreshControl}>
+      <ScrollView className="flex-1" refreshControl={refreshControl} {...FORMS}>
         <View className="bg-coral">
           {/* Pulling the page down shows more coral, not a gap. */}
           <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />

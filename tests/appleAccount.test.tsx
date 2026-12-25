@@ -1,21 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { useUser } from "~/components/contexts/session";
 import { DeleteAccount } from "~/components/screens/profile/DeleteAccount";
-import { saveAppleName } from "~/lib/apple";
 import * as AppleAuthentication from "expo-apple-authentication";
 
 const mockCalls: string[] = [];
-const mockUpdate = jest.fn((_row: object) => ({
-  eq: () => Promise.resolve({ error: null }),
-}));
-const mockInvalidate = jest.fn();
 const mockInvoke = jest.fn();
 jest.mock("~/lib/clients", () => ({
-  queryClient: {
-    invalidateQueries: (query: object) => mockInvalidate(query) as unknown,
-  },
   supabase: {
-    from: () => ({ update: (row: object) => mockUpdate(row) }),
     rpc: (name: string) => {
       mockCalls.push(name);
       return Promise.resolve({ error: null });
@@ -28,7 +19,6 @@ jest.mock("~/lib/clients", () => ({
     },
     auth: {
       signOut: () => Promise.resolve({ error: null }),
-      updateUser: () => Promise.resolve({ error: null }),
     },
   },
 }));
@@ -110,24 +100,4 @@ test("deletes nothing when Apple's question is canceled, until asked again", asy
   await pressDelete();
   expect(mockSignIn).toHaveBeenCalledTimes(1);
   expect(mockCalls).toEqual(["delete_user"]);
-});
-
-const person = (name?: string) =>
-  ({ id: "user-1", user_metadata: { full_name: name } }) as never;
-const appleName = (givenName: string | null, familyName: string | null) =>
-  ({ givenName, familyName }) as never;
-
-test("saves a new person's name and shows it straight away", async () => {
-  await saveAppleName(person(), appleName("Made", "Up"));
-  expect(mockUpdate).toHaveBeenCalledWith({ full_name: "Made Up" });
-  expect(mockInvalidate).toHaveBeenCalledWith({
-    queryKey: ["profile", "user-1"],
-  });
-});
-
-test("saves no blank name, and never replaces one", async () => {
-  await saveAppleName(person(), appleName(null, null));
-  await saveAppleName(person(), null);
-  await saveAppleName(person("Made Up"), appleName("Other", "Name"));
-  expect(mockUpdate).not.toHaveBeenCalled();
 });
