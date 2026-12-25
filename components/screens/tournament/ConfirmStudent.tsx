@@ -36,7 +36,8 @@ export function ConfirmStudent({
         <Text className="text-lg text-soft">Grade {student.grade}</Text>
       </View>
       <Text className="text-lg leading-7">
-        The {minutes} minutes begin as soon as you start.
+        The {minutes} minutes begin as soon as you start. You can skip questions
+        and come back to them. An answer you have entered can’t be changed.
       </Text>
       <View className="gap-3">
         <Button onPress={onConfirm}>Yes, start the test</Button>

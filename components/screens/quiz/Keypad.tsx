@@ -137,6 +137,8 @@ interface KeypadProps {
   keyHeight: number;
   /** Four keys in a row, for a phone on its side. */
   flat?: boolean;
+  /** What the big key says. */
+  enterLabel?: string;
   onInput: (event: InputEvent) => void;
   onEnter: () => void;
 }
@@ -147,6 +149,7 @@ export function Keypad({
   twoParts,
   keyHeight,
   flat,
+  enterLabel = "Enter",
   onInput,
   onEnter,
 }: KeypadProps) {
@@ -185,13 +188,13 @@ export function Keypad({
   const enter = (
     <Key
       key="enter"
-      label="Enter"
+      label={enterLabel}
       height={keyHeight}
       className="bg-ink"
       onPress={onEnter}
     >
       <Text className="text-xl text-[#fff] font-semibold web:select-none">
-        Enter
+        {enterLabel}
       </Text>
     </Key>
   );

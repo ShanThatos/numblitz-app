@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { Typing } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
@@ -10,7 +10,6 @@ import useKeyPresses from "~/hooks/use-key-presses";
 import useQuizSpace from "~/hooks/use-quiz-space";
 import useStatusBar from "~/hooks/use-status-bar";
 import { isCorrectAnswer } from "~/lib/answers";
-import { boxCount, hasPoint } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
@@ -18,44 +17,14 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerBoxes } from "./AnswerBoxes";
 import { Choices, LETTERS } from "./Choices";
+import { Hint, KeyHints, typingHints } from "./KeyHints";
 import { Keypad } from "./Keypad";
+import { TimeLeft } from "./TimeLeft";
 
 const INK = "#121014";
 
 const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
-
-const TimeLeft = ({
-  endsAt,
-  onTimeUp,
-}: {
-  endsAt: number;
-  onTimeUp: () => void;
-}) => {
-  const [now, setNow] = useState(Date.now);
-  const latestOnTimeUp = useRef(onTimeUp);
-  useEffect(() => {
-    latestOnTimeUp.current = onTimeUp;
-  });
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() < endsAt) return;
-      clearInterval(interval);
-      latestOnTimeUp.current();
-    }, 250);
-    return () => {
-      clearInterval(interval);
-    };
-  }, [endsAt]);
-
-  const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
-  return (
-    <Text role="timer" className="text-[19px] text-ink font-bold">
-      {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, "0")}
-    </Text>
-  );
-};
 
 const TRACK = "rgba(18,16,20,0.18)";
 /** With more problems, a piece for each would be too thin to see. */
@@ -86,35 +55,19 @@ const Progress = ({ index, count }: { index: number; count: number }) =>
   );
 
 /** What a laptop's keys do, in place of keys on the screen. */
-const KeyHints = ({ format }: { format: MathProblem["format"] }) => {
-  const hints =
-    format === "multiplechoice"
-      ? [
-          ["A, B, …", "choose"],
-          ["Enter", "next question"],
-        ]
-      : [
-          ...(boxCount(format) > 1 ? [["Tab", "next box"]] : []),
-          ["−", "sign"],
-          ...(hasPoint(format) ? [[".", "point"]] : []),
-          ["← →", "move"],
-          ["Home / End", "front, end"],
-          ["C", "clear"],
-          ["Enter", "next question"],
-        ];
-  return (
-    <View className="flex-row flex-wrap items-center justify-center gap-x-7 gap-y-3 px-8 pb-8">
-      {hints.map(([key, action]) => (
-        <View key={key} className="flex-row items-center gap-2">
-          <View className="rounded-lg bg-[#fff] px-2.5 py-1">
-            <Text className="text-[15px] text-ink font-semibold">{key}</Text>
-          </View>
-          <Text className="text-ink">{action}</Text>
-        </View>
-      ))}
-    </View>
-  );
-};
+const hintsFor = (format: MathProblem["format"]): Hint[] =>
+  format === "multiplechoice"
+    ? [
+        ["A, B, …", "choose"],
+        ["Enter", "next question"],
+      ]
+    : [
+        ...typingHints(format),
+        ["← →", "move"],
+        ["Home / End", "front, end"],
+        ["C", "clear"],
+        ["Enter", "next question"],
+      ];
 
 /** In practice: right or wrong, and what the answer is. */
 const Checked = ({
@@ -170,12 +123,6 @@ interface QuizViewProps {
   typing: Record<string, Typing | undefined>;
   /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
-  /** Under the answer to some problems, by the name of the kind of problem. */
-  notes?: Record<string, string | undefined>;
-  /** Given before, to go on after the last of them. */
-  firstAnswers?: string[];
-  /** After each new answer, with all of them so far. */
-  onAnswer?: (answers: string[]) => void;
   onFinish: (result: QuizResult) => void;
   onLeave: () => void;
 }
@@ -185,9 +132,6 @@ export default function QuizView({
   problems,
   typing,
   endsAt,
-  notes,
-  firstAnswers,
-  onAnswer,
   onFinish,
   onLeave,
 }: QuizViewProps) {
@@ -206,7 +150,6 @@ export default function QuizView({
         checksEach: endsAt === undefined,
       },
       Date.now(),
-      firstAnswers,
     ),
   );
   const { index, answers, times, finished, checking } = state;
@@ -220,17 +163,6 @@ export default function QuizView({
   useEffect(() => {
     if (finished) finish("end");
   });
-
-  const latestOnAnswer = useRef(onAnswer);
-  useEffect(() => {
-    latestOnAnswer.current = onAnswer;
-  });
-  const reportedAnswers = useRef(answers);
-  useEffect(() => {
-    if (reportedAnswers.current === answers) return;
-    reportedAnswers.current = answers;
-    latestOnAnswer.current?.(answers);
-  }, [answers]);
 
   const enter = () => {
     dispatch({ type: "enter", now: Date.now() });
@@ -289,7 +221,6 @@ export default function QuizView({
     )
   );
 
-  const note = notes?.[problem.name];
   const question = (
     <ScrollView
       className="flex-1"
@@ -312,11 +243,6 @@ export default function QuizView({
         </ProblemText>
       </Appear>
       {answer}
-      {!!note && (
-        <Text className="text-center text-[17px] text-ink font-medium">
-          {note}
-        </Text>
-      )}
     </ScrollView>
   );
 
@@ -375,8 +301,6 @@ export default function QuizView({
         </View>
         <Text className="text-[17px] text-ink font-semibold">
           {hasKeyboard && `${title}, `}
-          {/* Contests put a star at the number of an estimate. */}
-          {note ? "*" : ""}
           {index + 1} of {problems.length}
         </Text>
         <View className="w-24 items-end pr-2.5">
@@ -405,7 +329,11 @@ export default function QuizView({
           {controls}
         </View>
       </View>
-      {hasKeyboard && <KeyHints format={problem.format} />}
+      {hasKeyboard && (
+        <View className="px-8 pb-8">
+          <KeyHints hints={hintsFor(problem.format)} />
+        </View>
+      )}
     </View>
   );
 }

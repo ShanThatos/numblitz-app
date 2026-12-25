@@ -43,17 +43,22 @@ const wait = (ms: number) =>
     await jest.advanceTimersByTimeAsync(ms);
   });
 
-const open = async () => {
-  const questions = [1, 2, 3].map(() => ({
-    ...makeProblem(),
-    choices: null,
-    estimate: false,
-  }));
+const POINTS = { right: 5, wrong: -4, skipped: -4 };
+
+const open = async (
+  overrides: Partial<Parameters<typeof makeProblem>[0]> = {},
+  answers: string[] = [],
+) => {
+  const questions = [1, 2, 3].map(() => {
+    const { choices = null, ...problem } = makeProblem(overrides);
+    return { ...problem, choices, estimate: false };
+  });
   const start = () =>
     Promise.resolve({
       entry: "e1",
       milliseconds_left: 60_000,
-      answers: [],
+      answers,
+      points: POINTS,
       questions,
     });
   await render(
@@ -63,21 +68,28 @@ const open = async () => {
   );
   await wait(0);
 };
-const answer = async () => {
-  await fireEvent(screen.getByRole("button", { name: "5" }), "pressIn");
-  await fireEvent(screen.getByRole("button", { name: "Enter" }), "pressIn");
+const type = (key: string) =>
+  fireEvent(screen.getByRole("button", { name: key }), "pressIn");
+const answer = async (key = "5") => {
+  await type(key);
+  await type("Enter");
+  await wait(0);
+};
+const press = async (name: string | RegExp) => {
+  await fireEvent.press(screen.getByRole("button", { name }));
   await wait(0);
 };
 
 test("sends the last answers by itself once the connection is back", async () => {
   await open();
+  save.mockRejectedValueOnce(new Error("offline"));
   await answer();
   finish.mockRejectedValueOnce(new Error("offline"));
   await wait(61_000);
   screen.getByText(/were not sent yet/);
   expect(mockRouter.replace).not.toHaveBeenCalled();
   await wait(2500);
-  expect(finish).toHaveBeenLastCalledWith("e1", ["$5$"]);
+  expect(finish).toHaveBeenLastCalledWith("e1", { 0: "$5$" });
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });
 
@@ -88,13 +100,50 @@ test("leads to the results when the test ended on another device", async () => {
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });
 
-test("goes on when an answer can't be saved", async () => {
+test("sends each answer once, and again only when it wasn't saved", async () => {
   await open();
+  await answer("5");
   save.mockRejectedValueOnce(new Error("offline"));
-  await answer();
-  save.mockRejectedValueOnce(new TournamentRefusal("Sign in first", 401));
-  await answer();
-  screen.getByText("3 of 3");
+  await answer("6");
+  await answer("7");
   expect(finish).not.toHaveBeenCalled();
-  expect(save).toHaveBeenLastCalledWith("e1", ["$5$", "$5$"]);
+  expect(save.mock.calls).toEqual([
+    ["e1", { 0: "$5$" }],
+    ["e1", { 1: "$6$" }],
+    ["e1", { 1: "$6$", 2: "$7$" }],
+  ]);
+});
+
+test("shows all questions, and ends only after asking", async () => {
+  await open({}, ["", "$8$"]);
+  expect(screen.getAllByText(/^\s*\*?\d\.$/)).toHaveLength(3);
+  // The one with an answer has no box any more.
+  expect(screen.getAllByTestId("answer-box")).toHaveLength(2);
+  await press("Finish");
+  screen.getByText("2 questions have no answer. Finish now?");
+  await press("Go on");
+  expect(finish).not.toHaveBeenCalled();
+  // Answers the last one, and then the first, which was skipped.
+  await answer();
+  await answer();
+  screen.getByText("Every question has an answer.");
+  expect(finish).not.toHaveBeenCalled();
+  await press("Finish test");
+  expect(finish).toHaveBeenCalledTimes(1);
+});
+
+test("saves a changed choice", async () => {
+  await open({ format: "multiplechoice", choices: ["red", "blue"] });
+  const choice = (name: string) => screen.getAllByRole("radio", { name })[1];
+  await fireEvent.press(choice("A: red"));
+  await wait(0);
+  await fireEvent.press(choice("B: blue"));
+  await wait(0);
+  await fireEvent.press(choice("B: blue"));
+  await wait(0);
+  expect(save.mock.calls.map(([, changes]) => changes)).toEqual([
+    { 1: "A" },
+    { 1: "B" },
+    { 1: "" },
+  ]);
 });
