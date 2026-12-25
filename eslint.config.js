@@ -9,10 +9,12 @@ const { defineConfig, globalIgnores } = require("eslint/config");
 module.exports = defineConfig([
   globalIgnores([
     ".expo/",
+    "build/",
     "dist/",
     "public/",
     "expo-env.d.ts",
     "eslint.config.js",
+    "fingerprint.config.js",
     "babel.config.js",
     "metro.config.js",
     "tailwind.config.js",
