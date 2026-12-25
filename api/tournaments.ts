@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
@@ -149,6 +149,33 @@ export const usePermission = (token: string) =>
     queryFn: () => ask<TournamentStudent>(`/permission?token=${token}`),
     retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
+
+const setMail = (token: string, stop: boolean) =>
+  ask<{ stopped: boolean }>(
+    `/${stop ? "mail-stop" : "mail-allow"}?token=${token}`,
+    {},
+  );
+
+/** Stops the emails about competitions at once, and can allow them again. */
+export const useMail = (token: string) => {
+  const client = useQueryClient();
+  const queryKey = ["mail-stop", token];
+  const stopped = useQuery({
+    queryKey,
+    queryFn: () => setMail(token, true),
+    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
+    // Asking again would stop emails that were just allowed.
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
+  const change = useMutation({
+    mutationFn: (stop: boolean) => setMail(token, stop),
+    onSuccess: (result) => {
+      client.setQueryData(queryKey, result);
+    },
+  });
+  return { stopped, change };
+};
 
 export const startTest = (contest: string) =>
   ask<RunningTest>("/start", { contest });

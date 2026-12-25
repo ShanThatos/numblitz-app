@@ -114,7 +114,7 @@ export default function PrivacyScreen() {
             ],
             [
               "A parent signs up a child for competitions",
-              "The child’s name and grade, the parent’s email, when the parent said yes, and any access code used.",
+              "The child’s name and grade, the parent’s email, when the parent said yes, any access code used, which emails about competitions we sent, and whether the parent stopped them.",
               "Why: to run the competition and reach the parent.",
             ],
             [
@@ -200,6 +200,11 @@ export default function PrivacyScreen() {
           second email a day later has a link to take the permission back.
         </Paragraph>
         <Paragraph>
+          We may also email the parent before a competition and when its results
+          are out. These emails have the child’s first name, but no score. Each
+          has a link that stops them, and the child can still compete.
+        </Paragraph>
+        <Paragraph>
           Without the code, the child is not signed up, and we delete the name
           and email from our database within 2 days. We don’t ask students for
           more than they need to take part.
@@ -219,6 +224,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Stop it",
+              "To stop only our emails about competitions, use the link in any of them.",
               "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores. Tricks and quizzes still work without an account.",
             ],
           ]}
@@ -260,7 +266,7 @@ export default function PrivacyScreen() {
               "Kept to show progress and what to practice. Deleted with the account.",
             ],
             [
-              "Child’s name, grade, parent’s email and permission",
+              "Child’s name, grade, parent’s email and permission, and which emails we sent",
               "Kept to run competitions and show that a parent agreed. Deleted with the account.",
             ],
             [
