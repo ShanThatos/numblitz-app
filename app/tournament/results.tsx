@@ -29,22 +29,12 @@ const INK = "#121014";
 /** After these, only the student's own place is shown. */
 const SHOWN = 25;
 
-const Places = ({
-  ranking,
-  student,
-  grade,
-}: {
-  ranking: Ranking;
-  student: string;
-  grade: number;
-}) => {
+const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
   const [byGrade, setByGrade] = useState(true);
   const entries = withPlaces(
     ranking.entries.filter((entry) => !byGrade || entry.grade === grade),
   );
-  const shown = entries.filter(
-    (entry, i) => i < SHOWN || entry.student === student,
-  );
+  const shown = entries.filter((entry, i) => i < SHOWN || entry.you);
   return (
     <View className="gap-3">
       <View role="tablist" className="flex-row gap-2">
@@ -76,22 +66,21 @@ const Places = ({
       </View>
       <View className="overflow-hidden rounded-[18px] border border-line bg-card py-1.5">
         {shown.map((entry, i) => {
-          const isYou = entry.student === student;
-          const weight = isYou ? "font-bold" : "font-normal";
+          const weight = entry.you ? "font-bold" : "font-normal";
           return (
             <View
               key={i}
               className={cn(
                 "min-h-[50px] flex-row items-center gap-3 px-4",
-                isYou && "bg-pale",
+                entry.you && "bg-pale",
               )}
             >
               <Text className="min-w-[28px] text-[17px] font-bold">
                 {entry.place}
               </Text>
               <Text className={cn("flex-1 text-[17px]", weight)}>
-                {entry.nickname}
-                {isYou && " (you)"}
+                {entry.name}
+                {entry.you && " (you)"}
               </Text>
               <Text className="text-[17px] font-bold">{entry.score}</Text>
             </View>
@@ -117,12 +106,12 @@ export default function TournamentResultsScreen() {
   } = useRanking(review?.contest, isOut);
 
   const contest = tournaments?.contests.find((x) => x.id === review?.contest);
-  const you = ranking?.entries.find((x) => x.student === review?.student);
+  const you = ranking?.entries.find((x) => x.you);
   const grade = you?.grade;
   const sameGrade = withPlaces(
     ranking?.entries.filter((x) => x.grade === grade) ?? [],
   );
-  const place = sameGrade.find((x) => x.student === review?.student)?.place;
+  const place = sameGrade.find((x) => x.you)?.place;
   const missed = review?.missed ?? 0;
 
   return (
@@ -209,7 +198,7 @@ export default function TournamentResultsScreen() {
               </Text>
             </View>
           ) : ranking && grade !== undefined ? (
-            <Places ranking={ranking} student={review.student} grade={grade} />
+            <Places ranking={ranking} grade={grade} />
           ) : (
             <Loading
               failed={rankingFailed}

@@ -6,14 +6,14 @@ import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
+/** Each account has one student. */
 export interface TournamentStudent {
-  id: string;
-  nickname: string;
+  name: string;
   grade: number;
-  /** The student's test, once started. */
-  entry: string | null;
-  finished: boolean;
-  score: number | null;
+  /** The parent's. */
+  email: string;
+  /** Whether the parent said yes. */
+  agreed: boolean;
 }
 
 export interface Tournament {
@@ -26,8 +26,10 @@ export interface Tournament {
   closes_at: string;
   results_at: string;
   members_only: boolean;
-  /** This account's own, in the right grades. */
-  students: TournamentStudent[];
+  /** Whether it is for the student's grade. */
+  suits: boolean;
+  /** The student's test, once started. */
+  entry: { id: string; finished: boolean; score: number | null } | null;
 }
 
 /** Multiple choice problems have choices, and the others have null. */
@@ -46,7 +48,6 @@ export type TestMark = "right" | "wrong" | "skipped" | "not reached";
 
 export interface TestReview {
   contest: string;
-  student: string;
   title: string;
   results_at: string;
   score: number;
@@ -66,12 +67,12 @@ export interface Ranking {
   level: Tournament["level"];
   /** Best first. */
   entries: {
-    nickname: string;
+    /** Only the first name and an initial. */
+    name: string;
     grade: number;
     score: number;
     missed: number;
-    /** Only for this account's own students. */
-    student: string | null;
+    you: boolean;
   }[];
 }
 
@@ -98,8 +99,30 @@ const ask = async <T>(path: string, body?: unknown): Promise<T> => {
   return answer;
 };
 
-export const startTest = (contest: string, student: string) =>
-  ask<RunningTest>("/start", { contest, student });
+export type SignUp = Pick<TournamentStudent, "name" | "grade" | "email">;
+
+/** The parent then gets an email that asks for permission. */
+export const signUpStudent = (student: SignUp) => ask("/student", student);
+
+export const askParentAgain = () => ask("/ask", {});
+
+/** These two are for the parent, whose email has the token. */
+export const givePermission = (token: string) => ask("/permission", { token });
+
+export const forgetStudent = (token: string) => ask("/forget", { token });
+
+export const usePermission = (token: string) =>
+  useQuery({
+    queryKey: ["permission", token],
+    queryFn: () =>
+      ask<Pick<TournamentStudent, "name" | "grade" | "agreed">>(
+        `/permission?token=${token}`,
+      ),
+    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
+  });
+
+export const startTest = (contest: string) =>
+  ask<RunningTest>("/start", { contest });
 
 export const saveTest = (entry: string, answers: string[]) =>
   ask("/save", { entry, answers });
@@ -107,11 +130,22 @@ export const saveTest = (entry: string, answers: string[]) =>
 export const finishTest = (entry: string, answers: string[]) =>
   ask("/finish", { entry, answers });
 
+interface TournamentList {
+  member: boolean;
+  /** Whether students can sign up. */
+  open: boolean;
+  student: TournamentStudent | null;
+  contests: Tournament[];
+}
+
 export const useTournaments = () => {
   const user = useUser();
   return useQueryFocusRefetch({
     queryKey: ["tournaments", user?.id],
-    queryFn: () => ask<{ member: boolean; contests: Tournament[] }>(""),
+    queryFn: () => ask<TournamentList>(""),
+    // The parent may say yes on another device.
+    refetchInterval: ({ state }) =>
+      state.data?.student?.agreed === false ? 10_000 : false,
   });
 };
 
