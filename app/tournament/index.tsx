@@ -1,14 +1,22 @@
-import { Tournament, useTournaments } from "~/api/tournaments";
+import { useState } from "react";
+import {
+  messageFor,
+  redeemAccessCode,
+  Tournament,
+  useTournaments,
+} from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
+import { TextField } from "~/components/ui/TextField";
 import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { dates, dayAndHour, LEVELS } from "~/lib/tournament";
+import { dates, day, dayAndHour, LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
@@ -42,6 +50,59 @@ const Step = ({
   </View>
 );
 
+/** For families who got a code from us, and so don't pay. */
+const AccessCode = ({ onRedeemed }: { onRedeemed: () => Promise<unknown> }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [code, setCode] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [problem, setProblem] = useState("");
+  const send = async () => {
+    setIsSending(true);
+    setProblem("");
+    try {
+      await redeemAccessCode(code);
+      await onRedeemed();
+    } catch (error) {
+      setProblem(messageFor(error));
+    }
+    setIsSending(false);
+  };
+
+  if (!isOpen) {
+    return (
+      <Button
+        look="outline"
+        onPress={() => {
+          setIsOpen(true);
+        }}
+      >
+        I have an access code
+      </Button>
+    );
+  }
+  return (
+    <View className="gap-3">
+      <TextField
+        label="Access code"
+        autoFocus
+        onChangeText={(text) => {
+          setCode(text);
+          setProblem("");
+        }}
+        onSubmitEditing={() => void send()}
+        maxLength={12}
+        autoCapitalize="characters"
+        autoCorrect={false}
+        autoComplete="off"
+      />
+      <Problem>{problem}</Problem>
+      <Button loading={isSending} onPress={() => void send()}>
+        Use this code
+      </Button>
+    </View>
+  );
+};
+
 const Membership = () => (
   <View className="gap-3">
     <Heading>For parents</Heading>
@@ -63,9 +124,11 @@ const Membership = () => (
 const Test = ({
   tournament,
   title,
+  member,
 }: {
   tournament: Tournament;
   title: string;
+  member: boolean;
 }) => {
   const router = useRouter();
   const now = useNow();
@@ -84,6 +147,8 @@ const Test = ({
     >
       See results
     </Button>
+  ) : tournament.members_only && !member && !isStarted ? (
+    <Text className="text-[15px] text-soft">For members</Text>
   ) : isOpen || isStarted ? (
     <Button
       small
@@ -236,6 +301,7 @@ export default function TournamentScreen() {
             <Test
               tournament={own}
               title={`Hi, ${student.name.split(" ")[0]}!`}
+              member={data.member}
             />
           ) : (
             <Text className="text-lg">
@@ -259,7 +325,19 @@ export default function TournamentScreen() {
             text="Every miss shows the trick that solves it"
           />
         </View>
-        {shown.members_only && !data.member && <Membership />}
+        {data.free_until ? (
+          <Text className="text-soft">
+            Your free membership lasts until {day(data.free_until)}.
+          </Text>
+        ) : (
+          shown.members_only &&
+          !data.member && (
+            <View className="gap-3">
+              <Membership />
+              {student && <AccessCode onRedeemed={refetch} />}
+            </View>
+          )
+        )}
         {past.length > 0 && (
           <View className="gap-3">
             <Heading>Before</Heading>
@@ -268,6 +346,7 @@ export default function TournamentScreen() {
                 key={tournament.id}
                 tournament={tournament}
                 title={dates(tournament.opens_at, tournament.closes_at)}
+                member={data.member}
               />
             ))}
           </View>
