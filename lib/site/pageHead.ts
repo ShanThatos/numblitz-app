@@ -45,6 +45,13 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
     isListed: false,
   },
+  // For teachers, once the owner opens it.
+  "/teachers": {
+    title: "Printable Number Sense Tests | NumBlitz",
+    description:
+      "Number sense tests to print, with answer keys, for teachers and math club sponsors.",
+    isListed: false,
+  },
 };
 
 /** The addresses that search engines may list, apart from the tricks. */

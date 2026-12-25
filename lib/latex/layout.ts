@@ -47,7 +47,7 @@ interface Style {
 
 /** Halfway up a plus sign. */
 const AXIS = 0.292;
-const SLANT = 0.18;
+export const SLANT = 0.18;
 /** How thick lines are. */
 const RULES: Record<MathWeight, number> = {
   400: 0.08,
