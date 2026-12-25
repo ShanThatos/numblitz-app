@@ -4,6 +4,7 @@ import { Membership, openStripe, useMembership } from "~/api/membership";
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
+import { SignUpStudent } from "~/components/screens/membership/SignUpStudent";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
@@ -225,11 +226,17 @@ const Content = ({
   const isShop = Platform.OS === "web" && membership.is_on;
 
   if (payment && Platform.OS === "web")
-    return <Payment payment={payment} freeUntil={freeUntil} />;
+    return (
+      <>
+        <SignUpStudent />
+        <Payment payment={payment} freeUntil={freeUntil} />
+      </>
+    );
   if (freeUntil) {
     return (
       <>
         <Free until={freeUntil} />
+        <SignUpStudent />
         <Included hasPrints={hasPrints} />
       </>
     );

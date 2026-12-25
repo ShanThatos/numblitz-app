@@ -28,8 +28,14 @@ jest.mock("~/api/membership", () => ({
   openStripe: (...order: unknown[]) => mockOpenStripe(...(order as [])),
   useMembership: () => ({ data: mockMembership, refetch: jest.fn() }),
 }));
+let mockStudent: { name: string; grade: number } | null = null;
+jest.mock("~/api/tournaments", () => ({
+  useTournaments: () => ({ data: { open: true, student: mockStudent } }),
+}));
+const mockPush = jest.fn();
 jest.mock("expo-router", () => ({
   Link: ({ children }: { children: unknown }) => children,
+  useRouter: () => ({ push: mockPush }),
   useLocalSearchParams: () => ({}),
 }));
 jest.mock("~/hooks/use-go-back", () => () => jest.fn());
@@ -60,9 +66,14 @@ test.each<[string, Partial<Membership>]>([
   expect(membershipNote({ ...NOBODY, ...membership })).toBe(note);
 });
 
+// Without its timers for forgetting, which would keep the tests waiting.
+const client = new QueryClient({
+  defaultOptions: { mutations: { gcTime: Infinity } },
+});
+
 const open = () =>
   render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={client}>
       <MembershipScreen />
     </QueryClientProvider>,
   );
@@ -95,4 +106,19 @@ test("nobody gets to the payment without agreeing first", async () => {
     plan: "month",
     terms: TERMS_VERSION,
   });
+});
+
+test("a member without a student is asked to sign one up", async () => {
+  jest.replaceProperty(Platform, "OS", "web");
+  mockMembership = { ...NOBODY, payment: PAYMENT };
+  mockStudent = null;
+  const name = "Sign up the student";
+  const { unmount } = await open();
+  await fireEvent.press(screen.getByRole("button", { name }));
+  expect(mockPush).toHaveBeenCalledWith("/tournament/join");
+  await unmount();
+
+  mockStudent = { name: "Maya", grade: 5 };
+  await open();
+  expect(screen.queryByRole("button", { name })).toBeNull();
 });
