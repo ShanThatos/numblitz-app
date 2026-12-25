@@ -3,6 +3,7 @@ import { DONE_SCORE, usePracticeQuizScores } from "~/api/scores";
 import { useTricks } from "~/api/tricks";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
+import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -19,7 +20,12 @@ export function ScoreList() {
   const { data: tricks } = useTricks();
   const [shown, setShown] = useState(PAGE);
 
-  if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
+  if (!data)
+    return (
+      <Loading failed={isError} onRetry={() => void refetch()}>
+        <CardsPlaceholder count={5} />
+      </Loading>
+    );
   const scores = data.data;
   if (!scores.length) {
     return (

@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { DONE_SCORE } from "~/api/scores";
 import { MathProblem } from "~/api/types";
 import { IconButton } from "~/components/ui/IconButton";
+import { Appear, Grow } from "~/components/ui/motion";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import { gradeQuiz } from "~/lib/quiz/grade";
@@ -23,9 +24,10 @@ const ScoreBar = ({ score }: { score: number }) => (
     aria-label={`${score.toFixed(0)} percent, ${DONE_SCORE.toString()} needed`}
     className="h-[18px] rounded-[9px] bg-[rgba(255,255,255,0.55)]"
   >
-    <View
-      className="h-full rounded-[9px] bg-ink"
-      style={{ width: `${score.toString()}%` as `${number}%` }}
+    <Grow
+      side="width"
+      size={`${score.toString()}%` as `${number}%`}
+      style={{ height: "100%", borderRadius: 9, backgroundColor: INK }}
     />
     <View
       className="absolute -bottom-[5px] -top-[5px] w-1 rounded-sm"
@@ -90,23 +92,25 @@ export default function ResultsView({
               {title}
             </Text>
           </View>
-          <View className="flex-row flex-wrap items-end gap-x-3.5 gap-y-1">
-            <Text
-              role="heading"
-              aria-level={1}
-              className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
-            >
-              {score.toFixed(0)}%
-            </Text>
-            <View className="pb-2">
-              <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                {right} right
+          <Appear from="small">
+            <View className="flex-row flex-wrap items-end gap-x-3.5 gap-y-1">
+              <Text
+                role="heading"
+                aria-level={1}
+                className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
+              >
+                {score.toFixed(0)}%
               </Text>
-              <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                {missed.join(", ") || "Every one!"}
-              </Text>
+              <View className="pb-2">
+                <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                  {right} right
+                </Text>
+                <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                  {missed.join(", ") || "Every one!"}
+                </Text>
+              </View>
             </View>
-          </View>
+          </Appear>
           <View className="py-1">
             <ScoreBar score={score} />
           </View>

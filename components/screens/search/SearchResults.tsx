@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { ProblemSearch } from "~/api/mathgen/search";
-import { TrickSummary } from "~/api/tricks";
+import { prefetchTrick, TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
+import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
@@ -60,8 +61,14 @@ const Result = ({
     <Link href={trickPath(trick)} asChild>
       <Pressable
         aria-label={trick.title}
+        onPressIn={() => {
+          prefetchTrick(trick.name);
+        }}
+        onHoverIn={() => {
+          prefetchTrick(trick.name);
+        }}
         className={cn(
-          "flex-row items-center gap-2.5 rounded-[18px] border-[1.5px] py-3.5 pl-4 pr-3 active:opacity-70",
+          "flex-row items-center gap-2.5 rounded-[18px] border-[1.5px] py-3.5 pl-4 pr-3 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
           first ? "border-coral bg-coral" : "border-line bg-card",
         )}
       >
@@ -101,7 +108,9 @@ export const Results = ({
       {heading}
     </Maths>
     {results.map((result, i) => (
-      <Result key={result.trick.name} result={result} first={i === 0} />
+      <Appear key={result.trick.name} delay={i * 40}>
+        <Result result={result} first={i === 0} />
+      </Appear>
     ))}
   </View>
 );

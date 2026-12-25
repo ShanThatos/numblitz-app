@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
+import { SplitPagePlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
@@ -11,11 +12,14 @@ export function TournamentPage({
   ready,
   failed,
   onRetry,
+  placeholder = <SplitPagePlaceholder />,
   children,
 }: {
   ready: boolean;
   failed: boolean;
   onRetry: () => void;
+  /** Shown while it loads. */
+  placeholder?: ReactNode;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -24,7 +28,9 @@ export function TournamentPage({
   return (
     <View className="flex-1 bg-page">
       {session || loading ? (
-        <Loading failed={failed} onRetry={onRetry} />
+        <Loading failed={failed} onRetry={onRetry}>
+          {placeholder}
+        </Loading>
       ) : (
         <View className="flex-1 items-center justify-center gap-4 p-10">
           <Text className="text-center text-lg">

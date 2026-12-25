@@ -19,7 +19,7 @@ export const SignInButton = ({
   <Pressable
     role="button"
     className={cn(
-      "h-14 flex-row items-center justify-center gap-3 rounded-2xl border-[1.5px] border-line bg-[#fff] px-5 active:opacity-70",
+      "h-14 flex-row items-center justify-center gap-3 rounded-2xl border-[1.5px] border-line bg-[#fff] px-5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
       loading && "opacity-60",
     )}
     disabled={loading}

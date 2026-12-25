@@ -8,6 +8,7 @@ import {
 } from "~/api/tournaments";
 import { Typing } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
+import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
 import QuizView from "~/components/screens/quiz/QuizView";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -188,6 +189,7 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     <TournamentPage
       ready={!!test}
       failed={problem === "offline"}
+      placeholder={<QuizPlaceholder onLeave={goBack} />}
       onRetry={() => {
         setProblem("");
         void start();

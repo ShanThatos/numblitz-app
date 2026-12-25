@@ -16,3 +16,25 @@ body {
   outline: 3px solid var(--fg);
   outline-offset: 2px;
 }
+
+/* The router hides a page that isn't on top with `display: none`, so this runs
+   again when somebody comes back to it. */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-fade {
+  animation: page-fade 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0s !important;
+  }
+}

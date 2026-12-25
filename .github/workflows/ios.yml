@@ -10,6 +10,7 @@ on:
     paths:
       - package-lock.json
       - app.json
+      - fingerprint.config.js
       - scripts/ios/**
       - .github/workflows/ios.yml
 
@@ -42,7 +43,9 @@ jobs:
       - id: app
         uses: actions/cache@v5
         with:
-          path: build/NumBlitz.app
+          path: |
+            build/NumBlitz.app
+            build/update
           key: ${{ steps.key.outputs.key }}
       - if: steps.app.outputs.cache-hit != 'true'
         uses: actions/setup-node@v7
@@ -83,6 +86,15 @@ jobs:
             --entry-file node_modules/expo-router/entry.js \
             --bundle-output build/NumBlitz.app/main.jsbundle --assets-dest build/NumBlitz.app
           test -s build/NumBlitz.app/main.jsbundle
+      # The same code once more, as an update that the test server can send.
+      - if: steps.app.outputs.cache-hit != 'true'
+        name: Make an update and let the app ask this Mac for it
+        run: |
+          npx expo export --platform ios --output-dir build/update
+          test -s build/update/metadata.json
+          plist=build/NumBlitz.app/Expo.plist
+          /usr/libexec/PlistBuddy -c "Print" "$plist"
+          /usr/libexec/PlistBuddy -c "Set :EXUpdatesURL http://localhost:4010/updates" "$plist"
 
   driver:
     name: Build the tool that taps the screen
@@ -122,7 +134,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/cache/restore@v5
         with:
-          path: build/NumBlitz.app
+          path: |
+            build/NumBlitz.app
+            build/update
           key: ${{ needs.app.outputs.key }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v5

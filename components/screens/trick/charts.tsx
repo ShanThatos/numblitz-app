@@ -1,5 +1,6 @@
 import { ComponentType, ReactNode, useState } from "react";
 import { Maths } from "~/components/math/Maths";
+import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { DECIMAL_FAMILIES, decimalOf, percentOf } from "~/lib/decimals";
 import { useColors } from "~/lib/theme";
@@ -91,7 +92,7 @@ function FractionChart() {
       {DECIMAL_FAMILIES.map(({ name, folded, fractions }) => {
         const isOpen = !folded || open.includes(name);
         return (
-          <View key={name} className="gap-1.5">
+          <View key={name}>
             {folded ? (
               <Pressable
                 role="button"
@@ -104,64 +105,66 @@ function FractionChart() {
                 className="h-14 flex-row items-center justify-between rounded-2xl border border-line bg-card px-4 active:opacity-70"
               >
                 <Heading>{name}</Heading>
-                <View className={isOpen ? "rotate-180" : ""}>
+                <Turn on={isOpen}>
                   <ChevronDown size={22} color={colors.fg} />
-                </View>
+                </Turn>
               </Pressable>
             ) : (
               <Heading>{name}</Heading>
             )}
-            {isOpen && (
-              <Rows>
-                {fractions.map(([top, bottom]) => {
-                  const fraction = `${top.toString()}/${bottom.toString()}`;
-                  const cells = [
-                    `{${fraction}}`,
-                    decimalOf(top, bottom),
-                    percentOf(top, bottom),
-                  ];
-                  const isCovered = !peeked.includes(fraction);
-                  return (
-                    <Pressable
-                      key={fraction}
-                      disabled={covered === null}
-                      onPress={() => {
-                        setPeeked(
-                          isCovered
-                            ? [...peeked, fraction]
-                            : peeked.filter((x) => x !== fraction),
-                        );
-                      }}
-                      className="h-[54px] flex-row items-center"
-                    >
-                      {cells.map((cell, i) => (
-                        <View
-                          key={i}
-                          className={cn(
-                            "items-center",
-                            ["flex-[1]", "flex-[1.3]", "flex-[1.2]"][i],
-                          )}
-                        >
-                          {covered === i && isCovered ? (
-                            <View
-                              role="img"
-                              aria-label="Covered. Press to look."
-                              className="h-9 w-[70%] items-center justify-center rounded-lg bg-pale"
-                            >
-                              <Text className="text-soft font-bold">?</Text>
-                            </View>
-                          ) : (
-                            <Maths size={i ? 19 : 22} weight={i ? 400 : 700}>
-                              {cell}
-                            </Maths>
-                          )}
-                        </View>
-                      ))}
-                    </Pressable>
-                  );
-                })}
-              </Rows>
-            )}
+            <Drawer open={isOpen}>
+              <View className="pt-1.5">
+                <Rows>
+                  {fractions.map(([top, bottom]) => {
+                    const fraction = `${top.toString()}/${bottom.toString()}`;
+                    const cells = [
+                      `{${fraction}}`,
+                      decimalOf(top, bottom),
+                      percentOf(top, bottom),
+                    ];
+                    const isCovered = !peeked.includes(fraction);
+                    return (
+                      <Pressable
+                        key={fraction}
+                        disabled={covered === null}
+                        onPress={() => {
+                          setPeeked(
+                            isCovered
+                              ? [...peeked, fraction]
+                              : peeked.filter((x) => x !== fraction),
+                          );
+                        }}
+                        className="h-[54px] flex-row items-center"
+                      >
+                        {cells.map((cell, i) => (
+                          <View
+                            key={i}
+                            className={cn(
+                              "items-center",
+                              ["flex-[1]", "flex-[1.3]", "flex-[1.2]"][i],
+                            )}
+                          >
+                            {covered === i && isCovered ? (
+                              <View
+                                role="img"
+                                aria-label="Covered. Press to look."
+                                className="h-9 w-[70%] items-center justify-center rounded-lg bg-pale"
+                              >
+                                <Text className="text-soft font-bold">?</Text>
+                              </View>
+                            ) : (
+                              <Maths size={i ? 19 : 22} weight={i ? 400 : 700}>
+                                {cell}
+                              </Maths>
+                            )}
+                          </View>
+                        ))}
+                      </Pressable>
+                    );
+                  })}
+                </Rows>
+              </View>
+            </Drawer>
           </View>
         );
       })}

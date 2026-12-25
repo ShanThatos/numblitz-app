@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { supabase } from "~/lib/clients";
+import { queryClient, supabase } from "~/lib/clients";
 import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -69,6 +69,14 @@ export const trickQuery = (name: string) =>
           .throwOnError()
       ).data as unknown as Trick | null,
   });
+
+/** Starts loading a trick that is about to be opened. */
+export const prefetchTrick = (name: string) => {
+  queryClient
+    .query({ ...trickQuery(name), staleTime: 60_000 })
+    // The trick's page tries again, and says so if that fails.
+    .catch(() => undefined);
+};
 
 export const useTrick = (name: string) =>
   useQueryFocusRefetch(trickQuery(name));

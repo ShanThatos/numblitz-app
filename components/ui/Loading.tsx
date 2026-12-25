@@ -1,22 +1,32 @@
+import { ReactNode } from "react";
 import { useColors } from "~/lib/theme";
 import { ActivityIndicator, View } from "react-native";
 import { Button } from "./Button";
+import { Appear } from "./motion";
 import { Text } from "./Text";
 
 /** Fills a page while something loads, or says that it did not load. */
 export function Loading({
   failed,
   onRetry,
+  children,
 }: {
   failed?: boolean;
   onRetry?: () => void;
+  /** A placeholder to show in place of the wheel. */
+  children?: ReactNode;
 }) {
   const colors = useColors();
   if (!failed) {
     return (
-      <View className="flex-1 items-center justify-center p-10">
-        <ActivityIndicator size="large" color={colors.tick} />
-      </View>
+      children ?? (
+        <View className="flex-1 items-center justify-center p-10">
+          {/* Only for what takes a moment, so that it never flashes. */}
+          <Appear from="still" delay={150}>
+            <ActivityIndicator size="large" color={colors.tick} />
+          </Appear>
+        </View>
+      )
     );
   }
   return (

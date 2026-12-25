@@ -1,0 +1,20 @@
+name: Update iPhone app
+
+# Started by hand only. From main it sends today's code to installed iPhone
+# apps; from any other branch it only checks that it could. It refuses when the
+# change needs a new App Store version. Undo with undo-app-update.yml.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  update:
+    name: Update iPhone app
+    runs_on: linux-medium
+    environment: production
+    env:
+      REF_NAME: ${{ github.ref_name }}
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Send the update
+        run: node scripts/ios/update.js send

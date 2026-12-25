@@ -42,3 +42,7 @@ yarn-error.*
 
 expo-env.d.ts
 # @end expo-cli
+# Made by `expo prebuild`; ignoring them keeps the runtime version the same everywhere
+/ios
+/android
+/build

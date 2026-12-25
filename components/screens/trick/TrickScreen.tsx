@@ -3,6 +3,7 @@ import { Trick } from "~/api/tricks";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
+import { Appear } from "~/components/ui/motion";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
@@ -12,6 +13,7 @@ import { ChevronLeft } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Explanation } from "./Explanation";
 import { Lead } from "./Lead";
+import { TrickTitle } from "./TrickTitle";
 
 const INK = "#121014";
 
@@ -54,18 +56,7 @@ export default function TrickScreen({
             )}
           </View>
           <View className="gap-[7px]">
-            <Text
-              role="heading"
-              aria-level={1}
-              className={cn(
-                "tracking-tight text-ink font-bold",
-                trick.title.length > 30
-                  ? "text-[27px] leading-[30px]"
-                  : "text-[31px] leading-[34px]",
-              )}
-            >
-              {trick.title}
-            </Text>
+            <TrickTitle>{trick.title}</TrickTitle>
             <MathText size={17} color={INK}>
               {idea}
             </MathText>
@@ -81,7 +72,7 @@ export default function TrickScreen({
                     setCurrent(i);
                   }}
                   className={cn(
-                    "h-10 justify-center rounded-xl border-2 border-ink px-3.5 active:opacity-70",
+                    "h-10 justify-center rounded-xl border-2 border-ink px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
                     i === current && "bg-ink",
                   )}
                 >
@@ -96,13 +87,17 @@ export default function TrickScreen({
               ))}
             </View>
           )}
-          <Lead section={section} />
+          <Appear key={current} from="still">
+            <Lead section={section} />
+          </Appear>
         </View>
       }
       footer={<Footer onPractice={onPractice} onQuiz={onQuiz} />}
     >
       {/* A new key puts covered charts and open rows back as they were. */}
-      <Explanation key={current} section={section} />
+      <Appear key={current}>
+        <Explanation section={section} />
+      </Appear>
     </SplitPage>
   );
 }

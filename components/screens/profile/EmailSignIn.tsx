@@ -8,6 +8,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
+import useSentCode from "~/hooks/use-sent-code";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Href, useRouter } from "expo-router";
 
@@ -24,7 +25,7 @@ export function EmailSignIn({
   const router = useRouter();
   const { session } = useSession();
   const [email, setEmail] = useState("");
-  const [codeId, setCodeId] = useState<string>();
+  const { sent, setSent, forget } = useSentCode<{ email: string }>("sign-in");
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -42,30 +43,34 @@ export function EmailSignIn({
     setIsSending(true);
     setProblem("");
     try {
-      setCodeId((await sendCode({ email: email.trim() })).id);
+      const to = { email: email.trim() };
+      setSent({ ...(await sendCode(to)), to });
     } catch (error) {
       setProblem(messageFor(error));
     }
     setIsSending(false);
   };
 
-  if (codeId) {
+  if (sent) {
     return (
       <PlainPage title="Check your email" parent={to}>
         <CodeStep
-          to={{ email: email.trim() }}
-          id={codeId}
+          to={sent.to}
+          id={sent.id}
           action="Sign in"
           // The session then leads back.
-          onEntered={() => undefined}
-          onNewCode={setCodeId}
+          onEntered={forget}
+          onNewCode={(id) => {
+            setSent({ ...sent, id });
+          }}
           onChangeEmail={() => {
-            setCodeId(undefined);
+            setEmail(sent.to.email);
+            setSent(null);
           }}
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{email.trim()}</Text>.
+            <Text className="text-lg font-bold">{sent.to.email}</Text>.
           </Text>
         </CodeStep>
       </PlainPage>
