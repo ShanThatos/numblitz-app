@@ -65,6 +65,10 @@ export default function Root({
         */}
         <ScrollViewStyleReset />
 
+        {/* Before the words of the page, so that they never flash. */}
+        <style dangerouslySetInnerHTML={{ __html: pageTextStyle }} />
+        <script dangerouslySetInnerHTML={{ __html: runsApp }} />
+
         {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
         <script dangerouslySetInnerHTML={{ __html: showSavedColors }} />
         <script dangerouslySetInnerHTML={{ __html: hideSession }} />
@@ -76,11 +80,13 @@ export default function Root({
       <body {...bodyAttributes}>
         {children}
         {(!!trick || home) && (
-          <noscript>
-            <style dangerouslySetInnerHTML={{ __html: plainStyle }} />
-            {trick && <TrickText trick={trick} />}
-            {home && <HomeText {...home} description={description} />}
-          </noscript>
+          <>
+            <div id="page-text">
+              {trick && <TrickText trick={trick} />}
+              {home && <HomeText {...home} description={description} />}
+            </div>
+            <script dangerouslySetInnerHTML={{ __html: removePageText }} />
+          </>
         )}
         {bodyNodes}
       </body>
@@ -112,9 +118,13 @@ if (location.hash.indexOf("access_token=") > 0) {
 const pageDataScript = (data: PageData) =>
   `window.pageData = ${JSON.stringify(data).replaceAll("<", "\\u003c")};`;
 
-// How the plain words look to someone whose browser doesn't run the app.
-const plainStyle = `
-html, body { height: auto; overflow: auto; }
-#root { display: none; }
-main { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
+// The words of the page are for whoever reads it without running the app, such
+// as search engines. In a browser the app draws them, so they go at once.
+const runsApp = `document.documentElement.classList.add("runs-app");`;
+const removePageText = `document.getElementById("page-text").remove();`;
+const pageTextStyle = `
+.runs-app #page-text { display: none; }
+html:not(.runs-app), html:not(.runs-app) body { height: auto; overflow: auto; }
+html:not(.runs-app) #root { display: none; }
+#page-text { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
 `;
