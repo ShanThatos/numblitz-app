@@ -10,7 +10,7 @@ const path = require("path");
 
 const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
-const SITE = "https://numblitz.app";
+const SITE = "https://numblitz.shanthatos.dev";
 
 // One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
