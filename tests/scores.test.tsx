@@ -3,7 +3,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react-native";
 import { useBestScores } from "~/api/scores";
-import { deleteDeviceScores, keepDeviceScore } from "~/lib/quiz/deviceScores";
+import { handOverDeviceScores, keepDeviceScore } from "~/lib/quiz/deviceScores";
+import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
 
 const mockUser = jest.fn<{ id: string } | null, []>();
 jest.mock("~/components/contexts/session", () => ({
@@ -16,8 +17,12 @@ jest.mock("~/components/contexts/session", () => ({
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
 
 const mockScores = jest.fn();
+const mockTake = jest.fn();
 jest.mock("~/lib/clients", () => ({
   supabase: {
+    rpc: (...args: unknown[]) => ({
+      throwOnError: () => mockTake(...args) as unknown,
+    }),
     from: () => ({
       select: () => ({
         eq: (_column: string, id: string) => ({
@@ -44,6 +49,7 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   client.clear();
   mockScores.mockReset();
+  mockTake.mockReset();
   mockScores.mockResolvedValue({
     data: [{ model_id: 7, topscores: [90, 60] }],
   });
@@ -70,7 +76,11 @@ test("the device keeps the best score of each trick while signed out", async () 
   await keepDeviceScore(8, 0);
   mockUser.mockReturnValue(null);
   expect((await refresh()).data).toEqual({ 7: 85, 8: 0 });
-  await deleteDeviceScores();
+  mockTake.mockResolvedValue({ data: true });
+  await handOverDeviceScores();
+  expect(mockTake).toHaveBeenCalledWith("take_device_scores", {
+    best: { 7: 85, 8: 0 },
+  });
   expect((await refresh()).data).toEqual({});
 });
 
@@ -86,4 +96,30 @@ test("damaged scores on the device count as none", async () => {
   mockUser.mockReturnValue(null);
   expect((await refresh()).data).toEqual({});
   logged.mockRestore();
+});
+
+test("the device keeps its scores until the account has answered", async () => {
+  await handOverDeviceScores();
+  expect(mockTake).not.toHaveBeenCalled();
+  await keepDeviceScore(7, 85);
+  mockTake.mockRejectedValue(new Error("offline"));
+  await expect(handOverDeviceScores()).rejects.toThrow("offline");
+  mockUser.mockReturnValue(null);
+  expect((await refresh()).data).toEqual({ 7: 85 });
+});
+
+test("a score saved while the first answer is on its way still shows", async () => {
+  mockUser.mockReturnValue({ id: "someone" });
+  let answerLate: (answer: unknown) => void = jest.fn();
+  mockScores.mockReturnValueOnce(
+    new Promise((resolve) => {
+      answerLate = resolve;
+    }),
+  );
+  await renderHook(() => useBestScores(), { wrapper });
+  await act(() => refreshBestScores(client));
+  await act(() => {
+    answerLate({ data: [] });
+  });
+  expect(client.getQueryData(["best-scores", "someone"])).toEqual({ 7: 90 });
 });

@@ -90,13 +90,14 @@ export default function PrivacyScreen() {
           rows={[
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice and your best score for each trick stay on your device and are not sent to us. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
+              "Nothing under your name. Your color choice and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
               "You sign in",
               "Your email address. With Google or Apple, also the name and picture they give us. For each sign-in: the time, internet address, and type of browser or device.",
-              "Why: to sign you in, show whose account it is and keep it safe.",
+              "If the account is new, also the best score for each trick from this device.",
+              "Why: to sign you in, show whose account it is, keep it safe and keep your progress.",
             ],
             [
               "You finish a quiz while signed in",
@@ -269,7 +270,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Best scores on your device, without an account",
-              "Kept to show which tricks are done. Deleted from the device when someone signs in there. You can also delete them by clearing the website’s data in your browser, or by deleting the app.",
+              "Kept to show which tricks are done. When someone signs in there, they move to the account if it is new, and are deleted from the device. You can also delete them by clearing the website’s data in your browser, or by deleting the app.",
             ],
             [
               "Quiz scores, practice and tricks opened",
