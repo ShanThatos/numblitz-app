@@ -51,8 +51,9 @@ export interface TestReview {
   /** Wrong or skipped. */
   missed: number;
   reached: number;
+  /** This and the lists below stay empty until the results are out. */
   marks: TestMark[];
-  /** The trick for each question, or "estimate". */
+  /** The trick for each question, "estimate" or "warmup". */
   tricks: string[];
   questions: (SentProblem & { name: string; answer: string; exact?: number })[];
   answers: string[];
@@ -165,8 +166,8 @@ export const useTestReview = (entry: string) => {
     queryKey: ["test-review", entry, user?.id],
     queryFn: () => ask<TestReview>(`/review?entry=${entry}`),
     enabled: !!user,
-    // A graded test never changes.
-    staleTime: Infinity,
+    // Nothing changes once the answers are there.
+    staleTime: ({ state }) => (state.data?.questions.length ? Infinity : 0),
   });
 };
 

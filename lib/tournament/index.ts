@@ -38,6 +38,9 @@ export const withPlaces = <T extends { score: number; missed: number }>(
   return sorted.map((entry, i) => ({ ...entry, place: places[i] }));
 };
 
+/** Questions without a trick of their own. */
+const NO_TRICK = ["estimate", "warmup"];
+
 /** The questions that cost points, in the order of the test. */
 export const missesOf = ({ marks, questions, answers, tricks }: TestReview) =>
   marks.flatMap((mark, i) => {
@@ -54,8 +57,7 @@ export const missesOf = ({ marks, questions, answers, tricks }: TestReview) =>
         problem,
         exact,
         answer: answers[i] ?? "",
-        /** Estimates have no trick of their own. */
-        trick: exact === undefined ? tricks[i] : undefined,
+        trick: NO_TRICK.includes(tricks[i]) ? undefined : tricks[i],
       },
     ];
   });

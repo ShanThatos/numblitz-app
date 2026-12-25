@@ -48,18 +48,19 @@ test("collects the misses and the tricks behind them", () => {
     rtl: false,
   };
   const review = {
-    marks: ["right", "wrong", "skipped", "wrong", "not reached"],
-    tricks: ["a", "b", "b", "estimate", "c"],
-    questions: [0, 1, 2, 3, 4].map((i) =>
+    marks: ["right", "wrong", "skipped", "wrong", "wrong", "not reached"],
+    tricks: ["a", "b", "b", "estimate", "warmup", "c"],
+    questions: [0, 1, 2, 3, 4, 5].map((i) =>
       i === 3 ? { ...question, exact: 5 } : question,
     ),
-    answers: ["$5$", "$6$", "$$", "$9$"],
+    answers: ["$5$", "$6$", "$$", "$9$", "$6$"],
   } as TestReview;
   const misses = missesOf(review);
   expect(misses.map(({ number, trick }) => [number, trick])).toEqual([
     [2, "b"],
     [3, "b"],
     [4, undefined],
+    [5, undefined],
   ]);
   expect(missedTrickNames(misses)).toEqual(["b"]);
 });

@@ -17,6 +17,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
   - `mathgen_models`: its name, code and `hidden` flag. Its category is only part of its address now.
   - `trick_pages`: its drawer (`trick_families`), example problem, typing direction and explanation (`lesson`). Write the explanation in `content/lessons` (see its README), then `node scripts/lessons.js new.sql <name>` checks its math and writes the SQL. `page` is an older form that nothing reads.
   - `trick_search`: the private rule for which typed problems it works on. The healthcheck fails if a visible trick has no page.
+  - `trick_versions`, one row or more: which of its problems go where on a tournament test. Private too. Without them the trick works, but no tournament asks it.
 - The app reads tricks from `tricks_view`. Apps released before the redesign read `mathgen_models_view` with the old explanations, so keep those working.
 - Merging to `main` in this repo ships nothing by itself.
 
