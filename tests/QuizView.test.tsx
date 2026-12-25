@@ -161,3 +161,18 @@ test("goes on after earlier answers, and tells about each new one", async () => 
   expect(onAnswer).toHaveBeenCalledTimes(2);
   expect(onFinish).toHaveBeenCalledTimes(1);
 });
+
+test("money has its sign in front, and needs its cents", async () => {
+  const onFinish = await open(
+    [makeProblem({ format: "money", answer: "$24.00$" })],
+    { endsAt: undefined },
+  );
+  screen.getByText("$");
+  await type("24");
+  await enter();
+  screen.getByText("The answer is");
+  await fireEvent.press(screen.getByText("Finish"));
+  expect(onFinish).toHaveBeenCalledWith(
+    expect.objectContaining({ answers: ["$24$"] }),
+  );
+});

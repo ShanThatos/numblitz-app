@@ -124,11 +124,11 @@ const Checked = ({
   problem: MathProblem;
   answer: string;
 }) => {
-  const isRight = isCorrectAnswer(answer, problem.answer);
+  const isRight = isCorrectAnswer(answer, problem);
   const isChoice = problem.format === "multiplechoice";
   const expected = isChoice
     ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
-    : problem.answer;
+    : (problem.format === "money" ? "\\$" : "") + problem.answer;
   const Icon = isRight ? Check : X;
   return (
     <View
@@ -273,6 +273,11 @@ export default function QuizView({
   ) : (
     !isChoice && (
       <View className="flex-row flex-wrap items-center justify-center gap-3">
+        {problem.format === "money" && (
+          <ProblemText size={30 * Math.max(1, scale)} weight={600} color={INK}>
+            {"\\$"}
+          </ProblemText>
+        )}
         <AnswerBoxes
           state={state.input}
           scale={Math.min(scale, questionWidth / 300)}

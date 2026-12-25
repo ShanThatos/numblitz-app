@@ -4,7 +4,7 @@ import { makeProblem } from "./problems";
 
 test("grades every problem, and unanswered ones as skipped", () => {
   const problems = [1, 2, 3, 4, 5].map(() => makeProblem());
-  expect(gradeQuiz(problems, ["$05$", "$5.0$", "$6$", "$$"])).toEqual({
+  expect(gradeQuiz(problems, ["$5$", "$5$", "$05$", "$$"])).toEqual({
     marks: ["right", "right", "wrong", "skipped", "skipped"],
     right: 2,
     wrong: 1,

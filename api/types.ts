@@ -7,6 +7,11 @@ export interface MathProblem {
     "number" | "decimal" | "money" | "fraction" | "mixed" | "multiplechoice";
   units: string;
   rtl: boolean;
+  /**
+   * The question doesn't say how to write the answer, so 2.5, 5/2 and 2 1/2 are
+   * all right. Problems saved before 2026-12-25 don't have it.
+   */
+  any_form?: boolean;
 }
 
 export interface PracticeQuizScoreResult {
