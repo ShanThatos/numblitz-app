@@ -25,7 +25,13 @@ export const usePrints = () => {
   const user = useUser();
   return useQuery({
     queryKey: ["prints", user?.id],
-    queryFn: () => ask<{ tests: PrintSummary[]; left: number }>("/prints"),
+    queryFn: () =>
+      ask<{
+        tests: PrintSummary[];
+        left: number;
+        /** Whether only members can make new ones, and this isn't one. */
+        locked?: boolean;
+      }>("/prints"),
     enabled: !!user,
     retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });

@@ -35,6 +35,9 @@ test.each([
   "/tournament/sign-in",
   "/tournament/permission",
   "/tournament/mail-stop",
+  "/membership",
+  "/membership/give",
+  "/terms",
   "/nope",
 ])("search engines may not list %s", (path) => {
   expect(pageHead(path, trick).isListed).toBe(false);

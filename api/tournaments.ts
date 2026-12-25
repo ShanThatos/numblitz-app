@@ -3,6 +3,7 @@ import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { LessonStep } from "~/lib/trickPage";
+import { Platform } from "react-native";
 import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
@@ -96,17 +97,22 @@ export const messageFor = (error: unknown) =>
     ? `${error.message}.`
     : "That didn’t work. Check your internet connection and try again.";
 
-/** Every request can be sent twice without harm, so all of them are tried again. */
-export const ask = async <T>(path: string, body?: unknown): Promise<T> => {
+const askFunction = async <T>(
+  name: "contest" | "membership",
+  path: string,
+  body?: unknown,
+): Promise<T> => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const response = await fetchWithRetry(
-    `${process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? ""}/functions/v1/contest${path}`,
+    `${process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? ""}/functions/v1/${name}${path}`,
     {
       method: body ? "POST" : "GET",
       headers: {
         ...(token && { Authorization: `Bearer ${token}` }),
         ...(body !== undefined && { "Content-Type": "application/json" }),
+        // What was paid on the website doesn't count in the iPhone app, as Apple asks.
+        ...(Platform.OS !== "web" && { "x-numblitz-app": Platform.OS }),
       },
       body: body ? JSON.stringify(body) : undefined,
     },
@@ -115,6 +121,13 @@ export const ask = async <T>(path: string, body?: unknown): Promise<T> => {
   if (!response.ok) throw new TournamentRefusal(answer.detail, response.status);
   return answer;
 };
+
+/** Every request can be sent twice without harm, so all of them are tried again. */
+export const ask = <T>(path: string, body?: unknown) =>
+  askFunction<T>("contest", path, body);
+
+export const askMembership = <T>(path: string, body?: unknown) =>
+  askFunction<T>("membership", path, body);
 
 /** The email is the parent's. */
 export type SignUp = TournamentStudent & { email: string };
@@ -140,7 +153,7 @@ export const enterCode = async (id: string, code: string) => {
   return student;
 };
 
-/** Gives the account's student the membership for free, until a date. */
+/** Gives the account the membership for free, until a date. */
 export const redeemAccessCode = (code: string) => ask("/access", { code });
 
 /** These two are for the parent, whose email has the token. */
