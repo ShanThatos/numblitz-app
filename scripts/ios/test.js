@@ -351,6 +351,7 @@ const main = async () => {
     await expectResult(TOTAL);
     await sleep(1000);
     phone.shot("results all right");
+    await phone.find(/^Next trick: /);
     expect(state.scores.length === 0, "a score was saved without an account");
     await phone.tap("Sign in");
     await phone.find("Sign in with Apple");
@@ -364,7 +365,7 @@ const main = async () => {
     await signIn();
     await phone.find("Test Learner");
     await phone.tap("Back");
-    await phone.waitGone("Sign in to keep this score.");
+    await phone.waitGone(/^Sign in to keep this score/);
     await sleep(1000);
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
     await phone.tap("Back to the trick");

@@ -1,31 +1,35 @@
-import { useUser } from "~/components/contexts/session";
+import { useSession, useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
+import { BestScores, getDeviceScores } from "~/lib/quiz/deviceScores";
 import { useQueryFocusRefetch } from "./utils";
 
 /** A trick counts as done once one quiz reaches this score. */
 export const DONE_SCORE = 80;
 
-/** The learner's best score for each trick, by its id. Empty when signed out. */
+export const isDone = (best: BestScores | undefined, trickId: number) =>
+  (best?.[trickId] ?? 0) >= DONE_SCORE;
+
+/** From the account, or from this device when signed out. Never from both. */
 export const useBestScores = () => {
-  const id = useUser()?.id ?? "";
+  const { session, loading } = useSession();
+  const id = session?.user.id ?? "";
 
   return useQueryFocusRefetch({
     queryKey: ["best-scores", id],
     queryFn: async () => {
-      // Pulling down to refresh runs this even when it is turned off below.
-      if (!id) return {};
+      if (!id) return getDeviceScores();
       const { data } = await supabase
         .from("models_top_practice_quiz_scores_view")
         .select("model_id, topscores")
         .eq("user_id", id)
         .throwOnError();
-      const best: Record<number, number | undefined> = {};
+      const best: BestScores = {};
       for (const { model_id: id, topscores } of data) {
         if (id !== null) best[id] = topscores?.[0];
       }
       return best;
     },
-    enabled: !!id,
+    enabled: !loading,
   });
 };
 

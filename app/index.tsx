@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { DONE_SCORE, useBestScores } from "~/api/scores";
+import { isDone as isTrickDone, useBestScores } from "~/api/scores";
 import { TrickSummary, useTrickFamilies, useTricks } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
 import { Family, FamilyWithTricks } from "~/components/screens/home/Family";
@@ -43,8 +43,7 @@ const useFamilies = () => {
   const { data: best, refetch: refetchBest } = useBestScores();
 
   return useMemo(() => {
-    const isDone = (trick: TrickSummary) =>
-      (best?.[trick.id] ?? 0) >= DONE_SCORE;
+    const isDone = (trick: TrickSummary) => isTrickDone(best, trick.id);
     return {
       isDone,
       families:

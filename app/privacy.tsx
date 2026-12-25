@@ -90,7 +90,8 @@ export default function PrivacyScreen() {
           rows={[
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice stays on your device. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
+              "Nothing under your name. Your color choice and your best score for each trick stay on your device and are not sent to us. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
+              "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
               "You sign in",
@@ -225,7 +226,7 @@ export default function PrivacyScreen() {
             [
               "Stop it",
               "To stop only our emails about competitions, use the link in any of them.",
-              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores. Tricks and quizzes still work without an account.",
+              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores in an account. Tricks and quizzes still work without an account.",
             ],
           ]}
         />
@@ -260,6 +261,10 @@ export default function PrivacyScreen() {
             [
               "Account: email, name, picture and sign-in details",
               "Kept to sign in and find the scores again. Deleted when you delete the account, or after 12 months without use.",
+            ],
+            [
+              "Best scores on your device, without an account",
+              "Kept to show which tricks are done. Deleted from the device when someone signs in there. You can also delete them by clearing the website’s data in your browser, or by deleting the app.",
             ],
             [
               "Quiz scores, practice and tricks opened",
