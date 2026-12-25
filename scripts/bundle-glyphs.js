@@ -138,7 +138,7 @@ for (const [name, style] of Object.entries(SERIF)) {
   const font = load(path.join(liberation, `LiberationSerif-${style}.ttf`));
   paper[name] = outlines(
     font,
-    name.startsWith("italic") ? LETTERS : `${CHARACTERS}*`,
+    name.startsWith("italic") ? LETTERS : `${CHARACTERS}*²³`,
   );
 }
 save("lib/print/glyphs.json", {
