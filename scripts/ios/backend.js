@@ -77,12 +77,13 @@ const realJson = async (path, options) => {
   return response.json();
 };
 
-const fromProblemServer = async (path) => {
+const fromProblemServer = async (path, options) => {
   const server = await realJson("/rest/v1/rpc/get_numblitz_server", {
     method: "POST",
     body: "{}",
   });
   return fetch(server.replace(/\/$/, "") + path, {
+    ...options,
     signal: AbortSignal.timeout(30_000),
   });
 };
@@ -143,6 +144,16 @@ const handle = async (request, body) => {
   if (pathname === "/api/search") {
     state.searches.push(searchParams.get("text"));
     const response = await fromProblemServer(`/search${search}`);
+    return { status: response.status, json: await response.json() };
+  }
+
+  // How to work out each missed problem. The server saves nothing.
+  if (pathname === "/api/steps" && method === "POST") {
+    const response = await fromProblemServer("/steps", {
+      method,
+      headers: { "content-type": "application/json" },
+      body,
+    });
     return { status: response.status, json: await response.json() };
   }
 
