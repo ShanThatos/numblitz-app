@@ -55,6 +55,13 @@ npx expo start --web
 
 Local runs need `EXPO_PUBLIC_SUPABASE_API_URL` and `EXPO_PUBLIC_SUPABASE_API_KEY`, both in `eas.json`, plus `EXPO_PUBLIC_BASE_URL=https://numblitz.shanthatos.dev`.
 
+## Privacy
+
+- `app/privacy.tsx` is the policy families read, and US law asks for it. Whenever we save, share or delete something in another way, change it and its date in the same release.
+- An account nobody uses for 12 months is deleted by the daily database job `delete-unused-accounts`. The owner's accounts are marked `keep` in `private.account_use`.
+- The owner's address, phone and email are in the table `contact`. Never put them in git.
+- Before a copy of anyone's data is made, set the day it is deleted, within 30 days.
+
 ## Starting points
 
 - `app/tournament`: Saturday competitions, 9 AM to 5 PM Texas time. No page links to it yet, and `/tournament` says that none is planned unless a contest is shown. A parent signs up one child for each account on `/tournament/join`: entering a code from an email is their yes, and signs in. `/tournament/sign-in` works the same way later. The page calls it a competition, never a game. The server side is `supabase/functions/contest` in `numblitz-server`.

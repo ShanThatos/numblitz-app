@@ -6,10 +6,10 @@ import {
   useTournaments,
 } from "~/api/tournaments";
 import { CodeStep } from "~/components/screens/tournament/CodeStep";
-import { PlainPage } from "~/components/screens/tournament/PlainPage";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
+import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";

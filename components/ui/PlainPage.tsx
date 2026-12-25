@@ -1,20 +1,27 @@
 import { ReactNode } from "react";
-import { IconButton } from "~/components/ui/IconButton";
-import { SplitPage } from "~/components/ui/SplitPage";
-import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
+import { cn } from "~/lib/utils";
+import { Href } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
+import { IconButton } from "./IconButton";
+import { SplitPage } from "./SplitPage";
+import { Text } from "./Text";
 
 /** A page with only a title in its coral part. */
 export function PlainPage({
   title,
+  parent = "/tournament",
+  className,
   children,
 }: {
   title: string;
+  /** Where Back leads when this page was opened from a link. */
+  parent?: Href;
+  className?: string;
   children: ReactNode;
 }) {
-  const goBack = useGoBack("/tournament");
+  const goBack = useGoBack(parent);
   return (
     <SplitPage
       panel={
@@ -37,7 +44,7 @@ export function PlainPage({
         </View>
       }
     >
-      <View className="max-w-[440px] gap-5">{children}</View>
+      <View className={cn("max-w-[440px] gap-5", className)}>{children}</View>
     </SplitPage>
   );
 }

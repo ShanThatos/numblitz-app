@@ -10,6 +10,7 @@ const path = require("path");
 
 const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
+const SITE = "https://numblitz.shanthatos.dev";
 
 // One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
@@ -192,12 +193,22 @@ async function submit(apple, context, versionString, buildNumber) {
     if (!same?.attributes.description) {
       throw new Error(`The live version has no ${locale} description to keep.`);
     }
-    await text.updateAsync({ ...same.attributes, whatsNew: WHATS_NEW });
+    await text.updateAsync({
+      ...same.attributes,
+      supportUrl: `${SITE}/support`,
+      whatsNew: WHATS_NEW,
+    });
     await replacePictures(text);
   }
   await version.updateBuildAsync({ buildId: build.id });
 
   const info = await app.getEditAppInfoAsync();
+  for (const text of await info.getLocalizationsAsync()) {
+    await text.updateAsync({
+      ...text.attributes,
+      privacyPolicyUrl: `${SITE}/privacy`,
+    });
+  }
   const rating = await info.getAgeRatingDeclarationAsync();
   const unanswered = Object.fromEntries(
     Object.entries(NEW_AGE_RATING_ANSWERS).filter(

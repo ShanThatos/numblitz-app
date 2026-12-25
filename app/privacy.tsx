@@ -1,0 +1,300 @@
+import { ReactNode } from "react";
+import { ContactDetails } from "~/components/ui/ContactDetails";
+import { PlainPage } from "~/components/ui/PlainPage";
+import { Text } from "~/components/ui/Text";
+import { View } from "react-native";
+
+const Paragraph = ({ children }: { children: ReactNode }) => (
+  <Text className="leading-6">{children}</Text>
+);
+
+const Section = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) => (
+  <View className="gap-3">
+    <Text
+      role="heading"
+      aria-level={2}
+      className="text-xl leading-7 font-semibold"
+    >
+      {title}
+    </Text>
+    {children}
+  </View>
+);
+
+/** A row is a short name and what there is to say about it. */
+const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
+  <View className="border-t border-line">
+    {rows.map(([name, ...texts]) => (
+      <View key={name} className="gap-1 border-b border-line py-3">
+        <Text className="leading-6 font-semibold">{name}</Text>
+        {texts.map((text) => (
+          <Paragraph key={text}>{text}</Paragraph>
+        ))}
+      </View>
+    ))}
+  </View>
+);
+
+/**
+ * The law asks for this page, so it must stay true. Change it, with its date,
+ * whenever we save, share or delete something in another way.
+ */
+export default function PrivacyScreen() {
+  return (
+    <PlainPage
+      title="NumBlitz privacy policy"
+      parent="/"
+      className="max-w-[640px] gap-8"
+    >
+      <View className="gap-3">
+        <Text className="text-soft">Last updated: December 25, 2026</Text>
+        <Paragraph>
+          NumBlitz teaches mental math tricks on numblitz.shanthatos.dev and in
+          the NumBlitz app for iPhone and iPad. Many of our students are under
+          13. Tricks and quizzes need no account.
+        </Paragraph>
+        <Paragraph>
+          We don’t show ads, sell information or use tracking tools.
+        </Paragraph>
+      </View>
+
+      <Section title="Who we are">
+        <Paragraph>
+          Shanth Koka runs NumBlitz and answers all questions about privacy.
+        </Paragraph>
+        <ContactDetails />
+      </Section>
+
+      <Section title="Parents and accounts">
+        <Paragraph>
+          Before a child can join our competitions, we ask a parent or guardian
+          for permission by email.
+        </Paragraph>
+        <Paragraph>
+          Signing in with Google or Apple does not ask a parent. It saves the
+          email address, name and picture of that Google or Apple account. If
+          your child is under 13, please decide for them whether to sign in. If
+          your child signed in without you and you don’t want that, use “Delete
+          account” in NumBlitz or contact us, and we will delete the account.
+        </Paragraph>
+      </Section>
+
+      <Section title="What we save, and why">
+        <Rows
+          rows={[
+            [
+              "You use NumBlitz without an account",
+              "Nothing under your name. Your color choice stays on your device. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in.",
+            ],
+            [
+              "You sign in",
+              "Your email address. With Google or Apple, also the name and picture they give us. For each sign-in: the time, internet address, and type of browser or device.",
+              "Why: to sign you in, show whose account it is and keep it safe.",
+            ],
+            [
+              "You finish a quiz while signed in",
+              "The problems, answers, score and time taken.",
+              "Why: to show your scores and what to practice.",
+            ],
+            [
+              "You finish practice without a clock, as a member",
+              "Which trick, and when.",
+              "Why: to update the list of tricks to practice.",
+            ],
+            [
+              "You open a trick in version 1.1.0 of the iPhone app while signed in",
+              "Which tricks you opened last. Newer versions don’t save this.",
+              "Why: that version showed them again on its first page.",
+            ],
+            [
+              "A parent signs up a child for competitions",
+              "The child’s name and grade, the parent’s email, when the parent said yes, and any access code used.",
+              "Why: to run the competition and reach the parent.",
+            ],
+            [
+              "A student takes a competition test",
+              "The questions, answers, score, and start and end times.",
+              "Why: to grade and rank the test, and show what to practice.",
+            ],
+          ]}
+        />
+        <Paragraph>
+          Problems typed into search go to our server to find the tricks that
+          fit. We don’t save them with an account.
+        </Paragraph>
+        <Paragraph>
+          Like any website, our servers receive the internet address of each
+          visitor and the page they ask for. We use this only to run NumBlitz,
+          fix problems and keep it safe. We don’t use it to contact anyone or to
+          build a profile.
+        </Paragraph>
+      </Section>
+
+      <Section title="What others can see">
+        <Paragraph>
+          After a competition ends, people who are signed in can see the
+          results: the child’s first name and last initial, such as “Maya P.”,
+          with grade, place and score. Other families never see the full name,
+          email or answers.
+        </Paragraph>
+        <Paragraph>
+          NumBlitz has no chat, comments or public profiles, so students can’t
+          post anything about themselves.
+        </Paragraph>
+      </Section>
+
+      <Section title="Companies that help us">
+        <Paragraph>
+          They receive only what they need to do this work for us. This is the
+          full list.
+        </Paragraph>
+        <Rows
+          rows={[
+            [
+              "Supabase",
+              "Our database, sign-in and problem server. It holds everything in the list above, and receives internet addresses.",
+            ],
+            [
+              "Resend",
+              "Sends our emails. It receives the parent’s email, and the child’s name and grade.",
+            ],
+            [
+              "Cloudflare and Expo",
+              "Deliver the website. They receive internet addresses and the pages asked for.",
+            ],
+            [
+              "Google or Apple",
+              "Sign you in, if you choose it. Google also delivers its profile picture. They learn that you use NumBlitz, and your internet address.",
+            ],
+            [
+              "UI Avatars",
+              "Only in iPhone app versions 1.1.0 and 1.2.0: draws a picture with your initials after your first sign-in with Apple. It receives your name and internet address.",
+            ],
+            [
+              "Anthropic",
+              "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it.",
+            ],
+          ]}
+        />
+        <Paragraph>
+          We give information to others only if the law requires it.
+        </Paragraph>
+      </Section>
+
+      <Section title="A parent’s permission for competitions">
+        <Paragraph>
+          To sign up a child, we ask for the child’s name and grade and the
+          parent’s email. We email the parent a 6-digit code. Entering it says
+          that they are the parent or guardian and agree to this policy. A
+          second email a day later has a link to take the permission back.
+        </Paragraph>
+        <Paragraph>
+          Without the code, the child is not signed up, and we delete the name
+          and email from our database within 2 days. We don’t ask students for
+          more than they need to take part.
+        </Paragraph>
+      </Section>
+
+      <Section title="What parents can do">
+        <Rows
+          rows={[
+            [
+              "See it",
+              "Sign in to see scores and results, or contact us for a copy of everything we have about your child.",
+            ],
+            [
+              "Delete it",
+              "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
+            ],
+            [
+              "Stop it",
+              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores. Tricks and quizzes still work without an account.",
+            ],
+          ]}
+        />
+        <Paragraph>
+          You can also email, call or write to us. We first check that the
+          request comes from the parent, for example from the email address of
+          the account. We do what you ask within 7 days.
+        </Paragraph>
+      </Section>
+
+      <Section title="Keeping it safe">
+        <Paragraph>
+          Information travels encrypted and is stored encrypted. Each account
+          can read only its own scores. Children’s competition names and tests
+          can be read only by our server and by us, with the help named above.
+          No website is perfectly safe. If something goes wrong with your
+          child’s information, we will tell you.
+        </Paragraph>
+      </Section>
+
+      <Section title="How long we keep it">
+        <Paragraph>
+          This is our written retention policy. We keep a child’s information
+          only while it is needed for the reason given here, and never forever.
+        </Paragraph>
+        <Rows
+          rows={[
+            [
+              "A competition sign-up without the code",
+              "Kept to wait for the parent’s answer. Deleted within 2 days.",
+            ],
+            [
+              "Account: email, name, picture and sign-in details",
+              "Kept to sign in and find the scores again. Deleted when you delete the account, or after 12 months without use.",
+            ],
+            [
+              "Quiz scores, practice and tricks opened",
+              "Kept to show progress and what to practice. Deleted with the account.",
+            ],
+            [
+              "Child’s name, grade, parent’s email and permission",
+              "Kept to run competitions and show that a parent agreed. Deleted with the account.",
+            ],
+            [
+              "Competition tests and results",
+              "Kept to show results and solutions, and compare over a school year. Deleted with the account.",
+            ],
+            [
+              "Copies of emails we sent",
+              "Kept to find out why an email didn’t arrive. Deleted by Resend after 30 days.",
+            ],
+            [
+              "Request records with internet addresses",
+              "Kept to fix problems and stop misuse. Deleted by Supabase after 7 days. Cloudflare and Expo follow their own rules.",
+            ],
+            [
+              "Database backups",
+              "Kept to recover after a failure. Deleted after 7 days.",
+            ],
+            [
+              "Safety copies before a big change",
+              "Kept to undo a mistake. Deleted within 30 days.",
+            ],
+          ]}
+        />
+        <Paragraph>
+          An account counts as used when someone signs in, opens NumBlitz while
+          signed in, or saves a quiz, practice or test. Deleted information can
+          stay in backups for up to 7 days more. We use backups and safety
+          copies only to repair a failure or mistake, and then delete it again.
+        </Paragraph>
+      </Section>
+
+      <Section title="Changes">
+        <Paragraph>
+          We post changes here with a new date. If we want to collect more about
+          a child in our competitions, or use or share it differently, we first
+          ask the parent for permission again.
+        </Paragraph>
+      </Section>
+    </PlainPage>
+  );
+}

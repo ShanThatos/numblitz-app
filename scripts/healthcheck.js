@@ -397,6 +397,15 @@ const main = async () => {
   await checkPage(context, "sign-in page", "/profile", async (page) => {
     await page.getByText("Sign in with Google").waitFor();
   });
+  // The law asks for both, with a way to reach the owner.
+  for (const name of ["privacy", "support"]) {
+    await checkPage(context, `${name} page`, `/${name}`, async (page) => {
+      await page.getByRole("heading", { name: `NumBlitz ${name}` }).waitFor();
+      for (const kind of ["mailto", "tel"]) {
+        await page.locator(`a[href^="${kind}:"]`).waitFor();
+      }
+    });
+  }
 
   // One typed quiz and one multiple choice quiz, different ones each day.
   const isChoice = (trick) =>

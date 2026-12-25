@@ -205,6 +205,18 @@ const handle = async (request, body) => {
     return { status: 201 };
   }
 
+  // Not the owner's real details, because the pictures are public.
+  if (table === "contact" && method === "GET") {
+    return {
+      json: {
+        name: "Test Owner",
+        address: "1 Test St, Austin, TX 78701",
+        phone: "555-555-0100",
+        email: "owner@example.com",
+      },
+    };
+  }
+
   if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
