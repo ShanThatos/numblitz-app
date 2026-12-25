@@ -9,22 +9,18 @@ import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
 import QuizResults from "~/components/screens/results/QuizResults";
 import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
+import {
+  forgetResults,
+  keepResults,
+  Quiz,
+  takeKeptResults,
+} from "~/lib/quiz/keptResults";
 import { trickPath } from "~/lib/trickPage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
 const PROBLEM_COUNT = 20;
 const QUIZ_MS = 5 * 60 * 1000;
-
-interface Quiz {
-  /** Each quiz on this page has its own. */
-  number: number;
-  problems: MathProblem[];
-  isPractice: boolean;
-  startedAt: number;
-  /** Before this quiz, so that the results can compare. */
-  oldBest?: number;
-}
 
 export default function QuizRoute() {
   const { category, model, clock } = useLocalSearchParams<{
@@ -44,14 +40,24 @@ export default function QuizRoute() {
     latestBest.current = oldBest;
   });
 
-  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  // The results that were here, if the page was loaded again.
+  const [kept] = useState(takeKeptResults);
+  const [quiz, setQuiz] = useState<Quiz | null>(kept?.quiz ?? null);
   const [result, setResult] = useState<(QuizResult & { time: number }) | null>(
-    null,
+    kept?.result ?? null,
   );
+  const [isSaved, setIsSaved] = useState(kept?.isSaved ?? false);
+  useEffect(() => {
+    if (quiz && result) keepResults({ quiz, result, isSaved });
+    else forgetResults();
+  }, [isSaved, quiz, result]);
+  // Not when the page is loaded again: that doesn't run this.
+  useEffect(() => forgetResults, []);
   const [failed, setFailed] = useState(false);
 
   const start = useCallback((problems: MathProblem[], isPractice: boolean) => {
     setResult(null);
+    setIsSaved(false);
     setQuiz((previous) => ({
       number: (previous?.number ?? 0) + 1,
       problems,
@@ -81,14 +87,16 @@ export default function QuizRoute() {
 
   // The clock starts with the problems, so everything else has to be here first.
   const isReady = !!trick;
+  const keptModel = useRef(kept ? model : null);
   useEffect(() => {
+    if (keptModel.current === model) return;
     // Every state change in it happens after the problems arrive.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isReady) void load();
     return () => {
       latestRequest.current = null;
     };
-  }, [isReady, load]);
+  }, [isReady, load, model]);
 
   const loadAgain = () => {
     setQuiz(null);
@@ -145,6 +153,10 @@ export default function QuizRoute() {
       time={result.time}
       timeRanOut={result.reason === "time"}
       isPractice={quiz.isPractice}
+      isSaved={isSaved}
+      onSaved={() => {
+        setIsSaved(true);
+      }}
       onRedo={(problems) => {
         start(problems, true);
       }}

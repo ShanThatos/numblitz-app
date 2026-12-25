@@ -41,6 +41,8 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       time={90}
       timeRanOut={false}
       isPractice={false}
+      isSaved={false}
+      onSaved={jest.fn()}
       onRedo={jest.fn()}
       onNew={jest.fn()}
       onSeeTrick={jest.fn()}
@@ -76,6 +78,14 @@ test("scores unanswered problems as skipped", async () => {
   screen.getByText("1 wrong, 1 skipped");
   screen.getByText("1:30 in all");
   screen.getByText("about 30 seconds each");
+});
+
+test("doesn't save results again when their page is loaded again", async () => {
+  mockSession(signedIn);
+  const insert = mockInsert(() => Promise.resolve());
+  await render(resultsPage(["$5$", "$5$"], { isSaved: true }));
+  screen.getByText("50%");
+  expect(insert).not.toHaveBeenCalled();
 });
 
 test("copes with time running out before any answer", async () => {
