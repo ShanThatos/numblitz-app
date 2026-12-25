@@ -93,6 +93,14 @@ export const withPlaces = <T extends { score: number; missed: number }>(
   return sorted.map((entry, i) => ({ ...entry, place: places[i] }));
 };
 
+/** How a test is scored, in one sentence. */
+export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
+  const start = `${right.toString()} points for each right, ${(-wrong).toString()} off for each`;
+  return skipped === wrong
+    ? `${start} miss.`
+    : `${start} wrong, ${skipped ? (-skipped).toString() : "nothing"} off for each skipped.`;
+};
+
 /** The lowest and highest right answer. The server does the same (estimate.ts). */
 export const estimateRange = (exact: number) => [
   Math.ceil(exact * 0.95 - 1e-9),

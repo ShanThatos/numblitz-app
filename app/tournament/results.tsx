@@ -19,6 +19,7 @@ import {
   dayAndHour,
   LEVELS,
   ordinal,
+  pointsText,
   withPlaces,
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
@@ -171,7 +172,7 @@ export default function TournamentResultsScreen() {
                   (review.reached
                     ? `Reached question ${review.reached.toString()}: ${review.right.toString()} right, ${missed.toString()} missed.\n`
                     : "No questions answered.\n")}
-                {"5 points for each right, 4 off for each miss."}
+                {pointsText(review.points)}
               </Text>
             </View>
           }

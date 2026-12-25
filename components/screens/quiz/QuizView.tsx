@@ -338,7 +338,7 @@ export default function QuizView({
         onSelect={choose}
       />
       <Button look="ink" onPress={enter}>
-        Enter
+        {state.choice || endsAt === undefined ? "Enter" : "Skip"}
       </Button>
     </View>
   ) : (

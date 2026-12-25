@@ -9,6 +9,7 @@ import {
   missedTrickNames,
   missesOf,
   ordinal,
+  pointsText,
   publicName,
   withPlaces,
 } from "~/lib/tournament";
@@ -132,4 +133,13 @@ test("shows others a first name and an initial", () => {
     "Mary S.",
     "Leo",
   ]);
+});
+
+test("says how a test is scored", () => {
+  expect(pointsText({ right: 5, wrong: -4, skipped: -4 })).toBe(
+    "5 points for each right, 4 off for each miss.",
+  );
+  expect(pointsText({ right: 5, wrong: -2, skipped: 0 })).toBe(
+    "5 points for each right, 2 off for each wrong, nothing off for each skipped.",
+  );
 });
