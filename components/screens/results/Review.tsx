@@ -22,9 +22,12 @@ const MARK_COLORS: Record<Mark, string> = {
 export const MarkNumber = ({
   number,
   mark,
+  star,
 }: {
   number: number;
   mark: Mark;
+  /** Contests put one at each estimate. */
+  star?: boolean;
 }) => (
   <View
     className={cn(
@@ -32,7 +35,10 @@ export const MarkNumber = ({
       MARK_COLORS[mark],
     )}
   >
-    <Text className="text-[15px] font-bold">{number}</Text>
+    <Text className="text-[15px] font-bold">
+      {star && "*"}
+      {number}
+    </Text>
   </View>
 );
 

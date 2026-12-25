@@ -1,4 +1,4 @@
-import { Box, layoutTex, MathWeight } from "./latex/layout";
+import { Box, layoutTex, MathFont, MathWeight } from "./latex/layout";
 import { parseTex, texToPlain, texToSpeech } from "./latex/parse";
 
 /**
@@ -18,7 +18,11 @@ export type MathPiece =
 const DOLLAR = "\uE000";
 
 /** Null when a formula needs KaTeX. */
-const parseLine = (source: string, weight: MathWeight): MathLine | null => {
+const parseLine = (
+  source: string,
+  weight: MathWeight,
+  font?: MathFont,
+): MathLine | null => {
   const parts = source.replace(/\\\$/g, DOLLAR).split("$");
   if (parts.length % 2 === 0) return null;
   const words: MathPiece[][] = [[]];
@@ -31,7 +35,7 @@ const parseLine = (source: string, weight: MathWeight): MathLine | null => {
       if (nodes.length) {
         words[words.length - 1].push({
           type: "tex",
-          boxes: layoutTex(nodes, weight),
+          boxes: layoutTex(nodes, weight, undefined, font),
         });
       }
       speech += texToSpeech(nodes);
@@ -59,7 +63,13 @@ const parseLine = (source: string, weight: MathWeight): MathLine | null => {
 
 const cache = new Map<string, MathLine | null>();
 
-export const parseMathText = (source: string, weight: MathWeight = 400) => {
+/** In the app's own font, or in another. */
+export const parseMathText = (
+  source: string,
+  weight: MathWeight = 400,
+  font?: MathFont,
+) => {
+  if (font) return parseLine(source, weight, font);
   const key = weight.toString() + source;
   let line = cache.get(key);
   if (line === undefined) {

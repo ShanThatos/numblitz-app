@@ -33,11 +33,11 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const colors = useColors();
   const { number, mark, problem, answer, exact, steps } = miss;
   // Its own steps say more than the trick in general.
-  const help = steps ? "" : helpFor(miss, trick);
+  const help = steps && exact === undefined ? "" : helpFor(miss, trick);
   return (
     <View className="gap-2.5 rounded-[18px] border border-line bg-card px-4 pb-2 pt-3.5">
       <View className="flex-row items-center gap-3">
-        <MarkNumber number={number} mark={mark} />
+        <MarkNumber number={number} mark={mark} star={exact !== undefined} />
         <View className="flex-1">
           <ProblemText size={(width) => (width > 9 ? 17 : 21)} weight={700}>
             {problem.question}

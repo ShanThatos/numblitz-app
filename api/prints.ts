@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
+import { LessonStep } from "~/lib/trickPage";
 import { ask, TestReview, Tournament, TournamentRefusal } from "./tournaments";
 
 export interface PrintSummary {
@@ -11,7 +12,13 @@ export interface PrintSummary {
 /** A test on paper. It is saved, so that it can be printed again. */
 export interface PrintedTest extends PrintSummary {
   questions: TestReview["questions"];
+  /** For each question, how to work it out, or null where its trick has no steps. */
+  steps?: (LessonStep[] | null)[];
 }
+
+/** Short enough to tell tests apart, and on all of their pages. */
+export const testCode = ({ id }: Pick<PrintedTest, "id">) =>
+  id.slice(0, 5).toUpperCase();
 
 /** The tests that this account made, newest first, and how many more it can make this month. */
 export const usePrints = () => {

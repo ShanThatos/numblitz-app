@@ -47,7 +47,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/teachers": {
     title: "Printable Number Sense Tests with Answer Keys | NumBlitz",
     description:
-      "Make number sense practice tests to print, for elementary and middle school: 80 new problems each, with an answer key. For teachers, math clubs and practice at home.",
+      "Make number sense practice tests to print, for elementary and middle school: 80 new problems each, with an answer key and solutions. For teachers, math clubs and practice at home.",
     isListed: true,
   },
 };
