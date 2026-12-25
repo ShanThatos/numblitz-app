@@ -17,7 +17,9 @@ export function ContactDetails() {
   }
   return (
     <View className="gap-1">
-      <Text className="text-lg leading-7 font-semibold">{contact.name}</Text>
+      <Text className="text-lg leading-7 font-semibold">
+        {contact.company ?? contact.name}
+      </Text>
       <ContactLink href={`mailto:${contact.email}`} text={contact.email} />
       <ContactLink href={`tel:${contact.phone}`} text={contact.phone} />
       <Text className="text-lg leading-7">{contact.address}</Text>

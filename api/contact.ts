@@ -9,7 +9,7 @@ export const useContact = () =>
       (
         await supabase
           .from("contact")
-          .select("name, address, phone, email")
+          .select("name, company, address, phone, email")
           .single()
           .throwOnError()
       ).data,
