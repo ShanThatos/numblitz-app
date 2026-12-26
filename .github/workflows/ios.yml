@@ -1,11 +1,16 @@
 # Uses the iOS app on a simulated iPhone and iPad, the way a learner would.
 # Free, because this repo is public. Pictures of every screen are saved with the run.
+# On a pull request it uses only the iPhone. Started by hand, it uses both.
 # Run it by hand on the exact commit of every App Store release:
 #   gh api -X POST repos/ShanThatos/numblitz-app/actions/workflows/ios.yml/dispatches -f ref=main
 name: iOS app
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: Run only the checks with these words in their names, such as search|dark, on the iPhone
+        default: ""
   pull_request:
     paths:
       - package-lock.json
@@ -128,7 +133,8 @@ jobs:
         # GitHub gives this account 5 Macs at a time, for all runs together. The
         # iPad has not found a bug yet that the iPhone missed, so a pull request
         # uses only the iPhone.
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[
+        include:
+          ${{ fromJSON(inputs.only && '[{"device":"iPhone 17","part":0}]' || github.event_name == 'pull_request' && '[
           {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2}
           ]' || '[
           {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2},
@@ -167,7 +173,9 @@ jobs:
           SIMCTL_CHILD_USE_PORT=8100 nohup xcrun simctl launch --console-pty "$UDID" \
             "$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$runner/Info.plist")" > wda.log 2>&1 &
       - name: Use the app
-        run: node scripts/ios/test.js "$UDID" pictures --part=${{ matrix.part }} ${{ matrix.options }}
+        env:
+          ONLY: ${{ inputs.only }}
+        run: node scripts/ios/test.js "$UDID" pictures --part=${{ matrix.part }} ${{ matrix.options }} ${ONLY:+"--only=$ONLY"}
       - if: ${{ !cancelled() }}
         name: Collect what the app logged
         run: |
