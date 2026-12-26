@@ -8,12 +8,15 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 
+const contest = require("./contest");
+
 const env = require("../../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
 const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
 const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
+const CONTEST = "/functions/v1/contest";
 const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
 const USER = {
@@ -111,6 +114,15 @@ const getProblems = async (trick, amount) => {
   );
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${trick}`);
   return (await response.json()).problems;
+};
+
+const getSteps = async (problem) => {
+  const response = await fromProblemServer("/steps", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ trick: problem.name, problems: [problem] }),
+  });
+  return response.ok ? ((await response.json()).steps?.[0] ?? null) : null;
 };
 
 // The parts of the database that belong to one account.
@@ -279,7 +291,8 @@ const handle = async (request, body) => {
     };
   }
   if (pathname === "/auth/v1/user" && signedIn) return { json: USER };
-  if (pathname === "/auth/v1/token") {
+  // The second one takes the code from the email.
+  if (pathname === "/auth/v1/token" || pathname === "/auth/v1/verify") {
     return {
       json: {
         access_token: TOKEN,
@@ -314,24 +327,33 @@ const handle = async (request, body) => {
         prints_locked: false,
         can_pay: false,
         is_test: false,
-        free_until: null,
+        free_until: contest.state.member ? contest.freeUntil() : null,
         payment: null,
       },
     };
   }
 
-  // Nobody here is a member, so the profile page shows the scores.
-  if (pathname === "/functions/v1/contest/progress" && signedIn)
-    return { json: { member: false } };
-
-  if (
-    pathname === "/functions/v1/contest/student" &&
-    method === "POST" &&
-    signedIn
-  ) {
-    const { name, grade } = JSON.parse(body);
-    Object.assign(state.profile, { full_name: name, grade });
-    return { json: { name, grade } };
+  if (pathname.startsWith(CONTEST)) {
+    // Without it, a membership that was paid on the website would count here.
+    if (request.headers["x-numblitz-app"] !== "ios")
+      return { status: 400, json: { detail: "the app didn't say what it is" } };
+    const path = pathname.slice(CONTEST.length);
+    const sent = body ? JSON.parse(body) : undefined;
+    const answer = await contest.handle(`${method} ${path}`, {
+      params: searchParams,
+      body: sent,
+      signedIn,
+      token: "test-token-hash",
+      getSteps,
+    });
+    if (answer) {
+      const student = path === "/student" ? sent : contest.state.student;
+      if (student && ["/student", "/enter"].includes(path)) {
+        const { name, grade } = student;
+        Object.assign(state.profile, { full_name: name, grade });
+      }
+      return answer;
+    }
   }
 
   const table = pathname.replace("/rest/v1/", "");

@@ -87,11 +87,11 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- A new look, with tricks sorted into drawers so they're easy to find.
-- Type a problem like 32 x 25 and see which tricks work on it.
-- Every trick page is rewritten, with clear steps and more worked examples.
-- New tricks to learn.
-- Choose light or dark colors.`;
+const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 1 to 8. A parent signs up their student with an email address.
+- Missed a problem? See how to work out that exact problem, step by step.
+- New tricks, from averages and angles to ratios and square roots.
+- NumBlitz now remembers the tricks you finished without an account, and offers the next one.
+- Numbers and fractions that are easier to read, and smoother loading.`;
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -108,6 +108,9 @@ const NEW_AGE_RATING_ANSWERS = {
   socialMediaAgeRestricted: false,
   userGeneratedContent: false,
 };
+
+// The Saturday competitions, which are a small part of the app.
+const CONTESTS = "INFREQUENT_OR_MILD";
 
 // The library doesn't know the newest questions, so ask Apple directly.
 async function answerAgeRating(context, id, attributes) {
@@ -215,6 +218,7 @@ async function submit(apple, context, versionString, buildNumber) {
       ([question]) => rating.attributes[question] === null,
     ),
   );
+  if (rating.attributes.contests === "NONE") unanswered.contests = CONTESTS;
   if (Object.keys(unanswered).length) {
     await answerAgeRating(context, rating.id, unanswered);
   }

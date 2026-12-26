@@ -290,8 +290,8 @@ class Phone {
       console.log(`NOTE  ${name} shows "${box?.value}" after typing "${text}"`);
       if (tries === 3) throw new Error(`${name} never showed "${text}"`);
       const found = await this.call("POST", `${this.session}/element`, {
-        using: "class name",
-        value: "XCUIElementTypeTextField",
+        using: "predicate string",
+        value: `type == "XCUIElementTypeTextField" AND label == "${name}"`,
       });
       const id = Object.values(found)[0];
       await this.call("POST", `${this.session}/element/${id}/clear`, {});
