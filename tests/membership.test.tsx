@@ -52,12 +52,12 @@ test.each<[string, Partial<Membership>]>([
   // Nothing about paying shows while it is off.
   ["", { is_on: false }],
   [
-    "Free until February 16, 2099",
+    "Free until February\u00A016,\u00A02099",
     { is_on: false, free_until: PAYMENT.renews_at },
   ],
-  ["Renews February 16, 2099", { payment: PAYMENT }],
+  ["Renews February\u00A016,\u00A02099", { payment: PAYMENT }],
   [
-    "Ends February 16, 2099",
+    "Ends February\u00A016,\u00A02099",
     { payment: { ...PAYMENT, ends_at: PAYMENT.renews_at } },
   ],
   [
