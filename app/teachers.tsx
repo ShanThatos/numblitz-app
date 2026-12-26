@@ -11,42 +11,36 @@ import {
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
+import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import useGoBack from "~/hooks/use-go-back";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { download } from "~/lib/print/download";
 import { day, LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Link } from "expo-router";
+import { ChevronLeft } from "lucide-react-native";
+import { DateTime } from "luxon";
 import { Platform, View } from "react-native";
 
 const FILES = [
-  { part: "test", label: "Test" },
-  { part: "key", label: "Key and solutions" },
-  { part: "all", label: "Combined" },
+  { part: "test", label: "Test", spoken: "Test" },
+  { part: "key", label: "Answer key", spoken: "Answer key and solutions" },
+  { part: "all", label: "Combined", spoken: "Combined" },
 ] as const;
 type Part = (typeof FILES)[number]["part"];
 
 type Kind = Pick<PrintSummary, "subject" | "level">;
-const KINDS: (Kind & { label: string })[] = [
-  {
-    subject: "number_sense",
-    level: "elementary",
-    label: "Print a new elementary number sense test",
-  },
-  {
-    subject: "number_sense",
-    level: "middle",
-    label: "Print a new middle school number sense test",
-  },
-  {
-    subject: "math",
-    level: "middle",
-    label: "Print a new middle school general math test",
-  },
-];
+const KINDS = {
+  number_sense: ["elementary", "middle"],
+  math: ["middle"],
+} as const;
+
+const monthOf = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL yyyy");
 
 const makePdf = async (part: Part, test: PrintedTest) => {
   // Only this page needs the font for paper, so others don't load it.
@@ -62,48 +56,105 @@ const savePdf = async (part: Part, test: PrintedTest) => {
   download(part === "test" ? name : `${name}-${part}`, pdf);
 };
 
-const PrintCard = ({ print }: { print: PrintSummary }) => {
+/** When and what, and a button for each file. On a phone the buttons go below. */
+const PrintRow = ({ print }: { print: PrintSummary }) => {
+  const wide = useWideScreen();
   const save = useMutation({
     mutationFn: async (part: Part) => {
       await savePdf(part, await getPrint(print.id));
     },
   });
   return (
-    <View className="gap-3 rounded-[18px] border border-line bg-card px-4 py-3.5">
-      <View>
-        <Text className="text-[19px] font-semibold">
-          {SUBJECTS[print.subject]}, {LEVELS[print.level].toLowerCase()}
-        </Text>
-        <Text className="text-[15px] text-soft">
-          {testCode(print)}, {day(print.created_at)}
-        </Text>
-      </View>
-      <View className="flex-row flex-wrap gap-2">
-        {FILES.map(({ part, label }) => (
-          <Button
-            key={part}
-            small
-            look={part === "test" ? "strong" : "outline"}
-            loading={save.isPending && save.variables === part}
-            disabled={save.isPending}
-            aria-label={`${label} ${testCode(print)}`}
-            onPress={() => {
-              save.mutate(part);
-            }}
-          >
-            {label}
-          </Button>
-        ))}
+    <View className="gap-2 px-4 py-3">
+      <View className={wide ? "flex-row items-center gap-3" : "gap-2"}>
+        <View className={wide ? "flex-1" : ""}>
+          <Text className="text-[17px] font-semibold">
+            {day(print.created_at)}
+          </Text>
+          <Text className="text-[15px] text-soft">
+            {LEVELS[print.level]} {SUBJECTS[print.subject].toLowerCase()},{" "}
+            <Text className="text-[13px] text-soft">{testCode(print)}</Text>
+          </Text>
+        </View>
+        <View className="flex-row gap-2">
+          {FILES.map(({ part, label, spoken }) => (
+            <Button
+              key={part}
+              small
+              look="outline"
+              loading={save.isPending && save.variables === part}
+              disabled={save.isPending}
+              aria-label={`${spoken} ${testCode(print)}`}
+              onPress={() => {
+                save.mutate(part);
+              }}
+            >
+              {label}
+            </Button>
+          ))}
+        </View>
       </View>
       <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
     </View>
   );
 };
 
+const PrintRows = ({ tests }: { tests: PrintSummary[] }) => (
+  <View className="overflow-hidden rounded-[18px] border border-line bg-card">
+    {tests.map((print, i) => (
+      <View key={print.id} className={i ? "border-t border-line" : ""}>
+        <PrintRow print={print} />
+      </View>
+    ))}
+  </View>
+);
+
+const Heading = ({ children }: { children: string }) => (
+  <Text role="heading" aria-level={2} className="text-xl font-bold">
+    {children}
+  </Text>
+);
+
+/** The rest stays closed, so that the page never gets long by itself. */
+const SHOWN = 5;
+
+const PastPrints = ({ tests }: { tests: PrintSummary[] }) => {
+  const [isAll, setIsAll] = useState(false);
+  const older = tests.slice(SHOWN);
+  const months = [...new Set(older.map((x) => monthOf(x.created_at)))];
+  return (
+    <View className="gap-2.5">
+      <Heading>Your tests</Heading>
+      <PrintRows tests={tests.slice(0, SHOWN)} />
+      {isAll
+        ? months.map((month) => (
+            <View key={month} className="gap-2.5 pt-3">
+              <Text role="heading" aria-level={3} className="font-semibold">
+                {month}
+              </Text>
+              <PrintRows
+                tests={older.filter((x) => monthOf(x.created_at) === month)}
+              />
+            </View>
+          ))
+        : older.length > 0 && (
+            <Button
+              look="outline"
+              onPress={() => {
+                setIsAll(true);
+              }}
+            >
+              {`Show ${older.length.toString()} older ${older.length === 1 ? "test" : "tests"}`}
+            </Button>
+          )}
+    </View>
+  );
+};
+
 const Prints = () => {
+  const wide = useWideScreen();
   const { data, isError, refetch } = usePrints();
   const make = useMakePrint();
-  const [latest, setLatest] = useState<string>();
   const print = useMutation({
     mutationFn: async (kind: Kind) => {
       await savePdf("test", await make.mutateAsync(kind));
@@ -124,37 +175,48 @@ const Prints = () => {
       </Link>
     </View>
   ) : (
-    <>
-      <View className="gap-3">
-        {KINDS.map(({ label, ...kind }) => (
-          <Button
-            key={label}
-            look="outline"
-            loading={print.isPending && latest === label}
-            disabled={print.isPending || !left}
-            onPress={() => {
-              setLatest(label);
-              print.mutate(kind);
-            }}
-          >
-            {label}
-          </Button>
-        ))}
-      </View>
-      <Text className="text-center text-[15px] text-soft">
+    <View className="gap-5">
+      {(["number_sense", "math"] as const).map((subject) => (
+        <View key={subject} className="gap-2.5">
+          <Heading>{SUBJECTS[subject]}</Heading>
+          <View className={wide ? "flex-row gap-3" : "gap-2.5"}>
+            {KINDS[subject].map((level) => (
+              <Button
+                key={level}
+                className={wide ? "flex-1" : ""}
+                loading={
+                  print.isPending &&
+                  print.variables.subject === subject &&
+                  print.variables.level === level
+                }
+                disabled={print.isPending || !left}
+                aria-label={`Print a new ${LEVELS[level].toLowerCase()} ${SUBJECTS[subject].toLowerCase()} test`}
+                onPress={() => {
+                  print.mutate({ subject, level });
+                }}
+              >
+                {`Print a new ${LEVELS[level].toLowerCase()} test`}
+              </Button>
+            ))}
+            {/* Keeps a single button as wide as the ones above it. */}
+            {wide && KINDS[subject].length === 1 && (
+              <View className="flex-1 px-4" />
+            )}
+          </View>
+        </View>
+      ))}
+      <Text className="text-[15px] text-soft">
         {left
           ? `${left.toString()} of 10 left this month`
           : "You printed all 10 new tests for this month. You can still print the ones below again."}
       </Text>
       <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
-    </>
+    </View>
   );
   return (
     <>
       {maker}
-      {tests.map((print) => (
-        <PrintCard key={print.id} print={print} />
-      ))}
+      {tests.length > 0 && <PastPrints tests={tests} />}
     </>
   );
 };
@@ -188,36 +250,51 @@ const Sample = () => {
 /** For teachers and math club sponsors, or anyone who practices on paper. */
 export default function TeachersScreen() {
   const { session, loading } = useSession();
+  const goBack = useGoBack("/tests");
   return (
-    <PlainPage title="Print new tests" parent="/tests">
-      <Text className="text-lg leading-7">
-        New problems every time, with an answer key and solutions.
-      </Text>
-      {Platform.OS !== "web" ? (
+    <SectionPage
+      title="Print new tests"
+      narrow
+      hasAccountButton={false}
+      before={
+        <IconButton
+          icon={ChevronLeft}
+          label="Back"
+          className="-ml-2"
+          onPress={goBack}
+        />
+      }
+    >
+      <View className="gap-6">
         <Text className="text-lg leading-7">
-          To print one, open numblitz.app/teachers on a computer.
+          New problems every time, with an answer key and solutions.
         </Text>
-      ) : session ? (
-        <Prints />
-      ) : loading ? (
-        <Loading />
-      ) : (
-        <>
-          <Sample />
+        {Platform.OS !== "web" ? (
           <Text className="text-lg leading-7">
-            Sign in to print new ones and find them again later.
+            To print one, open numblitz.app/teachers on a computer.
           </Text>
-          <SignInChoices to="/teachers" />
-          <PrivacyLink />
-        </>
-      )}
-      <Text className="text-lg leading-7">
-        There is also a{" "}
-        <Link href="/tournament" className="underline">
-          live online competition
-        </Link>{" "}
-        every Saturday.
-      </Text>
-    </PlainPage>
+        ) : session ? (
+          <Prints />
+        ) : loading ? (
+          <Loading />
+        ) : (
+          <>
+            <Sample />
+            <Text className="text-lg leading-7">
+              Sign in to print new ones and find them again later.
+            </Text>
+            <SignInChoices to="/teachers" />
+            <PrivacyLink />
+          </>
+        )}
+        <Text className="text-lg leading-7">
+          There is also a{" "}
+          <Link href="/tournament" className="underline">
+            live online competition
+          </Link>{" "}
+          every Saturday.
+        </Text>
+      </View>
+    </SectionPage>
   );
 }
