@@ -262,7 +262,9 @@ create table public.trick_versions (
   rules text default ''::text not null,
   middle smallint[],
   elementary smallint[],
-  math smallint[]
+  math smallint[],
+  middle_chance smallint,
+  elementary_chance smallint
 );
 alter table public.trick_versions enable row level security;
 
@@ -332,8 +334,10 @@ alter table public.tournament_students add constraint tournament_students_grade_
 alter table public.tournament_students add constraint tournament_students_name_check CHECK (((name = btrim(name)) AND ((char_length(name) >= 2) AND (char_length(name) <= 40))));
 alter table public.tournament_students add constraint tournament_students_parent_email_check CHECK ((char_length(parent_email) <= 200));
 alter table public.trick_versions add constraint trick_versions_elementary_check CHECK (((cardinality(elementary) = 2) AND (1 <= elementary[1]) AND (elementary[1] <= elementary[2]) AND (elementary[2] <= 80)));
+alter table public.trick_versions add constraint trick_versions_elementary_chance_check CHECK ((elementary_chance > 0));
 alter table public.trick_versions add constraint trick_versions_math_check CHECK (((cardinality(math) = 2) AND (1 <= math[1]) AND (math[1] <= math[2]) AND (math[2] <= 50)));
 alter table public.trick_versions add constraint trick_versions_middle_check CHECK (((cardinality(middle) = 2) AND (1 <= middle[1]) AND (middle[1] <= middle[2]) AND (middle[2] <= 80)));
+alter table public.trick_versions add constraint trick_versions_middle_chance_check CHECK ((middle_chance > 0));
 alter table private.account_use add constraint account_use_account_id_fkey FOREIGN KEY (account_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public.competition_mail add constraint competition_mail_contest_id_fkey FOREIGN KEY (contest_id) REFERENCES contests(id) ON DELETE CASCADE;
 alter table public.competition_mail add constraint competition_mail_student_id_fkey FOREIGN KEY (student_id) REFERENCES tournament_students(id) ON DELETE CASCADE;
