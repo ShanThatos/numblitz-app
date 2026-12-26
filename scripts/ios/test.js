@@ -827,8 +827,8 @@ const main = async () => {
       ["Shapes and Measuring", "Right Triangles"],
       ["Counting and Averages", "Counting & Probability"],
     ]) {
-      await scrollTo(new RegExp(`^${drawer}, `));
-      await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await scrollTo(new RegExp(`^${drawer}, `, "i"));
+      await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
