@@ -47,21 +47,21 @@ const Terms = () => {
             ? `NumBlitz is run by ${contact.company ?? contact.name}.`
             : "How to reach us:"}
         </Text>
-        <ContactDetails />
+        <ContactDetails hasName={false} />
       </Section>
       <Section title="Membership">
         It costs $10 a month for one student. We charge your card when you join
         and every month after that, until you cancel.
       </Section>
       <Section title="Canceling">
-        Cancel on your profile page at any time. You keep the membership until
-        the end of the month you paid for, and we don’t charge you again.
-        Deleting the account also ends the membership.
+        Cancel under Account at any time. You keep the membership until the end
+        of the month you paid for, and we don’t charge you again. Deleting the
+        account also ends the membership.
       </Section>
       <Section title="Refunds">
         Ask within 14 days of a charge and we’ll give that charge back, for any
         reason. If we call off all the competitions in a month, we’ll refund
-        that month without being asked.
+        that month, and you don’t have to ask.
       </Section>
       <Section title="Price changes">
         We’ll email you at least 30 days before a new price. You can cancel
@@ -91,17 +91,13 @@ const Terms = () => {
 export default function TermsScreen() {
   const { data, isError, refetch } = useMembership();
   return (
-    <PlainPage
-      title="NumBlitz terms"
-      parent="/membership"
-      className="max-w-[640px] gap-7"
-    >
+    <PlainPage title="Terms" parent="/membership" isText>
       {!data ? (
         <Loading failed={isError} onRetry={() => void refetch()} />
       ) : data.is_on && Platform.OS === "web" ? (
         <Terms />
       ) : (
-        <Text className="leading-6">There is nothing to see here yet.</Text>
+        <Text className="leading-6">There are no terms yet.</Text>
       )}
     </PlainPage>
   );

@@ -123,7 +123,7 @@ test("puts a star at an estimate", () => {
   expect(numberOf(question(), 10)).toBe("11.");
 });
 
-test("prints the steps after the key, or only the answers without them", () => {
+test("prints the steps after the key, or only the key without them", () => {
   const pagesOf = (file: string) => Number(/Count (\d+) /.exec(file)?.[1]);
   const step = (math: string) => ({ do: "Do this.", math: [math] });
   const withSteps = (math: string) => ({
@@ -131,6 +131,7 @@ test("prints the steps after the key, or only the answers without them", () => {
     steps: test80.questions.map(() => [step(math), step(math), step(math)]),
   });
   const short = pagesOf(printKey(test80));
+  expect(short).toBe(1);
   const long = pagesOf(printKey(withSteps("$25 \\times 4 = 100$")));
   expect(long).toBeGreaterThan(short);
   expect(pagesOf(printAll(withSteps("$25 \\times 4 = 100$")))).toBe(long + 2);
@@ -139,6 +140,28 @@ test("prints the steps after the key, or only the answers without them", () => {
   expect(pagesOf(printKey(withSteps("5 €")))).toBe(short);
   expect(log).toHaveBeenCalledTimes(80);
   log.mockRestore();
+});
+
+test("leaves questions without steps out of the solutions, and says so", () => {
+  const step = { do: "Do this.", math: ["$2 + 2 = 4$"] };
+  const textOf = (steps: PrintedTest["steps"]) => {
+    const text = jest.spyOn(Pdf.prototype, "box");
+    printKey({ ...test80, steps });
+    const drawn = text.mock.calls
+      .map(([box]) => box.shapes.map(({ char }) => char).join(""))
+      .join("");
+    text.mockRestore();
+    return drawn.slice(drawn.indexOf("Solutions"));
+  };
+  const some = textOf(
+    test80.questions.map((_, i) => ([4, 36].includes(i) ? [step] : null)),
+  );
+  expect(some.match(/Dothis/g)).toHaveLength(2);
+  expect(some).toContain("Theotheranswersareintheanswerkey.");
+  // They keep the numbers they have on the test.
+  expect(some).toMatch(/5\..*37\./);
+  const all = textOf(test80.questions.map(() => [step]));
+  expect(all).not.toContain("Theotheranswers");
 });
 
 test("prints a remainder question", () => {
@@ -188,12 +211,16 @@ test("is an empty but whole file without pages' contents", () => {
   expect(pdf.toString()).toContain("/Count 1 ");
 });
 
-test("the sample has 80 problems, all with steps, and fits on its pages", () => {
+test("the sample has 80 problems, most with steps, and fits on its pages", () => {
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
-  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(80);
+  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(72);
+  // It would say here which steps can't be drawn.
+  const log = jest.spyOn(console, "error").mockImplementation();
   expect(printTest(paper)).toContain("/Count 2");
-  expect(printAll(paper)).toContain("/Count 7");
+  expect(printAll(paper)).toContain("/Count 8");
+  expect(log).not.toHaveBeenCalled();
+  log.mockRestore();
 });
 
 const choices = ["$7$", "$\\frac{3}{4}$", "$x + 2$", "$12$ dollars", "$-1$"];
@@ -213,9 +240,9 @@ test("prints a general math test on both sides of two sheets", () => {
     (x) => `${x} square centimeters in all of the boxes`,
   );
   expect(() => printTest(mathTest({ choices: long }))).not.toThrow();
-  // One page of letters, and the solutions.
-  expect(printKey(mathTest())).toMatch(/\/Count [2-4] /);
-  expect(printAll(mathTest())).toMatch(/\/Count [6-8] /);
+  // One page of letters, and no solutions, because these have no steps.
+  expect(printKey(mathTest())).toMatch(/\/Count 1 /);
+  expect(printAll(mathTest())).toMatch(/\/Count 5 /);
 });
 
 test("says which test it is and when it was made, on every page", () => {

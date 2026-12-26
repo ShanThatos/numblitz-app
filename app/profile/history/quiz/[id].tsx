@@ -25,7 +25,11 @@ export default function PastQuizScreen() {
   if (!data) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()} />
+        <Loading
+          parent="/progress"
+          failed={isError}
+          onRetry={() => void refetch()}
+        />
       </View>
     );
   }

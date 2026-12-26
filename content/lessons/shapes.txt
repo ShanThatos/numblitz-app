@@ -4,25 +4,25 @@
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
 learn Area counts squares
-say Area is how many squares cover a shape. 3 rows of 5 squares are 15 squares. That is all that long × wide means.
+say Area is how many squares cover a shape. 3 rows of 5 squares are 15 squares. That is all that length × width means.
 learn Perimeter goes around
-say Perimeter is how far you walk, once around the edge. It is the same shape, but another question.
+say Perimeter is how far you walk, once around the edge. It is the same shape, but a different question.
 show 3 + 5 + 3 + 5 = 16
 learn Other shapes come from rectangles
 say A triangle is half of a rectangle with the same base and height, so divide by 2.
 show {3 × 5/2} = 7.5
-say A trapezoid is as big as a rectangle that is as long as the average of its two bases.
+say For a trapezoid, average the two bases. A rectangle with that base and the same height has the same area.
 learn Volume counts cubes
 say Count the cubes in the bottom layer. Then multiply by the number of layers. This works for boxes and for cylinders, and a cone is a third of its cylinder.
 show 3 × 5 × 2 = 30
 ## Rectangles
-= $\text{area} = \text{long} \times \text{wide}$
-= $\text{perimeter} = 2 \times (\text{long} + \text{wide})$
+= $\text{area} = \text{length} \times \text{width}$
+= $\text{perimeter} = 2 \times (\text{length} + \text{width})$
 ? A square has area 144. What is its perimeter? ==> 48
 check 4*Math.sqrt(144)
 1. Use what you know to find the missing side.
 - 12 × 12 = 144, so the side is 12
-2. Put the sides in the formula they ask for.
+2. Put the sides in the formula you need.
 - 2 × (12 + 12) = 48
 + From area to perimeter : A rectangle has area 96 and length 12. What is its perimeter? ==> 40
 check 2*(12+96/12)
@@ -32,7 +32,7 @@ check 2*(12+96/12)
 check 9*(15-9)
 - 30 ÷ 2 = 15 ; 15 − 9 = 6
 - 9 × 6 = 54
-+ A square’s diagonal: area is half of its square : A square has diagonal 10. What is its area? ==> 50
++ From the diagonal: square it, then take half : A square has diagonal 10. What is its area? ==> 50
 check 10*10/2
 - No side needed
 - {10 × 10/2} = 50
@@ -56,14 +56,14 @@ check 10*16/2
 - 5 × 16 = 80
 why Two copies of a trapezoid, one upside down, fit together. They make a shape 8 + 14 long and 5 high.
 ## Cubes & boxes
-= $\text{volume} = \text{long} \times \text{wide} \times \text{high}$
+= $\text{volume} = \text{length} \times \text{width} \times \text{height}$
 = $\text{cube volume} = \text{edge}^3$
 = $\text{cube surface} = 6 \times \text{edge}^2$
 ? A cube has surface area 54. What is its volume? ==> 27
 check Math.sqrt(54/6)**3
 1. Use what you know to find the edges.
 - 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
-2. Put the edges in the formula they ask for.
+2. Put the edges in the formula you need.
 - 3 × 3 × 3 = 27
 table Know these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
 + From volume to surface : A cube has volume 125. What is its surface area? ==> 150
@@ -86,7 +86,7 @@ check 2*(40+24+15)
 check 49
 1. Find the radius: half of the diameter.
 - 14 ÷ 2 = 7
-2. Put it in the formula they ask for.
+2. Put it in the formula you need.
 - $\pi \times 7^2 = 49\pi$
 + From circumference to area : A circle has circumference $18\pi$. What is its area? ==> $81\pi$
 check '81pi'
@@ -120,7 +120,7 @@ check 216*4/3
 check 2*9+2*3*7
 - The radius is 3
 - 2 × 3 × 7 = 42 ; 2 × 3^2 = 18 ; 42 + 18 = 60
-why Unroll the side of a cylinder and you get a rectangle: as long as the circle is around, and as high as the cylinder. That side is also called the lateral area.
+why Unroll the side of a cylinder and you get a rectangle: as long as the distance around the circle, and as high as the cylinder. That side is also called the lateral area.
 
 
 # unit_conversions
@@ -128,7 +128,7 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the circle
 ## Everyday
 ? How many feet are in 90 inches? ==> 7{1/2}
 check 90/12
-1. Find the number that joins the units.
+1. Find how many of the smaller unit make the bigger one.
 - 1 foot = 12 inches
 2. To a smaller unit, multiply. To a bigger unit, divide.
 - 90 ÷ 12 = 7R6
@@ -140,7 +140,7 @@ check 9*16
 - 1 pound = 16 ounces
 - 9 × 16 = 144
 - No remainder
-+ Several units, and a fraction : How many cups are in 3{1/2} gallons? ==> 56
++ Several steps, and a fraction : How many cups are in 3{1/2} gallons? ==> 56
 check 3.5*16
 - 1 gallon = 4 × 2 × 2 = 16 cups
 - 3 × 16 = 48 ; {1/2} × 16 = 8 ; 48 + 8 = 56
@@ -163,7 +163,7 @@ check 11*3+2
 ## Metric
 ? How many centimeters are in 2.5 meters? ==> 250
 check 250
-1. Find the number that joins the units: 10, 100 or 1000.
+1. Find how many of the smaller unit make the bigger one: 10, 100 or 1000.
 - 1 meter = 100 centimeters
 2. Move the decimal point once for each 0. To a smaller unit, move it right. To a bigger unit, move it left.
 - 2.5 × 100 = 250
@@ -172,7 +172,7 @@ table What the name says : kilo > 1000 ; centi > {1/100} ; milli > {1/1000}
 check .34
 - 1 kilogram = 1000 grams
 - 340 ÷ 1000 = .34
-+ Neither is the plain unit : How many millimeters are in 6.2 centimeters? ==> 62
++ Neither unit is meters : How many millimeters are in 6.2 centimeters? ==> 62
 check 62
 - 1 centimeter = 10 millimeters
 - 6.2 × 10 = 62
@@ -186,7 +186,7 @@ check 35*9/5+32
 - 70 − 7 = 63
 3. Add 32.
 - 63 + 32 = 95
-+ A 2-digit tenth : What is $100^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 212
++ A bigger number : What is $100^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 212
 check 212
 - 100 × 2 = 200
 - 200 − 20 = 180
@@ -197,10 +197,10 @@ check (77-32)*5/9
 - 45 ÷ 9 = 5
 - 5 × 5 = 25
 why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
-## Speed & area
+## Speed, area & volume
 ? How many feet per second is 60 miles per hour? ==> 88
 check 60/15*22
-1. Find the number that joins the units.
+1. Start from the fact that links the two units.
 - 15 miles per hour = 22 feet per second
 2. See how many times bigger your number is.
 - 60 ÷ 15 = 4
@@ -212,7 +212,7 @@ check 45
 - 1 square yard = 3 × 3 = 9 square feet
 - 5 ÷ 1 = 5
 - 5 × 9 = 45
-+ Cubic units: use it three times : How many cubic feet are in 4 cubic yards? ==> 108
++ Cubic units: cube the number too : How many cubic feet are in 4 cubic yards? ==> 108
 check 4*27
 - 1 cubic yard = 3 × 3 × 3 = 27 cubic feet
 - 4 ÷ 1 = 4
@@ -244,7 +244,7 @@ learn The Pythagorean theorem
 say Draw a square on each side of a right triangle. The two smaller squares together are exactly as big as the largest one.
 show 3^2 + 4^2 = 9 + 16 = 25 = 5^2
 learn It finds the missing side
-say Know two sides, and you can find the third. For the hypotenuse, add the squares. For a leg, subtract them.
+say If you know two sides, you can find the third. For the hypotenuse, add the squares. For a leg, subtract them.
 show 13^2 − 5^2 = 169 − 25 = 144 = 12^2
 learn The same shape, only bigger
 say Make every side twice as long, and the angles stay the same. So 6-8-10 is the 3-4-5 triangle again. That is why you can divide first, and multiply back at the end.
@@ -339,10 +339,10 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 | square corner : 90°
 | straight line : 180°
 | full turn : 360°
-picture corners : The three corners of a triangle make a straight line
+picture corners : A triangle’s corners make a straight line
 learn An angle is a turn
 say Turn all the way around, and you have turned 360°. Half of that is 180°: now you look straight back. A quarter is 90°, a square corner.
-learn Every triangle has 180°
+learn The angles of a triangle add to 180°
 say Cut any triangle out of paper and tear off its three corners. Put them side by side, and they always make a straight line.
 learn Other shapes are made of triangles
 say Pick one corner of a polygon, and cut from there to the other corners. A square makes 2 triangles, a pentagon 3 and a hexagon 4: always 2 less than the number of sides.
@@ -403,7 +403,7 @@ check '81°'
 @ $n$ = how many sides it has
 ? How big is each interior angle of a regular octagon? ==> 135°
 check '135°'
-1. Find $n$, and the formula they ask for.
+1. Find $n$, and pick the formula you need.
 - An octagon has $n = 8$ sides
 2. Work it out.
 - 360 ÷ 8 = 45 ; 180 − 45 = 135

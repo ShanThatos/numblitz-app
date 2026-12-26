@@ -307,8 +307,11 @@ const readSteps = (steps: LessonStep[], question: Question) => {
 
 const LINE_GAP = 2.5;
 
+/** Leaves out questions without steps, because the key has their answers. */
 const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
-  const solutions = test.questions.map((question, i) => {
+  const solutions = test.questions.flatMap((question, i) => {
+    const steps = readSteps(test.steps?.[i] ?? [], question);
+    if (!steps.length) return [];
     const blocks = [
       typeset([solvedQuestion(question)], {
         size: SOLUTION_TEXT + 1,
@@ -316,11 +319,12 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
         // The answer belongs right after "=".
         gap: 0.5,
       }),
-      ...readSteps(test.steps?.[i] ?? [], question),
+      ...steps,
     ];
     const height = blocks.reduce((sum, x) => sum + x.height + LINE_GAP, 0);
-    return { question, blocks, height };
+    return [{ number: numberOf(question, i), blocks, height }];
   });
+  const isAll = solutions.length === test.questions.length;
 
   const top = 84;
   const columns: { page: number; first: number }[] = [];
@@ -337,7 +341,7 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
   });
 
   const pages = Math.ceil(columns.length / 2);
-  solutions.forEach(({ question, blocks }, i) => {
+  solutions.forEach(({ number: label, blocks }, i) => {
     const { column, y: start } = places[i];
     if (columns[column].first === i && column % 2 === 0) {
       pdf.addPage();
@@ -346,12 +350,15 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
           pdf,
           test,
           "Solutions",
-          `One way to work out each problem${test.subject === "math" ? "" : " in your head"}.`,
+          [
+            `One way to work out ${isAll ? "each problem" : "these problems"}${test.subject === "math" ? "" : " in your head"}.`,
+            ...(isAll ? [] : ["The other answers are in the answer key."]),
+          ].join(" "),
         );
       footer(pdf, test, { part: "solutions", page: column / 2 + 1, pages });
     }
     const x = MARGIN + (column % 2) * (COLUMN + COLUMN_GAP);
-    const number = typeset(numberOf(question, i), {
+    const number = typeset(label, {
       size: SOLUTION_TEXT + 1,
       width: INDENT,
       weight: 700,

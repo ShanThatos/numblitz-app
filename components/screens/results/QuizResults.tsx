@@ -44,14 +44,14 @@ interface QuizResultsProps {
   onClose: () => void;
 }
 
-const scoreNote = (score: number, right: number, total: number) => {
+const scoreNote = (score: number, total: number) => {
   if (score >= DONE_SCORE) {
     return score === 100
-      ? "All of them right."
-      : `Past the ${DONE_SCORE.toString()}% mark.`;
+      ? "You got them all right!"
+      : "You finished this trick!";
   }
-  const missing = Math.ceil((total * DONE_SCORE) / 100) - right;
-  return `${missing.toString()} more right gets you to the ${DONE_SCORE.toString()}% mark.`;
+  const needed = Math.ceil((total * DONE_SCORE) / 100);
+  return `Get ${needed.toString()} of ${total.toString()} right to finish this trick.`;
 };
 
 const Notice = ({
@@ -191,7 +191,7 @@ export default function QuizResults({
     saveState === "failed" ? (
       <Notice
         role="alert"
-        text={`This ${isPractice ? "practice" : "score"} was not saved. Check your connection.`}
+        text={`This ${isPractice ? "practice" : "score"} wasn’t saved. Check your internet connection.`}
         action="Try again"
         onPress={() => void save()}
       />
@@ -220,7 +220,7 @@ export default function QuizResults({
           ? wasOnList && saveState === "idle"
             ? "This trick is off your list."
             : "Practice scores are not kept."
-          : scoreNote(score, right, problems.length) + comparison
+          : scoreNote(score, problems.length) + comparison
       }
       notice={
         <>

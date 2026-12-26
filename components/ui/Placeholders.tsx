@@ -1,5 +1,6 @@
 import { cn } from "~/lib/utils";
 import { View } from "react-native";
+import { BandPage } from "./BandPage";
 import { Placeholder } from "./motion";
 import { SplitPage } from "./SplitPage";
 
@@ -62,8 +63,12 @@ export const StepsPlaceholder = () => (
 );
 
 /** A page with a coral part, such as a competition or its results. */
-export const SplitPagePlaceholder = () => (
-  <SplitPage
+export const SplitPagePlaceholder = ({
+  page: Page = SplitPage,
+}: {
+  page?: typeof SplitPage | typeof BandPage;
+}) => (
+  <Page
     panel={
       <Placeholder>
         <View className="gap-3 pt-11">
@@ -74,5 +79,5 @@ export const SplitPagePlaceholder = () => (
     }
   >
     <StepsPlaceholder />
-  </SplitPage>
+  </Page>
 );

@@ -120,13 +120,13 @@ const openFirstDrawer = async (trick = ELEVEN) => {
 const openEleven = async () => {
   await openFirstDrawer();
   await phone.tapWhenStill(ELEVEN);
-  await phone.find("Quiz, 5:00");
+  await phone.find("5-minute quiz");
   await phone.waitGone(HOME);
 };
 
 const startQuiz = async () => {
   const before = state.quizzes.length;
-  await phone.tap("Quiz, 5:00");
+  await phone.tap("5-minute quiz");
   await phone.find(`1 of ${TOTAL}`);
   await sleep(1500);
   expect(
@@ -230,7 +230,7 @@ const scrollTo = async (wanted) => {
 const hasNow = async (wanted) => !!phone.pick(await phone.elements(), wanted);
 
 const signIn = async () => {
-  await phone.tap("Sign in with Google");
+  await phone.tap("Continue with Google");
   await phone.find("Continue");
   phone.shot("sign in question");
   await phone.tap("Continue");
@@ -312,8 +312,8 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
-    await scrollTo(/^Fractions and percents, 0 of/);
-    await phone.tap(/^Fractions and percents, 0 of/);
+    await scrollTo(/^Fractions and percents, 0 of/i);
+    await phone.tap(/^Fractions and percents, 0 of/i);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
@@ -324,7 +324,7 @@ const main = async () => {
     for (const [section, words] of [
       ["Tests", /^A real test every Saturday/],
       ["Compete", "Compete"],
-      ["Progress", "Tricks done"],
+      ["Progress", "Tricks done by topic"],
     ]) {
       await phone.tap(section);
       await phone.find(words);
@@ -359,17 +359,17 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
-    await scrollTo(/^Fractions and percents, 0 of/);
-    await phone.tap(/^Fractions and percents, 0 of/);
+    await scrollTo(/^Fractions and percents, 0 of/i);
+    await phone.tap(/^Fractions and percents, 0 of/i);
     // The drawer above closes at the same time, which moves this one.
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
-    await phone.find("Quiz, 5:00");
+    await phone.find("5-minute quiz");
     await sleep(1000);
     phone.shot("trick page with a chart");
     await phone.tap("Back");
-    await phone.waitGone("Quiz, 5:00");
+    await phone.waitGone("5-minute quiz");
     await phone.scroll(-0.6);
     await phone.find(HOME);
   });
@@ -395,7 +395,7 @@ const main = async () => {
       await boxShows(typed);
     }
     await phone.tapWhenStill("Roman Numerals");
-    await phone.find("Quiz, 5:00");
+    await phone.find("5-minute quiz");
     await phone.tap("Back");
     await phone.tap("Back");
     await phone.find(HOME);
@@ -425,8 +425,8 @@ const main = async () => {
 
   await check("practice without a clock", async () => {
     await openEleven();
-    await phone.tap("Practice, no clock");
-    await phone.find("No clock");
+    await phone.tap("Practice");
+    await phone.waitGone("5-minute quiz");
     const [problem] = state.quizzes.at(-1).problems;
     await pressKeys(keysFor(problem.answer));
     await phone.tap("Enter");
@@ -437,7 +437,7 @@ const main = async () => {
     await phone.find("The answer is");
     phone.shot("practice answer");
     await phone.tap("Leave");
-    await phone.find("Practice, no clock");
+    await phone.find("5-minute quiz");
   });
 
   await check("quiz with every answer right, then sign in", async () => {
@@ -550,12 +550,12 @@ const main = async () => {
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
     await phone.tapWhenStill(`${ELEVEN}, done`);
-    await phone.find("Quiz, 5:00");
+    await phone.find("5-minute quiz");
     await sleep(800);
     phone.shot("dark trick page");
     await phone.tap("Back");
     await phone.tap("Account");
-    await phone.tap("Like my device");
+    await phone.tap("Match device");
   });
 
   if (TIME_LIMIT) {
@@ -585,11 +585,11 @@ const main = async () => {
     await phone.find("Test Learner");
     await scrollTo("Delete account");
     await phone.tap("Delete account");
-    await scrollTo("Keep it");
+    await scrollTo("Keep account");
     phone.shot("delete account question");
-    await phone.tap("Keep it");
+    await phone.tap("Keep account");
     await phone.waitGone("Delete your account?");
-    expect(!state.accountsDeleted, "Keep it deleted the account");
+    expect(!state.accountsDeleted, "Keep account deleted the account");
     await phone.tap("Delete account");
     await scrollTo("Delete");
     await phone.tap("Delete");
@@ -669,7 +669,7 @@ const main = async () => {
     await phone.tap("Check your email");
     await sleep(800);
     await phone.tap("Yes, Maya can compete");
-    await phone.find("Hi, Maya!");
+    await phone.find("Maya’s tests");
     await sleep(500);
     phone.shot("competitions after signing up");
     await expectNothingToBuy();
@@ -725,11 +725,11 @@ const main = async () => {
     await phone.tap("Leave");
     await phone.find("The clock is running");
     phone.shot("competitions during a test");
-    await phone.tap("Go on");
+    await phone.tap("Continue");
     await phone.find(answered(7, 12));
     await finishTest(5);
     await phone.find("22");
-    await phone.find(/^The results come out /);
+    await phone.find(/^Results come out /);
     await sleep(500);
     phone.shot("score before the results");
     await expectNothingToBuy();
@@ -792,7 +792,7 @@ const main = async () => {
     await finishTest(2);
     // 3 right and 1 wrong. Skipping costs nothing.
     await phone.find("13");
-    await phone.find(/^The results come out /);
+    await phone.find(/^Results come out /);
   });
 
   contest.state.areResultsOut = true;
@@ -825,14 +825,14 @@ const main = async () => {
   await check("tricks that explain an idea", async () => {
     for (const [drawer, trick] of [
       ["Shapes and measuring", "Right Triangles"],
-      ["Counting and averages", "Counting & Probability"],
+      ["Counting and Averages", "Counting & Probability"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `));
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
-      await phone.find("Quiz, 5:00");
+      await phone.find("5-minute quiz");
       await phone.find("The idea");
       await sleep(1000);
       phone.shot(trick);
@@ -841,7 +841,7 @@ const main = async () => {
       await phone.scroll(-0.6);
       await phone.scroll(-0.6);
       await phone.tap("Back");
-      await phone.waitGone("Quiz, 5:00");
+      await phone.waitGone("5-minute quiz");
     }
   });
 
@@ -867,7 +867,7 @@ const main = async () => {
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("Tricks done");
+    await scrollTo("Tricks done by topic");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);

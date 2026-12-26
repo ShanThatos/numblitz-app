@@ -12,6 +12,7 @@ export const TrickTitle = ({ children }: { children: string }) => (
         : "text-[31px] leading-[34px]",
     )}
   >
-    {children}
+    {/* "40–50" stays on one line. */}
+    {children.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2")}
   </Text>
 );

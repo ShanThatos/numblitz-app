@@ -3,13 +3,15 @@ import { DateTime } from "luxon";
 import type { Membership } from "~/api/membership";
 
 /** The date of the terms. Change it with every change of `app/terms.tsx`: we save who agreed to which. */
-export const TERMS_VERSION = "2026-12-25";
+export const TERMS_VERSION = "2026-12-26";
 
 /** "February 16", with the year if it isn't this one. */
 export const membershipDay = (iso: string) => {
   const date = DateTime.fromISO(iso);
   return date.toFormat(
-    date.hasSame(DateTime.now(), "year") ? "LLLL d" : "LLLL d, yyyy",
+    date.hasSame(DateTime.now(), "year")
+      ? "LLLL\u00A0d"
+      : "LLLL\u00A0d,\u00A0yyyy",
   );
 };
 

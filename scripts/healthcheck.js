@@ -213,7 +213,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
         }
       });
       await page.getByRole("heading", { name: trick.title }).first().waitFor();
-      await page.getByRole("button", { name: "Quiz, 5:00" }).click();
+      await page.getByRole("button", { name: "5-minute quiz" }).click();
       await page.getByText(`1 of ${QUIZ_LENGTH}`).waitFor();
       // Lets a second request start, which would change the questions.
       await page.waitForTimeout(5000);
@@ -485,7 +485,7 @@ const main = async () => {
     await page.getByRole("img", { name: /tricks work on/ }).waitFor();
     await input.fill("roman");
     await page.getByRole("link", { name: "Roman Numerals" }).click();
-    await page.getByRole("button", { name: "Quiz, 5:00" }).waitFor();
+    await page.getByRole("button", { name: "5-minute quiz" }).waitFor();
   });
   await checkPage(context, "sections", "/", async (page) => {
     for (const name of ["Tests", "Compete", "Progress"]) {
@@ -517,12 +517,15 @@ const main = async () => {
     return `${easy} elementary tricks`;
   });
   await checkPage(context, "sign-in page", "/profile", async (page) => {
-    await page.getByText("Sign in with Google").waitFor();
+    await page.getByText("Continue with Google").waitFor();
   });
   // The law asks for both, with a way to reach the owner.
-  for (const name of ["privacy", "support"]) {
+  for (const [name, title] of [
+    ["privacy", "Privacy policy"],
+    ["support", "Help"],
+  ]) {
     await checkPage(context, `${name} page`, `/${name}`, async (page) => {
-      await page.getByRole("heading", { name: `NumBlitz ${name}` }).waitFor();
+      await page.getByRole("heading", { name: title }).waitFor();
       for (const kind of ["mailto", "tel"]) {
         await page.locator(`a[href^="${kind}:"]`).waitFor();
       }

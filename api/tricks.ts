@@ -35,6 +35,7 @@ export interface TrickFamily {
 const SUMMARY =
   "id, name, category_name, title, family, example, elementary" as const;
 
+// React Query tries again already. Both together kept people waiting for half a minute.
 export const useTricks = () =>
   useQueryFocusRefetch({
     queryKey: ["tricks"],
@@ -44,6 +45,7 @@ export const useTricks = () =>
           .from("tricks_view")
           .select(SUMMARY)
           .order("order", { ascending: true })
+          .retry(false)
           .throwOnError()
       ).data as TrickSummary[],
   });
@@ -57,6 +59,7 @@ export const useTrickFamilies = () =>
           .from("trick_families")
           .select("name, display_name")
           .order("order", { ascending: true })
+          .retry(false)
           .throwOnError()
       ).data as TrickFamily[],
   });
@@ -72,6 +75,7 @@ export const trickQuery = (name: string) =>
           .select(`${SUMMARY}, typing, lesson`)
           .eq("name", name)
           .maybeSingle()
+          .retry(false)
           .throwOnError()
       ).data as unknown as Trick | null,
   });

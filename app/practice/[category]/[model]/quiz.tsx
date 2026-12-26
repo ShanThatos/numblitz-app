@@ -109,6 +109,7 @@ export default function QuizRoute() {
     return (
       <View className="flex-1 bg-page">
         <Loading
+          parent="/"
           failed={failed || (trickFailed && !trick)}
           onRetry={() => {
             if (trick) loadAgain();

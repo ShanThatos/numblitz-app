@@ -53,9 +53,10 @@ export default function TournamentPermissionScreen() {
   }
   if (error instanceof TournamentRefusal) {
     return (
-      <PlainPage title="This link no longer works">
+      <PlainPage title="This link doesn’t work">
         <Text className="text-lg leading-7">
-          What it was for is already deleted.
+          The account may already be deleted. If not, open the link from our
+          email again.
         </Text>
       </PlainPage>
     );
@@ -70,16 +71,19 @@ export default function TournamentPermissionScreen() {
 
   const [firstName] = student.name.split(" ");
   return (
-    <PlainPage title={`${firstName} can compete`}>
+    <PlainPage title={`Your permission for ${firstName}`}>
       <Text className="text-lg leading-7">
         We save {firstName}’s name, grade, sign-in email, test and practice
         results, and your email. Others see “{publicName(student.name)}”, the
         grade and the score.
       </Text>
+      <Text className="text-lg leading-7">
+        To take back your permission, delete {firstName}’s account. This also
+        deletes all results, including quiz scores.
+      </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
-          This deletes {firstName}’s account and all results for good, quiz
-          scores too.
+          Are you sure? You can’t undo this.
         </Text>
       )}
       {failed && (
@@ -101,7 +105,7 @@ export default function TournamentPermissionScreen() {
               });
           }}
         >
-          {isSure ? "Yes, delete it" : "Take back and delete"}
+          {isSure ? "Yes, delete it" : `Delete ${firstName}’s account`}
         </Button>
         {isSure && (
           <Button
@@ -110,7 +114,7 @@ export default function TournamentPermissionScreen() {
               setIsSure(false);
             }}
           >
-            Keep it
+            Keep account
           </Button>
         )}
       </View>

@@ -133,10 +133,14 @@ export function Explanation({ section }: { section: LessonSection }) {
       )}
       {!!examples?.length && (
         <Part title="More examples">
-          <View className="-m-1.5 flex-row flex-wrap">
-            {examples.map((example, i) => (
-              <View key={i} className={cn("p-1.5", wide ? "w-1/2" : "w-full")}>
-                <ExampleCard worked={example} />
+          <View className="flex-row gap-3">
+            {(wide ? [0, 1] : [0]).map((column) => (
+              <View key={column} className="flex-1 gap-3">
+                {examples
+                  .filter((_, i) => !wide || i % 2 === column)
+                  .map((example, i) => (
+                    <ExampleCard key={i} worked={example} />
+                  ))}
               </View>
             ))}
           </View>

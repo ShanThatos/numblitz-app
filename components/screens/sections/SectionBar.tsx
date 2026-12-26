@@ -38,7 +38,14 @@ export function SectionBar() {
       >
         <View className="mx-auto h-[76px] w-full max-w-[1280px] flex-row items-center gap-2.5 px-9">
           <Logo size={36} />
-          <Text className="text-2xl tracking-tight font-bold">NumBlitz</Text>
+          <View>
+            <Text className="text-2xl leading-7 tracking-tight font-bold">
+              NumBlitz
+            </Text>
+            <Text className="text-[13px] leading-4 text-soft font-medium">
+              Competition math
+            </Text>
+          </View>
           <View role="navigation" className="ml-5 flex-row gap-1.5">
             {SECTIONS.map(({ href, name }) => {
               const isHere = pathname === href;

@@ -23,7 +23,9 @@ export const gradesOf = (levels: Tournament["level"][]) => {
 
 const TEXAS = "America/Chicago";
 
-const clock = (time: DateTime) => time.toFormat(time.minute ? "h:mm a" : "h a");
+/** On one line: "4:50 PM" with a space that doesn’t break. */
+const clock = (time: DateTime) =>
+  time.toFormat(time.minute ? "h:mm\u00A0a" : "h\u00A0a");
 
 const isTexasTime = (iso: string) =>
   DateTime.fromISO(iso).offset ===
@@ -34,11 +36,11 @@ export const hour = (iso: string) =>
   clock(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
 
 /**
- * "January 2, 9 AM", or "January 2, 7:30 AM your time" outside Texas. With the date, because
+ * "January 2 at 9 AM", or "January 2 at 7:30 AM your time" outside Texas. With the date, because
  * "Saturday" alone could mean this week's.
  */
 export const dayAndHour = (iso: string) =>
-  `${DateTime.fromISO(iso).toFormat("LLLL d")}, ${hour(iso)}`;
+  `${DateTime.fromISO(iso).toFormat("LLLL d")} at ${hour(iso)}`;
 
 /**
  * "Saturday, February 20, 9 AM to 5 PM Texas time". Outside Texas, "(10 AM to 6 PM your time)"
@@ -76,21 +78,18 @@ export const testsFor = (competition: Tournament[]) =>
     return tests.find((x) => x.entry) ?? tests.find((x) => x.suits) ?? [];
   });
 
-/** The tests that the student took before a competition, the latest competition apart. */
+/** The tests that the student took before a competition, newest first. */
 export const takenBefore = (
   tests: Tournament[],
   { opens_at: opens }: Pick<Tournament, "opens_at">,
 ) => {
-  const taken = tests
-    .filter(
-      (x) => Date.parse(x.opens_at) < Date.parse(opens) && x.entry?.finished,
+  return tests
+    .flatMap((x) =>
+      Date.parse(x.opens_at) < Date.parse(opens) && x.entry?.finished
+        ? [{ ...x, entry: x.entry }]
+        : [],
     )
     .sort((a, b) => Date.parse(b.closes_at) - Date.parse(a.closes_at));
-  const isLatest = (x: Tournament) => x.opens_at === taken[0].opens_at;
-  return {
-    latest: taken.filter(isLatest),
-    earlier: taken.filter((x) => !isLatest(x)),
-  };
 };
 
 /**
@@ -131,14 +130,6 @@ export const dates = (opens: string, closes: string) => {
   return `${start} to ${last.toFormat(first.hasSame(last, "month") ? "d" : "LLLL d")}`;
 };
 
-/** "January 2", or "January 2, general math" */
-export const datesOf = ({
-  opens_at: opens,
-  closes_at: closes,
-  subject,
-}: Pick<Tournament, "opens_at" | "closes_at" | "subject">) =>
-  dates(opens, closes) + (subject === "math" ? ", general math" : "");
-
 export const ordinal = (n: number) => {
   const teen = n % 100 > 10 && n % 100 < 14;
   const ending = teen ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
@@ -161,10 +152,10 @@ export const withPlaces = <T extends { score: number; missed: number }>(
 
 /** How a test is scored, in one sentence. */
 export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
-  const start = `${right.toString()} points for each right, ${(-wrong).toString()} off for each`;
+  const start = `+${right.toString()} for each right answer, −${(-wrong).toString()} for each`;
   return skipped === wrong
     ? `${start} miss.`
-    : `${start} wrong, ${skipped ? (-skipped).toString() : "nothing"} off for each skipped.`;
+    : `${start} wrong one, ${skipped ? `−${(-skipped).toString()}` : "0"} for skipped.`;
 };
 
 /** The lowest and highest right answer. The server does the same (estimate.ts). */

@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
-import { messageFor } from "~/api/tournaments";
+import { messageFor, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
 import { SignUpStudent } from "~/components/screens/membership/SignUpStudent";
@@ -31,12 +31,15 @@ const TermsLink = () => (
 
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
+  // Not worth paying for while the competitions are free.
+  const { data } = useTournaments();
+  const isForMembers = data?.contests.some((x) => x.members_only);
   return (
     <View className="gap-2.5">
       {[
-        "A short list of what to practice, from the problems they miss",
-        "Timed practice tests, with solutions right after",
-        "Every Saturday competition",
+        "A short list of tricks to practice, based on missed problems",
+        "Virtual practice tests with instant solutions",
+        ...(isForMembers ? ["Every Saturday competition"] : []),
         ...(hasPrints
           ? ["Tests to print, with answer keys and solutions"]
           : []),
@@ -65,9 +68,9 @@ const Join = () => {
   return (
     <View className="gap-4">
       <Paragraph>
-        $10 a month for one student. It renews every month until you cancel.
-        Cancel any time on your profile page. If you change your mind, ask
-        within 14 days of a charge and we’ll give it back.
+        We charge your card $10 today and every month until you cancel. Cancel
+        any time under Account. For a full refund, ask within 14 days of a
+        charge.
       </Paragraph>
       <View className="flex-row gap-3">
         <Pressable
@@ -120,8 +123,8 @@ const Join = () => {
         Pay $10 a month
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
-        You pay on a page of Stripe, a payment company. We never see your card
-        number. Students, please ask a parent to do this.
+        You pay through Stripe, and we never see your card number. Students,
+        please ask a parent.
       </Text>
     </View>
   );
@@ -166,10 +169,10 @@ const Payment = ({
         </Text>
         <Paragraph>
           {failed
-            ? "Please check your card. We’ll also try it again over the next days."
+            ? "Please check your card. We’ll also try again in the next few days."
             : endsAt
               ? "It’s canceled, and we won’t charge you again. Everything works until then."
-              : `The next $10 is due ${membershipDay(renewsAt)}.`}
+              : `We’ll charge your card $10 on ${membershipDay(renewsAt)}.`}
         </Paragraph>
       </View>
       {freeUntil && !endsAt && (
@@ -192,11 +195,11 @@ const Payment = ({
       </View>
       <Problem>{open.error ? messageFor(open.error) : ""}</Problem>
       <Text className="text-[15px] leading-[21px] text-soft">
-        Do you want a charge from the last 14 days back?{" "}
+        Want a refund?{" "}
         <Link href="/support">
-          <Text className="text-[15px] underline">Write to us</Text>
-        </Link>
-        .
+          <Text className="text-[15px] underline">Contact us</Text>
+        </Link>{" "}
+        within 14 days of the charge.
       </Text>
     </View>
   );
@@ -205,9 +208,9 @@ const Payment = ({
 const Free = ({ until }: { until: string }) => (
   <View className="gap-1 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
     <Text className="text-[19px] leading-7 font-semibold">
-      You’re a member for free until {membershipDay(until)}
+      Free membership until {membershipDay(until)}
     </Text>
-    <Paragraph>It ends by itself, and we won’t charge you.</Paragraph>
+    <Paragraph>It ends on its own, and you won’t be charged.</Paragraph>
   </View>
 );
 
@@ -243,7 +246,7 @@ const Content = ({
       </>
     );
   }
-  if (!isShop) return <Paragraph>There is nothing to see here yet.</Paragraph>;
+  if (!isShop) return <Paragraph>Memberships aren’t available yet.</Paragraph>;
   return (
     <>
       <Text className="text-[33px] leading-10 font-bold">
@@ -252,7 +255,7 @@ const Content = ({
       <Included hasPrints={hasPrints} />
       {!session ? (
         <>
-          <Paragraph>First sign in to the student’s account.</Paragraph>
+          <Paragraph>To join, sign in to the student’s account.</Paragraph>
           <SignInChoices to="/membership" />
         </>
       ) : membership.can_pay ? (
@@ -262,8 +265,8 @@ const Content = ({
       )}
       {session && <AccessCode onRedeemed={onChange} />}
       <Text className="text-[15px] leading-[21px] text-soft">
-        The membership works on this website, on any phone, tablet or computer.
-        The iPhone app has the tricks and quizzes.
+        What you buy here works on this website, on any device, but not in the
+        iPhone app.
       </Text>
     </>
   );

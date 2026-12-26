@@ -128,14 +128,15 @@ export default function TournamentJoinScreen() {
     return (
       <PlainPage title={`${other} is already signed up`}>
         <Text className="text-lg leading-7">
-          This email is for {other}. Another student needs their own email.
+          This email already belongs to {other}’s account. Each student needs a
+          different email.
         </Text>
         <Button
           onPress={() => {
             router.dismissTo("/tournament");
           }}
         >
-          {`Go on as ${other}`}
+          {`Continue as ${other}`}
         </Button>
       </PlainPage>
     );
@@ -165,8 +166,9 @@ export default function TournamentJoinScreen() {
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{sent.to.email}</Text>. Entering
-            it says that you’re {firstName}’s parent or guardian.
+            <Text className="text-lg font-bold">{sent.to.email}</Text>. By
+            entering it, you confirm that you’re {firstName}’s parent or
+            guardian.
           </Text>
         </CodeStep>
       </PlainPage>
@@ -177,7 +179,11 @@ export default function TournamentJoinScreen() {
   if (!data || loading || (session && profile.isPending)) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()} />
+        <Loading
+          parent="/tournament"
+          failed={isError}
+          onRetry={() => void refetch()}
+        />
       </View>
     );
   }

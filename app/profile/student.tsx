@@ -21,19 +21,24 @@ export default function StudentScreen() {
   if (!data) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()} />
+        <Loading
+          parent="/profile"
+          failed={isError}
+          onRetry={() => void refetch()}
+        />
       </View>
     );
   }
   const { id, full_name: name, grade } = data.data;
   return (
     <PlainPage
-      title={grade === null ? "About your student" : "Edit student"}
+      title={grade === null ? "About your student" : "Edit name and grade"}
       parent="/profile"
     >
       <Text className="text-lg leading-7">
-        For a parent or teacher to fill in. Each account is for one student. The
-        grade decides which tests and tricks they get.
+        {grade === null &&
+          "For parents and teachers: one student per account. "}
+        We use the grade to pick the right tricks and tests.
       </Text>
       <StudentForm
         first={{ name: name?.trim() ?? "", grade: grade ?? undefined }}
