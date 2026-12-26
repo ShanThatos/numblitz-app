@@ -4,6 +4,7 @@ import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { WorkedSteps } from "~/components/screens/results/WorkedSteps";
 import { Text } from "~/components/ui/Text";
+import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import {
   estimateRange,
@@ -34,6 +35,9 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const { number, mark, problem, answer, exact, steps } = miss;
   // Its own steps say more than the trick in general.
   const help = steps && exact === undefined ? "" : helpFor(miss, trick);
+  const rightAnswer = written(problem, problem.answer);
+  // An answer in words would leave the question only a narrow column beside it.
+  const isWordy = mathWidth(rightAnswer) > 5;
   return (
     <View className="gap-2.5 rounded-[18px] border border-line bg-card px-4 pb-2 pt-3.5">
       <View className="flex-row items-center gap-3">
@@ -43,13 +47,27 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
             {problem.question}
           </ProblemText>
         </View>
-        <View className="max-w-[45%] shrink-0 flex-row items-center gap-1">
-          {exact !== undefined && <Text className="text-soft">about</Text>}
-          <ProblemText size={20} weight={700} align="right">
-            {written(problem, problem.answer)}
-          </ProblemText>
-        </View>
+        {!isWordy && (
+          <View className="max-w-[45%] shrink-0 flex-row items-center gap-1">
+            {exact !== undefined && <Text className="text-soft">about</Text>}
+            <ProblemText size={20} weight={700} align="right">
+              {rightAnswer}
+            </ProblemText>
+          </View>
+        )}
       </View>
+      {isWordy && (
+        <View className="flex-row items-baseline gap-3">
+          <Text className="text-[15px] text-soft">
+            {exact === undefined ? "Answer" : "About"}
+          </Text>
+          <View className="flex-1">
+            <ProblemText size={18} weight={700}>
+              {rightAnswer}
+            </ProblemText>
+          </View>
+        </View>
+      )}
       {!!help && <MathText size={16}>{help}</MathText>}
       {steps && <WorkedSteps steps={steps} problem={problem.question} />}
       <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">

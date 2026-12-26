@@ -148,7 +148,8 @@ const Test = ({
   const { id, entry } = tournament;
   const [opens, closes] = [tournament.opens_at, tournament.closes_at];
   const isStarted = !!entry && !entry.finished;
-  const isOpen = now >= Date.parse(opens) && now < Date.parse(closes);
+  const isAhead = now < Date.parse(opens);
+  const isOpen = !isAhead && now < Date.parse(closes);
 
   const action = entry?.finished ? (
     <Button
@@ -172,9 +173,8 @@ const Test = ({
       {isStarted ? "Go on" : "Start"}
     </Button>
   ) : (
-    <Text className="text-[15px] text-soft">
-      {now < Date.parse(opens) ? `Opens ${dayAndHour(opens)}` : "Not taken"}
-    </Text>
+    // The day it opens is too long to stand beside the title, so it is the note.
+    !isAhead && <Text className="text-[15px] text-soft">Not taken</Text>
   );
 
   return (
@@ -185,7 +185,9 @@ const Test = ({
           ? "The clock is running"
           : entry?.finished
             ? `${(entry.score ?? 0).toString()} points`
-            : about
+            : isAhead
+              ? `Opens ${dayAndHour(opens)}`
+              : about
       }
     >
       {action}
