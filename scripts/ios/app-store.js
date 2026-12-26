@@ -70,6 +70,13 @@ async function inspect(apple, context) {
       );
     });
   }
+  await attempt("Name and subtitle", async () => {
+    const info =
+      (await app.getEditAppInfoAsync()) ?? (await app.getLiveAppInfoAsync());
+    return (await info.getLocalizationsAsync()).map(
+      ({ attributes }) => attributes,
+    );
+  });
   await attempt("Builds", async () =>
     (await app.getBuildsAsync()).map((build) => ({
       id: build.id,
@@ -93,6 +100,32 @@ const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 3 to 8. 
 - NumBlitz now remembers the tricks you finished without an account, and offers the next one.
 - Numbers and fractions that are easier to read, and smoother loading.`;
 
+// Apple changes the name, subtitle, description and keywords only with a new version.
+const NAME = "NumBlitz: Competition Math";
+const SUBTITLE = "Number sense & mental math";
+// Words of the name and subtitle count already. Names of contests aren't allowed.
+const KEYWORDS =
+  "contest,tricks,practice,quiz,elementary,middle school,fast,multiplication,fractions,squares,test";
+const DESCRIPTION = `Competition math for grades 3 to 8. NumBlitz helps students get ready for number sense and math contests, and get faster at mental math.
+
+LEARN THE TRICKS
+More than 60 number sense and mental math tricks, from multiplying by 11 to fractions, algebra and geometry. Each one is explained step by step with worked examples.
+
+PRACTICE WITHOUT LIMITS
+Every quiz has new problems. Race the clock, or practice without one. Miss a problem, and see how to work out that exact one.
+
+COMPETE ON SATURDAYS
+Take virtual competitions at home: number sense for grades 3 to 8, and general math for grades 6 to 8. See your score right away, and your rank after the competition ends. A parent signs up their student with an email address.
+
+SEE YOUR PROGRESS
+Know which tricks are done and which come next.
+
+No ads. Tricks and quizzes need no account.`;
+
+// Apple lets this one, above the description, change at any time.
+const PROMOTIONAL_TEXT =
+  "Competition math for grades 3 to 8: learn number sense and mental math tricks, practice with endless new problems, and compete from home on Saturdays.";
+
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
 const NEW_AGE_RATING_ANSWERS = {
@@ -112,10 +145,10 @@ const NEW_AGE_RATING_ANSWERS = {
 // The Saturday competitions, which are a small part of the app.
 const CONTESTS = "INFREQUENT_OR_MILD";
 
-// The library doesn't know the newest questions, so ask Apple directly.
-async function answerAgeRating(context, id, attributes) {
+// For what the library doesn't know, and to change one text without the others.
+async function patch(context, type, id, attributes) {
   const response = await fetch(
-    `https://api.appstoreconnect.apple.com/v1/ageRatingDeclarations/${id}`,
+    `https://api.appstoreconnect.apple.com/v1/${type}/${id}`,
     {
       method: "PATCH",
       headers: {
@@ -123,13 +156,26 @@ async function answerAgeRating(context, id, attributes) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        data: { type: "ageRatingDeclarations", id, attributes },
+        data: { type, id, attributes },
       }),
     },
   );
   if (!response.ok) {
-    throw new Error(`Age rating refused: ${await response.text()}`);
+    throw new Error(`Apple refused ${type}: ${await response.text()}`);
   }
+}
+
+async function promote(apple, context) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+  const live = (await app.getAppStoreVersionsAsync()).find(
+    ({ attributes }) => attributes.appStoreState === "READY_FOR_SALE",
+  );
+  for (const { id } of await live.getLocalizationsAsync()) {
+    await patch(context, "appStoreVersionLocalizations", id, {
+      promotionalText: PROMOTIONAL_TEXT,
+    });
+  }
+  console.log("Changed the promotional text of the live version.");
 }
 
 async function replacePictures(text) {
@@ -219,6 +265,9 @@ async function submit(apple, context, versionString, buildNumber) {
     }
     await text.updateAsync({
       ...same.attributes,
+      description: DESCRIPTION,
+      keywords: KEYWORDS,
+      promotionalText: PROMOTIONAL_TEXT,
       supportUrl: `${SITE}/support`,
       whatsNew: WHATS_NEW,
     });
@@ -230,6 +279,8 @@ async function submit(apple, context, versionString, buildNumber) {
   for (const text of await info.getLocalizationsAsync()) {
     await text.updateAsync({
       ...text.attributes,
+      name: NAME,
+      subtitle: SUBTITLE,
       privacyPolicyUrl: `${SITE}/privacy`,
     });
   }
@@ -241,7 +292,7 @@ async function submit(apple, context, versionString, buildNumber) {
   );
   if (rating.attributes.contests === "NONE") unanswered.contests = CONTESTS;
   if (Object.keys(unanswered).length) {
-    await answerAgeRating(context, rating.id, unanswered);
+    await patch(context, "ageRatingDeclarations", rating.id, unanswered);
   }
 
   const reviews = await app.getReviewSubmissionsAsync();
@@ -285,8 +336,9 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       );
       if (!signedIn) throw new Error("Could not sign in to Apple.");
       const context = getRequestContext(ctx.appStore.authCtx);
-      const { SUBMIT_VERSION, SUBMIT_BUILD } = process.env;
+      const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE } = process.env;
       try {
+        if (PROMOTE) await promote(apple, context);
         if (SUBMIT_VERSION && SUBMIT_BUILD) {
           await submit(apple, context, SUBMIT_VERSION, SUBMIT_BUILD);
         }

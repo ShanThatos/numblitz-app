@@ -15,14 +15,12 @@ export const SignInChoices = ({
   /** Where the email code leads back to. */
   to?: AfterSignIn;
 }) => (
-  <View className="mx-auto w-full max-w-[340px] gap-3">
+  <View className="mx-auto w-full gap-3 sm:max-w-[340px]">
     <GoogleSignInButton />
     <AppleSignInButton />
     <View className="self-center py-2">
       <Link href={{ pathname: "/profile/email", params: { to } }}>
-        <Text className="underline font-semibold">
-          Use an email code instead
-        </Text>
+        <Text className="underline font-semibold">Continue with email</Text>
       </Link>
     </View>
   </View>

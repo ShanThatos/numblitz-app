@@ -75,7 +75,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           ? "It was not deleted. Check your internet connection and try again."
           : state === "not-confirmed"
             ? "Nothing was deleted. You can still delete your account without Apple, but Apple will keep NumBlitz in your list of apps."
-            : "This deletes your account and all your scores. It cannot be undone."}
+            : "This deletes your account and all your scores. You can’t undo this."}
         {state === "asking" && asksApple && " Apple will ask you to confirm."}
       </Text>
       <View className="flex-row gap-2.5">
@@ -87,7 +87,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             setState("closed");
           }}
         >
-          Keep it
+          Keep account
         </Button>
         <Button
           className="flex-1"

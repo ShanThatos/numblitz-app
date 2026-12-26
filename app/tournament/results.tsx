@@ -15,11 +15,12 @@ import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
-  datesOf,
+  dates,
   dayAndHour,
   LEVELS,
   ordinal,
   pointsText,
+  SUBJECTS,
   withPlaces,
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
@@ -66,7 +67,7 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
           </Pressable>
         ))}
       </View>
-      <View className="overflow-hidden rounded-[18px] border border-line bg-card py-1.5">
+      <View className="overflow-hidden rounded-[18px] border border-line bg-card">
         {shown.map((entry, i) => {
           const weight = entry.you ? "font-bold" : "font-normal";
           return (
@@ -136,7 +137,9 @@ export default function TournamentResultsScreen() {
                 />
                 {(isPractice || contest) && (
                   <Text className="shrink pr-2.5 text-right text-ink font-semibold">
-                    {contest ? datesOf(contest) : review.title}
+                    {contest
+                      ? `${SUBJECTS[contest.subject]}, ${dates(contest.opens_at, contest.closes_at)}`
+                      : review.title}
                   </Text>
                 )}
               </View>
@@ -149,18 +152,12 @@ export default function TournamentResultsScreen() {
                   {review.score}
                 </Text>
                 <View className="pb-2">
-                  {place !== undefined && grade !== undefined ? (
-                    <>
-                      <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                        {ordinal(place)} of {sameGrade.length}
-                      </Text>
-                      <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                        in grade {grade}
-                      </Text>
-                    </>
-                  ) : (
+                  <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                    points
+                  </Text>
+                  {place !== undefined && grade !== undefined && (
                     <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                      points
+                      {ordinal(place)} of {sameGrade.length} in grade {grade}
                     </Text>
                   )}
                 </View>
@@ -168,7 +165,7 @@ export default function TournamentResultsScreen() {
               <Text className="leading-[23px] text-ink">
                 {review.out &&
                   (review.reached
-                    ? `Reached question ${review.reached.toString()}: ${review.right.toString()} right, ${missed.toString()} missed.\n`
+                    ? `${review.right.toString()} right and ${missed.toString()} missed in the first ${review.reached.toString()}.\n`
                     : "No questions answered.\n")}
                 {pointsText(review.points)}
               </Text>
@@ -193,16 +190,19 @@ export default function TournamentResultsScreen() {
           {!review.out ? (
             <View className="gap-1 rounded-[18px] bg-pale p-4">
               <Text className="text-[17px] font-semibold">
-                The results come out {dayAndHour(review.results_at)}
+                Results come out {dayAndHour(review.results_at)}
               </Text>
               <Text className="leading-[22px]">
-                Others may still take the same test. Come back then for your
-                rank, the questions and the trick behind each miss.
+                Come back then to see your rank and go over your misses.
               </Text>
             </View>
           ) : isPractice ? (
             // Nobody else took it, so there are no places to show.
-            missed > 0 && (
+            missed === 0 ? (
+              review.reached > 0 && (
+                <Text className="text-xl font-bold">No misses!</Text>
+              )
+            ) : (
               <View className="gap-3">
                 <Text
                   role="heading"
@@ -211,7 +211,7 @@ export default function TournamentResultsScreen() {
                 >
                   {missesTitle(review)}
                 </Text>
-                <Misses review={review} />
+                <Misses review={review} isShort />
               </View>
             )
           ) : ranking && grade !== undefined ? (

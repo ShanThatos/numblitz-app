@@ -4,7 +4,6 @@ import {
   askedWithChoices,
   competitionDay,
   dates,
-  datesOf,
   dayAndHour,
   gradesOf,
   hour,
@@ -43,20 +42,9 @@ describe("a competition with several tests", () => {
     };
     expect(testsFor([taken, older, math])).toEqual([taken, math]);
   });
-
-  test("names general math beside the date", () => {
-    const times = {
-      opens_at: "2027-02-20T15:00:00Z",
-      closes_at: "2027-02-20T22:20:00Z",
-    };
-    expect(datesOf({ ...times, subject: "number_sense" })).toBe("February 20");
-    expect(datesOf({ ...times, subject: "math" })).toBe(
-      "February 20, general math",
-    );
-  });
 });
 
-test("sets the latest competition apart from the earlier ones", () => {
+test("lists the competitions taken before, newest first", () => {
   const make = (id: string, day: number, start: number, finished = true) =>
     ({
       id,
@@ -71,10 +59,12 @@ test("sets the latest competition apart from the earlier ones", () => {
     make("not taken", 3, 50, false),
     make("next", 9, 50, false),
   ];
-  const { latest, earlier } = takenBefore(tests, tests[4]);
-  expect(latest.map(({ id }) => id)).toEqual(["number sense", "math"]);
-  expect(earlier.map(({ id }) => id)).toEqual(["old"]);
-  expect(takenBefore([], tests[4])).toEqual({ latest: [], earlier: [] });
+  expect(takenBefore(tests, tests[4]).map(({ id }) => id)).toEqual([
+    "number sense",
+    "math",
+    "old",
+  ]);
+  expect(takenBefore([], tests[4])).toEqual([]);
 });
 
 test.each([
@@ -113,21 +103,21 @@ describe("in Texas and outside", () => {
   test.each([
     [
       "America/Chicago",
-      "Saturday, February 20, 9 AM to 5 PM Texas time",
-      "4:50 PM",
-      "February 20, 5 PM",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time",
+      "4:50\u00A0PM",
+      "February 20 at 5\u00A0PM",
     ],
     [
       "America/New_York",
-      "Saturday, February 20, 9 AM to 5 PM Texas time (10 AM to 6 PM your time)",
-      "5:50 PM your time",
-      "February 20, 6 PM your time",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (10\u00A0AM to 6\u00A0PM your time)",
+      "5:50\u00A0PM your time",
+      "February 20 at 6\u00A0PM your time",
     ],
     [
       "Asia/Kolkata",
-      "Saturday, February 20, 9 AM to 5 PM Texas time (8:30 PM to Sunday, February 21, 4:30 AM your time)",
-      "4:20 AM your time",
-      "February 21, 4:30 AM your time",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (8:30\u00A0PM to Sunday, February 21, 4:30\u00A0AM your time)",
+      "4:20\u00A0AM your time",
+      "February 21 at 4:30\u00A0AM your time",
     ],
   ])("writes when a competition is, in %s", (zone, day, lastStart, out) => {
     Settings.defaultZone = zone;
@@ -144,9 +134,9 @@ describe("in Texas and outside", () => {
         closes_at: "2027-04-10T21:50:00Z",
         minutes: 10,
       }),
-    ).toBe("Saturday, April 10, 9 AM to 5 PM Texas time");
+    ).toBe("Saturday, April 10, 9\u00A0AM to 5\u00A0PM Texas time");
     expect(hours({ ...saturday, closes_at: "2027-02-22T00:50:00Z" })).toBe(
-      "Saturday, February 20, 9 AM to Sunday, February 21, 7 PM Texas time",
+      "Saturday, February 20, 9\u00A0AM to Sunday, February 21, 7\u00A0PM Texas time",
     );
   });
 });
@@ -220,9 +210,9 @@ test("shows others a first name and an initial", () => {
 
 test("says how a test is scored", () => {
   expect(pointsText({ right: 5, wrong: -4, skipped: -4 })).toBe(
-    "5 points for each right, 4 off for each miss.",
+    "+5 for each right answer, −4 for each miss.",
   );
   expect(pointsText({ right: 5, wrong: -2, skipped: 0 })).toBe(
-    "5 points for each right, 2 off for each wrong, nothing off for each skipped.",
+    "+5 for each right answer, −2 for each wrong one, 0 for skipped.",
   );
 });

@@ -76,7 +76,7 @@ test("scores unanswered problems as skipped", async () => {
   screen.getByText("50%");
   screen.getByText("2 right");
   screen.getByText("1 wrong, 1 skipped");
-  screen.getByText("1:30 in all");
+  screen.getByText("1:30 total");
   screen.getByText("about 30 seconds each");
 });
 
@@ -172,13 +172,13 @@ test("lets the user try again when saving fails", async () => {
   const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
   const insert = mockInsert(() => Promise.reject(new Error("offline")));
   await render(resultsPage(["$5$"]));
-  await screen.findByText(/was not saved/);
+  await screen.findByText(/wasn’t saved/);
 
   insert.mockReturnValue({ throwOnError: () => Promise.resolve() });
   await fireEvent.press(screen.getByText("Try again"));
   await settle();
   expect(insert).toHaveBeenCalledTimes(2);
-  expect(screen.queryByText(/was not saved/)).toBeNull();
+  expect(screen.queryByText(/wasn’t saved/)).toBeNull();
   logged.mockRestore();
 });
 

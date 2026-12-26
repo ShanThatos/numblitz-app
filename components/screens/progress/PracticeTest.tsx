@@ -32,7 +32,7 @@ export function PracticeTest({
           router.push(page);
         }}
       >
-        {running ? "Go on" : "Start"}
+        {running ? "Continue" : "Start"}
       </Button>
     </TestCard>
   );

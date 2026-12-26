@@ -5,7 +5,7 @@ import { TestScreen } from "~/components/screens/tournament/TestScreen";
 export default function PracticeTestScreen() {
   return (
     <TestScreen
-      title="Practice test"
+      title="Number sense"
       start={startPracticeTest}
       parent="/tests"
     />

@@ -30,7 +30,9 @@ jest.mock("~/api/membership", () => ({
 }));
 let mockStudent: { name: string; grade: number } | null = null;
 jest.mock("~/api/tournaments", () => ({
-  useTournaments: () => ({ data: { open: true, student: mockStudent } }),
+  useTournaments: () => ({
+    data: { open: true, student: mockStudent, contests: [] },
+  }),
 }));
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({
@@ -50,12 +52,12 @@ test.each<[string, Partial<Membership>]>([
   // Nothing about paying shows while it is off.
   ["", { is_on: false }],
   [
-    "Free until February 16, 2099",
+    "Free until February\u00A016,\u00A02099",
     { is_on: false, free_until: PAYMENT.renews_at },
   ],
-  ["Renews February 16, 2099", { payment: PAYMENT }],
+  ["Renews February\u00A016,\u00A02099", { payment: PAYMENT }],
   [
-    "Ends February 16, 2099",
+    "Ends February\u00A016,\u00A02099",
     { payment: { ...PAYMENT, ends_at: PAYMENT.renews_at } },
   ],
   [
@@ -82,7 +84,7 @@ const open = () =>
 test("the iPhone app shows no price and no way to pay", async () => {
   mockMembership = NOBODY;
   await open();
-  expect(screen.getByText(/nothing to see/)).toBeTruthy();
+  expect(screen.getByText(/aren’t available/)).toBeTruthy();
   expect(screen.queryByText(/\$|pay|code/i)).toBeNull();
 });
 

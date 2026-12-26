@@ -194,7 +194,7 @@ export function Review({
       {!!mistakes.length && (
         <View className="gap-2.5">
           <Text role="heading" aria-level={2} className="text-xl font-bold">
-            Look at these
+            Problems you missed
           </Text>
           {shown.map((i, at) => (
             <Appear key={i} delay={(at % SHOWN_AT_FIRST) * 50}>

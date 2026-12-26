@@ -8,7 +8,7 @@ export default function NotFoundScreen() {
   return (
     <View className="flex-1 items-center justify-center gap-5 bg-page p-8">
       <Text role="heading" className="text-center text-2xl font-bold">
-        This page is not here
+        We can’t find this page
       </Text>
       <Button
         onPress={() => {

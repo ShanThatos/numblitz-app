@@ -13,7 +13,7 @@ export const typingHints = (
   ...(boxCount(format) > 1 ? [["Tab", "next box"] satisfies Hint] : []),
   ["−", "sign"],
   ...(hasPoint(format) ? [[".", "point"] satisfies Hint] : []),
-  ["Space", rightToLeft ? "typing ←" : "typing →"],
+  ["Space", rightToLeft ? "type →" : "type ←"],
 ];
 
 /** What a laptop's keys do, in place of keys on the screen. */

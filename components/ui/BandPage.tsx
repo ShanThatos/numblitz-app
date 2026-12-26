@@ -1,0 +1,64 @@
+import { ReactNode } from "react";
+import useStatusBar from "~/hooks/use-status-bar";
+import { cn } from "~/lib/utils";
+import { RefreshControl, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+export interface BandPageProps {
+  /** The coral part on top. */
+  panel: ReactNode;
+  children?: ReactNode;
+  /** Buttons that always stay in view. */
+  footer?: ReactNode;
+  onRefresh?: () => void;
+  /** How wide the column can get on a large screen. */
+  width?: string;
+}
+
+/** On iOS a button works at the first tap while the keyboard is open, and can be scrolled to. */
+export const FORMS = {
+  keyboardShouldPersistTaps: "handled",
+  automaticallyAdjustKeyboardInsets: true,
+} as const;
+
+/** One column, with a coral band on top. */
+export function BandPage({
+  panel,
+  children,
+  footer,
+  onRefresh,
+  width = "max-w-[640px]",
+}: BandPageProps) {
+  useStatusBar("coral");
+  const insets = useSafeAreaInsets();
+  const column = cn("mx-auto w-full px-4", width);
+  const refreshControl = onRefresh && (
+    <RefreshControl
+      refreshing={false}
+      onRefresh={onRefresh}
+      tintColor="#121014"
+    />
+  );
+  return (
+    <View className="flex-1 bg-page">
+      {/* Keeps the page from sliding under the phone's clock. */}
+      <View className="bg-coral" style={{ height: insets.top }} />
+      <ScrollView className="flex-1" refreshControl={refreshControl} {...FORMS}>
+        <View className="bg-coral">
+          {/* Pulling the page down shows more coral, not a gap. */}
+          <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />
+          <View className={cn(column, "pb-5 pt-2")}>{panel}</View>
+        </View>
+        <View className={cn(column, "pb-10 pt-5")}>{children}</View>
+      </ScrollView>
+      {footer && (
+        <View
+          className="border-t border-line bg-page"
+          style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+        >
+          <View className={cn(column, "pt-3")}>{footer}</View>
+        </View>
+      )}
+    </View>
+  );
+}

@@ -121,7 +121,7 @@ test("shows all questions, and ends only after asking", async () => {
   expect(screen.getAllByTestId("answer-box")).toHaveLength(2);
   await press("Finish");
   screen.getByText("2 questions have no answer. Finish now?");
-  await press("Go on");
+  await press("Keep working");
   expect(finish).not.toHaveBeenCalled();
   // Answers the last one, and then the first, which was skipped.
   await answer();

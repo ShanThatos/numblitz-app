@@ -27,7 +27,7 @@ export const SignInButton = ({
   >
     <Image style={{ width: 28, height: 28 }} source={logo} />
     <Text className="text-[17px] text-ink font-semibold">
-      Sign in with {name}
+      Continue with {name}
     </Text>
   </Pressable>
 );

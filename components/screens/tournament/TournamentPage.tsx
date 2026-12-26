@@ -28,13 +28,13 @@ export function TournamentPage({
   return (
     <View className="flex-1 bg-page">
       {session || loading ? (
-        <Loading failed={failed} onRetry={onRetry}>
+        <Loading parent="/tournament" failed={failed} onRetry={onRetry}>
           {placeholder}
         </Loading>
       ) : (
         <View className="flex-1 items-center justify-center gap-4 p-10">
           <Text className="text-center text-lg">
-            Sign in to see this student’s test.
+            Sign in to open this test.
           </Text>
           <Button
             onPress={() => {

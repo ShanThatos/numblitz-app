@@ -48,7 +48,7 @@ const EXAMPLES = [
 const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
   <View className="gap-3.5">
     <Text className="text-[19px] leading-[27px] font-semibold">
-      {"Type it the way you see it.\nWe’ll show the tricks that work on it."}
+      Type a problem to see which tricks work on it.
     </Text>
     <View className="flex-row flex-wrap gap-2">
       {EXAMPLES.map(([text, shown]) => (
@@ -66,9 +66,6 @@ const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
         </Pressable>
       ))}
     </View>
-    <Text className="leading-[22px] text-soft">
-      Know the name? Type that: “multiplying by 25”.
-    </Text>
   </View>
 );
 
@@ -82,20 +79,16 @@ const NothingFits = ({ problem }: { problem: string }) => (
         {problem}
       </Maths>
       <Text className="text-[17px] leading-[25px]">
-        We checked every trick, and none is made for this. Work it out the usual
-        way.
+        Check that you typed it right, or solve it the usual way.
       </Text>
     </View>
-    <Text className="pt-1 leading-[22px] text-soft">
-      Typed it wrong? Check the numbers and the sign.
-    </Text>
   </View>
 );
 
 const NothingFound = ({ offline }: { offline: boolean }) => (
   <View className="gap-1 rounded-[18px] bg-pale p-4">
     <Text className="text-[17px] font-semibold">
-      {offline ? "Problem search is not answering" : "Nothing found"}
+      {offline ? "Search isn’t working right now" : "Nothing found"}
     </Text>
     <Text className="leading-[22px]">
       {offline
@@ -203,7 +196,7 @@ export default function SearchScreen() {
               ref={input}
               autoFocus
               aria-label="Type a problem or a trick"
-              placeholder="Type your problem"
+              placeholder="Type a problem or a trick"
               placeholderTextColor={colors.soft}
               {...boxProps}
               onChangeText={(typed) => {

@@ -6,9 +6,9 @@ import { useSession } from "~/components/contexts/session";
 import { DoneBar } from "~/components/screens/home/Family";
 import { ScoreList } from "~/components/screens/profile/ScoreList";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
+import { BandPage } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { Fold } from "~/components/ui/Fold";
-import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { scoresOf } from "~/lib/scoreChart";
@@ -46,7 +46,7 @@ const ToFix = ({ tricks }: { tricks: TrickSummary[] }) =>
   tricks.length ? (
     <View className="gap-2.5">
       <Text className="text-[15px] text-soft">
-        You missed these lately. One practice takes a trick off the list.
+        You missed these lately. Practice one to take it off the list.
       </Text>
       <TricksToFix tricks={tricks} />
     </View>
@@ -66,7 +66,7 @@ const TricksDone = () => {
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Tricks done
+        Tricks done by topic
       </Text>
       <View className="rounded-[18px] border border-line bg-card px-4 py-1.5">
         {families.map(({ name, title, tricks, done }) => (
@@ -90,30 +90,29 @@ const TricksDone = () => {
 
 const Quizzes = () => {
   const { data: quizzes } = usePracticeQuizScores();
+  if (!quizzes?.data.length) return null;
   return (
-    <Fold
-      title="Quizzes"
-      note={quizzes ? `${quizzes.data.length.toString()} taken` : ""}
-    >
+    <Fold title="Quizzes" note={`${quizzes.data.length.toString()} taken`}>
       <ScoreList />
     </Fold>
   );
 };
 
-const SignUp = () => {
-  const router = useRouter();
+/** What to do next, with its button. */
+const Notice = ({
+  text,
+  action,
+  onPress,
+}: {
+  text: string;
+  action: string;
+  onPress: () => void;
+}) => {
   return (
     <View className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5">
-      <Text className="flex-1 leading-[22px]">
-        An account keeps this on every device.
-      </Text>
-      <Button
-        small
-        onPress={() => {
-          router.navigate("/profile");
-        }}
-      >
-        Sign up
+      <Text className="flex-1 leading-[22px]">{text}</Text>
+      <Button small onPress={onPress}>
+        {action}
       </Button>
     </View>
   );
@@ -123,11 +122,15 @@ const SignUp = () => {
 export function ProgressView({
   progress,
   tricks,
+  onRetry,
 }: {
+  /** Set when the scores of a test didn’t load. */
+  onRetry?: () => void;
   /** Only for members. */
   progress?: MemberProgress;
   tricks: TrickSummary[];
 }) {
+  const router = useRouter();
   const wide = useWideScreen();
   const { session } = useSession();
   const { families = [] } = useFamilies();
@@ -136,7 +139,7 @@ export function ProgressView({
   const count = families.reduce((sum, { tricks }) => sum + tricks.length, 0);
 
   return (
-    <SplitPage
+    <BandPage
       panel={
         <View className="gap-3">
           <View className="min-h-11 flex-row items-center">
@@ -167,11 +170,36 @@ export function ProgressView({
     >
       <View className="gap-7">
         {toFix && <ToFix tricks={toFix} />}
-        {!session && <SignUp />}
+        {!session ? (
+          <Notice
+            text="Sign up to see your progress on any device."
+            action="Sign up"
+            onPress={() => {
+              router.navigate("/profile");
+            }}
+          />
+        ) : onRetry ? (
+          <Notice
+            text="Your test scores didn’t load."
+            action="Try again"
+            onPress={onRetry}
+          />
+        ) : (
+          !progress &&
+          !done && (
+            <Notice
+              text="Pass a trick’s quiz, and it counts here."
+              action="See tricks"
+              onPress={() => {
+                router.navigate("/");
+              }}
+            />
+          )
+        )}
         {progress && <Scores progress={progress} />}
         <TricksDone />
         {session && <Quizzes />}
       </View>
-    </SplitPage>
+    </BandPage>
   );
 }

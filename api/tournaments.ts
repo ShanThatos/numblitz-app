@@ -281,7 +281,7 @@ export const useRanking = (
 
 export type MissedTrick = Pick<
   Trick,
-  "name" | "category_name" | "title" | "typing" | "lesson"
+  "name" | "category_name" | "title" | "typing"
 >;
 
 /** The pages of the tricks behind some questions. */
@@ -292,7 +292,7 @@ export const useMissedTricks = (names: string[]) =>
       (
         await supabase
           .from("tricks_view")
-          .select("name, category_name, title, typing, lesson")
+          .select("name, category_name, title, typing")
           .in("name", names)
           .throwOnError()
       ).data as unknown as MissedTrick[],

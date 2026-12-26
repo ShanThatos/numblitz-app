@@ -95,7 +95,7 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
       <Section key={i} section={section} />
     ))}
     <p>
-      <a href="/">All mental math tricks</a>
+      <a href="/">All number sense and mental math tricks</a>
     </p>
   </main>
 );
@@ -110,7 +110,7 @@ export const HomeText = ({
   description: string;
 }) => (
   <main>
-    <h1>NumBlitz: mental math tricks for number sense</h1>
+    <h1>NumBlitz: competition math for grades 3 to 8</h1>
     <p>{description}</p>
     {families.map((family) => (
       <section key={family.name}>
@@ -129,8 +129,10 @@ export const HomeText = ({
     ))}
     <p>
       <a href="/search">Find a trick for a problem</a>,{" "}
-      <a href="/tournament">Saturday number sense and math competitions</a>,{" "}
-      <a href="/teachers">number sense and general math tests to print</a>,{" "}
+      <a href="/tournament">
+        Saturday competitions in number sense and general math
+      </a>
+      , <a href="/teachers">number sense and general math tests to print</a>,{" "}
       <a href="/support">support</a>, <a href="/privacy">privacy policy</a>
     </p>
   </main>

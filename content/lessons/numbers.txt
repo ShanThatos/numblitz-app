@@ -71,25 +71,25 @@ chart primes
 ? Is 91 prime? ==> No
 check [2,3,5,7].some(p=>91%p===0)?'No':'Yes'
 1. Forgot one? Test 2 and 5: look at the last digit.
-- 1 is odd, and not 5 or 0
+- It ends in 1, so 2 and 5 don’t divide it
 2. Test 3: add the digits.
 - 9 + 1 = 10 ; 3 does not divide 10
 3. Test 7: divide. For numbers up to 120, you are done after 7.
 - 91 ÷ 7 = 13, so it is not prime
 + It is prime : Is 97 prime? ==> Yes
 check [2,3,5,7].some(p=>97%p===0)?'No':'Yes'
-- 7 is odd, and not 5 or 0
+- It ends in 7, so 2 and 5 don’t divide it
 - 9 + 7 = 16 ; 3 does not divide 16
 - 97 ÷ 7 = 13R6, so it is prime
 + 3 divides it: stop early : Is 57 prime? ==> No
 check [2,3,5,7].some(p=>57%p===0)?'No':'Yes'
-- 7 is odd, and not 5 or 0
+- It ends in 7, so 2 and 5 don’t divide it
 - 5 + 7 = 12 ; 3 divides 12, so it is not prime
 - No need to test 7
 tip 1 is not prime. 2 is the only even prime.
 
 # divisibility_rules
-> See if a number divides another, and often the remainder, without dividing.
+> See if one number divides another, and often find the remainder, without dividing.
 chart div
 ? Remainder of 23897 ÷ 9 ==> 2
 check 23897%9
@@ -129,7 +129,7 @@ learn Build the divisors from the primes
 say A divisor of 12 uses no 2, one 2 or two 2s. That is 1, 2 or 4. And it uses the 3, or not.
 box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
 show 2 × 3 = 6
-say There they are, each one once. So you can count divisors without listing them: just multiply the choices.
+say Every divisor is in the box once. So you can count divisors without listing them: just multiply the choices.
 ## How many
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
@@ -152,8 +152,7 @@ check divisors(72).length
 - 3 + 1 = 4 ; 2 + 1 = 3
 - 4 × 3 = 12
 tip 1 and the number itself count too.
-why A divisor of 60 uses no 2s, one 2 or two 2s. That is 3 choices. The 3 and the 5 are each in or out, 2 choices each.
-## Their sum
+## Sum of divisors
 = $n = p^a \times q^b$
 = $(1 + p + \dots + p^a) \times (1 + q + \dots + q^b)$
 ? Sum of the divisors of 28 ==> 56
@@ -183,11 +182,11 @@ why Multiply out (1 + 2 + 4) × (1 + 7), and you get every divisor of 28 once.
 check range(1,35).filter(d=>gcd(d,36)===1).length
 1. Find the primes that divide the number, once each.
 - 36 = 2^2 × 3^2, so 2 and 3
-2. Multiply by the fraction that stays for the first prime.
+2. Multiply by the fraction that is left after the first prime.
 - 36 × {1/2} = 18
 3. Do the same for each other prime.
 - 18 × {2/3} = 12
-table What stays : for 2 > {1/2} ; for 3 > {2/3} ; for 5 > {4/5} ; for 7 > {6/7}
+table What is left : for 2 > {1/2} ; for 3 > {2/3} ; for 5 > {4/5} ; for 7 > {6/7}
 + With a 5 : How many numbers less than 50 are relatively prime to 50? ==> 20
 check range(1,49).filter(d=>gcd(d,50)===1).length
 - 50 = 2^1 × 5^2, so 2 and 5
@@ -198,7 +197,7 @@ check range(1,26).filter(d=>gcd(d,27)===1).length
 - 27 = 3^3, so only 3
 - 27 × {2/3} = 18
 - No other primes
-why Relatively prime numbers share no factor except 1. So half of them, the even ones, are out for 36, and then every third one.
+why Relatively prime numbers share no factor except 1. For 36, the even numbers are out, which leaves half. Then the multiples of 3 are out, which leaves {2/3} of those.
 ## Prime factors
 ? $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
 check 3+2
@@ -258,7 +257,7 @@ show {20/45} = {4/9}
 picture chop
 ? $\text{GCD}(45, 20)$ ==> 5
 check gcd(45,20)
-1. Subtract the smaller number from the larger one, as often as you can.
+1. Subtract the smaller number from the larger one, as many times as you can.
 - 45 − 20 × 2 = 5
 2. Repeat with what is left and the smaller number.
 - $\text{GCD}(5, 20)$ ; 5 divides 20

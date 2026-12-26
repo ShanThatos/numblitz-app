@@ -1,29 +1,30 @@
 import { ReactNode } from "react";
 import useGoBack from "~/hooks/use-go-back";
-import { cn } from "~/lib/utils";
 import { Href } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
+import { BandPage } from "./BandPage";
 import { IconButton } from "./IconButton";
-import { SplitPage } from "./SplitPage";
 import { Text } from "./Text";
 
-/** A page with only a title in its coral part. */
+/** A page in one column, with only a title in its coral part. */
 export function PlainPage({
   title,
   parent = "/tournament",
-  className,
+  isText = false,
   children,
 }: {
   title: string;
   /** Where Back leads when this page was opened from a link. */
   parent?: Href;
-  className?: string;
+  /** A long text, which needs a wider column and more room between its parts. */
+  isText?: boolean;
   children: ReactNode;
 }) {
   const goBack = useGoBack(parent);
   return (
-    <SplitPage
+    <BandPage
+      width={isText ? "max-w-[672px]" : "max-w-[472px]"}
       panel={
         <View className="gap-3">
           <View className="-ml-2 flex-row">
@@ -44,7 +45,7 @@ export function PlainPage({
         </View>
       }
     >
-      <View className={cn("max-w-[440px] gap-5", className)}>{children}</View>
-    </SplitPage>
+      <View className={isText ? "gap-8" : "gap-5"}>{children}</View>
+    </BandPage>
   );
 }

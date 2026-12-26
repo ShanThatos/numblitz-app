@@ -164,7 +164,7 @@ test("practice checks each answer and has no clock", async () => {
   const onFinish = await open([makeProblem(), makeProblem()], {
     endsAt: undefined,
   });
-  screen.getByText("No clock");
+  screen.getByText("Practice");
   await type("5");
   await enter();
   screen.getByText("Right");

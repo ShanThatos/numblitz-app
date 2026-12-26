@@ -36,11 +36,11 @@ export function ConfirmStudent({
         <Text className="text-lg text-soft">Grade {student.grade}</Text>
       </View>
       <Text className="text-lg leading-7">
-        The {minutes} minutes begin as soon as you start. You can skip questions
-        and come back to them.{" "}
+        The {minutes}-minute clock starts right away. No calculators. You can
+        skip questions and come back to them.{" "}
         {subject === "math"
-          ? "You can change any answer until the end. No calculators."
-          : "An answer you have entered can’t be changed."}
+          ? "You can change your answers until time is up."
+          : "Once you enter an answer, you can’t change it."}
       </Text>
       <View className="gap-3">
         <Button onPress={onConfirm}>Yes, start the test</Button>

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
-  getPrint,
   PrintedTest,
+  PrintFile,
   PrintSummary,
   testCode,
   useMakePrint,
@@ -21,6 +21,8 @@ import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { download } from "~/lib/print/download";
+import { drawFile } from "~/lib/print/draw";
+import { getFile, makeFiles } from "~/lib/print/files";
 import { day, LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Link } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
@@ -28,11 +30,10 @@ import { DateTime } from "luxon";
 import { Platform, View } from "react-native";
 
 const FILES = [
-  { part: "test", label: "Test", spoken: "Test" },
-  { part: "key", label: "Answer key", spoken: "Answer key and solutions" },
-  { part: "all", label: "Combined", spoken: "Combined" },
+  { file: "test", label: "Test", spoken: "Test" },
+  { file: "key", label: "Answer key", spoken: "Answer key and solutions" },
+  { file: "all", label: "Combined", spoken: "Combined" },
 ] as const;
-type Part = (typeof FILES)[number]["part"];
 
 type Kind = Pick<PrintSummary, "subject" | "level">;
 const KINDS = {
@@ -42,26 +43,19 @@ const KINDS = {
 
 const monthOf = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL yyyy");
 
-const makePdf = async (part: Part, test: PrintedTest) => {
-  // Only this page needs the font for paper, so others don't load it.
-  const { printAll, printKey, printTest } = await import("~/lib/print/test");
-  return { test: printTest, key: printKey, all: printAll }[part](test);
-};
-
-const savePdf = async (part: Part, test: PrintedTest) => {
-  const pdf = await makePdf(part, test);
+const savePdf = (file: PrintFile, test: PrintSummary, pdf: string) => {
   const kind =
     test.subject === "math" ? "general-math" : `number-sense-${test.level}`;
   const name = `${kind}-${testCode(test)}`;
-  download(part === "test" ? name : `${name}-${part}`, pdf);
+  download(file === "test" ? name : `${name}-${file}`, pdf);
 };
 
 /** When and what, and a button for each file. On a phone the buttons go below. */
 const PrintRow = ({ print }: { print: PrintSummary }) => {
   const wide = useWideScreen();
   const save = useMutation({
-    mutationFn: async (part: Part) => {
-      await savePdf(part, await getPrint(print.id));
+    mutationFn: async (file: PrintFile) => {
+      savePdf(file, print, await getFile(print.id, file));
     },
   });
   return (
@@ -77,16 +71,16 @@ const PrintRow = ({ print }: { print: PrintSummary }) => {
           </Text>
         </View>
         <View className="flex-row gap-2">
-          {FILES.map(({ part, label, spoken }) => (
+          {FILES.map(({ file, label, spoken }) => (
             <Button
-              key={part}
+              key={file}
               small
               look="outline"
-              loading={save.isPending && save.variables === part}
+              loading={save.isPending && save.variables === file}
               disabled={save.isPending}
               aria-label={`${spoken} ${testCode(print)}`}
               onPress={() => {
-                save.mutate(part);
+                save.mutate(file);
               }}
             >
               {label}
@@ -157,7 +151,8 @@ const Prints = () => {
   const make = useMakePrint();
   const print = useMutation({
     mutationFn: async (kind: Kind) => {
-      await savePdf("test", await make.mutateAsync(kind));
+      const test = await make.mutateAsync(kind);
+      savePdf("test", test, (await makeFiles(test.id)).test);
     },
   });
 
@@ -226,7 +221,7 @@ const Sample = () => {
   const save = useMutation({
     mutationFn: async () => {
       const { default: sample } = await import("~/lib/print/sample.json");
-      const pdf = await makePdf("all", sample as unknown as PrintedTest);
+      const pdf = await drawFile("all", sample as unknown as PrintedTest);
       download("number-sense-sample", pdf);
     },
   });
@@ -284,16 +279,16 @@ export default function TeachersScreen() {
               Sign in to print new ones and find them again later.
             </Text>
             <SignInChoices to="/teachers" />
-            <PrivacyLink />
           </>
         )}
         <Text className="text-lg leading-7">
-          There is also a{" "}
+          There’s also a{" "}
           <Link href="/tournament" className="underline">
-            live online competition
+            virtual competition
           </Link>{" "}
           every Saturday.
         </Text>
+        {!session && <PrivacyLink />}
       </View>
     </SectionPage>
   );

@@ -18,9 +18,10 @@ export default function TournamentMailStopScreen() {
 
   if (stopped.error instanceof TournamentRefusal) {
     return (
-      <PlainPage title="This link no longer works">
+      <PlainPage title="This link doesn’t work">
         <Text className="text-lg leading-7">
-          The account it was for is deleted, so no more emails will come.
+          If the account was deleted, you won’t get more emails. If not, open
+          the link from our email again.
         </Text>
       </PlainPage>
     );
@@ -38,13 +39,11 @@ export default function TournamentMailStopScreen() {
 
   const isStopped = stopped.data.stopped;
   return (
-    <PlainPage
-      title={isStopped ? "These emails are stopped" : "You’ll get these emails"}
-    >
+    <PlainPage title={isStopped ? "Emails turned off" : "Emails turned on"}>
       <Text className="text-lg leading-7">
         {isStopped
-          ? "We won’t email you before competitions or when results are out. The account stays, and your child can still compete."
-          : "We’ll email you before a competition and when its results are out."}
+          ? "We won’t email you about competitions or results. Your child can still compete."
+          : "We’ll email you before a competition and when results are out."}
       </Text>
       <Problem>{change.error ? messageFor(change.error) : ""}</Problem>
       <Button
@@ -54,7 +53,7 @@ export default function TournamentMailStopScreen() {
           change.mutate(!isStopped);
         }}
       >
-        {isStopped ? "Send them again" : "Stop these emails"}
+        {isStopped ? "Turn emails back on" : "Turn emails off"}
       </Button>
       <PrivacyLink />
     </PlainPage>

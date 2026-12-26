@@ -2,6 +2,7 @@ name: App Store version
 
 # Started by hand only. Shows what App Store Connect holds. With both
 # values below filled in, it first sends that build to Apple's review.
+# With PROMOTE set to "1" it changes the promotional text of the live version.
 # A version still waiting for its review is withdrawn for it.
 on:
   workflow_dispatch: {}
@@ -13,6 +14,7 @@ jobs:
     env:
       SUBMIT_VERSION: ""
       SUBMIT_BUILD: ""
+      PROMOTE: ""
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules
