@@ -9,6 +9,7 @@ test.each([
   ["$-7 - 2$", "−7 − 2"],
   ["$243_{5} =$", "243 base 5 ="],
   ["What is $15\\%$ of 40?", "What is 15% of 40?"],
+  ["What is $22072 \\pmod 9$?", "What is 22072 (mod 9)?"],
 ])("reads %s aloud", (source, expected) => {
   expect(parseMathText(source)?.speech).toBe(expected);
 });

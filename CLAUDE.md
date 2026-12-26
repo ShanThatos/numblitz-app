@@ -11,7 +11,7 @@ Mental math practice app. One Expo codebase builds the iOS app and the website. 
 | Quick updates to installed iPhone apps (after 1.2.0)    | Expo Update, channel `production`         | Expo workflow `update-app.yml`, undone by `undo-app-update.yml`                      |
 | Problem API                                             | Supabase Edge Function `problems`         | Deployed with the Supabase connector from `numblitz-server`                          |
 | Ending an Apple sign-in link when an account is deleted | Supabase Edge Function `disconnect-apple` | Deployed with the Supabase connector from `supabase/functions` here, `verify_jwt` on |
-| Database and sign-in                                    | Supabase project `uhfwvrttwkpkezltxzpv`   | Changed directly; no migrations are in git yet                                       |
+| Database and sign-in                                    | Supabase project `uhfwvrttwkpkezltxzpv`   | Changed with the Supabase connector; migrations are in `supabase/migrations`         |
 
 - The app asks the database function `get_numblitz_server` for the API address, so the address can change without an app release. There is no backup server. The app and the function each try again after a brief failure.
 - Adding a trick is a database change, not a code change. A trick needs a row in each of:

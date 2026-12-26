@@ -201,10 +201,13 @@ class Reader {
   }
 }
 
+// 22072 \pmod 9 is written 22072 (mod 9).
+const PMOD = /\\pmod\s*\{?(\d+)\}?/g;
+
 /** The contents of a formula, without its dollar signs. */
 export const parseTex = (source: string): TexNode[] | null => {
   try {
-    return new Reader(source).list();
+    return new Reader(source.replace(PMOD, "\\;\\;(\\text{mod }$1)")).list();
   } catch (error) {
     if (error instanceof Unknown) return null;
     throw error;

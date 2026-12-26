@@ -140,6 +140,11 @@ test("prints the steps after the key, or only the answers without them", () => {
   log.mockRestore();
 });
 
+test("prints a remainder question", () => {
+  const style = { width: 400, size: 10 };
+  expect(typeset("$22072 \\pmod 9$", style).lines).toHaveLength(1);
+});
+
 test("refuses what it can't draw, rather than leave it out", () => {
   const style = { width: 200, size: 10 };
   expect(() => typeset("5 €", style)).toThrow(/can't print/);
