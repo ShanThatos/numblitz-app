@@ -199,7 +199,7 @@ const Prints = () => {
               </Button>
             ))}
             {/* Keeps a single button as wide as the ones above it. */}
-            {wide && KINDS[subject].length === 1 && <View className="flex-1" />}
+            {wide && KINDS[subject].length === 1 && <View className="flex-1 px-4" />}
           </View>
         </View>
       ))}
