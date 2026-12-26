@@ -305,6 +305,21 @@ const handle = async (request, body) => {
     return { status: 204 };
   }
 
+  // Paying is off, as in the real one for nearly everyone.
+  if (pathname === "/functions/v1/membership" && method === "GET") {
+    return {
+      json: {
+        is_on: false,
+        is_owner: false,
+        prints_locked: false,
+        can_pay: false,
+        is_test: false,
+        free_until: null,
+        payment: null,
+      },
+    };
+  }
+
   // Nobody here is a member, so the profile page shows the scores.
   if (pathname === "/functions/v1/contest/progress" && signedIn)
     return { json: { member: false } };

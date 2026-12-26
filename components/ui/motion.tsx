@@ -164,14 +164,12 @@ export function Drawer({
     };
   }, [isShown, isStill, open]);
 
+  const shownHeight = open ? (height ?? (slides ? 0 : "auto")) : 0;
   return (
     <Animated.View
       aria-hidden={!open}
       style={[
-        {
-          overflow: "hidden",
-          height: open ? (height ?? (slides ? 0 : "auto")) : 0,
-        },
+        { overflow: "hidden", height: shownHeight },
         slides && {
           transitionProperty: "height",
           transitionDuration: TURN_MS,
@@ -181,8 +179,11 @@ export function Drawer({
     >
       {isShown && (
         <View
-          // Its own height, also while less of it can be seen.
-          className="shrink-0"
+          // On iOS nothing in a drawer of no height has a height itself, unless
+          // it is absolute. So this can always tell how far to open.
+          className={
+            shownHeight === "auto" ? undefined : "absolute left-0 right-0 top-0"
+          }
           onLayout={({ nativeEvent: { layout } }) => {
             // A page of the website that isn't on top is hidden, which makes it 0.
             if (layout.height) setHeight(layout.height);
