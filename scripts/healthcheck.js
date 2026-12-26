@@ -520,9 +520,12 @@ const main = async () => {
     await page.getByText("Continue with Google").waitFor();
   });
   // The law asks for both, with a way to reach the owner.
-  for (const name of ["privacy", "support"]) {
+  for (const [name, title] of [
+    ["privacy", "Privacy policy"],
+    ["support", "Help"],
+  ]) {
     await checkPage(context, `${name} page`, `/${name}`, async (page) => {
-      await page.getByRole("heading", { name: `NumBlitz ${name}` }).waitFor();
+      await page.getByRole("heading", { name: title }).waitFor();
       for (const kind of ["mailto", "tel"]) {
         await page.locator(`a[href^="${kind}:"]`).waitFor();
       }
