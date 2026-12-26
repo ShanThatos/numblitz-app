@@ -230,6 +230,10 @@ const progress = () => {
           started_at: new Date(x.startedAt).toISOString(),
           score: grade(x).score,
         })),
+      older: [40, 65, 55].map((score, i) => ({
+        taken_at: new Date(Date.now() - (9 - i) * 24 * HOUR).toISOString(),
+        score,
+      })),
     };
   };
   const pastOf = (subject) =>

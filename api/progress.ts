@@ -11,6 +11,8 @@ export interface PracticeTests {
   running: boolean;
   /** The latest practice tests, oldest first. */
   tests: { entry: string; started_at: string; score: number }[];
+  /** Tests before those, oldest first. Only this is kept of them, so they can't be opened. */
+  older: { taken_at: string; score: number }[];
 }
 
 interface PastTest {

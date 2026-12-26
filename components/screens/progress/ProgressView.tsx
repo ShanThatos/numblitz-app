@@ -11,23 +11,36 @@ import { Fold } from "~/components/ui/Fold";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { scoresOf } from "~/lib/scoreChart";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 import { BigCount } from "./BigCount";
-import { TestScores } from "./TestScores";
+import { ScoreChart } from "./ScoreChart";
 import { TricksToFix } from "./TricksToFix";
 
-const CompetitionScores = ({
-  title,
-  tests,
-}: Pick<MemberProgress, "tests"> & { title: string }) =>
-  tests.length > 0 && (
-    <TestScores
-      title={title}
-      tests={tests.map((test) => ({ ...test, at: test.opens_at }))}
-      note={`best ${Math.max(...tests.map(({ score }) => score)).toString()}`}
-    />
+const Scores = ({ progress }: { progress: MemberProgress }) => {
+  const subjects = [
+    {
+      title: "Number sense",
+      scores: scoresOf(progress.tests, progress.practice),
+    },
+    {
+      title: "General math",
+      scores: scoresOf(progress.math_tests, progress.math_practice),
+    },
+  ].filter(({ scores }) => scores.length > 0);
+  if (!subjects.length) return null;
+  return (
+    <View className="gap-2.5">
+      <Text role="heading" aria-level={2} className="text-xl font-bold">
+        Test scores
+      </Text>
+      {subjects.map((subject) => (
+        <ScoreChart key={subject.title} {...subject} />
+      ))}
+    </View>
   );
+};
 
 const ToFix = ({ tricks }: { tricks: TrickSummary[] }) =>
   tricks.length ? (
@@ -155,23 +168,8 @@ export function ProgressView({
       <View className="gap-7">
         {toFix && <ToFix tricks={toFix} />}
         {!session && <SignUp />}
+        {progress && <Scores progress={progress} />}
         <TricksDone />
-        {progress && (
-          <>
-            <CompetitionScores
-              title={
-                progress.math_tests.length
-                  ? "Number sense competitions"
-                  : "Competitions"
-              }
-              tests={progress.tests}
-            />
-            <CompetitionScores
-              title="General math competitions"
-              tests={progress.math_tests}
-            />
-          </>
-        )}
         {session && <Quizzes />}
       </View>
     </SplitPage>
