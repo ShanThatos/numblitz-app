@@ -260,7 +260,7 @@ rtl
 ? 65^2 ==> 4225
 1. Write 25.
 - w 25
-2. Ignore the 5. Multiply what is left by itself plus 1. Write it down.
+2. Ignore the 5. Multiply what is left by the next number. Write it down.
 - 6 × (6 + 1) = 42 ; w 42
 + A small number : 15^2 ==> 225
 - w 25

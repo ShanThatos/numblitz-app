@@ -128,7 +128,7 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the circle
 ## Everyday
 ? How many feet are in 90 inches? ==> 7{1/2}
 check 90/12
-1. Find the number that joins the units.
+1. Find how many of the smaller unit make the bigger one.
 - 1 foot = 12 inches
 2. To a smaller unit, multiply. To a bigger unit, divide.
 - 90 ÷ 12 = 7R6
@@ -163,7 +163,7 @@ check 11*3+2
 ## Metric
 ? How many centimeters are in 2.5 meters? ==> 250
 check 250
-1. Find the number that joins the units: 10, 100 or 1000.
+1. Find how many of the smaller unit make the bigger one: 10, 100 or 1000.
 - 1 meter = 100 centimeters
 2. Move the decimal point once for each 0. To a smaller unit, move it right. To a bigger unit, move it left.
 - 2.5 × 100 = 250
@@ -200,7 +200,7 @@ why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
 ## Speed & area
 ? How many feet per second is 60 miles per hour? ==> 88
 check 60/15*22
-1. Find the number that joins the units.
+1. Start from the fact that links the two units.
 - 15 miles per hour = 22 feet per second
 2. See how many times bigger your number is.
 - 60 ÷ 15 = 4

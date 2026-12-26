@@ -8,19 +8,19 @@ learn Why × goes before +
 say × is a short way to write a long +. Write it out, and it is clear what belongs together.
 show 2 + 3 × 4 ; = 2 + 4 + 4 + 4 ; = 14
 say A power is a short way to write a long ×. So powers go even before ×.
-learn Brackets change the order
-say When you want the + first, put it in brackets.
+learn Parentheses change the order
+say When you want the + first, put it in parentheses.
 show (2 + 3) × 4 = 5 × 4 = 20
 learn Partners go from left to right
 say + and − are partners, and so are × and ÷. No partner is stronger, so take them in the order you read them.
 show 10 − 4 + 3 = 6 + 3 = 9
 ## The order
-| 1st : brackets
+| 1st : parentheses
 | 2nd : powers
 | 3rd : × ÷
 | 4th : + −
 ? 6 + 81 ÷ 9 × 3 ==> 33
-1. Do the brackets first, then the powers.
+1. Do the parentheses first, then the powers.
 - None here
 2. Do × and ÷ together, from left to right.
 - 81 ÷ 9 = 9 ; 9 × 3 = 27
@@ -35,15 +35,15 @@ show 10 − 4 + 3 = 6 + 3 = 9
 - 56 ÷ 7 = 8 ; 4 × 9 = 36
 - 8 + 36 = 44
 tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
-## Brackets & powers
+## Parentheses & powers
 ? 5 + (12 − 9)^2 × 4 ==> 41
-1. Do the brackets first, then the powers.
+1. Do the parentheses first, then the powers.
 - 12 − 9 = 3 ; 3^2 = 9
 2. Do × and ÷ together, from left to right.
 - 9 × 4 = 36
 3. Do + and − together, from left to right.
 - 5 + 36 = 41
-+ Brackets change the answer : (7 + 4) × 6 − 20 ==> 46
++ Parentheses change the answer : (7 + 4) × 6 − 20 ==> 46
 - 7 + 4 = 11
 - 11 × 6 = 66
 - 66 − 20 = 46
@@ -104,10 +104,10 @@ check (10-3)*4
 - Only one $x$
 - 10 − 3 = 7
 - 7 × 4 = 28
-+ Brackets: undo the × first : $6(x - 4) = 42$. What is $x$? ==> 11
++ Parentheses: undo the × first : $6(x - 4) = 42$. What is $x$? ==> 11
 check 42/6+4
 - Only one $x$
-- 42 ÷ 6 = 7, because the × is outside the brackets
+- 42 ÷ 6 = 7, because the × is outside the parentheses
 - 7 + 4 = 11
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
 ## Proportions
@@ -411,7 +411,7 @@ say A quadratic has an $x^2$ in it. A **root** is a number that you can put in p
 show 2^2 − 6 × 2 + 8 = 0
 say 4 works too. A quadratic never has more than two roots.
 learn Factoring shows them
-say When two brackets multiply to 0, one of them must be 0.
+say When two pairs of parentheses multiply to 0, one of them must be 0.
 show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
 learn The numbers know the roots
 say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots. The 8 is 2 × 4, their **product**.
@@ -495,13 +495,13 @@ check 2*9-36+5
 check 16-32+26
 - $a = 1$ and $b = 8$, so −8 ÷ 2 = −4
 - (−4)^2 = 16 ; 8 × (−4) = −32 ; 16 − 32 + 26 = 10
-+ With a bracket: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
++ With parentheses: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
 check -8
 - $x + 8 = 0$ when $x = -8$
 - $k$ is the number at the end, −11
 tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 # factoring_expanding
-> Multiply two brackets, or go back and find them. It is FOIL with a letter in it.
+> Multiply two pairs of parentheses, or go back and find them. It is FOIL with a letter in it.
 ## The idea
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
@@ -509,7 +509,7 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 learn What is a polynomial?
 say $x$ stands for a number you don’t know. A **polynomial** adds up powers of $x$, each with a number in front.
 say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15.
-learn Expanding: from brackets to terms
+learn Expanding: from parentheses to terms
 say Think of a rectangle with sides $x + 3$ and $x + 5$. Cut it into four pieces. The area of each piece is its two sides multiplied.
 box $x$ , 3 by $x$ , 5 > $x^2$ , $5x$ ; $3x$ , 15
 show $x^2 + 5x + 3x + 15$ ; $= x^2 + 8x + 15$
@@ -517,12 +517,12 @@ say $5x$ and $3x$ are the same kind of term, so they go together: 5 of something
 learn You already know this
 say Put 10 in place of $x$, and it is 13 × 15. The pieces are 100, 50, 30 and 15.
 show 13 × 15 = 100 + 80 + 15 = 195
-learn Factoring: from terms to brackets
+learn Factoring: from terms to parentheses
 say Now you know the area, and look for the sides. In the box, the last number is 3 × 5, and the middle number is 3 + 5.
 say So look for two numbers that **multiply to the last number** and **add to the middle one**.
 show 3 × 5 = 15 ; 3 + 5 = 8
 learn What is it good for?
-say Two numbers can only multiply to 0 if one of them is 0. So brackets show you which $x$ makes it all 0.
+say Two numbers can only multiply to 0 if one of them is 0. So parentheses show you which $x$ makes it all 0.
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
 say Those are its **roots**. The trick Roots of a Quadratic is about them.
 ## Expand
@@ -554,7 +554,7 @@ check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
 - 1 × (−14), 2 × (−7), and the same with the signs swapped
 2. Pick the pair that adds to the middle number.
 - 2 − 7 = −5
-3. Put each one in a bracket with $x$.
+3. Put each one in parentheses with $x$.
 - $(x + 2)(x - 7)$
 table Which signs? : last +, middle + > both + ; last +, middle − > both − ; last − > one + and one −
 + Which is a factor? Find both, then look for one of them : Which is a factor of $x^2 - 9x + 20$? ==> $x - 5$
@@ -575,7 +575,7 @@ check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 tip Expand your answer to check it. You should get back what you started with.
 ## Perfect squares
 = $(x + n)^2 = x^2 + 2nx + n^2$
-learn Both brackets are the same
+learn Both pairs are the same
 say Then the box is a square, and two of its pieces are equal.
 box $x$ , 7 by $x$ , 7 > $x^2$ , $7x$ ; $7x$ , 49
 show $(x + 7)^2 = x^2 + 14x + 49$
@@ -599,7 +599,7 @@ check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 learn It works like whole numbers
 say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
 show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
-say Put 3 in place of $x$. The first bracket is 0, so everything goes away except the remainder, 17. You never have to divide.
+say Put 3 in place of $x$. The first pair of parentheses is 0, so everything goes away except the remainder, 17. You never have to divide.
 ? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
 check 9+18-10
 1. Find the number that makes the divisor 0.
