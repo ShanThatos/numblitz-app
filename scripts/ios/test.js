@@ -364,6 +364,8 @@ const main = async () => {
     await phone.tap("Back");
     await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
+    // The drawer above closes at the same time, which moves this one.
+    await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
     await phone.find("Quiz, 5:00");
@@ -649,6 +651,9 @@ const main = async () => {
     await scrollTo(/Apple is not a sponsor/);
     phone.shot("competition rules");
     await expectNothingToBuy();
+    // Back up, where the button is.
+    await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
     await phone.tap("Sign up");
     await phone.find("Sign up your student");
     await phone.tap("6");
