@@ -291,26 +291,35 @@ const main = async () => {
   // Asking for the list also deletes sign-ups that no parent answered in 7 days,
   // even when nobody opens the page.
   await check("tournaments", async () => {
-    const { contests } = await getJson(`${SUPABASE}/functions/v1/contest`);
-    expect(Array.isArray(contests), "unexpected answer");
+    const { contests, math_contests } = await getJson(
+      `${SUPABASE}/functions/v1/contest`,
+    );
+    expect(
+      Array.isArray(contests) && Array.isArray(math_contests),
+      "unexpected answer",
+    );
     // Each Saturday shows only after someone has read its questions, so this
     // tells in time when nobody has.
     const days = 14 * 24 * 3_600_000;
-    const levels = contests
-      .map(({ opens_at, level }) => ({
-        level,
+    const tests = [
+      ...contests.map((x) => ({ ...x, name: x.level })),
+      ...math_contests.map((x) => ({ ...x, name: "general math" })),
+    ];
+    const names = tests
+      .map(({ opens_at, name }) => ({
+        name,
         in: Date.parse(opens_at) - Date.now(),
       }))
       .filter((contest) => contest.in > 0 && contest.in < days)
-      .map(({ level }) => level);
-    for (const level of ["elementary", "middle"]) {
-      const count = levels.filter((x) => x === level).length;
+      .map(({ name }) => name);
+    for (const name of ["elementary", "middle", "general math"]) {
+      const count = names.filter((x) => x === name).length;
       expect(
         count >= 2,
-        `${count} of the next 2 Saturdays have their ${level} test. Read the hidden ones and show them`,
+        `${count} of the next 2 Saturdays have their ${name} test. Read the hidden ones and show them`,
       );
     }
-    return `${contests.length} shown`;
+    return `${tests.length} shown`;
   });
 
   let tricks = [];

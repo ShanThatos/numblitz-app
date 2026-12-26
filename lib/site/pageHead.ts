@@ -39,9 +39,9 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: true,
   },
   "/tournament": {
-    title: "Virtual Number Sense Competitions | NumBlitz",
+    title: "Virtual Number Sense & Math Competitions | NumBlitz",
     description:
-      "Online number sense competitions for elementary and middle school students: dates, grades and how to sign up.",
+      "Online number sense and general math competitions for elementary and middle school students: dates, grades and how to sign up.",
     isListed: true,
   },
   // Unlisted until the owner turns the paid membership on.
