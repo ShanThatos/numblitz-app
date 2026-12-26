@@ -5,9 +5,6 @@ import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { StudentFields } from "./StudentFields";
 
-/** Students above grade 8 can practice, but there is no test for them. */
-const HIGHEST_GRADE = 12;
-
 /** Asks who uses the account, and saves it. */
 export function StudentForm({
   first,
@@ -34,7 +31,6 @@ export function StudentForm({
       <StudentFields
         name={name}
         grade={grade}
-        highestGrade={HIGHEST_GRADE}
         onChangeName={(name) => {
           setName(name);
           setMissing("");

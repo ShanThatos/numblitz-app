@@ -323,14 +323,14 @@ alter table private.membership_switch add constraint membership_switch_only_row_
 alter table public.owner_mail add constraint owner_mail_body_check CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)));
 alter table public.owner_mail add constraint owner_mail_subject_check CHECK (((char_length(subject) >= 1) AND (char_length(subject) <= 150)));
 alter table public.printed_tests add constraint printed_tests_level_check CHECK ((level = ANY (ARRAY['elementary'::text, 'middle'::text])));
-alter table public.profiles add constraint profiles_grade_check CHECK (((grade >= 1) AND (grade <= 12)));
+alter table public.profiles add constraint profiles_grade_check CHECK (((grade >= 3) AND (grade <= 8)));
 alter table public.stripe_setup add constraint stripe_setup_only_row_check CHECK (only_row);
 alter table public.tournament_codes add constraint tournament_codes_email_check CHECK ((char_length(email) <= 200));
-alter table public.tournament_codes add constraint tournament_codes_grade_check CHECK (((grade >= 1) AND (grade <= 12)));
+alter table public.tournament_codes add constraint tournament_codes_grade_check CHECK (((grade >= 3) AND (grade <= 8)));
 alter table public.tournament_codes add constraint tournament_codes_name_check CHECK (((name = btrim(name)) AND ((char_length(name) >= 2) AND (char_length(name) <= 40))));
-alter table public.tournament_entries add constraint tournament_entries_grade_check CHECK (((grade >= 1) AND (grade <= 12)));
+alter table public.tournament_entries add constraint tournament_entries_grade_check CHECK (((grade >= 3) AND (grade <= 8)));
 alter table public.tournament_entries add constraint tournament_entries_subject_check CHECK ((subject = ANY (ARRAY['number_sense'::text, 'math'::text])));
-alter table public.tournament_students add constraint tournament_students_grade_check CHECK (((grade >= 1) AND (grade <= 12)));
+alter table public.tournament_students add constraint tournament_students_grade_check CHECK (((grade >= 3) AND (grade <= 8)));
 alter table public.tournament_students add constraint tournament_students_name_check CHECK (((name = btrim(name)) AND ((char_length(name) >= 2) AND (char_length(name) <= 40))));
 alter table public.tournament_students add constraint tournament_students_parent_email_check CHECK ((char_length(parent_email) <= 200));
 alter table public.trick_versions add constraint trick_versions_elementary_check CHECK (((cardinality(elementary) = 2) AND (1 <= elementary[1]) AND (elementary[1] <= elementary[2]) AND (elementary[2] <= 80)));
@@ -585,7 +585,7 @@ begin
       -- Not on the day itself (in UTC, like the mail service's limit): then families need codes.
       and now() < date_trunc('day', contest.opens_at, 'UTC')
       -- The same grades as `GRADES` in handler.ts.
-      and student.grade between case contest.level when 'elementary' then 1 else 6 end
+      and student.grade between case contest.level when 'elementary' then 3 else 6 end
                             and case contest.level when 'elementary' then 5 else 8 end
       and (not contest.members_only or exists (
         select from public.membership_of(student.account_id) member

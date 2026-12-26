@@ -57,7 +57,6 @@ const Form = ({
       <StudentFields
         name={name}
         grade={grade}
-        highestGrade={8}
         onChangeName={(name) => {
           setName(name);
           setMissing("");

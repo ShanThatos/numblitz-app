@@ -164,7 +164,7 @@ test("writes the days", () => {
 });
 
 test("writes who can compete, and the next day", () => {
-  expect(gradesOf(["middle", "elementary"])).toBe("1 to 8");
+  expect(gradesOf(["middle", "elementary"])).toBe("3 to 8");
   expect(gradesOf(["middle"])).toBe("6 to 8");
   expect(competitionDay("2027-02-27T15:00:00Z")).toBe("Saturday, February 27");
 });
