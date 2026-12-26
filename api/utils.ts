@@ -11,10 +11,6 @@ import { useFocusEffect } from "expo-router";
 export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
   const firstRender = useRef(true);
 
-  // options.queryFn = async () => {
-  //   await new Promise((resolve) => setTimeout(resolve, 5000));
-  //   return await options.queryFn();
-  // };
   const result = useQuery(options);
   const { refetch } = result;
   // refetch() runs even a query that is turned off, such as scores without a user.
@@ -76,7 +72,6 @@ export const useMathgenFetchJson = () => {
       if (params) {
         url.search = new URLSearchParams(params).toString();
       }
-      console.log("fetching", url.toString());
       const response = await fetchWithRetry(url.toString(), rest);
       return (await response.json()) as unknown;
     },

@@ -1,7 +1,5 @@
 import { MathProblem } from "~/api/types";
 
-export type AnswerFormat = Exclude<MathProblem["format"], "multiplechoice">;
-
 export type InputEvent =
   | { type: "digit"; value: string }
   | { type: "box"; box: number }

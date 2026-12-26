@@ -139,7 +139,7 @@ export default function TestsScreen() {
                 <LinkRows
                   rows={[
                     {
-                      title: "Number sense tests on paper",
+                      title: "Number sense and general math",
                       note: "PDFs with an answer key and solutions",
                       href: "/teachers",
                     },

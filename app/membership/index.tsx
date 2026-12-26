@@ -37,7 +37,9 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
         "A short list of what to practice, from the problems they miss",
         "Timed practice tests, with solutions right after",
         "Every Saturday competition",
-        ...(hasPrints ? ["Number sense tests to print"] : []),
+        ...(hasPrints
+          ? ["Tests to print, with answer keys and solutions"]
+          : []),
       ].map((text) => (
         <View key={text} className="flex-row gap-3">
           <Check size={22} color={colors.fg} />

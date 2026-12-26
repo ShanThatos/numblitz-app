@@ -1,4 +1,5 @@
 import { PrintedTest, testCode } from "~/api/prints";
+import { withEquals } from "~/lib/print/page";
 import { Pdf } from "~/lib/print/pdf";
 import sample from "~/lib/print/sample.json";
 import {
@@ -8,7 +9,6 @@ import {
   printAll,
   printKey,
   printTest,
-  withEquals,
 } from "~/lib/print/test";
 import { typeset } from "~/lib/print/typeset";
 
@@ -53,6 +53,7 @@ const KINDS: (Question | undefined)[] = [
 
 const test80: PrintedTest = {
   id: "7f3a0b1c-0000-4000-8000-000000000001",
+  subject: "number_sense",
   level: "middle",
   created_at: "2026-12-25T14:00:00Z",
   // Most questions of a real test are one formula.
@@ -140,6 +141,11 @@ test("prints the steps after the key, or only the answers without them", () => {
   log.mockRestore();
 });
 
+test("prints a remainder question", () => {
+  const style = { width: 400, size: 10 };
+  expect(typeset("$22072 \\pmod 9$", style).lines).toHaveLength(1);
+});
+
 test("refuses what it can't draw, rather than leave it out", () => {
   const style = { width: 200, size: 10 };
   expect(() => typeset("5 €", style)).toThrow(/can't print/);
@@ -188,4 +194,36 @@ test("the sample has 80 problems, all with steps, and fits on its pages", () => 
   expect(paper.steps?.filter((x) => x?.length)).toHaveLength(80);
   expect(printTest(paper)).toContain("/Count 2");
   expect(printAll(paper)).toContain("/Count 7");
+});
+
+const choices = ["$7$", "$\\frac{3}{4}$", "$x + 2$", "$12$ dollars", "$-1$"];
+const mathTest = (changes: Partial<Question> = {}): PrintedTest => ({
+  ...test80,
+  subject: "math",
+  questions: Array.from({ length: 50 }, () =>
+    question({ choices, answer: "B", format: "multiplechoice", ...changes }),
+  ),
+});
+
+test("prints a general math test on both sides of two sheets", () => {
+  const file = printTest(mathTest());
+  expect(file).toContain("/Count 4 ");
+  // Long choices take more lines, but none is left out.
+  const long = choices.map(
+    (x) => `${x} square centimeters in all of the boxes`,
+  );
+  expect(() => printTest(mathTest({ choices: long }))).not.toThrow();
+  // One page of letters, and the solutions.
+  expect(printKey(mathTest())).toMatch(/\/Count [2-4] /);
+  expect(printAll(mathTest())).toMatch(/\/Count [6-8] /);
+});
+
+test("says which test it is and when it was made, on every page", () => {
+  const text = jest.spyOn(Pdf.prototype, "box");
+  printTest(test80);
+  const drawn = text.mock.calls
+    .map(([box]) => box.shapes.map(({ char }) => char).join(""))
+    .join(" ");
+  text.mockRestore();
+  expect(drawn.match(/created December 25, 2026/g)).toHaveLength(2);
 });
