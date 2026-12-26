@@ -66,6 +66,21 @@ check 6
 
 # counting_probability
 > Count without making a list. Probability puts one count over another.
+## The idea
+= 2 × 3 = 6
+learn Multiply the choices
+say You have 2 shirts and 3 pairs of pants. Each shirt goes with each pair of pants, so every box is an outfit.
+box $\text{red}$ , $\text{blue}$ by $\text{jeans}$ , $\text{shorts}$ , $\text{khakis}$ > 1 , 2 , 3 ; 4 , 5 , 6
+show 2 × 3 = 6
+say When you make one choice after another, multiply.
+learn Does the order matter?
+say In a race, Ana, Ben, Cal is not the same as Cal, Ben, Ana. But as a team of 3, it is the same team.
+show 3 × 2 × 1 = 6
+say 3 people can stand in 6 orders. So if the order doesn’t matter, you have counted each team 6 times. Divide by 6.
+learn Probability is a fraction
+say Put the ways that you want over all the ways. Each way must be just as likely as the others. A die has 6 sides, and one of them is a 4:
+show {1/6}
+say 0 means that it never happens, and 1 means that it always does.
 ## Subsets
 = $\text{subsets} = 2^n$
 = $\text{proper subsets} = 2^n - 1$
@@ -158,6 +173,20 @@ check 3/8
 
 # averages
 > The mean, or average, is the number that all of them would be if they were shared evenly.
+## The idea
+= {3 + 4 + 8/3} = 5
+picture level : 3, 4 and 8 shared evenly
+learn Share it evenly
+say Three friends have 3, 4 and 8 cookies. They put them all together, and share them. Everyone gets 5. That is the **mean**.
+show 3 + 4 + 8 = 15 ; 15 ÷ 3 = 5
+learn It is the balance point
+say 3 and 4 are below 5, by 2 and by 1. 8 is above it, by 3. What is missing below is always the same as what is extra above.
+show 2 + 1 = 3
+say That is why you can work with the small differences, and never add the big numbers.
+learn Other kinds of averages
+say The mean keeps the **sum** the same. The geometric mean keeps the **product** the same: 10 is the geometric mean of 4 and 25.
+show 4 × 25 = 10 × 10
+say The harmonic mean is for speeds, when you go the same way at two different speeds.
 ## Mean
 = $\text{mean} = \text{guess} + \text{average of the differences}$
 ? What is the mean of 86, 91, 88 and 99? ==> 91
@@ -237,6 +266,19 @@ check 1200/50
 why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$. It is the average speed when you go one way at one speed and come back at another.
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
+## The idea
+| middle : median
+| spread : range, quartiles
+learn The middle one
+say Line the numbers up in order. The **median** is in the middle, with as many numbers below it as above it.
+show 4, 7, 9, 12, 90
+say The median is 9. The mean is 24.4, because the 90 pulls it up. The median doesn’t care how big the biggest number is.
+learn How spread out are they?
+say 7, 8, 9 and 1, 8, 15 both have 8 in the middle, but the second group is much more spread out. The **range** shows it.
+show 9 − 7 = 2 ; 15 − 1 = 14
+say The **mean absolute deviation** shows it in another way: how far the numbers are from the mean, on average.
+learn Quartiles cut it in four
+say The median cuts the list in half. The quartiles cut each half in half again. The middle half of the numbers lies between them, so one strange number can’t spoil it.
 ## Median & range
 | median : the middle number
 | range : largest − smallest

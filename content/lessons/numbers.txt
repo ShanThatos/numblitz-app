@@ -118,6 +118,18 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
+## The idea
+= 12 = 2^2 × 3
+learn What is a divisor?
+say A divisor divides a number with nothing left over. You can put 12 chairs in equal rows of 1, 2, 3, 4, 6 or 12. So 12 has 6 divisors. Factor is another word for divisor.
+learn Every number is made of primes
+say Break 12 down until only primes are left. However you start, you end with two 2s and one 3.
+show 12 = 2 × 6 = 2 × 2 × 3 ; 12 = 3 × 4 = 3 × 2 × 2
+learn Build the divisors from the primes
+say A divisor of 12 uses no 2, one 2 or two 2s. That is 1, 2 or 4. And it uses the 3, or not.
+box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
+show 2 × 3 = 6
+say There they are, each one once. So you can count divisors without listing them: just multiply the choices.
 ## How many
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
@@ -230,6 +242,17 @@ check 26+5+1
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
+## The idea
+= $\text{GCD}(45, 20) = 5$
+learn What does it ask?
+say You have 45 red beads and 20 blue ones. You want bags that are all the same, with nothing left over. What is the most bags you can make? It is 5, the largest number that divides both.
+show 45 ÷ 5 = 9 ; 20 ÷ 5 = 4
+learn It is what the numbers share
+say Break both numbers into primes. The GCD is what they have in common, here only a 5.
+show 45 = 3 × 3 × 5 ; 20 = 2 × 2 × 5
+learn What is it good for?
+say Divide the top and the bottom of a fraction by their GCD, and it is in lowest terms in one step.
+show {20/45} = {4/9}
 ## Quick way
 = $\text{GCD}(a, b) = \text{GCD}(a - b, b)$
 picture chop
@@ -280,6 +303,13 @@ check gcd(gcd(18,30),42)
 
 # least_common_multiple
 > The smallest number that is a multiple of both numbers.
+learn When do they meet?
+say One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
+show 4, 8, 12 ; 6, 12
+say 12 is the smallest number that both reach. You also need it to add fractions.
+learn Why not just multiply?
+say 24 is a multiple of 4 and of 6 too, but not the smallest. 4 and 6 share a 2, and 4 × 6 counts it twice. So divide by what they share, the GCD.
+show {4 × 6/2} = 12
 = $\text{LCM}(a, b) = \frac{a \times b}{\text{GCD}(a, b)}$
 ? $\text{LCM}(21, 35)$ ==> 105
 check lcm(21,35)

@@ -11,24 +11,36 @@ Maths uses a short notation: `{3/5}` is a fraction, `x^2` a power, `14_5` a
 base, `{.~36}` digits that repeat and `[1]` a carried number. For anything else,
 write LaTeX between dollar signs. `**bold**` works in words.
 
-| Line                               | Meaning                                                                                                                                                         |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `# name`                           | The trick's name in `mathgen_models`                                                                                                                            |
-| `> …`                              | What the trick is for                                                                                                                                           |
-| `## …`                             | A new tab, for tricks with kinds that work differently                                                                                                          |
-| `= …`                              | A formula, at the top                                                                                                                                           |
-| `\| name : math`                   | A part of the answer, under the formula                                                                                                                         |
-| `@ …`                              | What a letter in the formula stands for                                                                                                                         |
-| `groups 11 > 3 , 01 > 1`           | Digits that turn into others                                                                                                                                    |
-| `picture name : caption`           | A drawing from `components/screens/trick/pictures.tsx`                                                                                                          |
-| `chart name`                       | A table from `components/screens/trick/charts.tsx`                                                                                                              |
-| `rtl`                              | The answer is written from right to left                                                                                                                        |
-| `when …`                           | A reason to use the trick                                                                                                                                       |
-| `? problem ==> answer`             | The example beside the steps                                                                                                                                    |
-| `given …`                          | What is known before the first step                                                                                                                             |
-| `1. …`                             | A step in words, followed by its worked math in a `-` line                                                                                                      |
-| `- 3 × 4 = 12 ; w 2 1`             | Worked math, with `;` between lines. `w 2 1` is "Write 2, carry 1" and fills the answer's boxes; `s 2` only fills them. `arcs 0-2` joins digits of the problem. |
-| `+ situation : problem ==> answer` | Another example, with the same number of `-` lines as there are steps                                                                                           |
-| `check …`                          | JavaScript that gives the answer, when the problem is not plain arithmetic                                                                                      |
-| `table title : a > b ; c > d`      | A small table                                                                                                                                                   |
-| `tip …`, `why …`                   | A tip, and lines of why it works                                                                                                                                |
+| Line                                 | Meaning                                                                                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `# name`                             | The trick's name in `mathgen_models`                                                                                                                            |
+| `> …`                                | What the trick is for                                                                                                                                           |
+| `## …`                               | A new tab, for tricks with kinds that work differently                                                                                                          |
+| `= …`                                | A formula, at the top                                                                                                                                           |
+| `\| name : math`                     | A part of the answer, under the formula                                                                                                                         |
+| `@ …`                                | What a letter in the formula stands for                                                                                                                         |
+| `groups 11 > 3 , 01 > 1`             | Digits that turn into others                                                                                                                                    |
+| `picture name : caption`             | A drawing from `components/screens/trick/pictures.tsx`                                                                                                          |
+| `learn title`                        | A piece of the idea behind the steps, for tricks that are concepts. The three lines below belong to it.                                                         |
+| `say …`                              | A sentence of it, above or below its box and math                                                                                                               |
+| `box x , 3 by x , 5 > a , b ; c , d` | A rectangle cut into pieces: left sides, top sides, then each row of pieces                                                                                     |
+| `show … ; …`                         | Large math, with `;` between lines                                                                                                                              |
+| `chart name`                         | A table from `components/screens/trick/charts.tsx`                                                                                                              |
+| `rtl`                                | The answer is written from right to left                                                                                                                        |
+| `when …`                             | A reason to use the trick                                                                                                                                       |
+| `? problem ==> answer`               | The example beside the steps                                                                                                                                    |
+| `given …`                            | What is known before the first step                                                                                                                             |
+| `1. …`                               | A step in words, followed by its worked math in a `-` line                                                                                                      |
+| `- 3 × 4 = 12 ; w 2 1`               | Worked math, with `;` between lines. `w 2 1` is "Write 2, carry 1" and fills the answer's boxes; `s 2` only fills them. `arcs 0-2` joins digits of the problem. |
+| `+ situation : problem ==> answer`   | Another example, with the same number of `-` lines as there are steps                                                                                           |
+| `check …`                            | JavaScript that gives the answer, when the problem is not plain arithmetic                                                                                      |
+| `table title : a > b ; c > d`        | A small table                                                                                                                                                   |
+| `tip …`, `why …`                     | A tip, and lines of why it works                                                                                                                                |
+
+## Concept or trick?
+
+A trick is one quick way to an answer: its page is a formula, steps and
+examples. A concept, such as factoring, is something to understand: its page
+starts with a tab named "The idea", made of `learn` lines, and the other tabs
+use that idea. Name the tabs after what you do, not after how a test asks it,
+and show the test's way of asking as one of the examples.
