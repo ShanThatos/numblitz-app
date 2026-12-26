@@ -772,6 +772,26 @@ const main = async () => {
     }
   });
 
+  await check("tricks that explain an idea", async () => {
+    for (const [drawer, trick] of [
+      ["Shapes and measuring", "Right Triangles"],
+      ["Counting and averages", "Counting & Probability"],
+    ]) {
+      await scrollTo(new RegExp(`^${drawer}, `));
+      await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await scrollTo(trick);
+      await phone.tapWhenStill(trick);
+      await phone.find("Quiz, 5:00");
+      await phone.find("The idea");
+      await sleep(1000);
+      phone.shot(trick);
+      await phone.scroll();
+      phone.shot(`${trick} scrolled`);
+      await phone.tap("Back");
+      await phone.waitGone("Quiz, 5:00");
+    }
+  });
+
   contest.state.member = true;
   await check("practice tests of a member", async () => {
     await phone.tap("My scores");
