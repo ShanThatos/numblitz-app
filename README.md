@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/images/icon-rounded.png" width="96" alt="NumBlitz icon">
   <h1>NumBlitz</h1>
-  <p>Learn mental math tricks, then practice them on endless generated problems.</p>
+  <p>Competition math for grades 3 to 8: learn number sense and mental math tricks, practice them on endless generated problems, and compete on Saturdays.</p>
   <p>
     <a href="https://numblitz.app"><b>Website</b></a> ·
     <a href="https://apps.apple.com/us/app/numblitz/id6737863219"><b>App Store</b></a>
@@ -23,7 +23,7 @@
   </tr>
 </table>
 
-NumBlitz is for students preparing for number sense contests, where every problem is solved without scratch work, and for anyone who wants to be faster at mental math. One TypeScript codebase builds both the iOS app and the website.
+NumBlitz is for students in grades 3 to 8 who are getting ready for math competitions: number sense, where every problem is solved without scratch work, and general math in middle school. It also helps anyone who wants to be faster at mental math. One TypeScript codebase builds both the iOS app and the website.
 
 ## Features
 

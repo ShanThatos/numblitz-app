@@ -13,9 +13,9 @@ export interface PageHead {
 }
 
 const HOME: PageHead = {
-  title: "NumBlitz | Number Sense Mental Math Tricks",
+  title: "NumBlitz | Competition Math, Number Sense & Mental Math",
   description:
-    "Free mental math tricks for number sense competitions, explained step by step. Practice each one with unlimited problems and timed quizzes.",
+    "Competition math for grades 3 to 8: number sense and mental math tricks explained step by step, unlimited free practice, and virtual competitions on Saturdays.",
   path: "/",
   isListed: true,
 };
@@ -39,9 +39,9 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: true,
   },
   "/tournament": {
-    title: "Virtual Number Sense & Math Competitions | NumBlitz",
+    title: "Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
     description:
-      "Online number sense and general math competitions for elementary and middle school students: dates, grades and how to sign up.",
+      "Online competitions in number sense and general math for elementary and middle school students: dates, grades and how to sign up.",
     isListed: true,
   },
   // Unlisted until the owner turns the paid membership on.
@@ -57,7 +57,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   },
   // Both are about whoever uses this device.
   "/tests": {
-    title: "Number Sense & Math Tests | NumBlitz",
+    title: "Competition Math Tests | NumBlitz",
     description: "Timed practice tests, and tests to print.",
     isListed: false,
   },
@@ -74,7 +74,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/teachers": {
     title: "Printable Number Sense and General Math Tests | NumBlitz",
     description:
-      "Print new number sense and general math practice tests for elementary and middle school, each with an answer key and solutions. For teachers, math clubs and practice at home.",
+      "Print new competition math tests: number sense for elementary and middle school, and general math for middle school. Each has an answer key and solutions.",
     isListed: true,
   },
 };
