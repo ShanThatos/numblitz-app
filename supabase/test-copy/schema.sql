@@ -170,7 +170,8 @@ create table public.stripe_setup (
   only_row boolean default true not null,
   key_hash text not null,
   prices jsonb not null,
-  portal text not null
+  portal text not null,
+  hook jsonb
 );
 alter table public.stripe_setup enable row level security;
 
