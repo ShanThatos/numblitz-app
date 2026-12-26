@@ -1,10 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { LessonStep } from "~/lib/trickPage";
-import { ask, TestReview, Tournament, TournamentRefusal } from "./tournaments";
+import {
+  ask,
+  Subject,
+  TestReview,
+  Tournament,
+  TournamentRefusal,
+} from "./tournaments";
 
 export interface PrintSummary {
   id: string;
+  subject: Subject;
+  /** General math has one kind of test, for middle school. */
   level: Tournament["level"];
   created_at: string;
 }
@@ -40,8 +48,8 @@ export const usePrints = () => {
 export const useMakePrint = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (level: Tournament["level"]) =>
-      ask<PrintedTest>("/prints", { level }),
+    mutationFn: (test: Pick<PrintSummary, "subject" | "level">) =>
+      ask<PrintedTest>("/prints", test),
     onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
   });
 };
