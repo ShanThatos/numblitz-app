@@ -1,5 +1,4 @@
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
-import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { WorkedSteps } from "~/components/screens/results/WorkedSteps";
@@ -17,24 +16,16 @@ import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-/** The trick in one line, or what an estimate can be. */
-const helpFor = ({ exact }: Miss, trick?: MissedTrick) => {
-  if (exact !== undefined) {
-    const [low, high] = estimateRange(exact);
-    return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
-  }
-  const { idea, sections } = trick?.lesson ?? { idea: "", sections: [] };
-  // With more sections, there is no telling which one fits this problem.
-  const formula = sections.length === 1 ? sections[0].formula?.[0] : undefined;
-  return formula ?? idea;
+/** Which answers to an estimate are right. */
+const rangeOf = (exact: number) => {
+  const [low, high] = estimateRange(exact);
+  return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
 };
 
 const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const router = useRouter();
   const colors = useColors();
   const { number, mark, problem, answer, exact, steps } = miss;
-  // Its own steps say more than the trick in general.
-  const help = steps && exact === undefined ? "" : helpFor(miss, trick);
   const rightAnswer = written(problem, problem.answer);
   // An answer in words would leave the question only a narrow column beside it.
   const isWordy = mathWidth(rightAnswer) > 5;
@@ -68,7 +59,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           </View>
         </View>
       )}
-      {!!help && <MathText size={16}>{help}</MathText>}
+      {exact !== undefined && <Text>{rangeOf(exact)}</Text>}
       {steps && <WorkedSteps steps={steps} problem={problem.question} />}
       <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">
         {mark === "skipped" ? (
