@@ -123,7 +123,7 @@ const StudentCard = () => {
             </Text>
             <Text className="text-[15px] text-soft">
               {grade
-                ? `Grade ${grade.toString()}${grade <= 8 ? `, ${LEVELS[level].toLowerCase()}` : ""}`
+                ? `Grade ${grade.toString()}, ${LEVELS[level].toLowerCase()}`
                 : "No grade yet"}
             </Text>
           </View>
