@@ -237,16 +237,16 @@ why 7 × 143 = 1001
 # 2_digit_multiplication_foil
 > Multiply any two 2-digit numbers. Use it when no faster trick fits.
 = $ab \times cd$
-| Last : $a \times c$
-| Outer + Inner : $a \times d + b \times c$
-| First : $b \times d$
+| Tens : $a \times c$
+| Cross : $a \times d + b \times c$
+| Ones : $b \times d$
 rtl
 ? 21 × 13 ==> 273
-1. **First:** multiply the ones digits, $b \times d$. Write the ones digit and carry the rest.
+1. **Ones:** multiply the ones digits, $b \times d$. Write the ones digit and carry the rest.
 - 1 × 3 = 3 ; w 3 ; arcs 1-3
-2. **Outer and Inner:** multiply $a \times d$ and $b \times c$. Add them, plus any carry. Write the ones digit and carry the rest.
+2. **Cross:** multiply $a \times d$ and $b \times c$. Add them, plus any carry. Write the ones digit and carry the rest.
 - 2 × 3 = 6 ; 1 × 1 = 1 ; 6 + 1 = 7 ; w 7 ; arcs 0-3 1-2
-3. **Last:** multiply the tens digits, $a \times c$. Add any carry and write it all.
+3. **Tens:** multiply the tens digits, $a \times c$. Add any carry and write it all.
 - 2 × 1 = 2 ; w 2 ; arcs 0-2
 + Carry once : 32 × 14 ==> 448
 - 2 × 4 = 8 ; w 8
@@ -292,7 +292,7 @@ rtl
 ? 43 × 47 ==> 2021
 1. Multiply the ones digits. Write it as 2 digits.
 - 3 × 7 = 21 ; w 21
-2. Multiply the tens digit by the number after it. Write it down.
+2. Multiply the tens digit by the next number. Write it down.
 - 4 × (4 + 1) = 20 ; w 20
 + 1 × 9 is only one digit: write 09 : 81 × 89 ==> 7209
 - 1 × 9 = 9 ; w 09
@@ -406,7 +406,7 @@ rtl
 - 100 − 97 = 3 ; 108 − 100 = 8
 - 3 × 8 = 24 ; 100 − 24 = 76 ; w 76
 - 99 − 3 + 8 = 104 ; w 104
-tip If the two distances multiply to more than 100, use another method.
+tip Or find it in one line: 96 + 5 = 101, so start with 10100. Then take away 4 × 5: 10100 − 20 = 10080. This works for any distances.
 why $(100 - a)(100 + b)$
 why $= 100^2 - 100a + 100b - ab$
 why $= 100(99 - a + b) + (100 - ab)$
