@@ -227,6 +227,8 @@ export function TestPaper({
       if (!paper.current) return;
       rows.current[index]?.measureLayout(paper.current, (_x, y, _w, height) => {
         const { top, height: room } = view.current;
+        // Not laid out yet. `onLayout` asks again.
+        if (!room) return;
         const isInView = y >= top + 8 && y + height <= top + room - 8;
         if (isInView && !always) return;
         // Leaves the questions that follow in view.
@@ -236,11 +238,8 @@ export function TestPaper({
     },
     [isStill],
   );
-  const isShown = useRef(false);
   useEffect(() => {
-    // A test that goes on opens at the right place, without scrolling there.
-    if (active !== null) reveal(active, false, isShown.current);
-    isShown.current = true;
+    if (active !== null) reveal(active);
   }, [active, reveal]);
 
   // The same function every time, so that only the questions that change are drawn again.
@@ -302,7 +301,10 @@ export function TestPaper({
         view.current.top = nativeEvent.contentOffset.y;
       }}
       onLayout={({ nativeEvent }) => {
+        const isFirst = !view.current.height;
         view.current.height = nativeEvent.layout.height;
+        // A test that goes on opens at the right place, without scrolling there.
+        if (isFirst && active !== null) reveal(active, false, false);
       }}
       contentContainerClassName="items-center px-2 pb-3"
     >

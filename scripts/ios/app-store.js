@@ -10,7 +10,7 @@ const path = require("path");
 
 const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
-const SITE = "https://numblitz.shanthatos.dev";
+const SITE = "https://numblitz.app";
 
 // One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
@@ -87,11 +87,11 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- A new look, with tricks sorted into drawers so they're easy to find.
-- Type a problem like 32 x 25 and see which tricks work on it.
-- Every trick page is rewritten, with clear steps and more worked examples.
-- New tricks to learn.
-- Choose light or dark colors.`;
+const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 1 to 8. A parent signs up their student with an email address.
+- Missed a problem? See how to work out that exact problem, step by step.
+- New tricks, from averages and angles to ratios and square roots.
+- NumBlitz now remembers the tricks you finished without an account, and offers the next one.
+- Numbers and fractions that are easier to read, and smoother loading.`;
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -108,6 +108,9 @@ const NEW_AGE_RATING_ANSWERS = {
   socialMediaAgeRestricted: false,
   userGeneratedContent: false,
 };
+
+// The Saturday competitions, which are a small part of the app.
+const CONTESTS = "INFREQUENT_OR_MILD";
 
 // The library doesn't know the newest questions, so ask Apple directly.
 async function answerAgeRating(context, id, attributes) {
@@ -146,6 +149,26 @@ async function replacePictures(text) {
   }
 }
 
+// Only one version can wait at a time. A newer one takes its place, unless Apple
+// has already started to look at it.
+async function withdrawWaiting(app) {
+  const waiting = await app.getInProgressReviewSubmissionAsync();
+  if (!waiting) return;
+  if (waiting.attributes.state !== "WAITING_FOR_REVIEW") {
+    throw new Error(`A review is already ${waiting.attributes.state}.`);
+  }
+  await waiting.cancelSubmissionAsync();
+  // Apple takes a moment. Until then the version can't be changed.
+  for (let tries = 0; tries < 30; tries++) {
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+    const reviews = await app.getReviewSubmissionsAsync();
+    const { state } = reviews.find(({ id }) => id === waiting.id).attributes;
+    console.log(`The version that was waiting is now ${state}.`);
+    if (state === "COMPLETE") return;
+  }
+  throw new Error("Apple hasn't withdrawn the version that was waiting.");
+}
+
 async function submit(apple, context, versionString, buildNumber) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
 
@@ -161,16 +184,17 @@ async function submit(apple, context, versionString, buildNumber) {
     );
   }
 
-  const underReview = await app.getInProgressReviewSubmissionAsync();
-  if (underReview) {
-    throw new Error(`A review is already ${underReview.attributes.state}.`);
-  }
+  await withdrawWaiting(app);
 
   // Apple refuses the filters in the library's own helpers for this.
   const versions = await app.getAppStoreVersionsAsync();
   const version =
     versions.find(
       (candidate) => candidate.attributes.versionString === versionString,
+    ) ??
+    // Apple allows only one version that isn't live, so a withdrawn one gets the new number.
+    versions.find(
+      ({ attributes }) => attributes.appStoreState === "DEVELOPER_REJECTED",
     ) ??
     (await apple.AppStoreVersion.createAsync(context, {
       id: APP_ID,
@@ -180,7 +204,7 @@ async function submit(apple, context, versionString, buildNumber) {
   if (version.attributes.appStoreState === "READY_FOR_SALE") {
     throw new Error(`${versionString} is already live.`);
   }
-  await version.updateAsync({ releaseType: "AFTER_APPROVAL" });
+  await version.updateAsync({ versionString, releaseType: "AFTER_APPROVAL" });
 
   // An update blanks every text it leaves out, so carry over the live ones.
   const live = versions.find(
@@ -215,6 +239,7 @@ async function submit(apple, context, versionString, buildNumber) {
       ([question]) => rating.attributes[question] === null,
     ),
   );
+  if (rating.attributes.contests === "NONE") unanswered.contests = CONTESTS;
   if (Object.keys(unanswered).length) {
     await answerAgeRating(context, rating.id, unanswered);
   }

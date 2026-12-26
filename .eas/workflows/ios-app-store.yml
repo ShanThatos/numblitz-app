@@ -2,6 +2,7 @@ name: App Store version
 
 # Started by hand only. Shows what App Store Connect holds. With both
 # values below filled in, it first sends that build to Apple's review.
+# A version still waiting for its review is withdrawn for it.
 on:
   workflow_dispatch: {}
 
