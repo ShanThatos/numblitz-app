@@ -1,0 +1,330 @@
+// Competitions and practice tests for the app under test, in the shapes that
+// the function `contest` in numblitz-server gives. The student is made up.
+const crypto = require("node:crypto");
+
+const HOUR = 3600_000;
+const CODE = "123456";
+const POINTS = {
+  number_sense: { right: 5, wrong: -4, skipped: -4 },
+  math: { right: 5, wrong: -2, skipped: 0 },
+};
+const MINUTES = { number_sense: 10, math: 40 };
+
+const choice = (question, choices, answer) => ({
+  name: "warmup",
+  question,
+  choices,
+  answer,
+  format: "multiplechoice",
+  units: "",
+  rtl: false,
+  any_form: false,
+});
+
+// Made up for this file, with choices of every width. No choice is used twice,
+// so that each can be found by its name.
+const MATH_QUESTIONS = [
+  choice(
+    "What is $15\\%$ of $80$?",
+    ["$8$", "$10$", "$12$", "$14$", "$16$"],
+    "C",
+  ),
+  choice(
+    "A shirt costs $\\$24$ after a $20\\%$ discount. What did it cost before?",
+    ["$\\$28.80$", "$\\$29$", "$\\$30$", "$\\$32$", "$\\$44$"],
+    "C",
+  ),
+  choice(
+    "What is $\\frac{2}{3} + \\frac{1}{4}$?",
+    [
+      "$\\frac{3}{7}$",
+      "$\\frac{11}{12}$",
+      "$\\frac{5}{12}$",
+      "$\\frac{7}{12}$",
+      "$\\frac{1}{6}$",
+    ],
+    "B",
+  ),
+  choice(
+    "Solve $3x - 7 = 20$.",
+    ["$x = 3$", "$x = 9$", "$x = 27$", "$x = 81$", "$x = 5$"],
+    "B",
+  ),
+  choice(
+    "Which of these is always true for two odd numbers?",
+    [
+      "Their sum is odd",
+      "Their product is even",
+      "Their sum is even",
+      "Their difference is odd",
+      "Their product is a square",
+    ],
+    "C",
+  ),
+  choice(
+    "What is the area of a triangle with a base of $13$ and a height of $6$?",
+    ["$19$", "$36$", "$39$", "$42$", "$78$"],
+    "C",
+  ),
+];
+
+const state = {
+  // Set by entering the code from the email, as in the real one.
+  student: null,
+  signUp: null,
+  member: false,
+  areResultsOut: false,
+  numberSense: [],
+  // By id.
+  entries: {},
+};
+
+const contests = () => {
+  const now = Date.now();
+  const at = (hours) => new Date(now + hours * HOUR).toISOString();
+  const early = state.areResultsOut ? -9 : 0;
+  return [
+    ["number_sense", "elementary", "aaaaaaaa-0000-4000-8000-000000000001"],
+    ["number_sense", "middle", "aaaaaaaa-0000-4000-8000-000000000002"],
+    ["math", "middle", "aaaaaaaa-0000-4000-8000-000000000003"],
+  ].map(([subject, level, id]) => {
+    const entry = Object.values(state.entries).find((x) => x.contest === id);
+    const suits =
+      !!state.student && (level === "middle") === state.student.grade > 5;
+    return {
+      id,
+      title: "Competition",
+      subject,
+      level,
+      questions: questionsFor(subject).length,
+      minutes: MINUTES[subject],
+      opens_at: at(early - 1),
+      closes_at: at(early + 3),
+      results_at: at(early + 5),
+      members_only: false,
+      suits,
+      entry: entry
+        ? {
+            id: entry.id,
+            finished: entry.isFinished,
+            score: entry.isFinished ? grade(entry).score : null,
+          }
+        : null,
+    };
+  });
+};
+
+const questionsFor = (subject) =>
+  subject === "math" ? MATH_QUESTIONS : state.numberSense;
+
+const grade = ({ subject, questions, answers }) => {
+  const reached = answers.findLastIndex((answer) => !!answer) + 1;
+  const marks = questions.map(({ answer }, i) =>
+    i >= reached
+      ? "not reached"
+      : !answers[i]
+        ? "skipped"
+        : answers[i] === answer
+          ? "right"
+          : "wrong",
+  );
+  const count = (mark) => marks.filter((x) => x === mark).length;
+  const points = POINTS[subject];
+  return {
+    marks,
+    reached,
+    right: count("right"),
+    missed: count("wrong") + count("skipped"),
+    score: ["right", "wrong", "skipped"].reduce(
+      (sum, mark) => sum + count(mark) * points[mark],
+      0,
+    ),
+  };
+};
+
+// Goes on with a test that was started, as the real one does.
+const start = (contest, subject) => {
+  let entry = Object.values(state.entries).find(
+    (x) => x.contest === contest && x.subject === subject && !x.isFinished,
+  );
+  if (!entry) {
+    entry = {
+      id: crypto.randomUUID(),
+      contest,
+      subject,
+      questions: questionsFor(subject),
+      answers: [],
+      startedAt: Date.now(),
+      isFinished: false,
+    };
+    state.entries[entry.id] = entry;
+  }
+  return {
+    entry: entry.id,
+    milliseconds_left: entry.startedAt + MINUTES[subject] * 60_000 - Date.now(),
+    answers: entry.answers,
+    points: POINTS[subject],
+    questions: entry.questions.map(
+      ({ name: _, answer: __, exact, ...question }) => ({
+        ...question,
+        estimate: exact !== undefined,
+      }),
+    ),
+  };
+};
+
+const save = ({ entry: id, changes }) => {
+  const entry = state.entries[id];
+  for (const [index, answer] of Object.entries(changes)) {
+    // Number sense is written with a pen.
+    if (entry.subject === "math" || !entry.answers[index])
+      entry.answers[index] = answer;
+  }
+  entry.answers = Array.from(entry.answers, (answer) => answer ?? "");
+  return entry;
+};
+
+// `getSteps` asks the real server how to work out a problem.
+const review = async (entry, getSteps) => {
+  const isOut = !entry.contest || state.areResultsOut;
+  const { score, ...rest } = grade(entry);
+  const early = {
+    contest: entry.contest,
+    title: entry.contest ? "Competition" : "Practice test",
+    results_at: new Date(Date.now() + 5 * HOUR).toISOString(),
+    score,
+    points: POINTS[entry.subject],
+  };
+  if (!isOut) return { ...early, out: false };
+  return {
+    ...early,
+    out: true,
+    ...rest,
+    tricks: entry.questions.map(({ name }) => name),
+    questions: entry.questions,
+    answers: entry.answers,
+    steps: await Promise.all(
+      entry.questions.map((question, i) =>
+        ["wrong", "skipped"].includes(rest.marks[i])
+          ? getSteps(question)
+          : null,
+      ),
+    ),
+  };
+};
+
+const progress = () => {
+  if (!state.member || !state.student) return { member: false };
+  const practiceOf = (subject) => {
+    const own = Object.values(state.entries).filter(
+      (x) => !x.contest && x.subject === subject,
+    );
+    return {
+      questions: questionsFor(subject).length,
+      minutes: MINUTES[subject],
+      running: own.some((x) => !x.isFinished),
+      tests: own
+        .filter((x) => x.isFinished)
+        .map((x) => ({
+          entry: x.id,
+          started_at: new Date(x.startedAt).toISOString(),
+          score: grade(x).score,
+        })),
+    };
+  };
+  const pastOf = (subject) =>
+    Object.values(state.entries)
+      .filter((x) => x.contest && x.subject === subject)
+      .map((x) => ({
+        entry: x.id,
+        opens_at: new Date(x.startedAt).toISOString(),
+        score: grade(x).score,
+      }));
+  return {
+    member: true,
+    name: state.student.name,
+    to_fix: [{ trick: "comparing_fractions" }, { trick: "roman_numerals" }],
+    tests: pastOf("number_sense"),
+    math_tests: pastOf("math"),
+    practice: practiceOf("number_sense"),
+    math_practice: state.student.grade > 5 ? practiceOf("math") : null,
+  };
+};
+
+/** Answers a request below /functions/v1/contest, or gives null. */
+const handle = async (route, { params, body, signedIn, token, getSteps }) => {
+  if (route === "GET ") {
+    const all = contests();
+    const student = signedIn ? state.student : null;
+    const listed = (isMath) =>
+      all.filter(({ subject }) => (subject === "math") === isMath);
+    return {
+      json: {
+        member: signedIn && state.member,
+        free_until: signedIn && state.member ? freeUntil() : null,
+        open: !state.areResultsOut,
+        student,
+        contests: listed(false),
+        math_contests: listed(true),
+      },
+    };
+  }
+  if (route === "POST /code") {
+    state.signUp = body;
+    return { json: { id: "code-1" } };
+  }
+  if (route === "POST /enter") {
+    if (body.code !== CODE)
+      return { status: 422, json: { detail: "This code isn't right" } };
+    const { name, grade } = state.signUp;
+    state.student = { name, grade };
+    return { json: { token: signedIn ? null : token, student: name } };
+  }
+  if (!signedIn) return null;
+
+  const entry = state.entries[body?.entry ?? params.get("entry")];
+  switch (route) {
+    case "GET /progress":
+      return { json: progress() };
+    case "POST /student":
+      return { json: { name: body.name, grade: body.grade } };
+    case "POST /start": {
+      const contest = contests().find(({ id }) => id === body.contest);
+      return { json: start(contest.id, contest.subject) };
+    }
+    case "POST /practice":
+      return { json: start(null, body.subject ?? "number_sense") };
+    case "POST /save":
+      save(body);
+      return { json: { saved: true } };
+    case "POST /finish":
+      save(body).isFinished = true;
+      return { json: { finished: true } };
+    case "GET /review":
+      return { json: await review(entry, getSteps) };
+    case "GET /ranking": {
+      const contest = contests().find(({ id }) => id === params.get("contest"));
+      const own = Object.values(state.entries).find(
+        (x) => x.contest === contest.id,
+      );
+      const { score, missed } = grade(own);
+      return {
+        json: {
+          title: contest.title,
+          subject: contest.subject,
+          level: contest.level,
+          entries: [
+            { name: "Noah T.", grade: 7, score: score + 10, missed: 1 },
+            { name: "Maya T.", grade: 6, score, missed, you: true },
+            { name: "Ava R.", grade: 6, score: score - 15, missed: 5 },
+          ].map((x) => ({ you: false, ...x })),
+        },
+      };
+    }
+  }
+  return null;
+};
+
+const freeUntil = () => new Date(Date.now() + 60 * 24 * HOUR).toISOString();
+
+module.exports = { state, handle, grade, freeUntil, CODE, MATH_QUESTIONS };

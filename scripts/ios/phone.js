@@ -247,6 +247,15 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
+  // Of several with the same name, the one at the top.
+  async tapFirst(wanted) {
+    await this.find(wanted);
+    const [first] = (await this.elements())
+      .filter((x) => Phone.matches(x, wanted) && this.isOnScreen(x))
+      .sort((a, b) => a.y - b.y);
+    await this.tapElement(first);
+  }
+
   // A text box shares its name with the words above it, which are smaller, so
   // `tap` would find those and the keyboard would stay closed.
   async tapBox(name) {
@@ -290,8 +299,8 @@ class Phone {
       console.log(`NOTE  ${name} shows "${box?.value}" after typing "${text}"`);
       if (tries === 3) throw new Error(`${name} never showed "${text}"`);
       const found = await this.call("POST", `${this.session}/element`, {
-        using: "class name",
-        value: "XCUIElementTypeTextField",
+        using: "predicate string",
+        value: `type == "XCUIElementTypeTextField" AND label == "${name}"`,
       });
       const id = Object.values(found)[0];
       await this.call("POST", `${this.session}/element/${id}/clear`, {});

@@ -8,6 +8,7 @@
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
+const contest = require("./contest");
 const { Phone, sleep } = require("./phone");
 
 const [udid, outDir] = process.argv.slice(2);
@@ -158,6 +159,20 @@ const keysFor = (answer) => {
   ];
 };
 
+// On a test each question says by itself from which side it is typed. A
+// fraction is typed from the left.
+const paperKeys = ({ answer, rtl }) => {
+  const keys = keysFor(answer);
+  if (rtl) return keys;
+  // Undo what `keysFor` turned around, part by part.
+  const parts = [[]];
+  for (const key of keys) {
+    if (key.length > 1) parts.push([key], []);
+    else parts.at(-1).unshift(key);
+  }
+  return parts.flat();
+};
+
 // Answers every question. `mistakes` holds the question numbers to get wrong,
 // and `blanks` the ones to leave empty.
 const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
@@ -201,6 +216,8 @@ const scrollTo = async (wanted) => {
   throw new Error(`${wanted} is not on the page`);
 };
 
+const hasNow = async (wanted) => !!phone.pick(await phone.elements(), wanted);
+
 const signIn = async () => {
   await phone.tap("Sign in with Google");
   await phone.find("Continue");
@@ -242,6 +259,32 @@ const main = async () => {
       ].map(([trick, amount]) => backend.getProblems(trick, amount)),
     )
   ).flat();
+
+  // One of each kind of answer, four times. The last one asks for an estimate.
+  const kinds = [
+    "difference_of_squares",
+    "adding_subtracting_fractions",
+    "foil_multiplying_mixed_numbers_easy",
+  ];
+  const byKind = await Promise.all(
+    kinds.map((trick) => backend.getProblems(trick, 4)),
+  );
+  const numberSense = [0, 1, 2, 3]
+    .flatMap((i) =>
+      kinds.map((trick, kind) => ({
+        ...byKind[kind][i],
+        name: trick,
+        // Some are typed from the right, as on real tests.
+        rtl: kind === 0 && i === 0,
+      })),
+    )
+    .with(-1, {
+      ...byKind[0][3],
+      name: "estimate",
+      question: "$923 + 78 + 4495$",
+      answer: "$5496$",
+      exact: 5496,
+    });
 
   await warmUp();
   await check("home page and its drawers", async () => {
@@ -295,6 +338,8 @@ const main = async () => {
     await openSearch();
     state.searches = [];
     await tapKeyboard("32");
+    // The next key replaces the text with what the app knows, so look first.
+    await boxShows("32");
     await phone.tap("Times");
     await tapKeyboard("25");
     await boxShows("32 × 25");
@@ -505,6 +550,284 @@ const main = async () => {
     expect(state.accountsDeleted === 1, "the account was not deleted");
     await phone.find(ELEVEN);
     phone.shot("after deleting the account");
+  });
+
+  // From here on a family signs up for the Saturday competitions. These tests
+  // are taken as on paper: many questions at once, in any order.
+  contest.state.numberSense = numberSense;
+  const lastTest = () => Object.values(contest.state.entries).at(-1);
+  const openCompetitions = async () => {
+    await phone.tapWhenStill("Saturday competitions");
+    await phone.find("Virtual math competitions");
+    await sleep(500);
+  };
+  // Apple allows no word about paying on the website.
+  const expectNothingToBuy = async () => {
+    const words = (await phone.elements()).map(({ label }) => label);
+    const bad = words.find((x) =>
+      /\$10\b|a month|membership|for members|\bpay\b|subscri/i.test(x),
+    );
+    expect(!bad, `the page speaks of paying: "${bad}"`);
+  };
+  const answered = (count, total) =>
+    new RegExp(`^${count} of ${total} answered`);
+  const goToQuestion = async (number) => {
+    await phone.tap(/All questions$/);
+    await phone.tap(new RegExp(`^Question ${number}, `));
+    await phone.waitGone(new RegExp(`^Question ${number}, `));
+    await sleep(800);
+  };
+  const finishTest = async (open) => {
+    await phone.tap(/All questions$/);
+    await sleep(500);
+    // The page below has the same button at its end.
+    const buttons = (await phone.elements()).filter(
+      (x) => x.label === "Finish" && phone.isOnScreen(x),
+    );
+    expect(buttons.length, "no Finish button");
+    await phone.tapElement(buttons.at(-1));
+    await phone.find(`${open} questions have no answer. Finish now?`);
+    phone.shot(`finish a test with ${open} open`);
+    await phone.tap("Finish test");
+  };
+  const answerOnPaper = async (problem, isWrong) => {
+    await pressKeys([...(isWrong ? ["7"] : []), ...paperKeys(problem)]);
+    await phone.tap("Enter");
+  };
+
+  await check("a parent signs up a student with an email", async () => {
+    await openCompetitions();
+    phone.shot("competitions");
+    await phone.saveTree("competitions");
+    await expectNothingToBuy();
+    await scrollTo(/Apple is not a sponsor/);
+    phone.shot("competition rules");
+    await expectNothingToBuy();
+    await phone.tap("Sign up");
+    await phone.find("Sign up your student");
+    await phone.tap("6");
+    await phone.fillBox("Student’s name", "Maya Test");
+    await phone.fillBox("Your email", "parent@example.com");
+    phone.shot("sign up for competitions");
+    // Closes the keyboard.
+    await phone.tap("Sign up your student");
+    await sleep(800);
+    await phone.tap("Email me a code");
+    await phone.find("Check your email");
+    await phone.fillBox("Code", contest.CODE);
+    phone.shot("code from the email");
+    await phone.tap("Check your email");
+    await sleep(800);
+    await phone.tap("Yes, Maya can compete");
+    await phone.find("Hi, Maya!");
+    await sleep(500);
+    phone.shot("competitions after signing up");
+    await expectNothingToBuy();
+    const { name, grade, email } = contest.state.signUp;
+    expect(
+      `${name}, ${grade}, ${email}` === "Maya Test, 6, parent@example.com",
+      `signed up ${name}, ${grade}, ${email}`,
+    );
+  });
+
+  await check("number sense competition", async () => {
+    await openCompetitions();
+    await phone.tapFirst("Start");
+    await phone.find("Is this you?");
+    await phone.find("Maya Test");
+    phone.shot("before a test");
+    await phone.tap("Yes, start the test");
+    await phone.find(answered(0, 12));
+    // The rules must be read before the first answer.
+    await phone.find(/^Answer in any order\./);
+    await sleep(1500);
+    await phone.find(/^Answer in any order\./);
+    phone.shot("number sense test");
+    await phone.saveTree("number sense test");
+    for (let i = 0; i < 6; i++) {
+      await answerOnPaper(numberSense[i], i === 2);
+      await phone.find(answered(i + 1, 12));
+      await sleep(500);
+      if (i % 2) phone.shot(`number sense test after ${i + 1}`);
+    }
+    await phone.tap(/All questions$/);
+    await phone.find("Question 8, no answer");
+    phone.shot("all questions of a test");
+    await phone.tap("Question 8, no answer");
+    await sleep(1000);
+    await answerOnPaper(numberSense[7]);
+    await phone.find(answered(7, 12));
+    await sleep(800);
+    phone.shot("number sense test further down");
+    await until("the answers to be saved", () => lastTest().answers[7]);
+    const right = numberSense.map(({ answer }) => answer);
+    const { answers } = lastTest();
+    expect(
+      answers.length === 8 &&
+        answers.every(
+          (answer, i) =>
+            answer === (i === 6 ? "" : right[i]) ||
+            (i === 2 && !!answer && answer !== right[i]),
+        ),
+      `saved ${JSON.stringify(answers)} for ${JSON.stringify(right)}`,
+    );
+    // The clock goes on while the student is away.
+    await phone.tap("Leave");
+    await phone.find("The clock is running");
+    phone.shot("competitions during a test");
+    await phone.tap("Go on");
+    await phone.find(answered(7, 12));
+    await finishTest(5);
+    await phone.find("22");
+    await phone.find(/^The results come out /);
+    await sleep(500);
+    phone.shot("score before the results");
+    await expectNothingToBuy();
+    await phone.tap("Close");
+    await phone.find("22 points");
+  });
+
+  await check("general math competition", async () => {
+    const questions = contest.MATH_QUESTIONS;
+    const total = questions.length;
+    const choose = async (index, letter) => {
+      const { choices } = questions[index];
+      const label = new RegExp(`^${letter}\\b`);
+      // Many questions have a B, so take the one below its question's number.
+      const elements = await phone.elements();
+      const top = elements.find((x) => x.label === `Question ${index + 1}`)?.y;
+      const found = elements
+        .filter((x) => label.test(x.label) && x.y >= top - 5)
+        .sort((a, b) => a.y - b.y)[0];
+      expect(
+        found && phone.isOnScreen(found),
+        `no ${letter} of ${choices.length} for question ${index + 1}`,
+      );
+      await phone.tapElement(found);
+      await sleep(700);
+    };
+    const expectAnswer = (index, letter) =>
+      until(`answer ${index + 1} to be ${letter || "empty"}`, () =>
+        letter
+          ? lastTest().answers[index] === letter
+          : !lastTest().answers[index],
+      );
+
+    await openCompetitions();
+    await phone.tapFirst("Start");
+    await phone.find(/You can change any answer until the end/);
+    await phone.tap("Yes, start the test");
+    await phone.find(answered(0, total));
+    await sleep(1500);
+    phone.shot("general math test");
+    await phone.saveTree("general math test");
+    await choose(0, "A");
+    await expectAnswer(0, "A");
+    await choose(0, "C");
+    await expectAnswer(0, "C");
+    await choose(1, "D");
+    await expectAnswer(1, "D");
+    for (const index of [2, 4]) {
+      await goToQuestion(index + 1);
+      await choose(index, questions[index].answer);
+      await expectAnswer(index, questions[index].answer);
+      phone.shot(`general math question ${index + 1}`);
+    }
+    // The same choice again takes it back.
+    await goToQuestion(4);
+    await choose(3, "A");
+    await expectAnswer(3, "A");
+    await choose(3, "A");
+    await expectAnswer(3, "");
+    await finishTest(2);
+    // 3 right and 1 wrong. Skipping costs nothing.
+    await phone.find("13");
+    await phone.find(/^The results come out /);
+  });
+
+  contest.state.areResultsOut = true;
+  await check("competition results", async () => {
+    await openCompetitions();
+    await scrollTo("See results");
+    phone.shot("competitions when it is over");
+    await phone.tapFirst("See results");
+    await phone.find("22");
+    await phone.find("1st of 2");
+    await phone.find("Maya T. (you)");
+    await sleep(500);
+    phone.shot("ranking");
+    await phone.tap("Middle school");
+    await phone.find("Noah T.");
+    await expectNothingToBuy();
+    await phone.tap("See my 2 misses");
+    await phone.find("Your 2 misses");
+    await sleep(800);
+    phone.shot("misses");
+    await phone.saveTree("misses");
+    if (await hasNow("Show the steps")) {
+      await phone.tap("Show the steps");
+      await phone.find("Hide the steps");
+      await sleep(800);
+      phone.shot("misses with steps");
+    }
+  });
+
+  await check("tricks that explain an idea", async () => {
+    for (const [drawer, trick] of [
+      ["Shapes and measuring", "Right Triangles"],
+      ["Counting and averages", "Counting & Probability"],
+    ]) {
+      await scrollTo(new RegExp(`^${drawer}, `));
+      await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await scrollTo(trick);
+      await phone.tapWhenStill(trick);
+      await phone.find("Quiz, 5:00");
+      await phone.find("The idea");
+      await sleep(1000);
+      phone.shot(trick);
+      await phone.scroll();
+      phone.shot(`${trick} scrolled`);
+      await phone.scroll(-0.6);
+      await phone.scroll(-0.6);
+      await phone.tap("Back");
+      await phone.waitGone("Quiz, 5:00");
+    }
+  });
+
+  contest.state.member = true;
+  await check("practice tests of a member", async () => {
+    await phone.tap("My scores");
+    await phone.find("Maya’s progress");
+    await phone.find("Number sense test");
+    await sleep(500);
+    phone.shot("progress");
+    await scrollTo("Start");
+    await phone.tapFirst("Start");
+    await phone.find(answered(0, 12));
+    await sleep(1000);
+    await answerOnPaper(numberSense[0]);
+    await answerOnPaper(numberSense[1], true);
+    await phone.find(answered(2, 12));
+    await finishTest(10);
+    await phone.find("Your miss");
+    await sleep(500);
+    phone.shot("practice test results");
+    await phone.tap("Close");
+    await phone.find("Maya’s progress");
+    await scrollTo("General math competitions");
+    phone.shot("progress scrolled");
+    // A member who got it for free may read that, but nothing about paying.
+    const words = (await phone.elements()).map(({ label }) => label);
+    expect(
+      !words.some((x) => /\$10\b|a month|\bpay\b/i.test(x)),
+      "the progress page speaks of paying",
+    );
+    await scrollTo("Settings");
+    await phone.tap("Settings");
+    await scrollTo("Membership");
+    await sleep(500);
+    phone.shot("settings of a member");
+    await phone.waitGone("See more");
   });
 
   // Expo sends new code to installed apps. An app fetches it while it runs, and

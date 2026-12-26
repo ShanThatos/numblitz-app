@@ -126,6 +126,22 @@ const Membership = () => (
   </View>
 );
 
+/** Apple wants the rules in the app, and that they say it has no part in this (rule 5.3.2). */
+const Rules = ({ grades }: { grades: string }) => (
+  <View className="gap-3">
+    <Heading>Rules</Heading>
+    <Text className="leading-6">
+      NumBlitz runs these competitions, for students in grades {grades}. Each
+      student takes a test once, alone, without help or a calculator. The
+      highest score wins. In a tie, fewer mistakes rank higher. There are no
+      prizes.
+    </Text>
+    <Text className="leading-6">
+      Apple is not a sponsor and is not involved in any way.
+    </Text>
+  </View>
+);
+
 /** One tournament of the student's, with what to do next. */
 const Test = ({
   tournament,
@@ -271,6 +287,7 @@ export default function TournamentScreen() {
     (x) => Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
   const isFree = ![...current, ...later].some((x) => x.members_only);
+  const grades = gradesOf([...current, ...later].map(({ level }) => level));
   const canSignUp = !student && data.open;
   const needsMembership = tests.some((x) => x.members_only) && !data.member;
   const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
@@ -298,8 +315,7 @@ export default function TournamentScreen() {
           )}
           {canSignUp && (
             <Text className="self-start rounded-xl bg-ink px-3 py-1.5 text-[17px] text-coral font-semibold">
-              {isFree ? "Free for" : "For"} grades{" "}
-              {gradesOf([...current, ...later].map(({ level }) => level))}
+              {isFree ? "Free for" : "For"} grades {grades}
             </Text>
           )}
         </View>
@@ -396,6 +412,7 @@ export default function TournamentScreen() {
             ))}
           </View>
         )}
+        {Platform.OS !== "web" && <Rules grades={grades} />}
       </View>
     </SplitPage>
   );
