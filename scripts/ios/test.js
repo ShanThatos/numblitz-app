@@ -787,6 +787,8 @@ const main = async () => {
       phone.shot(trick);
       await phone.scroll();
       phone.shot(`${trick} scrolled`);
+      await phone.scroll(-0.6);
+      await phone.scroll(-0.6);
       await phone.tap("Back");
       await phone.waitGone("Quiz, 5:00");
     }
