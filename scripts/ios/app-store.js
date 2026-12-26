@@ -87,7 +87,7 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 1 to 8. A parent signs up their student with an email address.
+const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 3 to 8. A parent signs up their student with an email address.
 - Missed a problem? See how to work out that exact problem, step by step.
 - New tricks, from averages and angles to ratios and square roots.
 - NumBlitz now remembers the tricks you finished without an account, and offers the next one.
