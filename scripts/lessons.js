@@ -137,6 +137,38 @@ const read = (source) => {
         const [name, caption] = rest.split(" : ");
         section.picture = name;
         if (caption) section.caption = words(caption);
+      } else if (key === "learn") {
+        (section.learn ??= []).push({ title: rest, text: [] });
+      } else if (["say", "show", "box"].includes(key)) {
+        const idea = section.learn?.at(-1);
+        if (!idea) complain(`"${line}" needs a "learn" line above it`);
+        else if (key === "say") {
+          if (idea.box ?? idea.math) (idea.after ??= []).push(words(rest));
+          else idea.text.push(words(rest));
+        } else if (key === "show") {
+          (idea.math ??= []).push(
+            ...rest.split(" ; ").map((part) => tex(part)),
+          );
+        } else {
+          const [sides, cells] = split(rest, " > ");
+          const [left, top] = split(sides, " by ").map((side) =>
+            side.split(" , ").map((part) => tex(part)),
+          );
+          idea.box = {
+            top,
+            left,
+            cells: cells
+              .split(" ; ")
+              .map((row) => row.split(" , ").map((part) => tex(part))),
+          };
+          const { length } = idea.box.cells;
+          if (
+            length !== left.length ||
+            idea.box.cells.some((row) => row.length !== top.length)
+          ) {
+            complain(`the box doesn't fit its sides: "${line}"`);
+          }
+        }
       } else if (key === "chart") section.chart = rest;
       else if (key === "when") (section.useWhen ??= []).push(words(rest));
       else if (key === "table") {
@@ -407,6 +439,20 @@ const HELPERS = {
     }, ""),
   polygonal: (s, n) => ((n * (n - 1)) / 2) * (s - 2) + n,
   mixed: (a, b, c) => a + b / c,
+  /** (ax + b)(cx + d) without brackets. */
+  expand: (a, b, c, d) =>
+    [
+      [a * c, "x^2"],
+      [a * d + b * c, "x"],
+      [b * d, ""],
+    ]
+      .filter(([number]) => number)
+      .map(([number, letter], i) => {
+        const size = Math.abs(number);
+        const sign = number < 0 ? "-" : i ? "+" : "";
+        return `${i ? ` ${sign} ` : sign}${size === 1 && letter ? "" : size}${letter}`;
+      })
+      .join(""),
 };
 
 const plain = (text) => text.replace(/[$\\]/g, "").replaceAll("\\ ", "");
@@ -460,8 +506,12 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
     if (!lesson.idea) complain("no idea");
     for (const section of lesson.sections) {
       const label = section.label ?? "";
+      for (const { text, math = [], after = [] } of section.learn ?? []) {
+        [...text, ...math, ...after].forEach(checkLine);
+      }
       if (section.problem === undefined) {
-        if (!section.chart) complain(`${label} has no worked problem`);
+        if (!section.chart && !section.learn)
+          complain(`${label} has no worked problem`);
       } else {
         for (const worked of [section, ...section.examples]) {
           addTiles(worked, section.rightToLeft);
@@ -475,6 +525,19 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
         if (section.examples.length < 2) complain(`${label}: under 2 examples`);
       }
       if (!section.examples.length) delete section.examples;
+      if (section.learn && !section.steps.length) {
+        // iPhone apps from before "learn" show these lines instead.
+        section.why = [
+          ...new Set(
+            section.learn.flatMap(({ title, text, math = [], after = [] }) => [
+              `**${title}**`,
+              ...text,
+              ...math,
+              ...after,
+            ]),
+          ),
+        ];
+      }
     }
     lessons[trick] = lesson;
   }
