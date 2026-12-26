@@ -352,10 +352,11 @@ const main = async () => {
     const drawer = /^Algebra and graphs, 0 of/;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
-    await sleep(500);
+    await phone.waitUntil("fewer tricks after the switch", (elements) => {
+      const now = phone.pick(elements, drawer)?.label;
+      return now && now !== label;
+    });
     phone.shot("elementary");
-    const { label: elementary } = await phone.find(drawer);
-    expect(label !== elementary, `the switch still shows ${label}`);
     await phone.tap("Middle school");
   });
 
