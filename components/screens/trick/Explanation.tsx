@@ -142,7 +142,7 @@ export function Explanation({ section }: { section: LessonSection }) {
           </View>
         </Part>
       )}
-      {why && (
+      {why && !(learn && !section.steps.length) && (
         <Part title="Why it works">
           <View className="gap-1">
             {why.map((line) => (

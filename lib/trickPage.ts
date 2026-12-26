@@ -45,7 +45,10 @@ export interface LessonSection extends WorkedProblem {
   useWhen?: string[];
   table?: { title: string; rows: [when: string, value: string][] };
   tip?: string;
-  /** Each on a line of its own. */
+  /**
+   * Each on a line of its own. With `learn` and no steps, it only repeats
+   * `learn` for older iPhone apps.
+   */
   why?: string[];
   /** Each shows a different situation, with the same steps. */
   examples?: (WorkedProblem & { when: string })[];
