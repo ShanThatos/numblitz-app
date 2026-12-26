@@ -247,6 +247,15 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
+  // Of several with the same name, the one at the top.
+  async tapFirst(wanted) {
+    await this.find(wanted);
+    const [first] = (await this.elements())
+      .filter((x) => Phone.matches(x, wanted) && this.isOnScreen(x))
+      .sort((a, b) => a.y - b.y);
+    await this.tapElement(first);
+  }
+
   // A text box shares its name with the words above it, which are smaller, so
   // `tap` would find those and the keyboard would stay closed.
   async tapBox(name) {

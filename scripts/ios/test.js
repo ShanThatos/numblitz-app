@@ -630,13 +630,16 @@ const main = async () => {
 
   await check("number sense competition", async () => {
     await openCompetitions();
-    await phone.tap("Start");
+    await phone.tapFirst("Start");
     await phone.find("Is this you?");
     await phone.find("Maya Test");
     phone.shot("before a test");
     await phone.tap("Yes, start the test");
     await phone.find(answered(0, 12));
+    // The rules must be read before the first answer.
+    await phone.find(/^Answer in any order\./);
     await sleep(1500);
+    await phone.find(/^Answer in any order\./);
     phone.shot("number sense test");
     await phone.saveTree("number sense test");
     for (let i = 0; i < 6; i++) {
@@ -709,7 +712,7 @@ const main = async () => {
       );
 
     await openCompetitions();
-    await phone.tap("Start");
+    await phone.tapFirst("Start");
     await phone.find(/You can change any answer until the end/);
     await phone.tap("Yes, start the test");
     await phone.find(answered(0, total));
@@ -745,7 +748,7 @@ const main = async () => {
     await openCompetitions();
     await scrollTo("See results");
     phone.shot("competitions when it is over");
-    await phone.tap("See results");
+    await phone.tapFirst("See results");
     await phone.find("22");
     await phone.find("1st of 2");
     await phone.find("Maya T. (you)");
@@ -775,7 +778,7 @@ const main = async () => {
     await sleep(500);
     phone.shot("progress");
     await scrollTo("Start");
-    await phone.tap("Start");
+    await phone.tapFirst("Start");
     await phone.find(answered(0, 12));
     await sleep(1000);
     await answerOnPaper(numberSense[0]);
