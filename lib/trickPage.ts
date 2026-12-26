@@ -37,6 +37,9 @@ export interface LessonSection extends WorkedProblem {
   /** The answer is written from its last digit to its first. */
   rightToLeft?: boolean;
 
+  /** Teaches the idea behind the steps, above them. */
+  learn?: LessonIdea[];
+
   /** A table to learn, from `components/screens/trick/charts.tsx`. */
   chart?: string;
   useWhen?: string[];
@@ -46,6 +49,18 @@ export interface LessonSection extends WorkedProblem {
   why?: string[];
   /** Each shows a different situation, with the same steps. */
   examples?: (WorkedProblem & { when: string })[];
+}
+
+/** A piece of an idea: a few sentences, and what shows it. */
+export interface LessonIdea {
+  title: string;
+  text: string[];
+  /** A rectangle cut into pieces, whose sides are multiplied. */
+  box?: { top: string[]; left: string[]; cells: string[][] };
+  /** Drawn large, each on a line of its own. */
+  math?: string[];
+  /** What the box or the math shows. */
+  after?: string[];
 }
 
 export interface WorkedProblem {

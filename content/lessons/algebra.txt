@@ -428,33 +428,85 @@ check -8
 - $k$ is the number at the end, −11
 tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 # factoring_expanding
-> Multiply two brackets, or go back and find them.
-## Multiply
-= $(ax + b)(cx + d)$
-| $x^2$ : $ac$
-| $x$ : $ad + bc$
-| last : $bd$
-? If $2x^2 + kx - 15$ is $(2x + 3)(x - 5)$, what is $k$? ==> −7
-check 2*-5+3*1
-1. $k$ goes with $x$. Multiply the two outer numbers.
-- 2 × (−5) = −10
-2. Multiply the two inner numbers.
-- 3 × 1 = 3
-3. Add them.
-- −10 + 3 = −7
-+ Just $x$ in front: add the numbers : $x^2 + kx - 28 = (x + 7)(x - 4)$. What is $k$? ==> 3
-check 7-4
-- 1 × (−4) = −4
-- 7 × 1 = 7
-- −4 + 7 = 3
-+ Both are negative : $x^2 + kx + 18 = (x - 6)(x - 3)$. What is $k$? ==> −9
-check -9
-- 1 × (−3) = −3
-- −6 × 1 = −6
-- −3 − 6 = −9
-tip $k$ can be negative. Use the +/− key.
+> Multiply two brackets, or go back and find them. It is FOIL with a letter in it.
+## The idea
+= $(x + 3)(x + 5) = x^2 + 8x + 15$
+| left to right : expand
+| right to left : factor
+learn What is a polynomial?
+say $x$ stands for a number you don’t know. A **polynomial** adds up powers of $x$, each with a number in front.
+say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15.
+learn Expanding: from brackets to terms
+say Think of a rectangle with sides $x + 3$ and $x + 5$. Cut it into four pieces. The area of each piece is its two sides multiplied.
+box $x$ , 3 by $x$ , 5 > $x^2$ , $5x$ ; $3x$ , 15
+show $x^2 + 5x + 3x + 15$ ; $= x^2 + 8x + 15$
+say $5x$ and $3x$ are the same kind of term, so they go together: 5 of something and 3 more make 8.
+learn You already know this
+say Put 10 in place of $x$, and it is 13 × 15. The pieces are 100, 50, 30 and 15.
+show 13 × 15 = 100 + 80 + 15 = 195
+learn Factoring: from terms to brackets
+say Now you know the area, and look for the sides. In the box, the last number is 3 × 5, and the middle number is 3 + 5.
+say So look for two numbers that **multiply to the last number** and **add to the middle one**.
+show 3 × 5 = 15 ; 3 + 5 = 8
+learn What is it good for?
+say Two numbers can only multiply to 0 if one of them is 0. So brackets show you which $x$ makes it all 0.
+show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
+say Those are its **roots**. The trick Roots of a Quadratic is about them.
+## Expand
+= $(a + b)(c + d) = ac + ad + bc + bd$
+? Expand $(2x + 3)(x - 5)$ ==> $2x^2 - 7x - 15$
+check expand(2,3,1,-5)
+1. Multiply the first terms.
+- $2x \times x = 2x^2$
+2. Multiply the two outer terms and the two inner terms. Add them.
+- $2x \times (-5) = -10x$ ; $3 \times x = 3x$ ; $-10x + 3x = -7x$
+3. Multiply the last terms.
+- 3 × (−5) = −15
++ Two minus signs: the last term is positive : Expand $(x - 6)(x - 3)$ ==> $x^2 - 9x + 18$
+check expand(1,-6,1,-3)
+- $x \times x = x^2$
+- $-3x - 6x = -9x$
+- −6 × (−3) = 18
++ They ask for one term: work out only that : $(x + 7)(x - 4) = x^2 + kx - 28$. What is $k$? ==> 3
+check expand(1,7,1,-4)==='x^2 + 3x - 28'?3:0
+- $x^2$ is there already
+- $-4x + 7x = 3x$, so $k = 3$
+- −28 is there already
+tip The sign belongs to the number after it. In $x - 5$, the second term is −5.
+## Factor
+= $x^2 + (m + n)x + mn = (x + m)(x + n)$
+? Factor $x^2 - 5x - 14$ ==> $(x + 2)(x - 7)$
+check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
+1. Find pairs that multiply to the last number.
+- 1 × (−14), 2 × (−7), and the same with the signs swapped
+2. Pick the pair that adds to the middle number.
+- 2 − 7 = −5
+3. Put each one in a bracket with $x$.
+- $(x + 2)(x - 7)$
+table Which signs? : last +, middle + > both + ; last +, middle − > both − ; last − > one + and one −
++ Which is a factor? Find both, then look for one of them : Which is a factor of $x^2 - 9x + 20$? ==> $x - 5$
+check expand(1,-4,1,-5)==='x^2 - 9x + 20'?'x - 5':''
+- −1 × (−20), −2 × (−10), −4 × (−5)
+- −4 − 5 = −9
+- $(x - 4)(x - 5)$
++ No middle term: it is 0, a difference of squares : Factor $x^2 - 49$ ==> $(x + 7)(x - 7)$
+check expand(1,7,1,-7)==='x^2 - 49'?'(x + 7)(x - 7)':''
+- 7 × (−7) = −49
+- 7 − 7 = 0
+- $(x + 7)(x - 7)$
++ A number in front: multiply it by the last number first : Factor $2x^2 + 7x - 15$ ==> $(x + 5)(2x - 3)$
+check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
+- 2 × (−15) = −30 ; 10 × (−3) = −30
+- 10 − 3 = 7
+- Split the middle: $2x^2 + 10x - 3x - 15$ ; Take out what each half shares: $2x(x + 5) - 3(x + 5)$ ; $x + 5$ is in both: $(x + 5)(2x - 3)$
+tip Expand your answer to check it. You should get back what you started with.
 ## Perfect squares
 = $(x + n)^2 = x^2 + 2nx + n^2$
+learn Both brackets are the same
+say Then the box is a square, and two of its pieces are equal.
+box $x$ , 7 by $x$ , 7 > $x^2$ , $7x$ ; $7x$ , 49
+show $(x + 7)^2 = x^2 + 14x + 49$
+say So the middle number is double the 7, and the last number is its square. $(x + 7)^2$ is not $x^2 + 49$: that forgets two pieces.
 ? $x^2 + 14x + k$ is a perfect square. What is $k$? ==> 49
 check 7*7
 1. Take half of the middle number.
@@ -462,36 +514,19 @@ check 7*7
 2. Square it. The answer is never negative.
 - 7^2 = 49
 + With $4x^2$, that is $(2x)^2$: divide by 2 again : $4x^2 - 20x + k$ is a perfect square. What is $k$? ==> 25
-check 25
+check expand(2,-5,2,-5)==='4x^2 - 20x + 25'?25:0
 - 20 ÷ 2 = 10 ; 10 ÷ 2 = 5
 - 5^2 = 25
 + The middle number: go the other way : $9x^2 + kx + 16 = (3x - 4)^2$. What is $k$? ==> −24
-check 2*3*-4
+check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 - 3 × (−4) = −12
 - 2 × (−12) = −24
-## Find a factor
-= $x^2 + (m + n)x + mn = (x + m)(x + n)$
-? Which is a factor of $x^2 - 5x - 14$? ==> $x - 7$
-check String.raw`x - 7`
-1. Find two numbers that multiply to the last number.
-- −7 × 2 = −14
-2. They must add up to the middle number.
-- −7 + 2 = −5
-3. Put each one in a bracket with $x$.
-- $(x - 7)(x + 2)$
-+ Plus at the end, minus in the middle: both are negative : Which is a factor of $x^2 - 9x + 20$? ==> $x - 5$
-check String.raw`x - 5`
-- −4 × (−5) = 20
-- −4 − 5 = −9
-- $(x - 4)(x - 5)$
-+ A number in front: multiply it by the last one first : Which is a factor of $2x^2 + 7x - 15$? ==> $x + 5$
-check String.raw`x + 5`
-- 2 × (−15) = −30, and 10 × (−3) = −30
-- 10 − 3 = 7
-- 10 ÷ 2 = 5, so $(x + 5)(2x - 3)$
-tip You can also test the choices. If $x - 7$ is a factor, then 7 in place of $x$ gives 0.
 ## Remainder
 = $\text{divide by } x - r \text{: put in } r$
+learn It works like whole numbers
+say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
+show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
+say Put 3 in place of $x$. The first bracket is 0, so everything goes away except the remainder, 17. You never have to divide.
 ? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
 check 9+18-10
 1. Find the number that makes the divisor 0.
@@ -510,4 +545,4 @@ check 32-12+1
 - $x - 4 = 0$ when $x = 4$
 - 2 × 4^2 = 32 ; 3 × 4 = 12
 - 32 − 12 + 1 = 21
-why Dividing by $x - 3$ leaves $(x - 3) \times \text{something} + \text{remainder}$. With 3 in place of $x$, the first part is 0.
+tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.

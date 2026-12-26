@@ -37,6 +37,19 @@ const Section = ({ section }: { section: LessonSection }) => (
     <Lines lines={section.letters} />
     <Lines lines={section.groups?.map(([from, to]) => `${from} → ${to}`)} />
     {section.caption && <Lines lines={[section.caption]} />}
+    {section.learn?.map(({ title, text, box, math, after }) => (
+      <div key={title}>
+        <h3>{toPlainText(title)}</h3>
+        <Lines lines={text} />
+        <Lines
+          lines={box?.cells.flatMap((row, i) =>
+            row.map((cell, j) => `${box.left[i]} × ${box.top[j]} = ${cell}`),
+          )}
+        />
+        <Lines lines={math} />
+        <Lines lines={after} />
+      </div>
+    ))}
     {section.useWhen && (
       <>
         <h3>Use it when</h3>
