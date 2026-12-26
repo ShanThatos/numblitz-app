@@ -27,7 +27,7 @@ NumBlitz is for students preparing for number sense contests, where every proble
 
 ## Features
 
-- **More than 40 tricks** in seven drawers, from multiplying by 11 to adding in other bases. Each one is drawn step by step on a worked example.
+- **More than 60 tricks**, from multiplying by 11 to adding in other bases. Each one is drawn step by step on a worked example.
 - **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why.
 - **Endless practice.** Every quiz is 20 new problems in 5 minutes, generated to fit the trick. Practice without a clock checks each answer right away.
 - **An answer pad made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
@@ -49,21 +49,21 @@ flowchart LR
 ```
 
 - **Tricks are data.** Each trick is a set of database rows holding its explanation and a short program, in a small language made for NumBlitz, that describes its problems. A new trick needs no app release.
-- **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The production generator is a private TypeScript function. The original Python engine is public in [numblitz-server](https://github.com/ShanThatos/numblitz-server).
+- **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The generator, a TypeScript function, and the original Python engine are in [numblitz-server](https://github.com/ShanThatos/numblitz-server).
 - **The app looks up the generator's address** when it runs, so problems can move to another server without an update from the App Store.
 - **Math is drawn by the app itself**, from the generator's LaTeX, so it is instant and looks the same on iOS and the website. KaTeX in a web view is there for formulas the app can't draw.
 - **Search rules are data too.** Each trick has a private rule that says which problems it works on. The server reads what was typed and applies the rules.
 
 ## Built with
 
-| Area | Tools |
-|---|---|
-| App | React Native, Expo, Expo Router, TypeScript |
-| Styling | NativeWind (Tailwind CSS) |
-| Data | Supabase (Postgres, sign-in, Edge Functions), TanStack Query |
-| Math display | React Native views, with KaTeX as the fallback |
-| Quality | Jest, React Native Testing Library, ESLint, GitHub Actions |
-| Hosting | EAS Hosting behind Cloudflare, App Store |
+| Area         | Tools                                                        |
+| ------------ | ------------------------------------------------------------ |
+| App          | React Native, Expo, Expo Router, TypeScript                  |
+| Styling      | NativeWind (Tailwind CSS)                                    |
+| Data         | Supabase (Postgres, sign-in, Edge Functions), TanStack Query |
+| Math display | React Native views, with KaTeX as the fallback               |
+| Quality      | Jest, React Native Testing Library, ESLint, GitHub Actions   |
+| Hosting      | EAS Hosting behind Cloudflare, App Store                     |
 
 ## Run it locally
 
@@ -84,14 +84,14 @@ npm run lint
 npm test
 ```
 
-| Folder | Contents |
-|---|---|
-| `app/` | Pages. Each file is a route |
-| `components/` | Screens, quiz parts and shared UI |
-| `api/` | Database and problem generator requests |
-| `lib/` | Quiz logic, math drawing and helpers |
-| `supabase/migrations/` | Database changes |
-| `tests/` | Jest tests |
+| Folder                 | Contents                                |
+| ---------------------- | --------------------------------------- |
+| `app/`                 | Pages. Each file is a route             |
+| `components/`          | Screens, quiz parts and shared UI       |
+| `api/`                 | Database and problem generator requests |
+| `lib/`                 | Quiz logic, math drawing and helpers    |
+| `supabase/migrations/` | Database changes                        |
+| `tests/`               | Jest tests                              |
 
 ## Related projects
 
