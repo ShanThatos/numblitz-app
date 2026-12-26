@@ -4,10 +4,11 @@ import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
-import { LessonSection } from "~/lib/trickPage";
+import { LessonIdea, LessonSection } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Check } from "lucide-react-native";
 import { View } from "react-native";
+import { AreaBox } from "./AreaBox";
 import { CHARTS } from "./charts";
 import { ExampleCard, StepsCard } from "./WorkedCard";
 
@@ -71,14 +72,45 @@ const Table = ({ rows }: { rows: [string, string][] }) => {
   );
 };
 
+const Sentences = ({ lines }: { lines: string[] }) => (
+  <View className="gap-2">
+    {lines.map((line) => (
+      <MathText key={line} size={17} lineHeight={1.5}>
+        {line}
+      </MathText>
+    ))}
+  </View>
+);
+
+/** Teaches one part of the idea behind the steps. */
+const Idea = ({ idea }: { idea: LessonIdea }) => (
+  <Part title={idea.title}>
+    <Sentences lines={idea.text} />
+    {idea.box && <AreaBox {...idea.box} />}
+    {idea.math && (
+      <View className="items-center gap-2 rounded-2xl bg-pale px-4 py-3">
+        {idea.math.map((line) => (
+          <MathText key={line} size={20} align="center">
+            {line}
+          </MathText>
+        ))}
+      </View>
+    )}
+    {idea.after && <Sentences lines={idea.after} />}
+  </Part>
+);
+
 /** Everything under the coral part of a trick's page. */
 export function Explanation({ section }: { section: LessonSection }) {
   const wide = useWideScreen();
-  const { table, tip, examples, why, useWhen } = section;
+  const { learn, table, tip, examples, why, useWhen } = section;
   const Chart = section.chart ? CHARTS[section.chart] : undefined;
 
   return (
     <View className="gap-6">
+      {learn?.map((idea) => (
+        <Idea key={idea.title} idea={idea} />
+      ))}
       {useWhen && <UseWhen reasons={useWhen} />}
       {Chart && <Chart />}
       {!!section.steps.length && (
@@ -110,7 +142,7 @@ export function Explanation({ section }: { section: LessonSection }) {
           </View>
         </Part>
       )}
-      {why && (
+      {why && !(learn && !section.steps.length) && (
         <Part title="Why it works">
           <View className="gap-1">
             {why.map((line) => (

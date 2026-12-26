@@ -34,6 +34,25 @@ tip Each power of 2 is double the one before.
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
+## The idea
+= 2^5 = 2 × 2 × 2 × 2 × 2
+| the base : 2
+| the exponent : 5
+learn What an exponent says
+say The small number, the **exponent**, counts how many times the big number, the **base**, is multiplied.
+show 2 × 2 × 2 × 2 × 2 = 32
+learn Multiplying: count them all
+say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s.
+show 2^3 × 2^4 = 2^7
+learn Dividing: cancel them
+say Each 2 on the bottom cancels a 2 on the top. Five 2s take away two 2s leaves three.
+show {2 × 2 × 2 × 2 × 2/2 × 2} = 2^3
+learn A power of a power: groups
+say $(2^3)^4$ is four groups, with three 2s in each. That is 4 × 3 = 12 of them.
+show $(2^3)^4 = 2^{12}$
+learn What about 0 and less?
+say Each time the exponent goes down by 1, you divide by the base. Just keep going.
+show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$
 ## Same base
 = $a^m \times a^n = a^{m + n}$
 = $a^m \div a^n = a^{m - n}$
@@ -144,6 +163,19 @@ tip Multiply the numbers, but add the exponents. Mixing those up is the usual mi
 
 # simplifying_square_roots
 > A square inside a root can come out. The rest stays inside.
+## The idea
+= $\sqrt{25} = 5$
+learn What is a square root?
+say A square with area 25 has sides of 5. A square root goes from the area back to the side.
+show 5 × 5 = 25 ; $\sqrt{25} = 5$
+learn Most roots never end
+say $\sqrt{2}$ is 1.41421… and goes on forever, without a pattern. So we just leave it as $\sqrt{2}$. That is exact, and a rounded decimal isn’t.
+learn Roots can be split
+say With × inside, you can take the root of each part. If one part is a square, it comes out.
+show $\sqrt{4 \times 9} = \sqrt{4} \times \sqrt{9} = 6$ ; $\sqrt{12} = \sqrt{4} \times \sqrt{3} = 2\sqrt{3}$
+learn But not with + inside
+say These two are different. Never split a root when + or − is inside.
+show $\sqrt{9 + 16} = \sqrt{25} = 5$ ; $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$
 ## Simplify
 = $\sqrt{n^2 \times m} = n\sqrt{m}$
 ? Which is equal to $\sqrt{72}$? ==> $6\sqrt{2}$

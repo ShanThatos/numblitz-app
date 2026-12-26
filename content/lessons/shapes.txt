@@ -1,5 +1,20 @@
 # area_perimeter_volume
 > Know the formula, find the missing side, then put it in.
+## The idea
+= 3 × 5 = 15
+picture tiles : 3 rows with 5 squares each
+learn Area counts squares
+say Area is how many squares cover a shape. 3 rows of 5 squares are 15 squares. That is all that long × wide means.
+learn Perimeter goes around
+say Perimeter is how far you walk, once around the edge. It is the same shape, but another question.
+show 3 + 5 + 3 + 5 = 16
+learn Other shapes come from rectangles
+say A triangle is half of a rectangle with the same base and height, so divide by 2.
+show {3 × 5/2} = 7.5
+say A trapezoid is as big as a rectangle that is as long as the average of its two bases.
+learn Volume counts cubes
+say Count the cubes in the bottom layer. Then multiply by the number of layers. This works for boxes and for cylinders, and a cone is a third of its cylinder.
+show 3 × 5 × 2 = 30
 ## Rectangles
 = $\text{area} = \text{long} \times \text{wide}$
 = $\text{perimeter} = 2 \times (\text{long} + \text{wide})$
@@ -222,6 +237,19 @@ check 675/25
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
+## The idea
+= a^2 + b^2 = c^2
+picture triple : 9 + 16 = 25
+learn The Pythagorean theorem
+say Draw a square on each side of a right triangle. The two smaller squares together are exactly as big as the largest one.
+show 3^2 + 4^2 = 9 + 16 = 25 = 5^2
+learn It finds the missing side
+say Know two sides, and you can find the third. For the hypotenuse, add the squares. For a leg, subtract them.
+show 13^2 − 5^2 = 169 − 25 = 144 = 12^2
+learn The same shape, only bigger
+say Make every side twice as long, and the angles stay the same. So 6-8-10 is the 3-4-5 triangle again. That is why you can divide first, and multiply back at the end.
+learn The angles fix the shape
+say All 45-45-90 triangles have the same shape, and so do all 30-60-90 triangles. That is why one side is enough to find the other two.
 ## 3-4-5 and friends
 = a^2 + b^2 = c^2
 @ $a$, $b$ = the legs, $c$ = the hypotenuse
@@ -307,6 +335,21 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
+## The idea
+| square corner : 90°
+| straight line : 180°
+| full turn : 360°
+picture corners : The three corners of a triangle make a straight line
+learn An angle is a turn
+say Turn all the way around, and you have turned 360°. Half of that is 180°: now you look straight back. A quarter is 90°, a square corner.
+learn Every triangle has 180°
+say Cut any triangle out of paper and tear off its three corners. Put them side by side, and they always make a straight line.
+learn Other shapes are made of triangles
+say Pick one corner of a polygon, and cut from there to the other corners. A square makes 2 triangles, a pentagon 3 and a hexagon 4: always 2 less than the number of sides.
+show (6 − 2) × 180 = 720
+learn A clock is a full turn
+say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
+show 360 ÷ 12 = 30
 ## Pairs & triangles
 | complements : add to 90°
 | supplements : add to 180°
