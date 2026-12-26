@@ -349,7 +349,7 @@ const main = async () => {
       phone.shot(`section ${section}`);
     }
     await phone.tap("Tricks");
-    const drawer = /^Algebra and graphs, 0 of/;
+    const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
     await phone.waitUntil("fewer tricks after the switch", (elements) => {
@@ -618,7 +618,7 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(/^Multiplying by X, 0 of/);
+    await phone.find(/^Multiplying by X, 0 of/i);
     phone.shot("after deleting the account");
   });
 
@@ -849,10 +849,10 @@ const main = async () => {
   await check("tricks that explain an idea", async () => {
     for (const [drawer, trick] of [
       ["Shapes and measuring", "Right Triangles"],
-      ["Counting and Averages", "Counting & Probability"],
+      ["Counting and averages", "Counting & Probability"],
     ]) {
-      await scrollTo(new RegExp(`^${drawer}, `));
-      await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await scrollTo(new RegExp(`^${drawer}, `, "i"));
+      await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
