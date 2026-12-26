@@ -16,7 +16,7 @@ const TIME_LIMIT = process.argv.includes("--time-limit");
 const TOTAL = 20;
 const HOME = "Type a problem or a trick";
 const ELEVEN = "Multiplying by 11";
-const FIRST_DRAWER = /^Times one number, \d+ of/;
+const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
 
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
@@ -522,7 +522,7 @@ const main = async () => {
   });
 
   await check("still signed in after a restart, with scores", async () => {
-    await phone.find(/^Times one number, 1 of/);
+    await phone.find(/^Multiplying by X, 1 of/);
     await openFirstDrawer(`${ELEVEN}, done`);
     await sleep(500);
     phone.shot("home with a trick done");
@@ -598,7 +598,7 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(/^Times one number, 0 of/);
+    await phone.find(/^Multiplying by X, 0 of/);
     phone.shot("after deleting the account");
   });
 
