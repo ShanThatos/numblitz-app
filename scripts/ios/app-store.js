@@ -105,7 +105,7 @@ const NAME = "NumBlitz: Competition Math";
 const SUBTITLE = "Number sense & mental math";
 // Words of the name and subtitle count already. Names of contests aren't allowed.
 const KEYWORDS =
-  "contest,tricks,practice,quiz,elementary,middle school,fast,multiplication,fractions,squares,test,team";
+  "contest,tricks,practice,quiz,elementary,middle school,fast,multiplication,fractions,squares,test";
 const DESCRIPTION = `Competition math for grades 3 to 8. NumBlitz helps students get ready for number sense and math contests, and get faster at mental math.
 
 LEARN THE TRICKS

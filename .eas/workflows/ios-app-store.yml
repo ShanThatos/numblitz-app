@@ -14,7 +14,7 @@ jobs:
     env:
       SUBMIT_VERSION: ""
       SUBMIT_BUILD: ""
-      PROMOTE: ""
+      PROMOTE: "1"
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules
