@@ -154,8 +154,7 @@ jobs:
           path: wda/products
           key: wda-products-${{ env.WDA_VERSION }}
           fail-on-cache-miss: true
-      # Started by itself, the tool needs no Xcode beside it, which is slow.
-      - name: Start the simulator with the app and the tool
+      - name: Start the simulator with the app
         run: |
           runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
           UDID="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
@@ -163,10 +162,39 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
+      # Started by itself, the tool needs no Xcode beside it, which is slow. That
+      # works only on the iPhone: on an iPad it never answers ("Failed to
+      # background test runner"), so there Xcode starts it.
+      - if: ${{ startsWith(matrix.device, 'iPhone') }}
+        name: Start the tool
+        run: |
           runner="$(ls -d wda/products/*-iphonesimulator/WebDriverAgentRunner-Runner.app)"
           xcrun simctl install "$UDID" "$runner"
           SIMCTL_CHILD_USE_PORT=8100 nohup xcrun simctl launch --console-pty "$UDID" \
             "$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$runner/Info.plist")" > wda.log 2>&1 &
+      - if: ${{ startsWith(matrix.device, 'iPad') }}
+        name: Start the tool with Xcode
+        run: |
+          # Without this, Xcode films the screen the whole time, which slows it down.
+          python3 - wda/products/*.xctestrun <<'PYTHON'
+          import plistlib, sys
+          def visit(node):
+              if isinstance(node, dict):
+                  if "TestBundlePath" in node:
+                      node["SystemAttachmentLifetime"] = "deleteAlways"
+                      node["PreferredScreenCaptureFormat"] = "screenshots"
+                  node = list(node.values())
+              if isinstance(node, list):
+                  for item in node:
+                      visit(item)
+          with open(sys.argv[1], "rb") as file:
+              run = plistlib.load(file)
+          visit(run)
+          with open(sys.argv[1], "wb") as file:
+              plistlib.dump(run, file)
+          PYTHON
+          nohup xcodebuild test-without-building -xctestrun wda/products/*.xctestrun \
+            -destination "id=$UDID" -derivedDataPath wda/run > wda.log 2>&1 &
       - name: Use the app
         env:
           ONLY: ${{ inputs.only }}
