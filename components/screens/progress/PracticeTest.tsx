@@ -3,7 +3,7 @@ import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { Href, useRouter } from "expo-router";
 
-type PracticeTestProps = Omit<PracticeTests, "tests"> & {
+type PracticeTestProps = Omit<PracticeTests, "tests" | "older"> & {
   title: string;
   page: Href;
 };
