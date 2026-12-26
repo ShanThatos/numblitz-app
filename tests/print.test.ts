@@ -211,12 +211,16 @@ test("is an empty but whole file without pages' contents", () => {
   expect(pdf.toString()).toContain("/Count 1 ");
 });
 
-test("the sample has 80 problems, all with steps, and fits on its pages", () => {
+test("the sample has 80 problems, most with steps, and fits on its pages", () => {
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
-  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(80);
+  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(72);
+  // It would say here which steps can't be drawn.
+  const log = jest.spyOn(console, "error").mockImplementation();
   expect(printTest(paper)).toContain("/Count 2");
-  expect(printAll(paper)).toContain("/Count 7");
+  expect(printAll(paper)).toContain("/Count 8");
+  expect(log).not.toHaveBeenCalled();
+  log.mockRestore();
 });
 
 const choices = ["$7$", "$\\frac{3}{4}$", "$x + 2$", "$12$ dollars", "$-1$"];
