@@ -269,6 +269,35 @@ class Phone {
     }
   }
 
+  /**
+   * Types into the text box `name`, and corrects it as a person would.
+   *
+   * React Native 0.88 puts the first letter back into the box a moment after it
+   * was typed. A letter that arrives just then ends up behind the cursor: "Tst
+   * Learnere". Rare, and only seen on very busy simulators so far. It is printed
+   * each time, so that it isn't forgotten.
+   */
+  async fillBox(name, text) {
+    for (let tries = 1; ; tries++) {
+      await this.tapBox(name);
+      await this.type(text);
+      await sleep(500);
+      const box = this.pick(
+        (await this.elements()).filter(({ type }) => type === "TextField"),
+        name,
+      );
+      if (box?.value === text) return;
+      console.log(`NOTE  ${name} shows "${box?.value}" after typing "${text}"`);
+      if (tries === 3) throw new Error(`${name} never showed "${text}"`);
+      const found = await this.call("POST", `${this.session}/element`, {
+        using: "class name",
+        value: "XCUIElementTypeTextField",
+      });
+      const id = Object.values(found)[0];
+      await this.call("POST", `${this.session}/element/${id}/clear`, {});
+    }
+  }
+
   async scroll(share = 0.5) {
     const { width, height } = this.screen;
     await this.call("POST", `${this.session}/wda/dragfromtoforduration`, {

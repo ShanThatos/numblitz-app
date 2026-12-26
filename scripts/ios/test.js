@@ -377,8 +377,7 @@ const main = async () => {
     await signIn();
     await phone.find("About your student");
     await phone.tap("5");
-    await phone.tapBox("Student’s name");
-    await phone.type("Test Learner");
+    await phone.fillBox("Student’s name", "Test Learner");
     await sleep(500);
     phone.shot("first sign-in");
     await phone.tap("Save");
