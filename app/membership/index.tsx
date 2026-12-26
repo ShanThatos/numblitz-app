@@ -38,7 +38,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
     <View className="gap-2.5">
       {[
         "A short list of tricks to practice, based on missed problems",
-        "Virtual practice tests, with solutions right after",
+        "Virtual practice tests with instant solutions",
         ...(isForMembers ? ["Every Saturday competition"] : []),
         ...(hasPrints
           ? ["Tests to print, with answer keys and solutions"]

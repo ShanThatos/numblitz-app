@@ -79,7 +79,7 @@ export function Lead({ section }: { section: LessonSection }) {
   return (
     <View className="gap-4">
       {(formula ?? parts) && (
-        <View className="items-center gap-2.5 rounded-[18px] bg-[#fff] px-3 py-4">
+        <View className="items-center gap-4 rounded-[18px] bg-[#fff] px-3 py-4">
           {formula?.map((line) => (
             <MathText
               key={line}

@@ -190,7 +190,9 @@ export const fromNotation = (source: string, prose = false) => {
   tokens.forEach((token, i) => {
     const before = tokens[i - 1] as typeof token | undefined;
     const after = tokens[i + 1] as typeof token | undefined;
-    if (!isMath(token.text, before?.text, after?.text)) {
+    // A 3-4-5 triangle: these are not minus signs.
+    const isName = /^\d+(-\d+){2,}$/.test(token.text);
+    if (isName || !isMath(token.text, before?.text, after?.text)) {
       flush();
       parts.push(token.text.replaceAll("$", "\\$") + token.end);
       return;

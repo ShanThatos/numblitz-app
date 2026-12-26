@@ -103,21 +103,21 @@ describe("in Texas and outside", () => {
   test.each([
     [
       "America/Chicago",
-      "Saturday, February 20, 9 AM to 5 PM Texas time",
-      "4:50 PM",
-      "February 20 at 5 PM",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time",
+      "4:50\u00A0PM",
+      "February 20 at 5\u00A0PM",
     ],
     [
       "America/New_York",
-      "Saturday, February 20, 9 AM to 5 PM Texas time (10 AM to 6 PM your time)",
-      "5:50 PM your time",
-      "February 20 at 6 PM your time",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (10\u00A0AM to 6\u00A0PM your time)",
+      "5:50\u00A0PM your time",
+      "February 20 at 6\u00A0PM your time",
     ],
     [
       "Asia/Kolkata",
-      "Saturday, February 20, 9 AM to 5 PM Texas time (8:30 PM to Sunday, February 21, 4:30 AM your time)",
-      "4:20 AM your time",
-      "February 21 at 4:30 AM your time",
+      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (8:30\u00A0PM to Sunday, February 21, 4:30\u00A0AM your time)",
+      "4:20\u00A0AM your time",
+      "February 21 at 4:30\u00A0AM your time",
     ],
   ])("writes when a competition is, in %s", (zone, day, lastStart, out) => {
     Settings.defaultZone = zone;
@@ -134,9 +134,9 @@ describe("in Texas and outside", () => {
         closes_at: "2027-04-10T21:50:00Z",
         minutes: 10,
       }),
-    ).toBe("Saturday, April 10, 9 AM to 5 PM Texas time");
+    ).toBe("Saturday, April 10, 9\u00A0AM to 5\u00A0PM Texas time");
     expect(hours({ ...saturday, closes_at: "2027-02-22T00:50:00Z" })).toBe(
-      "Saturday, February 20, 9 AM to Sunday, February 21, 7 PM Texas time",
+      "Saturday, February 20, 9\u00A0AM to Sunday, February 21, 7\u00A0PM Texas time",
     );
   });
 });

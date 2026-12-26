@@ -285,7 +285,7 @@ check .24*75
 - 24 ÷ 4 = 6 ; 6 × 3 = 18
 why $\frac{a}{100} \times b = \frac{b}{100} \times a$
 ## Backwards
-= $m = \frac{a}{b} \times n$, so $n = m \div a \times b$
+= $\text{whole} = \text{part} \div \text{percent}$
 ? 45 is 62{1/2}% of what? ==> 72
 check 45/.625
 1. Turn the percent into a fraction.

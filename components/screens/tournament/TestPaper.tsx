@@ -110,6 +110,7 @@ const Finish = ({
   onAsk: (asking: boolean) => void;
   onFinish: () => void;
 }) => {
+  const wide = useWideScreen();
   if (open && !asking) {
     return (
       <Button
@@ -128,14 +129,14 @@ const Finish = ({
         {open === 0
           ? "Every question has an answer."
           : open === 1
-            ? "1 question has no answer. Finish now?"
-            : `${open.toString()} questions have no answer. Finish now?`}
+            ? "1 question has no answer.\nFinish now?"
+            : `${open.toString()} questions have no answer.\nFinish now?`}
       </Text>
-      <View className="flex-row gap-2">
+      <View className={wide ? "gap-2" : "flex-row gap-2"}>
         {open > 0 && (
           <Button
             look="white"
-            className="flex-1"
+            className={wide ? undefined : "flex-1"}
             onPress={() => {
               onAsk(false);
             }}
@@ -143,7 +144,11 @@ const Finish = ({
             Keep working
           </Button>
         )}
-        <Button look="ink" className="flex-1" onPress={onFinish}>
+        <Button
+          look="ink"
+          className={wide ? undefined : "flex-1"}
+          onPress={onFinish}
+        >
           Finish test
         </Button>
       </View>
@@ -407,13 +412,13 @@ export function TestPaper({
   const hints: Hint[] = isAllChoices
     ? [
         ["A, B, …", "choose"],
-        ["↑ ↓", "other question"],
-        ["Enter", "next empty one"],
+        ["↑ ↓", "change question"],
+        ["Enter", "next unanswered"],
       ]
     : [
         ...(problem && draft ? typingHints(problem.format, draft) : []),
         ["C", "clear"],
-        ["↑ ↓", "other question"],
+        ["↑ ↓", "change question"],
         ["Enter", "enter or skip"],
       ];
 

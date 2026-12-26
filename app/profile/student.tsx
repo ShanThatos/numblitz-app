@@ -32,13 +32,13 @@ export default function StudentScreen() {
   const { id, full_name: name, grade } = data.data;
   return (
     <PlainPage
-      title={grade === null ? "About your student" : "Edit student"}
+      title={grade === null ? "About your student" : "Edit name and grade"}
       parent="/profile"
     >
       <Text className="text-lg leading-7">
         {grade === null &&
           "For parents and teachers: one student per account. "}
-        The grade sets which tricks and tests they see.
+        We use the grade to pick the right tricks and tests.
       </Text>
       <StudentForm
         first={{ name: name?.trim() ?? "", grade: grade ?? undefined }}

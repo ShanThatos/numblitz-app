@@ -284,16 +284,16 @@ export default function TeachersScreen() {
               Sign in to print new ones and find them again later.
             </Text>
             <SignInChoices to="/teachers" />
-            <PrivacyLink />
           </>
         )}
         <Text className="text-lg leading-7">
-          There is also a{" "}
+          There’s also a{" "}
           <Link href="/tournament" className="underline">
-            live online competition
+            virtual competition
           </Link>{" "}
           every Saturday.
         </Text>
+        {!session && <PrivacyLink />}
       </View>
     </SectionPage>
   );

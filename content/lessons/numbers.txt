@@ -71,19 +71,19 @@ chart primes
 ? Is 91 prime? ==> No
 check [2,3,5,7].some(p=>91%p===0)?'No':'Yes'
 1. Forgot one? Test 2 and 5: look at the last digit.
-- 1 is odd, and not 5 or 0
+- It ends in 1, so 2 and 5 don’t divide it
 2. Test 3: add the digits.
 - 9 + 1 = 10 ; 3 does not divide 10
 3. Test 7: divide. For numbers up to 120, you are done after 7.
 - 91 ÷ 7 = 13, so it is not prime
 + It is prime : Is 97 prime? ==> Yes
 check [2,3,5,7].some(p=>97%p===0)?'No':'Yes'
-- 7 is odd, and not 5 or 0
+- It ends in 7, so 2 and 5 don’t divide it
 - 9 + 7 = 16 ; 3 does not divide 16
 - 97 ÷ 7 = 13R6, so it is prime
 + 3 divides it: stop early : Is 57 prime? ==> No
 check [2,3,5,7].some(p=>57%p===0)?'No':'Yes'
-- 7 is odd, and not 5 or 0
+- It ends in 7, so 2 and 5 don’t divide it
 - 5 + 7 = 12 ; 3 divides 12, so it is not prime
 - No need to test 7
 tip 1 is not prime. 2 is the only even prime.

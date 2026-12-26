@@ -66,7 +66,7 @@ const TricksDone = () => {
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
-        By topic
+        Tricks done by topic
       </Text>
       <View className="rounded-[18px] border border-line bg-card px-4 py-1.5">
         {families.map(({ name, title, tricks, done }) => (
@@ -102,22 +102,16 @@ const Quizzes = () => {
 const Notice = ({
   text,
   action,
-  to,
+  onPress,
 }: {
   text: string;
   action: string;
-  to: "/" | "/profile";
+  onPress: () => void;
 }) => {
-  const router = useRouter();
   return (
     <View className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5">
       <Text className="flex-1 leading-[22px]">{text}</Text>
-      <Button
-        small
-        onPress={() => {
-          router.navigate(to);
-        }}
-      >
+      <Button small onPress={onPress}>
         {action}
       </Button>
     </View>
@@ -128,11 +122,15 @@ const Notice = ({
 export function ProgressView({
   progress,
   tricks,
+  onRetry,
 }: {
+  /** Set when the scores of a test didn’t load. */
+  onRetry?: () => void;
   /** Only for members. */
   progress?: MemberProgress;
   tricks: TrickSummary[];
 }) {
+  const router = useRouter();
   const wide = useWideScreen();
   const { session } = useSession();
   const { families = [] } = useFamilies();
@@ -176,7 +174,15 @@ export function ProgressView({
           <Notice
             text="Sign up to see your progress on any device."
             action="Sign up"
-            to="/profile"
+            onPress={() => {
+              router.navigate("/profile");
+            }}
+          />
+        ) : onRetry ? (
+          <Notice
+            text="Your test scores didn’t load."
+            action="Try again"
+            onPress={onRetry}
           />
         ) : (
           !progress &&
@@ -184,7 +190,9 @@ export function ProgressView({
             <Notice
               text="Pass a trick’s quiz, and it counts here."
               action="See tricks"
-              to="/"
+              onPress={() => {
+                router.navigate("/");
+              }}
             />
           )
         )}

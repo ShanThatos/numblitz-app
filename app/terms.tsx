@@ -47,7 +47,7 @@ const Terms = () => {
             ? `NumBlitz is run by ${contact.company ?? contact.name}.`
             : "How to reach us:"}
         </Text>
-        <ContactDetails />
+        <ContactDetails hasName={false} />
       </Section>
       <Section title="Membership">
         It costs $10 a month for one student. We charge your card when you join

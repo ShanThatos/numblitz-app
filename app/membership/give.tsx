@@ -164,11 +164,11 @@ const Give = () => {
           change.mutate({ path: "/give", body: gift });
         }}
       >
-        {kind === "person" ? "Give it for free" : "Make a code"}
+        {kind === "person" ? "Give free membership" : "Make a code"}
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         {kind === "person"
-          ? "It works as soon as they sign in with this address, also if they have no account yet. NumBlitz doesn’t email them, so please tell them yourself."
+          ? "It starts when they sign in with this email, even if they’re new. We don’t email them, so let them know."
           : "Each person types the code once, on the membership page. It ends for all of them on the same day."}
       </Text>
       {data.gifts.map(({ email, free_until: until }) => (
@@ -197,7 +197,7 @@ const Give = () => {
 export default function GiveScreen() {
   const { session, loading } = useSession();
   return (
-    <PlainPage title="Give the membership for free" parent="/membership">
+    <PlainPage title="Give a free membership" parent="/membership">
       {session ? (
         <Give />
       ) : loading ? (

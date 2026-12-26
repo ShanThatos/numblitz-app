@@ -45,7 +45,7 @@ learn Multiplying: count them all
 say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s.
 show 2^3 × 2^4 = 2^7
 learn Dividing: cancel them
-say Each 2 on the bottom cancels a 2 on the top. Five 2s take away two 2s leaves three.
+say Each 2 on the bottom cancels a 2 on the top. Start with five 2s, cancel two, and three are left.
 show {2 × 2 × 2 × 2 × 2/2 × 2} = 2^3
 learn A power of a power: groups
 say $(2^3)^4$ is four groups, with three 2s in each. That is 4 × 3 = 12 of them.
@@ -299,7 +299,7 @@ why $= 2500 - 100a + a^2$
 why $= 100(25 - a) + a^2$
 
 # squaring_50_to_60
-> Square the ones digit, then add it to 25.
+> Square the ones digit. Then add the ones digit to 25.
 = $(50 + a)^2$
 | Left : $25 + a$
 | Right : $a^2$
@@ -373,15 +373,15 @@ when Both numbers are equally far from an easy number
 - 4^2 = 16
 3. Multiply by the number in the formula.
 - 10 × 16 = 160
-+ 2 times bigger : 13^2 + 26^2 ==> 845
++ 2 times as big : 13^2 + 26^2 ==> 845
 - 26 ÷ 13 = 2, so $5a^2$
 - 13^2 = 169
 - 5 × 169 = 845
-+ 7 times bigger : 21^2 + 147^2 ==> 22050
++ 7 times as big : 21^2 + 147^2 ==> 22050
 - 147 ÷ 21 = 7, so $50a^2$
 - 21^2 = 441
 - 50 × 441 = 22050
-+ 10 times bigger, bigger number first : 80^2 + 8^2 ==> 6464
++ 10 times as big, with the bigger number first : 80^2 + 8^2 ==> 6464
 - 80 ÷ 8 = 10, so $101a^2$
 - 8^2 = 64
 - 101 × 64 = 6464

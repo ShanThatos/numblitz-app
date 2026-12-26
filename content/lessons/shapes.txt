@@ -197,7 +197,7 @@ check (77-32)*5/9
 - 45 ÷ 9 = 5
 - 5 × 5 = 25
 why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
-## Speed & area
+## Speed, area & volume
 ? How many feet per second is 60 miles per hour? ==> 88
 check 60/15*22
 1. Find how the units compare.

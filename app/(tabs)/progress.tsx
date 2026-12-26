@@ -10,7 +10,7 @@ import { View } from "react-native";
 /** What is done, for everyone. Members also see what to practice next. */
 export default function ProgressScreen() {
   const { session, loading } = useSession();
-  const { data: progress, isError } = useProgress();
+  const { data: progress, isError, refetch: refetchProgress } = useProgress();
   const { data: tricks, isError: failed, refetch } = useTricks();
 
   // Without an answer about the membership, the rest still works.
@@ -27,6 +27,7 @@ export default function ProgressScreen() {
     <ProgressView
       progress={session && progress?.member ? progress : undefined}
       tricks={tricks}
+      onRetry={isError && !progress ? () => void refetchProgress() : undefined}
     />
   );
 }

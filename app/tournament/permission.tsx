@@ -79,7 +79,7 @@ export default function TournamentPermissionScreen() {
       </Text>
       <Text className="text-lg leading-7">
         To take back your permission, delete {firstName}’s account. This also
-        deletes all results, quiz scores too.
+        deletes all results, including quiz scores.
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">

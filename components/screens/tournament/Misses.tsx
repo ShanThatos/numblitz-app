@@ -13,6 +13,7 @@ import {
   missesOf,
 } from "~/lib/tournament";
 import { trickPath } from "~/lib/trickPage";
+import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -70,7 +71,12 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
       )}
       {!!help && <MathText size={16}>{help}</MathText>}
       {steps && <WorkedSteps steps={steps} problem={problem.question} />}
-      <View className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line pt-1">
+      <View
+        className={cn(
+          "flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line",
+          trick ? "min-h-11 pt-1" : "pb-1 pt-2.5",
+        )}
+      >
         {mark === "skipped" ? (
           <Text className="text-[15px] text-soft">Skipped</Text>
         ) : (

@@ -186,7 +186,7 @@ say That is why you can work with the small differences, and never add the big n
 learn Other kinds of averages
 say The mean keeps the **sum** the same. The geometric mean keeps the **product** the same: 10 is the geometric mean of 4 and 25.
 show 4 × 25 = 10 × 10
-say The harmonic mean is for speeds, when you go the same way at two different speeds.
+say The harmonic mean is for speeds. It is your average speed when you go somewhere at one speed and come back at another.
 ## Mean
 = $\text{mean} = \text{guess} + \text{average of the differences}$
 ? What is the mean of 86, 91, 88 and 99? ==> 91
@@ -263,7 +263,7 @@ check 48/10
 check 1200/50
 - 20 + 30 = 50
 - {2 × 20 × 30/50} = 2 × 2 × 6 = 24
-why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$. It is the average speed when you go one way at one speed and come back at another.
+why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$.
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
 ## The idea

@@ -41,7 +41,7 @@ export function Loading({
       className="flex-1 items-center justify-center gap-4 p-10"
     >
       <Text className="text-center text-lg">
-        This didn’t load. Check your internet connection and try again.
+        This didn’t load. Check your internet connection.
       </Text>
       <View className="w-full max-w-[240px] gap-3">
         <Button onPress={onRetry}>Try again</Button>

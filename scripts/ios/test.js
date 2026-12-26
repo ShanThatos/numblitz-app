@@ -312,8 +312,8 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
-    await scrollTo(/^Fractions and percents, 0 of/);
-    await phone.tap(/^Fractions and percents, 0 of/);
+    await scrollTo(/^Fractions and percents, 0 of/i);
+    await phone.tap(/^Fractions and percents, 0 of/i);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
@@ -324,7 +324,7 @@ const main = async () => {
     for (const [section, words] of [
       ["Tests", /^A real test every Saturday/],
       ["Compete", "Compete"],
-      ["Progress", "By topic"],
+      ["Progress", "Tricks done by topic"],
     ]) {
       await phone.tap(section);
       await phone.find(words);
@@ -359,8 +359,8 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
-    await scrollTo(/^Fractions and percents, 0 of/);
-    await phone.tap(/^Fractions and percents, 0 of/);
+    await scrollTo(/^Fractions and percents, 0 of/i);
+    await phone.tap(/^Fractions and percents, 0 of/i);
     // The drawer above closes at the same time, which moves this one.
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
@@ -669,7 +669,7 @@ const main = async () => {
     await phone.tap("Check your email");
     await sleep(800);
     await phone.tap("Yes, Maya can compete");
-    await phone.find("Hi, Maya!");
+    await phone.find("Maya’s tests");
     await sleep(500);
     phone.shot("competitions after signing up");
     await expectNothingToBuy();
@@ -825,7 +825,7 @@ const main = async () => {
   await check("tricks that explain an idea", async () => {
     for (const [drawer, trick] of [
       ["Shapes and measuring", "Right Triangles"],
-      ["Counting and averages", "Counting & Probability"],
+      ["Counting and Averages", "Counting & Probability"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `));
@@ -867,7 +867,7 @@ const main = async () => {
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("By topic");
+    await scrollTo("Tricks done by topic");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);

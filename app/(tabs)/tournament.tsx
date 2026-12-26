@@ -63,7 +63,7 @@ const aboutTest = (test: Tournament, competition: Tournament[]) => {
     subject === "math"
       ? "multiple-choice questions"
       : "questions like 25\u00A0×\u00A032";
-  return `Grades ${gradesOf(levels)}. ${questions.toString()} ${kind} in ${minutes.toString()} minutes. Start by ${hour(closes)}.`;
+  return `Grades ${gradesOf(levels)}, start by ${hour(closes)}\n${questions.toString()} ${kind} in ${minutes.toString()}\u00A0minutes`;
 };
 
 /** What a parent wants to know before signing up. */
@@ -272,7 +272,9 @@ export default function TournamentScreen() {
         </Text>
         <Text className="leading-[23px] text-ink">
           {isOver
-            ? "This competition is over."
+            ? now >= Date.parse(shown.results_at)
+              ? "This competition is over. Results are out."
+              : "This competition is over."
             : `${timesOf(shown)}, at home.${isFree ? " Free." : ""}`}
         </Text>
       </View>
@@ -328,18 +330,22 @@ export default function TournamentScreen() {
         </Text>
       )}
       {nextDays.length > 0 && (
-        <Text className="text-center text-[15px] leading-[21px] text-ink font-semibold">
+        <Text
+          className={cn(
+            "text-[15px] leading-[21px] text-ink font-semibold",
+            canSignUp && "text-center",
+          )}
+        >
           {`Next: ${nextDays.join(", ")}`}
         </Text>
       )}
     </View>
   );
 
-  const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
   // Before the day, the coral card says all there is to say.
   const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
-      <Heading>{hello}</Heading>
+      <Heading>{`${student.name.split(" ")[0]}’s tests`}</Heading>
       {own.map((tournament) => (
         <Test
           key={tournament.id}
@@ -369,26 +375,28 @@ export default function TournamentScreen() {
           {card}
         </View>
         <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
-          <View className="gap-4">
-            <Heading>How it works</Heading>
-            <Step
-              number={1}
-              title={
-                tests.length > 1 ? "Take one test or both" : "Take the test"
-              }
-              text="On a phone, tablet or computer, with no calculator. You get your score right away."
-            />
-            <Step
-              number={2}
-              title="See your rank"
-              text={`Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
-            />
-            <Step
-              number={3}
-              title="Go over your misses"
-              text="See the right answers and the tricks for them."
-            />
-          </View>
+          {now < Date.parse(shown.results_at) && (
+            <View className="gap-4">
+              <Heading>How it works</Heading>
+              <Step
+                number={1}
+                title={
+                  tests.length > 1 ? "Take one test or both" : "Take the test"
+                }
+                text="On a phone, tablet or computer, with no calculator. You get your score right away."
+              />
+              <Step
+                number={2}
+                title="See your rank"
+                text={`Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
+              />
+              <Step
+                number={3}
+                title="Go over your misses"
+                text="See the right answers and the tricks for them."
+              />
+            </View>
+          )}
           {(needsMembership || canSignUp) && (
             <ForParents>
               {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}

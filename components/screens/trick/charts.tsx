@@ -297,15 +297,14 @@ const Divisibility = () => (
 const Counting = () => (
   <View className="gap-4">
     <Text className="text-[17px] leading-[25px]">
-      We count with ten digits, 0 to 9. That is base 10. Base 8 only has 0 to 7,
-      so after 7 comes 10.
+      Here are the same numbers in three bases.
     </Text>
     <Rows>
       {[
-        ["Base 10", "Base 8", "Base 2"],
-        ...[0, 1, 2, 3, 4, 7, 8, 9, 10].map((n) => [
+        ["Base 10", "Base 6", "Base 2"],
+        ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => [
           n.toString(),
-          n.toString(8),
+          n.toString(6),
           n.toString(2),
         ]),
       ].map((cells, i) => (

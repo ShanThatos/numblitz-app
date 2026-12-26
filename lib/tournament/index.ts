@@ -23,7 +23,9 @@ export const gradesOf = (levels: Tournament["level"][]) => {
 
 const TEXAS = "America/Chicago";
 
-const clock = (time: DateTime) => time.toFormat(time.minute ? "h:mm a" : "h a");
+/** On one line: "4:50 PM" with a space that doesn’t break. */
+const clock = (time: DateTime) =>
+  time.toFormat(time.minute ? "h:mm\u00A0a" : "h\u00A0a");
 
 const isTexasTime = (iso: string) =>
   DateTime.fromISO(iso).offset ===
