@@ -83,7 +83,7 @@ check total(range(8,32,6))
 - 8 + 32 = 40
 3. Multiply by the number of terms, and take half.
 - {40 × 5/2} = 100
-+ An odd sum: halve the terms : 5 + 15 + 25 + … + 55 ==> 180
++ An even number of terms: halve it : 5 + 15 + 25 + … + 55 ==> 180
 check total(range(5,55,10))
 - 15 − 5 = 10 ; {55 − 5/10} + 1 = 6
 - 5 + 55 = 60
@@ -252,7 +252,7 @@ check 18/(1+1/3)
 when The signs go +, −, +, − and the numbers go up evenly
 ? $1 - 2 + 3 - 4 + \dots + 25$ ==> 13
 check total(range(1,25).map(n=>n%2?n:-n))
-1. Pair the numbers from the left. Each pair gives the same.
+1. Pair the numbers from the left. Each pair gives the same answer.
 - 1 − 2 = −1 ; 3 − 4 = −1
 2. Count the numbers, then the pairs. With an odd count, the last number is left alone.
 - 25 numbers: 12 pairs, and 25 is left

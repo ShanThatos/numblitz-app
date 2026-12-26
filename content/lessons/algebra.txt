@@ -8,19 +8,19 @@ learn Why × goes before +
 say × is a short way to write a long +. Write it out, and it is clear what belongs together.
 show 2 + 3 × 4 ; = 2 + 4 + 4 + 4 ; = 14
 say A power is a short way to write a long ×. So powers go even before ×.
-learn Brackets change the order
-say When you want the + first, put it in brackets.
+learn Parentheses change the order
+say When you want the + first, put it in parentheses.
 show (2 + 3) × 4 = 5 × 4 = 20
 learn Partners go from left to right
 say + and − are partners, and so are × and ÷. No partner is stronger, so take them in the order you read them.
 show 10 − 4 + 3 = 6 + 3 = 9
 ## The order
-| 1st : brackets
+| 1st : parentheses
 | 2nd : powers
 | 3rd : × ÷
 | 4th : + −
 ? 6 + 81 ÷ 9 × 3 ==> 33
-1. Do the brackets first, then the powers.
+1. Do the parentheses first, then the powers.
 - None here
 2. Do × and ÷ together, from left to right.
 - 81 ÷ 9 = 9 ; 9 × 3 = 27
@@ -35,15 +35,15 @@ show 10 − 4 + 3 = 6 + 3 = 9
 - 56 ÷ 7 = 8 ; 4 × 9 = 36
 - 8 + 36 = 44
 tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
-## Brackets & powers
+## Parentheses & powers
 ? 5 + (12 − 9)^2 × 4 ==> 41
-1. Do the brackets first, then the powers.
+1. Do the parentheses first, then the powers.
 - 12 − 9 = 3 ; 3^2 = 9
 2. Do × and ÷ together, from left to right.
 - 9 × 4 = 36
 3. Do + and − together, from left to right.
 - 5 + 36 = 41
-+ Brackets change the answer : (7 + 4) × 6 − 20 ==> 46
++ Parentheses change the answer : (7 + 4) × 6 − 20 ==> 46
 - 7 + 4 = 11
 - 11 × 6 = 66
 - 66 − 20 = 46
@@ -79,7 +79,7 @@ learn An equation is a balance
 say The = sign says that both sides are the same number. Here, three of some number and 7 more make 31.
 say You can do anything to one side, as long as you do the same to the other side.
 learn Undo what was done
-say $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, as you take off your shoes before your socks.
+say $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, just as you take off your shoes before your socks.
 show 31 − 7 = 24 ; 24 ÷ 3 = 8
 learn Every kind uses the same idea
 say A **proportion** is two fractions that are the same number. A **function** is a rule: put a number in, and get one out.
@@ -104,10 +104,10 @@ check (10-3)*4
 - Only one $x$
 - 10 − 3 = 7
 - 7 × 4 = 28
-+ Brackets: undo the × first : $6(x - 4) = 42$. What is $x$? ==> 11
++ Parentheses: undo the × first : $6(x - 4) = 42$. What is $x$? ==> 11
 check 42/6+4
 - Only one $x$
-- 42 ÷ 6 = 7, because the × is outside the brackets
+- 42 ÷ 6 = 7, because the × is outside the parentheses
 - 7 + 4 = 11
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
 ## Proportions
@@ -170,7 +170,7 @@ check range(-50,50).filter(x=>7<=3*x-5&&3*x-5<=25).length
 - 12 ÷ 3 = 4 ; 30 ÷ 3 = 10
 - $4 \le x \le 10$, so from 4 to 10
 - 10 − 4 + 1 = 7
-+ No end is allowed : How many integers $x$ make $5 < 4x - 3 < 29$ true? ==> 5
++ Neither end is allowed : How many integers $x$ make $5 < 4x - 3 < 29$ true? ==> 5
 check range(-50,50).filter(x=>5<4*x-3&&4*x-3<29).length
 - 5 + 3 = 8 ; 29 + 3 = 32
 - 8 ÷ 4 = 2 ; 32 ÷ 4 = 8
@@ -207,8 +207,8 @@ tip To spot a perfect square, take half of the middle number and square it. In $
 = $x - y = 4$
 learn One equation is not enough
 say Many pairs make $x + y = 10$: 9 and 1, 8 and 2, 7 and 3. The second equation picks one of them, because only 7 and 3 are 4 apart.
-learn Why you may add equations
-say The two sides of an equation are the same number. So when you add an equation, you add the same to both sides.
+learn Why you can add equations
+say The two sides of an equation are the same number. So when you add an equation, you add the same amount to both sides.
 show $(x + y) + (x - y) = 10 + 4$ ; $2x = 14$
 say $+y$ and $-y$ cancel, and only $x$ is left. That is the whole idea: **make one letter go away**.
 learn Then find the other letter
@@ -218,12 +218,12 @@ learn Stories are equations too
 say A jar has 20 coins, all quarters and dimes, worth 320 cents. One equation counts the coins, and the other counts the cents.
 show $q + d = 20$ ; $25q + 10d = 320$
 ## Add or subtract
-when The same letter has the same number in both equations
+when One letter has the same number in front of it in both equations, with the same or the opposite sign
 ? If $3x - 2y = 5$ and $4x + 2y = 30$, what is $x$? ==> 5
 check 35/7
-1. The numbers with $y$ have opposite signs, so add. With the same sign, subtract.
+1. If the numbers in front of $y$ have opposite signs, add. If the signs are the same, subtract.
 - 5 + 30 = 35 ; $3x + 4x = 7x$, and $y$ is gone
-2. Divide by the number with $x$.
+2. Divide by the number in front of $x$.
 - 35 ÷ 7 = 5
 + The same sign, so subtract : If $6x + 5y = 39$ and $2x + 5y = 23$, what is $x$? ==> 4
 check 16/4
@@ -237,7 +237,7 @@ check (25-7)/2
 when They ask for $x + y$, so you never need $x$ or $y$ alone
 ? If $2x + 5y = 31$ and $4x + y = 17$, what is $x + y$? ==> 8
 check 48/6
-1. Add the equations. If that doesn't give $x$ and $y$ the same number, subtract them.
+1. Add the equations. If $x$ and $y$ don’t get the same number in front, subtract them.
 - 31 + 17 = 48 ; $6x + 6y = 48$
 2. Divide by that number.
 - 48 ÷ 6 = 8
@@ -249,7 +249,7 @@ check 24/3
 check 55/5
 - 32 + 23 = 55, for 5 pens and 5 books
 - 55 ÷ 5 = 11
-## Two kinds
+## Coins & tickets
 when You know how many there are in all, and what they are worth
 ? A jar has 20 coins, all quarters and dimes. They are worth 320 cents. How many quarters are there? ==> 8
 check (320-200)/15
@@ -305,7 +305,7 @@ check 48/12
 - 48 is the sum times the difference
 - 48 ÷ 12 = 4
 # slope_midpoint_distance
-> A point $(x, y)$ is $x$ steps across and $y$ steps up. These use the two numbers of each point.
+> A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
 ## The idea
 = $\text{slope} = \frac{\text{up}}{\text{across}}$
 picture slope : Up 4 and across 2, so the slope is 2
@@ -325,7 +325,7 @@ show {2 + 8/2} = 5
 = $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
 ? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
 check (11-2)/(4-1)
-1. Subtract the $y$ numbers, the second ones.
+1. Subtract the $y$ numbers, the second number of each point.
 - 11 − 2 = 9
 2. Subtract the $x$ numbers in the same order.
 - 4 − 1 = 3
@@ -350,7 +350,7 @@ check (-8-7)/(2+3)
 check -3/4
 1. Find $a$, $b$ and $c$, with their signs.
 - $a = 3$, $b = 4$, $c = 24$
-2. Put them in the formula they ask for.
+2. Put them in the formula you need.
 - $-\frac{a}{b} = -\frac{3}{4}$
 + A minus in the line : What is the slope of the line $6x - 3y = 5$? ==> 2
 check -6/-3
@@ -402,7 +402,7 @@ tip The direction doesn’t matter for distance, so drop any minus sign.
 table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
 
 # quadratic_roots
-> The roots are the numbers for $x$ that make it true. You can often answer without finding them.
+> The roots are the values of $x$ that make the equation true. You can often answer without finding them.
 ## The idea
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
@@ -411,11 +411,10 @@ say A quadratic has an $x^2$ in it. A **root** is a number that you can put in p
 show 2^2 − 6 × 2 + 8 = 0
 say 4 works too. A quadratic never has more than two roots.
 learn Factoring shows them
-say When two brackets multiply to 0, one of them must be 0.
+say When two factors multiply to 0, one of them must be 0.
 show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
-learn The numbers know the roots
+learn The sum and product of the roots
 say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots. The 8 is 2 × 4, their **product**.
-say So you can often answer a question about the roots without finding them.
 learn The middle of the graph
 say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
 show {2 + 4/2} = 3
@@ -427,7 +426,7 @@ show {2 + 4/2} = 3
 check 10/2
 1. Find $a$, $b$ and $c$, with their signs.
 - $a = 2$, $b = -10$, $c = 7$
-2. Put them in the formula they ask for.
+2. Put them in the formula you need.
 - $-\frac{b}{a} = \frac{10}{2} = 5$
 + The product : What is the product of the roots of $3x^2 + 8x - 6 = 0$? ==> −2
 check -6/3
@@ -495,13 +494,13 @@ check 2*9-36+5
 check 16-32+26
 - $a = 1$ and $b = 8$, so −8 ÷ 2 = −4
 - (−4)^2 = 16 ; 8 × (−4) = −32 ; 16 − 32 + 26 = 10
-+ With a bracket: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
++ A square in parentheses: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
 check -8
 - $x + 8 = 0$ when $x = -8$
 - $k$ is the number at the end, −11
 tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 # factoring_expanding
-> Multiply two brackets, or go back and find them. It is FOIL with a letter in it.
+> Multiply two factors with FOIL, or go back and find them.
 ## The idea
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
@@ -509,7 +508,7 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 learn What is a polynomial?
 say $x$ stands for a number you don’t know. A **polynomial** adds up powers of $x$, each with a number in front.
 say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15.
-learn Expanding: from brackets to terms
+learn Expanding: from factors to terms
 say Think of a rectangle with sides $x + 3$ and $x + 5$. Cut it into four pieces. The area of each piece is its two sides multiplied.
 box $x$ , 3 by $x$ , 5 > $x^2$ , $5x$ ; $3x$ , 15
 show $x^2 + 5x + 3x + 15$ ; $= x^2 + 8x + 15$
@@ -517,12 +516,12 @@ say $5x$ and $3x$ are the same kind of term, so they go together: 5 of something
 learn You already know this
 say Put 10 in place of $x$, and it is 13 × 15. The pieces are 100, 50, 30 and 15.
 show 13 × 15 = 100 + 80 + 15 = 195
-learn Factoring: from terms to brackets
+learn Factoring: from terms to factors
 say Now you know the area, and look for the sides. In the box, the last number is 3 × 5, and the middle number is 3 + 5.
 say So look for two numbers that **multiply to the last number** and **add to the middle one**.
 show 3 × 5 = 15 ; 3 + 5 = 8
 learn What is it good for?
-say Two numbers can only multiply to 0 if one of them is 0. So brackets show you which $x$ makes it all 0.
+say Two numbers can only multiply to 0 if one of them is 0. So the factors show you which $x$ makes it all 0.
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
 say Those are its **roots**. The trick Roots of a Quadratic is about them.
 ## Expand
@@ -554,7 +553,7 @@ check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
 - 1 × (−14), 2 × (−7), and the same with the signs swapped
 2. Pick the pair that adds to the middle number.
 - 2 − 7 = −5
-3. Put each one in a bracket with $x$.
+3. Put each one in parentheses with $x$.
 - $(x + 2)(x - 7)$
 table Which signs? : last +, middle + > both + ; last +, middle − > both − ; last − > one + and one −
 + Which is a factor? Find both, then look for one of them : Which is a factor of $x^2 - 9x + 20$? ==> $x - 5$
@@ -575,7 +574,7 @@ check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 tip Expand your answer to check it. You should get back what you started with.
 ## Perfect squares
 = $(x + n)^2 = x^2 + 2nx + n^2$
-learn Both brackets are the same
+learn Both factors are the same
 say Then the box is a square, and two of its pieces are equal.
 box $x$ , 7 by $x$ , 7 > $x^2$ , $7x$ ; $7x$ , 49
 show $(x + 7)^2 = x^2 + 14x + 49$
@@ -599,7 +598,7 @@ check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 learn It works like whole numbers
 say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
 show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
-say Put 3 in place of $x$. The first bracket is 0, so everything goes away except the remainder, 17. You never have to divide.
+say Put 3 in place of $x$. The first factor is 0, so everything goes away except the remainder, 17. You never have to divide.
 ? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
 check 9+18-10
 1. Find the number that makes the divisor 0.
