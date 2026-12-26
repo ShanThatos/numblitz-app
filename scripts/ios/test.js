@@ -381,6 +381,8 @@ const main = async () => {
     await openSearch();
     state.searches = [];
     await tapKeyboard("32");
+    // The next key replaces the text with what the app knows, so look first.
+    await boxShows("32");
     await phone.tap("Times");
     await tapKeyboard("25");
     await boxShows("32 × 25");
@@ -820,6 +822,29 @@ const main = async () => {
       await phone.find("Hide the steps");
       await sleep(800);
       phone.shot("misses with steps");
+    }
+  });
+
+  await check("tricks that explain an idea", async () => {
+    for (const [drawer, trick] of [
+      ["Shapes and measuring", "Right Triangles"],
+      ["Counting and averages", "Counting & Probability"],
+    ]) {
+      await scrollTo(new RegExp(`^${drawer}, `));
+      await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await sleep(1500);
+      await scrollTo(trick);
+      await phone.tapWhenStill(trick);
+      await phone.find("Quiz, 5:00");
+      await phone.find("The idea");
+      await sleep(1000);
+      phone.shot(trick);
+      await phone.scroll();
+      phone.shot(`${trick} scrolled`);
+      await phone.scroll(-0.6);
+      await phone.scroll(-0.6);
+      await phone.tap("Back");
+      await phone.waitGone("Quiz, 5:00");
     }
   });
 
