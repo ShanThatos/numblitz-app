@@ -148,6 +148,14 @@ create table public.printed_tests (
 );
 alter table public.printed_tests enable row level security;
 
+create table public.printed_files (
+  test_id uuid not null,
+  file text not null,
+  pdf text not null,
+  created_at timestamp with time zone default now() not null
+);
+alter table public.printed_files enable row level security;
+
 create table public.profiles (
   id uuid not null,
   full_name text,
@@ -283,6 +291,7 @@ alter table private.membership_switch add constraint membership_switch_pkey PRIM
 alter table public.memberships add constraint memberships_pkey PRIMARY KEY (id);
 alter table public.owner_mail add constraint owner_mail_pkey PRIMARY KEY (id);
 alter table public.printed_tests add constraint printed_tests_pkey PRIMARY KEY (id);
+alter table public.printed_files add constraint printed_files_pkey PRIMARY KEY (test_id, file);
 alter table public.profiles add constraint profiles_pkey PRIMARY KEY (id);
 alter table public.scores add constraint scores_pkey PRIMARY KEY (id, user_id, model_id);
 alter table public.stripe_setup add constraint stripe_setup_pkey PRIMARY KEY (only_row);
@@ -325,6 +334,8 @@ alter table private.membership_switch add constraint membership_switch_only_row_
 alter table public.owner_mail add constraint owner_mail_body_check CHECK (((char_length(body) >= 1) AND (char_length(body) <= 10000)));
 alter table public.owner_mail add constraint owner_mail_subject_check CHECK (((char_length(subject) >= 1) AND (char_length(subject) <= 150)));
 alter table public.printed_tests add constraint printed_tests_subject_check CHECK ((subject = ANY (ARRAY['number_sense'::text, 'math'::text])));
+alter table public.printed_files add constraint printed_files_file_check CHECK ((file = ANY (ARRAY['test'::text, 'key'::text, 'all'::text])));
+alter table public.printed_files add constraint printed_files_pdf_check CHECK ((length(pdf) <= 400000));
 alter table public.printed_tests add constraint printed_tests_level_check CHECK ((level = ANY (ARRAY['elementary'::text, 'middle'::text])));
 alter table public.profiles add constraint profiles_grade_check CHECK (((grade >= 1) AND (grade <= 12)));
 alter table public.stripe_setup add constraint stripe_setup_only_row_check CHECK (only_row);
@@ -347,6 +358,7 @@ alter table public.competition_mail add constraint competition_mail_student_id_f
 alter table public.mathgen_models add constraint mathgen_models_category_name_fkey FOREIGN KEY (category_name) REFERENCES mathgen_categories(name);
 alter table public.memberships add constraint memberships_access_code_fkey FOREIGN KEY (access_code) REFERENCES access_codes(code);
 alter table public.memberships add constraint memberships_account_id_fkey FOREIGN KEY (account_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+alter table public.printed_files add constraint printed_files_test_id_fkey FOREIGN KEY (test_id) REFERENCES printed_tests(id) ON DELETE CASCADE;
 alter table public.printed_tests add constraint printed_tests_account_id_fkey FOREIGN KEY (account_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public.profiles add constraint profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public.scores add constraint scores_model_id_fkey FOREIGN KEY (model_id) REFERENCES mathgen_models(id) ON UPDATE CASCADE ON DELETE RESTRICT;
@@ -828,7 +840,28 @@ begin
 end;
 $function$
 ;
+CREATE OR REPLACE FUNCTION private.forget_printed_solutions()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if tg_op = 'UPDATE' and new.code is not distinct from old.code then
+    return null;
+  end if;
+  delete from public.printed_files as f
+  using public.printed_tests as t, public.mathgen_models as m
+  where m.id = coalesce(new.model_id, old.model_id)
+    and t.id = f.test_id
+    and f.file <> 'test'
+    and t.questions @> jsonb_build_array(jsonb_build_object('name', m.name));
+  return null;
+end;
+$function$
+;
 
+CREATE TRIGGER forget_printed_solutions AFTER INSERT OR DELETE OR UPDATE ON public.trick_steps FOR EACH ROW EXECUTE FUNCTION private.forget_printed_solutions();
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
 CREATE TRIGGER forget_sign_ins BEFORE DELETE ON auth.users FOR EACH ROW EXECUTE FUNCTION private.forget_sign_ins();
 CREATE TRIGGER keep_typed_profile BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION private.keep_typed_profile();
@@ -878,6 +911,7 @@ grant select on models_top_practice_quiz_scores_view to anon;
 grant select on models_top_practice_quiz_scores_view to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on models_top_practice_quiz_scores_view to service_role;
 grant delete, insert, references, select, trigger, truncate, update on owner_mail to service_role;
+grant delete, insert, references, select, trigger, truncate, update on printed_files to service_role;
 grant delete, insert, references, select, trigger, truncate, update on printed_tests to service_role;
 grant delete, insert, references, select, trigger, truncate, update on profiles to anon;
 grant delete, insert, references, select, trigger, truncate, update on profiles to authenticated;

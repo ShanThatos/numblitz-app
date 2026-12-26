@@ -55,3 +55,15 @@ export const useMakePrint = () => {
 };
 
 export const getPrint = (id: string) => ask<PrintedTest>(`/prints?id=${id}`);
+
+/** The test, the key with the solutions, and both together. */
+export type PrintFile = "test" | "key" | "all";
+
+/** The PDF as it was stored, zipped, or null if it must be drawn again. */
+export const getPrintFile = async (id: string, file: PrintFile) =>
+  (await ask<{ pdf?: string | null }>(`/prints?id=${id}&file=${file}`)).pdf ??
+  null;
+
+/** Files that are stored already stay as they are. */
+export const savePrintFiles = (id: string, files: Record<PrintFile, string>) =>
+  ask("/prints/files", { id, files });
