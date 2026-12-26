@@ -141,14 +141,6 @@ jobs:
           {"device":"iPad (A16)","part":1,"options":"--time-limit"}, {"device":"iPad (A16)","part":2}
           ]') }}
     steps:
-      # It starts while the files arrive.
-      - name: Start the simulator
-        run: |
-          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
-          udid="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
-          echo "UDID=$udid" >> "$GITHUB_ENV"
-          echo "$runtime"
-          xcrun simctl boot "$udid"
       - uses: actions/checkout@v7
       - uses: actions/cache/restore@v5
         with:
@@ -163,10 +155,13 @@ jobs:
           key: wda-products-${{ env.WDA_VERSION }}
           fail-on-cache-miss: true
       # Started by itself, the tool needs no Xcode beside it, which is slow.
-      - name: Put the app and the tool on it
+      - name: Start the simulator with the app and the tool
         run: |
-          xcrun simctl bootstatus "$UDID" > boot.log
-          tail -1 boot.log
+          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
+          UDID="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          echo "$runtime"
+          xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
           runner="$(ls -d wda/products/*-iphonesimulator/WebDriverAgentRunner-Runner.app)"
           xcrun simctl install "$UDID" "$runner"
