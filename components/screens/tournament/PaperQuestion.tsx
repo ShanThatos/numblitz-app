@@ -6,6 +6,7 @@ import { LETTERS } from "~/components/screens/quiz/Choices";
 import { Text } from "~/components/ui/Text";
 import { mathWidth } from "~/lib/math";
 import { InputState } from "~/lib/quiz/input";
+import { askedWithChoices } from "~/lib/tournament";
 import { isChoice, PaperEvent } from "~/lib/tournament/paper";
 import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
@@ -142,7 +143,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
       color={INK}
       lineHeight={1.3}
     >
-      {problem.question}
+      {hasChoices ? askedWithChoices(problem.question) : problem.question}
     </ProblemText>
   );
   const content = (

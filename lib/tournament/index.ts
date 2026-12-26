@@ -73,6 +73,33 @@ export const testsFor = (competition: Tournament[]) =>
     return tests.find((x) => x.entry) ?? tests.find((x) => x.suits) ?? [];
   });
 
+/** The tests that the student took before a competition, the latest competition apart. */
+export const takenBefore = (
+  tests: Tournament[],
+  { opens_at: opens }: Pick<Tournament, "opens_at">,
+) => {
+  const taken = tests
+    .filter(
+      (x) => Date.parse(x.opens_at) < Date.parse(opens) && x.entry?.finished,
+    )
+    .sort((a, b) => Date.parse(b.closes_at) - Date.parse(a.closes_at));
+  const isLatest = (x: Tournament) => x.opens_at === taken[0].opens_at;
+  return {
+    latest: taken.filter(isLatest),
+    earlier: taken.filter((x) => !isLatest(x)),
+  };
+};
+
+/**
+ * A number alone doesn't say what to do with it when only the choices name the form, as in "10"
+ * with "1010 (base 2)". So it becomes "10 = ?".
+ */
+export const askedWithChoices = (question: string) =>
+  /^\$[^$]+\$$/.test(question) &&
+  !/[-+=!]|\\(times|div|dots|text)/.test(question)
+    ? `${question.slice(0, -1)} = ?$`
+    : question;
+
 /** "Saturday, February 27", in Texas. */
 export const competitionDay = (opens: string) =>
   DateTime.fromISO(opens, { zone: TEXAS }).toFormat("cccc, LLLL d");
