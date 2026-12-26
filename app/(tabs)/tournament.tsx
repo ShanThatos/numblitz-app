@@ -12,7 +12,6 @@ import useWideScreen from "~/hooks/use-wide-screen";
 import {
   competitionDay,
   datesOf,
-  day,
   dayAndHour,
   daysOf,
   gradesOf,
@@ -60,8 +59,10 @@ const aboutTest = (test: Tournament, competition: Tournament[]) => {
     .filter((x) => x.subject === subject)
     .map((x) => x.level);
   const kind =
-    subject === "math" ? "with five choices" : "such as 25\u00A0×\u00A032";
-  return `Grades ${gradesOf(levels)}. ${questions.toString()} questions ${kind}, in ${minutes.toString()} minutes. Start by ${hour(closes)}.`;
+    subject === "math"
+      ? "multiple-choice questions"
+      : "questions like 25\u00A0×\u00A032";
+  return `Grades ${gradesOf(levels)}. ${questions.toString()} ${kind} in ${minutes.toString()} minutes. Start by ${hour(closes)}.`;
 };
 
 /** What a parent wants to know before signing up. */
@@ -69,14 +70,14 @@ const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
   <View className="gap-2">
     <Text className="leading-6">
       {isSeveral && "Sign up once for all dates. "}
-      We email you a code, and entering it gives your permission.
+      We’ll email you a code. Enter it to give your permission.
     </Text>
     <Text className="leading-6">
       Others see only a first name and initial, such as “Maya P.”, with the
       grade and score.
     </Text>
     <Link href="/support" className="self-start py-2">
-      <Text className="underline font-semibold">Ask us a question</Text>
+      <Text className="underline font-semibold">Contact us</Text>
     </Link>
   </View>
 );
@@ -170,7 +171,7 @@ const Test = ({
         router.push(`/tournament/test?contest=${id}`);
       }}
     >
-      {isStarted ? "Go on" : "Start"}
+      {isStarted ? "Continue" : "Start"}
     </Button>
   ) : (
     // The day it opens is too long to stand beside the title, so it is the note.
@@ -274,25 +275,27 @@ export default function TournamentScreen() {
         </Text>
         <Text className="leading-[23px] text-ink">
           {isOver
-            ? "This one has closed."
+            ? "This competition is over."
             : `${timesOf(shown)}, at home.${isFree ? " Free." : ""}`}
         </Text>
       </View>
-      <View className="rounded-[14px] bg-[#fff] px-3.5 py-1">
-        {tests.map((test, i) => (
-          <View
-            key={test.id}
-            className={cn("py-2.5", i > 0 && "border-t border-[#FBDDD6]")}
-          >
-            <Text className="text-[17px] text-ink font-semibold">
-              {SUBJECTS[test.subject]}
-            </Text>
-            <Text className="text-[15px] leading-[21px] text-[#5E4B47]">
-              {aboutTest(test, current)}
-            </Text>
-          </View>
-        ))}
-      </View>
+      {!isOver && (
+        <View className="rounded-[14px] bg-[#fff] px-3.5 py-1">
+          {tests.map((test, i) => (
+            <View
+              key={test.id}
+              className={cn("py-2.5", i > 0 && "border-t border-[#FBDDD6]")}
+            >
+              <Text className="text-[17px] text-ink font-semibold">
+                {SUBJECTS[test.subject]}
+              </Text>
+              <Text className="text-[15px] leading-[21px] text-[#5E4B47]">
+                {aboutTest(test, current)}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
       {canSignUp && (
         <View>
           <Button
@@ -312,7 +315,10 @@ export default function TournamentScreen() {
               }}
             >
               <Text className="text-ink font-semibold">
-                Already signed up? Sign in
+                Already signed up?{" "}
+                <Text className="text-ink underline font-semibold">
+                  Sign in
+                </Text>
               </Text>
             </Pressable>
           )}
@@ -369,30 +375,24 @@ export default function TournamentScreen() {
               title={
                 tests.length > 1 ? "Take one test or both" : "Take the test"
               }
-              text="On a phone, tablet or computer, without a calculator. Your score comes right away."
+              text="On a phone, tablet or computer, with no calculator. You get your score right away."
             />
             <Step
               number={2}
               title="See your rank"
-              text={`By grade, once it ends ${dayAndHour(shown.results_at)}`}
+              text={`Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
             />
             <Step
               number={3}
-              title="Learn from it"
-              text="Then go over your misses, with the answers and the tricks"
+              title="Go over your misses"
+              text="See the right answers and the tricks for them."
             />
           </View>
-          {data.free_until ? (
-            <Text className="text-soft">
-              Your free membership lasts until {day(data.free_until)}.
-            </Text>
-          ) : (
-            (needsMembership || canSignUp) && (
-              <ForParents>
-                {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
-                {needsMembership && <Membership />}
-              </ForParents>
-            )
+          {(needsMembership || canSignUp) && (
+            <ForParents>
+              {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
+              {needsMembership && <Membership />}
+            </ForParents>
           )}
           {before.length > 0 && (
             <View className="gap-3">

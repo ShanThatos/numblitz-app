@@ -305,7 +305,7 @@ export default function QuizView({
         </Text>
         <View className="w-24 items-end pr-2.5">
           {endsAt === undefined ? (
-            <Text className="text-[15px] text-ink font-medium">No clock</Text>
+            <Text className="text-[15px] text-ink font-medium">Practice</Text>
           ) : (
             <TimeLeft
               endsAt={endsAt}

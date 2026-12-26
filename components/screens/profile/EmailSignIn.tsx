@@ -77,7 +77,10 @@ export function EmailSignIn({
     );
   }
   return (
-    <PlainPage title="Sign in" parent={to}>
+    <PlainPage title="Continue with email" parent={to}>
+      <Text className="text-lg leading-7">
+        We’ll send you a code to sign in. New here? It also makes your account.
+      </Text>
       <TextField
         label="Email"
         defaultValue={email}

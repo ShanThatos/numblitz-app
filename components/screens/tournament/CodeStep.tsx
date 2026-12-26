@@ -90,7 +90,7 @@ export const CodeStep = ({
       {isSlow && (
         <Text accessibilityLiveRegion="polite">
           This can take a few minutes when many people sign in from the same
-          place. Keep this page open, and it goes on by itself.
+          place. Keep this page open. It will finish on its own.
         </Text>
       )}
       <View className="gap-3">
@@ -112,7 +112,7 @@ export const CodeStep = ({
           Send a new code
         </Button>
         <Button look="outline" onPress={onChangeEmail}>
-          Change the email
+          Use a different email
         </Button>
       </View>
     </>

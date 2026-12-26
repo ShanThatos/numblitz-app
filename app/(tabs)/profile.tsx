@@ -17,10 +17,10 @@ const SignIn = () => (
         aria-level={2}
         className="text-center text-xl leading-7 font-bold"
       >
-        Sign up your student
+        Sign up your student, or sign in
       </Text>
       <Text className="text-center leading-[22px]">
-        For parents and teachers. An account keeps the scores on every device.
+        For parents and teachers. See your student’s scores on any device.
       </Text>
     </View>
     <SignInChoices />

@@ -5,6 +5,7 @@ import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { LinkRows } from "~/components/ui/LinkRows";
 import { Text } from "~/components/ui/Text";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { supabase } from "~/lib/clients";
 import { levelFor } from "~/lib/level";
 import { membershipNote } from "~/lib/membership";
@@ -17,7 +18,7 @@ import { Platform, Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
 
 const MODES: [ColorMode, string][] = [
-  ["system", "Like my device"],
+  ["system", "Match device"],
   ["light", "Light"],
   ["dark", "Dark"],
 ];
@@ -66,6 +67,7 @@ const Colors = () => {
 /** Only for those who have a membership or could get one. */
 const MembershipRow = () => {
   const router = useRouter();
+  const wide = useWideScreen();
   const { data } = useMembership();
   const note = data && membershipNote(data);
   if (!data || !note) return null;
@@ -74,8 +76,8 @@ const MembershipRow = () => {
       <Text role="heading" aria-level={2} className="text-xl font-bold">
         Membership
       </Text>
-      <View className="flex-row items-center gap-3">
-        <Text className="flex-1 text-[17px]">{note}</Text>
+      <View className={wide ? "flex-row items-center gap-3" : "gap-2.5"}>
+        <Text className={cn("text-[17px]", wide && "flex-1")}>{note}</Text>
         {Platform.OS === "web" && (
           <Button
             small
@@ -84,7 +86,7 @@ const MembershipRow = () => {
               router.push("/membership");
             }}
           >
-            {data.payment ? "Manage or cancel" : "See more"}
+            {data.payment ? "Manage or cancel" : "See membership"}
           </Button>
         )}
       </View>
@@ -150,12 +152,14 @@ const HELP: ComponentProps<typeof LinkRows>["rows"] = [
 /** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
   const { session } = useSession();
+  // Signed out, the policy stands beside the sign-in buttons.
+  const rows = session ? HELP : HELP.slice(0, 1);
   return (
     <>
       {session && <StudentCard />}
       {session && <MembershipRow />}
       <Colors />
-      <LinkRows rows={HELP} />
+      <LinkRows rows={rows} />
       {session && (
         <View className="gap-3">
           <Button

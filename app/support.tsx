@@ -6,9 +6,9 @@ import { Text } from "~/components/ui/Text";
 /** The App Store leads here. */
 export default function SupportScreen() {
   return (
-    <PlainPage title="NumBlitz support" parent="/profile">
+    <PlainPage title="Help" parent="/profile">
       <Text className="text-lg leading-7">
-        Do you need help, or have a question about NumBlitz? Please contact us:
+        Questions or problems? Contact us:
       </Text>
       <ContactDetails />
       <PrivacyLink />

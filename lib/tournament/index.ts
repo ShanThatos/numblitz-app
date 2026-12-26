@@ -34,11 +34,11 @@ export const hour = (iso: string) =>
   clock(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
 
 /**
- * "January 2, 9 AM", or "January 2, 7:30 AM your time" outside Texas. With the date, because
+ * "January 2 at 9 AM", or "January 2 at 7:30 AM your time" outside Texas. With the date, because
  * "Saturday" alone could mean this week's.
  */
 export const dayAndHour = (iso: string) =>
-  `${DateTime.fromISO(iso).toFormat("LLLL d")}, ${hour(iso)}`;
+  `${DateTime.fromISO(iso).toFormat("LLLL d")} at ${hour(iso)}`;
 
 /**
  * "Saturday, February 20, 9 AM to 5 PM Texas time". Outside Texas, "(10 AM to 6 PM your time)"
@@ -161,10 +161,10 @@ export const withPlaces = <T extends { score: number; missed: number }>(
 
 /** How a test is scored, in one sentence. */
 export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
-  const start = `${right.toString()} points for each right, ${(-wrong).toString()} off for each`;
+  const start = `+${right.toString()} for each right answer, −${(-wrong).toString()} for each`;
   return skipped === wrong
     ? `${start} miss.`
-    : `${start} wrong, ${skipped ? (-skipped).toString() : "nothing"} off for each skipped.`;
+    : `${start} wrong one, ${skipped ? `−${(-skipped).toString()}` : "0"} for skipped.`;
 };
 
 /** The lowest and highest right answer. The server does the same (estimate.ts). */

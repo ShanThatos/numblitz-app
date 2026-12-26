@@ -47,11 +47,11 @@ interface QuizResultsProps {
 const scoreNote = (score: number, right: number, total: number) => {
   if (score >= DONE_SCORE) {
     return score === 100
-      ? "All of them right."
-      : `Past the ${DONE_SCORE.toString()}% mark.`;
+      ? "You got them all right!"
+      : "You finished this trick!";
   }
   const missing = Math.ceil((total * DONE_SCORE) / 100) - right;
-  return `${missing.toString()} more right gets you to the ${DONE_SCORE.toString()}% mark.`;
+  return `Get ${missing.toString()} more right to finish this trick.`;
 };
 
 const Notice = ({
@@ -191,7 +191,7 @@ export default function QuizResults({
     saveState === "failed" ? (
       <Notice
         role="alert"
-        text={`This ${isPractice ? "practice" : "score"} was not saved. Check your connection.`}
+        text={`This ${isPractice ? "practice" : "score"} wasn’t saved. Check your internet connection.`}
         action="Try again"
         onPress={() => void save()}
       />

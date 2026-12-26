@@ -115,14 +115,14 @@ const Footer = ({
         className="flex-[1.35] px-2"
         onPress={onPractice}
       >
-        Practice, no clock
+        Practice
       </Button>
       <Button
         look={wide ? "ink" : "strong"}
         className="flex-1 px-2"
         onPress={onQuiz}
       >
-        Quiz, 5:00
+        5-minute quiz
       </Button>
     </View>
   );

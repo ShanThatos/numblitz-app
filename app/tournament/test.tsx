@@ -21,7 +21,11 @@ export default function TournamentTestScreen() {
     if (!data) {
       return (
         <View className="flex-1 bg-page">
-          <Loading failed={isError} onRetry={() => void refetch()} />
+          <Loading
+            parent="/tournament"
+            failed={isError}
+            onRetry={() => void refetch()}
+          />
         </View>
       );
     }
@@ -44,7 +48,7 @@ export default function TournamentTestScreen() {
   if (loading) return <View className="flex-1 bg-page" />;
   return (
     <TestScreen
-      title={isMath ? "General math" : "Competition"}
+      title={isMath ? "General math" : "Number sense"}
       start={start}
       parent="/tournament"
     />

@@ -15,7 +15,7 @@ export interface PageHead {
 const HOME: PageHead = {
   title: "NumBlitz | Number Sense Mental Math Tricks",
   description:
-    "Learn mental math tricks for number sense competitions, step by step with worked examples. Then practice each one with unlimited problems and timed quizzes. Free.",
+    "Free mental math tricks for number sense competitions, explained step by step. Practice each one with unlimited problems and timed quizzes.",
   path: "/",
   isListed: true,
 };
@@ -34,7 +34,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: true,
   },
   "/support": {
-    title: "Support | NumBlitz",
+    title: "Help | NumBlitz",
     description: "Get help with NumBlitz, or ask a question.",
     isListed: true,
   },

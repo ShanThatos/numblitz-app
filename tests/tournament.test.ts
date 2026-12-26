@@ -115,19 +115,19 @@ describe("in Texas and outside", () => {
       "America/Chicago",
       "Saturday, February 20, 9 AM to 5 PM Texas time",
       "4:50 PM",
-      "February 20, 5 PM",
+      "February 20 at 5 PM",
     ],
     [
       "America/New_York",
       "Saturday, February 20, 9 AM to 5 PM Texas time (10 AM to 6 PM your time)",
       "5:50 PM your time",
-      "February 20, 6 PM your time",
+      "February 20 at 6 PM your time",
     ],
     [
       "Asia/Kolkata",
       "Saturday, February 20, 9 AM to 5 PM Texas time (8:30 PM to Sunday, February 21, 4:30 AM your time)",
       "4:20 AM your time",
-      "February 21, 4:30 AM your time",
+      "February 21 at 4:30 AM your time",
     ],
   ])("writes when a competition is, in %s", (zone, day, lastStart, out) => {
     Settings.defaultZone = zone;
@@ -220,9 +220,9 @@ test("shows others a first name and an initial", () => {
 
 test("says how a test is scored", () => {
   expect(pointsText({ right: 5, wrong: -4, skipped: -4 })).toBe(
-    "5 points for each right, 4 off for each miss.",
+    "+5 for each right answer, −4 for each miss.",
   );
   expect(pointsText({ right: 5, wrong: -2, skipped: 0 })).toBe(
-    "5 points for each right, 2 off for each wrong, nothing off for each skipped.",
+    "+5 for each right answer, −2 for each wrong one, 0 for skipped.",
   );
 });

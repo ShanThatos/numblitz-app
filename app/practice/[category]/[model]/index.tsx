@@ -32,7 +32,7 @@ export default function TrickRoute() {
   if (!trick) {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed={isError} onRetry={() => void refetch()}>
+        <Loading parent="/" failed={isError} onRetry={() => void refetch()}>
           <TrickPlaceholder name={model} />
         </Loading>
       </View>

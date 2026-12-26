@@ -49,13 +49,13 @@ const rulesFor = (isAllChoices: boolean, points: Points, hasStars: boolean) =>
   [
     "Answer in any order.",
     isAllChoices
-      ? "You can change an answer until the test ends."
-      : "Once you press Enter or go to another question, your answer stays, as with a pen.",
-    `Each right answer adds ${points.right.toString()} points.`,
+      ? "You can change your answers until time is up."
+      : "Once you enter an answer, you can’t change it.",
+    `Right: +${points.right.toString()}.`,
     points.skipped === 0
-      ? `Each wrong one takes off ${(-points.wrong).toString()}, and a skipped one nothing.`
-      : `Each wrong one takes off ${(-points.wrong).toString()}, and so does each one you skip before your last answer.`,
-    ...(hasStars ? ["A star (*) marks an estimate: within 5% is right."] : []),
+      ? `Wrong: −${(-points.wrong).toString()}. Skipped: 0.`
+      : `Wrong or skipped: −${(-points.wrong).toString()}. Questions after your last answer don’t count.`,
+    ...(hasStars ? ["A star (*) means estimate: within 5% is right."] : []),
   ].join(" ");
 
 /** All question numbers, dark where there is an answer. */
@@ -140,7 +140,7 @@ const Finish = ({
               onAsk(false);
             }}
           >
-            Go on
+            Keep working
           </Button>
         )}
         <Button look="ink" className="flex-1" onPress={onFinish}>

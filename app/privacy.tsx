@@ -48,7 +48,7 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
 export default function PrivacyScreen() {
   return (
     <PlainPage
-      title="NumBlitz privacy policy"
+      title="Privacy policy"
       parent="/"
       className="max-w-[640px] gap-8"
     >
@@ -78,12 +78,12 @@ export default function PrivacyScreen() {
         </Paragraph>
         <Paragraph>
           Other accounts are for parents and teachers to make for one student,
-          but signing in does not check who does it. We save the email address,
-          not the name or picture of a Google or Apple account. Then we ask for
-          the student’s name and grade, which you can leave out. If your child
-          is under 13, please sign up for them. If your child signed in without
-          you and you don’t want that, use “Delete account” in NumBlitz or
-          contact us, and we will delete the account.
+          but we don’t check who signs in. We save the email address, not the
+          name or picture of a Google or Apple account. Then we ask for the
+          student’s name and grade, which you can leave out. If your child is
+          under 13, please sign up for them. If your child signed in without you
+          and you don’t want that, use “Delete account” in NumBlitz or contact
+          us, and we will delete the account.
         </Paragraph>
       </Section>
 
@@ -112,7 +112,7 @@ export default function PrivacyScreen() {
               "Why: to show your scores and what to practice.",
             ],
             [
-              "You finish practice without a clock, as a member",
+              "You finish a practice as a member",
               "Which trick, and when.",
               "Why: to update the list of tricks to practice.",
             ],
@@ -142,7 +142,7 @@ export default function PrivacyScreen() {
               "Why: to open it for you when you sign in.",
             ],
             [
-              "You make a test to print while signed in",
+              "You print a new test while signed in",
               "Its questions and answers, whether it is for elementary or middle school, and when you made it.",
               "Why: so that you can print it again, and to limit how many are made each month.",
             ],

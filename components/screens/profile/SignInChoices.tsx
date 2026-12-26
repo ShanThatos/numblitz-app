@@ -20,9 +20,7 @@ export const SignInChoices = ({
     <AppleSignInButton />
     <View className="self-center py-2">
       <Link href={{ pathname: "/profile/email", params: { to } }}>
-        <Text className="underline font-semibold">
-          Use an email code instead
-        </Text>
+        <Text className="underline font-semibold">Continue with email</Text>
       </Link>
     </View>
   </View>
