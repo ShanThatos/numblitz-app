@@ -92,8 +92,8 @@ export default function TestsScreen() {
                 <LinkRows
                   rows={[
                     {
-                      title: "Tests to print",
-                      note: "With an answer key and solutions",
+                      title: "Print new tests",
+                      note: "Number sense and general math, with an answer key and solutions",
                       href: "/teachers",
                     },
                   ]}

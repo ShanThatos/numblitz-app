@@ -105,6 +105,44 @@ test("types from right to left where the trick works that way", async () => {
   );
 });
 
+test("keeps a direction that was chosen for the rest of the quiz", async () => {
+  const onFinish = await open([makeProblem(), makeProblem()], {
+    typing: { "*": "right-to-left" },
+  });
+  await press("Typing from right to left");
+  await type("321");
+  await enter();
+  await type("321");
+  await enter();
+  expect(onFinish).toHaveBeenCalledWith(
+    expect.objectContaining({ answers: ["$321$", "$321$"] }),
+  );
+});
+
+test("holding backspace clears the answer, a short press takes one digit", async () => {
+  const onFinish = await open([makeProblem(), makeProblem()]);
+  const release = () =>
+    fireEvent(screen.getByRole("button", { name: "Backspace" }), "pressOut");
+  const wait = () =>
+    act(() => {
+      jest.advanceTimersByTime(600);
+    });
+  await type("321");
+  await press("Backspace");
+  await release();
+  await wait();
+  await enter();
+  await type("321");
+  await press("Backspace");
+  await wait();
+  await release();
+  await type("4");
+  await enter();
+  expect(onFinish).toHaveBeenCalledWith(
+    expect.objectContaining({ answers: ["$32$", "$4$"] }),
+  );
+});
+
 test("hands over the answers so far when time runs out", async () => {
   const onFinish = await open([makeProblem(), makeProblem()]);
   await type("5");

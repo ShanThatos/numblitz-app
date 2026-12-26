@@ -81,6 +81,25 @@ test.each([
   expect(typeAnswer("number", keys, true)).toBe(expected);
 });
 
+test("turning around after the last digits goes on in front of them", () => {
+  expect(typeAnswer("number", "09t91")).toBe("$1909$");
+});
+
+test("backspace in an empty answer takes back the sign", () => {
+  expect(typeAnswer("number", "-<5")).toBe("$5$");
+});
+
+test("a swipe takes back what its first touch typed", () => {
+  const before = { ...emptyInput("number"), boxes: ["09"], cursor: 2 };
+  const touched = typeInto(before, { type: "digit", value: "5" }, "number");
+  const swiped = typeInto(
+    touched,
+    { type: "swipe", to: "front", before },
+    "number",
+  );
+  expect(swiped).toEqual({ ...before, cursor: 0 });
+});
+
 test("a two-part answer can be typed end first", () => {
   expect(typeAnswer("number", "56[21")).toBe("$2156$");
 });

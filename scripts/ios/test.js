@@ -179,14 +179,11 @@ const keysFor = (answer) => {
   ];
 };
 
-// On a test each question says by itself from which side it is typed. A
-// fraction is typed from the left.
-const paperKeys = ({ answer, rtl }) => {
-  const keys = keysFor(answer);
-  if (rtl) return keys;
+// On a test every answer starts from the left.
+const paperKeys = ({ answer }) => {
   // Undo what `keysFor` turned around, part by part.
   const parts = [[]];
-  for (const key of keys) {
+  for (const key of keysFor(answer)) {
     if (key.length > 1) parts.push([key], []);
     else parts.at(-1).unshift(key);
   }

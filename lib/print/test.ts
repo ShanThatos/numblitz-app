@@ -1,24 +1,31 @@
 import { PrintedTest, testCode } from "~/api/prints";
-import { parseTex } from "~/lib/latex/parse";
-import { estimateRange, LEVELS } from "~/lib/tournament";
+import { estimateRange, LEVELS, SUBJECTS } from "~/lib/tournament";
 import { LessonStep } from "~/lib/trickPage";
-import { PAGE, Pdf } from "./pdf";
+import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
+import {
+  BOTTOM,
+  footer,
+  heading,
+  MARGIN,
+  NEXT_TOP,
+  SMALL,
+  testTop,
+  TEXT,
+  WIDTH,
+  withEquals,
+} from "./page";
+import { Pdf } from "./pdf";
 import { Block, draw, Item, typeset } from "./typeset";
 
 type Question = PrintedTest["questions"][number];
 
-const MARGIN = 38;
-const WIDTH = PAGE.width - 2 * MARGIN;
-const BOTTOM = PAGE.height - 34;
 const COLUMN_GAP = 22;
 /** The columns on both sides of a sheet. */
 const SHEET = 4;
 const COLUMN = (WIDTH - COLUMN_GAP) / 2;
 
-const TEXT = 11.5;
 /** For a test with so many long questions that it needs more than one sheet. */
 const SMALLER_TEXTS = [11, 10.5, 10];
-const SMALL = 8.5;
 const NUMBER = 21;
 const BLANK = 72;
 const BLANK_GAP = 8;
@@ -50,16 +57,6 @@ export const blankLabels = ({ format, units }: Question) => {
     after: isSign ? units : "",
     below: [...new Set([isSign ? "" : units, form])].filter(Boolean),
   };
-};
-
-/** "25 × 36" becomes "25 × 36 =", but a question in words or an equation stays. */
-export const withEquals = (question: string) => {
-  const formula = /^\$([^$]*)\$$/.exec(question.trim())?.[1];
-  if (formula === undefined) return question;
-  const hasRelation = parseTex(formula)?.some(
-    (node) => node.type === "symbol" && node.kind === "rel",
-  );
-  return hasRelation ? question : `$${formula} =$`;
 };
 
 /** Contests put a star at each estimate. */
@@ -153,40 +150,6 @@ const arrange = (rows: Row[], top: number, nextTop: number) => {
   }
 };
 
-const footer = (
-  pdf: Pdf,
-  test: PrintedTest,
-  { part = "", page = 0, pages = 0 } = {},
-) => {
-  const y = PAGE.height - 28;
-  const style = { size: SMALL, width: WIDTH };
-  const name = `${LEVELS[test.level]} test ${testCode(test)}${part && `, ${part}`}`;
-  draw(pdf, typeset(name, style), MARGIN, y);
-  if (pages > 1) {
-    const text = `Page ${page.toString()} of ${pages.toString()}`;
-    draw(pdf, typeset(text, style), PAGE.width / 2, y, "center");
-  }
-  draw(pdf, typeset("numblitz.app", style), PAGE.width - MARGIN, y, "right");
-};
-
-const heading = (pdf: Pdf, test: PrintedTest, title: string, note: string) => {
-  draw(
-    pdf,
-    typeset(title, { size: 20, width: WIDTH, weight: 700 }),
-    MARGIN,
-    34,
-  );
-  draw(pdf, typeset(note, { size: TEXT, width: WIDTH }), MARGIN, 59);
-  const right = PAGE.width - MARGIN;
-  draw(
-    pdf,
-    typeset(`Test ${testCode(test)}`, { size: 13, width: 200, weight: 600 }),
-    right,
-    39,
-    "right",
-  );
-};
-
 const DIRECTIONS = [
   "**Don’t start until you are told to.** Solve each problem in your head and write only its answer. Scratch work isn’t allowed.",
   "**Go in order.** A right answer earns 5 points. A wrong or skipped one costs 4 points, up to the last problem you answer.",
@@ -194,49 +157,19 @@ const DIRECTIONS = [
   "**A star (*)** marks an estimate. Any whole number within 5% of the exact answer is right.",
 ];
 
-/** Gives where the questions can start. */
-const firstPageTop = (pdf: Pdf, test: PrintedTest) => {
-  const count = test.questions.length.toString();
-  heading(
-    pdf,
-    test,
-    "Number sense test",
-    `${LEVELS[test.level]}, ${count} problems, 10 minutes`,
-  );
-
-  let x = MARGIN;
-  for (const [label, width] of [
-    ["Name", 168],
-    ["Grade", 38],
-    ["School", 112],
-    ["Score", 57],
-  ] as const) {
-    const block = typeset(label, { size: 9.5, width: 60, weight: 600 });
-    draw(pdf, block, x, 84);
-    x += block.width + 5;
-    pdf.line(x, 84 + block.baseline + 1, width);
-    x += width + 10;
-  }
-
-  let y = 106;
-  for (const text of DIRECTIONS) {
-    const block = typeset(text, { size: 9, width: WIDTH - 16 });
-    draw(pdf, block, MARGIN + 8, y);
-    y += block.height + 3.5;
-  }
-  pdf.frame(MARGIN, 100, WIDTH, y - 100 + 2);
-  return y + 14;
-};
-
 const drawTest = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
-  const top = firstPageTop(pdf, test);
-  const nextTop = 36;
+  const count = test.questions.length.toString();
+  const top = testTop(pdf, test, {
+    title: "Number sense test",
+    note: `${LEVELS[test.level]}, ${count} problems, 10 minutes`,
+    directions: DIRECTIONS,
+  });
   const arrangeWith = (size: number) => {
     const rows = test.questions.map((question, i) =>
       readRow(question, i, size),
     );
-    return { rows, ...arrange(rows, top, nextTop) };
+    return { rows, ...arrange(rows, top, NEXT_TOP) };
   };
   const usual = arrangeWith(TEXT);
   let best = usual;
@@ -253,7 +186,7 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
     if (isLeft && page) pdf.addPage();
     if (isLeft) footer(pdf, test, { page: page + 1, pages });
     const x = MARGIN + (isLeft ? 0 : COLUMN + COLUMN_GAP);
-    let y = page ? nextTop : top;
+    let y = page ? NEXT_TOP : top;
     for (const row of rows.slice(next, next + count)) {
       const { number, text, below, labels, textTop, baseline } = row;
       const firstBaseline = textTop + text.lines[0].baseline;
@@ -339,8 +272,15 @@ const SOLUTION_TEXT = 10;
 const SOLUTION_GAP = 9;
 const INDENT = 25;
 
-/** The question and its answer, such as "25 × 36 = 900". */
+/** The question and its answer, such as "25 × 36 = 900", or "900 (C)" with choices. */
 const solvedQuestion = (question: Question): Item[] => {
+  if (question.choices) {
+    const right = question.choices[answerIndex(question)];
+    return [
+      withEquals(question.question),
+      { text: `${right} (${question.answer})`, weight: 700 },
+    ];
+  }
   const { units, exact } = question;
   const { after } = blankLabels(question);
   // How to write the answer can be seen, but not what base it is in.
@@ -382,14 +322,14 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
     return { question, blocks, height };
   });
 
-  const [top, nextTop] = [84, 36];
+  const top = 84;
   const columns: { page: number; first: number }[] = [];
   let y = Infinity;
   const places = solutions.map(({ height }, i) => {
     if (y + height > BOTTOM) {
       const page = Math.floor(columns.length / 2);
       columns.push({ page, first: i });
-      y = page ? nextTop : top;
+      y = page ? NEXT_TOP : top;
     }
     const place = { column: columns.length - 1, y };
     y += height + SOLUTION_GAP;
@@ -406,7 +346,7 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
           pdf,
           test,
           "Solutions",
-          "One way to work out each problem in your head.",
+          `One way to work out each problem${test.subject === "math" ? "" : " in your head"}.`,
         );
       footer(pdf, test, { part: "solutions", page: column / 2 + 1, pages });
     }
@@ -426,26 +366,33 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
   });
 };
 
+const PARTS = {
+  number_sense: { drawTest, drawKey },
+  math: { drawTest: drawMathTest, drawKey: drawMathKey },
+};
+
 /** The test, ready to copy. */
 export const printTest = (test: PrintedTest) => {
-  const pdf = new Pdf(`Number sense test ${testCode(test)}`);
-  drawTest(pdf, test);
+  const pdf = new Pdf(`${SUBJECTS[test.subject]} test ${testCode(test)}`);
+  PARTS[test.subject].drawTest(pdf, test);
   return pdf.toString();
 };
 
 /** One page of answers for quick grading, and then the solutions. */
 export const printKey = (test: PrintedTest) => {
   const pdf = new Pdf(`Answer key and solutions for test ${testCode(test)}`);
-  drawKey(pdf, test);
+  PARTS[test.subject].drawKey(pdf, test);
   drawSolutions(pdf, test);
   return pdf.toString();
 };
 
 /** The test, its key and the solutions in one file. */
 export const printAll = (test: PrintedTest) => {
-  const pdf = new Pdf(`Number sense test ${testCode(test)} with solutions`);
-  drawTest(pdf, test);
-  drawKey(pdf, test);
+  const pdf = new Pdf(
+    `${SUBJECTS[test.subject]} test ${testCode(test)} with solutions`,
+  );
+  PARTS[test.subject].drawTest(pdf, test);
+  PARTS[test.subject].drawKey(pdf, test);
   drawSolutions(pdf, test);
   return pdf.toString();
 };

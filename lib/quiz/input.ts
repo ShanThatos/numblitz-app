@@ -1,7 +1,5 @@
 import { MathProblem } from "~/api/types";
 
-export type AnswerFormat = Exclude<MathProblem["format"], "multiplechoice">;
-
 export type InputEvent =
   | { type: "digit"; value: string }
   | { type: "box"; box: number }
@@ -18,7 +16,9 @@ export type InputEvent =
         | "left"
         | "right"
         | "turn-around";
-    };
+    }
+  /** Moves to one end of what was there before the swipe, whose first touch may have pressed a key. */
+  | { type: "swipe"; to: "front" | "end"; before: InputState };
 
 /** What is typed so far. A new answer starts from `emptyInput`. */
 export interface InputState {
@@ -105,6 +105,7 @@ export const typeInto = (
       return { ...state, negative: !state.negative };
     case "backspace":
       if (selected) return write("", 0);
+      if (state.box === 0 && !text) return { ...state, negative: false };
       // Takes back the newest digit, which is after the cursor when typing
       // from right to left.
       return removeAt(
@@ -129,7 +130,15 @@ export const typeInto = (
     case "right":
       return move(cursor + 1);
     case "turn-around":
-      return { ...state, rightToLeft: !rightToLeft, selected: false };
+      // Either way it goes on at the front. After the last digits come the ones before them.
+      return {
+        ...state,
+        rightToLeft: !rightToLeft,
+        cursor: 0,
+        selected: false,
+      };
+    case "swipe":
+      return typeInto(event.before, { type: event.to }, format);
   }
 };
 
