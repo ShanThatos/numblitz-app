@@ -140,7 +140,7 @@ export default function PrivacyScreen() {
             ],
             [
               "You print a new test while signed in",
-              "Its questions and answers, whether it is for elementary or middle school, and when you made it.",
+              "Its questions, answers and PDF files, whether it is for elementary or middle school, and when you made it.",
               "Why: so that you can print it again, and to limit how many are made each month.",
             ],
           ]}
@@ -300,7 +300,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Tests made to print",
-              "Kept so that you can print them again. Deleted with the account.",
+              "Kept with their PDF files, so that you can print them again. Deleted with the account.",
             ],
             [
               "Free memberships",
