@@ -51,9 +51,10 @@ export default function PrivacyScreen() {
       <View className="gap-3">
         <Text className="text-soft">Last updated: December 26, 2026</Text>
         <Paragraph>
-          NumBlitz teaches mental math tricks on numblitz.app and in the
-          NumBlitz app for iPhone and iPad. Many of our students are under 13.
-          Tricks and quizzes need no account.
+          NumBlitz teaches competition math, such as number sense and mental
+          math tricks, on numblitz.app and in the NumBlitz app for iPhone and
+          iPad. Many of our students are under 13. Tricks and quizzes need no
+          account.
         </Paragraph>
         <Paragraph>
           We don’t show ads, sell information or use tracking tools.

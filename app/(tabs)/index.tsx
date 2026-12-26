@@ -170,6 +170,9 @@ export default function HomeScreen() {
           <LevelSwitch short />
           <AccountButton className="-ml-1 -mr-2.5" />
         </View>
+        <Text className="pt-1.5 text-[15px] leading-5 text-soft">
+          Competition math for grades 3 to 8
+        </Text>
         <SearchLink className="my-2.5 h-[50px]" />
         {families ? (
           <View className="gap-1.5">

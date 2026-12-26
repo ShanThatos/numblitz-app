@@ -1,6 +1,6 @@
 # NumBlitz app
 
-Mental math practice app. One Expo codebase builds the iOS app and the website. A private API generates the problems.
+Competition math for grades 3 to 8: number sense, mental math, and general math in middle school. Say "competition math" first wherever NumBlitz describes itself, then number sense and mental math (the owner's wish, December 2026). One Expo codebase builds the iOS app and the website. A private API generates the problems.
 
 ## How it fits together
 

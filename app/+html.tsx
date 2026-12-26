@@ -51,12 +51,12 @@ export default function Root({
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={siteUrl(path)} />
-        <meta property="og:image" content={siteUrl("/preview.png")} />
+        <meta property="og:image" content={siteUrl("/preview.png?v=2")} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="NumBlitz: mental math tricks for number sense"
+          content="NumBlitz: competition math for grades 3 to 8"
         />
         <meta name="twitter:card" content="summary_large_image" />
 
