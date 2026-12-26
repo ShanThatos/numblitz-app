@@ -25,6 +25,18 @@ const PracticeScores = ({
     />
   );
 
+const CompetitionScores = ({
+  title,
+  tests,
+}: Pick<MemberProgress, "tests"> & { title: string }) =>
+  tests.length > 0 && (
+    <TestScores
+      title={title}
+      tests={tests.map((test) => ({ ...test, at: test.opens_at }))}
+      note={`best ${Math.max(...tests.map(({ score }) => score)).toString()}`}
+    />
+  );
+
 /** What a member should practice next, and how it is going. For the student and the parents alike. */
 export function ProgressView({
   progress,
@@ -38,10 +50,6 @@ export function ProgressView({
   const { data: quizzes } = usePracticeQuizScores();
   const toFix = tricksToFix(progress, tricks);
   const { practice, math_practice: math } = progress;
-  const competitions = progress.tests.map((test) => ({
-    ...test,
-    at: test.opens_at,
-  }));
   const [firstName] = progress.name.split(" ");
 
   return (
@@ -106,13 +114,18 @@ export function ProgressView({
             {...practice}
           />
           {math && <PracticeScores title="General math practice" {...math} />}
-          {competitions.length > 0 && (
-            <TestScores
-              title="Competitions"
-              tests={competitions}
-              note={`best ${Math.max(...competitions.map(({ score }) => score)).toString()}`}
-            />
-          )}
+          <CompetitionScores
+            title={
+              progress.math_tests.length
+                ? "Number sense competitions"
+                : "Competitions"
+            }
+            tests={progress.tests}
+          />
+          <CompetitionScores
+            title="General math competitions"
+            tests={progress.math_tests}
+          />
         </View>
         <View className="gap-2.5">
           <Fold
