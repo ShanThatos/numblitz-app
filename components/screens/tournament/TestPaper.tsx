@@ -183,14 +183,11 @@ export function TestPaper({
   const { width, space, sideways, hasKeyboard } = useQuizSpace();
 
   const [state, dispatch] = useReducer(paperReducer, undefined, () =>
-    startPaper(
-      { problems, rightToLeft: problems.map(({ rtl }) => rtl) },
-      firstAnswers,
-    ),
+    startPaper(problems, firstAnswers),
   );
   const { answers, active, drafts } = state;
   const [blanks] = useState(() =>
-    problems.map(({ format, rtl }) => emptyInput(format, rtl)),
+    problems.map(({ format }) => emptyInput(format)),
   );
   const isAllChoices = problems.every(isChoice);
   const open = answers.filter((answer) => !answer).length;
@@ -398,9 +395,8 @@ export function TestPaper({
         keyHeight={
           sideways
             ? clamp((space - 80) / 4 - 8, 34, 58)
-            : clamp((space - 330) / 5 - 8, 36, 50)
+            : clamp((space - 330) / 4 - 8, 44, 58)
         }
-        flat={sideways}
         enterLabel={isEmpty(draft) ? "Skip" : "Enter"}
         onInput={(event) => {
           act({ type: "input", event });
@@ -415,7 +411,7 @@ export function TestPaper({
         ["Enter", "next empty one"],
       ]
     : [
-        ...(problem ? typingHints(problem.format) : []),
+        ...(problem && draft ? typingHints(problem.format, draft) : []),
         ["C", "clear"],
         ["↑ ↓", "other question"],
         ["Enter", "enter or skip"],

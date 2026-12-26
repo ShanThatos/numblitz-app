@@ -10,7 +10,7 @@ import {
 /** One time through a list of problems. */
 export interface QuizState {
   problems: MathProblem[];
-  /** Whether each problem's answer is typed from right to left. */
+  /** Whether each problem's answer starts from right to left. */
   rightToLeft: boolean[];
   /** In practice, each answer is checked before the next problem comes. */
   checksEach: boolean;
@@ -92,7 +92,15 @@ export const quizReducer = (state: QuizState, event: QuizEvent): QuizState => {
       ? { ...state, choice: event.letter }
       : state;
   }
-  return isChoice
-    ? state
-    : { ...state, input: typeInto(state.input, event.event, problem.format) };
+  if (isChoice) return state;
+  const input = typeInto(state.input, event.event, problem.format);
+  return {
+    ...state,
+    input,
+    // A quiz is about one trick, so a direction that was chosen stays.
+    rightToLeft:
+      input.rightToLeft !== state.input.rightToLeft
+        ? state.rightToLeft.map(() => input.rightToLeft)
+        : state.rightToLeft,
+  };
 };

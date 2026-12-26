@@ -10,6 +10,7 @@ import useKeyPresses from "~/hooks/use-key-presses";
 import useQuizSpace from "~/hooks/use-quiz-space";
 import useStatusBar from "~/hooks/use-status-bar";
 import { isCorrectAnswer } from "~/lib/answers";
+import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
@@ -55,14 +56,14 @@ const Progress = ({ index, count }: { index: number; count: number }) =>
   );
 
 /** What a laptop's keys do, in place of keys on the screen. */
-const hintsFor = (format: MathProblem["format"]): Hint[] =>
+const hintsFor = (format: MathProblem["format"], input: InputState): Hint[] =>
   format === "multiplechoice"
     ? [
         ["A, B, …", "choose"],
         ["Enter", "next question"],
       ]
     : [
-        ...typingHints(format),
+        ...typingHints(format, input),
         ["← →", "move"],
         ["Home / End", "front, end"],
         ["C", "clear"],
@@ -185,7 +186,7 @@ export default function QuizView({
     ? space - 180
     : sideways
       ? space - 60
-      : space - 90 - keyHeight * 5 - 44;
+      : space - 90 - keyHeight * 4 - 36;
   const questionWidth = (sideways ? width / 2 : Math.min(width, 1000)) - 32;
   const scale = clamp(questionHeight / 330, 0.68, hasKeyboard ? 1.7 : 1.15);
 
@@ -274,7 +275,6 @@ export default function QuizView({
         state={state.input}
         twoParts={typingOf(problem) === "two-parts"}
         keyHeight={keyHeight}
-        flat={sideways}
         onInput={(event) => {
           dispatch({ type: "input", event });
         }}
@@ -331,7 +331,7 @@ export default function QuizView({
       </View>
       {hasKeyboard && (
         <View className="px-8 pb-8">
-          <KeyHints hints={hintsFor(problem.format)} />
+          <KeyHints hints={hintsFor(problem.format, state.input)} />
         </View>
       )}
     </View>

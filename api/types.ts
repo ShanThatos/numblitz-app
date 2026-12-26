@@ -6,6 +6,7 @@ export interface MathProblem {
   format:
     "number" | "decimal" | "money" | "fraction" | "mixed" | "multiplechoice";
   units: string;
+  /** The trick finds the last digits first. Tests don't use it: they start from left to right. */
   rtl: boolean;
   /**
    * The question doesn't say how to write the answer, so 2.5, 5/2 and 2 1/2 are

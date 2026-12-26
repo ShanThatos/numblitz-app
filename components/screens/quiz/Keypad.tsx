@@ -1,6 +1,7 @@
-import { ReactNode } from "react";
+import { ComponentProps, ReactNode, useRef } from "react";
 import { MathProblem } from "~/api/types";
 import { Text } from "~/components/ui/Text";
+import useHold from "~/hooks/use-hold";
 import useInstantPress from "~/hooks/use-instant-press";
 import { boxCount, hasPoint, InputEvent, InputState } from "~/lib/quiz/input";
 import { cn } from "~/lib/utils";
@@ -24,8 +25,9 @@ interface KeyProps {
   className?: string;
   textClassName?: string;
   height: number;
-  on?: boolean;
   onPress: () => void;
+  /** After it was held down for a while. */
+  onHold?: () => void;
 }
 
 const Key = ({
@@ -35,23 +37,27 @@ const Key = ({
   textClassName,
   height,
   onPress,
+  onHold,
 }: KeyProps) => {
+  const hold = useHold(onHold);
   const press = useInstantPress(() => {
     if (Platform.OS !== "web") {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid);
     }
     onPress();
+    hold.start();
   });
   return (
     <Pressable
       role="button"
       aria-label={label}
       className={cn(
-        "flex-1 items-center justify-center rounded-[15px] bg-[#fff] active:scale-95 active:opacity-60 web:touch-manipulation web:select-none web:transition web:duration-75",
+        "flex-1 items-center justify-center rounded-[15px] bg-[#fff] active:scale-95 active:opacity-60 web:touch-none web:select-none web:transition web:duration-75",
         className,
       )}
       style={{ height }}
       {...press}
+      onPressOut={hold.stop}
     >
       {children ?? (
         <Text
@@ -76,9 +82,8 @@ const SYMBOL_SIZE = 20;
 const Helper = ({
   label,
   name,
-  symbol,
+  symbol: Symbol,
   on,
-  wide,
   height,
   onPress,
 }: {
@@ -87,22 +92,16 @@ const Helper = ({
   name: string;
   symbol: string | typeof Delete;
   on?: boolean;
-  wide?: boolean;
   height: number;
   onPress: () => void;
 }) => {
   const color = on ? "#fff" : INK;
-  const Symbol = symbol;
   return (
     <Key
       label={label}
       height={height}
       onPress={onPress}
-      className={cn(
-        "rounded-[14px]",
-        on ? "bg-ink" : "bg-[#FBDDD6]",
-        wide && "flex-[1.6]",
-      )}
+      className={on ? "bg-ink" : "bg-[#FBDDD6]"}
     >
       <View className="items-center">
         {typeof Symbol === "string" ? (
@@ -115,7 +114,7 @@ const Helper = ({
         ) : (
           <Symbol size={SYMBOL_SIZE} strokeWidth={2.4} color={color} />
         )}
-        {height >= 44 && (
+        {height >= 40 && (
           <Text
             numberOfLines={1}
             className="text-xs leading-4 font-semibold web:select-none"
@@ -129,14 +128,65 @@ const Helper = ({
   );
 };
 
+/** Shorter or slower moves are taps by a thumb that slides. */
+const SWIPE_LENGTH = 48;
+const SWIPE_TIME = 500;
+
+/**
+ * Swiping over the keys moves the cursor to that end. A key acts when it is touched, so a swipe
+ * also takes back what its first touch typed.
+ */
+const useSwipe = (state: InputState, onInput: KeypadProps["onInput"]) => {
+  const start = useRef<{ x: number; y: number; time: number } | null>(null);
+  const before = useRef<InputState | null>(null);
+  const isSwiped = useRef(false);
+  const stop = () => {
+    start.current = null;
+    before.current = null;
+  };
+  const handlers: ComponentProps<typeof View> = {
+    onTouchStart: ({ nativeEvent: { touches } }) => {
+      isSwiped.current = false;
+      // With two thumbs on the keys, somebody is typing fast.
+      start.current =
+        touches.length === 1
+          ? { x: touches[0].pageX, y: touches[0].pageY, time: Date.now() }
+          : null;
+    },
+    onTouchMove: ({ nativeEvent: { touches } }) => {
+      if (!start.current || touches.length !== 1) return;
+      const x = touches[0].pageX - start.current.x;
+      const y = touches[0].pageY - start.current.y;
+      if (Date.now() - start.current.time > SWIPE_TIME) return;
+      if (Math.abs(x) < SWIPE_LENGTH || Math.abs(x) < 2 * Math.abs(y)) return;
+      isSwiped.current = true;
+      onInput({
+        type: "swipe",
+        to: x < 0 ? "front" : "end",
+        before: before.current ?? state,
+      });
+      stop();
+    },
+    onTouchEnd: stop,
+    onTouchCancel: stop,
+  };
+  return {
+    handlers,
+    isSwiped,
+    /** For every key but Enter, which can't be taken back. */
+    press: (event: InputEvent) => {
+      before.current = state;
+      onInput(event);
+    },
+  };
+};
+
 interface KeypadProps {
   format: MathProblem["format"];
   state: InputState;
   /** The trick gives the end of the answer first, then the front. */
   twoParts: boolean;
   keyHeight: number;
-  /** Four keys in a row, for a phone on its side. */
-  flat?: boolean;
   /** What the big key says. */
   enterLabel?: string;
   onInput: (event: InputEvent) => void;
@@ -148,34 +198,36 @@ export function Keypad({
   state,
   twoParts,
   keyHeight,
-  flat,
   enterLabel = "Enter",
   onInput,
   onEnter,
 }: KeypadProps) {
   const gap = keyHeight >= 50 ? 8 : 6;
-  const helper = { height: Math.max(32, keyHeight - 6) };
-  const boxes = boxCount(format);
+  const { handlers, isSwiped, press } = useSwipe(state, onInput);
   const typed = state.boxes[state.box];
+  const isAtFront = !!typed && !state.selected && state.cursor === 0;
 
-  const digit = (value: number) => (
+  const digit = (value: string) => (
     <Key
       key={value}
-      label={value.toString()}
+      label={value}
       height={keyHeight}
       onPress={() => {
-        onInput({ type: "digit", value: value.toString() });
+        press({ type: "digit", value });
       }}
     />
   );
   const backspace = (
     <Key
       key="backspace"
-      label="Delete"
+      label="Backspace"
       height={keyHeight}
       className="bg-[#F6CFC6]"
       onPress={() => {
-        onInput({ type: "backspace" });
+        press({ type: "backspace" });
+      }}
+      onHold={() => {
+        if (!isSwiped.current) onInput({ type: "clear" });
       }}
     >
       <Delete
@@ -184,6 +236,72 @@ export function Keypad({
         color={INK}
       />
     </Key>
+  );
+  const jump = (
+    <Helper
+      key="jump"
+      height={keyHeight}
+      on={twoParts && !!typed && state.cursor > 0}
+      label={isAtFront ? "Go to the end" : "Go to the front"}
+      name={isAtFront ? "end" : "front"}
+      symbol={isAtFront ? ArrowRightToLine : ArrowLeftToLine}
+      onPress={() => {
+        press({ type: isAtFront ? "end" : "front" });
+      }}
+    />
+  );
+  const direction = (
+    <Helper
+      key="direction"
+      height={keyHeight}
+      on={state.rightToLeft}
+      label={
+        state.rightToLeft
+          ? "Typing from right to left"
+          : "Typing from left to right"
+      }
+      name="typing"
+      symbol={state.rightToLeft ? ArrowLeft : ArrowRight}
+      onPress={() => {
+        press({ type: "turn-around" });
+      }}
+    />
+  );
+  const sign = (
+    <Helper
+      key="sign"
+      height={keyHeight}
+      label="Plus or minus"
+      name="sign"
+      symbol="+/−"
+      onPress={() => {
+        press({ type: "sign" });
+      }}
+    />
+  );
+  const point = (
+    <Helper
+      key="point"
+      height={keyHeight}
+      label="Decimal point"
+      name="point"
+      symbol="."
+      onPress={() => {
+        press({ type: "point" });
+      }}
+    />
+  );
+  const nextBox = (
+    <Helper
+      key="next-box"
+      height={keyHeight}
+      label="Next box"
+      name="next box"
+      symbol={ListEnd}
+      onPress={() => {
+        press({ type: "next-box" });
+      }}
+    />
   );
   const enter = (
     <Key
@@ -198,100 +316,26 @@ export function Keypad({
       </Text>
     </Key>
   );
-  const rows = flat
-    ? [
-        [digit(1), digit(2), digit(3), backspace],
-        [digit(4), digit(5), digit(6), digit(0)],
-        [digit(7), digit(8), digit(9), enter],
-      ]
-    : [
-        [digit(1), digit(2), digit(3)],
-        [digit(4), digit(5), digit(6)],
-        [digit(7), digit(8), digit(9)],
-        [backspace, digit(0), enter],
-      ];
+  // A whole number needs neither, so its 0 is wider and Enter stays in its place.
+  const extra = hasPoint(format)
+    ? point
+    : boxCount(format) > 1
+      ? nextBox
+      : null;
+  const zero = (
+    <View key="0" style={extra ? { flex: 1 } : { flexGrow: 2, flexBasis: gap }}>
+      <View className="flex-row">{digit("0")}</View>
+    </View>
+  );
+  const rows = [
+    [digit("1"), digit("2"), digit("3"), backspace],
+    [digit("4"), digit("5"), digit("6"), jump],
+    [digit("7"), digit("8"), digit("9"), direction],
+    [sign, zero, extra, enter],
+  ];
 
   return (
-    <View style={{ gap }}>
-      <View className="flex-row" style={{ gap: 6 }}>
-        <Helper
-          {...helper}
-          label="Plus or minus"
-          name="sign"
-          symbol="+/−"
-          onPress={() => {
-            onInput({ type: "sign" });
-          }}
-        />
-        {hasPoint(format) && (
-          <Helper
-            {...helper}
-            label="Decimal point"
-            name="point"
-            symbol="."
-            onPress={() => {
-              onInput({ type: "point" });
-            }}
-          />
-        )}
-        {boxes > 1 && (
-          <Helper
-            {...helper}
-            on
-            wide
-            label="Next box"
-            name="next box"
-            symbol={ListEnd}
-            onPress={() => {
-              onInput({ type: "next-box" });
-            }}
-          />
-        )}
-        <Helper
-          {...helper}
-          on={twoParts && !!typed && state.cursor > 0}
-          label="Go to the front"
-          name="front"
-          symbol={ArrowLeftToLine}
-          onPress={() => {
-            onInput({ type: "front" });
-          }}
-        />
-        <Helper
-          {...helper}
-          label="Go to the end"
-          name="end"
-          symbol={ArrowRightToLine}
-          onPress={() => {
-            onInput({ type: "end" });
-          }}
-        />
-        {boxes === 1 && (
-          <Helper
-            {...helper}
-            on={state.rightToLeft}
-            label={
-              state.rightToLeft
-                ? "Typing from right to left"
-                : "Typing from left to right"
-            }
-            name="typing"
-            symbol={state.rightToLeft ? ArrowLeft : ArrowRight}
-            onPress={() => {
-              onInput({ type: "turn-around" });
-            }}
-          />
-        )}
-        <Helper
-          {...helper}
-          label="Clear"
-          name="clear"
-          symbol="C"
-          onPress={() => {
-            onInput({ type: "clear" });
-          }}
-        />
-      </View>
+    <View style={{ gap }} className="web:touch-none" {...handlers}>
       {rows.map((row, i) => (
         <View key={i} className="flex-row" style={{ gap }}>
           {row}

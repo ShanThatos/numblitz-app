@@ -1,15 +1,19 @@
 import { MathProblem } from "~/api/types";
 import { Text } from "~/components/ui/Text";
-import { boxCount, hasPoint } from "~/lib/quiz/input";
+import { boxCount, hasPoint, InputState } from "~/lib/quiz/input";
 import { View } from "react-native";
 
 export type Hint = [key: string, action: string];
 
 /** The keys that only some answers need. */
-export const typingHints = (format: MathProblem["format"]): Hint[] => [
+export const typingHints = (
+  format: MathProblem["format"],
+  { rightToLeft }: InputState,
+): Hint[] => [
   ...(boxCount(format) > 1 ? [["Tab", "next box"] satisfies Hint] : []),
   ["−", "sign"],
   ...(hasPoint(format) ? [[".", "point"] satisfies Hint] : []),
+  ["Space", rightToLeft ? "typing ←" : "typing →"],
 ];
 
 /** What a laptop's keys do, in place of keys on the screen. */
