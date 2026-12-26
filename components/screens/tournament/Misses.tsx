@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
 import { MathText } from "~/components/math/MathText";
 import { ProblemText } from "~/components/math/ProblemText";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { WorkedSteps } from "~/components/screens/results/WorkedSteps";
+import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
@@ -49,8 +51,10 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           </ProblemText>
         </View>
         {!isWordy && (
-          <View className="max-w-[45%] shrink-0 flex-row items-center gap-1">
-            {exact !== undefined && <Text className="text-soft">about</Text>}
+          <View className="max-w-[45%] shrink-0 flex-row items-center gap-2">
+            <Text className="text-[15px] text-soft">
+              {exact === undefined ? "Answer" : "About"}
+            </Text>
             <ProblemText size={20} weight={700} align="right">
               {rightAnswer}
             </ProblemText>
@@ -116,18 +120,38 @@ export const missesTitle = ({ missed }: TestReview) =>
   missed === 1 ? "Your miss" : `Your ${missed.toString()} misses`;
 
 /** Every question that cost points, with its answer and the trick that solves it. */
-export function Misses({ review }: { review: TestReview }) {
+export function Misses({
+  review,
+  isShort,
+}: {
+  review: TestReview;
+  /** Shows a few, with a button for the rest. */
+  isShort?: boolean;
+}) {
   const misses = missesOf(review);
+  const [showsAll, setShowsAll] = useState(!isShort);
+  // One more takes no more room than the button.
+  const shown = showsAll || misses.length <= 6 ? misses : misses.slice(0, 5);
   const { data: tricks } = useMissedTricks(missedTrickNames(misses));
   return (
     <View className="gap-3">
-      {misses.map((miss) => (
+      {shown.map((miss) => (
         <MissCard
           key={miss.number}
           miss={miss}
           trick={tricks?.find(({ name }) => name === miss.trick)}
         />
       ))}
+      {shown.length < misses.length && (
+        <Button
+          look="outline"
+          onPress={() => {
+            setShowsAll(true);
+          }}
+        >
+          {`See the other ${(misses.length - shown.length).toString()}`}
+        </Button>
+      )}
     </View>
   );
 }

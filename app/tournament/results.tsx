@@ -67,7 +67,7 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
           </Pressable>
         ))}
       </View>
-      <View className="overflow-hidden rounded-[18px] border border-line bg-card py-1.5">
+      <View className="overflow-hidden rounded-[18px] border border-line bg-card">
         {shown.map((entry, i) => {
           const weight = entry.you ? "font-bold" : "font-normal";
           return (
@@ -165,7 +165,7 @@ export default function TournamentResultsScreen() {
               <Text className="leading-[23px] text-ink">
                 {review.out &&
                   (review.reached
-                    ? `${review.right.toString()} right and ${missed.toString()} missed in the first ${review.reached.toString()} questions.\n`
+                    ? `${review.right.toString()} right and ${missed.toString()} missed in the first ${review.reached.toString()}.\n`
                     : "No questions answered.\n")}
                 {pointsText(review.points)}
               </Text>
@@ -211,7 +211,7 @@ export default function TournamentResultsScreen() {
                 >
                   {missesTitle(review)}
                 </Text>
-                <Misses review={review} />
+                <Misses review={review} isShort />
               </View>
             )
           ) : ranking && grade !== undefined ? (

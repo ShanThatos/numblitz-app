@@ -173,7 +173,7 @@ check from(302,9)
 > Add and subtract as usual, but carry and borrow the base instead of 10.
 ## Adding
 = Divide each sum by the base: write the remainder, carry the rest
-picture addcol
+picture addcol : In base 9
 rtl
 ? 68_9 + 57_9 ==> 136_9
 1. Add the last digits. Divide by the base. Write the remainder and carry the rest.
@@ -191,7 +191,7 @@ rtl
 - 4 + 3 + [1] = 8 ; 8 ÷ 8 = 1R0 ; w 0 1 ; 2 + 1 + [1] = 4 ; w 4
 ## Subtracting
 = Too small? Borrow the base
-picture subcol
+picture subcol : In base 5
 rtl
 ? 123_5 − 44_5 ==> 24_5
 1. Subtract the last digits. If the top one is too small, borrow the base from the next digit.

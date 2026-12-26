@@ -9,7 +9,9 @@ export const TERMS_VERSION = "2026-12-26";
 export const membershipDay = (iso: string) => {
   const date = DateTime.fromISO(iso);
   return date.toFormat(
-    date.hasSame(DateTime.now(), "year") ? "LLLL d" : "LLLL d, yyyy",
+    date.hasSame(DateTime.now(), "year")
+      ? "LLLL\u00A0d"
+      : "LLLL\u00A0d,\u00A0yyyy",
   );
 };
 

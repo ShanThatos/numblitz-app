@@ -209,7 +209,7 @@ check polygonal(8,12)
 > Some long sums fold up into almost nothing. Look for the pattern before you add.
 ## Telescoping
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
-when Every top is 1, and the bottoms link up like 1 × 2, 2 × 3, 3 × 4
+when Every top is 1, and the bottoms link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
 ? {1/2} + {1/6} + {1/12} + {1/20} ==> {4/5}
 1. Split each bottom into two numbers, so that each one starts where the last one stopped.
 - 1 × 2, 2 × 3, 3 × 4, 4 × 5

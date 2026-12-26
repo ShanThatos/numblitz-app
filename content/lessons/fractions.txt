@@ -325,7 +325,7 @@ check 80*.75*1.05
 check 36/.8
 - 36 is 80% of the old price, and 80% = {4/5}
 - 36 ÷ 4 × 5 = 45
-tip Money has two places after the point: 4.20, not 4.2.
+tip Cents need two places: 74.20, not 74.2.
 ## Find the percent
 = $\frac{\text{change}}{\text{old}} \times 100$
 ? A price goes from 40 to 50 dollars. By what percent does it go up? ==> 25%
@@ -389,7 +389,7 @@ when The line is over every digit
 - 259
 - {259/999}
 - 259 ÷ 37 = 7 ; 999 ÷ 37 = 27
-tip Digits that add to a multiple of 9 can be divided by 9. If they add to a multiple of 3, divide by 3.
+tip Add the digits. If you get a multiple of 9, divide by 9. If you get a multiple of 3, divide by 3.
 why 100 times the number is 57.5757…, and the number itself is .5757…
 why Subtract, and 99 times the number is 57.
 ## Some repeat

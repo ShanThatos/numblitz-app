@@ -339,7 +339,7 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 | square corner : 90°
 | straight line : 180°
 | full turn : 360°
-picture corners : The three corners of a triangle make a straight line
+picture corners : A triangle’s corners make a straight line
 learn An angle is a turn
 say Turn all the way around, and you have turned 360°. Half of that is 180°: now you look straight back. A quarter is 90°, a square corner.
 learn The angles of a triangle add to 180°

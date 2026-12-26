@@ -172,7 +172,7 @@ const Payment = ({
             ? "Please check your card. We’ll also try again in the next few days."
             : endsAt
               ? "It’s canceled, and we won’t charge you again. Everything works until then."
-              : `The next $10 is due ${membershipDay(renewsAt)}.`}
+              : `We’ll charge your card $10 on ${membershipDay(renewsAt)}.`}
         </Paragraph>
       </View>
       {freeUntil && !endsAt && (
