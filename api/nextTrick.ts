@@ -1,3 +1,4 @@
+import { isForLevel, useLevel } from "~/lib/level";
 import { BestScores } from "~/lib/quiz/deviceScores";
 import { isDone, useBestScores } from "./scores";
 import { TrickSummary, useTricks } from "./tricks";
@@ -21,5 +22,14 @@ export const findNextTrick = (
 export const useNextTrick = (trickId: number) => {
   const { data: tricks } = useTricks();
   const { data: best } = useBestScores();
-  return tricks && best && findNextTrick(tricks, best, trickId);
+  const { level } = useLevel();
+  return (
+    tricks &&
+    best &&
+    findNextTrick(
+      tricks.filter((x) => x.id === trickId || isForLevel(x, level)),
+      best,
+      trickId,
+    )
+  );
 };

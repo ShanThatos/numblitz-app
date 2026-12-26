@@ -55,6 +55,22 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     description: "The terms of the NumBlitz membership.",
     isListed: false,
   },
+  // Both are about whoever uses this device.
+  "/tests": {
+    title: "Number Sense & Math Tests | NumBlitz",
+    description: "Timed practice tests, and tests to print.",
+    isListed: false,
+  },
+  "/progress": {
+    title: "Progress | NumBlitz",
+    description: "The tricks you have done, and what to practice next.",
+    isListed: false,
+  },
+  "/profile": {
+    title: "Account | NumBlitz",
+    description: "Sign in, or change the settings of your account.",
+    isListed: false,
+  },
   "/teachers": {
     title: "Printable Number Sense Tests with Answer Keys | NumBlitz",
     description:

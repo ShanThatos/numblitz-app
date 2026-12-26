@@ -358,6 +358,7 @@ export type Database = {
       tricks_view: {
         Row: {
           category_name: string;
+          elementary: string | null;
           example: string;
           family: string;
           id: number;

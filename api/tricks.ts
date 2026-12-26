@@ -14,6 +14,11 @@ export interface TrickSummary {
   title: string;
   family: string;
   example: string;
+  /**
+   * Whether elementary tests ask it: early on, or only in their second half.
+   * Null if only middle school does.
+   */
+  elementary: "main" | "harder" | null;
 }
 
 export interface Trick extends TrickSummary {
@@ -27,7 +32,8 @@ export interface TrickFamily {
   display_name: string;
 }
 
-const SUMMARY = "id, name, category_name, title, family, example" as const;
+const SUMMARY =
+  "id, name, category_name, title, family, example, elementary" as const;
 
 export const useTricks = () =>
   useQueryFocusRefetch({

@@ -28,6 +28,8 @@ test("search engines may not list a trick that doesn't exist", () => {
 // Children's sign-up and accounts.
 test.each([
   "/practice/misc/made_up/quiz",
+  "/tests",
+  "/progress",
   "/profile",
   "/profile/account",
   "/profile/history",

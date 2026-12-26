@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useNavigation } from "expo-router";
+import { useCallback } from "react";
+import { useFocusEffect, useNavigation } from "expo-router";
 import { useColorScheme } from "nativewind";
 
 /**
@@ -11,7 +11,12 @@ export default function useStatusBar(behind: "coral" | "page") {
   const { colorScheme } = useColorScheme();
   const navigation = useNavigation();
   const style = behind === "page" && colorScheme === "dark" ? "light" : "dark";
-  useEffect(() => {
-    navigation.setOptions({ statusBarStyle: style });
-  }, [navigation, style]);
+  useFocusEffect(
+    useCallback(() => {
+      // The sections share one screen, so whichever is open decides.
+      const isSection = navigation.getState()?.type === "tab";
+      const screen = isSection ? navigation.getParent() : navigation;
+      screen?.setOptions({ statusBarStyle: style });
+    }, [navigation, style]),
+  );
 }

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "expo-router";
 
 const KEY = "student-not-now";
 /** Never in the middle of something else. */
-const ASKS_ON = ["/", "/profile"];
+const ASKS_ON = ["/", "/tests", "/progress", "/profile"];
 
 /** So that this device doesn't ask again by itself. */
 export const dontAskForStudent = (user: string) =>
