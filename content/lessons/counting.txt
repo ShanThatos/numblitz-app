@@ -49,7 +49,7 @@
 - 9! ÷ 8! = 9
 - 8! ÷ 8! = 1
 - 9 + 1 = 10
-## Small ones
+## Small factorials
 table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
 ? 5! × 3! ==> 720
 1. Remember the factorials, or build each from the one before.
@@ -89,7 +89,7 @@ say 0 means that it never happens, and 1 means that it always does.
 check 2**6
 1. Find the power of 2.
 - 2^6 = 64
-2. Proper subsets leave out the whole set, so take away 1. If not, stop.
+2. Only for proper subsets: take away 1, because the whole set doesn’t count.
 - 64
 + Proper subsets : How many proper subsets does a set with 5 elements have? ==> 31
 check 2**5-1
@@ -135,7 +135,7 @@ check 9*8*7
 check 120
 - 5, then 4, 3, 2 and 1
 - 5! = 120
-+ One of each kind: all choices stay open : You have 4 shirts, 3 pants and 5 hats. How many outfits with one of each can you make? ==> 60
++ One of each kind: all choices stay open : You have 4 shirts, 3 pairs of pants and 5 hats. How many outfits with one of each can you make? ==> 60
 check 60
 - 4, 3 and 5
 - 4 × 5 = 20 ; 20 × 3 = 60
@@ -172,7 +172,7 @@ check 3/8
 - {3/8}
 
 # averages
-> The mean, or average, is the number that all of them would be if they were shared evenly.
+> The mean, or average, is what everyone gets when you share evenly.
 ## The idea
 = {3 + 4 + 8/3} = 5
 picture level : 3, 4 and 8 shared evenly
@@ -235,7 +235,7 @@ check 4*35-32-38-41
 = $\sqrt{a \times b}$
 ? What is the geometric mean of 4 and 25? ==> 10
 check Math.sqrt(100)
-1. If both are squares, take the root of each. If not, split them into factors that match.
+1. If both are squares, take the root of each. If not, split off the factor they share.
 - $\sqrt{4} = 2$ ; $\sqrt{25} = 5$
 2. Multiply.
 - 2 × 5 = 10
@@ -278,7 +278,7 @@ say 7, 8, 9 and 1, 8, 15 both have 8 in the middle, but the second group is much
 show 9 − 7 = 2 ; 15 − 1 = 14
 say The **mean absolute deviation** shows it in another way: how far the numbers are from the mean, on average.
 learn Quartiles cut it in four
-say The median cuts the list in half. The quartiles cut each half in half again. The middle half of the numbers lies between them, so one strange number can’t spoil it.
+say The median cuts the list in half. The quartiles cut each half in half again. The middle half of the numbers lies between them, so one very big or small number hardly matters.
 ## Median & range
 | median : the middle number
 | range : largest − smallest
@@ -286,7 +286,7 @@ say The median cuts the list in half. The quartiles cut each half in half again.
 check [16,7,30,12,21].sort((a,b)=>a-b)[2]
 1. Put them in order.
 - 7, 12, 16, 21, 30
-2. Find the middle, with as many numbers on each side.
+2. Find the number in the middle.
 - 7, 12 | 16 | 21, 30
 + Two in the middle: go halfway : What is the median of 25, 9, 14, 31, 18 and 22? ==> 20
 check (18+22)/2
@@ -341,4 +341,4 @@ check (3+0+5+2)/4
 - 10 + 13 + 18 + 11 = 52 ; 52 ÷ 4 = 13
 - 3, 0, 5, 2
 - 3 + 0 + 5 + 2 = 10 ; 10 ÷ 4 = 2.5
-tip The distances below the mean and above it add up to the same. If they don't, look for a mistake.
+tip The distances below the mean add up to the same as the distances above it. If they don’t, look for a mistake.
