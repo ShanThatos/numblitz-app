@@ -25,8 +25,7 @@ To try a change:
 
 - Problems come from the live server, so the private code of the tricks isn't copied. Practice tests, printed tests, competitions and search don't work there.
 - No database jobs run, so late payments are only looked at when you call `POST /membership/chores`.
-
-- Stripe can turn off its messages to an address that didn't answer for days. If payments no longer update by themselves after a long pause, look at the webhooks in the sandbox.
+- No job repairs Stripe's messages either. After resuming the branch, call `POST /membership/chores` once: it makes the webhook again if Stripe turned it off during the pause.
 
 ## Making it again
 
