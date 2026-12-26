@@ -18,16 +18,35 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
-import { day, LEVELS } from "~/lib/tournament";
+import { day, LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Link } from "expo-router";
 import { Platform, View } from "react-native";
 
 const FILES = [
   { part: "test", label: "Test" },
   { part: "key", label: "Key and solutions" },
-  { part: "all", label: "All in one" },
+  { part: "all", label: "Combined" },
 ] as const;
 type Part = (typeof FILES)[number]["part"];
+
+type Kind = Pick<PrintSummary, "subject" | "level">;
+const KINDS: (Kind & { label: string })[] = [
+  {
+    subject: "number_sense",
+    level: "elementary",
+    label: "Print a new elementary number sense test",
+  },
+  {
+    subject: "number_sense",
+    level: "middle",
+    label: "Print a new middle school number sense test",
+  },
+  {
+    subject: "math",
+    level: "middle",
+    label: "Print a new middle school general math test",
+  },
+];
 
 const makePdf = async (part: Part, test: PrintedTest) => {
   // Only this page needs the font for paper, so others don't load it.
@@ -35,18 +54,26 @@ const makePdf = async (part: Part, test: PrintedTest) => {
   return { test: printTest, key: printKey, all: printAll }[part](test);
 };
 
+const savePdf = async (part: Part, test: PrintedTest) => {
+  const pdf = await makePdf(part, test);
+  const kind =
+    test.subject === "math" ? "general-math" : `number-sense-${test.level}`;
+  const name = `${kind}-${testCode(test)}`;
+  download(part === "test" ? name : `${name}-${part}`, pdf);
+};
+
 const PrintCard = ({ print }: { print: PrintSummary }) => {
   const save = useMutation({
     mutationFn: async (part: Part) => {
-      const pdf = await makePdf(part, await getPrint(print.id));
-      const name = `number-sense-${print.level}-${testCode(print)}`;
-      download(part === "test" ? name : `${name}-${part}`, pdf);
+      await savePdf(part, await getPrint(print.id));
     },
   });
   return (
     <View className="gap-3 rounded-[18px] border border-line bg-card px-4 py-3.5">
       <View>
-        <Text className="text-[19px] font-semibold">{LEVELS[print.level]}</Text>
+        <Text className="text-[19px] font-semibold">
+          {SUBJECTS[print.subject]}, {LEVELS[print.level].toLowerCase()}
+        </Text>
         <Text className="text-[15px] text-soft">
           {testCode(print)}, {day(print.created_at)}
         </Text>
@@ -76,7 +103,12 @@ const PrintCard = ({ print }: { print: PrintSummary }) => {
 const Prints = () => {
   const { data, isError, refetch } = usePrints();
   const make = useMakePrint();
-  const [level, setLevel] = useState<PrintSummary["level"]>();
+  const [latest, setLatest] = useState<string>();
+  const print = useMutation({
+    mutationFn: async (kind: Kind) => {
+      await savePdf("test", await make.mutateAsync(kind));
+    },
+  });
 
   if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
 
@@ -84,8 +116,8 @@ const Prints = () => {
   const maker = locked ? (
     <View className="gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
       <Text className="leading-6">
-        Making new tests is part of the membership. You can still print the ones
-        you made.
+        New tests are part of the membership. You can still print the ones
+        below.
       </Text>
       <Link href="/membership" className="self-start py-1">
         <Text className="underline font-semibold">About the membership</Text>
@@ -94,29 +126,27 @@ const Prints = () => {
   ) : (
     <>
       <View className="gap-3">
-        {(["elementary", "middle"] as const).map((x) => (
+        {KINDS.map(({ label, ...kind }) => (
           <Button
-            key={x}
-            look={x === "elementary" ? "strong" : "outline"}
-            loading={make.isPending && level === x}
-            disabled={make.isPending || !left}
+            key={label}
+            look="outline"
+            loading={print.isPending && latest === label}
+            disabled={print.isPending || !left}
             onPress={() => {
-              setLevel(x);
-              make.mutate(x);
+              setLatest(label);
+              print.mutate(kind);
             }}
           >
-            {x === "elementary"
-              ? "Make an elementary test"
-              : "Make a middle school test"}
+            {label}
           </Button>
         ))}
       </View>
       <Text className="text-center text-[15px] text-soft">
         {left
           ? `${left.toString()} of 10 left this month`
-          : "You made all 10 for this month. You can make more next month."}
+          : "You printed all 10 new tests for this month. You can still print the ones below again."}
       </Text>
-      <Problem>{make.error ? messageFor(make.error) : ""}</Problem>
+      <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
     </>
   );
   return (
@@ -159,15 +189,13 @@ const Sample = () => {
 export default function TeachersScreen() {
   const { session, loading } = useSession();
   return (
-    <PlainPage title="Number sense tests to print" parent="/tests">
+    <PlainPage title="Print new tests" parent="/tests">
       <Text className="text-lg leading-7">
-        Make a new test for your class, math club or practice at home. Each has
-        80 problems for 10 minutes, on both sides of one sheet of paper, and
-        comes with an answer key and solutions.
+        New problems every time, with an answer key and solutions.
       </Text>
       {Platform.OS !== "web" ? (
         <Text className="text-lg leading-7">
-          To make one, open numblitz.app/teachers on a computer.
+          To print one, open numblitz.app/teachers on a computer.
         </Text>
       ) : session ? (
         <Prints />
@@ -177,18 +205,18 @@ export default function TeachersScreen() {
         <>
           <Sample />
           <Text className="text-lg leading-7">
-            Sign in to make your own, so that you can find them again.
+            Sign in to print new ones and find them again later.
           </Text>
           <SignInChoices to="/teachers" />
           <PrivacyLink />
         </>
       )}
       <Text className="text-lg leading-7">
-        Students can also compete online on Saturdays. A parent signs each
-        student up.{" "}
+        There is also a{" "}
         <Link href="/tournament" className="underline">
-          See the competitions
-        </Link>
+          live online competition
+        </Link>{" "}
+        every Saturday.
       </Text>
     </PlainPage>
   );
