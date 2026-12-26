@@ -322,7 +322,7 @@ const main = async () => {
 
   await check("sections and the school switch", async () => {
     for (const [section, words] of [
-      ["Tests", /^A real test every Saturday/],
+      ["Tests", /^Saturday competitions, Timed/],
       ["Compete", "Compete"],
       ["Progress", "Tricks done by topic"],
     ]) {
@@ -332,7 +332,7 @@ const main = async () => {
       phone.shot(`section ${section}`);
     }
     await phone.tap("Tricks");
-    const drawer = /^Algebra and graphs, 0 of/;
+    const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
     await sleep(500);
@@ -388,7 +388,7 @@ const main = async () => {
     phone.shot("search for a problem");
     await phone.saveTree("search");
     await phone.tap("Clear");
-    await phone.find(/^Type it the way you see it/);
+    await phone.find(/^Type a problem to see which tricks/);
     phone.shot("search with nothing typed");
     for (const typed of ["r", "ro", "rom", "roma", "roman"]) {
       await phone.type(typed.slice(-1));
@@ -451,14 +451,14 @@ const main = async () => {
     await phone.find(/^Next trick: /);
     expect(state.scores.length === 0, "a score was saved without an account");
     await phone.tap("Sign in");
-    await phone.find("Sign in with Apple");
+    await phone.find("Continue with Apple");
     await sleep(500);
     phone.shot("signed out profile");
     await phone.tap("Privacy policy");
     await phone.find("owner@example.com");
     phone.shot("privacy policy");
     await phone.tap("Back");
-    await phone.find("Sign in with Apple");
+    await phone.find("Continue with Apple");
     await signIn();
     await phone.find("About your student");
     await phone.tap("5");
@@ -493,12 +493,12 @@ const main = async () => {
     await answerAll(problems, { mistakes, blanks, name: "mixed quiz" });
     await expectResult(17);
     await phone.find("2 wrong, 1 skipped");
-    await phone.find(/^This score was not saved/);
+    await phone.find(/^This score wasn’t saved/);
     await sleep(500);
     phone.shot("results with mistakes");
     await phone.saveTree("results");
     await phone.tap("Try again");
-    await phone.waitGone(/^This score was not saved/);
+    await phone.waitGone(/^This score wasn’t saved/);
     const [saved] = state.scores;
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
     expect(
@@ -633,7 +633,7 @@ const main = async () => {
     );
     expect(buttons.length, "no Finish button");
     await phone.tapElement(buttons.at(-1));
-    await phone.find(`${open} questions have no answer. Finish now?`);
+    await phone.find(`${open} questions have no answer.\nFinish now?`);
     phone.shot(`finish a test with ${open} open`);
     await phone.tap("Finish test");
   };
@@ -765,7 +765,7 @@ const main = async () => {
 
     await openCompetitions();
     await phone.tapFirst("Start");
-    await phone.find(/You can change any answer until the end/);
+    await phone.find(/You can change your answers until time is up/);
     await phone.tap("Yes, start the test");
     await phone.find(answered(0, total));
     await sleep(1500);
