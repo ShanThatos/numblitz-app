@@ -420,6 +420,8 @@ const main = async () => {
     await phone.find(HOME);
   });
 
+  // The halves should take equally long, and the time limit is in the first.
+  part = TIME_LIMIT ? 2 : 1;
   // The second letter is the one at risk, just after the app was opened.
   await check("search box keeps every letter", async () => {
     for (let round = 1; round <= 8; round++) {
@@ -431,6 +433,7 @@ const main = async () => {
     }
   });
 
+  part = 2;
   await check("search box takes the same text from the app twice", async () => {
     await openSearch();
     for (let round = 1; round <= 3; round++) {
