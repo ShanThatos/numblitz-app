@@ -336,6 +336,7 @@ alter table public.owner_mail add constraint owner_mail_subject_check CHECK (((c
 alter table public.printed_tests add constraint printed_tests_subject_check CHECK ((subject = ANY (ARRAY['number_sense'::text, 'math'::text])));
 alter table public.printed_files add constraint printed_files_file_check CHECK ((file = ANY (ARRAY['test'::text, 'key'::text, 'all'::text])));
 alter table public.printed_files add constraint printed_files_pdf_check CHECK ((length(pdf) <= 400000));
+alter table public.printed_tests add constraint printed_tests_number_sense_without_choices CHECK (((subject <> 'number_sense'::text) OR (NOT jsonb_path_exists(questions, 'strict $[*]?(@."choices".type() == "array" || @."format" == "multiplechoice")'::jsonpath))));
 alter table public.printed_tests add constraint printed_tests_level_check CHECK ((level = ANY (ARRAY['elementary'::text, 'middle'::text])));
 alter table public.profiles add constraint profiles_grade_check CHECK (((grade >= 3) AND (grade <= 8)));
 alter table public.stripe_setup add constraint stripe_setup_only_row_check CHECK (only_row);
