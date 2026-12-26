@@ -154,6 +154,7 @@ jobs:
           path: wda/products
           key: wda-products-${{ env.WDA_VERSION }}
           fail-on-cache-miss: true
+      # Started by itself, the tool needs no Xcode beside it, which is slow.
       - name: Start the simulator with the app and the tool
         run: |
           runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
@@ -162,7 +163,10 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
-          xcrun simctl install "$UDID" wda/products/*-iphonesimulator/WebDriverAgentRunner-Runner.app
+          runner="$(ls -d wda/products/*-iphonesimulator/WebDriverAgentRunner-Runner.app)"
+          xcrun simctl install "$UDID" "$runner"
+          SIMCTL_CHILD_USE_PORT=8100 nohup xcrun simctl launch --console-pty "$UDID" \
+            "$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$runner/Info.plist")" > wda.log 2>&1 &
       - name: Use the app
         env:
           ONLY: ${{ inputs.only }}
@@ -173,7 +177,7 @@ jobs:
           mkdir -p pictures
           xcrun simctl spawn "$UDID" log show --last 30m --style compact \
             --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR messageType == fault)' > pictures/app.log || true
-          tail -qc 200000 driver-*.log > pictures/driver.log
+          tail -c 200000 wda.log > pictures/driver.log
           cp ~/Library/Logs/DiagnosticReports/NumBlitz* pictures/ 2>/dev/null || true
           if grep "Math page" pictures/app.log; then
             echo "::error::A page that shows maths had an error"

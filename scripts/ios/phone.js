@@ -6,15 +6,12 @@ const path = require("node:path");
 
 const WDA = "http://127.0.0.1:8100";
 const BUNDLE = "com.shanthatos.numblitz";
-const DRIVER = "com.facebook.WebDriverAgentRunner.xctrunner";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const simctl = (...args) =>
   execFileSync("xcrun", ["simctl", ...args], {
     encoding: "utf8",
     timeout: 120_000,
-    // `simctl launch` hands this to the driver.
-    env: { ...process.env, SIMCTL_CHILD_USE_PORT: new URL(WDA).port },
   });
 
 class Phone {
@@ -76,37 +73,20 @@ class Phone {
     return value;
   }
 
-  // Without Xcode beside it, which would slow the Mac down.
-  startDriver(tries) {
-    const log = path.resolve(`driver-${tries}.log`);
-    simctl(
-      ...["launch", "--terminate-running-process", `--stderr=${log}`],
-      ...[this.udid, DRIVER],
-    );
-  }
-
-  // The workflow installs WebDriverAgent on the simulator before this runs. When
-  // a new simulator is very busy, it gives up after 30 seconds and never answers
-  // ("Failed to background test runner"), so then it is started again.
+  // The workflow starts WebDriverAgent on the simulator before this runs.
   async connect() {
+    // The first start after a new simulator boots can take minutes.
     const started = Date.now();
-    for (let tries = 1; ; tries++) {
-      this.startDriver(tries);
-      const end = Date.now() + 90_000;
-      let error;
-      while (Date.now() < end) {
-        error = await this.call("GET", "/status").then(
-          () => null,
-          (reason) => reason,
-        );
-        if (!error) break;
+    for (let tries = 0; ; tries++) {
+      try {
+        await this.call("GET", "/status");
+        break;
+      } catch (error) {
+        if (tries > 270) {
+          this.shot("FAIL no connection");
+          throw error;
+        }
         await sleep(1000);
-      }
-      if (!error) break;
-      console.log(`      the driver did not answer, try ${tries}`);
-      if (tries === 4) {
-        this.shot("FAIL no connection");
-        throw error;
       }
     }
     console.log(
