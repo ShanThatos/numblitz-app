@@ -824,7 +824,7 @@ const main = async () => {
 
   await check("tricks that explain an idea", async () => {
     for (const [drawer, trick] of [
-      ["Shapes and measuring", "Right Triangles"],
+      ["Shapes and Measuring", "Right Triangles"],
       ["Counting and Averages", "Counting & Probability"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `));

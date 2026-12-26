@@ -39,7 +39,7 @@ tip Each power of 2 is double the one before.
 | the base : 2
 | the exponent : 5
 learn What an exponent says
-say The small number, the **exponent**, counts how many times the big number, the **base**, is multiplied.
+say The small number, the **exponent**, says how many of the big number, the **base**, to multiply together.
 show 2 × 2 × 2 × 2 × 2 = 32
 learn Multiplying: count them all
 say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s.
