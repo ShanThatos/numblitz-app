@@ -200,9 +200,16 @@ const expectResult = async (correct, timeout) => {
   await phone.find(`${correct} right`);
 };
 
+// Also away from the bar at the bottom, which would get the tap.
 const scrollTo = async (wanted) => {
   for (let tries = 0; tries < 8; tries++) {
-    if (phone.pick(await phone.elements(), wanted)) return;
+    const elements = await phone.elements();
+    const found = phone.pick(elements, wanted);
+    const bar = elements.find(
+      (x) => x.type === "Link" && x.label === "Compete",
+    );
+    const end = bar && bar.y > phone.screen.height / 2 ? bar.y : Infinity;
+    if (found && found.y + found.height < end) return;
     await phone.scroll();
   }
   throw new Error(`${wanted} is not on the page`);
@@ -275,7 +282,7 @@ const main = async () => {
 
   await check("sections and the school switch", async () => {
     for (const [section, words] of [
-      ["Tests", "A real test every Saturday"],
+      ["Tests", /^A real test every Saturday/],
       ["Compete", "Compete"],
       ["Progress", "Tricks done"],
     ]) {
@@ -314,6 +321,7 @@ const main = async () => {
     await phone.tap("Back");
     await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
+    await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
     await phone.find("Quiz, 5:00");
     await sleep(1000);
