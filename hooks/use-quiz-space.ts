@@ -18,6 +18,6 @@ export default function useQuizSpace() {
     window.matchMedia("(pointer: fine)").matches;
   const keyHeight = sideways
     ? clamp((space - 24) / 4 - 8, 34, 58)
-    : clamp((space - 270) / 5 - 8, 36, 58);
+    : clamp((space - 270) / 4 - 8, 44, 60);
   return { width, space, sideways, hasKeyboard, keyHeight };
 }
