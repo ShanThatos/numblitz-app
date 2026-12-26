@@ -118,19 +118,31 @@ jobs:
           mv derived/Build/Products products
 
   use:
-    name: Use the app on ${{ matrix.device }}
+    name: Use the app on ${{ matrix.device }}, part ${{ matrix.part }}
     needs: [app, driver]
     runs-on: macos-26
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - device: iPhone 17
-            options: ""
-          - device: iPad (A16)
-            options: --time-limit
+        # GitHub gives this account 5 Macs at a time, for all runs together. The
+        # iPad has not found a bug yet that the iPhone missed, so a pull request
+        # uses only the iPhone.
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[
+          {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2}
+          ]' || '[
+          {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2},
+          {"device":"iPad (A16)","part":1,"options":"--time-limit"}, {"device":"iPad (A16)","part":2}
+          ]') }}
     steps:
+      # It starts while the files arrive.
+      - name: Start the simulator
+        run: |
+          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
+          udid="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          echo "$runtime"
+          xcrun simctl boot "$udid"
       - uses: actions/checkout@v7
       - uses: actions/cache/restore@v5
         with:
@@ -144,36 +156,18 @@ jobs:
           path: wda/products
           key: wda-products-${{ env.WDA_VERSION }}
           fail-on-cache-miss: true
-      - name: Start the simulator
+      # Started by itself, the tool needs no Xcode beside it, which is slow.
+      - name: Put the app and the tool on it
         run: |
-          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
-          udid="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
-          echo "UDID=$udid" >> "$GITHUB_ENV"
-          echo "$runtime"
-          xcrun simctl bootstatus "$udid" -b
-          xcrun simctl install "$udid" build/NumBlitz.app
-          # Without this, Xcode films the screen the whole time, which slows it down.
-          python3 - wda/products/*.xctestrun <<'PYTHON'
-          import plistlib, sys
-          def visit(node):
-              if isinstance(node, dict):
-                  if "TestBundlePath" in node:
-                      node["SystemAttachmentLifetime"] = "deleteAlways"
-                      node["PreferredScreenCaptureFormat"] = "screenshots"
-                  node = list(node.values())
-              if isinstance(node, list):
-                  for item in node:
-                      visit(item)
-          with open(sys.argv[1], "rb") as file:
-              run = plistlib.load(file)
-          visit(run)
-          with open(sys.argv[1], "wb") as file:
-              plistlib.dump(run, file)
-          PYTHON
-          nohup xcodebuild test-without-building -xctestrun wda/products/*.xctestrun \
-            -destination "id=$udid" -derivedDataPath wda/run > wda.log 2>&1 &
+          xcrun simctl bootstatus "$UDID" > boot.log
+          tail -1 boot.log
+          xcrun simctl install "$UDID" build/NumBlitz.app
+          runner="$(ls -d wda/products/*-iphonesimulator/WebDriverAgentRunner-Runner.app)"
+          xcrun simctl install "$UDID" "$runner"
+          SIMCTL_CHILD_USE_PORT=8100 nohup xcrun simctl launch --console-pty "$UDID" \
+            "$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$runner/Info.plist")" > wda.log 2>&1 &
       - name: Use the app
-        run: node scripts/ios/test.js "$UDID" pictures ${{ matrix.options }}
+        run: node scripts/ios/test.js "$UDID" pictures --part=${{ matrix.part }} ${{ matrix.options }}
       - if: ${{ !cancelled() }}
         name: Collect what the app logged
         run: |
@@ -189,6 +183,6 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:
-          name: pictures ${{ matrix.device }}
+          name: pictures ${{ matrix.device }} part ${{ matrix.part }}
           path: pictures
           retention-days: 30

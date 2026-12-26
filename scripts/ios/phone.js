@@ -19,9 +19,39 @@ class Phone {
     this.udid = udid;
     this.outDir = outDir;
     this.shots = 0;
+    // What was on the screen when it was last read.
+    this.seen = [];
+    this.spent = {};
   }
 
-  async call(method, route, body) {
+  // Adds up where the time goes, by kind of request.
+  async timed(kind, run) {
+    const started = Date.now();
+    try {
+      return await run();
+    } finally {
+      const sum = (this.spent[kind] ??= { times: 0, ms: 0 });
+      sum.times++;
+      sum.ms += Date.now() - started;
+    }
+  }
+
+  timeSpent() {
+    return Object.entries(this.spent)
+      .sort(([, a], [, b]) => b.ms - a.ms)
+      .map(
+        ([kind, { times, ms }]) =>
+          `${kind} ${times} times, ${(ms / 1000).toFixed(0)}s`,
+      )
+      .join("; ");
+  }
+
+  call(method, route, body) {
+    const kind = route.replace(/^\/session\/[^/]+/, "").replace(/\?.*/, "");
+    return this.timed(kind || route, () => this.request(method, route, body));
+  }
+
+  async request(method, route, body) {
     const send = () =>
       fetch(WDA + route, {
         method,
@@ -161,6 +191,7 @@ class Phone {
       (node.children ?? []).forEach(walk);
     };
     walk(tree);
+    this.seen = list;
     [this.screen] = list;
     return list;
   }
