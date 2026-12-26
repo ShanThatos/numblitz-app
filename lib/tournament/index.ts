@@ -77,6 +77,19 @@ export const testsFor = (competition: Tournament[]) =>
 export const competitionDay = (opens: string) =>
   DateTime.fromISO(opens, { zone: TEXAS }).toFormat("cccc, LLLL d");
 
+/** The same as `hours`, without the first day. */
+export const timesOf = (tournament: Parameters<typeof hours>[0]) =>
+  hours(tournament).slice(`${competitionDay(tournament.opens_at)}, `.length);
+
+/** "January 9", once for all tests of a day, in Texas. */
+export const daysOf = (tests: Pick<Tournament, "opens_at">[]) => [
+  ...new Set(
+    tests.map(({ opens_at: opens }) =>
+      DateTime.fromISO(opens, { zone: TEXAS }).toFormat("LLLL d"),
+    ),
+  ),
+];
+
 /** "March 31", in the time zone of the device. */
 export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");
 

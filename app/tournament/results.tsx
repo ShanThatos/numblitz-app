@@ -101,7 +101,7 @@ export default function TournamentResultsScreen() {
   const { data: tournaments } = useTournaments();
   const isOut = !!review?.out;
   const isPractice = review?.contest === null;
-  const goBack = useGoBack(isPractice ? "/profile" : "/tournament");
+  const goBack = useGoBack(isPractice ? "/tests" : "/tournament");
   const {
     data: ranking,
     isError: rankingFailed,

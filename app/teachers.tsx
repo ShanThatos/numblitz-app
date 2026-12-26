@@ -159,7 +159,7 @@ const Sample = () => {
 export default function TeachersScreen() {
   const { session, loading } = useSession();
   return (
-    <PlainPage title="Number sense tests to print" parent="/">
+    <PlainPage title="Number sense tests to print" parent="/tests">
       <Text className="text-lg leading-7">
         Make a new test for your class, math club or practice at home. Each has
         80 problems for 10 minutes, on both sides of one sheet of paper, and

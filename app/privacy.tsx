@@ -53,7 +53,7 @@ export default function PrivacyScreen() {
       className="max-w-[640px] gap-8"
     >
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 25, 2026</Text>
+        <Text className="text-soft">Last updated: December 26, 2026</Text>
         <Paragraph>
           NumBlitz teaches mental math tricks on numblitz.app and in the
           NumBlitz app for iPhone and iPad. Many of our students are under 13.
@@ -92,7 +92,7 @@ export default function PrivacyScreen() {
           rows={[
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
+              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [

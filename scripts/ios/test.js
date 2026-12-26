@@ -16,6 +16,7 @@ const TIME_LIMIT = process.argv.includes("--time-limit");
 const TOTAL = 20;
 const HOME = "Type a problem or a trick";
 const ELEVEN = "Multiplying by 11";
+const FIRST_DRAWER = /^Times one number, \d+ of/;
 
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
@@ -110,8 +111,14 @@ const tapKeyboard = async (digits) => {
   }
 };
 
+// On a wide iPad it is open from the start, and tapping it again changes nothing.
+const openFirstDrawer = async (trick = ELEVEN) => {
+  await phone.tapWhenStill(FIRST_DRAWER);
+  await phone.find(trick);
+};
+
 const openEleven = async () => {
-  // The first drawer is already open.
+  await openFirstDrawer();
   await phone.tapWhenStill(ELEVEN);
   await phone.find("Quiz, 5:00");
   await phone.waitGone(HOME);
@@ -208,9 +215,16 @@ const expectResult = async (correct, timeout) => {
   await phone.find(`${correct} right`);
 };
 
+// Also away from the bar at the bottom, which would get the tap.
 const scrollTo = async (wanted) => {
   for (let tries = 0; tries < 8; tries++) {
-    if (phone.pick(await phone.elements(), wanted)) return;
+    const elements = await phone.elements();
+    const found = phone.pick(elements, wanted);
+    const bar = elements.find(
+      (x) => x.type === "Link" && x.label === "Compete",
+    );
+    const end = bar && bar.y > phone.screen.height / 2 ? bar.y : Infinity;
+    if (found && found.y + found.height < end) return;
     await phone.scroll();
   }
   throw new Error(`${wanted} is not on the page`);
@@ -288,15 +302,19 @@ const main = async () => {
 
   await warmUp();
   await check("home page and its drawers", async () => {
-    await phone.find(ELEVEN);
+    await phone.find(FIRST_DRAWER);
     await sleep(1000);
     phone.shot("home");
     await phone.saveTree("home");
-    const title = await phone.find("Tricks");
+    // In the same row as the title.
+    const title = await phone.find("Account");
     expect(
       phone.isTablet() || title.y > 50,
       "the page title is behind the camera and clock",
     );
+    await openFirstDrawer();
+    await sleep(500);
+    phone.shot("a drawer");
     await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
     await scrollTo("Percent of a Number");
@@ -305,10 +323,32 @@ const main = async () => {
     phone.shot("another drawer");
   });
 
+  await check("sections and the school switch", async () => {
+    for (const [section, words] of [
+      ["Tests", /^A real test every Saturday/],
+      ["Compete", "Compete"],
+      ["Progress", "Tricks done"],
+    ]) {
+      await phone.tap(section);
+      await phone.find(words);
+      await sleep(1000);
+      phone.shot(`section ${section}`);
+    }
+    await phone.tap("Tricks");
+    const drawer = /^Algebra and graphs, 0 of/;
+    const { label } = await phone.find(drawer);
+    await phone.tap("Elementary");
+    await sleep(500);
+    phone.shot("elementary");
+    const { label: elementary } = await phone.find(drawer);
+    expect(label !== elementary, `the switch still shows ${label}`);
+    await phone.tap("Middle school");
+  });
+
   state.delay = 8000;
   await check("a slow connection", async () => {
     phone.shot("waiting for tricks");
-    await phone.find(ELEVEN);
+    await phone.find(FIRST_DRAWER);
   });
   state.delay = 0;
 
@@ -324,6 +364,9 @@ const main = async () => {
     await phone.tap("Back");
     await scrollTo(/^Fractions and percents, 0 of/);
     await phone.tap(/^Fractions and percents, 0 of/);
+    // The drawer above closes at the same time, which moves this one.
+    await sleep(1500);
+    await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
     await phone.find("Quiz, 5:00");
     await sleep(1000);
@@ -480,40 +523,47 @@ const main = async () => {
 
   await check("still signed in after a restart, with scores", async () => {
     await phone.find(/^Times one number, 1 of/);
-    await phone.find(`${ELEVEN}, done`);
+    await openFirstDrawer(`${ELEVEN}, done`);
     await sleep(500);
     phone.shot("home with a trick done");
-    await phone.tap("My scores");
+    await phone.tap("Account");
     await phone.find("Test Learner");
-    await phone.find(/^85%/);
+    await sleep(500);
+    phone.shot("account");
+    await phone.tap("Progress");
+    await scrollTo(/^Quizzes/);
+    await phone.tapWhenStill(/^Quizzes/);
+    await scrollTo(/^85%/);
     phone.shot("my scores");
     await phone.tap(/^85%/);
     await phone.find("17 right");
     await sleep(500);
     phone.shot("an earlier quiz");
     await phone.tap("Close");
-    await phone.find("Test Learner");
+    await phone.find(/^85%/);
   });
 
   await check("dark colors", async () => {
-    await phone.tap("My scores");
+    await phone.tap("Account");
     await phone.tap("Dark");
     await sleep(800);
-    phone.shot("dark scores");
-    await phone.tap("Back");
+    phone.shot("dark account");
+    await phone.tap("Tricks");
     await phone.find(HOME);
+    await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
     await phone.tapWhenStill(`${ELEVEN}, done`);
     await phone.find("Quiz, 5:00");
     await sleep(800);
     phone.shot("dark trick page");
     await phone.tap("Back");
-    await phone.tap("My scores");
+    await phone.tap("Account");
     await phone.tap("Like my device");
   });
 
   if (TIME_LIMIT) {
     await check("quiz that runs out of time", async () => {
+      await openFirstDrawer(`${ELEVEN}, done`);
       await phone.tapWhenStill(`${ELEVEN}, done`);
       const problems = await startQuiz();
       for (const index of [0, 1]) {
@@ -530,7 +580,7 @@ const main = async () => {
   }
 
   await check("sign out and delete the account", async () => {
-    await phone.tap("My scores");
+    await phone.tap("Account");
     await phone.find("Test Learner");
     await scrollTo("Sign out");
     await phone.tap("Sign out");
@@ -548,7 +598,7 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(ELEVEN);
+    await phone.find(/^Times one number, 0 of/);
     phone.shot("after deleting the account");
   });
 
@@ -557,8 +607,8 @@ const main = async () => {
   contest.state.numberSense = numberSense;
   const lastTest = () => Object.values(contest.state.entries).at(-1);
   const openCompetitions = async () => {
-    await phone.tapWhenStill("Saturday competitions");
-    await phone.find("Virtual math competitions");
+    await phone.tapWhenStill("Compete");
+    await phone.find("Virtual math competition");
     await sleep(500);
   };
   // Apple allows no word about paying on the website.
@@ -603,6 +653,9 @@ const main = async () => {
     await scrollTo(/Apple is not a sponsor/);
     phone.shot("competition rules");
     await expectNothingToBuy();
+    // Back up, where the button is.
+    await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
     await phone.tap("Sign up");
     await phone.find("Sign up your student");
     await phone.tap("6");
@@ -779,6 +832,7 @@ const main = async () => {
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `));
+      await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
       await phone.find("Quiz, 5:00");
@@ -796,12 +850,10 @@ const main = async () => {
 
   contest.state.member = true;
   await check("practice tests of a member", async () => {
-    await phone.tap("My scores");
-    await phone.find("Maya’s progress");
-    await phone.find("Number sense test");
+    await phone.tap("Tests");
+    await phone.find("Timed practice");
     await sleep(500);
-    phone.shot("progress");
-    await scrollTo("Start");
+    phone.shot("tests of a member");
     await phone.tapFirst("Start");
     await phone.find(answered(0, 12));
     await sleep(1000);
@@ -813,7 +865,11 @@ const main = async () => {
     await sleep(500);
     phone.shot("practice test results");
     await phone.tap("Close");
+    await phone.find("Timed practice");
+    await phone.tap("Progress");
     await phone.find("Maya’s progress");
+    await sleep(500);
+    phone.shot("progress");
     await scrollTo("General math competitions");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
@@ -822,11 +878,12 @@ const main = async () => {
       !words.some((x) => /\$10\b|a month|\bpay\b/i.test(x)),
       "the progress page speaks of paying",
     );
-    await scrollTo("Settings");
-    await phone.tap("Settings");
+    // The page is scrolled down, away from the button.
+    await phone.tap("Tests");
+    await phone.tap("Account");
     await scrollTo("Membership");
     await sleep(500);
-    phone.shot("settings of a member");
+    phone.shot("account of a member");
     await phone.waitGone("See more");
   });
 
@@ -835,7 +892,7 @@ const main = async () => {
   const started = async (update) => {
     state.runningUpdate = null;
     await phone.launch();
-    await phone.find(ELEVEN);
+    await phone.find(FIRST_DRAWER);
     await until("the app to ask for updates", () => state.runningUpdate);
     expect(
       state.runningUpdate === update,
@@ -869,14 +926,14 @@ const main = async () => {
     await fetched(backend.makeUpdate('throw new Error("broken on purpose");'));
     // The first start fails and goes back by itself.
     await phone.launch();
-    await phone.find(ELEVEN);
+    await phone.find(FIRST_DRAWER);
     await started(newCode.id);
   });
 
   await check("an update can be undone", async () => {
     state.update = backend.BACK_TO_BUILT_IN;
     await phone.launch();
-    await phone.find(ELEVEN);
+    await phone.find(FIRST_DRAWER);
     await sleep(5000);
     await started(state.builtInUpdate);
     phone.shot("home after undoing an update");

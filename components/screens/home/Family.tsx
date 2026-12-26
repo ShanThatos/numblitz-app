@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { TrickSummary } from "~/api/tricks";
+import { FamilyWithTricks } from "~/api/families";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
@@ -7,27 +7,13 @@ import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-export interface FamilyWithTricks {
-  name: string;
-  title: string;
-  tricks: TrickSummary[];
-  done: number;
-}
-
-const Ticks = ({ count, done }: { count: number; done: number }) => (
-  <View
-    aria-hidden
-    className={cn("flex-row", count > 16 ? "gap-0.5" : "gap-[3px]")}
-  >
-    {Array.from({ length: count }, (_, i) => (
-      <View
-        key={i}
-        className={cn(
-          "h-2.5 flex-1 rounded-[3px] border",
-          i < done ? "border-tick bg-tick" : "border-line bg-pale",
-        )}
-      />
-    ))}
+/** How much of something is done. */
+export const DoneBar = ({ count, done }: { count: number; done: number }) => (
+  <View aria-hidden className="h-1.5 overflow-hidden rounded-full bg-pale">
+    <View
+      className="h-1.5 rounded-full bg-tick"
+      style={{ width: `${((100 * done) / count).toString()}%` as `${number}%` }}
+    />
   </View>
 );
 
@@ -54,8 +40,12 @@ export function Family({
   return (
     <View
       className={cn(
-        "rounded-[18px] border border-line web:transition-colors web:duration-200",
-        selected ? "bg-pale" : "bg-card",
+        "rounded-[18px] border web:transition-colors web:duration-200",
+        selected
+          ? "border-line bg-pale"
+          : isDrawer
+            ? "border-line bg-card"
+            : "border-transparent web:hover:bg-card",
       )}
     >
       <Pressable
@@ -63,11 +53,21 @@ export function Family({
         aria-label={`${title}, ${done.toString()} of ${count.toString()} done`}
         aria-expanded={isDrawer ? selected : undefined}
         aria-pressed={isDrawer ? undefined : selected}
-        className="gap-[9px] px-3.5 pb-3 pt-[11px] active:opacity-70"
+        className={cn(
+          "min-h-[52px] justify-center gap-1.5 px-3.5 active:opacity-70",
+          isDrawer && !selected && "pb-2 pt-1.5",
+        )}
         onPress={onPress}
       >
         <View className="flex-row items-center justify-between gap-2">
-          <Text className="shrink text-lg leading-6 font-bold">{title}</Text>
+          <Text
+            className={cn(
+              "shrink text-[17px] leading-6",
+              isDrawer || selected ? "font-bold" : "font-medium",
+            )}
+          >
+            {title}
+          </Text>
           <View className="flex-row items-center gap-2">
             <Text className="text-[15px] text-soft">
               {done} of {count}
@@ -79,7 +79,7 @@ export function Family({
             )}
           </View>
         </View>
-        <Ticks count={count} done={done} />
+        {isDrawer && !selected && <DoneBar count={count} done={done} />}
       </Pressable>
       {isDrawer && (
         <Drawer open={selected}>

@@ -18,11 +18,12 @@ export const SignInChoices = ({
   <View className="mx-auto w-full max-w-[340px] gap-3">
     <GoogleSignInButton />
     <AppleSignInButton />
-    <Link
-      href={{ pathname: "/profile/email", params: { to } }}
-      className="self-center py-2"
-    >
-      <Text className="underline font-semibold">Use an email code instead</Text>
-    </Link>
+    <View className="self-center py-2">
+      <Link href={{ pathname: "/profile/email", params: { to } }}>
+        <Text className="underline font-semibold">
+          Use an email code instead
+        </Text>
+      </Link>
+    </View>
   </View>
 );

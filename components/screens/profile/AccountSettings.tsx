@@ -1,14 +1,18 @@
+import { ComponentProps } from "react";
 import { useMembership } from "~/api/membership";
 import { useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
-import { PrivacyLink } from "~/components/ui/PrivacyLink";
+import { LinkRows } from "~/components/ui/LinkRows";
 import { Text } from "~/components/ui/Text";
 import { supabase } from "~/lib/clients";
+import { levelFor } from "~/lib/level";
 import { membershipNote } from "~/lib/membership";
 import { ColorMode, useColorMode } from "~/lib/theme";
+import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
+import { User } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
 
@@ -88,22 +92,42 @@ const MembershipRow = () => {
   );
 };
 
-const StudentRow = () => {
+const StudentCard = () => {
   const router = useRouter();
   const { data: profile } = useProfile();
   if (!profile) return null;
-  const { full_name: name, grade } = profile.data;
+  const { full_name: fullName, grade } = profile.data;
+  // Older versions of the app could save a blank one.
+  const name = fullName?.trim() ?? "";
+  const level = levelFor(null, grade);
+  const isKnown = !!name && !!grade;
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
         Student
       </Text>
-      <View className="flex-row items-center gap-3">
-        <Text className="flex-1 text-[17px]">
-          {name && grade
-            ? `${name}, grade ${grade.toString()}`
-            : "No name and grade yet"}
-        </Text>
+      <View className="gap-3.5 rounded-[20px] bg-pale p-4">
+        <View className="flex-row items-center gap-3.5">
+          <View className="h-14 w-14 items-center justify-center rounded-full bg-coral">
+            {name ? (
+              <Text className="text-2xl text-ink font-bold">
+                {name.charAt(0).toUpperCase()}
+              </Text>
+            ) : (
+              <User size={28} color="#121014" />
+            )}
+          </View>
+          <View className="flex-1">
+            <Text className="text-[22px] leading-7 font-bold">
+              {name || "No name yet"}
+            </Text>
+            <Text className="text-[15px] text-soft">
+              {grade
+                ? `Grade ${grade.toString()}${grade <= 8 ? `, ${LEVELS[level].toLowerCase()}` : ""}`
+                : "No grade yet"}
+            </Text>
+          </View>
+        </View>
         <Button
           small
           look="outline"
@@ -111,21 +135,27 @@ const StudentRow = () => {
             router.push("/profile/student");
           }}
         >
-          {name && grade ? "Change" : "Add"}
+          {isKnown ? "Edit name and grade" : "Add name and grade"}
         </Button>
       </View>
     </View>
   );
 };
 
+const HELP: ComponentProps<typeof LinkRows>["rows"] = [
+  { title: "Help", href: "/support" },
+  { title: "Privacy policy", href: "/privacy" },
+];
+
 /** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
   const { session } = useSession();
   return (
     <>
-      {session && <StudentRow />}
+      {session && <StudentCard />}
       {session && <MembershipRow />}
       <Colors />
+      <LinkRows rows={HELP} />
       {session && (
         <View className="gap-3">
           <Button
@@ -136,7 +166,6 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
             Sign out
           </Button>
           <DeleteAccount onDeleted={onDeleted} />
-          <PrivacyLink className="self-center" />
         </View>
       )}
     </>

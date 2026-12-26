@@ -15,7 +15,7 @@ import { View } from "react-native";
 export default function PastQuizScreen() {
   const router = useRouter();
   const wide = useWideScreen();
-  const goBack = useGoBack("/profile");
+  const goBack = useGoBack("/progress");
   const { session, loading } = useSession();
   const id = parseInt(useLocalSearchParams<{ id: string }>().id);
   const { data, isError, refetch } = usePracticeQuizScore(id);

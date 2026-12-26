@@ -7,7 +7,7 @@ export default function MathPracticeScreen() {
     <TestScreen
       title="General math"
       start={startMathPracticeTest}
-      parent="/profile"
+      parent="/tests"
     />
   );
 }

@@ -238,7 +238,11 @@ const takeQuiz = (context, trick, isPhone = false) =>
       await page.getByText("Sign in to keep this score").waitFor();
       // The device remembers it without an account.
       await page.goto(SITE);
-      await page.getByText(/^[1-9]\d* of \d+ done$/).waitFor();
+      await page
+        .getByRole("button", { name: /, [1-9]\d* of \d+ done$/ })
+
+        .first()
+        .waitFor();
       return `${QUIZ_LENGTH} questions answered, scored 100%`;
     },
   );
@@ -415,7 +419,10 @@ const main = async () => {
       !missing.length,
       `not in the sitemap: ${missing.map(({ name }) => name)}`,
     );
-    expect(!/tournament\/|profile/.test(sitemap), "a private page is listed");
+    expect(
+      !/tournament\/|profile|progress|tests/.test(sitemap),
+      "a private page is listed",
+    );
     expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
     // Three at a time, to go easy on the server.
     const queue = [...tricks];
@@ -467,7 +474,6 @@ const main = async () => {
   });
 
   await checkPage(context, "home page", "/", async (page) => {
-    await page.getByRole("heading", { name: "Tricks", exact: true }).waitFor();
     await page.getByRole("button", { name: `${drawer}, 0 of` }).click();
     await page.getByRole("link", { name: firstInDrawer, exact: true }).click();
     await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
@@ -480,6 +486,35 @@ const main = async () => {
     await input.fill("roman");
     await page.getByRole("link", { name: "Roman Numerals" }).click();
     await page.getByRole("button", { name: "Quiz, 5:00" }).waitFor();
+  });
+  await checkPage(context, "sections", "/", async (page) => {
+    for (const name of ["Tests", "Compete", "Progress"]) {
+      await page.getByRole("link", { name, exact: true }).click();
+      await page
+        .getByRole("heading", { name, exact: true, level: 1 })
+        .waitFor();
+    }
+    // Every trick is on one of the two lists.
+    await page.getByRole("link", { name: "Tricks", exact: true }).click();
+    const count = async () => {
+      const drawers = page.getByRole("button", { name: / of \d+ done$/ });
+      const names = await drawers.evaluateAll((all) =>
+        all.map((x) => x.getAttribute("aria-label")),
+      );
+      return names.reduce(
+        (sum, x) => sum + Number(/(\d+) done$/.exec(x)[1]),
+        0,
+      );
+    };
+    expect(
+      (await count()) === tricks.length,
+      `it lists ${await count()} tricks`,
+    );
+    await page.getByRole("radio", { name: "Elementary" }).click();
+    await page.waitForTimeout(500);
+    const easy = await count();
+    expect(easy > 0 && easy < tricks.length, `elementary lists ${easy} tricks`);
+    return `${easy} elementary tricks`;
   });
   await checkPage(context, "sign-in page", "/profile", async (page) => {
     await page.getByText("Sign in with Google").waitFor();

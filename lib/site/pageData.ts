@@ -11,7 +11,7 @@ const FRESH_MS = 60_000;
 // Longer than that, and the page goes out without it. The app then loads it.
 const LONGEST_MS = 3000;
 
-const SUMMARY = "id,name,category_name,title,family,example";
+const SUMMARY = "id,name,category_name,title,family,example,elementary";
 
 // Values, never promises: a server on Cloudflare can't wait for the promise of
 // another request.

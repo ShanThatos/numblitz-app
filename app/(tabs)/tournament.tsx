@@ -1,14 +1,12 @@
 import { ReactNode } from "react";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
-import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { SplitPagePlaceholder } from "~/components/ui/Placeholders";
-import { SplitPage } from "~/components/ui/SplitPage";
+import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
-import useGoBack from "~/hooks/use-go-back";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
@@ -16,19 +14,17 @@ import {
   datesOf,
   day,
   dayAndHour,
+  daysOf,
   gradesOf,
   hour,
-  hours,
   LEVELS,
   SUBJECTS,
   testsFor,
+  timesOf,
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
-import { ChevronLeft } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
-
-const INK = "#121014";
 
 const Heading = ({ children }: { children: string }) => (
   <Text role="heading" aria-level={2} className="text-xl font-bold">
@@ -56,24 +52,15 @@ const Step = ({
   </View>
 );
 
-/** What is on the tests, how long they take and that there is a score. */
-const aboutTests = (tests: Tournament[]) => {
-  const score = "Your score comes right away.";
-  if (tests.length === 1) {
-    const [{ subject, questions }] = tests;
-    return subject === "math"
-      ? `${questions.toString()} questions with five choices, without a calculator. ${score}`
-      : `${questions.toString()} questions such as 25 × 32, solved in your head. ${score}`;
-  }
-  const lines = tests.map((test) => {
-    const { subject, questions, minutes } = test;
-    const start =
-      subject === "math"
-        ? `General math, for grades ${gradesOf([test.level])}: ${questions.toString()} questions with five choices`
-        : `Number sense: ${questions.toString()} questions such as 25 × 32`;
-    return `${start} in ${minutes.toString()} minutes. Start by ${hour(test.closes_at)}.`;
-  });
-  return [...lines, `No calculators. ${score}`].join("\n");
+/** What is on a test, how long it takes and who takes it. */
+const aboutTest = (test: Tournament, competition: Tournament[]) => {
+  const { subject, questions, minutes, closes_at: closes } = test;
+  const levels = competition
+    .filter((x) => x.subject === subject)
+    .map((x) => x.level);
+  const kind =
+    subject === "math" ? "with five choices" : "such as 25\u00A0×\u00A032";
+  return `Grades ${gradesOf(levels)}. ${questions.toString()} questions ${kind}, in ${minutes.toString()} minutes. Start by ${hour(closes)}.`;
 };
 
 /** What a parent wants to know before signing up. */
@@ -208,18 +195,17 @@ const Test = ({
 export default function TournamentScreen() {
   const router = useRouter();
   const wide = useWideScreen();
-  const goBack = useGoBack("/");
   const { session, loading } = useSession();
   const { data, isError, refetch } = useTournaments();
   const now = useNow();
 
   if (!data || loading) {
     return (
-      <View className="flex-1 bg-page">
+      <SectionPage title="Compete">
         <Loading failed={isError} onRetry={() => void refetch()}>
-          <SplitPagePlaceholder />
+          <StepsPlaceholder />
         </Loading>
-      </View>
+      </SectionPage>
     );
   }
 
@@ -244,176 +230,172 @@ export default function TournamentScreen() {
   const tests = own.length
     ? own
     : testsFor(current.map((x) => ({ ...x, entry: null, suits: true })));
-  const isMath = [...tests, ...byTime].some((x) => x.subject === "math");
-
-  const header = (
-    <View className="-ml-2 flex-row">
-      <IconButton
-        icon={ChevronLeft}
-        label="Back"
-        color={INK}
-        onPress={goBack}
-      />
-    </View>
-  );
-  const title = (
-    <Text
-      role="heading"
-      aria-level={1}
-      className="text-[33px] leading-[38px] tracking-tight text-ink font-bold"
-    >
-      Virtual {isMath ? "math" : "number sense"} competitions
-    </Text>
-  );
-
-  if (!shown) {
-    return (
-      <SplitPage
-        panel={
-          <View className="gap-3">
-            {header}
-            {title}
-          </View>
-        }
-      >
-        <Text className="text-lg">No competition is planned right now.</Text>
-      </SplitPage>
-    );
-  }
-
   const isOver = tests.every((x) => Date.parse(x.closes_at) <= now);
-  const look = wide ? "ink" : "strong";
   const later = byTime.filter(
-    (x) => Date.parse(x.opens_at) > Date.parse(shown.opens_at),
+    (x) => !!shown && Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
   const isFree = ![...current, ...later].some((x) => x.members_only);
   const grades = gradesOf([...current, ...later].map(({ level }) => level));
   const canSignUp = !student && data.open;
   const needsMembership = tests.some((x) => x.members_only) && !data.member;
-  const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
-  return (
-    <SplitPage
-      onRefresh={() => void refetch()}
-      panel={
-        <View className="gap-3">
-          {header}
-          {title}
-          <Text className="text-[17px] leading-6 text-ink">
-            <Text className="text-[17px] text-ink font-bold">
-              {hours(shown)}
-            </Text>
-            {isOver
-              ? "\nThis one has closed."
-              : tests.length > 1
-                ? "\nTake one test or both, at home on a phone, tablet or computer."
-                : `\nIt takes ${tests[0].minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(tests[0].closes_at)}.`}
-          </Text>
-          {later.length > 0 && (
-            <Text className="text-[17px] leading-6 text-ink font-bold">
-              Next: {competitionDay(later[0].opens_at)}
-            </Text>
+
+  if (!shown) {
+    return (
+      <SectionPage title="Compete" onRefresh={() => void refetch()}>
+        <Text className="text-lg">No competition is planned right now.</Text>
+      </SectionPage>
+    );
+  }
+
+  const nextDays = daysOf(later).slice(0, 3);
+  const card = (
+    <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
+      <View className="gap-1">
+        <Text className="text-[15px] text-ink font-semibold">
+          Virtual math competition
+        </Text>
+        <Text
+          role="heading"
+          aria-level={2}
+          className={cn(
+            "tracking-tight text-ink font-bold",
+            wide ? "text-[32px] leading-10" : "text-[25px] leading-8",
           )}
-          {canSignUp && (
-            <Text className="self-start rounded-xl bg-ink px-3 py-1.5 text-[17px] text-coral font-semibold">
-              {isFree ? "Free for" : "For"} grades {grades}
+        >
+          {competitionDay(shown.opens_at)}
+        </Text>
+        <Text className="leading-[23px] text-ink">
+          {isOver
+            ? "This one has closed."
+            : `${timesOf(shown)}, at home.${isFree ? " Free." : ""}`}
+        </Text>
+      </View>
+      <View className="rounded-[14px] bg-[#fff] px-3.5 py-1">
+        {tests.map((test, i) => (
+          <View
+            key={test.id}
+            className={cn("py-2.5", i > 0 && "border-t border-[#FBDDD6]")}
+          >
+            <Text className="text-[17px] text-ink font-semibold">
+              {SUBJECTS[test.subject]}
             </Text>
-          )}
-        </View>
-      }
-      footer={
-        canSignUp ? (
-          <View className="gap-1">
-            <Button
-              look={look}
+            <Text className="text-[15px] leading-[21px] text-[#5E4B47]">
+              {aboutTest(test, current)}
+            </Text>
+          </View>
+        ))}
+      </View>
+      {canSignUp && (
+        <View>
+          <Button
+            look="ink"
+            onPress={() => {
+              router.push("/tournament/join");
+            }}
+          >
+            Sign up
+          </Button>
+          {!session && (
+            <Pressable
+              role="link"
+              className="-mb-2 h-11 items-center justify-center active:opacity-60"
               onPress={() => {
-                router.push("/tournament/join");
+                router.push("/tournament/sign-in");
               }}
             >
-              Sign up
-            </Button>
-            {!session && (
-              <Pressable
-                role="link"
-                className="h-11 items-center justify-center active:opacity-60"
-                onPress={() => {
-                  router.push("/tournament/sign-in");
-                }}
-              >
-                <Text className={cn("font-semibold", wide && "text-ink")}>
-                  Already signed up? Sign in
-                </Text>
-              </Pressable>
-            )}
+              <Text className="text-ink font-semibold">
+                Already signed up? Sign in
+              </Text>
+            </Pressable>
+          )}
+        </View>
+      )}
+      {nextDays.length > 0 && (
+        <Text className="text-center text-[15px] leading-[21px] text-ink font-semibold">
+          {`Next: ${nextDays.join(", ")}`}
+        </Text>
+      )}
+    </View>
+  );
+
+  const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
+  const ownTests = student && (
+    <View className="gap-3">
+      <Heading>{hello}</Heading>
+      {own.map((tournament) => (
+        <Test
+          key={tournament.id}
+          tournament={tournament}
+          title={SUBJECTS[tournament.subject]}
+          about={`${tournament.minutes.toString()} minutes`}
+          member={data.member}
+        />
+      ))}
+      {!own.length && (
+        <Text className="text-lg">
+          There is no test for grade {student.grade} this time.
+        </Text>
+      )}
+    </View>
+  );
+
+  return (
+    <SectionPage title="Compete" onRefresh={() => void refetch()}>
+      <View className={wide ? "flex-row items-start gap-11" : "gap-6"}>
+        <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
+          {/* On the day itself the student's own tests come first. */}
+          {ownTests}
+          {card}
+        </View>
+        <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
+          <View className="gap-4">
+            <Heading>How it works</Heading>
+            <Step
+              number={1}
+              title={
+                tests.length > 1 ? "Take one test or both" : "Take the test"
+              }
+              text="On a phone, tablet or computer, without a calculator. Your score comes right away."
+            />
+            <Step
+              number={2}
+              title="See your rank"
+              text={`By grade, once it ends ${dayAndHour(shown.results_at)}`}
+            />
+            <Step
+              number={3}
+              title="Learn from it"
+              text="Then go over your misses, with the answers and the tricks"
+            />
           </View>
-        ) : null
-      }
-    >
-      <View className="gap-7">
-        {student &&
-          (own.length > 1 ? (
+          {data.free_until ? (
+            <Text className="text-soft">
+              Your free membership lasts until {day(data.free_until)}.
+            </Text>
+          ) : (
+            (needsMembership || canSignUp) && (
+              <ForParents>
+                {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
+                {needsMembership && <Membership />}
+              </ForParents>
+            )
+          )}
+          {past.length > 0 && (
             <View className="gap-3">
-              <Heading>{hello}</Heading>
-              {own.map((tournament) => (
+              <Heading>Before</Heading>
+              {past.map((tournament) => (
                 <Test
                   key={tournament.id}
                   tournament={tournament}
-                  title={SUBJECTS[tournament.subject]}
-                  about={`${tournament.minutes.toString()} minutes`}
+                  title={datesOf(tournament)}
                   member={data.member}
                 />
               ))}
             </View>
-          ) : own.length ? (
-            <Test tournament={own[0]} title={hello} member={data.member} />
-          ) : (
-            <Text className="text-lg">
-              There is no test for grade {student.grade} this time.
-            </Text>
-          ))}
-        <View className="gap-4">
-          <Step
-            number={1}
-            title={tests.length > 1 ? "Two timed tests" : "One timed test"}
-            text={aboutTests(tests)}
-          />
-          <Step
-            number={2}
-            title="See your rank"
-            text={`By grade, once it ends ${dayAndHour(shown.results_at)}`}
-          />
-          <Step
-            number={3}
-            title="Learn from it"
-            text="Then go over your misses, with the answers and the tricks"
-          />
+          )}
+          {Platform.OS !== "web" && <Rules grades={grades} />}
         </View>
-        {data.free_until ? (
-          <Text className="text-soft">
-            Your free membership lasts until {day(data.free_until)}.
-          </Text>
-        ) : (
-          (needsMembership || canSignUp) && (
-            <ForParents>
-              {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
-              {needsMembership && <Membership />}
-            </ForParents>
-          )
-        )}
-        {past.length > 0 && (
-          <View className="gap-3">
-            <Heading>Before</Heading>
-            {past.map((tournament) => (
-              <Test
-                key={tournament.id}
-                tournament={tournament}
-                title={datesOf(tournament)}
-                member={data.member}
-              />
-            ))}
-          </View>
-        )}
-        {Platform.OS !== "web" && <Rules grades={grades} />}
       </View>
-    </SplitPage>
+    </SectionPage>
   );
 }
