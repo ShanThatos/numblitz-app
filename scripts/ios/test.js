@@ -872,7 +872,7 @@ const main = async () => {
   contest.state.member = true;
   await check("practice tests of a member", async () => {
     await phone.tap("Tests");
-    await phone.find("Timed practice");
+    await phone.find("Virtual practice tests");
     await sleep(500);
     phone.shot("tests of a member");
     await phone.tapFirst("Start");
@@ -886,12 +886,12 @@ const main = async () => {
     await sleep(500);
     phone.shot("practice test results");
     await phone.tap("Close");
-    await phone.find("Timed practice");
+    await phone.find("Virtual practice tests");
     await phone.tap("Progress");
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("General math competitions");
+    await scrollTo("Tricks done");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);

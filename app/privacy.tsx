@@ -299,7 +299,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Practice tests",
-              "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. A new one replaces the oldest. All are deleted with the account.",
+              "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. When a new one replaces the oldest, we keep only that one’s date and score, to show progress over time. All are deleted with the account.",
             ],
             [
               "Tests made to print",
