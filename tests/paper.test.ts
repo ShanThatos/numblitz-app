@@ -15,10 +15,7 @@ const CHOICES: Partial<MathProblem> = {
 
 const paper = (problems: Partial<MathProblem>[], answers?: string[]) =>
   startPaper(
-    {
-      problems: problems.map((problem) => makeProblem(problem)),
-      rightToLeft: problems.map(({ rtl }) => !!rtl),
-    },
+    problems.map((problem) => makeProblem(problem)),
     answers,
   );
 const run = (state: PaperState, ...events: PaperEvent[]) =>
@@ -57,6 +54,27 @@ test("keeps an entered answer as it is, but not one that is still typed", () => 
   expect(entered.answers[0]).toBe("$15$");
   const again = run(entered, go(0), go(0, 0), ...digits("9"));
   expect([again.active, again.answers[0]]).toEqual([1, "$15$"]);
+});
+
+test("starts each question from left to right, whatever its trick", () => {
+  const turned = run(
+    paper([{ rtl: true }, { rtl: true }]),
+    ...digits("12"),
+    ENTER,
+    { type: "input", event: { type: "turn-around" } },
+    ...digits("12"),
+    ENTER,
+  );
+  expect(turned.answers).toEqual(["$12$", "$21$"]);
+  const next = run(
+    paper([{}, {}]),
+    { type: "input", event: { type: "turn-around" } },
+    ...digits("12"),
+    ENTER,
+    ...digits("12"),
+    ENTER,
+  );
+  expect(next.answers).toEqual(["$21$", "$12$"]);
 });
 
 test("enters what is typed when the student goes to another question", () => {

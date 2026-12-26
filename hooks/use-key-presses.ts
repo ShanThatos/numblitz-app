@@ -14,6 +14,8 @@ const KEYS: Record<string, InputEvent["type"] | undefined> = {
   Home: "front",
   End: "end",
   Tab: "next-box",
+  "/": "next-box",
+  " ": "turn-around",
 };
 
 /** Lets a laptop's keyboard do everything the keys on the screen do. */
@@ -49,6 +51,8 @@ export default function useKeyPresses(handlers: {
         onLetter(event.key.toUpperCase());
       } else if (/^\d$/.test(event.key)) {
         onInput({ type: "digit", value: event.key });
+      } else if (type === "turn-around") {
+        if (!event.repeat) onInput({ type });
       } else if (type) onInput({ type } as InputEvent);
       else return;
       event.preventDefault();

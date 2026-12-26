@@ -16,8 +16,6 @@ import {
  */
 export interface PaperState {
   problems: MathProblem[];
-  /** Whether each answer is typed from right to left. */
-  rightToLeft: boolean[];
   /** One for each question, empty without an answer. */
   answers: string[];
   /** Typed, but not entered yet. */
@@ -48,24 +46,23 @@ const nextOpen = ({ answers }: PaperState, after: number) => {
 };
 
 export const startPaper = (
-  options: Pick<PaperState, "problems" | "rightToLeft">,
+  problems: MathProblem[],
   /** From before, such as after leaving the page. */
   earlier: string[] = [],
 ): PaperState => {
-  const answers = options.problems.map((_, i) => earlier[i] ?? "");
-  const state: PaperState = { ...options, answers, drafts: {}, active: null };
+  const answers = problems.map((_, i) => earlier[i] ?? "");
+  const state: PaperState = { problems, answers, drafts: {}, active: null };
   const last = answers.findLastIndex((answer) => !!answer);
-  const isAllChoices = options.problems.every(isChoice);
+  const isAllChoices = problems.every(isChoice);
   return {
     ...state,
     active: nextOpen(state, last) ?? (isAllChoices ? 0 : null),
   };
 };
 
-export const draftOf = (
-  { problems, rightToLeft, drafts }: PaperState,
-  index: number,
-) => drafts[index] ?? emptyInput(problems[index].format, rightToLeft[index]);
+/** Every answer starts from left to right. Turning around is for one question only. */
+export const draftOf = ({ problems, drafts }: PaperState, index: number) =>
+  drafts[index] ?? emptyInput(problems[index].format);
 
 const withAnswer = (state: PaperState, index: number, answer: string) => ({
   ...state,
