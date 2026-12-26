@@ -878,6 +878,8 @@ const main = async () => {
       !words.some((x) => /\$10\b|a month|\bpay\b/i.test(x)),
       "the progress page speaks of paying",
     );
+    // The page is scrolled down, away from the button.
+    await phone.tap("Tests");
     await phone.tap("Account");
     await scrollTo("Membership");
     await sleep(500);
