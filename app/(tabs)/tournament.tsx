@@ -19,6 +19,7 @@ import {
   hour,
   LEVELS,
   SUBJECTS,
+  takenBefore,
   testsFor,
   timesOf,
 } from "~/lib/tournament";
@@ -216,14 +217,6 @@ export default function TournamentScreen() {
   const shown =
     byTime.find((x) => Date.parse(x.results_at) > now) ?? byTime.at(-1);
   const current = byTime.filter((x) => x.opens_at === shown?.opens_at);
-  const past = byTime
-    .filter(
-      (x) =>
-        !!shown &&
-        Date.parse(x.opens_at) < Date.parse(shown.opens_at) &&
-        x.entry?.finished,
-    )
-    .reverse();
   const { student } = data;
   const own = testsFor(current);
   // Everyone else reads about one test of each subject: the levels differ only in their questions.
@@ -247,6 +240,19 @@ export default function TournamentScreen() {
     );
   }
 
+  const { latest, earlier } = takenBefore(byTime, shown);
+  // The email about the results leads here, so they are near the top until the next one opens.
+  const isBetween = now < Date.parse(shown.opens_at);
+  const before = isBetween ? earlier : [...latest, ...earlier];
+  const results = (tests: Tournament[]) =>
+    tests.map((tournament) => (
+      <Test
+        key={tournament.id}
+        tournament={tournament}
+        title={datesOf(tournament)}
+        member={data.member}
+      />
+    ));
   const nextDays = daysOf(later).slice(0, 3);
   const card = (
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
@@ -345,6 +351,12 @@ export default function TournamentScreen() {
         <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
           {/* On the day itself the student's own tests come first. */}
           {ownTests}
+          {isBetween && latest.length > 0 && (
+            <View className="gap-3">
+              <Heading>Your last results</Heading>
+              {results(latest)}
+            </View>
+          )}
           {card}
         </View>
         <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
@@ -380,17 +392,10 @@ export default function TournamentScreen() {
               </ForParents>
             )
           )}
-          {past.length > 0 && (
+          {before.length > 0 && (
             <View className="gap-3">
               <Heading>Before</Heading>
-              {past.map((tournament) => (
-                <Test
-                  key={tournament.id}
-                  tournament={tournament}
-                  title={datesOf(tournament)}
-                  member={data.member}
-                />
-              ))}
+              {results(before)}
             </View>
           )}
           {Platform.OS !== "web" && <Rules grades={grades} />}

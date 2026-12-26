@@ -1,5 +1,7 @@
 import { TestReview, Tournament } from "~/api/tournaments";
+import { parseMathText } from "~/lib/math";
 import {
+  askedWithChoices,
   competitionDay,
   dates,
   datesOf,
@@ -12,6 +14,7 @@ import {
   ordinal,
   pointsText,
   publicName,
+  takenBefore,
   testsFor,
   withPlaces,
 } from "~/lib/tournament";
@@ -51,6 +54,48 @@ describe("a competition with several tests", () => {
       "February 20, general math",
     );
   });
+});
+
+test("sets the latest competition apart from the earlier ones", () => {
+  const make = (id: string, day: number, start: number, finished = true) =>
+    ({
+      id,
+      opens_at: `2027-01-0${day.toString()}T15:00:00Z`,
+      closes_at: `2027-01-0${day.toString()}T22:${start.toString()}:00Z`,
+      entry: finished ? { id, finished, score: 5 } : null,
+    }) as Tournament;
+  const tests = [
+    make("old", 1, 50),
+    make("math", 2, 20),
+    make("number sense", 2, 50),
+    make("not taken", 3, 50, false),
+    make("next", 9, 50, false),
+  ];
+  const { latest, earlier } = takenBefore(tests, tests[4]);
+  expect(latest.map(({ id }) => id)).toEqual(["number sense", "math"]);
+  expect(earlier.map(({ id }) => id)).toEqual(["old"]);
+  expect(takenBefore([], tests[4])).toEqual({ latest: [], earlier: [] });
+});
+
+test.each([
+  ["$10$", "$10 = ?$"],
+  ["$12_3$", "$12_3 = ?$"],
+  ["$.\\overline{1}$", "$.\\overline{1} = ?$"],
+  ["$11.\\overline{1}\\%$", "$11.\\overline{1}\\% = ?$"],
+  ["$\\frac{1}{4}$", "$\\frac{1}{4} = ?$"],
+])("asks for another form of %s", (question, asked) => {
+  expect(askedWithChoices(question)).toBe(asked);
+  expect(parseMathText(asked)).not.toBeNull();
+});
+
+test.each([
+  "$100 \\div 4$",
+  "$9! \\times 9!$",
+  "$\\text{GCF}(4, 6)$",
+  "$\\frac{1}{97} - \\frac{1}{98}$",
+  "What is $0$°C in °F?",
+])("leaves %s as it is", (question) => {
+  expect(askedWithChoices(question)).toBe(question);
 });
 
 describe("in Texas and outside", () => {
