@@ -91,11 +91,7 @@ const Terms = () => {
 export default function TermsScreen() {
   const { data, isError, refetch } = useMembership();
   return (
-    <PlainPage
-      title="Terms"
-      parent="/membership"
-      className="max-w-[640px] gap-7"
-    >
+    <PlainPage title="Terms" parent="/membership" isText>
       {!data ? (
         <Loading failed={isError} onRetry={() => void refetch()} />
       ) : data.is_on && Platform.OS === "web" ? (

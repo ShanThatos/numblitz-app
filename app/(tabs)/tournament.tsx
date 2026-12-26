@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
+import { PastTests } from "~/components/screens/tournament/PastTests";
 import { TestCard } from "~/components/screens/tournament/TestCard";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -11,12 +12,12 @@ import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
   competitionDay,
-  datesOf,
+  dates,
+  day,
   dayAndHour,
   daysOf,
   gradesOf,
   hour,
-  LEVELS,
   SUBJECTS,
   takenBefore,
   testsFor,
@@ -135,13 +136,13 @@ const Rules = ({ grades }: { grades: string }) => (
 const Test = ({
   tournament,
   title,
-  about = `${tournament.subject === "math" ? SUBJECTS.math : LEVELS[tournament.level]} test`,
+  about,
   member,
 }: {
   tournament: Tournament;
   title: string;
   /** Stands below the title until the test is started. */
-  about?: string;
+  about: string;
   member: boolean;
 }) => {
   const router = useRouter();
@@ -243,19 +244,15 @@ export default function TournamentScreen() {
     );
   }
 
-  const { latest, earlier } = takenBefore(byTime, shown);
+  const past = takenBefore(byTime, shown).map((x) => ({
+    entry: x.entry.id,
+    subject: SUBJECTS[x.subject],
+    date: dates(x.opens_at, x.closes_at),
+    score: x.entry.score ?? 0,
+  }));
   // The email about the results leads here, so they are near the top until the next one opens.
   const isBetween = now < Date.parse(shown.opens_at);
-  const before = isBetween ? earlier : [...latest, ...earlier];
-  const results = (tests: Tournament[]) =>
-    tests.map((tournament) => (
-      <Test
-        key={tournament.id}
-        tournament={tournament}
-        title={datesOf(tournament)}
-        member={data.member}
-      />
-    ));
+
   const nextDays = daysOf(later).slice(0, 3);
   const card = (
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
@@ -324,6 +321,12 @@ export default function TournamentScreen() {
           )}
         </View>
       )}
+      {student && isBetween && own.length > 0 && (
+        <Text className="text-[17px] leading-6 text-ink font-semibold">
+          {`${student.name.split(" ")[0]} is signed up. `}
+          Come back on {day(shown.opens_at)} to start.
+        </Text>
+      )}
       {nextDays.length > 0 && (
         <Text className="text-center text-[15px] leading-[21px] text-ink font-semibold">
           {`Next: ${nextDays.join(", ")}`}
@@ -333,7 +336,8 @@ export default function TournamentScreen() {
   );
 
   const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
-  const ownTests = student && (
+  // Before the day, the coral card says all there is to say.
+  const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
       <Heading>{hello}</Heading>
       {own.map((tournament) => (
@@ -359,11 +363,8 @@ export default function TournamentScreen() {
         <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
           {/* On the day itself the student's own tests come first. */}
           {ownTests}
-          {isBetween && latest.length > 0 && (
-            <View className="gap-3">
-              <Heading>Your last results</Heading>
-              {results(latest)}
-            </View>
+          {isBetween && past.length > 0 && (
+            <PastTests title="Past competitions" tests={past} shown={2} />
           )}
           {card}
         </View>
@@ -394,11 +395,8 @@ export default function TournamentScreen() {
               {needsMembership && <Membership />}
             </ForParents>
           )}
-          {before.length > 0 && (
-            <View className="gap-3">
-              <Heading>Before</Heading>
-              {results(before)}
-            </View>
+          {!isBetween && past.length > 0 && (
+            <PastTests title="Past competitions" tests={past} />
           )}
           {Platform.OS !== "web" && <Rules grades={grades} />}
         </View>

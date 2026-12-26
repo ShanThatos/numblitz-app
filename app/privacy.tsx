@@ -47,11 +47,7 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
  */
 export default function PrivacyScreen() {
   return (
-    <PlainPage
-      title="Privacy policy"
-      parent="/"
-      className="max-w-[640px] gap-8"
-    >
+    <PlainPage title="Privacy policy" parent="/" isText>
       <View className="gap-3">
         <Text className="text-soft">Last updated: December 26, 2026</Text>
         <Paragraph>

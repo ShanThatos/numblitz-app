@@ -4,7 +4,6 @@ import {
   askedWithChoices,
   competitionDay,
   dates,
-  datesOf,
   dayAndHour,
   gradesOf,
   hour,
@@ -43,20 +42,9 @@ describe("a competition with several tests", () => {
     };
     expect(testsFor([taken, older, math])).toEqual([taken, math]);
   });
-
-  test("names general math beside the date", () => {
-    const times = {
-      opens_at: "2027-02-20T15:00:00Z",
-      closes_at: "2027-02-20T22:20:00Z",
-    };
-    expect(datesOf({ ...times, subject: "number_sense" })).toBe("February 20");
-    expect(datesOf({ ...times, subject: "math" })).toBe(
-      "February 20, general math",
-    );
-  });
 });
 
-test("sets the latest competition apart from the earlier ones", () => {
+test("lists the competitions taken before, newest first", () => {
   const make = (id: string, day: number, start: number, finished = true) =>
     ({
       id,
@@ -71,10 +59,12 @@ test("sets the latest competition apart from the earlier ones", () => {
     make("not taken", 3, 50, false),
     make("next", 9, 50, false),
   ];
-  const { latest, earlier } = takenBefore(tests, tests[4]);
-  expect(latest.map(({ id }) => id)).toEqual(["number sense", "math"]);
-  expect(earlier.map(({ id }) => id)).toEqual(["old"]);
-  expect(takenBefore([], tests[4])).toEqual({ latest: [], earlier: [] });
+  expect(takenBefore(tests, tests[4]).map(({ id }) => id)).toEqual([
+    "number sense",
+    "math",
+    "old",
+  ]);
+  expect(takenBefore([], tests[4])).toEqual([]);
 });
 
 test.each([
