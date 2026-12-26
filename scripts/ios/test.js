@@ -338,6 +338,8 @@ const main = async () => {
     await openSearch();
     state.searches = [];
     await tapKeyboard("32");
+    // The next key replaces the text with what the app knows, so look first.
+    await boxShows("32");
     await phone.tap("Times");
     await tapKeyboard("25");
     await boxShows("32 × 25");
