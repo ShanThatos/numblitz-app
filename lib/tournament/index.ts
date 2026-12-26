@@ -10,9 +10,12 @@ export const SUBJECTS: Record<Subject, string> = {
 };
 
 /** The grades that take each test. The server has the same (`GRADES` in handler.ts). */
-const GRADES = { elementary: [1, 5], middle: [6, 8] };
+const GRADES = { elementary: [3, 5], middle: [6, 8] };
 
-/** "1 to 8" */
+/** Every grade that NumBlitz is for. */
+export const ALL_GRADES = [3, 4, 5, 6, 7, 8];
+
+/** "3 to 8" */
 export const gradesOf = (levels: Tournament["level"][]) => {
   const grades = levels.flatMap((level) => GRADES[level]);
   return `${Math.min(...grades).toString()} to ${Math.max(...grades).toString()}`;
