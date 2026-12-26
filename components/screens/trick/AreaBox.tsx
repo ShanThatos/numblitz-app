@@ -7,6 +7,9 @@ const SIDE = 52;
 
 /** A rectangle cut into pieces. Each piece is its row times its column. */
 export function AreaBox({ top, left, cells }: NonNullable<LessonIdea["box"]>) {
+  // In a box of four, the pieces between the corners belong together.
+  const isPale = (row: number, column: number) =>
+    left.length === 2 && top.length === 2 && row !== column;
   return (
     <View className="w-full max-w-[320px] self-center">
       <View className="flex-row" style={{ paddingLeft: SIDE }}>
@@ -43,8 +46,7 @@ export function AreaBox({ top, left, cells }: NonNullable<LessonIdea["box"]>) {
                   className={cn(
                     "flex-1 items-center justify-center",
                     j > 0 && "border-l-2 border-fg",
-                    // The pieces between the corners belong together.
-                    i === j ? "bg-card" : "bg-pale",
+                    isPale(i, j) ? "bg-pale" : "bg-card",
                   )}
                 >
                   <MathText size={21} align="center">

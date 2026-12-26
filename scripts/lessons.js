@@ -138,7 +138,7 @@ const read = (source) => {
         section.picture = name;
         if (caption) section.caption = words(caption);
       } else if (key === "learn") {
-        (section.learn ??= []).push({ title: words(rest), text: [] });
+        (section.learn ??= []).push({ title: rest, text: [] });
       } else if (["say", "show", "box"].includes(key)) {
         const idea = section.learn?.at(-1);
         if (!idea) complain(`"${line}" needs a "learn" line above it`);

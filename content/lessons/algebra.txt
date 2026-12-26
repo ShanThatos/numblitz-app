@@ -1,5 +1,19 @@
 # order_of_operations
 > Not always left to right. Some operations go first.
+## The idea
+= 2 + 3 × 4 = 14
+learn One answer for everyone
+say 2 + 3 × 4 could be 20 or 14. It depends on what you do first. So everybody agreed on one order, and the answer is 14.
+learn Why × goes before +
+say × is a short way to write a long +. Write it out, and it is clear what belongs together.
+show 2 + 3 × 4 ; = 2 + 4 + 4 + 4 ; = 14
+say A power is a short way to write a long ×. So powers go even before ×.
+learn Brackets change the order
+say When you want the + first, put it in brackets.
+show (2 + 3) × 4 = 5 × 4 = 20
+learn Partners go from left to right
+say + and − are partners, and so are × and ÷. No partner is stronger, so take them in the order you read them.
+show 10 − 4 + 3 = 6 + 3 = 9
 ## The order
 | 1st : brackets
 | 2nd : powers
@@ -58,6 +72,19 @@ tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is o
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
+## The idea
+= $3x + 7 = 31$
+picture equation : Both bars are the same length
+learn An equation is a balance
+say The = sign says that both sides are the same number. Here, three of some number and 7 more make 31.
+say You can do anything to one side, as long as you do the same to the other side.
+learn Undo what was done
+say $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, as you take off your shoes before your socks.
+show 31 − 7 = 24 ; 24 ÷ 3 = 8
+learn Every kind uses the same idea
+say A **proportion** is two fractions that are the same number. A **function** is a rule: put a number in, and get one out.
+say An **inequality** says which side is bigger. It has one trap: if you multiply or divide by a negative number, turn the sign around.
+show $2 < 3$, but $-2 > -3$
 ## Equations
 ? $3x + 7 = 31$. What is $x$? ==> 8
 check (31-7)/3
@@ -175,6 +202,21 @@ tip To spot a perfect square, take half of the middle number and square it. In $
 
 # two_equations
 > Two equations and two letters. Put the equations together so that one letter goes away.
+## The idea
+= $x + y = 10$
+= $x - y = 4$
+learn One equation is not enough
+say Many pairs make $x + y = 10$: 9 and 1, 8 and 2, 7 and 3. The second equation picks one of them, because only 7 and 3 are 4 apart.
+learn Why you may add equations
+say The two sides of an equation are the same number. So when you add an equation, you add the same to both sides.
+show $(x + y) + (x - y) = 10 + 4$ ; $2x = 14$
+say $+y$ and $-y$ cancel, and only $x$ is left. That is the whole idea: **make one letter go away**.
+learn Then find the other letter
+say Now you know that $x$ is 7. Put 7 in place of $x$ in either equation.
+show $7 + y = 10$, so $y = 3$
+learn Stories are equations too
+say A jar has 20 coins, all quarters and dimes, worth 320 cents. One equation counts the coins, and the other counts the cents.
+show $q + d = 20$ ; $25q + 10d = 320$
 ## Add or subtract
 when The same letter has the same number in both equations
 ? If $3x - 2y = 5$ and $4x + 2y = 30$, what is $x$? ==> 5
@@ -264,6 +306,21 @@ check 48/12
 - 48 ÷ 12 = 4
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. These use the two numbers of each point.
+## The idea
+= $\text{slope} = \frac{\text{up}}{\text{across}}$
+picture slope : Up 4 and across 2, so the slope is 2
+learn Slope is how steep a line is
+say Walk along the line from left to right. The slope says how far you go up for each step across.
+show {4/2} = 2
+say Downhill is a negative slope, and a flat line has slope 0.
+learn It is the same all along the line
+say A straight line never gets steeper. So any two points on it give the same slope, and you can pick easy ones.
+learn Distance is a hidden right triangle
+say Across and up are the two legs. The straight way from point to point is the hypotenuse. With 3 across and 4 up, it is 5.
+show 3^2 + 4^2 = 25 = 5^2
+learn The midpoint is an average
+say Halfway between 2 and 8 is their average. Do that for the $x$ numbers, and again for the $y$ numbers.
+show {2 + 8/2} = 5
 ## Slope
 = $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
 ? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
@@ -346,6 +403,22 @@ table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64
 
 # quadratic_roots
 > The roots are the numbers for $x$ that make it true. You can often answer without finding them.
+## The idea
+= $x^2 - 6x + 8 = 0$
+picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
+learn What is a root?
+say A quadratic has an $x^2$ in it. A **root** is a number that you can put in place of $x$ to get 0. Try 2:
+show 2^2 − 6 × 2 + 8 = 0
+say 4 works too. A quadratic never has more than two roots.
+learn Factoring shows them
+say When two brackets multiply to 0, one of them must be 0.
+show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
+learn The numbers know the roots
+say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots. The 8 is 2 × 4, their **product**.
+say So you can often answer a question about the roots without finding them.
+learn The middle of the graph
+say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
+show {2 + 4/2} = 3
 ## Sum & product
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$

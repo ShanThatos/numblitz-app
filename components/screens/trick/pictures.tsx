@@ -1,6 +1,6 @@
 // SVG shapes have an x and a y. Only the ones that every React Native view has are deprecated.
 /* eslint-disable @typescript-eslint/no-deprecated */
-import { ReactNode } from "react";
+import { Fragment, ReactNode } from "react";
 import { Maths } from "~/components/math/Maths";
 import { fontFamily } from "~/components/ui/Text";
 import { View } from "react-native";
@@ -297,6 +297,59 @@ const polygonDots = (sides: number, layers: number) => {
   }
   return dots;
 };
+
+/** A bar cut into pieces, each with its width and what it says. */
+const Bar = ({
+  y,
+  height = 42,
+  pieces,
+}: {
+  y: number;
+  height?: number;
+  pieces: { width: number; text?: string | number; dark?: boolean }[];
+}) =>
+  pieces.map(({ width, text = "", dark }, i) => {
+    const x = pieces.slice(0, i).reduce((sum, piece) => sum + piece.width, 10);
+    return (
+      <Fragment key={i}>
+        <Rect
+          x={x + 1.5}
+          y={y}
+          width={width - 3}
+          height={height}
+          rx={9}
+          fill={dark ? INK : WHITE}
+        />
+        <Label
+          x={x + width / 2}
+          y={y + height / 2 + 7}
+          size={19}
+          color={dark ? WHITE : INK}
+        >
+          {text}
+        </Label>
+      </Fragment>
+    );
+  });
+
+const repeat = <T,>(count: number, make: (i: number) => T) =>
+  Array.from({ length: count }, (_, i) => make(i));
+
+/** Bars of small squares that stand on the same line. */
+const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
+  heights.flatMap((height, i) =>
+    repeat(height, (j) => (
+      <Rect
+        key={`${i.toString()}-${j.toString()}`}
+        x={x + i * 34}
+        y={124 - j * 15}
+        width={30}
+        height={13}
+        rx={4}
+        fill={i === 1 ? INK : WHITE}
+      />
+    )),
+  );
 
 /** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
@@ -674,6 +727,241 @@ export const PICTURES: Record<string, ReactNode> = {
       <Label x={170} y={157} size={14}>
         45 by 20: the smallest square fits everywhere
       </Label>
+    </Picture>
+  ),
+  equation: (
+    <Picture width={340} height={92} label="x, x, x and 7 are as long as 31">
+      <Bar
+        y={0}
+        pieces={[
+          ...repeat(3, () => ({ width: 83, text: "x" })),
+          { width: 71, text: 7, dark: true },
+        ]}
+      />
+      <Bar y={48} pieces={[{ width: 320, text: 31 }]} />
+    </Picture>
+  ),
+  slope: (
+    <Picture
+      width={240}
+      height={196}
+      label="A line through two points, 2 across and 4 up from each other"
+    >
+      {repeat(7, (i) => (
+        <Path
+          key={i}
+          d={`M${(30 + i * 30).toString()} 8V188M30 ${(8 + i * 30).toString()}H210`}
+          stroke="#D8735A"
+          strokeWidth={1.5}
+        />
+      ))}
+      <Path d="M45 188L135 8" stroke={INK} strokeWidth={4} />
+      <Path
+        d="M60 158H120V38"
+        fill="none"
+        stroke={WHITE}
+        strokeWidth={5}
+        strokeLinejoin="round"
+      />
+      <Circle cx={60} cy={158} r={7} fill={INK} />
+      <Circle cx={120} cy={38} r={7} fill={INK} />
+      <Label x={90} y={181} size={18}>
+        2
+      </Label>
+      <Label x={138} y={105} size={18}>
+        4
+      </Label>
+    </Picture>
+  ),
+  parabola: (
+    <Picture
+      width={280}
+      height={180}
+      label="A curve that crosses the line at 2 and 4, with its lowest point at 3"
+    >
+      <Path d="M20 120H260" stroke={INK} strokeWidth={3} />
+      <Path
+        d="M140 10V170"
+        stroke={INK}
+        strokeWidth={2}
+        strokeDasharray="5 6"
+      />
+      {/* y = x^2 − 6x + 8 from 1.4 to 4.6, 50 to a step across and 40 up. */}
+      <Path
+        d="M60 57.6Q140 262.4 220 57.6"
+        fill="none"
+        stroke={WHITE}
+        strokeWidth={5}
+        strokeLinecap="round"
+      />
+      <Circle cx={90} cy={120} r={7} fill={INK} />
+      <Circle cx={190} cy={120} r={7} fill={INK} />
+      <Circle cx={140} cy={160} r={6} fill={INK} />
+      <Label x={74} y={143} size={18}>
+        2
+      </Label>
+      <Label x={206} y={143} size={18}>
+        4
+      </Label>
+      <Label x={152} y={113} size={18}>
+        3
+      </Label>
+    </Picture>
+  ),
+  sixths: (
+    <Picture
+      width={340}
+      height={140}
+      label="A half is three sixths, a third is two sixths, and together they are five sixths"
+    >
+      <Bar
+        y={0}
+        pieces={[
+          { width: 160, text: "1/2", dark: true },
+          { width: 106, text: "1/3" },
+        ]}
+      />
+      <Bar
+        y={48}
+        pieces={repeat(5, (i) => ({
+          width: i === 2 ? 54 : 53,
+          text: "1/6",
+          dark: i < 3,
+        }))}
+      />
+      <Path
+        d="M278 1H328V89H278"
+        fill="none"
+        stroke={INK}
+        strokeWidth={2}
+        strokeDasharray="5 5"
+      />
+      <Label x={170} y={122}>
+        3 sixths and 2 sixths are 5 sixths
+      </Label>
+    </Picture>
+  ),
+  hundred: (
+    <Picture width={170} height={170} label="100 squares, 35 of them dark">
+      {repeat(100, (i) => (
+        <Rect
+          key={i}
+          x={(i % 10) * 17 + 1}
+          y={Math.floor(i / 10) * 17 + 1}
+          width={15}
+          height={15}
+          rx={4}
+          fill={i < 35 ? INK : WHITE}
+        />
+      ))}
+    </Picture>
+  ),
+  ratio: (
+    <Picture
+      width={340}
+      height={76}
+      label="3 parts and 5 parts, with 5 cards in each part"
+    >
+      <Bar
+        y={0}
+        pieces={repeat(8, (i) => ({ width: 40, text: 5, dark: i < 3 }))}
+      />
+      <Label x={70} y={66}>
+        3 parts: 15
+      </Label>
+      <Label x={230} y={66}>
+        5 parts: 25
+      </Label>
+    </Picture>
+  ),
+  tiles: (
+    <Picture width={200} height={132} label="3 rows of 5 squares">
+      {repeat(15, (i) => (
+        <Rect
+          key={i}
+          x={(i % 5) * 34 + 28}
+          y={Math.floor(i / 5) * 34 + 26}
+          width={31}
+          height={31}
+          rx={7}
+          fill={i < 5 ? INK : WHITE}
+        />
+      ))}
+      <Label x={111} y={18}>
+        5
+      </Label>
+      <Label x={14} y={82}>
+        3
+      </Label>
+    </Picture>
+  ),
+  triple: (
+    <Picture
+      width={250}
+      height={268}
+      label="A right triangle with a square on each side: 9, 16 and 25"
+    >
+      {/* Sides of 3, 4 and 5, with 24 to a step. */}
+      <Path d="M78 98V170H6V98Z" fill={WHITE} />
+      <Path d="M78 170H174V266H78Z" fill={WHITE} />
+      <Path d="M78 98L174 170L246 74L150 2Z" fill={INK} />
+      <Path d="M78 98V170H174Z" fill="#D8735A" stroke={INK} strokeWidth={3} />
+      <Label x={42} y={141} size={22}>
+        9
+      </Label>
+      <Label x={126} y={226} size={22}>
+        16
+      </Label>
+      <Label x={162} y={94} size={22} color={WHITE}>
+        25
+      </Label>
+    </Picture>
+  ),
+  corners: (
+    <Picture
+      width={330}
+      height={112}
+      label="Three corners side by side along a straight line"
+    >
+      {/* 50°, 60° and 70°, in a triangle and then side by side. */}
+      <Path d="M12 100H142L89.0 8.2Z" fill={WHITE} />
+      <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill="#121014" />
+      <Path
+        d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z"
+        fill="#D8735A"
+      />
+      <Path d="M89.0 8.2L69.7 31.2A30 30 0 0 0 104.0 34.2Z" fill="#7A3A2B" />
+      <Path
+        d="M250.0 100.0L312.0 100.0A62 62 0 0 0 289.9 52.5Z"
+        fill="#121014"
+      />
+      <Path
+        d="M250.0 100.0L289.9 52.5A62 62 0 0 0 219.0 46.3Z"
+        fill="#7A3A2B"
+      />
+      <Path
+        d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z"
+        fill="#D8735A"
+      />
+      <Path d="M172 101.5H328" stroke={INK} strokeWidth={3} />
+    </Picture>
+  ),
+  level: (
+    <Picture
+      width={280}
+      height={142}
+      label="Towers of 3, 4 and 8 become three towers of 5"
+    >
+      <Towers heights={[3, 4, 8]} x={10} />
+      <Path
+        d="M126 92H154M146 84L154 92L146 100"
+        fill="none"
+        stroke={INK}
+        strokeWidth={3.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Towers heights={[5, 5, 5]} x={172} />
     </Picture>
   ),
 };

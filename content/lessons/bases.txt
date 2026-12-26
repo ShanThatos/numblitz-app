@@ -1,5 +1,16 @@
 # converting_between_bases
 > Each place of a number is worth a power of its base.
+## The idea
+= 25_6 = 2 × 6 + 5 = 17
+chart count
+learn Why do we count in tens?
+say Probably because we have ten fingers. After 9 we write 10: one group of ten, and no ones. The **base** is the size of that group.
+learn Base 6 counts in sixes
+say After 5 comes 10, which now means one six and no ones. So 25_6 is 2 sixes and 5 ones.
+show 2 × 6 + 5 = 17
+learn Each place is a bigger group
+say In base 10 the places are ones, tens and hundreds. In base 6 they are ones, sixes and thirty-sixes. Each place is the base times the one before.
+show 125_6 = 1 × 36 + 2 × 6 + 5 = 53
 ## To base 10
 = $abc_{n} = a \times n^2 + b \times n + c$
 picture places
@@ -43,8 +54,6 @@ check 289
 - w 1
 - 96 ÷ 3 = 32R0 ; w 0 ; 32 ÷ 3 = 10R2 ; w 2 ; 10 ÷ 3 = 3R1 ; w 1 ; 3 ÷ 3 = 1R0 ; w 0 ; 1 ÷ 3 = 0R1 ; w 1
 tip To go from one base to another, go through base 10. Bases 2, 4 and 8, or 3 and 9, have a shortcut: Special Base Conversions.
-## What is a base?
-chart count
 
 # special_base_conversions
 > Bases 2, 4 and 8, or 3 and 9, turn into each other in groups of digits.
