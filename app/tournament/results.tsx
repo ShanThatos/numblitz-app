@@ -15,7 +15,7 @@ import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
-  dates,
+  datesOf,
   dayAndHour,
   LEVELS,
   ordinal,
@@ -136,9 +136,7 @@ export default function TournamentResultsScreen() {
                 />
                 {(isPractice || contest) && (
                   <Text className="shrink pr-2.5 text-right text-ink font-semibold">
-                    {contest
-                      ? dates(contest.opens_at, contest.closes_at)
-                      : review.title}
+                    {contest ? datesOf(contest) : review.title}
                   </Text>
                 )}
               </View>

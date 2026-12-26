@@ -1,8 +1,13 @@
-import { TestReview, Tournament } from "~/api/tournaments";
+import { Subject, TestReview, Tournament } from "~/api/tournaments";
 import { MathProblem } from "~/api/types";
 import { DateTime } from "luxon";
 
 export const LEVELS = { elementary: "Elementary", middle: "Middle school" };
+
+export const SUBJECTS: Record<Subject, string> = {
+  number_sense: "Number sense",
+  math: "General math",
+};
 
 /** The grades that take each test. The server has the same (`GRADES` in handler.ts). */
 const GRADES = { elementary: [1, 5], middle: [6, 8] };
@@ -58,6 +63,16 @@ export const hours = (
   return `${day}${time} Texas time (${ownDay === day ? "" : ownDay}${ownTime} your time)`;
 };
 
+/**
+ * The tests of a competition to tell a student about, number sense first. Other grades have a test
+ * of their own, but a student takes one of each subject, also after a new grade.
+ */
+export const testsFor = (competition: Tournament[]) =>
+  (["number_sense", "math"] as const).flatMap((subject) => {
+    const tests = competition.filter((x) => x.subject === subject);
+    return tests.find((x) => x.entry) ?? tests.find((x) => x.suits) ?? [];
+  });
+
 /** "Saturday, February 27", in Texas. */
 export const competitionDay = (opens: string) =>
   DateTime.fromISO(opens, { zone: TEXAS }).toFormat("cccc, LLLL d");
@@ -72,6 +87,14 @@ export const dates = (opens: string, closes: string) => {
   if (first.hasSame(last, "day")) return start;
   return `${start} to ${last.toFormat(first.hasSame(last, "month") ? "d" : "LLLL d")}`;
 };
+
+/** "January 2", or "January 2, general math" */
+export const datesOf = ({
+  opens_at: opens,
+  closes_at: closes,
+  subject,
+}: Pick<Tournament, "opens_at" | "closes_at" | "subject">) =>
+  dates(opens, closes) + (subject === "math" ? ", general math" : "");
 
 export const ordinal = (n: number) => {
   const teen = n % 100 > 10 && n % 100 < 14;

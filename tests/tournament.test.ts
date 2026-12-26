@@ -1,7 +1,8 @@
-import { TestReview } from "~/api/tournaments";
+import { TestReview, Tournament } from "~/api/tournaments";
 import {
   competitionDay,
   dates,
+  datesOf,
   dayAndHour,
   gradesOf,
   hour,
@@ -11,9 +12,46 @@ import {
   ordinal,
   pointsText,
   publicName,
+  testsFor,
   withPlaces,
 } from "~/lib/tournament";
 import { Settings } from "luxon";
+
+describe("a competition with several tests", () => {
+  const makeTest = (
+    subject: Tournament["subject"],
+    level: Tournament["level"],
+    changes: Partial<Tournament> = {},
+  ) =>
+    ({ subject, level, suits: false, entry: null, ...changes }) as Tournament;
+  const young = makeTest("number_sense", "elementary");
+  const older = makeTest("number_sense", "middle", { suits: true });
+  const math = makeTest("math", "middle", { suits: true });
+
+  test("gives a student one test of each subject, number sense first", () => {
+    expect(testsFor([math, young, older])).toEqual([older, math]);
+    expect(testsFor([young, { ...older, suits: false }])).toEqual([]);
+  });
+
+  test("keeps to the test that was taken before a new grade", () => {
+    const taken = {
+      ...young,
+      entry: { id: "1", finished: true, score: 5 },
+    };
+    expect(testsFor([taken, older, math])).toEqual([taken, math]);
+  });
+
+  test("names general math beside the date", () => {
+    const times = {
+      opens_at: "2027-02-20T15:00:00Z",
+      closes_at: "2027-02-20T22:20:00Z",
+    };
+    expect(datesOf({ ...times, subject: "number_sense" })).toBe("February 20");
+    expect(datesOf({ ...times, subject: "math" })).toBe(
+      "February 20, general math",
+    );
+  });
+});
 
 describe("in Texas and outside", () => {
   const { defaultZone } = Settings;

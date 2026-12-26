@@ -15,9 +15,13 @@ export interface TournamentStudent {
   grade: number;
 }
 
+export type Subject = "number_sense" | "math";
+
+/** One test of a competition. All tests of a competition open at the same time. */
 export interface Tournament {
   id: string;
   title: string;
+  subject: Subject;
   level: "elementary" | "middle";
   questions: number;
   minutes: number;
@@ -88,6 +92,7 @@ export interface Ranking {
     name: string;
     grade: number;
     score: number;
+    /** What breaks a tie. In general math only wrong answers count, not skipped ones. */
     missed: number;
     you: boolean;
   }[];
@@ -228,6 +233,7 @@ interface TournamentList {
   /** Whether students can sign up. */
   open: boolean;
   student: TournamentStudent | null;
+  /** Number sense first. */
   contests: Tournament[];
 }
 
@@ -235,7 +241,12 @@ export const useTournaments = () => {
   const user = useUser();
   return useQueryFocusRefetch({
     queryKey: ["tournaments", user?.id],
-    queryFn: () => ask<TournamentList>(""),
+    queryFn: async () => {
+      const { math_contests: math, ...list } = await ask<
+        TournamentList & { math_contests: Tournament[] }
+      >("");
+      return { ...list, contests: [...list.contests, ...math] };
+    },
   });
 };
 

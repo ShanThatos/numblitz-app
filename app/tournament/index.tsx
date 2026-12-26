@@ -13,13 +13,15 @@ import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
   competitionDay,
-  dates,
+  datesOf,
   day,
   dayAndHour,
   gradesOf,
   hour,
   hours,
   LEVELS,
+  SUBJECTS,
+  testsFor,
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
@@ -53,6 +55,26 @@ const Step = ({
     </View>
   </View>
 );
+
+/** What is on the tests, how long they take and that there is a score. */
+const aboutTests = (tests: Tournament[]) => {
+  const score = "Your score comes right away.";
+  if (tests.length === 1) {
+    const [{ subject, questions }] = tests;
+    return subject === "math"
+      ? `${questions.toString()} questions with five choices, without a calculator. ${score}`
+      : `${questions.toString()} questions such as 25 × 32, solved in your head. ${score}`;
+  }
+  const lines = tests.map((test) => {
+    const { subject, questions, minutes } = test;
+    const start =
+      subject === "math"
+        ? `General math, for grades ${gradesOf([test.level])}: ${questions.toString()} questions with five choices`
+        : `Number sense: ${questions.toString()} questions such as 25 × 32`;
+    return `${start} in ${minutes.toString()} minutes. Start by ${hour(test.closes_at)}.`;
+  });
+  return [...lines, `No calculators. ${score}`].join("\n");
+};
 
 /** What a parent wants to know before signing up. */
 const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
@@ -108,15 +130,18 @@ const Membership = () => (
 const Test = ({
   tournament,
   title,
+  about = `${tournament.subject === "math" ? SUBJECTS.math : LEVELS[tournament.level]} test`,
   member,
 }: {
   tournament: Tournament;
   title: string;
+  /** Stands below the title until the test is started. */
+  about?: string;
   member: boolean;
 }) => {
   const router = useRouter();
   const now = useNow();
-  const { id, level, entry } = tournament;
+  const { id, entry } = tournament;
   const [opens, closes] = [tournament.opens_at, tournament.closes_at];
   const isStarted = !!entry && !entry.finished;
   const isOpen = now >= Date.parse(opens) && now < Date.parse(closes);
@@ -156,7 +181,7 @@ const Test = ({
           ? "The clock is running"
           : entry?.finished
             ? `${(entry.score ?? 0).toString()} points`
-            : `${LEVELS[level]} test`
+            : about
       }
     >
       {action}
@@ -197,10 +222,13 @@ export default function TournamentScreen() {
         x.entry?.finished,
     )
     .reverse();
-  // Each level has its own test, and a student takes one, also after a new grade.
-  const own =
-    current.find(({ entry }) => entry) ?? current.find(({ suits }) => suits);
   const { student } = data;
+  const own = testsFor(current);
+  // Everyone else reads about one test of each subject: the levels differ only in their questions.
+  const tests = own.length
+    ? own
+    : testsFor(current.map((x) => ({ ...x, entry: null, suits: true })));
+  const isMath = [...tests, ...byTime].some((x) => x.subject === "math");
 
   const header = (
     <View className="-ml-2 flex-row">
@@ -218,7 +246,7 @@ export default function TournamentScreen() {
       aria-level={1}
       className="text-[33px] leading-[38px] tracking-tight text-ink font-bold"
     >
-      Virtual number sense competitions
+      Virtual {isMath ? "math" : "number sense"} competitions
     </Text>
   );
 
@@ -237,14 +265,15 @@ export default function TournamentScreen() {
     );
   }
 
-  const isOver = Date.parse(shown.closes_at) <= now;
+  const isOver = tests.every((x) => Date.parse(x.closes_at) <= now);
   const look = wide ? "ink" : "strong";
   const later = byTime.filter(
     (x) => Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
   const isFree = ![...current, ...later].some((x) => x.members_only);
   const canSignUp = !student && data.open;
-  const needsMembership = shown.members_only && !data.member;
+  const needsMembership = tests.some((x) => x.members_only) && !data.member;
+  const hello = student ? `Hi, ${student.name.split(" ")[0]}!` : "";
   return (
     <SplitPage
       onRefresh={() => void refetch()}
@@ -258,7 +287,9 @@ export default function TournamentScreen() {
             </Text>
             {isOver
               ? "\nThis one has closed."
-              : `\nIt takes ${shown.minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(shown.closes_at)}.`}
+              : tests.length > 1
+                ? "\nTake one test or both, at home on a phone, tablet or computer."
+                : `\nIt takes ${tests[0].minutes.toString()} minutes, at home on a phone, tablet or computer. Start by ${hour(tests[0].closes_at)}.`}
           </Text>
           {later.length > 0 && (
             <Text className="text-[17px] leading-6 text-ink font-bold">
@@ -303,12 +334,21 @@ export default function TournamentScreen() {
     >
       <View className="gap-7">
         {student &&
-          (own ? (
-            <Test
-              tournament={own}
-              title={`Hi, ${student.name.split(" ")[0]}!`}
-              member={data.member}
-            />
+          (own.length > 1 ? (
+            <View className="gap-3">
+              <Heading>{hello}</Heading>
+              {own.map((tournament) => (
+                <Test
+                  key={tournament.id}
+                  tournament={tournament}
+                  title={SUBJECTS[tournament.subject]}
+                  about={`${tournament.minutes.toString()} minutes`}
+                  member={data.member}
+                />
+              ))}
+            </View>
+          ) : own.length ? (
+            <Test tournament={own[0]} title={hello} member={data.member} />
           ) : (
             <Text className="text-lg">
               There is no test for grade {student.grade} this time.
@@ -317,8 +357,8 @@ export default function TournamentScreen() {
         <View className="gap-4">
           <Step
             number={1}
-            title="One timed test"
-            text={`${shown.questions.toString()} questions such as 25 × 32, solved in your head. Your score comes right away.`}
+            title={tests.length > 1 ? "Two timed tests" : "One timed test"}
+            text={aboutTests(tests)}
           />
           <Step
             number={2}
@@ -350,7 +390,7 @@ export default function TournamentScreen() {
               <Test
                 key={tournament.id}
                 tournament={tournament}
-                title={dates(tournament.opens_at, tournament.closes_at)}
+                title={datesOf(tournament)}
                 member={data.member}
               />
             ))}
