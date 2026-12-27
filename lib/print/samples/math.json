@@ -712,13 +712,10 @@
       {
         "steps": [
           {
-            "do": "All of them are some number of $x$. So add the numbers in front first, and multiply only once.",
-            "math": ["$6 - 9 + 9 - 4 = 2$"]
+            "do": "Combine the terms with $x$.",
+            "math": ["$6x - 9x + 9x - 4x = 2x$"]
           },
-          {
-            "do": "Now put $4$ in place of $x$.",
-            "math": ["$2 \\times 4 = 8$"]
-          }
+          { "do": "Put $4$ in place of $x$.", "math": ["$2 \\times 4 = 8$"] }
         ]
       }
     ],
@@ -770,16 +767,10 @@
         "name": "Area, Perimeter & Volume",
         "steps": [
           {
-            "do": "The area is half of (sum of the bases) × height. Add the bases.",
-            "math": ["$5 + 10 = 15$"]
-          },
-          {
-            "do": "The height is even, so take half of the height.",
-            "math": ["$14 \\div 2 = 7$"]
-          },
-          {
-            "do": "Multiply by the sum of the bases.",
-            "math": ["$7 \\times 15 = 105$"]
+            "do": "The area is $\\frac{(a + b)h}{2}$, with the bases $a$ and $b$.",
+            "math": [
+              "$\\frac{(5 + 10) \\times 14}{2} = \\frac{15 \\times 14}{2} = \\frac{210}{2} = 105$"
+            ]
           }
         ]
       }
@@ -858,12 +849,12 @@
         "name": "Slope, Midpoint & Distance",
         "steps": [
           {
-            "do": "$k$ is a $y$ number, so use only the $y$ numbers. Find how much they change from the first point, $-5$, to the midpoint, $3$.",
-            "math": ["$3 - (-5) = 8$"]
+            "do": "The midpoint is the average of the two ends. Use the $y$ numbers.",
+            "math": ["$\\frac{-5 + k}{2} = 3$"]
           },
           {
-            "do": "From the midpoint to the other end, they change by the same amount again.",
-            "math": ["$3 + 8 = 11$"]
+            "do": "Multiply by 2, then add 5.",
+            "math": ["$-5 + k = 6$", "$k = 6 + 5 = 11$"]
           }
         ]
       }
@@ -873,19 +864,16 @@
         "name": "Repeating Decimals to Fractions",
         "steps": [
           {
-            "do": "Write all the digits, 62. Subtract the one that doesn't repeat, 6. That is the top.",
-            "math": ["$62 - 6 = 56$"]
+            "do": "Let $x = .6\\overline{2}$. Move the point so that the same digits repeat after it.",
+            "math": ["$100x = 62.\\overline{2}$", "$10x = 6.\\overline{2}$"]
           },
           {
-            "do": "For the bottom, write one 9, because 1 digit repeats, and one 0, because 1 digit doesn't.",
-            "math": ["$\\frac{56}{90}$"]
+            "do": "Subtract. The digits after the point cancel.",
+            "math": ["$90x = 56$"]
           },
           {
-            "do": "Simplify: divide both by 2.",
-            "math": [
-              "$56 \\div 2 = 28$ and $90 \\div 2 = 45$",
-              "$\\frac{56}{90} = \\frac{28}{45}$"
-            ]
+            "do": "Divide by 90, and simplify.",
+            "math": ["$x = \\frac{56}{90} = \\frac{28}{45}$"]
           }
         ]
       }
@@ -929,10 +917,13 @@
       {
         "steps": [
           {
-            "do": "Inversely means that $x \\times y$ is always the same: when one goes up, the other goes down.",
-            "math": ["$10 \\times 13 = 130$"]
+            "do": "Inversely means $xy = k$. Put in the first pair to find $k$.",
+            "math": ["$k = 10 \\times 13 = 130$"]
           },
-          { "do": "Divide it by the new $x$.", "math": ["$130 \\div 5 = 26$"] }
+          {
+            "do": "Put in the new $x$, then divide by it.",
+            "math": ["$5y = 130$", "$y = 130 \\div 5 = 26$"]
+          }
         ]
       }
     ],
@@ -995,14 +986,11 @@
             ]
           },
           {
-            "do": "Multiply each one by the number that was in front already.",
+            "do": "Put them in, and combine.",
             "math": [
-              "$7 \\times 2 = 14$, $8 \\times 4 = 32$, $3 \\times 3 = 9$"
+              "$7 \\times 2\\sqrt{5} + 8 \\times 4\\sqrt{5} + 3 \\times 3\\sqrt{5}$",
+              "$14\\sqrt{5} + 32\\sqrt{5} + 9\\sqrt{5} = 55\\sqrt{5}$, so $k = 55$"
             ]
-          },
-          {
-            "do": "Add the numbers in front of $\\sqrt{5}$.",
-            "math": ["$14 + 32 + 9 = 55$"]
           }
         ]
       }
@@ -1031,13 +1019,10 @@
         "name": "Roots of a Quadratic",
         "steps": [
           {
-            "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $23$, so the sum is $-23$.",
-            "math": ["$r + (-11) = -23$"]
+            "do": "Let $s$ be the other root. The sum of the roots is $-\\frac{b}{a}$, with $a = 1$ and $b = 23$.",
+            "math": ["$-11 + s = -23$"]
           },
-          {
-            "do": "Subtract the root you know.",
-            "math": ["$r = -23 - (-11) = -12$"]
-          }
+          { "do": "Add 11.", "math": ["$s = -23 + 11 = -12$"] }
         ]
       }
     ],
@@ -1046,16 +1031,13 @@
         "name": "Slope, Midpoint & Distance",
         "steps": [
           {
-            "do": "Find how far apart the points are across, and how far apart up and down.",
+            "do": "The distance $d$ is the hypotenuse of a right triangle. Its legs are the differences of $x$ and of $y$.",
             "math": [
-              "Across: $-6 - (-11) = 5$",
-              "Up and down: $-2 - (-14) = 12$"
+              "$d^2 = (-6 - (-11))^2 + (-2 - (-14))^2$",
+              "$d^2 = 5^2 + 12^2 = 169$"
             ]
           },
-          {
-            "do": "These are the legs of a right triangle, and the distance is its hypotenuse. This is the 5-12-13 triangle.",
-            "math": ["$\\sqrt{5^2 + 12^2} = 13$"]
-          }
+          { "do": "Take the square root.", "math": ["$d = \\sqrt{169} = 13$"] }
         ]
       }
     ],
@@ -1063,10 +1045,7 @@
       {
         "name": "Exponent Rules",
         "steps": [
-          {
-            "do": "Write 125 as a power of 5. Multiply 5s and count them.",
-            "math": ["$125 = 5^{3}$"]
-          },
+          { "do": "Write 125 as a power of 5.", "math": ["$125 = 5^{3}$"] },
           {
             "do": "Now both sides have the base 5, so the exponents are equal.",
             "math": ["$x + 4 = 3$, so $x = 3 - 4 = -1$"]
@@ -1163,12 +1142,15 @@
         "name": "Two Equations at Once",
         "steps": [
           {
-            "do": "Square the sum. That gives $a^2 + b^2$, but with $2ab$ too much.",
-            "math": ["$(a + b)^2 = a^2 + 2ab + b^2$", "$8^2 = 64$"]
+            "do": "Square the sum.",
+            "math": ["$(a + b)^2 = a^2 + 2ab + b^2$"]
           },
           {
-            "do": "Take away $2ab$.",
-            "math": ["$2 \\times 12 = 24$", "$64 - 24 = 40$"]
+            "do": "Subtract $2ab$ from both sides, and put in the numbers.",
+            "math": [
+              "$a^2 + b^2 = (a + b)^2 - 2ab$",
+              "$8^2 - 2 \\times 12 = 64 - 24 = 40$"
+            ]
           }
         ]
       }
@@ -1223,12 +1205,8 @@
         "name": "Area, Perimeter & Volume",
         "steps": [
           {
-            "do": "The lateral area is the curved side. It is the circumference times the height, or $2 \\times \\pi \\times r \\times h$.",
-            "math": ["$k = 2 \\times r \\times h$"]
-          },
-          {
-            "do": "Put in the radius and the height.",
-            "math": ["$2 \\times 3 \\times 15 = 90$"]
+            "do": "The lateral area is the curved side: circumference times height, or $2\\pi rh$.",
+            "math": ["$k = 2 \\times 3 \\times 15 = 90$"]
           }
         ]
       }
@@ -1238,14 +1216,12 @@
         "name": "Exponent Rules",
         "steps": [
           {
-            "do": "The power goes to everything in the parentheses. Start with the number.",
-            "math": ["$2^{3} = 8$"]
-          },
-          {
-            "do": "Multiply the exponent of each letter by 3.",
-            "math": ["$a$: $4 \\times 3 = 12$", "$b$: $3 \\times 3 = 9$"]
-          },
-          { "do": "Put them together.", "math": ["$8a^{12}b^{9}$"] }
+            "do": "The power goes to everything in the parentheses. Multiply the exponent of each letter by 3.",
+            "math": [
+              "$2^{3} \\times a^{4 \\times 3} \\times b^{3 \\times 3}$",
+              "$8a^{12}b^{9}$"
+            ]
+          }
         ]
       }
     ],
