@@ -8,39 +8,44 @@ import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
-import { ChevronLeft } from "lucide-react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { ChevronLeft, History } from "lucide-react-native";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
 
-import type { Photo } from "~/lib/photo";
+import type { ChosenPhoto } from "~/lib/photo";
 
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 
 const Conversation = ({
-  latest,
+  chat,
   isReady,
+  onNew,
+  onSaid,
 }: {
-  latest: TutorChat | null;
+  /** Null for a new one. */
+  chat: TutorChat | null;
   isReady: boolean;
+  onNew: () => void;
+  onSaid: () => void;
 }) => {
   useStatusBar("coral");
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
+  const router = useRouter();
   const say = useSay();
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const [isNew, setIsNew] = useState(false);
-  const chat = isNew ? null : latest;
   const waiting = say.isPending ? say.variables : null;
   // Scrolls only to what is new.
   const newest = [chat?.id, chat?.messages.length, say.status].join();
   const shown = useRef("");
 
-  const send = async (text: string, photo: Photo | null) => {
+  const send = async (text: string, photo: ChosenPhoto | null) => {
     try {
       await say.mutateAsync({ chat: chat?.id ?? null, text, photo });
-      setIsNew(false);
+      onSaid();
       return true;
     } catch {
       return false;
@@ -70,6 +75,14 @@ const Conversation = ({
           >
             Math tutor
           </Text>
+          <IconButton
+            icon={History}
+            label="Past problems"
+            color="#121014"
+            onPress={() => {
+              router.push("/tutor/past");
+            }}
+          />
           {!!chat && (
             <Button
               small
@@ -77,7 +90,7 @@ const Conversation = ({
               disabled={say.isPending}
               onPress={() => {
                 say.reset();
-                setIsNew(true);
+                onNew();
               }}
             >
               New problem
@@ -114,6 +127,7 @@ const Conversation = ({
                 key={index}
                 text={message.text}
                 hasPhoto={message.has_photo}
+                photoId={message.photo}
               />
             ) : (
               <TutorSaid key={index} message={message} />
@@ -121,7 +135,11 @@ const Conversation = ({
           )}
           {waiting && (
             <>
-              <Said text={waiting.text} hasPhoto={!!waiting.photo} />
+              <Said
+                text={waiting.text}
+                hasPhoto={!!waiting.photo}
+                photo={waiting.photo?.small}
+              />
               <Appear key="waiting" delay={400}>
                 <Text role="status" className="text-[17px] text-soft">
                   {chat ? "Thinking…" : "Reading your problem…"}
@@ -154,8 +172,23 @@ const Conversation = ({
 
 /** `nothing` is for everyone who doesn't have the tutor: the page of an address that doesn't exist. */
 export function TutorScreen({ nothing }: { nothing: ReactNode }) {
-  const { data, error } = useTutor();
+  const { chat } = useLocalSearchParams<{ chat?: string }>();
+  const router = useRouter();
+  const [isNew, setIsNew] = useState(false);
+  const { data, error } = useTutor(chat);
   if (error) return nothing;
   if (!data) return <View className="flex-1 bg-page" />;
-  return <Conversation latest={data.chat} isReady={data.is_ready} />;
+  return (
+    <Conversation
+      chat={isNew ? null : data.chat}
+      isReady={data.is_ready}
+      onNew={() => {
+        setIsNew(true);
+        router.setParams({ chat: undefined });
+      }}
+      onSaid={() => {
+        setIsNew(false);
+      }}
+    />
+  );
 }

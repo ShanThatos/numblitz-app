@@ -1,14 +1,19 @@
-import type { Photo } from "./photo";
+import type { ChosenPhoto, Photo } from "./photo";
 
-export type { Photo };
+export type { ChosenPhoto, Photo };
 
 /** Enough to read small print, and quick to send. */
 const MOST_PIXELS = 1600;
+/** Still readable, and about a tenth of the size. */
+const SMALL_PIXELS = 1000;
 
 /** Makes it smaller. It also leaves out where and when the photo was taken. */
-const shrink = async (file: Blob): Promise<Photo> => {
-  const image = await createImageBitmap(file);
-  const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
+const drawAnew = (
+  image: ImageBitmap,
+  mostPixels: number,
+  quality: number,
+): Photo => {
+  const scale = Math.min(1, mostPixels / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.width * scale));
   canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -18,13 +23,22 @@ const shrink = async (file: Blob): Promise<Photo> => {
   context.fillStyle = "#fff";
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  image.close();
   const type = "image/jpeg";
-  return { type, data: canvas.toDataURL(type, 0.85).split(",")[1] };
+  return { type, data: canvas.toDataURL(type, quality).split(",")[1] };
+};
+
+const shrink = async (file: Blob): Promise<ChosenPhoto> => {
+  const image = await createImageBitmap(file);
+  const photo = {
+    ...drawAnew(image, MOST_PIXELS, 0.85),
+    small: drawAnew(image, SMALL_PIXELS, 0.5),
+  };
+  image.close();
+  return photo;
 };
 
 export const choosePhoto = () =>
-  new Promise<Photo | null>((resolve, reject) => {
+  new Promise<ChosenPhoto | null>((resolve, reject) => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = "image/*";
@@ -39,7 +53,7 @@ export const choosePhoto = () =>
     input.click();
   });
 
-export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
+export const onPastedPhoto = (take: (photo: Promise<ChosenPhoto>) => void) => {
   const paste = (event: ClipboardEvent) => {
     const file = [...(event.clipboardData?.files ?? [])].find((x) =>
       x.type.startsWith("image/"),
