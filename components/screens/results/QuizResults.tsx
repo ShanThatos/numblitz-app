@@ -240,7 +240,7 @@ export default function QuizResults({
       footer={
         <View className="flex-row gap-2.5">
           <Button
-            look={wide ? "ink" : "strong"}
+            look={wide ? "tile" : "outline"}
             className="flex-[1.25] px-2"
             onPress={
               showTrick
@@ -259,7 +259,7 @@ export default function QuizResults({
                 : `Redo these ${missed.length.toString()}`}
           </Button>
           <Button
-            look={wide ? "white" : "coral"}
+            look={wide ? "deep" : "strong"}
             className="flex-1 px-2"
             onPress={onNew}
           >
