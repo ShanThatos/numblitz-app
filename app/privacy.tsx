@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { ContactDetails } from "~/components/ui/ContactDetails";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
+import { COMPANY } from "~/lib/company";
 import { View } from "react-native";
 
 const Paragraph = ({ children }: { children: ReactNode }) => (
@@ -49,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 26, 2026</Text>
+        <Text className="text-soft">Last updated: December 27, 2026</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -63,7 +64,8 @@ export default function PrivacyScreen() {
 
       <Section title="Who we are">
         <Paragraph>
-          Shanth Koka runs NumBlitz and answers all questions about privacy.
+          {COMPANY} runs NumBlitz. Shanth Koka answers all questions about
+          privacy.
         </Paragraph>
         <ContactDetails />
       </Section>
