@@ -1,5 +1,4 @@
 import { ComponentProps } from "react";
-import { useMembership } from "~/api/membership";
 import { useProgress } from "~/api/progress";
 import { useSession } from "~/components/contexts/session";
 import { PracticeTest } from "~/components/screens/progress/PracticeTest";
@@ -40,7 +39,6 @@ export default function TestsScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data: progress, isError } = useProgress();
-  const { data: membership } = useMembership();
 
   const member = session && progress?.member ? progress : undefined;
   const isWaiting = loading || (!!session && !progress && !isError);
@@ -96,8 +94,8 @@ export default function TestsScreen() {
                     ]}
                   />
                 </View>
-                {/* Nobody sees this until the membership is on. */}
-                {Platform.OS === "web" && membership?.is_on && (
+                {/* The iPhone app can't say how to become a member. */}
+                {Platform.OS === "web" && (
                   <View className="gap-2.5">
                     <Heading>Virtual practice tests</Heading>
                     <LinkRows

@@ -169,7 +169,7 @@ const Give = () => {
       <Text className="text-[15px] leading-[21px] text-soft">
         {kind === "person"
           ? "It starts when they sign in with this email, even if they’re new. We don’t email them, so let them know."
-          : "Each person types the code once, on the membership page. It ends for all of them on the same day."}
+          : "Each student signs in at numblitz.app/membership and enters the code once. It ends for all of them on the same day."}
       </Text>
       {data.gifts.map(({ email, free_until: until }) => (
         <TestCard

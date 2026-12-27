@@ -122,7 +122,7 @@ export default function PrivacyScreen() {
             ],
             [
               "A parent signs up a child for competitions",
-              "The child’s name and grade, the parent’s email, when the parent said yes, any access code used, which emails about competitions we sent, and whether the parent stopped them.",
+              "The child’s name and grade, the parent’s email, when the parent said yes, any membership code used, which emails about competitions we sent, and whether the parent stopped them.",
               "Why: to run the competition and reach the parent.",
             ],
             [
@@ -137,7 +137,7 @@ export default function PrivacyScreen() {
             ],
             [
               "We give you the membership for free",
-              "Your email address and the last day, or the access code you used.",
+              "Your email address and the last day, or the membership code you used.",
               "Why: to open it for you when you sign in.",
             ],
             [

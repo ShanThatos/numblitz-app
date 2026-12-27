@@ -29,7 +29,9 @@ jest.mock("~/api/membership", () => ({
   useMembership: () => ({ data: mockMembership, refetch: jest.fn() }),
 }));
 let mockStudent: { name: string; grade: number } | null = null;
+const mockRedeem = jest.fn(() => Promise.resolve());
 jest.mock("~/api/tournaments", () => ({
+  redeemAccessCode: (...code: unknown[]) => mockRedeem(...(code as [])),
   useTournaments: () => ({
     data: { open: true, student: mockStudent, contests: [] },
   }),
@@ -84,8 +86,19 @@ const open = () =>
 test("the iPhone app shows no price and no way to pay", async () => {
   mockMembership = NOBODY;
   await open();
-  expect(screen.getByText(/aren’t available/)).toBeTruthy();
+  expect(screen.getByText(/doesn’t have a membership/)).toBeTruthy();
   expect(screen.queryByText(/\$|pay|code/i)).toBeNull();
+});
+
+test("while nobody can pay, the website takes a code and names no price", async () => {
+  jest.replaceProperty(Platform, "OS", "web");
+  mockMembership = { ...NOBODY, is_on: false };
+  await open();
+  await fireEvent.changeText(screen.getByLabelText("Membership code"), "ABCD");
+  await fireEvent.press(screen.getByRole("button", { name: "Use this code" }));
+  expect(mockRedeem).toHaveBeenCalledWith("ABCD");
+  expect(screen.queryByText(/\$|pay|month|terms/i)).toBeNull();
+  mockMembership = NOBODY;
 });
 
 test("nobody gets to the payment without agreeing first", async () => {

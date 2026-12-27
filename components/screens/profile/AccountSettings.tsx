@@ -64,13 +64,17 @@ const Colors = () => {
   );
 };
 
-/** Only for those who have a membership or could get one. */
+/** The iPhone app shows it only to those who have one, because it can't take a code. */
 const MembershipRow = () => {
   const router = useRouter();
   const wide = useWideScreen();
   const { data } = useMembership();
-  const note = data && membershipNote(data);
-  if (!data || !note) return null;
+  if (!data) return null;
+  const note =
+    membershipNote(data) ||
+    (Platform.OS === "web" ? "Have a membership code?" : "");
+  if (!note) return null;
+  const isCodeOnly = !data.is_on && !data.free_until && !data.payment;
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
@@ -86,7 +90,11 @@ const MembershipRow = () => {
               router.push("/membership");
             }}
           >
-            {data.payment ? "Manage or cancel" : "See membership"}
+            {data.payment
+              ? "Manage or cancel"
+              : isCodeOnly
+                ? "Enter your code"
+                : "See membership"}
           </Button>
         )}
       </View>

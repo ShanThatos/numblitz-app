@@ -44,7 +44,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Online competitions in number sense and general math for elementary and middle school students: dates, grades and how to sign up.",
     isListed: true,
   },
-  // Unlisted until the owner turns the paid membership on.
+  // Unlisted until people can pay. For now it is for those who got a code.
   "/membership": {
     title: "Membership | NumBlitz",
     description: "What members of NumBlitz get.",
