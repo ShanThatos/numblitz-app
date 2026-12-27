@@ -12,7 +12,8 @@ public class StoreModule: Module {
     // A purchase that didn't come from `buy`, such as one that a parent approved later.
     Events("onPurchase")
 
-    OnStartObserving {
+    // From the start, as Apple asks. What nobody hears stays in `getUnfinished`.
+    OnCreate {
       self.listener = Task { [weak self] in
         for await case .verified(let transaction) in Transaction.updates {
           self?.sendEvent("onPurchase", ["transaction": String(transaction.id)])
@@ -20,9 +21,8 @@ public class StoreModule: Module {
       }
     }
 
-    OnStopObserving {
+    OnDestroy {
       self.listener?.cancel()
-      self.listener = nil
     }
 
     // Null when Apple doesn't sell it here or now.

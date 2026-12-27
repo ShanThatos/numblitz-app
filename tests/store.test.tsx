@@ -9,6 +9,7 @@ import {
 import { useLatePurchases } from "~/api/store";
 import { TournamentRefusal } from "~/api/tournaments";
 import { BuyInApp } from "~/components/screens/membership/BuyInApp";
+import { AppState } from "react-native";
 
 const ACCOUNT = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
 let mockListener: (event: { transaction: string }) => void;
@@ -131,7 +132,8 @@ test("restoring says so when there is nothing, or when it is another account's",
   expect(await screen.findByText(/another account/)).toBeTruthy();
 });
 
-test("purchases from while the app was closed are taken in", async () => {
+test("purchases from while the app was closed or hidden are taken in", async () => {
+  const listen = jest.spyOn(AppState, "addEventListener");
   const Late = () => {
     useLatePurchases();
     return null;
@@ -145,5 +147,12 @@ test("purchases from while the app was closed are taken in", async () => {
   });
   await waitFor(() => {
     expect(mockStore.finish).toHaveBeenCalledWith("8");
+  });
+  mockStore.getUnfinished.mockResolvedValueOnce(["9"]);
+  await act(() => {
+    listen.mock.lastCall?.[1]("active");
+  });
+  await waitFor(() => {
+    expect(mockStore.finish).toHaveBeenCalledWith("9");
   });
 });

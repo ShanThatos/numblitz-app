@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { store } from "~/modules/store";
+import { AppState } from "react-native";
 import { askMembership, TournamentRefusal } from "./tournaments";
 
 import type { QueryClient } from "@tanstack/react-query";
@@ -14,8 +15,20 @@ export class NotOpenedYet extends Error {
   readonly isPaid = true;
 }
 
-/** Tells our server about a purchase. It asks Apple itself. */
-const claim = async (client: QueryClient, transaction: string) => {
+const claiming = new Map<string, Promise<void>>();
+
+/** Tells our server about a purchase, once at a time. It asks Apple itself. */
+const claim = (client: QueryClient, transaction: string) => {
+  const current =
+    claiming.get(transaction) ??
+    tellServer(client, transaction).finally(() => {
+      claiming.delete(transaction);
+    });
+  claiming.set(transaction, current);
+  return current;
+};
+
+const tellServer = async (client: QueryClient, transaction: string) => {
   try {
     await askMembership("/apple", { transaction });
   } catch (error) {
@@ -37,17 +50,25 @@ export const useLatePurchases = () => {
     const take = (transaction: string) => {
       claim(client, transaction).catch(console.warn);
     };
-    const subscription = store.addListener("onPurchase", ({ transaction }) => {
+    const takeAll = () => {
+      store
+        ?.getUnfinished()
+        .then((all) => {
+          all.forEach(take);
+        })
+        .catch(console.warn);
+    };
+    const purchases = store.addListener("onPurchase", ({ transaction }) => {
       take(transaction);
     });
-    store
-      .getUnfinished()
-      .then((all) => {
-        all.forEach(take);
-      })
-      .catch(console.warn);
+    // Apple doesn't always tell an app that was in the background.
+    const returns = AppState.addEventListener("change", (state) => {
+      if (state === "active") takeAll();
+    });
+    takeAll();
     return () => {
-      subscription.remove();
+      purchases.remove();
+      returns.remove();
     };
   }, [user, client]);
 };

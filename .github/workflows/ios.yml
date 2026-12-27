@@ -271,7 +271,10 @@ jobs:
             -resultBundlePath result.xcresult 2>&1 | tee pictures/test.log | grep -E "error|Test Case|passed|failed" | cut -c1-3000
           exit "${PIPESTATUS[0]}"
       - if: ${{ !cancelled() }}
-        run: xcrun xcresulttool export attachments --path result.xcresult --output-path pictures/steps || true
+        run: |
+          xcrun xcresulttool export attachments --path result.xcresult --output-path pictures/steps || true
+          xcrun simctl spawn "$UDID" log show --last 15m --style compact \
+            --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR subsystem BEGINSWITH "com.apple.storekit")' > pictures/app.log || true
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:

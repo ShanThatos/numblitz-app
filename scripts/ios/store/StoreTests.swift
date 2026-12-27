@@ -72,8 +72,10 @@ final class StoreTests: XCTestCase {
     store.askToBuyEnabled = true
     text("Join for").tap()
     expect(text("a parent has to approve it"), "waiting for a parent")
+    XCUIDevice.shared.press(.home)
     let asked = try XCTUnwrap(store.allTransactions().first)
     try store.approveAskToBuyTransaction(identifier: asked.identifier)
+    app.activate()
     expect(text("You’re a member"), "member after a parent approved")
 
     expect(text("Change or cancel"), "button to cancel")
