@@ -348,6 +348,11 @@ const main = async () => {
       await phone.find(words);
       await sleep(1000);
       phone.shot(`section ${section}`);
+      if (section !== "Tests") continue;
+      // A short page ends just above the bar, and doesn't hide its last line.
+      const policy = await phone.find("Privacy policy");
+      const bar = await phone.find("Compete");
+      expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
     }
     await phone.tap("Learn");
     await phone.tap("Concepts");
