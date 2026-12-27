@@ -845,9 +845,13 @@ const main = async () => {
     await sleep(800);
     phone.shot("misses");
     await phone.tapFirst(/, (You typed|Skipped)/);
+    await scrollTo(/^Learn the trick: /);
     const link = await phone.find(/^Learn the trick: /);
     // The solution above it has the name of the trick.
-    await phone.find(link.label.replace("Learn the trick: ", ""));
+    const name = link.label.replace("Learn the trick: ", "");
+    await phone.waitUntil(`the solution with ${name}`, (all) =>
+      all.some(({ label }) => label === name),
+    );
     await sleep(800);
     phone.shot("misses with steps");
   });
