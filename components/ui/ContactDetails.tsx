@@ -1,4 +1,5 @@
 import { useContact } from "~/api/contact";
+import { cn } from "~/lib/utils";
 import { Href, Link } from "expo-router";
 import { View } from "react-native";
 import { Loading } from "./Loading";
@@ -18,9 +19,21 @@ export function ContactDetails({ hasName = true }: { hasName?: boolean }) {
   return (
     <View className="gap-1">
       {hasName && (
-        <Text className="text-lg leading-7 font-semibold">
-          {contact.company ?? contact.name}
-        </Text>
+        <>
+          {contact.company && (
+            <Text className="text-lg leading-7 font-semibold">
+              {contact.company}
+            </Text>
+          )}
+          <Text
+            className={cn(
+              "text-lg leading-7",
+              !contact.company && "font-semibold",
+            )}
+          >
+            {contact.name}
+          </Text>
+        </>
       )}
       <ContactLink href={`mailto:${contact.email}`} text={contact.email} />
       <ContactLink href={`tel:${contact.phone}`} text={contact.phone} />

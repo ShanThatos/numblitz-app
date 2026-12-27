@@ -1,4 +1,5 @@
 import { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
+import { COMPANY, COMPANY_SITE } from "~/lib/company";
 import { fromNotation, toPlainText } from "~/lib/math";
 import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
 
@@ -134,6 +135,9 @@ export const HomeText = ({
       </a>
       , <a href="/teachers">number sense and general math tests to print</a>,{" "}
       <a href="/support">support</a>, <a href="/privacy">privacy policy</a>
+    </p>
+    <p>
+      Run by <a href={COMPANY_SITE}>{COMPANY}</a>
     </p>
   </main>
 );
