@@ -32,7 +32,7 @@ const SERIF = {
   italic700: "BoldItalic",
 };
 const CHARACTERS =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+−=<>()[],.:;?!/'’%$&-–×÷·…≈≤≥±°π";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+−=<>()[],.:;?!/'’\"“”|%$&-–×÷·…≈≤≥±°π";
 const LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // Lexend's are narrower than TeX's, so they get some space on both sides.
 const WIDER = "+−=<>×÷≈≤≥±";
@@ -138,7 +138,7 @@ for (const [name, style] of Object.entries(SERIF)) {
   const font = load(path.join(liberation, `LiberationSerif-${style}.ttf`));
   paper[name] = outlines(
     font,
-    name.startsWith("italic") ? LETTERS : `${CHARACTERS}*²³`,
+    name.startsWith("italic") ? LETTERS : `${CHARACTERS}*²³½⅓⅔¼¾`,
   );
 }
 save("lib/print/glyphs.json", {

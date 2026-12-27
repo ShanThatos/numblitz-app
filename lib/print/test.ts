@@ -43,6 +43,10 @@ const FORMS: Partial<Record<Question["format"], string>> = {
   mixed: "(mixed number)",
   multiplechoice: "(letter)",
 };
+/** Signs such as %, ° and °C. */
+const SIGN = /^(%|°[CF]?)$/;
+/** Units in brackets say how to write the answer, except for a base. */
+const NAMES_FORM = /^\((?!base)/;
 
 /**
  * What stands at the blank: what the answer counts and how to write it. On
@@ -50,8 +54,9 @@ const FORMS: Partial<Record<Question["format"], string>> = {
  */
 export const blankLabels = ({ format, units }: Question) => {
   // Signs such as % follow the blank. Words go below it.
-  const isSign = /^[%°]$/.test(units);
-  const form = FORMS[format] ?? "";
+  const isSign = SIGN.test(units);
+  // "(improper fraction)" already says how to write it.
+  const form = NAMES_FORM.test(units) ? "" : (FORMS[format] ?? "");
   return {
     before: format === "money" ? "$" : "",
     after: isSign ? units : "",
@@ -284,7 +289,7 @@ const solvedQuestion = (question: Question): Item[] => {
   const { units, exact } = question;
   const { after } = blankLabels(question);
   // How to write the answer can be seen, but not what base it is in.
-  const isUnit = units !== after && !/^\((?!base)/.test(units);
+  const isUnit = units !== after && !NAMES_FORM.test(units);
   const answer = [`${keyAnswer(question)}${after}`, isUnit ? units : ""];
   return [
     exact === undefined ? withEquals(question.question) : question.question,
@@ -382,16 +387,20 @@ const PARTS = {
   math: { drawTest: drawMathTest, drawKey: drawMathKey },
 };
 
+/** "Elementary number sense test 7F3A0", for the window that shows the file. */
+const titleOf = (test: PrintedTest) =>
+  `${LEVELS[test.level]} ${SUBJECTS[test.subject].toLowerCase()} test ${testCode(test)}`;
+
 /** The test, ready to copy. */
 export const printTest = (test: PrintedTest) => {
-  const pdf = new Pdf(`${SUBJECTS[test.subject]} test ${testCode(test)}`);
+  const pdf = new Pdf(titleOf(test));
   PARTS[test.subject].drawTest(pdf, test);
   return pdf.toString();
 };
 
 /** One page of answers for quick grading, and then the solutions. */
 export const printKey = (test: PrintedTest) => {
-  const pdf = new Pdf(`Answer key and solutions for test ${testCode(test)}`);
+  const pdf = new Pdf(`Answer key and solutions, ${titleOf(test)}`);
   PARTS[test.subject].drawKey(pdf, test);
   drawSolutions(pdf, test);
   return pdf.toString();
@@ -399,9 +408,7 @@ export const printKey = (test: PrintedTest) => {
 
 /** The test, its key and the solutions in one file. */
 export const printAll = (test: PrintedTest) => {
-  const pdf = new Pdf(
-    `${SUBJECTS[test.subject]} test ${testCode(test)} with solutions`,
-  );
+  const pdf = new Pdf(`${titleOf(test)} with solutions`);
   PARTS[test.subject].drawTest(pdf, test);
   PARTS[test.subject].drawKey(pdf, test);
   drawSolutions(pdf, test);

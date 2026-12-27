@@ -224,7 +224,7 @@ export const startTest = (contest: string) =>
 /** For members. Goes on with the one that is running, if there is one. */
 export const startPracticeTest = () => ask<RunningTest>("/practice", {});
 
-/** The same in general math, for grades 6 to 8. */
+/** The same in general math. */
 export const startMathPracticeTest = () =>
   ask<RunningTest>("/practice", { subject: "math" });
 

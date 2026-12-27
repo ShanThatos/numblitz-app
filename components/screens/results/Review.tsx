@@ -59,7 +59,7 @@ export const written = (
   // Units in brackets only say how to write the answer, except for a base: a
   // number means nothing without it.
   return units && (!units.startsWith("(") || units.startsWith("(base "))
-    ? `${filled} ${units}`
+    ? `${filled}${/^[%°]/.test(units) ? "" : " "}${units}`
     : filled;
 };
 

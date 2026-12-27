@@ -301,3 +301,22 @@ check 5-8+11-14+17-20+23-26+29
 - 9 numbers: 4 pairs, and 29 is left
 - 4 × (−3) = −12 ; −12 + 29 = 17
 tip To count the numbers, subtract the first from the last, divide by the step, and add 1. For 5 to 29 by 3s: 24 ÷ 3 = 8, so 9 numbers.
+
+# fibonacci_sums
+> Add a long sequence in which each number is the sum of the two before it.
+= Sum = next number but one − second number
+? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228
+1. Go two numbers further.
+- 55 + 89 = 144 ; 89 + 144 = 233
+2. Subtract the second number of the sequence.
+- 233 − 5 = 228
++ Another start : 2 + 7 + 9 + 16 + 25 + 41 + 66 ==> 166
+- 41 + 66 = 107 ; 66 + 107 = 173
+- 173 − 7 = 166
++ The Fibonacci numbers : 1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 ==> 54
+- 13 + 21 = 34 ; 21 + 34 = 55
+- 55 − 1 = 54
+tip It works only if each number is the sum of the two before it. Check that first.
+why Each number is a difference: in 2, 7, 9, 16, 25, … the 2 is 9 − 7, the 7 is 16 − 9 and the 9 is 25 − 16.
+why Add these, and everything in the middle cancels.
+why The number two places after the end stays, and the second number is taken away.

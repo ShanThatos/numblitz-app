@@ -152,7 +152,7 @@ const isMath = (token: string, before = "", after = "") => {
   const bare = token.replace(/\{[^}]*\}|\^\w+|_\w+/g, "0");
   // Capitals are Roman numerals and units, apart from a remainder: 13R1.
   if (/[A-Z]/.test(bare) && !/^\d+R\d+$/.test(bare)) return false;
-  if (/^[(]*[a-z][)]*$/.test(bare)) {
+  if (/^[(|]*[a-z][)|]*$/.test(bare)) {
     // "a" is also a word.
     return bare !== "a" || OPERATION.test(before) || OPERATION.test(after);
   }

@@ -12,7 +12,6 @@ import {
 export interface PrintSummary {
   id: string;
   subject: Subject;
-  /** General math has one kind of test, for middle school. */
   level: Tournament["level"];
   created_at: string;
 }

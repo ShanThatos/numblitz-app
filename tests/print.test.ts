@@ -1,6 +1,7 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { withEquals } from "~/lib/print/page";
 import { Pdf } from "~/lib/print/pdf";
+import elementaryMath from "~/lib/print/samples/elementary-math.json";
 import elementary from "~/lib/print/samples/elementary.json";
 import math from "~/lib/print/samples/math.json";
 import middle from "~/lib/print/samples/middle.json";
@@ -70,6 +71,10 @@ test.each([
     ["miles", "(mixed number)"],
   ],
   [{ format: "mixed", units: "(mixed number)" }, ["(mixed number)"]],
+  [
+    { format: "fraction", units: "(improper fraction)" },
+    ["(improper fraction)"],
+  ],
   [{ format: "number", units: "(base 3)" }, ["(base 3)"]],
   [{ format: "multiplechoice" }, ["(letter)"]],
   [{ exact: 3.7 }, []],
@@ -87,6 +92,7 @@ test("puts signs beside the blank", () => {
     after: "%",
     below: [],
   });
+  expect(blankLabels(question({ units: "°C" })).after).toBe("°C");
   expect(blankLabels(question({ format: "money" })).before).toBe("$");
 });
 
@@ -226,7 +232,8 @@ test("is an empty but whole file without pages' contents", () => {
 test.each([
   ["elementary", elementary, 80, 65],
   ["middle school", middle, 80, 72],
-  ["general math", math, 50, 38],
+  ["elementary general math", elementaryMath, 50, 39],
+  ["middle school general math", math, 50, 38],
 ])("the %s sample is whole and can be drawn", (_, sample, size, solved) => {
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
@@ -268,4 +275,32 @@ test("says which test it is and when it was made, on every page", () => {
     .join(" ");
   text.mockRestore();
   expect(drawn.match(/created December 25, 2026/g)).toHaveLength(2);
+});
+
+test.each([
+  ["number_sense", "elementary", "Elementary test"],
+  ["number_sense", "middle", "Middle school test"],
+  ["math", "elementary", "Elementary math test"],
+  ["math", "middle", "Middle school math test"],
+] as const)("names a %s test for %s school", (subject, level, footer) => {
+  const test = {
+    ...(subject === "math" ? mathTest() : test80),
+    subject,
+    level,
+  };
+  const kind = subject === "math" ? "general math" : "number sense";
+  const school = level === "middle" ? "Middle school" : "Elementary";
+  const box = jest.spyOn(Pdf.prototype, "box");
+  const file = printKey(test);
+  const drawn = box.mock.calls
+    .map(([{ shapes }]) => shapes.map(({ char }) => char).join(""))
+    .join(" ");
+  box.mockRestore();
+  expect(drawn).toContain(`${school} ${kind} test Test`);
+  expect(drawn).toContain(`${footer} 7F3A0, created`);
+  const title = `Answer key and solutions, ${school} ${kind} test 7F3A0`;
+  const codes = Array.from(title, (char) =>
+    char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"),
+  );
+  expect(file).toContain(`<FEFF${codes.join("")}>`);
 });

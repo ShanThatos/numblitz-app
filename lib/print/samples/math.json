@@ -692,10 +692,7 @@
               "$\\text{IX} = 10 - 1 = 9$"
             ]
           },
-          {
-            "do": "Add the groups.",
-            "math": ["$1000 + 300 + 10 + 9 = 1319$"]
-          }
+          { "do": "Add the groups.", "math": ["$1000 + 300 + 10 + 9 = 1319$"] }
         ]
       }
     ],
@@ -744,10 +741,7 @@
             "do": "Interest is the money × the yearly rate × the years: $I = Prt$. Write the rate as a decimal, and the months as years.",
             "math": ["$6\\% = .06$", "$18 \\div 12 = 1.5$"]
           },
-          {
-            "do": "Multiply.",
-            "math": ["$1100 \\times .06 \\times 1.5 = 99$"]
-          }
+          { "do": "Multiply.", "math": ["$1100 \\times .06 \\times 1.5 = 99$"] }
         ]
       }
     ],
@@ -793,10 +787,7 @@
             "do": "8 and 15 are the legs of the 8-15-17 triangle, so its hypotenuse is 17.",
             "math": ["$8^2 + 15^2 = 17^2$"]
           },
-          {
-            "do": "Multiply back by 3.",
-            "math": ["$17 \\times 3 = 51$"]
-          }
+          { "do": "Multiply back by 3.", "math": ["$17 \\times 3 = 51$"] }
         ]
       }
     ],
@@ -854,10 +845,7 @@
             "do": "Write how far each number is from the mean, 79.",
             "math": ["$-2, -9$"]
           },
-          {
-            "do": "Add these.",
-            "math": ["$-2 - 9 = -11$"]
-          },
+          { "do": "Add these.", "math": ["$-2 - 9 = -11$"] },
           {
             "do": "With $x$, they must add up to 0. So $x$ is 11 above the mean.",
             "math": ["$x = 79 + 11 = 90$"]
@@ -876,10 +864,7 @@
               "$\\text{CDLXVI} = 400 + 60 + 6 = 466$"
             ]
           },
-          {
-            "do": "Add.",
-            "math": ["$411 + 466 = 877$"]
-          }
+          { "do": "Add.", "math": ["$411 + 466 = 877$"] }
         ]
       }
     ],
@@ -958,10 +943,7 @@
               "Inner: $-9 \\times x = -9x$"
             ]
           },
-          {
-            "do": "Add them.",
-            "math": ["$-5x - 9x = -14x$, so $k = -14$"]
-          }
+          { "do": "Add them.", "math": ["$-5x - 9x = -14x$, so $k = -14$"] }
         ]
       }
     ],
@@ -982,10 +964,7 @@
               "$1 \\times 1 = 1$"
             ]
           },
-          {
-            "do": "Add.",
-            "math": ["$64 + 48 + 4 + 1 = 117$"]
-          }
+          { "do": "Add.", "math": ["$64 + 48 + 4 + 1 = 117$"] }
         ]
       }
     ],
@@ -1061,10 +1040,7 @@
             "do": "Multiply the exponent of each letter by 2.",
             "math": ["$a$: $5 \\times 2 = 10$", "$b$: $3 \\times 2 = 6$"]
           },
-          {
-            "do": "Put them together.",
-            "math": ["$36a^{10}b^{6}$"]
-          }
+          { "do": "Put them together.", "math": ["$36a^{10}b^{6}$"] }
         ]
       }
     ],
@@ -1138,10 +1114,7 @@
             "do": "The geometric mean is the square root of the product.",
             "math": ["$2 \\times 18 = 36$"]
           },
-          {
-            "do": "Take the root.",
-            "math": ["$\\sqrt{36} = 6$"]
-          }
+          { "do": "Take the root.", "math": ["$\\sqrt{36} = 6$"] }
         ]
       }
     ],
@@ -1298,455 +1271,6 @@
             "math": ["$\\frac{4}{4 \\times 8} = \\frac{1}{8}$"]
           }
         ]
-      }
-    ]
-  ],
-  "steps": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    [
-      {
-        "do": "The GCD of two numbers also divides their difference. So subtract the smaller number from the larger one, as often as you can.",
-        "math": ["$133 - 2 \\times 57 = 19$"]
-      },
-      {
-        "do": "Now 19 divides 57, so 19 is the GCD.",
-        "math": ["$57 \\div 19 = 3$, so the GCD is $19$"]
-      }
-    ],
-    null,
-    [
-      {
-        "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
-        "math": [
-          "$\\text{M} = 1000$",
-          "$\\text{CCC} = 100 + 100 + 100 = 300$",
-          "$\\text{X} = 10$",
-          "$\\text{IX} = 10 - 1 = 9$"
-        ]
-      },
-      {
-        "do": "Add the groups.",
-        "math": ["$1000 + 300 + 10 + 9 = 1319$"]
-      }
-    ],
-    null,
-    null,
-    null,
-    [
-      {
-        "do": "There are 4 jacks, 4 queens and 4 kings.",
-        "math": ["$4 + 4 + 4 = 12$ cards"]
-      },
-      {
-        "do": "Put them over all 52 cards, and simplify.",
-        "math": ["$\\frac{12}{52} = \\frac{3}{13}$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the step from one term to the next.",
-        "math": ["$22 - 14 = 8$"]
-      },
-      {
-        "do": "Take 1 less than 9. That is how many steps you need.",
-        "math": ["$9 - 1 = 8$"]
-      },
-      {
-        "do": "Multiply, and add the first term.",
-        "math": ["$8 \\times 8 = 64$", "$14 + 64 = 78$"]
-      }
-    ],
-    [
-      {
-        "do": "Interest is the money × the yearly rate × the years: $I = Prt$. Write the rate as a decimal, and the months as years.",
-        "math": ["$6\\% = .06$", "$18 \\div 12 = 1.5$"]
-      },
-      {
-        "do": "Multiply.",
-        "math": ["$1100 \\times .06 \\times 1.5 = 99$"]
-      }
-    ],
-    [
-      {
-        "do": "List the odd numbers between 76 and 99 that don’t end in 5. No other number there can be prime.",
-        "math": ["$77,\\ 79,\\ 81,\\ 83,\\ 87,\\ 89,\\ 91,\\ 93,\\ 97$"]
-      },
-      {
-        "do": "Cross out the multiples of 3 and 7.",
-        "math": ["$77,\\ 81,\\ 87,\\ 91,\\ 93$"]
-      },
-      {
-        "do": "Count the primes that are left.",
-        "math": ["$79,\\ 83,\\ 89,\\ 97$: $4$ primes"]
-      }
-    ],
-    [
-      {
-        "do": "2 digits repeat, so put them over 99.",
-        "math": ["$.\\overline{02} = \\frac{2}{99}$"]
-      }
-    ],
-    [
-      {
-        "do": "3 goes into both legs, so divide them by 3.",
-        "math": ["$24 \\div 3 = 8$", "$45 \\div 3 = 15$"]
-      },
-      {
-        "do": "8 and 15 are the legs of the 8-15-17 triangle, so its hypotenuse is 17.",
-        "math": ["$8^2 + 15^2 = 17^2$"]
-      },
-      {
-        "do": "Multiply back by 3.",
-        "math": ["$17 \\times 3 = 51$"]
-      }
-    ],
-    null,
-    [
-      {
-        "do": "The LCM is the product divided by the greatest common divisor. 2 is the largest number that divides both 28 and 6.",
-        "math": ["$\\frac{28 \\times 6}{2} = 28 \\times 3 = 84$"]
-      }
-    ],
-    [
-      {
-        "do": "Change both to improper fractions.",
-        "math": [
-          "$4\\frac{1}{2} = \\frac{9}{2}$ and $6\\frac{1}{4} = \\frac{25}{4}$"
-        ]
-      },
-      {
-        "do": "Multiply the tops, then the bottoms.",
-        "math": ["$\\frac{9}{2} \\times \\frac{25}{4} = \\frac{225}{8}$"]
-      },
-      {
-        "do": "Divide, and write it as a mixed number.",
-        "math": [
-          "$225 \\div 8 = 28\\text{ R}1$",
-          "$\\frac{225}{8} = 28\\frac{1}{8}$"
-        ]
-      }
-    ],
-    [
-      {
-        "do": "5! is 5 times 4!.",
-        "math": ["$4! = 24$", "$5 \\times 24 = 120$"]
-      }
-    ],
-    [
-      {
-        "do": "Write how far each number is from the mean, 79.",
-        "math": ["$-2, -9$"]
-      },
-      {
-        "do": "Add these.",
-        "math": ["$-2 - 9 = -11$"]
-      },
-      {
-        "do": "With $x$, they must add up to 0. So $x$ is 11 above the mean.",
-        "math": ["$x = 79 + 11 = 90$"]
-      }
-    ],
-    [
-      {
-        "do": "Turn each one into a number.",
-        "math": [
-          "$\\text{CDXI} = 400 + 10 + 1 = 411$",
-          "$\\text{CDLXVI} = 400 + 60 + 6 = 466$"
-        ]
-      },
-      {
-        "do": "Add.",
-        "math": ["$411 + 466 = 877$"]
-      }
-    ],
-    [
-      {
-        "do": "They come toward each other, so add the speeds. They get 110 miles closer each hour.",
-        "math": ["$65 + 45 = 110$"]
-      },
-      {
-        "do": "Divide the distance by 110.",
-        "math": ["$770 \\div 110 = 7$"]
-      }
-    ],
-    [
-      {
-        "do": "Break 50 into primes, with exponents.",
-        "math": ["$50 = 2^1 \\times 5^2$"]
-      },
-      {
-        "do": "A factor can use 0 or 1 of the 2s. That is 1 more choice than the exponent, so add 1 to each exponent.",
-        "math": ["$1 + 1 = 2$", "$2 + 1 = 3$"]
-      },
-      {
-        "do": "Multiply the numbers of choices.",
-        "math": ["$2 \\times 3 = 6$"]
-      }
-    ],
-    [
-      {
-        "do": "The bases, the big numbers, are the same. To divide, subtract the exponents.",
-        "math": ["$20 - 9 = 11$"]
-      }
-    ],
-    [
-      {
-        "do": "Let $d$ be the number of dimes. Then there are $20 - d$ quarters. Write what they are worth, in cents.",
-        "math": ["$10d + 25(20 - d) = 260$"]
-      },
-      {
-        "do": "Multiply out, and combine.",
-        "math": ["$10d + 500 - 25d = 260$"]
-      },
-      {
-        "do": "Subtract 500 from both sides, and divide.",
-        "math": ["$-15d = 260 - 500 = -240$", "$d = -240 \\div (-15) = 16$"]
-      }
-    ],
-    [
-      {
-        "do": "$kx$ is the middle term. It comes from the outer and the inner products of FOIL.",
-        "math": ["Outer: $x \\times (-5) = -5x$", "Inner: $-9 \\times x = -9x$"]
-      },
-      {
-        "do": "Add them.",
-        "math": ["$-5x - 9x = -14x$, so $k = -14$"]
-      }
-    ],
-    [
-      {
-        "do": "Find what each place is worth. Start with 1 on the right, and multiply by 4 each time.",
-        "math": ["$64,\\ 16,\\ 4,\\ 1$"]
-      },
-      {
-        "do": "Multiply each digit by what its place is worth.",
-        "math": [
-          "$1 \\times 64 = 64$",
-          "$3 \\times 16 = 48$",
-          "$1 \\times 4 = 4$",
-          "$1 \\times 1 = 1$"
-        ]
-      },
-      {
-        "do": "Add.",
-        "math": ["$64 + 48 + 4 + 1 = 117$"]
-      }
-    ],
-    [
-      {
-        "do": "Find $r$, the number you multiply by each time. Divide the second number by the first.",
-        "math": ["$r = \\frac{3}{4} \\div 1 = \\frac{3}{4}$"]
-      },
-      {
-        "do": "The sum is the first number divided by $1 - r$. Find $1 - r$.",
-        "math": ["$1 - \\frac{3}{4} = \\frac{1}{4}$"]
-      },
-      {
-        "do": "To divide $1$ by $\\frac{1}{4}$, multiply by $4$.",
-        "math": ["$1 \\times 4 = 4$"]
-      }
-    ],
-    [
-      {
-        "do": "Parallel lines have the same slope. The slope of $ax + by = c$ is $-\\frac{a}{b}$. Here $a$ is $4$ and $b$ is $9$, so $-a$ is $-4$.",
-        "math": ["$-4 \\div 9 = -\\frac{4}{9}$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the edge: which number, used 3 times, makes 125?",
-        "math": ["$5 \\times 5 \\times 5 = 125$"]
-      },
-      {
-        "do": "Find the area of one face.",
-        "math": ["$5 \\times 5 = 25$"]
-      },
-      {
-        "do": "A cube has 6 faces, so multiply by 6.",
-        "math": ["$6 \\times 25 = 150$"]
-      }
-    ],
-    [
-      {
-        "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $13$, so just change the sign of $b$.",
-        "math": ["$-b = -13$"]
-      }
-    ],
-    [
-      {
-        "do": "The power goes to everything in the parentheses. Start with the number.",
-        "math": ["$6^{2} = 36$"]
-      },
-      {
-        "do": "Multiply the exponent of each letter by 2.",
-        "math": ["$a$: $5 \\times 2 = 10$", "$b$: $3 \\times 2 = 6$"]
-      },
-      {
-        "do": "Put them together.",
-        "math": ["$36a^{10}b^{6}$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the step, then how many steps there are from the first number to the last.",
-        "math": ["$16 - 13 = 3$", "$(28 - 13) \\div 3 = 5$"]
-      },
-      {
-        "do": "There is always 1 more number than there are steps.",
-        "math": ["$5 + 1 = 6$"]
-      },
-      {
-        "do": "Pair the first number with the last, the second with the one before the last, and so on. Each pair has the same sum.",
-        "math": ["$13 + 28 = 41$"]
-      },
-      {
-        "do": "6 numbers make 3 pairs. Multiply.",
-        "math": ["$3 \\times 41 = 123$"]
-      }
-    ],
-    [
-      {
-        "do": "Divide by 4. The remainder is the last digit of the answer.",
-        "math": ["$45 \\div 4 = 11\\text{ R}\\underline{1}$"],
-        "soFar": "__[1]"
-      },
-      {
-        "do": "Now divide the 11 by 4, and go on until you reach 0. Each remainder is the next digit to the left.",
-        "math": [
-          "$11 \\div 4 = 2\\text{ R}\\underline{3}$",
-          "$2 \\div 4 = 0\\text{ R}\\underline{2}$"
-        ],
-        "soFar": "[23]1"
-      }
-    ],
-    [
-      {
-        "do": "There is a formula for clock hands. $h$ is the hour and $m$ is the minutes.",
-        "math": ["$\\text{angle} = 30 \\times h - 5.5 \\times m$"]
-      },
-      {
-        "do": "Put in 6 for $h$ and 40 for $m$.",
-        "math": ["$30 \\times 6 = 180$", "$5.5 \\times 40 = 220$"]
-      },
-      {
-        "do": "Subtract the smaller number from the bigger one.",
-        "math": ["$220 - 180 = 40$"]
-      }
-    ],
-    [
-      {
-        "do": "The geometric mean is the square root of the product.",
-        "math": ["$2 \\times 18 = 36$"]
-      },
-      {
-        "do": "Take the root.",
-        "math": ["$\\sqrt{36} = 6$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the $x$ that makes the divisor 0.",
-        "math": ["$x + 1 = 0$, so $x = -1$"]
-      },
-      {
-        "do": "Put $-1$ in place of $x$. What you get is the remainder.",
-        "math": ["$3 \\times (-1)^2 + 5 \\times (-1) - 9$", "$3 - 5 - 9 = -11$"]
-      }
-    ],
-    [
-      {
-        "do": "8 is 2³, so each digit turns into 3 digits in base 2. Their places are worth 4, 2 and 1.",
-        "math": ["$5 = 4 + 1 \\rightarrow 101$", "$2 \\rightarrow 010$"]
-      },
-      {
-        "do": "Write them side by side, in order.",
-        "math": ["$101\\ \\ 010 \\rightarrow 101010$"]
-      }
-    ],
-    [
-      {
-        "do": "There are 10 choices for the first place, and 1 fewer for each place after it. Multiply the choices.",
-        "math": ["$10 \\times 9 = 90$"]
-      }
-    ],
-    [
-      {
-        "do": "At the vertex, the part in parentheses is 0. Only the number at the end is left, and that is $k$.",
-        "math": ["$k = 5$"]
-      }
-    ],
-    [
-      {
-        "do": "Half of 8 is 4, and $4^2$ is 16. So this is a perfect square.",
-        "math": ["$x^2 + 8x + 16 = (x + 4)^2$"]
-      },
-      {
-        "do": "Put $66$ in place of $x$, and square.",
-        "math": ["$66 + 4 = 70$", "$70^2 = 4900$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the largest square that divides 40.",
-        "math": ["$40 = 4 \\times 10$"]
-      },
-      {
-        "do": "Its root goes in front. The rest stays inside.",
-        "math": ["$\\sqrt{4} = 2$, so $\\sqrt{40} = 2\\sqrt{10}$"]
-      }
-    ],
-    [
-      {
-        "do": "When the other two sides are 1 apart, they add up to the square of the short leg.",
-        "math": ["$3^2 = 9$"]
-      },
-      {
-        "do": "Take half of 9. The two sides are the whole numbers just below and just above it.",
-        "math": ["$9 \\div 2 = 4\\frac{1}{2}$", "$4 + 5 = 9$"]
-      },
-      {
-        "do": "The hypotenuse is always the longest side.",
-        "math": ["The hypotenuse is $5$, so the longer leg is $4$"]
-      }
-    ],
-    [
-      {
-        "do": "Square the sum. That gives $a^2 + b^2$, but with $2ab$ too much.",
-        "math": ["$(a + b)^2 = a^2 + 2ab + b^2$", "$15^2 = 225$"]
-      },
-      {
-        "do": "Take away $2ab$.",
-        "math": ["$2 \\times 44 = 88$", "$225 - 88 = 137$"]
-      }
-    ],
-    [
-      {
-        "do": "The mean absolute deviation is the average distance from the mean. Find the mean first.",
-        "math": ["$56 + 54 + 62 + 52 = 224$", "$224 \\div 4 = 56$"]
-      },
-      {
-        "do": "Find how far each number is from 56.",
-        "math": ["$0, 2, 6, 4$"]
-      },
-      {
-        "do": "Find the mean of these distances.",
-        "math": ["$0 + 2 + 6 + 4 = 12$", "$12 \\div 4 = 3$"]
-      }
-    ],
-    [
-      {
-        "do": "Write each bottom as a product, so that each one starts with the number the last one ended with.",
-        "math": ["$4 \\times 5,\\ 5 \\times 6,\\ 6 \\times 7,\\ 7 \\times 8$"]
-      },
-      {
-        "do": "The numbers in the middle cancel. The bottom of the answer is the first number, 4, times the last, 8. The top is how many fractions there are, 4.",
-        "math": ["$\\frac{4}{4 \\times 8} = \\frac{1}{8}$"]
       }
     ]
   ]

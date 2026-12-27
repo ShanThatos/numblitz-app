@@ -14,7 +14,8 @@ export type TexNode =
   | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
   | { type: "script"; base: TexNode; sup?: TexNode[]; sub?: TexNode[] }
   | { type: "delimited"; open: string; close: string; body: TexNode[] }
-  | { type: "sqrt" | "over" | "under" | "boxed" | "cancel"; body: TexNode[] }
+  | { type: "sqrt"; body: TexNode[]; index?: TexNode[] }
+  | { type: "over" | "under" | "boxed" | "cancel"; body: TexNode[] }
   | { type: "marked"; body: TexNode[] };
 
 const symbol = (char: string, kind: Kind, italic?: boolean): TexNode => ({
@@ -53,6 +54,7 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   ";": { type: "space", width: 0.2778 },
   " ": { type: "space", width: 0.25 },
   quad: { type: "space", width: 1 },
+  qquad: { type: "space", width: 2 },
 };
 
 const KINDS: Record<string, Kind | undefined> = {
@@ -77,14 +79,19 @@ const KINDS: Record<string, Kind | undefined> = {
   "→": "rel",
 };
 
-const WRAPPERS: Record<string, "over" | "under" | "boxed" | "cancel" | "sqrt"> =
-  {
-    overline: "over",
-    underline: "under",
-    boxed: "boxed",
-    cancel: "cancel",
-    sqrt: "sqrt",
-  };
+const WRAPPERS: Record<string, "over" | "under" | "boxed" | "cancel"> = {
+  overline: "over",
+  underline: "under",
+  boxed: "boxed",
+  cancel: "cancel",
+};
+
+/** Two equal signs, so what stands before one says which it is. */
+const BAR = "|";
+const opensAfter = (before: TexNode | undefined) =>
+  !before ||
+  (before.type === "symbol" &&
+    ["bin", "rel", "open", "punct"].includes(before.kind));
 
 class Unknown extends Error {}
 
@@ -122,10 +129,8 @@ class Reader {
     this.at += name.length;
     const known = COMMANDS[name];
     if (known) return known;
-    if (name in WRAPPERS) {
-      if (this.source[this.at] === "[") throw new Unknown();
+    if (name in WRAPPERS)
       return { type: WRAPPERS[name], body: this.argument() };
-    }
     switch (name) {
       case "text":
         return { type: "text", text: this.raw() };
@@ -136,6 +141,13 @@ class Reader {
         const bottom = this.argument();
         return { type: "frac", top, bottom, large: name === "dfrac" };
       }
+      case "sqrt": {
+        if (this.source[this.at] !== "[")
+          return { type: "sqrt", body: this.argument() };
+        this.at++;
+        const index = this.list("]");
+        return { type: "sqrt", index, body: this.argument() };
+      }
       // Our own command, for the digits that a step is about.
       case "mark":
         return { type: "marked", body: this.argument() };
@@ -143,7 +155,7 @@ class Reader {
         const open = this.source[this.at++];
         const body = this.list("\\right");
         const close = this.source[this.at++];
-        if (open !== "(" || close !== ")") throw new Unknown();
+        if (!["()", BAR + BAR].includes(open + close)) throw new Unknown();
         return { type: "delimited", open, close, body };
       }
       default:
@@ -156,6 +168,10 @@ class Reader {
     if (char === undefined) throw new Unknown();
     if (char === "\\") return this.command();
     if (char === "{") return { type: "group", body: this.list("}") };
+    if (char === BAR) {
+      const body = this.list(BAR);
+      return { type: "delimited", open: BAR, close: BAR, body };
+    }
     if ("}^_&#~$".includes(char)) throw new Unknown();
     if (/[a-zA-Z]/.test(char)) return symbol(char, "ord", true);
     if (char === ",") {
@@ -180,7 +196,8 @@ class Reader {
         if (end) throw new Unknown();
         return nodes;
       }
-      if (end && this.source.startsWith(end, this.at)) {
+      const isEnd = !!end && this.source.startsWith(end, this.at);
+      if (isEnd && !(end === BAR && opensAfter(nodes.at(-1)))) {
         this.at += end.length;
         return nodes;
       }
@@ -213,6 +230,20 @@ export const parseTex = (source: string): TexNode[] | null => {
     throw error;
   }
 };
+
+/** A line to write on, as in "2, 4, \underline{\qquad}, 8". */
+const isBlank = (nodes: TexNode[]) =>
+  nodes.every(({ type }) => type === "space");
+
+const ROOTS: Record<string, string | undefined> = {
+  3: "cube",
+  4: "fourth",
+  5: "fifth",
+  6: "sixth",
+};
+
+/** Lets one hear where an absolute value ends. It becomes a comma. */
+const PAUSE = "\uE001";
 
 const SPOKEN: Record<string, string | undefined> = {
   "⋅": "·",
@@ -251,10 +282,19 @@ export const texToSpeech = (nodes: TexNode[]): string =>
             !sup || sup.includes("degrees") ? sup : ` to the power ${sup}`
           }`;
         }
-        case "delimited":
-          return `${node.open}${texToSpeech(node.body)}${node.close}`;
-        case "sqrt":
-          return `the square root of ${texToSpeech(node.body)}`;
+        case "delimited": {
+          const body = texToSpeech(node.body);
+          if (node.open === BAR)
+            return ` the absolute value of ${body}${node.body.length > 1 ? PAUSE : ""}`;
+          return `${node.open}${body}${node.close}`;
+        }
+        case "sqrt": {
+          const index = node.index && texToSpeech(node.index);
+          const root = index ? (ROOTS[index] ?? `${index}th`) : "square";
+          return ` the ${root} root of ${texToSpeech(node.body)}`;
+        }
+        case "under":
+          return isBlank(node.body) ? "blank" : texToSpeech(node.body);
         case "over":
           return `${texToSpeech(node.body)} repeating`;
         default:
@@ -266,7 +306,9 @@ export const texToSpeech = (nodes: TexNode[]): string =>
     .trim()
     // ₈C₃, the number of ways to choose 3 of 8.
     .replace(/\bsub (\w+)C sub (\w+)/g, "$1 choose $2")
-    .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
+    .replace(/(^|[(=×÷+,] ?)− /g, "$1−")
+    .replace(/\uE001+$/, "")
+    .replace(/\uE001+/g, ",");
 
 /** Written on one line, as people type it: 4 2/5, x^2 or 125 base 6. */
 export const texToPlain = (nodes: TexNode[]): string =>
@@ -306,8 +348,14 @@ export const texToPlain = (nodes: TexNode[]): string =>
         }
         case "delimited":
           return `${node.open}${texToPlain(node.body)}${node.close}`;
-        case "sqrt":
-          return `√${texToTerm(node.body)}`;
+        case "sqrt": {
+          const index = node.index ? texToPlain(node.index) : "";
+          const sign =
+            { "": "√", 3: "∛", 4: "∜" }[index] ?? `${index}th root of `;
+          return `${sign}${texToTerm(node.body)}`;
+        }
+        case "under":
+          return isBlank(node.body) ? "___" : texToPlain(node.body);
         case "over":
           return `${texToPlain(node.body)} repeating`;
         default:
