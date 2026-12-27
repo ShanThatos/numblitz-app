@@ -291,7 +291,11 @@ const evaluate = (nodes) => {
       case "frac":
         at++;
         return evaluate(node.top) / evaluate(node.bottom);
-      case "delimited":
+      case "delimited": {
+        at++;
+        const value = evaluate(node.body);
+        return node.open === "|" ? Math.abs(value) : value;
+      }
       case "group":
       case "boxed":
       case "marked":
@@ -299,7 +303,9 @@ const evaluate = (nodes) => {
         return evaluate(node.body);
       case "sqrt":
         at++;
-        return Math.sqrt(evaluate(node.body));
+        return (
+          evaluate(node.body) ** (1 / (node.index ? evaluate(node.index) : 2))
+        );
       case "script":
         if (/^\d$/.test(node.base.char ?? "")) return number();
         if (!node.sup) throw new CannotTell();

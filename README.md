@@ -23,7 +23,7 @@
   </tr>
 </table>
 
-NumBlitz is for students in grades 3 to 8 who are getting ready for math competitions: number sense, where every problem is solved without scratch work, and general math in middle school. It also helps anyone who wants to be faster at mental math. One TypeScript codebase builds both the iOS app and the website.
+NumBlitz is for students in grades 3 to 8 who are getting ready for math competitions: number sense, where every problem is solved without scratch work, and general math. It also helps anyone who wants to be faster at mental math. One TypeScript codebase builds both the iOS app and the website.
 
 ## Features
 

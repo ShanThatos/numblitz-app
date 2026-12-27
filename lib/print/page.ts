@@ -1,6 +1,6 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { parseTex } from "~/lib/latex/parse";
-import { LEVELS, SUBJECTS } from "~/lib/tournament";
+import { LEVELS } from "~/lib/tournament";
 import { DateTime } from "luxon";
 import { PAGE, Pdf } from "./pdf";
 import { draw, typeset } from "./typeset";
@@ -31,7 +31,7 @@ export const footer = (
 ) => {
   const y = PAGE.height - 28;
   const style = { size: SMALL, width: WIDTH };
-  const kind = subject === "math" ? SUBJECTS.math : LEVELS[level];
+  const kind = `${LEVELS[level]}${subject === "math" ? " math" : ""}`;
   const made = DateTime.fromISO(test.created_at).toFormat("LLLL d, yyyy");
   const name = `${kind} test ${testCode(test)}, created ${made}`;
   draw(pdf, typeset(name, style), MARGIN, y);

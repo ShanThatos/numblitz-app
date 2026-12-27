@@ -250,7 +250,7 @@ const progress = () => {
     tests: pastOf("number_sense"),
     math_tests: pastOf("math"),
     practice: practiceOf("number_sense"),
-    math_practice: state.student.grade > 5 ? practiceOf("math") : null,
+    math_practice: practiceOf("math"),
   };
 };
 

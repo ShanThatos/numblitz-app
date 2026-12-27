@@ -14,6 +14,12 @@ test.each([
   ["$-7 - 2$", "−7 − 2"],
   ["$243_{5} =$", "243 base 5 ="],
   ["What is $15\\%$ of 40?", "What is 15% of 40?"],
+  ["$|x - 3| = 7$", "the absolute value of x − 3, = 7"],
+  ["$2 \\times |-5|$", "2 × the absolute value of −5"],
+  ["$||x| - 3|$", "the absolute value of the absolute value of x − 3"],
+  ["$\\left|\\frac{1}{2}\\right|$", "the absolute value of 1 over 2"],
+  ["$\\sqrt[3]{8} = 2$", "the cube root of 8 = 2"],
+  ["$2,\\ \\underline{\\qquad},\\ 8$", "2, blank, 8"],
   ["What is $22072 \\pmod 9$?", "What is 22072 (mod 9)?"],
 ])("reads %s aloud", (source, expected) => {
   expect(parseMathText(source)?.speech).toBe(expected);
@@ -31,6 +37,8 @@ test.each([
   "$1 + 2",
   "<b>B</b> $2$",
   "$x_$",
+  "$|x - 3$",
+  "$\\left|x\\right)$",
   "$\\begin{matrix}1\\end{matrix}$",
 ])("leaves %s to KaTeX", (source) => {
   expect(parseMathText(source)).toBeNull();
@@ -50,11 +58,29 @@ test("has an outline for every sign, and heavier ones for bold", () => {
       ({ path }) => path,
     );
   const signs =
-    "+ - = < > ( ) [ ] , ; . : ? ! / \\times \\div \\cdot \\pm \\dots \\cdots \\to \\leftarrow \\Rightarrow \\approx \\leq \\geq \\circ \\pi \\% \\$ \\&";
+    "+ - = < > ( ) [ ] , ; . : ? ! / \\text{|} \\text{“} \\text{”} \\times \\div \\cdot \\pm \\dots \\cdots \\to \\leftarrow \\Rightarrow \\approx \\leq \\geq \\circ \\pi \\% \\$ \\&";
   expect(paths(signs, 400)).toHaveLength(signs.split(" ").length);
   expect(paths(signs, 700)).toHaveLength(signs.split(" ").length);
   expect(paths("35^\\circ", 400)).toHaveLength(3);
   expect(paths("7x", 700)).not.toEqual(paths("7x", 400));
+});
+
+test("draws bars as tall as what they hold, and the 3 of a cube root", () => {
+  const box = (tex: string) => layoutTex(parseTex(tex) ?? [])[0];
+  const line = (tex: string) =>
+    box(tex).shapes.map(({ char = "line" }) => char);
+  expect(line("|x|")).toEqual(["|", "x", "|"]);
+  expect(box("|x|").height).toBeLessThan(1);
+  const fraction = box("\\left|\\dfrac{1}{2}\\right|");
+  expect(fraction.shapes.at(-1)?.height).toBeGreaterThan(1.5);
+  expect(line("\\sqrt[3]{8}")).toEqual(["3", "√", "8", "line"]);
+  expect(box("\\underline{\\qquad}").width).toBe(2);
+});
+
+test("writes absolute values, roots and blanks as people type them", () => {
+  expect(toPlainText("$|x - 3| = 7$")).toBe("|x − 3| = 7");
+  expect(toPlainText("$\\sqrt[3]{27} + \\sqrt{x + 1}$")).toBe("∛27 + √(x + 1)");
+  expect(toPlainText("$1,\\ \\underline{\\qquad},\\ 9$")).toBe("1, ___, 9");
 });
 
 test.each([
@@ -64,6 +90,7 @@ test.each([
   ["MCM", "MCM"],
   ["(7! + 6!) ÷ 5!", "$(7! + 6!) ÷ 5!$"],
   ["√72 = 6√2", "$\\sqrt{72} = 6\\sqrt{2}$"],
+  ["|x − 3| = 7", "$|x − 3| = 7$"],
 ])("turns the short notation %s into LaTeX", (source, expected) => {
   expect(fromNotation(source)).toBe(expected);
 });
