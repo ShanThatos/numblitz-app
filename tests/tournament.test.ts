@@ -37,6 +37,16 @@ describe("a competition with several tests", () => {
     expect(testsFor([young, { ...older, suits: false }])).toEqual([]);
   });
 
+  test("gives elementary students both subjects too", () => {
+    const youngMath = makeTest("math", "elementary", { suits: true });
+    const youngSense = { ...young, suits: true };
+    const others = [older, math].map((x) => ({ ...x, suits: false }));
+    expect(testsFor([...others, youngMath, youngSense])).toEqual([
+      youngSense,
+      youngMath,
+    ]);
+  });
+
   test("keeps to the test that was taken before a new grade", () => {
     const taken = {
       ...young,

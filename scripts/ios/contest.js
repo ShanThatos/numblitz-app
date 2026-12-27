@@ -117,6 +117,7 @@ const contests = () => {
     ["number_sense", "elementary", "aaaaaaaa-0000-4000-8000-000000000001"],
     ["number_sense", "middle", "aaaaaaaa-0000-4000-8000-000000000002"],
     ["math", "middle", "aaaaaaaa-0000-4000-8000-000000000003"],
+    ["math", "elementary", "aaaaaaaa-0000-4000-8000-000000000004"],
   ].map(([subject, level, id]) => {
     const entry = Object.values(state.entries).find((x) => x.contest === id);
     const suits =
