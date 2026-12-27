@@ -2,6 +2,8 @@
 // the function `contest` in numblitz-server gives. The student is made up.
 const crypto = require("node:crypto");
 
+const { ANGLES, BAR_GRAPH, CLOCK } = require("./figures");
+
 const HOUR = 3600_000;
 const CODE = "123456";
 const POINTS = {
@@ -111,6 +113,7 @@ const MATH_QUESTIONS = [
 ];
 
 // Signs that the app draws in its own way: bars, roots and a line to write on.
+// Then drawings.
 const ELEMENTARY_MATH_QUESTIONS = [
   choice(
     "What is $|3 - 11| + |4 - 9|$?",
@@ -138,6 +141,36 @@ const ELEMENTARY_MATH_QUESTIONS = [
     ],
     "C",
   ),
+  {
+    ...choice(
+      "How many goals did all three make?",
+      ["$5$", "$7$", "$10$", "$12$", "$18$"],
+      "C",
+    ),
+    figure: BAR_GRAPH,
+  },
+  {
+    ...choice(
+      "What time does this clock show?",
+      ["$2:02$", "$2:10$", "$2:20$", "$3:10$", "$10:02$"],
+      "B",
+    ),
+    figure: CLOCK,
+  },
+  {
+    ...choice(
+      "How big is the angle next to this one on a straight line?",
+      [
+        "$40^\\circ$",
+        "$50^\\circ$",
+        "$100^\\circ$",
+        "$130^\\circ$",
+        "$140^\\circ$",
+      ],
+      "D",
+    ),
+    figure: ANGLES,
+  },
 ];
 
 const state = {
