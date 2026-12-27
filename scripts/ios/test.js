@@ -330,8 +330,8 @@ const main = async () => {
     await sleep(500);
     phone.shot("a drawer");
     await phone.tap("Concepts");
-    await scrollTo(/^Fractions and percents, 0 of/i);
-    await phone.tap(/^Fractions and percents, 0 of/i);
+    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
+    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
@@ -380,8 +380,8 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.tap("Back");
     await phone.tap("Concepts");
-    await scrollTo(/^Fractions and percents, 0 of/i);
-    await phone.tap(/^Fractions and percents, 0 of/i);
+    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
+    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -865,7 +865,7 @@ const main = async () => {
     await phone.tap("Concepts");
     for (const [drawer, trick] of [
       ["Shapes and Measuring", "Right Triangles"],
-      ["Counting and Averages", "Counting & Probability"],
+      ["Counting and Averages", "Combinations & Permutations"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `, "i"));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
