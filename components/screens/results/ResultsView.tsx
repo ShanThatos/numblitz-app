@@ -6,6 +6,7 @@ import { Appear, Grow } from "~/components/ui/motion";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import { gradeQuiz } from "~/lib/quiz/grade";
+import { useColors } from "~/lib/theme";
 import { clock } from "~/lib/tournament";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
@@ -14,26 +15,33 @@ import { TimeChart } from "./TimeChart";
 
 const INK = "#121014";
 
-const ScoreBar = ({ score }: { score: number }) => (
-  <View
-    role="img"
-    aria-label={`${score.toFixed(0)} percent, ${DONE_SCORE.toString()} needed`}
-    className="h-[18px] rounded-[9px] bg-[rgba(255,255,255,0.55)]"
-  >
-    <Grow
-      side="width"
-      size={`${score.toString()}%` as `${number}%`}
-      style={{ height: "100%", borderRadius: 9, backgroundColor: INK }}
-    />
+const ScoreBar = ({ score }: { score: number }) => {
+  const colors = useColors();
+  return (
     <View
-      className="absolute -bottom-[5px] -top-[5px] w-1 rounded-sm"
-      style={{
-        left: `${DONE_SCORE.toString()}%` as `${number}%`,
-        backgroundColor: score > DONE_SCORE ? "#fff" : INK,
-      }}
-    />
-  </View>
-);
+      role="img"
+      aria-label={`${score.toFixed(0)} percent, ${DONE_SCORE.toString()} needed`}
+      className="h-[18px] rounded-[9px] bg-[rgba(255,255,255,0.55)]"
+    >
+      <Grow
+        side="width"
+        size={`${score.toString()}%` as `${number}%`}
+        style={{
+          height: "100%",
+          borderRadius: 9,
+          backgroundColor: colors.deep,
+        }}
+      />
+      <View
+        className="absolute -bottom-[5px] -top-[5px] w-1 rounded-sm"
+        style={{
+          left: `${DONE_SCORE.toString()}%` as `${number}%`,
+          backgroundColor: score > DONE_SCORE ? colors.tile : colors.deep,
+        }}
+      />
+    </View>
+  );
+};
 
 interface ResultsViewProps {
   title: string;

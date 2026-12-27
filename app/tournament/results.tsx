@@ -159,7 +159,7 @@ export default function TournamentResultsScreen() {
             !isPractice &&
             review.out && (
               <Button
-                look={wide ? "ink" : "strong"}
+                look={wide ? "deep" : "strong"}
                 onPress={() => {
                   router.push(`/tournament/review?entry=${entry}`);
                 }}

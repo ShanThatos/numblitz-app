@@ -12,6 +12,7 @@ import useStatusBar from "~/hooks/use-status-bar";
 import { isCorrectAnswer } from "~/lib/answers";
 import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
+import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Check, X } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
@@ -31,12 +32,13 @@ const TRACK = "rgba(18,16,20,0.18)";
 /** With more problems, a piece for each would be too thin to see. */
 const MOST_PIECES = 30;
 
-const Progress = ({ index, count }: { index: number; count: number }) =>
-  count > MOST_PIECES ? (
+const Progress = ({ index, count }: { index: number; count: number }) => {
+  const colors = useColors();
+  return count > MOST_PIECES ? (
     <View className="px-4" aria-hidden>
       <View className="h-2.5 rounded" style={{ backgroundColor: TRACK }}>
         <View
-          className="h-full rounded bg-ink"
+          className="h-full rounded bg-deep"
           style={{
             width: `${((index * 100) / count).toString()}%` as `${number}%`,
           }}
@@ -48,12 +50,13 @@ const Progress = ({ index, count }: { index: number; count: number }) =>
       {Array.from({ length: count }, (_, i) => (
         <Tint
           key={i}
-          color={i < index ? INK : i === index ? "#fff" : TRACK}
+          color={i < index ? colors.deep : i === index ? colors.tile : TRACK}
           style={{ height: 10, flex: 1, borderRadius: 4 }}
         />
       ))}
     </View>
   );
+};
 
 /** What a laptop's keys do, in place of keys on the screen. */
 const hintsFor = (format: MathProblem["format"], input: InputState): Hint[] =>
@@ -87,7 +90,7 @@ const Checked = ({
   return (
     <View
       role="status"
-      className="w-full max-w-[420px] gap-1.5 rounded-[18px] bg-[#fff] px-4 py-3"
+      className="w-full max-w-[420px] gap-1.5 rounded-[18px] bg-tile px-4 py-3"
     >
       <View className="flex-row items-center gap-3">
         <View
@@ -253,7 +256,7 @@ export default function QuizView({
     64,
   );
   const controls = checking ? (
-    <Button look="ink" onPress={enter}>
+    <Button look="deep" onPress={enter}>
       {index + 1 === problems.length ? "Finish" : "Next"}
     </Button>
   ) : isChoice ? (
@@ -264,7 +267,7 @@ export default function QuizView({
         height={choiceHeight}
         onSelect={choose}
       />
-      <Button look="ink" onPress={enter}>
+      <Button look="deep" onPress={enter}>
         {state.choice || endsAt === undefined ? "Enter" : "Skip"}
       </Button>
     </View>

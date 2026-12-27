@@ -92,7 +92,7 @@ const ForParents = ({ children }: { children: ReactNode }) => (
 
 /** The iPhone app sells nothing, so it can't name a price or lead to one. */
 const Membership = () => (
-  <View className="gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+  <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
     <View className="flex-row items-center gap-3">
       <View className="flex-1">
         <Text className="text-[17px] font-semibold">
@@ -279,11 +279,11 @@ export default function TournamentScreen() {
         </Text>
       </View>
       {!isOver && (
-        <View className="rounded-[14px] bg-[#fff] px-3.5 py-1">
+        <View className="rounded-[14px] bg-tile px-3.5 py-1">
           {tests.map((test, i) => (
             <View
               key={test.id}
-              className={cn("py-2.5", i > 0 && "border-t border-[#FBDDD6]")}
+              className={cn("py-2.5", i > 0 && "border-t border-key")}
             >
               <Text className="text-[17px] text-ink font-semibold">
                 {SUBJECTS[test.subject]}
@@ -298,7 +298,7 @@ export default function TournamentScreen() {
       {canSignUp && (
         <View>
           <Button
-            look="ink"
+            look="deep"
             onPress={() => {
               router.push("/tournament/join");
             }}

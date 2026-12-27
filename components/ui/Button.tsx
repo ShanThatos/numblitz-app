@@ -1,13 +1,23 @@
+import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ActivityIndicator, Pressable, PressableProps } from "react-native";
 import { Text } from "./Text";
 
 const LOOKS = {
   strong: ["bg-strong", "text-onstrong"],
-  coral: ["bg-coral", "text-ink"],
-  ink: ["bg-ink", "text-[#fff]"],
-  white: ["bg-[#fff]", "text-ink"],
+  /** These two stand on coral. */
+  deep: ["bg-deep", "text-[#fff]"],
+  tile: ["bg-tile", "text-ink"],
+  danger: ["bg-alert", "text-page"],
   outline: ["border border-line bg-card", "text-fg"],
+} as const;
+
+const SPINNERS = {
+  strong: "onstrong",
+  deep: "coral",
+  tile: "ink",
+  danger: "page",
+  outline: "coral",
 } as const;
 
 interface ButtonProps extends Omit<PressableProps, "children"> {
@@ -26,7 +36,9 @@ export function Button({
   disabled,
   ...props
 }: ButtonProps) {
+  const colors = useColors();
   const [background, color] = LOOKS[look];
+  const spinner = SPINNERS[look];
   return (
     <Pressable
       role="button"
@@ -40,7 +52,7 @@ export function Button({
       )}
       {...props}
     >
-      {loading && <ActivityIndicator size="small" color="#E49D8E" />}
+      {loading && <ActivityIndicator size="small" color={colors[spinner]} />}
       <Text
         numberOfLines={small ? 1 : 2}
         className={cn(

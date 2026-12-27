@@ -90,6 +90,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           Keep account
         </Button>
         <Button
+          look="danger"
           className="flex-1"
           disabled={state === "deleting" || (isAsking && wait > 0)}
           loading={state === "deleting"}

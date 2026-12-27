@@ -79,7 +79,7 @@ const Join = () => {
           aria-label="I’m 18 or older, and I agree to the monthly charge and the terms."
           hitSlop={10}
           className={cn(
-            "h-7 w-7 items-center justify-center rounded-lg border-2 border-fg",
+            "h-7 w-7 items-center justify-center rounded-lg border-2 border-soft",
             agrees && "bg-strong",
           )}
           onPress={() => {
@@ -159,7 +159,7 @@ const Payment = ({
   );
   return (
     <View className="gap-5">
-      <View className="gap-1 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+      <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
         <Text className="text-[19px] leading-7 font-semibold">
           {failed
             ? "Your last payment didn’t go through"
@@ -206,7 +206,7 @@ const Payment = ({
 };
 
 const Free = ({ until }: { until: string }) => (
-  <View className="gap-1 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+  <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
     <Text className="text-[19px] leading-7 font-semibold">
       Free membership until {membershipDay(until)}
     </Text>
@@ -283,7 +283,7 @@ export default function MembershipScreen() {
       {data ? (
         <>
           {data.is_test && data.is_on && (
-            <Text className="self-start rounded-xl bg-ink px-3 py-1.5 text-coral font-semibold">
+            <Text className="self-start rounded-xl bg-deep px-3 py-1.5 text-[#fff] font-semibold">
               Test: no real money
             </Text>
           )}

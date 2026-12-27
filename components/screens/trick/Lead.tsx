@@ -1,15 +1,15 @@
 import { MathText } from "~/components/math/MathText";
 import { Text } from "~/components/ui/Text";
 import { mathWidth } from "~/lib/math";
+import { useColors } from "~/lib/theme";
 import { LessonSection } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { PICTURES } from "./pictures";
 
-// This part of the page is coral in light and dark, so its colors are fixed.
+// This part of the page is coral in light and dark, so its text is too.
 const INK = "#121014";
-const WHITE = "#fff";
 // Room for a formula on a small phone.
 const WIDTH = 284;
 
@@ -47,6 +47,7 @@ const Parts = ({ parts }: { parts: [string, string][] }) => {
 };
 
 const Groups = ({ groups }: { groups: [string, string][] }) => {
+  const colors = useColors();
   const box = (digits: string, color: string, background: string) => (
     <View
       className="h-[50px] w-[62px] items-center justify-center rounded-[14px]"
@@ -61,9 +62,9 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
     <View className="flex-row justify-center gap-2.5">
       {groups.map(([from, to], index) => (
         <View key={index} className="items-center gap-1.5">
-          {box(from, INK, WHITE)}
+          {box(from, INK, colors.tile)}
           <ArrowDown size={20} strokeWidth={3} color={INK} />
-          {box(to, WHITE, INK)}
+          {box(to, "#fff", colors.deep)}
         </View>
       ))}
     </View>
@@ -79,7 +80,7 @@ export function Lead({ section }: { section: LessonSection }) {
   return (
     <View className="gap-4">
       {(formula ?? parts) && (
-        <View className="items-center gap-4 rounded-[18px] bg-[#fff] px-3 py-4">
+        <View className="items-center gap-4 rounded-[18px] bg-tile px-3 py-4">
           {formula?.map((line) => (
             <MathText
               key={line}

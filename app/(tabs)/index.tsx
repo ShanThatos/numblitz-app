@@ -7,6 +7,7 @@ import { LevelSwitch } from "~/components/screens/home/LevelSwitch";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
+import { BandPage } from "~/components/ui/BandPage";
 import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
 import { Appear } from "~/components/ui/motion";
@@ -17,13 +18,7 @@ import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { Level } from "~/lib/level";
 import { loadPageData } from "~/lib/site/pageData";
-import {
-  RefreshControl,
-  ScrollView,
-  useWindowDimensions,
-  View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScrollView, useWindowDimensions, View } from "react-native";
 
 import type { GenerateMetadataFunction } from "expo-router/server";
 
@@ -66,12 +61,10 @@ const LevelTiles = ({
 };
 
 export default function HomeScreen() {
-  useStatusBar("page");
+  useStatusBar("coral");
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
   const { families, level, best, failed, refresh } = useFamilies();
-  const [refreshing, setRefreshing] = useState(false);
   const [open, setOpen] = useState<string>();
 
   if (wide) {
@@ -105,24 +98,26 @@ export default function HomeScreen() {
               </ScrollView>
               <ScrollView
                 className="flex-1"
-                contentContainerClassName="gap-4 p-1 pb-8 pt-7"
+                contentContainerClassName="pb-8 pt-7"
               >
-                <Text
-                  role="heading"
-                  aria-level={1}
-                  className="text-[28px] leading-9 tracking-tight font-bold"
-                >
-                  {selected.title}
-                </Text>
-                <Appear key={selected.name}>
-                  <LevelTiles
-                    large
-                    tricks={selected.tricks}
-                    level={level}
-                    best={best}
-                    columns={width >= 1150 ? 3 : 2}
-                  />
-                </Appear>
+                <View className="gap-4 rounded-[24px] bg-pale p-6">
+                  <Text
+                    role="heading"
+                    aria-level={1}
+                    className="text-[28px] leading-9 tracking-tight font-bold"
+                  >
+                    {selected.title}
+                  </Text>
+                  <Appear key={selected.name}>
+                    <LevelTiles
+                      large
+                      tricks={selected.tricks}
+                      level={level}
+                      best={best}
+                      columns={width >= 1150 ? 3 : 2}
+                    />
+                  </Appear>
+                </View>
               </ScrollView>
             </View>
           ) : (
@@ -138,74 +133,60 @@ export default function HomeScreen() {
   }
 
   return (
-    <ScrollView
-      className="flex-1 bg-page"
-      style={{ marginTop: insets.top }}
-      contentContainerClassName="min-h-full"
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={() => {
-            setRefreshing(true);
-            void refresh().finally(() => {
-              setRefreshing(false);
-            });
-          }}
-        />
+    <BandPage
+      onRefresh={() => void refresh()}
+      panel={
+        <View>
+          <View className="flex-row items-center gap-2">
+            <Logo size={30} />
+            <Text
+              role="heading"
+              aria-level={1}
+              className="flex-1 text-2xl leading-8 tracking-tight text-ink font-bold"
+            >
+              Tricks
+            </Text>
+            <LevelSwitch short />
+            <AccountButton color="#121014" className="-ml-1 -mr-2.5" />
+          </View>
+          <Text className="pb-2.5 pt-1.5 text-[15px] leading-5 text-ink">
+            Competition math for grades 3 to 8
+          </Text>
+          <SearchLink className="h-[50px]" />
+        </View>
       }
     >
-      <View
-        className="mx-auto w-full max-w-[640px] flex-1 px-4 pt-2"
-        style={{ paddingBottom: insets.bottom + 20 }}
-      >
-        <View className="flex-row items-center gap-2">
-          <Logo size={30} />
-          <Text
-            role="heading"
-            aria-level={1}
-            className="flex-1 text-2xl leading-8 tracking-tight font-bold"
-          >
-            Tricks
-          </Text>
-          <LevelSwitch short />
-          <AccountButton className="-ml-1 -mr-2.5" />
+      {families ? (
+        <View className="gap-1.5">
+          {families.map((family) => {
+            const isOpen = family.name === open;
+            return (
+              <Family
+                key={family.name}
+                isDrawer
+                family={family}
+                selected={isOpen}
+                onPress={() => {
+                  setOpen(isOpen ? undefined : family.name);
+                }}
+              >
+                <LevelTiles
+                  tricks={family.tricks}
+                  level={level}
+                  best={best}
+                  columns={width >= 560 ? 3 : 2}
+                />
+              </Family>
+            );
+          })}
+          <AppStoreLink />
+          <PrivacyLink className="mt-4 self-center" />
         </View>
-        <Text className="pt-1.5 text-[15px] leading-5 text-soft">
-          Competition math for grades 3 to 8
-        </Text>
-        <SearchLink className="my-2.5 h-[50px]" />
-        {families ? (
-          <View className="gap-1.5">
-            {families.map((family) => {
-              const isOpen = family.name === open;
-              return (
-                <Family
-                  key={family.name}
-                  isDrawer
-                  family={family}
-                  selected={isOpen}
-                  onPress={() => {
-                    setOpen(isOpen ? undefined : family.name);
-                  }}
-                >
-                  <LevelTiles
-                    tricks={family.tricks}
-                    level={level}
-                    best={best}
-                    columns={width >= 560 ? 3 : 2}
-                  />
-                </Family>
-              );
-            })}
-            <AppStoreLink />
-            <PrivacyLink className="mt-4 self-center" />
-          </View>
-        ) : (
-          <Loading failed={failed} onRetry={() => void refresh()}>
-            <CardsPlaceholder count={8} className="h-[54px]" />
-          </Loading>
-        )}
-      </View>
-    </ScrollView>
+      ) : (
+        <Loading failed={failed} onRetry={() => void refresh()}>
+          <CardsPlaceholder count={8} className="h-[54px]" />
+        </Loading>
+      )}
+    </BandPage>
   );
 }
