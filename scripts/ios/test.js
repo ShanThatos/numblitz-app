@@ -960,6 +960,13 @@ const main = async () => {
       await phone.scroll();
     }
     for (let i = 0; i < 5; i++) await phone.scroll(-0.6);
+    // On the iPad this one was once wider than its box, and the answer covered
+    // its second line.
+    const [first, ...rest] = await backend.getProblems("absolute_value", TOTAL);
+    state.nextProblems = [
+      { ...first, question: "What is $|3 - 9| - |1 - 24|$?" },
+      ...rest,
+    ];
     await startQuiz();
     for (let number = 1; number <= 6; number++) {
       await phone.find(`${number} of ${TOTAL}`);
