@@ -1290,15 +1290,15 @@
         "name": "Area, Perimeter & Volume",
         "steps": [
           {
-            "do": "Half of the perimeter is one length and one width.",
-            "math": ["$62 \\div 2 = 31$"]
+            "do": "Let $w$ be the width. The perimeter is $2(l + w)$, with the length $l = 19$.",
+            "math": ["$2(19 + w) = 62$"]
           },
           {
-            "do": "Take away the length to find the width.",
-            "math": ["$31 - 19 = 12$"]
+            "do": "Divide by 2, then subtract 19.",
+            "math": ["$19 + w = 31$, so $w = 12$"]
           },
           {
-            "do": "The area is length times width.",
+            "do": "The area is length × width.",
             "math": ["$19 \\times 12 = 228$"]
           }
         ]
@@ -1366,8 +1366,10 @@
         "name": "Exponent Rules",
         "steps": [
           {
-            "do": "The bases, the big numbers, are the same. To multiply, add the exponents.",
-            "math": ["$10 + 7 = 17$"]
+            "do": "To multiply powers of the same number, add the exponents.",
+            "math": [
+              "$5^{10} \\times 5^{7} = 5^{10 + 7} = 5^{17}$, so $k = 17$"
+            ]
           }
         ]
       }
@@ -1429,16 +1431,8 @@
         "name": "Arithmetic Sequence Nth Term",
         "steps": [
           {
-            "do": "Find the step from one term to the next.",
-            "math": ["$26 - 19 = 7$"]
-          },
-          {
-            "do": "There is 1 step fewer than there are terms.",
-            "math": ["$9 - 1 = 8$ steps"]
-          },
-          {
-            "do": "Multiply, and add the first term.",
-            "math": ["$8 \\times 7 = 56$", "$19 + 56 = 75$"]
+            "do": "The $n$th term is $a + (n - 1)d$. Here $a = 19$ is the first term, $d = 26 - 19 = 7$ is the step, and $n = 9$.",
+            "math": ["$19 + (9 - 1) \\times 7 = 19 + 56 = 75$"]
           }
         ]
       }
@@ -1578,15 +1572,12 @@
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "Add the numbers in the ratio, to see how many equal parts there are.",
-            "math": ["$1 + 4 + 7 = 12$"]
+            "do": "Call the angles $x$, $4x$ and $7x$. They add up to 180°.",
+            "math": ["$x + 4x + 7x = 180$", "$12x = 180$"]
           },
+          { "do": "Divide by 12.", "math": ["$x = 180 \\div 12 = 15$"] },
           {
-            "do": "A triangle's angles add up to 180°. Divide, to see how big one part is.",
-            "math": ["$180 \\div 12 = 15$"]
-          },
-          {
-            "do": "The largest angle has 7 parts.",
+            "do": "The largest angle is $7x$.",
             "math": ["$7 \\times 15 = 105$"]
           }
         ]
@@ -1616,11 +1607,7 @@
         "name": "Sum of Arithmetic Sequence",
         "steps": [
           {
-            "do": "The numbers go up by the same step. What the smaller ones are short, the larger ones have extra. So the middle number is the average.",
-            "math": ["$(1479 + 1501) \\div 2 = 1490$"]
-          },
-          {
-            "do": "Multiply it by how many numbers there are.",
+            "do": "The steps are equal, so the average is the number in the middle, 1490. Multiply it by how many there are.",
             "math": ["$3 \\times 1490 = 4470$"]
           }
         ]
@@ -1800,12 +1787,12 @@
         "name": "Area, Perimeter & Volume",
         "steps": [
           {
-            "do": "The area is $\\pi \\times r^2$, so $r^2$ is 144. What times itself is 144?",
-            "math": ["$12 \\times 12 = 144$"]
+            "do": "The area is $\\pi r^2$.",
+            "math": ["$r^2 = 144$, so $r = 12$"]
           },
           {
-            "do": "The circumference is $2 \\times \\pi \\times r$, so $k$ is 2 times the radius.",
-            "math": ["$2 \\times 12 = 24$"]
+            "do": "The circumference is $2\\pi r$, so $k$ is $2r$.",
+            "math": ["$k = 2 \\times 12 = 24$"]
           }
         ]
       }

@@ -1067,8 +1067,8 @@
         "name": "Double & Half Method",
         "steps": [
           {
-            "do": "$3 \\times 37 = 111$, so 111 is 3 times as large as 37. The other number must be 3 times smaller.",
-            "math": ["$54 \\div 3 = 18$"]
+            "do": "Divide both sides by 111. $111 = 3 \\times 37$, so the 37 cancels.",
+            "math": ["$k = \\frac{37 \\times 54}{111} = \\frac{54}{3} = 18$"]
           }
         ]
       }
@@ -1194,12 +1194,12 @@
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "A triangle's angles add up to 180°. Subtract the vertex angle to find what is left for the two base angles.",
-            "math": ["$180 - 82 = 98$"]
+            "do": "Let $x$ be each base angle. They are equal, and all three angles add up to 180°.",
+            "math": ["$2x + 82 = 180$"]
           },
           {
-            "do": "The base angles are equal, so each one is half of that.",
-            "math": ["$98 \\div 2 = 49$"]
+            "do": "Subtract 82, then divide by 2.",
+            "math": ["$2x = 180 - 82 = 98$", "$x = 98 \\div 2 = 49$"]
           }
         ]
       }
@@ -1209,10 +1209,13 @@
         "name": "Exponent Rules",
         "steps": [
           {
-            "do": "Multiply 7s until you get 343, and count them.",
-            "math": ["$7 \\times 7 \\times 7 = 343$"]
+            "do": "Write 343 as a power of 7.",
+            "math": ["$343 = 7 \\times 7 \\times 7 = 7^{3}$"]
           },
-          { "do": "That is 3 of them, so $x = 3$.", "math": ["$7^{3} = 343$"] }
+          {
+            "do": "Both sides have the base 7, so the exponents are equal.",
+            "math": ["$x = 3$"]
+          }
         ]
       }
     ],
@@ -1257,12 +1260,12 @@
         "name": "Solving for x",
         "steps": [
           {
-            "do": "Half of 16 is 8, and $8^2$ is 64. So this is a perfect square.",
+            "do": "Factor the perfect square: half of 16 is 8, and $8^2 = 64$.",
             "math": ["$x^2 - 16x + 64 = (x - 8)^2$"]
           },
           {
-            "do": "Put $83$ in place of $x$, and square.",
-            "math": ["$83 - 8 = 75$", "$75^2 = 5625$"]
+            "do": "Put $83$ in place of $x$.",
+            "math": ["$(83 - 8)^2 = 75^2 = 5625$"]
           }
         ]
       }
@@ -1295,16 +1298,8 @@
         "name": "Arithmetic Sequence Nth Term",
         "steps": [
           {
-            "do": "Find the step from one term to the next.",
-            "math": ["$17 - 5 = 12$"]
-          },
-          {
-            "do": "Take 1 less than 6. That is how many steps you need.",
-            "math": ["$6 - 1 = 5$"]
-          },
-          {
-            "do": "Multiply, and add the first term.",
-            "math": ["$5 \\times 12 = 60$", "$5 + 60 = 65$"]
+            "do": "The $n$th term is $a + (n - 1)d$. Here $a = 5$ is the first term, $d = 17 - 5 = 12$ is the step, and $n = 6$.",
+            "math": ["$5 + (6 - 1) \\times 12 = 5 + 60 = 65$"]
           }
         ]
       }
@@ -1496,12 +1491,15 @@
       {
         "steps": [
           {
-            "do": "You multiply by the same number each time. So $n$ times itself is the product of the two others.",
-            "math": ["$n \\times n = 8 \\times 72 = 576$"]
+            "do": "The ratio of neighbors is always the same.",
+            "math": ["$\\dfrac{n}{8} = \\dfrac{72}{n}$"]
           },
           {
-            "do": "Which number times itself is 576?",
-            "math": ["$24 \\times 24 = 576$, so $n = 24$"]
+            "do": "Multiply crosswise, then take the root.",
+            "math": [
+              "$n^2 = 8 \\times 72 = 576$",
+              "$n = 24$, because $24 \\times 24 = 576$"
+            ]
           }
         ]
       }
@@ -1511,14 +1509,12 @@
         "name": "Ratios & Rates",
         "steps": [
           {
-            "do": "Two fractions with 1 on top add up to the sum of the bottoms over their product.",
-            "math": [
-              "$\\frac{1}{15} + \\frac{1}{30} = \\frac{15 + 30}{15 \\times 30} = \\frac{45}{450}$"
-            ]
+            "do": "Multiply both sides by $30n$, because 30 is the least common multiple of 15 and 30.",
+            "math": ["$2n + n = 30$"]
           },
           {
-            "do": "Turn both sides upside down.",
-            "math": ["$n = \\frac{450}{45} = 10$"]
+            "do": "Combine, then divide by 3.",
+            "math": ["$3n = 30$", "$n = 30 \\div 3 = 10$"]
           }
         ]
       }
@@ -1624,15 +1620,12 @@
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "Add the numbers in the ratio, to see how many equal parts there are.",
-            "math": ["$8 + 3 + 25 = 36$"]
+            "do": "Call the angles $8x$, $3x$ and $25x$. They add up to 180°.",
+            "math": ["$8x + 3x + 25x = 180$", "$36x = 180$"]
           },
+          { "do": "Divide by 36.", "math": ["$x = 180 \\div 36 = 5$"] },
           {
-            "do": "The angles of a triangle add up to 180°. Divide, to see how big one part is.",
-            "math": ["$180 \\div 36 = 5$"]
-          },
-          {
-            "do": "The largest angle has 25 parts.",
+            "do": "The largest angle is $25x$.",
             "math": ["$25 \\times 5 = 125$"]
           }
         ]
@@ -1687,7 +1680,7 @@
         "name": "Solving for x",
         "steps": [
           {
-            "do": "$f^{-1}(24)$ asks which $x$ makes $f(x)$ equal to $24$.",
+            "do": "$f^{-1}(24)$ is the $x$ that makes $f(x) = 24$.",
             "math": ["$4x - 4 = 24$"]
           },
           {
@@ -1702,8 +1695,8 @@
         "name": "Roots of a Quadratic",
         "steps": [
           {
-            "do": "The sum of the roots is the number in front of $x^2$ with its sign changed, as in an equation with $x^2$.",
-            "math": ["$P + Q + R = -3$"]
+            "do": "In $ax^3 + bx^2 + cx + d = 0$, the sum of the roots is $-\\frac{b}{a}$. Here $a = 1$ and $b = 3$.",
+            "math": ["$P + Q + R = -\\frac{b}{a} = -3$"]
           }
         ]
       }
@@ -1755,20 +1748,20 @@
         "name": "Absolute Value",
         "steps": [
           {
-            "do": "Find the center. It makes the part in the bars 0.",
-            "math": ["$3x + 15 = 0$, so $x = -5$"]
+            "do": "The part in the bars is between $-15$ and $15$.",
+            "math": ["$-15 \\le 3x + 15 \\le 15$"]
           },
           {
-            "do": "The 3 in front of $x$ makes every step count 3 times. Divide to see how far $x$ can be from the center. It can be up to 5.",
-            "math": ["$15 \\div 3 = 5$"]
+            "do": "Subtract 15, then divide by 3.",
+            "math": ["$-30 \\le 3x \\le 0$", "$-10 \\le x \\le 0$"]
           },
           {
-            "do": "Count 5 integers on each side, and the center itself.",
-            "math": ["$2 \\times 5 + 1 = 11$"]
+            "do": "The integers go from $-10$ to $0$. Count them.",
+            "math": ["$0 - (-10) + 1 = 11$"]
           },
           {
-            "do": "Left and right balance, so the average of the integers is the center. Multiply it by how many there are.",
-            "math": ["$-5 \\times 11 = -55$"]
+            "do": "Multiply by their average, which is halfway between the first and the last.",
+            "math": ["$\\frac{-10 + 0}{2} \\times 11 = -5 \\times 11 = -55$"]
           }
         ]
       }
@@ -1827,11 +1820,15 @@
       {
         "steps": [
           {
-            "do": "The larger number is 1 more than the smaller one. Take that 1 away, and two equal numbers are left.",
-            "math": ["$103 - 1 = 102$", "$102 \\div 2 = 51$"]
+            "do": "Let $x$ be the smaller number. The next number is $x + 1$.",
+            "math": ["$x + (x + 1) = 103$"]
           },
           {
-            "do": "So the numbers are 51 and 52. Multiply them.",
+            "do": "Subtract 1, then divide by 2.",
+            "math": ["$2x = 102$", "$x = 102 \\div 2 = 51$"]
+          },
+          {
+            "do": "The product is $x(x + 1)$.",
             "math": ["$51 \\times 52 = 2652$"]
           }
         ]
@@ -1853,11 +1850,13 @@
         "steps": [
           {
             "do": "Subtracting two logarithms with the same base means dividing the numbers.",
-            "math": ["$486 \\div 6 = 81$"]
+            "math": [
+              "$\\text{log}_{3}\\,486 - \\text{log}_{3}\\,6 = \\text{log}_{3}\\,\\frac{486}{6} = \\text{log}_{3}\\,81$"
+            ]
           },
           {
             "do": "Now ask: $3$ to which power is $81$?",
-            "math": ["$3^4 = 81$, so the answer is $4$"]
+            "math": ["$3^4 = 81$, so $\\text{log}_{3}\\,81 = 4$"]
           }
         ]
       }
@@ -1889,10 +1888,7 @@
       {
         "name": "Exponent Rules",
         "steps": [
-          {
-            "do": "Write 1024 as a power of 2. Multiply 2s and count them.",
-            "math": ["$1024 = 2^{10}$"]
-          },
+          { "do": "Write 1024 as a power of 2.", "math": ["$1024 = 2^{10}$"] },
           {
             "do": "Now both sides have the base 2, so the exponents are equal.",
             "math": ["$x - 1 = 10$, so $x = 10 + 1 = 11$"]
@@ -1920,10 +1916,10 @@
         "name": "Solving for x",
         "steps": [
           {
-            "do": "The reciprocal of a whole number $n$ is $\\frac{1}{n}$. So $n + \\frac{1}{n}$ is a mixed number that shows $n$ twice.",
-            "math": ["$9\\frac{1}{9} = 9 + \\frac{1}{9}$, so the number is 9"]
+            "do": "Let $n$ be the number, and split the mixed number.",
+            "math": ["$n + \\frac{1}{n} = 9 + \\frac{1}{9}$, so $n = 9$"]
           },
-          { "do": "Multiply by 7.", "math": ["$9 \\times 7 = 63$"] }
+          { "do": "Multiply by 7.", "math": ["$7n = 7 \\times 9 = 63$"] }
         ]
       }
     ],
