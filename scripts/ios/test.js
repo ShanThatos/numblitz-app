@@ -1,10 +1,14 @@
 // Uses the iOS app on a simulator the way a learner would, and keeps pictures.
 //
-//   node scripts/ios/test.js <simulator id> <folder for pictures> [--time-limit]
+//   node scripts/ios/test.js <simulator id> <folder for pictures> [options]
 //
 // The app must be built with EXPO_PUBLIC_SUPABASE_API_URL=http://localhost:4010.
 // .github/workflows/ios.yml does that and runs this. Exits 1 if anything failed.
 // --time-limit also lets a quiz run out of time, which takes 5 minutes.
+// --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
+// --only=<words> runs the checks whose names match, such as --only="search|dark".
+// Some need what an earlier one did: from "sign in" to "delete the account", from
+// "a parent signs up" to "practice tests", and the last three about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -13,6 +17,10 @@ const { Phone, sleep } = require("./phone");
 
 const [udid, outDir] = process.argv.slice(2);
 const TIME_LIMIT = process.argv.includes("--time-limit");
+const option = (name) =>
+  process.argv.find((x) => x.startsWith(`--${name}=`))?.split("=")[1];
+const PART = Number(option("part") ?? 0);
+const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
 const HOME = "Type a problem or a trick";
 const ELEVEN = "Multiplying by 11";
@@ -22,6 +30,9 @@ fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
 const { state } = backend;
 let failures = 0;
+let ran = 0;
+// The half that the checks below belong to. Each half starts with a new app.
+let part = 1;
 
 const expect = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -37,6 +48,8 @@ const until = async (what, condition, timeout = 60_000) => {
 
 // Each check starts the app again, so one failure does not cause the next.
 const check = async (name, run) => {
+  if ((PART && part !== PART) || (ONLY && !ONLY.test(name))) return;
+  ran++;
   const started = Date.now();
   const seconds = () => `${((Date.now() - started) / 1000).toFixed(0)}s`;
   let opened = "never";
@@ -136,8 +149,8 @@ const startQuiz = async () => {
   return state.quizzes.at(-1).problems;
 };
 
-const pressKeys = async (keys) => {
-  const elements = await phone.elements();
+const pressKeys = async (keys, elements) => {
+  elements ??= await phone.elements();
   for (const label of keys) {
     // The question can hold the same digit, so take the lowest one.
     const key = elements
@@ -184,6 +197,8 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
   for (const [index, problem] of problems.entries()) {
     const number = index + 1;
     await phone.find(`${number} of ${TOTAL}`);
+    // The keys stay where they are, so one look at the screen is enough.
+    const { seen } = phone;
     if (!blanks.includes(number)) {
       const wrong = mistakes.includes(number);
       if (problem.format === "multiplechoice") {
@@ -195,7 +210,7 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
         await phone.tap(new RegExp(`^${letter}\\b`));
       } else {
         const keys = keysFor(problem.answer);
-        await pressKeys(wrong ? ["7", ...keys] : keys);
+        await pressKeys(wrong ? ["7", ...keys] : keys, seen);
       }
     }
     if (!pictured.has(problem.format) || mistakes.includes(number)) {
@@ -203,7 +218,9 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
       await sleep(700);
       phone.shot(`${name} question ${number} ${problem.format}`);
     }
-    await phone.tap("Enter");
+    // With choices to pick from, the button says Skip until one is picked.
+    const enter = phone.pick(seen, "Enter");
+    await (enter ? phone.tapElement(enter) : phone.tap("Enter"));
   }
 };
 
@@ -335,10 +352,11 @@ const main = async () => {
     const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
-    await sleep(500);
+    await phone.waitUntil("fewer tricks after the switch", (elements) => {
+      const now = phone.pick(elements, drawer)?.label;
+      return now && now !== label;
+    });
     phone.shot("elementary");
-    const { label: elementary } = await phone.find(drawer);
-    expect(label !== elementary, `the switch still shows ${label}`);
     await phone.tap("Middle school");
   });
 
@@ -374,6 +392,7 @@ const main = async () => {
     await phone.find(HOME);
   });
 
+  part = 2;
   await check("search for a problem and a name", async () => {
     await openSearch();
     state.searches = [];
@@ -401,6 +420,8 @@ const main = async () => {
     await phone.find(HOME);
   });
 
+  // The halves should take equally long, and the time limit is in the first.
+  part = TIME_LIMIT ? 2 : 1;
   // The second letter is the one at risk, just after the app was opened.
   await check("search box keeps every letter", async () => {
     for (let round = 1; round <= 8; round++) {
@@ -412,6 +433,7 @@ const main = async () => {
     }
   });
 
+  part = 2;
   await check("search box takes the same text from the app twice", async () => {
     await openSearch();
     for (let round = 1; round <= 3; round++) {
@@ -423,6 +445,7 @@ const main = async () => {
     }
   });
 
+  part = 1;
   await check("practice without a clock", async () => {
     await openEleven();
     await phone.tap("Practice");
@@ -597,10 +620,11 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(/^Multiplying by X, 0 of/);
+    await phone.find(/^Multiplying by X, 0 of/i);
     phone.shot("after deleting the account");
   });
 
+  part = 2;
   // From here on a family signs up for the Saturday competitions. These tests
   // are taken as on paper: many questions at once, in any order.
   contest.state.numberSense = numberSense;
@@ -942,6 +966,11 @@ const main = async () => {
     failures++;
     console.log(`FAIL  the app asked for something unexpected: ${request}`);
   }
+  if (!ran) {
+    failures++;
+    console.log("FAIL  no check has such a name");
+  }
+  console.log(`\nTime spent: ${phone.timeSpent()}`);
   console.log(failures ? `\n${failures} failed` : "\nEverything passed");
   process.exit(failures ? 1 : 0);
 };
