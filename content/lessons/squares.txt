@@ -13,6 +13,7 @@ chart squares
 + Go down one: subtract instead : 29^2 ==> 841
 - 30^2 = 900
 - 900 − 30 − 29 = 841
+tip Farther from a ten? 23 is 3 away from 20. Go 3 down and 3 up, multiply, and add 3^2: 20 × 26 + 9 = 529
 why $(a + 1)^2 = a^2 + a + (a + 1)$
 
 # cubes_higher_powers
@@ -385,4 +386,5 @@ when Both numbers are equally far from an easy number
 - 80 ÷ 8 = 10, so $101a^2$
 - 8^2 = 64
 - 101 × 64 = 6464
+tip If you know both squares by heart, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$

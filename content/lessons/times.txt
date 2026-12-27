@@ -121,6 +121,7 @@ table Last two digits : R0 > 00 ; R1 > 25 ; R2 > 50 ; R3 > 75
 + Three digits, remainder 3 : 827 × 25 ==> 20675
 - 827 ÷ 4 = 206R3 ; w 206
 - 3 × 25 = 75 ; w 75
+tip If the number ends in 0, multiply without it: 7 × 25 = 175, so 70 × 25 = 1750
 why 25 is a quarter of 100. It is like counting quarters: 4 quarters make a dollar.
 
 # multiplying_by_50
