@@ -16,7 +16,6 @@ import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
 import { Appear } from "~/components/ui/motion";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
-import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -43,11 +42,7 @@ const Pages = ({
   tab === "mental" ? (
     <TrickTiles {...{ tricks, large, best, columns }} />
   ) : (
-    <ConceptRows
-      {...{ large, best }}
-      concepts={tricks}
-      columns={large ? 2 : 1}
-    />
+    <ConceptRows {...{ large, best }} concepts={tricks} />
   );
 
 const TABS: LearnTab[] = ["mental", "concepts", "problems"];
@@ -103,7 +98,6 @@ export default function HomeScreen() {
                     }}
                   />
                 ))}
-                <SmallPrint className="mt-3 pl-3.5" />
               </ScrollView>
               <ScrollView
                 className="flex-1"
@@ -142,6 +136,7 @@ export default function HomeScreen() {
 
   return (
     <BandPage
+      isSection
       onRefresh={() => void refresh()}
       panel={
         <View>
@@ -192,7 +187,6 @@ export default function HomeScreen() {
             );
           })}
           <AppStoreLink />
-          <SmallPrint className="mt-4 items-center" />
         </View>
       ) : (
         <Loading failed={failed} onRetry={() => void refresh()}>

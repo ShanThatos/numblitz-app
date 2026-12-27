@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -32,6 +33,7 @@ export function SectionPage({
   return (
     <ScrollView
       className="flex-1 bg-page"
+      contentContainerClassName="min-h-full"
       style={{ marginTop: insets.top }}
       refreshControl={
         onRefresh && <RefreshControl refreshing={false} onRefresh={onRefresh} />
@@ -44,7 +46,7 @@ export function SectionPage({
             ? cn("gap-5 px-9 pt-7", narrow ? "max-w-[712px]" : "max-w-[1280px]")
             : "max-w-[640px] gap-3 px-4 pt-2",
         )}
-        style={{ paddingBottom: insets.bottom + 28 }}
+        style={{ paddingBottom: insets.bottom + 40 }}
       >
         <View className="min-h-11 flex-row items-center gap-1">
           {before}
@@ -62,6 +64,7 @@ export function SectionPage({
         </View>
         {children}
       </View>
+      {!wide && <SmallPrint className="mt-auto px-4 pb-5" />}
     </ScrollView>
   );
 }
