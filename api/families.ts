@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import { isForLevel, useLevel } from "~/lib/level";
 import { isDone, useBestScores } from "./scores";
-import { TrickSummary, useTrickFamilies, useTricks } from "./tricks";
+import { LearnTab, TrickSummary, useTrickFamilies, useTricks } from "./tricks";
 
 export interface FamilyWithTricks {
   name: string;
+  tab: LearnTab;
   title: string;
   tricks: TrickSummary[];
   done: number;
@@ -23,17 +24,17 @@ export const useFamilies = () => {
 
   return useMemo(() => {
     return {
-      level,
       best,
       families:
         tricks &&
         families
-          ?.map(({ name, display_name: title }): FamilyWithTricks => {
+          ?.map(({ name, tab, display_name: title }): FamilyWithTricks => {
             const own = tricks.filter(
               (trick) => trick.family === name && isForLevel(trick, level),
             );
             return {
               name,
+              tab,
               title,
               tricks: own,
               done: own.filter(({ id }) => isDone(best, id)).length,

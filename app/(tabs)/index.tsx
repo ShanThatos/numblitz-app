@@ -1,10 +1,14 @@
 import { ComponentProps, useState } from "react";
-import { useFamilies } from "~/api/families";
-import { TrickSummary } from "~/api/tricks";
+import { FamilyWithTricks, useFamilies } from "~/api/families";
+import { useSuggestion } from "~/api/suggestion";
+import { LearnTab } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
+import { ConceptRows } from "~/components/screens/home/ConceptRow";
 import { Family } from "~/components/screens/home/Family";
+import { LearnTabs } from "~/components/screens/home/LearnTabs";
 import { LevelSwitch } from "~/components/screens/home/LevelSwitch";
 import { SearchLink } from "~/components/screens/home/SearchLink";
+import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
 import { TrickTiles } from "~/components/screens/home/TrickTile";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { BandPage } from "~/components/ui/BandPage";
@@ -16,7 +20,6 @@ import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { Level } from "~/lib/level";
 import { loadPageData } from "~/lib/site/pageData";
 import { ScrollView, useWindowDimensions, View } from "react-native";
 
@@ -28,44 +31,44 @@ export const generateMetadata: GenerateMetadataFunction = async () => {
   return null;
 };
 
-/** In elementary school, what tests ask only near the end comes last. */
-const LevelTiles = ({
-  tricks,
-  level,
-  ...props
+/** Tricks are tiles with an example, and concepts are rows that say what is inside. */
+const Pages = ({
+  family: { tab, tricks },
+  large,
+  best,
+  columns,
 }: Omit<ComponentProps<typeof TrickTiles>, "tricks"> & {
-  tricks: TrickSummary[];
-  level: Level;
-}) => {
-  const harder =
-    level === "elementary"
-      ? tricks.filter((trick) => trick.elementary === "harder")
-      : [];
-  const main = tricks.filter((trick) => !harder.includes(trick));
-  return (
-    <View className={props.large ? "gap-4" : "gap-2"}>
-      {main.length > 0 && <TrickTiles tricks={main} {...props} />}
-      {harder.length > 0 && (
-        <>
-          <View className="flex-row items-center gap-2.5 px-0.5 pt-1">
-            <Text className="text-[15px] text-soft font-semibold">
-              Harder ones
-            </Text>
-            <View className="h-px flex-1 bg-line" />
-          </View>
-          <TrickTiles tricks={harder} {...props} />
-        </>
-      )}
-    </View>
+  family: FamilyWithTricks;
+}) =>
+  tab === "mental" ? (
+    <TrickTiles {...{ tricks, large, best, columns }} />
+  ) : (
+    <ConceptRows
+      {...{ large, best }}
+      concepts={tricks}
+      columns={large ? 2 : 1}
+    />
   );
-};
+
+const TABS: LearnTab[] = ["mental", "concepts", "problems"];
 
 export default function HomeScreen() {
   useStatusBar("coral");
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
-  const { families, level, best, failed, refresh } = useFamilies();
+  const { families: all, best, failed, refresh } = useFamilies();
   const [open, setOpen] = useState<string>();
+  const [picked, setPicked] = useState<LearnTab>("mental");
+  // Until they are known, both that always have pages.
+  const tabs = TABS.filter((tab) =>
+    all ? all.some((family) => family.tab === tab) : tab !== "problems",
+  );
+  const tab = tabs.includes(picked) ? picked : "mental";
+  const families = all?.filter((family) => family.tab === tab);
+  const suggestion = useSuggestion(
+    families?.flatMap(({ tricks }) => tricks) ?? [],
+    best,
+  );
 
   if (wide) {
     // A laptop always shows one drawer.
@@ -73,6 +76,14 @@ export default function HomeScreen() {
       families?.find(({ name }) => name === open) ?? families?.[0];
     return (
       <View className="flex-1 bg-page">
+        <View className="bg-coral">
+          <View className="mx-auto w-full max-w-[1280px] flex-row items-end justify-between px-9">
+            <LearnTabs wide tabs={tabs} selected={tab} onSelect={setPicked} />
+            <View className="pb-2">
+              <LevelSwitch />
+            </View>
+          </View>
+        </View>
         <View className="mx-auto w-full max-w-[1280px] flex-1 px-9">
           {families && selected ? (
             <View className="flex-1 flex-row gap-8">
@@ -81,9 +92,7 @@ export default function HomeScreen() {
                 contentContainerClassName="gap-1 pb-8 pt-7"
                 showsVerticalScrollIndicator={false}
               >
-                <View className="pb-2">
-                  <LevelSwitch />
-                </View>
+                {suggestion && <SuggestionCard large suggestion={suggestion} />}
                 {families.map((family) => (
                   <Family
                     key={family.name}
@@ -109,10 +118,9 @@ export default function HomeScreen() {
                     {selected.title}
                   </Text>
                   <Appear key={selected.name}>
-                    <LevelTiles
+                    <Pages
                       large
-                      tricks={selected.tricks}
-                      level={level}
+                      family={selected}
                       best={best}
                       columns={width >= 1150 ? 3 : 2}
                     />
@@ -138,13 +146,13 @@ export default function HomeScreen() {
       panel={
         <View>
           <View className="flex-row items-center gap-2">
-            <Logo size={30} />
+            {width >= 360 && <Logo size={30} />}
             <Text
               role="heading"
               aria-level={1}
               className="flex-1 text-2xl leading-8 tracking-tight text-ink font-bold"
             >
-              Tricks
+              Learn
             </Text>
             <LevelSwitch short />
             <AccountButton color="#121014" className="-ml-1 -mr-2.5" />
@@ -153,11 +161,16 @@ export default function HomeScreen() {
             Competition math for grades 3 to 8
           </Text>
           <SearchLink className="h-[50px]" />
+          {/* The tabs stand on the lower edge of the coral. */}
+          <View className="-mx-1 -mb-5 pt-3">
+            <LearnTabs tabs={tabs} selected={tab} onSelect={setPicked} />
+          </View>
         </View>
       }
     >
       {families ? (
         <View className="gap-1.5">
+          {suggestion && <SuggestionCard suggestion={suggestion} />}
           {families.map((family) => {
             const isOpen = family.name === open;
             return (
@@ -170,9 +183,8 @@ export default function HomeScreen() {
                   setOpen(isOpen ? undefined : family.name);
                 }}
               >
-                <LevelTiles
-                  tricks={family.tricks}
-                  level={level}
+                <Pages
+                  family={family}
                   best={best}
                   columns={width >= 560 ? 3 : 2}
                 />

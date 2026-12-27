@@ -23,7 +23,7 @@ describe("levelFor", () => {
 });
 
 it("hides only what elementary tests never ask", () => {
-  expect(isForLevel({ elementary: "harder" }, "elementary")).toBe(true);
+  expect(isForLevel({ elementary: "main" }, "elementary")).toBe(true);
   expect(isForLevel({ elementary: null }, "elementary")).toBe(false);
   expect(isForLevel({ elementary: null }, "middle")).toBe(true);
 });

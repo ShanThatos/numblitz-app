@@ -1,5 +1,7 @@
 # area_perimeter_volume
 > Know the formula, find the missing side, then put it in.
+inside Circles, triangles, cylinders
+find geometry, shapes
 ## The idea
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
@@ -16,6 +18,7 @@ learn Volume counts cubes
 say Count the cubes in the bottom layer. Then multiply by the number of layers. This works for boxes and for cylinders, and a cone is a third of its cylinder.
 show 3 × 5 × 2 = 30
 ## Rectangles
+find square, rectangle, area of a rectangle
 = $\text{area} = \text{length} \times \text{width}$
 = $\text{perimeter} = 2 \times (\text{length} + \text{width})$
 ? A square has area 144. What is its perimeter? ==> 48
@@ -37,6 +40,7 @@ check 10*10/2
 - No side needed
 - {10 × 10/2} = 50
 ## Triangles & more
+find area of a triangle, trapezoid, parallelogram, rhombus
 = $\text{triangle} = \frac{\text{base} \times \text{height}}{2}$
 = $\text{trapezoid} = \frac{\text{base} + \text{base}}{2} \times \text{height}$
 = $\text{rhombus} = \frac{\text{diagonal} \times \text{diagonal}}{2}$
@@ -64,6 +68,7 @@ check (8+15)/2
 - 23 ÷ 2 = 11.5
 why Two copies of a trapezoid, one upside down, fit together. They make a shape 8 + 14 long and 5 high.
 ## Cubes & boxes
+find surface area, cube, rectangular prism, volume of a box
 = $\text{volume} = \text{length} \times \text{width} \times \text{height}$
 = $\text{cube volume} = \text{edge}^3$
 = $\text{cube surface} = 6 \times \text{edge}^2$
@@ -92,6 +97,7 @@ check Math.sqrt(15*24*40)
 - 40 × 3 = 120
 why Two faces of a box share an edge. Multiply their areas, and that edge is in there twice. Divide by the third face, and the other two edges cancel.
 ## Circles
+find circumference, radius, diameter, pi, area of a circle
 = $\text{area} = \pi \times r^2$
 = $\text{circumference} = \pi \times d$
 @ $r$ = radius, $d$ = diameter = 2 × $r$
@@ -110,6 +116,7 @@ check '12pi'
 - 6 × 6 = 36, so the radius is 6
 - $\pi \times 12 = 12\pi$
 ## Cylinders, cones & spheres
+find volume of a cylinder, sphere, cone
 = $\text{cylinder} = \pi r^2h$
 = $\text{cone} = \pi r^2h \div 3$
 = $\text{sphere} = 4\pi r^3 \div 3$
@@ -137,7 +144,10 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the distan
 
 # unit_conversions
 > To a smaller unit, multiply. To a bigger unit, divide.
+inside Feet, liters, temperature, coins
+find measurement, measurements, converting units
 ## Everyday
+find feet, inches, yards, miles, pounds, ounces, cups, pints, quarts, gallons, length, weight, capacity
 ? How many feet are in 90 inches? ==> 7{1/2}
 check 90/12
 1. Find how many of the smaller unit make the bigger one.
@@ -168,6 +178,7 @@ check 15*12
 - 15 × 12 = 180
 - No remainder
 ## Two units
+find hours, minutes, seconds, time, feet and inches
 ? How many minutes are in 2 hours 25 minutes? ==> 145
 check 145
 1. Change the bigger unit.
@@ -188,6 +199,7 @@ check 2*16+3*4+1
 - 32 + 12 + 1 = 45
 tip To add two amounts, add each unit by itself, then trade: 9 inches + 8 inches = 17 inches = 1 foot 5 inches.
 ## Metric
+find centimeters, meters, millimeters, kilometers, grams, kilograms, liters, milliliters
 ? How many centimeters are in 2.5 meters? ==> 250
 check 250
 1. Find how many of the smaller unit make the bigger one: 10, 100 or 1000.
@@ -209,6 +221,7 @@ check 47000
 - 4.7 × 10000 = 47000
 tip The order is kilo, hecto, deka, meter, deci, centi, milli. Each one is 10 times smaller than the one before.
 ## Temperature
+find Celsius, Fahrenheit, degrees
 = $F = \frac{9}{5} \times C + 32$
 ? What is $35^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 95
 check 35*9/5+32
@@ -230,6 +243,7 @@ check (77-32)*5/9
 - 5 × 5 = 25
 why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
 ## Speed, area & volume
+find miles per hour, feet per second, square feet, cubic feet
 ? How many feet per second is 60 miles per hour? ==> 88
 check 60/15*22
 1. Start from the fact that links the two units.
@@ -250,6 +264,7 @@ check 4*27
 - 4 ÷ 1 = 4
 - 4 × 27 = 108
 ## Coins
+find money, cents, quarters, dimes, nickels, pennies
 table Cents : quarter > 25 ; dime > 10 ; nickel > 5 ; penny > 1
 ? How many cents are 13 quarters, 7 dimes and 9 nickels? ==> 440
 check 13*25+70+45
@@ -272,6 +287,8 @@ check (7*25+12*10)/100
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
+inside Pythagorean theorem, 45-45-90
+find Pythagorean theorem, Pythagorean triples, hypotenuse, legs, special right triangles
 ## The idea
 = a^2 + b^2 = c^2
 picture triple : 9 + 16 = 25
@@ -286,6 +303,7 @@ say Make every side twice as long, and the angles stay the same. So 6-8-10 is th
 learn The angles fix the shape
 say All 45-45-90 triangles have the same shape, and so do all 30-60-90 triangles. That is why one side is enough to find the other two.
 ## 3-4-5 and friends
+find 3 4 5 triangle, 5 12 13
 = a^2 + b^2 = c^2
 @ $a$, $b$ = the legs, $c$ = the hypotenuse
 ? The legs are 9 and 12. What is the hypotenuse? ==> 15
@@ -346,6 +364,7 @@ check 10
 - 2 × 5 = 10
 why It is half of a triangle with three equal sides. The short leg is half of one side.
 ## Equilateral triangles
+find area of an equilateral triangle
 = $\text{area} = \frac{\text{side} \times \text{side}}{4} \times \sqrt{3}$
 when All three sides are the same
 ? An equilateral triangle has side 10. Its area is $k\sqrt{3}$. What is $k$? ==> 25
@@ -365,6 +384,7 @@ check 12*12/3
 tip From the height there is a shortcut: height × height ÷ 3. Here that is 144 ÷ 3 = 48.
 why The height cuts it into two 30-60-90 triangles. So the height is half of a side times $\sqrt{3}$, and the area is half of a side times that height.
 ## Diagonal of a box
+find space diagonal
 = a^2 + b^2 + c^2 = d^2
 @ $a$, $b$, $c$ = the edges, $d$ = the diagonal from one corner to the farthest corner
 ? A box is 2 by 3 by 6. How long is its inner diagonal? ==> 7
@@ -407,6 +427,8 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
+inside Diagonals, clock hands
+find geometry, angle
 ## The idea
 | square corner : 90°
 | straight line : 180°
@@ -423,6 +445,7 @@ learn A clock is a full turn
 say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
 show 360 ÷ 12 = 30
 ## Pairs & triangles
+find complementary, supplementary, complement, supplement, angles of a triangle
 | complements : add to 90°
 | supplements : add to 180°
 | a triangle’s angles : add to 180°
@@ -479,6 +502,7 @@ check '81°'
 - 180 ÷ 20 = 9
 - 9 × 9 = 81
 ## Polygons
+find interior angle, exterior angle, pentagon, hexagon, octagon, sum of the angles
 = $\text{exterior angle} = \frac{360}{n}$
 = $\text{interior angle} = 180 - \frac{360}{n}$
 = $\text{all interior angles} = (n - 2) \times 180$
@@ -522,6 +546,7 @@ check 15*12/2
 why It has $n$ corners. From each corner you can’t draw a diagonal to itself or to its 2 neighbors, so $n - 3$ are left.
 why That counts each diagonal from both of its ends, so take half.
 ## Clock hands
+find time, clock angle
 = $\text{angle} = 30 \times h - 5.5 \times m$
 @ $h$ = the hour, $m$ = the minutes
 ? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
@@ -549,6 +574,7 @@ tip At 12, use $h = 0$, because the hour hand starts there. To multiply by 5.5, 
 why In a minute, the minute hand turns 6° and the hour hand turns {1/2}°. So the minute hand gains 5.5° every minute.
 why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minute hand has gained 110° of that.
 ## Radians
+find degrees, pi
 = $\pi \text{ radians} = 180^{\circ}$
 ? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
 check `${2*180/5}°`
@@ -568,6 +594,8 @@ table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\fr
 
 # solids
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
+inside Faces, edges, vertices
+find polyhedron, 3D shapes, faces, edges, vertices
 ## The idea
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
 learn A prism has the same top and bottom
@@ -582,6 +610,7 @@ learn One rule for all of them
 say Add the faces and the vertices of any solid with flat faces and no holes. The sum is always 2 more than the number of edges. This is Euler’s formula.
 show 6 + 8 = 12 + 2
 ## Prisms & pyramids
+find prism, pyramid
 | prism : $n + 2$ faces, $3n$ edges, $2n$ vertices
 | pyramid : $n + 1$ faces, $2n$ edges, $n + 1$ vertices
 @ $n$ = how many sides the base has

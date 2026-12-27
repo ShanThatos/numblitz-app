@@ -100,9 +100,9 @@ export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
   if (match) {
     const isListed = !match[2] && trick !== null;
     if (!trick) return { ...HOME, path, isListed };
-    const { title, lesson } = trick;
+    const { title, lesson, inside } = trick;
     return {
-      title: `${title}: Mental Math Trick | NumBlitz`,
+      title: `${title}: ${inside ? "Explained Step by Step" : "Mental Math Trick"} | NumBlitz`,
       description: `${toPlainText(lesson.idea)} Learn it step by step with worked examples, then practice with unlimited problems.`,
       path: trickPath(trick),
       isListed,
