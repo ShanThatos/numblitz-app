@@ -231,7 +231,7 @@ test("is an empty but whole file without pages' contents", () => {
 
 test.each([
   ["elementary", elementary, 80, 68],
-  ["middle school", middle, 80, 70],
+  ["middle school", middle, 80, 71],
   ["elementary general math", elementaryMath, 50, 37],
   ["middle school general math", math, 50, 41],
 ])("the %s sample is whole and can be drawn", (_, sample, size, solved) => {
