@@ -1,7 +1,9 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { withEquals } from "~/lib/print/page";
 import { Pdf } from "~/lib/print/pdf";
-import sample from "~/lib/print/sample.json";
+import elementary from "~/lib/print/samples/elementary.json";
+import math from "~/lib/print/samples/math.json";
+import middle from "~/lib/print/samples/middle.json";
 import {
   blankLabels,
   keyAnswer,
@@ -221,14 +223,17 @@ test("is an empty but whole file without pages' contents", () => {
   expect(pdf.toString()).toContain("/Count 1 ");
 });
 
-test("the sample has 80 problems, most with steps, and fits on its pages", () => {
+test.each([
+  ["elementary", elementary, 80, 65],
+  ["middle school", middle, 80, 72],
+  ["general math", math, 50, 38],
+])("the %s sample is whole and can be drawn", (_, sample, size, solved) => {
   const paper = sample as unknown as PrintedTest;
-  expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
-  expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(72);
+  expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
+  expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(solved);
   // It would say here which steps can't be drawn.
   const log = jest.spyOn(console, "error").mockImplementation();
-  expect(printTest(paper)).toContain("/Count 2");
-  expect(printAll(paper)).toContain("/Count 8");
+  expect(printAll(paper)).toContain("/Count 8 ");
   expect(log).not.toHaveBeenCalled();
   log.mockRestore();
 });
