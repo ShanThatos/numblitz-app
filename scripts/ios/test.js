@@ -8,7 +8,7 @@
 // --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
 // --only=<words> runs the checks whose names match, such as --only="search|dark".
 // Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a parent signs up" to "practice tests", and the last three about updates.
+// "a parent signs up" to "practice tests", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -919,55 +919,96 @@ const main = async () => {
     await phone.waitGone("See more");
   });
 
-  // Expo sends new code to installed apps. An app fetches it while it runs, and
-  // uses it at the next start.
-  const started = async (update) => {
+  // Expo sends new code to installed apps. An app fetches it when it is opened
+  // or comes back, and starts again with it unless someone is busy. On coming
+  // back it also says which code it runs.
+  const runs = async (update) => {
     state.runningUpdate = null;
-    await phone.launch();
-    await phone.find(FIRST_DRAWER);
+    await phone.leaveAndReturn();
     await until("the app to ask for updates", () => state.runningUpdate);
     expect(
       state.runningUpdate === update,
       `the app runs ${state.runningUpdate}, not ${update}`,
     );
   };
-  const fetched = async (update) => {
-    state.updateFiles.clear();
+  const send = (update) => {
+    state.runningUpdate = null;
     state.update = update;
-    await phone.launch();
-    await until("the app to fetch the update", () =>
-      state.updateFiles.has(update.manifest.launchAsset.key),
-    );
-    await sleep(5000);
+    return update;
   };
-  const newCode = backend.makeUpdate();
+  // Asking gives it the update. It doesn't fetch files again that it has from
+  // an earlier update, so waiting for those would never end.
+  const fetched = async () => {
+    await until("the app to ask for updates", () => state.runningUpdate);
+    await sleep(8000);
+  };
+  let newest;
 
-  await check("new code arrives and is used at the next start", async () => {
-    await fetched(newCode);
-    await started(newCode.id);
+  await check("new code is used right after opening the app", async () => {
+    newest = send(backend.makeUpdate());
+    await phone.launch();
+    await fetched();
+    await phone.find(FIRST_DRAWER);
+    await runs(newest.id);
     phone.shot("home from an update");
     await openEleven();
     await sleep(1000);
     phone.shot("trick page from an update");
+  });
+
+  await check("new code is used on coming back, on the same page", async () => {
+    await phone.tap("Progress");
+    await phone.waitGone(FIRST_DRAWER);
+    newest = send(backend.makeUpdate());
+    await phone.leaveAndReturn();
+    await fetched();
+    await phone.waitGone(FIRST_DRAWER);
+    phone.shot("progress after an update");
+    await runs(newest.id);
+  });
+
+  await check("new code waits for the end of a quiz", async () => {
+    await openEleven();
     const problems = await startQuiz();
+    const before = newest.id;
+    newest = send(backend.makeUpdate());
+    await phone.leaveAndReturn();
+    await fetched();
+    await runs(before);
+    await phone.find(`1 of ${TOTAL}`);
     await pressKeys(keysFor(problems[0].answer));
-    phone.shot("quiz from an update");
+    phone.shot("quiz while an update waits");
+    expect(
+      state.quizzes.at(-1).problems === problems,
+      "the quiz started again",
+    );
+    await phone.launch();
+    await phone.find(FIRST_DRAWER);
+    await runs(newest.id);
   });
 
   await check("code that can't start is thrown away", async () => {
-    await fetched(backend.makeUpdate('throw new Error("broken on purpose");'));
-    // The first start fails and goes back by itself.
+    send(backend.makeUpdate('throw new Error("broken on purpose");'));
+    // It restarts with the broken code, which closes the app. The next start
+    // goes back by itself.
     await phone.launch();
+    await fetched();
+    if (!phone.isRunning()) await phone.launch();
     await phone.find(FIRST_DRAWER);
-    await started(newCode.id);
+    await runs(newest.id);
+    await sleep(8000);
+    await phone.find(FIRST_DRAWER);
+    await runs(newest.id);
   });
 
   await check("an update can be undone", async () => {
     state.update = backend.BACK_TO_BUILT_IN;
     await phone.launch();
     await phone.find(FIRST_DRAWER);
-    await sleep(5000);
-    await started(state.builtInUpdate);
+    await phone.leaveAndReturn();
+    await sleep(8000);
+    await phone.find(FIRST_DRAWER);
+    await runs(state.builtInUpdate);
     phone.shot("home after undoing an update");
   });
 

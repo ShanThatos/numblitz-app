@@ -6,6 +6,7 @@ import "~/lib/quiz/keptResults";
 
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
+import { AppUpdates } from "~/components/AppUpdates";
 import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import { PageFade } from "~/components/ui/motion";
@@ -46,7 +47,7 @@ function Screens() {
 
   if (!isReady) return null;
   return (
-    <>
+    <AppUpdates>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -62,7 +63,7 @@ function Screens() {
         <Stack.Screen name="search" options={{ animation: "fade" }} />
       </Stack>
       <AskForStudent />
-    </>
+    </AppUpdates>
   );
 }
 

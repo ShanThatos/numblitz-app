@@ -89,7 +89,7 @@ const undo = () => {
     ...["--message", "Back to the App Store version"],
   );
   console.log(
-    "Apps go back to their App Store code after their next 2 starts.",
+    "Apps go back to their App Store code when they are next opened, or one time later.",
   );
 };
 
