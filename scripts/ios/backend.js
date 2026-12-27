@@ -62,6 +62,9 @@ const state = {
   // The versions of the code that the app says it runs and was built with.
   runningUpdate: null,
   builtInUpdate: null,
+  // Whether the app may sell the membership, and Apple's number of what it sold.
+  sells: false,
+  purchase: null,
   // Requests the app made that this file does not know.
   unknown: [],
 };
@@ -318,24 +321,46 @@ const handle = async (request, body) => {
     return { status: 204 };
   }
 
-  // Paying is off, as in the real one for nearly everyone.
-  if (pathname === "/functions/v1/membership" && method === "GET") {
+  if (pathname === "/test/forget-purchase") {
+    state.purchase = null;
+    return { json: {} };
+  }
+
+  // The real one asks Apple. Buying is only tried in `scripts/ios/store`.
+  if (pathname === "/functions/v1/membership/apple" && signedIn && state.sells)
+    state.purchase = JSON.parse(body).transaction;
+  if (
+    pathname === "/functions/v1/membership" ||
+    (pathname === "/functions/v1/membership/apple" && state.purchase)
+  ) {
+    const renews = new Date(Date.now() + 30 * 24 * 3600_000).toISOString();
     return {
       json: {
-        is_on: false,
+        // Off, as in the real one for nearly everyone.
+        is_on: state.sells,
         is_owner: false,
-        prints_locked: false,
+        prints_locked: true,
         can_pay: false,
+        can_buy: state.sells,
         is_test: false,
         free_until: contest.state.member ? contest.freeUntil() : null,
-        payment: null,
+        payment:
+          signedIn && state.purchase
+            ? {
+                by: "apple",
+                failed: false,
+                paid_until: renews,
+                renews_at: renews,
+                ends_at: null,
+              }
+            : null,
       },
     };
   }
 
   if (pathname.startsWith(CONTEST)) {
-    // Without it, a membership that was paid on the website would count here.
-    if (request.headers["x-numblitz-app"] !== "ios")
+    // Without it, our server can't tell this app from those that sell nothing.
+    if (request.headers["x-numblitz-app"] !== "ios-store")
       return { status: 400, json: { detail: "the app didn't say what it is" } };
     const path = pathname.slice(CONTEST.length);
     const sent = body ? JSON.parse(body) : undefined;

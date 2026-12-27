@@ -4,6 +4,11 @@ import { Membership, openStripe, useMembership } from "~/api/membership";
 import { messageFor, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
+import {
+  AppPrice,
+  BuyInApp,
+  ManageInApp,
+} from "~/components/screens/membership/BuyInApp";
 import { SignUpStudent } from "~/components/screens/membership/SignUpStudent";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { Problem } from "~/components/screens/tournament/Problem";
@@ -15,6 +20,7 @@ import { Text } from "~/components/ui/Text";
 import { membershipDay, TERMS_VERSION } from "~/lib/membership";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
+import { store } from "~/modules/store";
 import { Link, useLocalSearchParams } from "expo-router";
 import { Check } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
@@ -130,11 +136,68 @@ const Join = () => {
   );
 };
 
+type Paid = NonNullable<Membership["payment"]>;
+
+const PaymentCard = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: string;
+}) => (
+  <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
+    <Text className="text-[19px] leading-7 font-semibold">{title}</Text>
+    <Paragraph>{children}</Paragraph>
+  </View>
+);
+
+/** A payment is changed and canceled only where it was made. */
+const PaidElsewhere = ({ payment }: { payment: Paid }) => {
+  const { by, failed, ends_at: endsAt, renews_at: renewsAt } = payment;
+  const isApple = by === "apple";
+  const canManage = isApple && !!store;
+  return (
+    <View className="gap-5">
+      <PaymentCard
+        title={
+          failed
+            ? "Your last payment didn’t go through"
+            : endsAt
+              ? `Your membership ends ${membershipDay(endsAt)}`
+              : "You’re a member"
+        }
+      >
+        {failed
+          ? isApple
+            ? "Please check how you pay Apple. Apple will also try again."
+            : "Please check your card on our website."
+          : endsAt
+            ? "It’s canceled, and you won’t be charged again. Everything works until then."
+            : `The next payment is on ${membershipDay(renewsAt)}.`}
+      </PaymentCard>
+      {canManage ? (
+        <ManageInApp />
+      ) : (
+        <Paragraph>
+          {isApple
+            ? "You pay through Apple. To cancel, open Settings on your iPhone, tap your name, then Subscriptions."
+            : "You joined on our website, so change or cancel it there, under Account."}
+        </Paragraph>
+      )}
+      {isApple && (
+        <Text className="text-[15px] leading-[21px] text-soft">
+          Want a refund? Apple decides about it, at reportaproblem.apple.com.
+        </Text>
+      )}
+    </View>
+  );
+};
+
 const Payment = ({
   payment,
   freeUntil,
 }: {
-  payment: NonNullable<Membership["payment"]>;
+  payment: Paid;
   freeUntil: string | null;
 }) => {
   const open = useMutation({
@@ -159,22 +222,21 @@ const Payment = ({
   );
   return (
     <View className="gap-5">
-      <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-        <Text className="text-[19px] leading-7 font-semibold">
-          {failed
+      <PaymentCard
+        title={
+          failed
             ? "Your last payment didn’t go through"
             : endsAt
               ? `Your membership ends ${membershipDay(endsAt)}`
-              : "You’re a member"}
-        </Text>
-        <Paragraph>
-          {failed
-            ? "Please check your card. We’ll also try again in the next few days."
-            : endsAt
-              ? "It’s canceled, and we won’t charge you again. Everything works until then."
-              : `We’ll charge your card $10 on ${membershipDay(renewsAt)}.`}
-        </Paragraph>
-      </View>
+              : "You’re a member"
+        }
+      >
+        {failed
+          ? "Please check your card. We’ll also try again in the next few days."
+          : endsAt
+            ? "It’s canceled, and we won’t charge you again. Everything works until then."
+            : `We’ll charge your card $10 on ${membershipDay(renewsAt)}.`}
+      </PaymentCard>
       {freeUntil && !endsAt && (
         <Paragraph>
           You also have the membership for free until {membershipDay(freeUntil)}
@@ -206,12 +268,9 @@ const Payment = ({
 };
 
 const Free = ({ until }: { until: string }) => (
-  <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <Text className="text-[19px] leading-7 font-semibold">
-      Free membership until {membershipDay(until)}
-    </Text>
-    <Paragraph>It ends on its own, and you won’t be charged.</Paragraph>
-  </View>
+  <PaymentCard title={`Free membership until ${membershipDay(until)}`}>
+    It ends on its own, and you won’t be charged.
+  </PaymentCard>
 );
 
 /** While nobody can pay, a code from the owner is the only way in. It names no price. */
@@ -254,11 +313,16 @@ const Content = ({
     free_until: freeUntil,
     prints_locked: hasPrints,
   } = membership;
-  if (payment && Platform.OS === "web")
+  // An app that doesn't sell it can't open what was paid for elsewhere.
+  if (payment && (Platform.OS === "web" || store))
     return (
       <>
         <SignUpStudent />
-        <Payment payment={payment} freeUntil={freeUntil} />
+        {payment.by === "stripe" && Platform.OS === "web" ? (
+          <Payment payment={payment} freeUntil={freeUntil} />
+        ) : (
+          <PaidElsewhere payment={payment} />
+        )}
       </>
     );
   if (freeUntil) {
@@ -270,9 +334,24 @@ const Content = ({
       </>
     );
   }
-  // The iPhone app can't say how to pay, or take a code.
+  // The iPhone app can't take a code, and sells through Apple only.
   if (Platform.OS !== "web")
-    return <Paragraph>This account doesn’t have a membership.</Paragraph>;
+    return membership.can_buy && store ? (
+      <>
+        <AppPrice />
+        <Included hasPrints={false} />
+        {session ? (
+          <BuyInApp />
+        ) : (
+          <>
+            <Paragraph>To join, sign in to the student’s account.</Paragraph>
+            <SignInChoices to="/membership" />
+          </>
+        )}
+      </>
+    ) : (
+      <Paragraph>This account doesn’t have a membership.</Paragraph>
+    );
   if (!membership.is_on)
     return <WithCode hasPrints={hasPrints} onChange={onChange} />;
   return (
@@ -293,8 +372,7 @@ const Content = ({
       )}
       {session && <AccessCode onRedeemed={onChange} />}
       <Text className="text-[15px] leading-[21px] text-soft">
-        What you buy here works on this website, on any device, but not in the
-        iPhone app.
+        What you buy here also works in the newest version of the iPhone app.
       </Text>
     </>
   );

@@ -6,6 +6,7 @@ import "~/lib/quiz/keptResults";
 
 import { useEffect } from "react";
 import { focusManager, QueryClientProvider } from "@tanstack/react-query";
+import { useLatePurchases } from "~/api/store";
 import { AppUpdates } from "~/components/AppUpdates";
 import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
@@ -27,6 +28,7 @@ void SplashScreen.preventAutoHideAsync();
 
 function Screens() {
   usePageHead();
+  useLatePurchases();
   const colors = useColors();
   const hasColorMode = useSavedColorMode();
   const [hasFonts, fontError] = useFonts({

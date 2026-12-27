@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useMaySell } from "~/api/membership";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
@@ -95,31 +96,34 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** The iPhone app sells nothing, so it can't name a price or lead to one. */
-const Membership = () => (
-  <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <View className="flex-row items-center gap-3">
-      <View className="flex-1">
-        <Text className="text-[17px] font-semibold">
-          {Platform.OS === "web" ? "Membership" : "This one is for members"}
-        </Text>
-        <Text className="text-[15px] leading-[21px] text-soft">
-          Practice on what they miss, timed tests and every competition
-        </Text>
+/** The price in the iPhone app is Apple's. An app without the store can't name one or lead to it. */
+const Membership = () => {
+  const maySell = useMaySell();
+  return (
+    <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
+      <View className="flex-row items-center gap-3">
+        <View className="flex-1">
+          <Text className="text-[17px] font-semibold">
+            {maySell ? "Membership" : "This one is for members"}
+          </Text>
+          <Text className="text-[15px] leading-[21px] text-soft">
+            Practice on what they miss, timed tests and every competition
+          </Text>
+        </View>
+        {Platform.OS === "web" && (
+          <Text className="text-2xl font-bold">
+            $10 <Text className="text-[15px] font-medium">a month</Text>
+          </Text>
+        )}
       </View>
-      {Platform.OS === "web" && (
-        <Text className="text-2xl font-bold">
-          $10 <Text className="text-[15px] font-medium">a month</Text>
-        </Text>
+      {maySell && (
+        <Link href="/membership" className="self-start py-1">
+          <Text className="underline font-semibold">About the membership</Text>
+        </Link>
       )}
     </View>
-    {Platform.OS === "web" && (
-      <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">About the membership</Text>
-      </Link>
-    )}
-  </View>
-);
+  );
+};
 
 /** Apple wants the rules in the app, and that they say it has no part in this (rule 5.3.2). */
 const Rules = ({ grades }: { grades: string }) => (
