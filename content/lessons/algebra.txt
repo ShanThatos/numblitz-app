@@ -1,5 +1,6 @@
 # order_of_operations
 > Not always left to right. Some operations go first.
+find PEMDAS, GEMDAS, parentheses
 ## The idea
 = 2 + 3 × 4 = 14
 learn One answer for everyone
@@ -36,6 +37,7 @@ show 10 − 4 + 3 = 6 + 3 = 9
 - 8 + 36 = 44
 tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
 ## Parentheses & powers
+find brackets, exponents first
 ? 5 + (12 − 9)^2 × 4 ==> 41
 1. Do the parentheses first, then the powers.
 - 12 − 9 = 3 ; 3^2 = 9
@@ -52,6 +54,7 @@ tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is o
 - 3 × 25 = 75
 - 75 − 8 = 67
 ## Negative numbers
+find negatives, integers, subtracting a negative, signed numbers
 = a − (−b) = a + b
 | same signs : (−) × (−) = +
 | different signs : (−) × (+) = −
@@ -72,6 +75,7 @@ tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is o
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
+find algebra, equations, solve for x, unknown, variables
 ## The idea
 = $3x + 7 = 31$
 picture equation : Both bars are the same length
@@ -111,6 +115,7 @@ check 42/6+4
 - 7 + 4 = 11
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
 ## Proportions
+find cross multiply
 = $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
 ? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
 check 12*35/20
@@ -136,6 +141,7 @@ check 8/2*15
 - $x \times 2 = 8 \times 15$
 - 8 ÷ 2 = 4 ; 4 × 15 = 60
 ## Inequalities
+find inequality, greater than, less than
 = < less than, > greater than
 = $\le$ and $\ge$ allow equal too
 ? The largest whole number $x$ with $3x + 5 < 26$ ==> 6
@@ -153,6 +159,7 @@ check range(0,99).find(x=>5*x+2>49)
 - 49 − 2 = 47 ; 47 ÷ 5 = 9{2/5}
 - $x > 9\frac{2}{5}$, so the smallest is 10
 ## Between two numbers
+find compound inequality, how many integers
 when $x$ is in the middle, with a sign on each side
 ? How many integers $x$ make $-3 < 2x + 1 \le 9$ true? ==> 6
 check range(-50,50).filter(x=>-3<2*x+1&&2*x+1<=9).length
@@ -178,6 +185,7 @@ check range(-50,50).filter(x=>5<4*x-3&&4*x-3<29).length
 - 7 − 3 + 1 = 5
 tip Integers are 0, 1, 2, 3 and so on, and −1, −2, −3 and so on.
 ## Functions
+find f(x), function notation
 = $f(3)$ means: put 3 in place of $x$
 = $f^{-1}(10)$ means: which $x$ gives 10?
 ? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
@@ -202,6 +210,7 @@ tip To spot a perfect square, take half of the middle number and square it. In $
 
 # two_equations
 > Two equations and two letters. Put the equations together so that one letter goes away.
+find systems of equations, simultaneous equations
 ## The idea
 = $x + y = 10$
 = $x - y = 4$
@@ -250,6 +259,7 @@ check 55/5
 - 32 + 23 = 55, for 5 pens and 5 books
 - 55 ÷ 5 = 11
 ## Coins & tickets
+find word problems, money
 when You know how many there are in all, and what they are worth
 ? A jar has 20 coins, all quarters and dimes. They are worth 320 cents. How many quarters are there? ==> 8
 check (320-200)/15
@@ -270,6 +280,7 @@ check (250-90)/20
 - 250 − 90 = 160
 - 25 − 5 = 20 ; 160 ÷ 20 = 8
 ## Sum & difference
+find word problems
 = $\text{larger} = \frac{\text{sum} + \text{difference}}{2}$
 = $\text{smaller} = \frac{\text{sum} - \text{difference}}{2}$
 ? Two numbers add up to 46. One is 12 more than the other. What is the larger number? ==> 29
@@ -287,6 +298,7 @@ check (51+17)/2
 - 51 + 17 = 68
 - 68 ÷ 2 = 34
 ## Squares
+find a squared plus b squared
 = $a^2 + b^2 = (a + b)^2 - 2ab$
 = $a^2 + b^2 = (a - b)^2 + 2ab$
 = $a^2 - b^2 = (a + b)(a - b)$
@@ -307,6 +319,7 @@ check 48/12
 
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
+find coordinate plane, coordinates, graphs, points on a graph
 ## The idea
 = $\text{slope} = \frac{\text{up}}{\text{across}}$
 picture slope : Up 4 and across 2, so the slope is 2
@@ -323,6 +336,7 @@ learn The midpoint is an average
 say Halfway between 2 and 8 is their average. Do that for the $x$ numbers, and again for the $y$ numbers.
 show {2 + 8/2} = 5
 ## Slope
+find rise over run, steepness
 = $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
 ? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
 check (11-2)/(4-1)
@@ -343,6 +357,7 @@ check (-8-7)/(2+3)
 - 2 − (−3) = 5
 - −15 ÷ 5 = −3
 ## Lines
+find y = mx + b, slope intercept form, y-intercept, x-intercept, linear equations, parallel, perpendicular
 = $ax + by = c$
 | slope : $-\frac{a}{b}$
 | $x$-intercept : $\frac{c}{a}$
@@ -384,6 +399,7 @@ check 6+(6-2)
 - From 2 to 6 is 4 steps
 - 6 + 4 = 10
 ## Distance
+find distance formula, distance between points
 = $\text{distance} = \sqrt{\text{across}^2 + \text{up}^2}$
 ? What is the distance between $(1, 2)$ and $(7, 10)$? ==> 10
 check Math.hypot(6,8)
@@ -404,6 +420,7 @@ table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64
 
 # quadratic_roots
 > The roots are the values of $x$ that make the equation true. You can often answer without finding them.
+find quadratic equations, parabola
 ## The idea
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
@@ -420,6 +437,7 @@ learn The middle of the graph
 say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
 show {2 + 4/2} = 3
 ## Sum & product
+find sum of the roots, product of the roots, Vieta
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$
 | product : $\frac{c}{a}$
@@ -459,6 +477,7 @@ check -11+3
 - −11 − (−3) = −8
 - −3 × (−8) = 24
 ## Discriminant
+find quadratic formula, number of solutions
 = $b^2 - 4ac$
 | more than 0 : 2 roots
 | 0 : only 1 root
@@ -482,6 +501,7 @@ check 100/4
 - 10^2 = 100
 - $4 \times k = 100$, so $k = 25$
 ## Vertex
+find axis of symmetry, minimum, maximum
 = $y = ax^2 + bx + c$
 | vertex : $(h, k)$
 | h : $-\frac{b}{2a}$
@@ -503,6 +523,7 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
+find polynomials, binomials, FOIL with letters
 ## The idea
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
@@ -527,6 +548,7 @@ say Two numbers can only multiply to 0 if one of them is 0. So the factors show 
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
 say Those are its **roots**. The trick Roots of a Quadratic is about them.
 ## Expand
+find multiplying binomials, FOIL
 = $(a + b)(c + d) = ac + ad + bc + bd$
 ? Expand $(2x + 3)(x - 5)$ ==> $2x^2 - 7x - 15$
 check expand(2,3,1,-5)
@@ -548,6 +570,7 @@ check expand(1,7,1,-4)==='x^2 + 3x - 28'?3:0
 - −28 is there already
 tip The sign belongs to the number after it. In $x - 5$, the second term is −5.
 ## Factor
+find factoring trinomials
 = $x^2 + (m + n)x + mn = (x + m)(x + n)$
 ? Factor $x^2 - 5x - 14$ ==> $(x + 2)(x - 7)$
 check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
@@ -575,6 +598,7 @@ check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 - Split the middle: $2x^2 + 10x - 3x - 15$ ; Take out what each half shares: $2x(x + 5) - 3(x + 5)$ ; $x + 5$ is in both: $(x + 5)(2x - 3)$
 tip Expand your answer to check it. You should get back what you started with.
 ## Perfect squares
+find completing the square
 = $(x + n)^2 = x^2 + 2nx + n^2$
 learn Both factors are the same
 say Then the box is a square, and two of its pieces are equal.
@@ -596,6 +620,7 @@ check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 - 3 × (−4) = −12
 - 2 × (−12) = −24
 ## Remainder
+find remainder theorem, polynomial division
 = $\text{divide by } x - r \text{: put in } r$
 learn It works like whole numbers
 say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
@@ -623,6 +648,7 @@ tip Remainder 0 means that it is a factor. So when a test gives you choices for 
 
 # absolute_value
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
+find absolute value bars
 ## The idea
 = $|x|$ is the distance from $x$ to 0
 = $|x - 3|$ is the distance from $x$ to 3

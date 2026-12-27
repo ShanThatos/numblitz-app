@@ -5,6 +5,12 @@ import { parseTex } from "./latex/parse";
 export const trickPath = (trick: { category_name: string; name: string }) =>
   `/practice/${trick.category_name}/${trick.name}` as const;
 
+/** The same, opened at one of its tabs, counted from 1. */
+export const trickPartPath = (
+  trick: { category_name: string; name: string },
+  part: number,
+) => `${trickPath(trick)}?part=${part.toString()}` as const;
+
 /**
  * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
  * trick made of these blocks needs no release. All text can hold LaTeX between
@@ -16,11 +22,15 @@ export interface Lesson {
   idea: string;
   /** More than one when the trick has kinds that work differently. */
   sections: LessonSection[];
+  /** Other words that the search finds it by. */
+  find?: string[];
 }
 
 export interface LessonSection extends WorkedProblem {
   /** The name on the tab, when there are more sections. */
   label?: string;
+  /** Other words that the search finds this tab by. */
+  find?: string[];
 
   // The trick at a glance.
   /** Each on a line of its own. */

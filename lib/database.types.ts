@@ -367,6 +367,7 @@ export type Database = {
           lesson: Json | null;
           page: Json;
           title: string;
+          topics: Json;
           typing: Json;
         };
         Relationships: [];

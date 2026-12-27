@@ -21,9 +21,11 @@ export const generateMetadata: GenerateMetadataFunction = async (
 
 export default function TrickRoute() {
   const router = useRouter();
-  const { category, model } = useLocalSearchParams<{
+  const { category, model, part } = useLocalSearchParams<{
     category: string;
     model: string;
+    /** The tab to open, counted from 1. The search links to it. */
+    part?: string;
   }>();
   const { data: trick, isError, refetch } = useTrick(model);
   const { data: best, refetch: refetchBest } = useBestScores();
@@ -50,6 +52,7 @@ export default function TrickRoute() {
     <TrickScreen
       key={trick.name}
       trick={trick}
+      firstTab={Number(part ?? 1) - 1}
       bestScore={best?.[trick.id]}
       onPractice={() => {
         startQuiz("off");

@@ -1,5 +1,6 @@
 # factorials
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
+find exclamation mark
 ## Dividing
 = $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
 ? 7! ÷ 5! ==> 42
@@ -51,6 +52,7 @@ tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 12
 - 8! ÷ 8! = 1
 - 9 + 1 = 10
 ## Small factorials
+find 5!
 table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
 ? 5! × 3! ==> 720
 1. Remember the factorials, or build each from the one before.
@@ -67,6 +69,7 @@ check 6
 
 # counting_probability
 > Count without making a list. Probability puts one count over another.
+find combinatorics
 ## The idea
 = 2 × 3 = 6
 learn Multiply the choices
@@ -83,6 +86,7 @@ say Put the ways that you want over all the ways. Each way must be just as likel
 show {1/6}
 say 0 means that it never happens, and 1 means that it always does.
 ## Subsets
+find sets, power set
 = $\text{subsets} = 2^n$
 = $\text{proper subsets} = 2^n - 1$
 @ $n$ = how many elements the set has
@@ -102,6 +106,7 @@ check Math.log2(128)
 - 7
 why Each element is either in or out. That is 2 choices for each one. The empty set counts too.
 ## Choosing
+find combinations, n choose k
 = ${}_nC_k = \frac{n!}{k! \times (n - k)!}$
 @ ${}_nC_k$ is read **n choose k**: how many ways you can choose $k$ of $n$ things
 @ $5!$ means $5 \times 4 \times 3 \times 2 \times 1$
@@ -129,6 +134,7 @@ tip Choosing 7 of 10 is the same as leaving out 3 of 10, so ${}_{10}C_7 = {}_{10
 why There are 8 choices for the first player, 7 for the second and 6 for the third. That is the top.
 why The same 3 players can be picked in 3 × 2 × 1 = 6 orders, and they are still one team. So divide by 6.
 ## In order
+find permutations, arrangements
 when The order matters, as in a race or a line
 ? 9 runners race. How many ways can first, second and third place turn out? ==> 504
 check 9*8*7
@@ -145,6 +151,7 @@ check 60
 - 4, 3 and 5
 - 4 × 5 = 20 ; 20 × 3 = 60
 ## Probability
+find chance, dice, coins, odds, likely
 = $\text{probability} = \frac{\text{ways you want}}{\text{all ways}}$
 ? You roll two dice. What is the probability that they add to 9? ==> {1/9}
 check total(range(1,6).map(a=>range(1,6).filter(b=>a+b===9).length))/36
@@ -178,6 +185,7 @@ check 3/8
 
 # averages
 > The mean, or average, is what everyone gets when you share evenly.
+find average
 ## The idea
 = {3 + 4 + 8/3} = 5
 picture level : 3, 4 and 8 shared evenly
@@ -193,6 +201,7 @@ say The mean keeps the **sum** the same. The geometric mean keeps the **product*
 show 4 × 25 = 10 × 10
 say The harmonic mean is for speeds. It is your average speed when you go somewhere at one speed and come back at another.
 ## Mean
+find average, arithmetic mean
 = $\text{mean} = \text{guess} + \text{average of the differences}$
 ? What is the mean of 86, 91, 88 and 99? ==> 91
 check total([86,91,88,99])/4
@@ -218,6 +227,7 @@ check total([68,71,62,73,66])/5
 - 70 − 2 = 68
 why Any guess works. A close one keeps the numbers small.
 ## A missing number
+find missing score
 ? The mean of 84, 91, 88 and $x$ is 90. What is $x$? ==> 97
 check 4*90-84-91-88
 1. Write how far each number is from the mean.
@@ -284,6 +294,7 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
+find statistics, data
 ## The idea
 | middle : median
 | spread : range, quartiles
@@ -298,6 +309,7 @@ say The **mean absolute deviation** shows it in another way: how far the numbers
 learn Quartiles cut it in four
 say The median cuts the list in half. The quartiles cut each half in half again. The middle half of the numbers lies between them, so one very big or small number hardly matters.
 ## Median & range
+find middle number
 | median : the middle number
 | range : largest − smallest
 ? What is the median of 16, 7, 30, 12 and 21? ==> 16
@@ -316,6 +328,7 @@ check 31-9
 - 31 − 9 = 22
 tip Cross out the smallest and the largest again and again. What is left is the middle.
 ## Quartiles
+find IQR, interquartile range, box plot
 = $\text{quartile} = \text{middle of a half}$
 ? What is the interquartile range of 15, 4, 22, 9, 30, 11 and 26? ==> 17
 check 26-9
@@ -340,6 +353,7 @@ check 45-33
 - 33 and 45
 - 45 − 33 = 12
 ## Mean absolute deviation
+find MAD, spread
 = $\text{average distance from the mean}$
 ? What is the mean absolute deviation of 12, 20, 15 and 17? ==> 2.5
 check (4+4+1+1)/4

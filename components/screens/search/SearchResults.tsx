@@ -1,14 +1,15 @@
 import { useMemo } from "react";
 import { ProblemSearch } from "~/api/mathgen/search";
-import { prefetchTrick, TrickSummary } from "~/api/tricks";
+import { prefetchTrick, TrickSummary, useTopics } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
+import { MathText } from "~/components/math/MathText";
 import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
-import { trickPath } from "~/lib/trickPage";
+import { searchTopics, topicEntries } from "~/lib/topicSearch";
+import { trickPartPath, trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
-import Fuse from "fuse.js";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
@@ -17,25 +18,24 @@ export interface SearchResult {
   /** Why the trick fits, or nothing when only its name does. */
   why?: string;
   start?: string;
+  /** The tab that teaches it. */
+  tab?: { part: number; label: string | null; problem: string | null };
 }
 
-/** Tricks whose names look like the text, best first. */
-export const useNameSearch = (tricks: TrickSummary[] | undefined) => {
-  const fuse = useMemo(
-    () =>
-      new Fuse(tricks ?? [], {
-        keys: ["title", "name"],
-        threshold: 0.3,
-        ignoreLocation: true,
-        includeScore: true,
-      }),
-    [tricks],
+/** The pages that teach what was typed, best first. */
+export const useTopicSearch = (tricks: TrickSummary[] | undefined) => {
+  // Until they are here, titles are found without them.
+  const { data: topics } = useTopics();
+  const entries = useMemo(
+    () => topicEntries(tricks ?? [], topics ?? {}),
+    [tricks, topics],
   );
   return (text: string): SearchResult[] =>
-    fuse
-      .search(text)
-      .slice(0, 6)
-      .map(({ item }) => ({ trick: item }));
+    searchTopics(entries, text).flatMap(({ name, part }) => {
+      const trick = tricks?.find((trick) => trick.name === name);
+      const tab = part && topics?.[name]?.tabs[part - 1];
+      return trick ? [{ trick, ...(tab && { tab: { part, ...tab } }) }] : [];
+    });
 };
 
 export const problemResults = (
@@ -48,7 +48,7 @@ export const problemResults = (
   });
 
 const Result = ({
-  result: { trick, why, start },
+  result: { trick, why, start, tab },
   first,
 }: {
   result: SearchResult;
@@ -56,9 +56,12 @@ const Result = ({
 }) => {
   const colors = useColors();
   const color = first ? colors.ink : colors.fg;
-  const shown = why ? start : trick.example;
+  const shown = why ? start : tab?.problem ? undefined : trick.example;
   return (
-    <Link href={trickPath(trick)} asChild>
+    <Link
+      href={tab ? trickPartPath(trick, tab.part) : trickPath(trick)}
+      asChild
+    >
       <Pressable
         aria-label={trick.title}
         onPressIn={() => {
@@ -83,6 +86,16 @@ const Result = ({
             <Maths prose size={16} color={color}>
               {why}
             </Maths>
+          )}
+          {!!tab?.label && (
+            <MathText size={16} color={color}>
+              {tab.label}
+            </MathText>
+          )}
+          {!!tab?.problem && (
+            <MathText size={17} weight={600} color={color}>
+              {tab.problem}
+            </MathText>
           )}
           {!!shown && (
             <Maths size={18} weight={600} color={color}>

@@ -1,5 +1,6 @@
 # sum_1_to_n
 > Add all numbers from 1 up to any number.
+find consecutive numbers, adding consecutive numbers, triangular numbers, Gauss
 = 1 + 2 + 3 + … + n = {n × (n + 1)/2}
 picture stairs
 ? 1 + 2 + 3 + … + 50 ==> 1275
@@ -26,6 +27,7 @@ check total(range(1,22))
 
 # sum_odds_1_to_n
 > Add the odd numbers from 1 up to any odd number.
+find odd numbers, consecutive odd numbers
 = $1 + 3 + 5 + \dots + n = \left(\frac{n + 1}{2}\right)^2$
 picture odds
 ? 1 + 3 + 5 + … + 51 ==> 676
@@ -48,6 +50,7 @@ check total(range(1,89,2))
 
 # sum_evens_2_to_n
 > Add the even numbers from 2 up to any even number.
+find even numbers, consecutive even numbers
 = $2 + 4 + 6 + \dots + n = \frac{n}{2} \times \left(\frac{n}{2} + 1\right)$
 picture evens
 ? 2 + 4 + 6 + … + 44 ==> 506
@@ -72,6 +75,7 @@ why It is double the Sum of 1 to n: 2 + 4 + 6 = 2 × (1 + 2 + 3)
 
 # sum_arithmetic_sequence
 > Add numbers that go up by the same step each time.
+find arithmetic series, adding a sequence
 = $\text{sum} = \frac{(\text{first} + \text{last}) \times \text{terms}}{2}$
 = $\text{terms} = \frac{\text{last} - \text{first}}{\text{step}} + 1$
 picture pairs : Pairs from both ends have the same sum
@@ -97,6 +101,7 @@ check total(range(3,39,6))
 # sum_squares_cubes_1_to_n
 > Add the squares, or the cubes, of the numbers from 1 up.
 ## Squares
+find sum of squares
 = $1^2 + 2^2 + 3^2 + \dots + n^2$
 = $= \frac{n(n + 1)(2n + 1)}{6}$
 ? 1^2 + 2^2 + 3^2 + … + 9^2 ==> 285
@@ -121,6 +126,7 @@ check total(range(1,10).map(n=>n*n))
 - 10 ÷ 2 = 5 ; 21 ÷ 3 = 7
 - 5 × 11 × 7 = 385
 ## Cubes
+find sum of cubes
 = $1^3 + 2^3 + 3^3 + \dots + n^3$
 = $= \left(\frac{n(n + 1)}{2}\right)^2$
 picture cubes
@@ -145,6 +151,7 @@ tip It is the Sum of 1 to n trick, squared.
 
 # arithmetic_sequence_nth_term
 > Jump straight to any term of a sequence that goes up by the same step.
+find sequences, next term, number patterns
 = $\text{first} + \text{step} \times (n - 1)$
 @ $n$ = which term you want
 picture jumps : The 8th term is 7 steps after the first
@@ -172,6 +179,7 @@ check 50-4*8
 
 # polygonal_numbers
 > How many dots make a polygon pattern? The common shapes have short formulas, and one formula works for every shape.
+find triangular numbers, pentagonal numbers, hexagonal numbers, octagonal numbers
 ## Short formulas
 = $\text{pentagonal} = \frac{n(3n - 1)}{2}$
 = $\text{hexagonal} = n(2n - 1)$
@@ -239,6 +247,7 @@ check polygonal(5,6)
 
 # telescoping_infinite_sums
 > Some long sums fold up into almost nothing. Look for the pattern before you add.
+find series
 ## Telescoping
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
 when Every top is 1, and the bottoms link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
@@ -259,6 +268,7 @@ check total(range(1,9).map(n=>1/(n*(n+1))))
 - 9 fractions, so {9/1 × 10} = {9/10}
 why {1/2 × 3} = {1/2} − {1/3} and {1/3 × 4} = {1/3} − {1/4}. When you add them, the middle fractions cancel.
 ## Infinite
+find geometric series, infinite geometric series
 = $a + ar + ar^2 + \dots = \frac{a}{1 - r}$
 @ $a$ = the first number, $r$ = what you multiply by each time
 when It never ends, and $r$ is between −1 and 1
@@ -281,6 +291,7 @@ check 18/(1+1/3)
 - 1 + {1/3} = {4/3}
 - 18 ÷ {4/3} = 18 × {3/4} = {27/2}
 ## Plus & minus
+find alternating sum
 when The signs go +, −, +, − and the numbers go up evenly
 ? $1 - 2 + 3 - 4 + \dots + 25$ ==> 13
 check total(range(1,25).map(n=>n%2?n:-n))
@@ -304,6 +315,7 @@ tip To count the numbers, subtract the first from the last, divide by the step, 
 
 # fibonacci_sums
 > Add a long sequence in which each number is the sum of the two before it.
+find Fibonacci numbers, Lucas numbers
 = Sum = number two places later − second number
 ? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228
 1. Go two numbers further.

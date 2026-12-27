@@ -484,7 +484,7 @@ const main = async () => {
     await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
   });
   await checkPage(context, "search page", "/", async (page) => {
-    await page.getByText("Type a problem or a trick").click();
+    await page.getByText("Type a problem or a topic").click();
     const input = page.getByRole("textbox");
     await input.fill("32x25");
     await page.getByRole("img", { name: /tricks work on/ }).waitFor();

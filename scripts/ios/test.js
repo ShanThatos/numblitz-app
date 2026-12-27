@@ -22,7 +22,7 @@ const option = (name) =>
 const PART = Number(option("part") ?? 0);
 const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
-const HOME = "Type a problem or a trick";
+const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
 

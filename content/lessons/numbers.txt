@@ -1,5 +1,6 @@
 # roman_numerals
 > Seven letters make every number. Work from left to right.
+find XIV
 ## To Roman
 chart roman
 ? 2849 ==> MMDCCCXLIX
@@ -66,6 +67,7 @@ check 490+16
 
 # prime_numbers
 > A prime number is only divisible by 1 and itself. Learn these 25 by heart.
+find primes, composite numbers
 chart primes
 ? Is 91 prime? ==> No
 check [2,3,5,7].some(p=>91%p===0)?'No':'Yes'
@@ -89,6 +91,7 @@ tip 1 is not prime. 2 is the only even prime.
 
 # divisibility_rules
 > See if one number divides another, and often find the remainder, without dividing.
+find divisible by 3, divisible by 4, divisible by 6, divisible by 8, divisible by 9, divisible by 11, remainder
 chart div
 ? Remainder of 23897 ÷ 9 ==> 2
 check 23897%9
@@ -117,6 +120,7 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
+find factors, factors of a number
 ## The idea
 = 12 = 2^2 × 3
 learn What is a divisor?
@@ -130,6 +134,7 @@ box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
 show 2 × 3 = 6
 say Every divisor is in the box once. So you can count divisors without listing them: just multiply the choices.
 ## How many
+find number of divisors, number of factors
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
 ? How many divisors does 60 have? ==> 12
@@ -152,6 +157,7 @@ check divisors(72).length
 - 4 × 3 = 12
 tip 1 and the number itself count too.
 ## Sum of divisors
+find sum of factors
 = $n = p^a \times q^b$
 = $(1 + p + \dots + p^a) \times (1 + q + \dots + q^b)$
 ? Sum of the divisors of 28 ==> 56
@@ -175,6 +181,7 @@ check total(divisors(30))
 tip For powers of 2, the sum is 1 less than the next power: 1 + 2 + 4 + 8 = 15
 why Multiply out (1 + 2 + 4) × (1 + 7), and you get every divisor of 28 once.
 ## Relatively prime
+find coprime, totient, phi
 = $n \times \frac{p - 1}{p} \times \frac{q - 1}{q} \times \cdots$
 @ $p$, $q$ = the primes that divide $n$
 ? How many numbers less than 36 are relatively prime to 36? ==> 12
@@ -198,6 +205,7 @@ check range(1,26).filter(d=>gcd(d,27)===1).length
 - No other primes
 why Relatively prime numbers share no factor except 1. For 36, the even numbers are out, which leaves half. Then the multiples of 3 are out, which leaves {2/3} of those.
 ## Prime factors
+find prime factorization, factor tree
 ? $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
 check 3+2
 1. Divide by the smallest prime as long as you can.
@@ -217,6 +225,7 @@ check 2+3+5
 - 15 ÷ 3 ÷ 5 = 1
 - 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
 ## Zeros at the end
+find trailing zeros
 when They ask how many zeros are at the end of a factorial
 ? How many zeros are at the end of $60!$? ==> 14
 check 12+2
@@ -239,6 +248,7 @@ check 26+5+1
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
+find GCD, GCF, greatest common factor, highest common factor, HCF
 ## The idea
 = $\text{GCD}(45, 20) = 5$
 learn What does it ask?
@@ -251,6 +261,7 @@ learn What is it good for?
 say Divide the top and the bottom of a fraction by their GCD, and it is in lowest terms in one step.
 show {20/45} = {4/9}
 ## Quick way
+find Euclidean algorithm
 = $\text{GCD}(a, b) = \text{GCD}(a - b, b)$
 picture chop
 ? $\text{GCD}(45, 20)$ ==> 5
@@ -300,6 +311,7 @@ check gcd(gcd(18,30),42)
 
 # least_common_multiple
 > The smallest number that is a multiple of both numbers.
+find LCM, lowest common multiple, common multiples, LCD, least common denominator
 learn When do they meet?
 say One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
 show 4, 8, 12 ; 6, 12
@@ -335,6 +347,7 @@ tip For small numbers, count up by the bigger one until the smaller one divides 
 
 # remainders
 > Find what is left over after a division, without working out the large number.
+find mod, modulo, modular arithmetic
 ## Expressions
 = Use only the remainders, and divide again at the end.
 ? Remainder of (17 × 23 + 29 × 15) ÷ 7 ==> 0
@@ -360,6 +373,7 @@ why 17 is 14 + 3, and 7 divides the 14 evenly.
 why Whatever you multiply the 14 by, it leaves nothing.
 why So only the 3 counts.
 ## Powers
+find remainder of a power
 = The remainders of the powers repeat.
 ? Remainder of 7^11 ÷ 12 ==> 7
 check Number(7n**11n%12n)

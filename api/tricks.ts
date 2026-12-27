@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { queryClient, supabase } from "~/lib/clients";
+import { Topics } from "~/lib/topicSearch";
 import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -48,6 +49,22 @@ export const useTricks = () =>
           .retry(false)
           .throwOnError()
       ).data as TrickSummary[],
+  });
+
+/** What the pages can be found by, besides their titles. Only the search needs it. */
+export const useTopics = () =>
+  useQueryFocusRefetch({
+    queryKey: ["topics"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("tricks_view")
+        .select("name, topics")
+        .retry(false)
+        .throwOnError();
+      return Object.fromEntries(
+        data.map(({ name, topics }) => [name, topics as unknown as Topics]),
+      );
+    },
   });
 
 export const useTrickFamilies = () =>
