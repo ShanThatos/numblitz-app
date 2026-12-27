@@ -1,5 +1,6 @@
 import { memo, useState } from "react";
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
+import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { LETTERS } from "~/components/screens/quiz/Choices";
 import { MarkNumber, written } from "~/components/screens/results/Review";
@@ -133,6 +134,11 @@ const QuestionRow = memo(function QuestionRow({
               ? askedWithChoices(problem.question)
               : problem.question}
           </ProblemText>
+          {problem.figure && (
+            <View className="py-2">
+              <FigureView figure={problem.figure} />
+            </View>
+          )}
           {isBelow && (
             <View className="flex-row items-center gap-2">
               <Text className="text-[15px] text-soft">Answer</Text>

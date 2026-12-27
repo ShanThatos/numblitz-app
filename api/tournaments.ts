@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
+import { FIGURES } from "~/lib/figure";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Solution } from "~/lib/trickPage";
 import { Platform } from "react-native";
@@ -216,14 +217,15 @@ export const useMail = (token: string) => {
 };
 
 export const startTest = (contest: string) =>
-  ask<RunningTest>("/start", { contest });
+  ask<RunningTest>("/start", { contest, figures: FIGURES });
 
 /** For members. Goes on with the one that is running, if there is one. */
-export const startPracticeTest = () => ask<RunningTest>("/practice", {});
+export const startPracticeTest = () =>
+  ask<RunningTest>("/practice", { figures: FIGURES });
 
 /** The same in general math. */
 export const startMathPracticeTest = () =>
-  ask<RunningTest>("/practice", { subject: "math" });
+  ask<RunningTest>("/practice", { subject: "math", figures: FIGURES });
 
 /** Only new and changed answers are sent, so that a second device can't wipe any. */
 export const saveTest = (

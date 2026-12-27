@@ -101,6 +101,29 @@ test("leads to the results when the test ended on another device", async () => {
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });
 
+test("shows the drawing of a question, with words for who can't see it", async () => {
+  await open({
+    format: "multiplechoice",
+    choices: ["12", "24"],
+    figure: {
+      about: "A right triangle with legs of $6$ in and $8$ in.",
+      items: [
+        {
+          type: "outline",
+          points: [
+            [0, 0],
+            [8, 0],
+            [0, 6],
+          ],
+        },
+      ],
+    },
+  });
+  expect(
+    screen.getAllByLabelText("A right triangle with legs of 6 in and 8 in."),
+  ).toHaveLength(3);
+});
+
 test("sends each answer once, and again only when it wasn't saved", async () => {
   await open();
   await answer("5");

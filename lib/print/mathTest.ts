@@ -1,4 +1,5 @@
 import { PrintedTest } from "~/api/prints";
+import { Drawing, layoutFigure } from "~/lib/figure/layout";
 import { LEVELS } from "~/lib/tournament";
 import {
   BOTTOM,
@@ -12,7 +13,7 @@ import {
   withEquals,
 } from "./page";
 import { Pdf } from "./pdf";
-import { Block, draw, typeset } from "./typeset";
+import { Block, draw, SERIF, typeset } from "./typeset";
 
 // A general math test, laid out like real ones: the questions go across the page, each with its
 // five choices below it.
@@ -24,11 +25,15 @@ const LETTERS = "ABCDE";
 const BLANK = 30;
 const NUMBER = 24;
 const INDENT = BLANK + NUMBER;
+/** The size of the text in a drawing. */
+const FIGURE_TEXT = 10;
 const LETTER = 16;
 const CHOICE_GAP = 12;
 const ROOM = WIDTH - INDENT;
 /** Between a question and its choices. */
 const INSIDE = 4;
+/** Above and below a drawing. */
+const AROUND = 7;
 const LEAST_GAP = 10;
 /** More room than this between questions helps nobody. */
 const MOST_GAP = 60;
@@ -39,6 +44,8 @@ export const answerIndex = ({ answer }: Pick<Question, "answer">) =>
 interface Row {
   number: Block;
   text: Block;
+  /** Below the text, and how far below the top. */
+  figure: { drawing: Drawing; top: number } | null;
   /** Where each choice is, from the start and the top of the question. */
   choices: { letter: Block; block: Block; x: number; baseline: number }[];
   height: number;
@@ -59,6 +66,11 @@ const readRow = (question: Question, i: number): Row => {
     COLUMNS.find((n) => LETTER + widest + CHOICE_GAP <= ROOM / n) ?? 1;
   const choices: Row["choices"] = [];
   let height = text.height;
+  const drawing = question.figure
+    ? layoutFigure(question.figure, 400, SERIF)
+    : null;
+  const figure = drawing && { drawing, top: height + AROUND };
+  if (drawing) height += drawing.height * FIGURE_TEXT + 2 * AROUND;
   for (let first = 0; first < blocks.length; first += columns) {
     const line = blocks.slice(first, first + columns);
     // Their first lines are level, however tall their fractions are.
@@ -76,6 +88,7 @@ const readRow = (question: Question, i: number): Row => {
   return {
     number: typeset(`${(i + 1).toString()}.`, { ...style, weight: 600 }),
     text,
+    figure,
     choices,
     height,
   };
@@ -126,7 +139,7 @@ export const drawMathTest = (pdf: Pdf, test: PrintedTest) => {
     if (page) pdf.addPage();
     footer(pdf, test, { page: page + 1, pages: counts.length });
     let y = page ? NEXT_TOP : top;
-    for (const { number, text, choices, height } of rows.slice(
+    for (const { number, text, figure, choices, height } of rows.slice(
       next,
       next + count,
     )) {
@@ -135,6 +148,7 @@ export const drawMathTest = (pdf: Pdf, test: PrintedTest) => {
       pdf.line(MARGIN, first + 1, BLANK - 4);
       draw(pdf, number, x - 5, first - number.baseline, "right");
       draw(pdf, text, x, y);
+      if (figure) pdf.drawing(figure.drawing, x, y + figure.top, FIGURE_TEXT);
       for (const { letter, block, x: start, baseline } of choices) {
         draw(pdf, letter, x + start, y + baseline - letter.baseline);
         draw(

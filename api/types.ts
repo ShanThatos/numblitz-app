@@ -1,3 +1,5 @@
+import { Figure } from "~/lib/figure";
+
 export interface MathProblem {
   name: string;
   question: string;
@@ -13,6 +15,8 @@ export interface MathProblem {
    * all right. Problems saved before 2026-12-25 don't have it.
    */
   any_form?: boolean;
+  /** Only some questions of a test have a drawing. */
+  figure?: Figure;
 }
 
 export interface PracticeQuizScoreResult {
