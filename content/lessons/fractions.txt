@@ -459,22 +459,22 @@ say Each hour they fill {1/12} of the tank, so together they need 12 hours.
 = $\text{one part} = \text{total} \div \text{all parts}$
 ? Ana and Ben share 40 cards in the ratio 3:5. How many does Ben get? ==> 25
 check 40/8*5
-1. Add the parts.
-- 3 + 5 = 8
-2. Divide to find one part.
-- 40 ÷ 8 = 5
+1. Let $x$ be one part. Add the two shares.
+- $3x + 5x = 40$ ; $8x = 40$
+2. Divide to find $x$.
+- $x = 40 \div 8 = 5$
 3. Multiply by the number of parts they ask for.
-- 5 × 5 = 25
+- $5x = 5 \times 5 = 25$
 + You know how many more: subtract the parts : Ana and Ben share some cards in the ratio 4:7. Ben gets 18 more than Ana. How many does Ana get? ==> 24
 check 18/3*4
-- 7 − 4 = 3
-- 18 ÷ 3 = 6
-- 6 × 4 = 24
+- $7x - 4x = 18$ ; $3x = 18$
+- $x = 18 \div 3 = 6$
+- $4x = 4 \times 6 = 24$
 + The first number is bigger : Ivy and Raj share 90 shells in the ratio 7:2. How many does Ivy get? ==> 70
 check 90/9*7
-- 7 + 2 = 9
-- 90 ÷ 9 = 10
-- 10 × 7 = 70
+- $7x + 2x = 90$ ; $9x = 90$
+- $x = 90 \div 9 = 10$
+- $7x = 7 \times 10 = 70$
 tip The order matters. The first number of the ratio belongs to the first name.
 ## Two ratios
 = $\frac{a}{b} \times \frac{b}{c} = \frac{a}{c}$
@@ -496,18 +496,18 @@ check 5/8*8/3
 = $\text{time} = \text{distance} \div \text{both speeds}$
 ? Two cars are 340 miles apart and drive toward each other at 40 and 45 miles per hour. After how many hours do they meet? ==> 4
 check 340/85
-1. Add the speeds. That is how fast they get closer.
-- 40 + 45 = 85
-2. Divide the distance by that.
-- 340 ÷ 85 = 4
+1. Let $t$ be the hours. Add what both cars drive, because that is how much closer they get.
+- $40t + 45t = 340$ ; $85t = 340$
+2. Divide to find $t$.
+- $t = 340 \div 85 = 4$
 + Opposite directions: add too : Two cars leave the same place in opposite directions at 60 and 50 miles per hour. After how many hours are they 330 miles apart? ==> 3
 check 330/110
-- 60 + 50 = 110
-- 330 ÷ 110 = 3
+- $60t + 50t = 330$ ; $110t = 330$
+- $t = 330 \div 110 = 3$
 + The same direction: subtract : Two cars leave the same place in the same direction at 65 and 50 miles per hour. After how many hours are they 90 miles apart? ==> 6
 check 90/15
-- 65 − 50 = 15
-- 90 ÷ 15 = 6
+- $65t - 50t = 90$ ; $15t = 90$
+- $t = 90 \div 15 = 6$
 ## Working together
 = $\text{together} = \frac{a \times b}{a + b}$
 ? One hose fills a tank in 20 hours, and another in 30 hours. How many hours do both need together? ==> 12
@@ -533,15 +533,15 @@ why In one hour the first does $\frac{1}{a}$ of the job and the second does $\fr
 = $\text{workers} \times \text{days} = \text{the whole job}$
 ? 6 workers build a wall in 10 days. At the same speed, how many days do 4 workers need? ==> 15
 check 6*10/4
-1. Multiply to find the size of the job.
-- 6 × 10 = 60
+1. Let $x$ be the days. Workers × days is the same both times, because the job is the same.
+- $4x = 6 \times 10 = 60$
 2. Divide by the new number of workers.
-- 60 ÷ 4 = 15
+- $x = 60 \div 4 = 15$
 + More workers need fewer days : 5 painters paint a bridge in 12 days. At the same speed, how many days do 10 painters need? ==> 6
 check 5*12/10
-- 5 × 12 = 60
-- 60 ÷ 10 = 6
+- $10x = 5 \times 12 = 60$
+- $x = 60 \div 10 = 6$
 + Machines, the same way : 8 machines pack the boxes in 9 days. At the same speed, how many days do 6 machines need? ==> 12
 check 8*9/6
-- 8 × 9 = 72
-- 72 ÷ 6 = 12
+- $6x = 8 \times 9 = 72$
+- $x = 72 \div 6 = 12$

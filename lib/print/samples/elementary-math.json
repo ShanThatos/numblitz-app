@@ -773,10 +773,10 @@
         "name": "Solving for x",
         "steps": [
           {
-            "do": "Undo the last thing first. The opposite of − is +.",
-            "math": ["$19 + 9 = 28$"]
+            "do": "Add 9 to both sides.",
+            "math": ["$7 \\times n = 19 + 9 = 28$"]
           },
-          { "do": "Now undo the ×: divide.", "math": ["$28 \\div 7 = 4$"] }
+          { "do": "Divide both sides by 7.", "math": ["$n = 28 \\div 7 = 4$"] }
         ]
       }
     ],
@@ -800,16 +800,8 @@
         "name": "Arithmetic Sequence Nth Term",
         "steps": [
           {
-            "do": "Find the step from one term to the next.",
-            "math": ["$21 - 14 = 7$"]
-          },
-          {
-            "do": "Take 1 less than 11. That is how many steps you need.",
-            "math": ["$11 - 1 = 10$"]
-          },
-          {
-            "do": "Multiply, and add the first term.",
-            "math": ["$10 \\times 7 = 70$", "$14 + 70 = 84$"]
+            "do": "The $n$th term is $a + (n - 1)d$. Here $a = 14$ is the first term, $d = 21 - 14 = 7$ is the step, and $n = 11$.",
+            "math": ["$14 + (11 - 1) \\times 7 = 14 + 70 = 84$"]
           }
         ]
       }
@@ -943,15 +935,11 @@
         "name": "Percent of a Number",
         "steps": [
           {
-            "do": "Find the interest for one year: 8% of 800.",
-            "math": ["$800 \\times .08 = 64$"]
+            "do": "Simple interest is the money × the yearly rate × the years: $I = Prt$.",
+            "math": ["$I = 800 \\times .08 \\times 3 = 192$"]
           },
           {
-            "do": "Simple interest is the same every year, so multiply by the years.",
-            "math": ["$64 \\times 3 = 192$"]
-          },
-          {
-            "do": "The money that was there from the start counts too.",
+            "do": "Add the money that was there from the start.",
             "math": ["$800 + 192 = 992$"]
           }
         ]
@@ -961,12 +949,12 @@
       {
         "steps": [
           {
-            "do": "Go back from the end. Before lunch, Ben had 3 dollars more.",
-            "math": ["$27 + 3 = 30$"]
+            "do": "Let $x$ be the dollars at first. Half of them are left, minus 3.",
+            "math": ["$\\frac{x}{2} - 3 = 27$"]
           },
           {
-            "do": "That was the other half of the money, so double it.",
-            "math": ["$30 \\times 2 = 60$"]
+            "do": "Add 3, then multiply by 2.",
+            "math": ["$\\frac{x}{2} = 27 + 3 = 30$", "$x = 30 \\times 2 = 60$"]
           }
         ]
       }
@@ -986,12 +974,8 @@
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "A polygon can be cut into triangles, 2 fewer than it has sides. This one has 11 sides.",
-            "math": ["$11 - 2 = 9$"]
-          },
-          {
-            "do": "The angles of each triangle add up to 180°, so multiply by 180.",
-            "math": ["$9 \\times 180 = 1620$"]
+            "do": "The interior angles of a polygon with $n$ sides add up to $180(n - 2)$. Here $n = 11$.",
+            "math": ["$180 \\times (11 - 2) = 180 \\times 9 = 1620$"]
           }
         ]
       }
@@ -1056,16 +1040,8 @@
         "name": "Arithmetic Sequence Nth Term",
         "steps": [
           {
-            "do": "Find the step from one term to the next.",
-            "math": ["$86 - 82 = 4$"]
-          },
-          {
-            "do": "There is 1 step fewer than there are terms.",
-            "math": ["$22 - 1 = 21$ steps"]
-          },
-          {
-            "do": "The sequence goes down. Multiply, and take that away from the first term.",
-            "math": ["$21 \\times 4 = 84$", "$86 - 84 = 2$"]
+            "do": "The $n$th term is $a + (n - 1)d$. Here $a = 86$ is the first term, $d = 82 - 86 = -4$ is the step, and $n = 22$.",
+            "math": ["$86 + (22 - 1) \\times (-4) = 86 - 84 = 2$"]
           }
         ]
       }
@@ -1075,14 +1051,13 @@
         "name": "Averages",
         "steps": [
           {
-            "do": "The two groups are not the same size, so you can't just take the middle of 24 and 39. Find the total of each one.",
-            "math": ["$2 \\times 24 = 48$", "$4 \\times 39 = 156$"]
+            "do": "The average is the total divided by how many there are. 24 counts 2 times and 39 counts 4 times.",
+            "math": ["$\\frac{2 \\times 24 + 4 \\times 39}{2 + 4}$"]
           },
           {
-            "do": "Add the totals, and add how many there are.",
-            "math": ["$48 + 156 = 204$", "$2 + 4 = 6$"]
-          },
-          { "do": "Divide.", "math": ["$204 \\div 6 = 34$"] }
+            "do": "Work out the top and the bottom, then divide.",
+            "math": ["$\\frac{48 + 156}{6} = \\frac{204}{6} = 34$"]
+          }
         ]
       }
     ],
@@ -1167,17 +1142,10 @@
       {
         "steps": [
           {
-            "do": "Similar shapes have the same form, so all sides grow by the same factor. Compare the two sides you know.",
-            "math": ["$26 \\div 13 = 2$"]
+            "do": "The first perimeter is $5 + 12 + 13 = 30$. Let $x$ be the new perimeter. In similar shapes, all lengths grow by the same factor.",
+            "math": ["$\\frac{x}{30} = \\frac{26}{13} = 2$"]
           },
-          {
-            "do": "The perimeter becomes $2$ times as long too. Find the first perimeter.",
-            "math": ["$5 + 12 + 13 = 30$"]
-          },
-          {
-            "do": "Multiply it by that factor.",
-            "math": ["$30 \\times 2 = 60$"]
-          }
+          { "do": "Multiply by 30.", "math": ["$x = 30 \\times 2 = 60$"] }
         ]
       }
     ],
