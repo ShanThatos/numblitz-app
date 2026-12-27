@@ -1,13 +1,13 @@
 import { ReactNode } from "react";
 import { MathText } from "~/components/math/MathText";
 import { Text } from "~/components/ui/Text";
-import useWideScreen from "~/hooks/use-wide-screen";
+import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { LessonIdea, LessonSection } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Check } from "lucide-react-native";
-import { useWindowDimensions, View } from "react-native";
+import { View } from "react-native";
 import { AreaBox } from "./AreaBox";
 import { CHARTS } from "./charts";
 import { ExampleCard, StepsCard } from "./WorkedCard";
@@ -102,9 +102,7 @@ const Idea = ({ idea }: { idea: LessonIdea }) => (
 
 /** Everything under the coral part of a trick's page. */
 export function Explanation({ section }: { section: LessonSection }) {
-  // In narrower cards, formulas that stay on one line would be cut off.
-  const wide = useWideScreen();
-  const twoColumns = useWindowDimensions().width >= 1024 && wide;
+  const roomy = useRoomyCards();
   const { learn, table, tip, examples, why, useWhen } = section;
   const Chart = section.chart ? CHARTS[section.chart] : undefined;
 
@@ -136,10 +134,10 @@ export function Explanation({ section }: { section: LessonSection }) {
       {!!examples?.length && (
         <Part title="More examples">
           <View className="flex-row gap-3">
-            {(twoColumns ? [0, 1] : [0]).map((column) => (
+            {(roomy ? [0, 1] : [0]).map((column) => (
               <View key={column} className="flex-1 gap-3">
                 {examples
-                  .filter((_, i) => !twoColumns || i % 2 === column)
+                  .filter((_, i) => !roomy || i % 2 === column)
                   .map((example, i) => (
                     <ExampleCard key={i} worked={example} />
                   ))}
