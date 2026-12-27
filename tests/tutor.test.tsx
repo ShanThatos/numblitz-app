@@ -2,12 +2,15 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
 import { pageHead } from "~/lib/site/pageHead";
+import { Image } from "react-native";
 import TutorScreen from "../app/tutor";
+import PastProblemsScreen from "../app/tutor/past";
 
 import type { TutorChat } from "~/api/tutor";
 
 const CHAT: TutorChat = {
   id: "1",
+  title: "Multiples of 3 or 5",
   messages: [
     { who: "student", text: "is it $53", has_photo: true },
     {
@@ -55,15 +58,26 @@ const CHAT: TutorChat = {
 
 let mockSession: object | null = {};
 let mockTutor: object = {};
+let mockChats: object = {};
+const mockPush = jest.fn();
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
 jest.mock("~/api/tutor", () => ({
   useTutor: () => mockTutor,
+  useTutorChats: () => mockChats,
+  useTutorPhoto: (id?: string) => ({
+    data: id && { type: "image/jpeg", data: "QUJD" },
+  }),
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
 jest.mock("expo-router", () => ({
   Link: ({ children }: { children: unknown }) => children,
-  useRouter: () => ({ replace: jest.fn() }),
+  useRouter: () => ({
+    replace: jest.fn(),
+    push: mockPush,
+    setParams: jest.fn(),
+  }),
+  useLocalSearchParams: () => ({}),
 }));
 jest.mock("~/hooks/use-go-back", () => () => jest.fn());
 jest.mock("~/components/contexts/session", () => ({
@@ -82,6 +96,12 @@ test("nobody else finds the tutor", async () => {
   mockTutor = { error: new Error("Not Found") };
   await render(<TutorScreen />);
   screen.getByText(NOWHERE);
+  await screen.unmount();
+  mockChats = { error: new Error("Not Found") };
+  await render(<PastProblemsScreen />);
+  screen.getByText(NOWHERE);
+  expect(pageHead("/tutor/past").isListed).toBe(false);
+  expect(pageHead("/tutor/past").title).not.toMatch(/tutor/i);
   expect(pageHead("/tutor").isListed).toBe(false);
   expect(pageHead("/tutor").title).not.toMatch(/tutor/i);
 });
@@ -96,6 +116,27 @@ test("shows the conversation with its drawing and page", async () => {
   screen.getByText("Squares");
   screen.getByText("What goes in the blank?");
   screen.getByLabelText("A red side");
+});
+
+test("shows a photo that was kept, and lists past problems", async () => {
+  jest
+    .spyOn(Image, "getSize")
+    .mockImplementation((_uri, done) => Promise.resolve(done?.(3, 4)) as never);
+  const [first, ...rest] = CHAT.messages;
+  const chat = { ...CHAT, messages: [{ ...first, photo: "2" }, ...rest] };
+  mockTutor = { data: { is_ready: true, chat } };
+  await render(<TutorScreen />);
+  screen.getByLabelText("Your photo");
+  expect(screen.queryByText("Photo")).toBeNull();
+  await fireEvent.press(screen.getByLabelText("Past problems"));
+  expect(mockPush).toHaveBeenCalledWith("/tutor/past");
+  await screen.unmount();
+  mockChats = {
+    data: [{ id: "1", title: CHAT.title, updated_at: "2026-12-27T22:00:00Z" }],
+  };
+  await render(<PastProblemsScreen />);
+  screen.getByText(CHAT.title);
+  expect(screen.queryByText(/delete/i)).toBeNull();
 });
 
 test("lines up equations by their equals signs", () => {
