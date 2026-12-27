@@ -949,6 +949,19 @@
             "math": ["$51 \\times 10 = 510$"]
           }
         ]
+      },
+      {
+        "name": "Another quick way",
+        "steps": [
+          {
+            "do": "34 is 30 + 4. Multiply each part by 15.",
+            "math": ["$30 \\times 15 = 450$ and $4 \\times 15 = 60$"]
+          },
+          {
+            "do": "Add.",
+            "math": ["$450 + 60 = 510$"]
+          }
+        ]
       }
     ],
     [
@@ -1269,6 +1282,19 @@
           {
             "do": "Square the 50 and the 11, and subtract.",
             "math": ["$50^2 = 2500$ and $11^2 = 121$", "$2500 - 121 = 2379$"]
+          }
+        ]
+      },
+      {
+        "name": "The regular way is easier here",
+        "steps": [
+          {
+            "do": "61 is 60 + 1. Multiply 39 by 60.",
+            "math": ["$39 \\times 60 = 2340$"]
+          },
+          {
+            "do": "Add one more 39.",
+            "math": ["$2340 + 39 = 2379$"]
           }
         ]
       }
