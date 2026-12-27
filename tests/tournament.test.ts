@@ -1,15 +1,14 @@
 import { TestReview, Tournament } from "~/api/tournaments";
 import { parseMathText } from "~/lib/math";
 import {
+  allDatesOf,
   askedWithChoices,
-  competitionDay,
-  dates,
+  datesOf,
   dayAndHour,
   duration,
   gradesOf,
-  hour,
-  hours,
   isMiss,
+  lastStart,
   ordinal,
   pointsText,
   publicName,
@@ -17,6 +16,7 @@ import {
   slowestOf,
   takenBefore,
   testsFor,
+  timesOf,
   trickNamesOf,
   withPlaces,
 } from "~/lib/tournament";
@@ -91,75 +91,81 @@ test.each([
   expect(askedWithChoices(question)).toBe(question);
 });
 
-describe("in Texas and outside", () => {
+describe("in Central Time and outside", () => {
   const { defaultZone } = Settings;
   afterEach(() => {
     Settings.defaultZone = defaultZone;
   });
-  const saturday = {
-    opens_at: "2027-02-20T15:00:00Z",
-    closes_at: "2027-02-20T22:50:00Z",
+  const competition = {
+    opens_at: "2027-02-19T15:00:00Z",
+    closes_at: "2027-02-21T01:50:00Z",
     minutes: 10,
   };
-  const results = "2027-02-20T23:00:10+00:00";
+  const results = "2027-02-21T02:00:10+00:00";
+  const oneDay = { ...competition, closes_at: "2027-02-19T22:50:00Z" };
 
   test.each([
     [
       "America/Chicago",
-      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time",
-      "4:50\u00A0PM",
-      "February 20 at 5\u00A0PM",
+      "Friday 9\u00A0AM to Saturday 8\u00A0PM CT",
+      "Saturday 7:50\u00A0PM",
+      "February 20 at 8\u00A0PM",
+      "9\u00A0AM to 5\u00A0PM CT",
     ],
     [
       "America/New_York",
-      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (10\u00A0AM to 6\u00A0PM your time)",
-      "5:50\u00A0PM your time",
-      "February 20 at 6\u00A0PM your time",
+      "Friday 9\u00A0AM to Saturday 8\u00A0PM CT (Friday 10\u00A0AM to Saturday 9\u00A0PM your time)",
+      "Saturday 8:50\u00A0PM your time",
+      "February 20 at 9\u00A0PM your time",
+      "9\u00A0AM to 5\u00A0PM CT (10\u00A0AM to 6\u00A0PM your time)",
     ],
     [
       "Asia/Kolkata",
-      "Saturday, February 20, 9\u00A0AM to 5\u00A0PM Texas time (8:30\u00A0PM to Sunday, February 21, 4:30\u00A0AM your time)",
-      "4:20\u00A0AM your time",
-      "February 21 at 4:30\u00A0AM your time",
+      "Friday 9\u00A0AM to Saturday 8\u00A0PM CT (Friday 8:30\u00A0PM to Sunday 7:30\u00A0AM your time)",
+      "Sunday 7:20\u00A0AM your time",
+      "February 21 at 7:30\u00A0AM your time",
+      "9\u00A0AM to 5\u00A0PM CT (Friday 8:30\u00A0PM to Saturday 4:30\u00A0AM your time)",
     ],
-  ])("writes when a competition is, in %s", (zone, day, lastStart, out) => {
+  ])("writes when a competition is, in %s", (zone, times, last, out, short) => {
     Settings.defaultZone = zone;
-    expect(hours(saturday)).toBe(day);
-    expect(hour(saturday.closes_at)).toBe(lastStart);
+    expect(timesOf(competition)).toBe(times);
+    expect(lastStart(competition)).toBe(last);
     expect(dayAndHour(results)).toBe(out);
+    expect(timesOf(oneDay)).toBe(short);
+    expect(datesOf(competition)).toBe("February 19 to 20");
   });
 
-  test("keeps 9 to 5 in summer time, and writes longer ones", () => {
+  test("keeps the hours in summer time", () => {
     Settings.defaultZone = "America/Chicago";
-    expect(
-      hours({
-        opens_at: "2027-04-10T14:00:00Z",
-        closes_at: "2027-04-10T21:50:00Z",
-        minutes: 10,
-      }),
-    ).toBe("Saturday, April 10, 9\u00A0AM to 5\u00A0PM Texas time");
-    expect(hours({ ...saturday, closes_at: "2027-02-22T00:50:00Z" })).toBe(
-      "Saturday, February 20, 9\u00A0AM to Sunday, February 21, 7\u00A0PM Texas time",
-    );
+    const summer = {
+      opens_at: "2027-04-09T14:00:00Z",
+      closes_at: "2027-04-11T00:50:00Z",
+      minutes: 10,
+    };
+    expect(timesOf(summer)).toBe("Friday 9\u00A0AM to Saturday 8\u00A0PM CT");
+    expect(lastStart(oneDay)).toBe("4:50\u00A0PM");
   });
 });
 
-test("writes the days", () => {
-  expect(dates("2027-02-20T07:00:00", "2027-02-21T19:00:00")).toBe(
-    "February 20 to 21",
-  );
-  expect(dates("2027-02-27T07:00:00", "2027-03-01T19:00:00")).toBe(
-    "February 27 to March 1",
-  );
-  expect(dates("2027-02-20T07:00:00", "2027-02-20T19:00:00")).toBe(
-    "February 20",
-  );
+test("writes the dates, once for each competition", () => {
+  const first = {
+    opens_at: "2027-04-30T14:00:00Z",
+    closes_at: "2027-05-02T00:50:00Z",
+  };
+  const math = { ...first, closes_at: "2027-05-02T00:20:00Z" };
+  const oneDay = {
+    opens_at: "2027-05-08T14:00:00Z",
+    closes_at: "2027-05-08T21:50:00Z",
+  };
+  expect(allDatesOf([first, math, oneDay])).toEqual([
+    "April 30 to May 1",
+    "May 8",
+  ]);
 });
 
-test("writes who can compete, and the next day", () => {
+test("writes who can compete", () => {
   expect(gradesOf(["middle", "elementary"])).toBe("3 to 8");
   expect(gradesOf(["middle"])).toBe("6 to 8");
-  expect(competitionDay("2027-02-27T15:00:00Z")).toBe("Saturday, February 27");
 });
 
 test("writes places", () => {

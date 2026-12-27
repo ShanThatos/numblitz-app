@@ -302,7 +302,7 @@ const main = async () => {
       Array.isArray(contests) && Array.isArray(math_contests),
       "unexpected answer",
     );
-    // Each Saturday shows only after someone has read its questions, so this
+    // Each competition shows only after someone has read its questions, so this
     // tells in time when nobody has.
     const days = 14 * 24 * 3_600_000;
     const tests = [
@@ -320,7 +320,7 @@ const main = async () => {
       const count = names.filter((x) => x === name).length;
       expect(
         count >= 2,
-        `${count} of the next 2 Saturdays have their ${name} test. Read the hidden ones and show them`,
+        `${count} of the next 2 competitions have their ${name} test. Read the hidden ones and show them`,
       );
     }
     return `${tests.length} shown`;

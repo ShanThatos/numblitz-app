@@ -15,7 +15,7 @@ export interface PageHead {
 const HOME: PageHead = {
   title: "NumBlitz | Competition Math, Number Sense & Mental Math",
   description:
-    "Competition math for grades 3 to 8: number sense and mental math tricks explained step by step, unlimited free practice, and virtual competitions on Saturdays.",
+    "Competition math for grades 3 to 8: number sense and mental math tricks explained step by step, unlimited free practice, and virtual competitions every week.",
   path: "/",
   isListed: true,
 };

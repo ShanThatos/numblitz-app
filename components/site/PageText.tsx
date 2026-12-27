@@ -131,7 +131,7 @@ export const HomeText = ({
     <p>
       <a href="/search">Find a trick for a problem</a>,{" "}
       <a href="/tournament">
-        Saturday competitions in number sense and general math
+        Weekly competitions in number sense and general math
       </a>
       , <a href="/teachers">number sense and general math tests to print</a>,{" "}
       <a href="/support">support</a>, <a href="/privacy">privacy policy</a>
