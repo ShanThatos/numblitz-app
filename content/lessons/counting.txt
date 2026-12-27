@@ -33,6 +33,7 @@
 - 6! = 6 × 5 × 4! = 30 × 4!
 - 30 + 1 = 31
 - 31 × 4! = 31 × 24 = 744
+tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 126$
 ## Adding & dividing
 ? (7! + 6!) ÷ 5! ==> 48
 1. Divide the first factorial by the one at the end.

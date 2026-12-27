@@ -84,6 +84,13 @@ export interface LessonStep {
   arcs?: [number, number][];
 }
 
+/** One way to work out a problem. */
+export interface Solution {
+  /** The title of its trick, or what else it is. Without it, no trick was used. */
+  name?: string;
+  steps: LessonStep[];
+}
+
 export interface AnswerTile {
   /** Empty for a digit that is still to come. */
   text: string;

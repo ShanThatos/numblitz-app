@@ -173,7 +173,7 @@ export const missesOf = ({
   questions,
   answers,
   tricks,
-  steps,
+  solutions,
 }: TestReview) =>
   marks.flatMap((mark, i) => {
     if (mark !== "wrong" && mark !== "skipped") return [];
@@ -189,7 +189,7 @@ export const missesOf = ({
         problem,
         exact,
         answer: answers[i] ?? "",
-        steps: steps?.[i] ?? undefined,
+        solutions: solutions?.[i] ?? undefined,
         trick: NO_TRICK.includes(tricks[i]) ? undefined : tricks[i],
       },
     ];

@@ -1,5 +1,5 @@
 import { ReactNode, useState } from "react";
-import { useSteps } from "~/api/steps";
+import { useSolutions } from "~/api/steps";
 import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Appear, Drawer, Turn } from "~/components/ui/motion";
@@ -7,7 +7,7 @@ import { Text } from "~/components/ui/Text";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
-import { LessonStep } from "~/lib/trickPage";
+import { Solution } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -95,13 +95,13 @@ const Mistake = ({
   answer,
   number,
   mark,
-  steps,
+  solutions,
 }: {
   problem: MathProblem;
   answer: string;
   number: number;
   mark: Mark;
-  steps?: LessonStep[] | null;
+  solutions?: Solution[] | null;
 }) => {
   const digits =
     mark === "wrong" && !problem.units
@@ -142,10 +142,10 @@ const Mistake = ({
           </ProblemText>
         )}
       </Line>
-      {steps && (
+      {solutions && (
         <Appear from="still">
           <View className="-mb-2 pt-1">
-            <WorkedSteps steps={steps} problem={problem.question} />
+            <WorkedSteps solutions={solutions} problem={problem.question} />
           </View>
         </Appear>
       )}
@@ -179,7 +179,7 @@ export function Review({
   const byMark = (mark: Mark) => indexes.filter((i) => marks[i] === mark);
   const right = byMark("right");
   const mistakes = [...byMark("wrong"), ...byMark("skipped")];
-  const steps = useSteps(
+  const solutions = useSolutions(
     trick,
     mistakes.map((i) => problems[i]),
   );
@@ -203,7 +203,7 @@ export function Review({
                 answer={answers[i] ?? ""}
                 number={i + 1}
                 mark={marks[i]}
-                steps={steps[at]}
+                solutions={solutions[at]}
               />
             </Appear>
           ))}

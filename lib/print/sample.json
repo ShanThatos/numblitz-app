@@ -813,854 +813,1268 @@
       "exact": 107327
     }
   ],
-  "steps": [
+  "solutions": [
     null,
     null,
     [
       {
-        "do": "For 4, only the last two digits matter, so divide those.",
-        "math": ["$72 \\div 4 = 18\\text{ R}0$, so the remainder is $0$"]
-      }
-    ],
-    [
-      {
-        "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 32, divide by 4, then multiply by 3.",
-        "math": ["$32 \\div 4 = 8$", "$8 \\times 3 = 24$"]
-      },
-      { "do": "Multiply by 100.", "math": ["$24 \\times 100 = 2400$"] }
-    ],
-    null,
-    [
-      {
-        "do": "Double 45, and halve 16. The answer stays the same.",
-        "math": ["$45 \\times 2 = 90$", "$16 \\div 2 = 8$"]
-      },
-      { "do": "Multiply the easier pair.", "math": ["$90 \\times 8 = 720$"] }
-    ],
-    [
-      {
-        "do": "25 is 100 ÷ 4, so divide 64 by 4.",
-        "math": ["$64 \\div 4 = 16$", "Write $\\underline{16}$"],
-        "soFar": "[16]__"
-      },
-      {
-        "do": "Nothing is left over, so the last 2 digits are 00.",
-        "math": ["Write $\\underline{00}$"],
-        "soFar": "16[00]"
-      }
-    ],
-    [
-      {
-        "do": "Cross multiply: each top times the other bottom.",
-        "math": [
-          "$\\frac{3}{11}$: $3 \\times 7 = 21$",
-          "$\\frac{2}{7}$: $2 \\times 11 = 22$"
+        "name": "Divisibility Rules",
+        "steps": [
+          {
+            "do": "For 4, only the last two digits matter, so divide those.",
+            "math": ["$72 \\div 4 = 18\\text{ R}0$, so the remainder is $0$"]
+          }
         ]
-      },
-      {
-        "do": "Each product belongs to the fraction whose top you used. So the larger product shows the larger fraction.",
-        "math": ["$22 > 21$, so $\\frac{2}{7}$ is larger"]
       }
     ],
     [
       {
-        "do": "Find how far each number is from 100.",
-        "math": ["$108 - 100 = 8$", "$105 - 100 = 5$"]
-      },
-      {
-        "do": "Multiply these. Write it as 2 digits.",
-        "math": ["$8 \\times 5 = 40$", "Write $\\underline{40}$"],
-        "soFar": "___[40]"
-      },
-      {
-        "do": "Add one distance to the other number. Write it down.",
-        "math": ["$108 + 5 = 113$", "Write $\\underline{113}$"],
-        "soFar": "[113]40"
+        "name": "Multiplying by 75",
+        "steps": [
+          {
+            "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 32, divide by 4, then multiply by 3.",
+            "math": ["$32 \\div 4 = 8$", "$8 \\times 3 = 24$"]
+          },
+          { "do": "Multiply by 100.", "math": ["$24 \\times 100 = 2400$"] }
+        ]
       }
     ],
     null,
     [
       {
-        "do": "24 is 4 away from 20. Go 4 down and 4 up from 24, and multiply those two numbers.",
-        "math": ["$20 \\times 28 = 560$"]
-      },
-      {
-        "do": "That is always $4^2$ less than the square, so add $4^2$.",
-        "math": ["$4^2 = 16$", "$560 + 16 = 576$"]
+        "name": "Double & Half Method",
+        "steps": [
+          {
+            "do": "Double 45, and halve 16. The answer stays the same.",
+            "math": ["$45 \\times 2 = 90$", "$16 \\div 2 = 8$"]
+          },
+          {
+            "do": "Multiply the easier pair.",
+            "math": ["$90 \\times 8 = 720$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "Write the last digit.",
-        "math": ["Write $\\underline{7}$"],
-        "soFar": "___[7]"
-      },
+        "name": "Multiplying by 25",
+        "steps": [
+          {
+            "do": "25 is 100 ÷ 4, so divide 64 by 4.",
+            "math": ["$64 \\div 4 = 16$", "Write $\\underline{16}$"],
+            "soFar": "[16]__"
+          },
+          {
+            "do": "Nothing is left over, so the last 2 digits are 00.",
+            "math": ["Write $\\underline{00}$"],
+            "soFar": "16[00]"
+          }
+        ]
+      }
+    ],
+    [
       {
-        "do": "Add the last two digits.",
-        "math": ["$9 + 7 = 16$", "Write $\\underline{6}$, carry $\\boxed{1}$"],
-        "soFar": "__[6]7"
-      },
+        "name": "Comparing Fractions",
+        "steps": [
+          {
+            "do": "Cross multiply: each top times the other bottom.",
+            "math": [
+              "$\\frac{3}{11}$: $3 \\times 7 = 21$",
+              "$\\frac{2}{7}$: $2 \\times 11 = 22$"
+            ]
+          },
+          {
+            "do": "Each product belongs to the fraction whose top you used. So the larger product shows the larger fraction.",
+            "math": ["$22 > 21$, so $\\frac{2}{7}$ is larger"]
+          }
+        ]
+      }
+    ],
+    [
       {
-        "do": "Move left and add the next two digits, plus the carry.",
-        "math": [
-          "$2 + 9 + \\boxed{1} = 12$",
-          "Write $\\underline{2}$, carry $\\boxed{1}$"
-        ],
-        "soFar": "_[2]67"
-      },
-      {
-        "do": "Write the first digit, plus the carry.",
-        "math": ["$2 + \\boxed{1} = 3$", "Write $\\underline{3}$"],
-        "soFar": "[3]267"
+        "name": "Near 100: Both Greater",
+        "steps": [
+          {
+            "do": "Find how far each number is from 100.",
+            "math": ["$108 - 100 = 8$", "$105 - 100 = 5$"]
+          },
+          {
+            "do": "Multiply these. Write it as 2 digits.",
+            "math": ["$8 \\times 5 = 40$", "Write $\\underline{40}$"],
+            "soFar": "___[40]"
+          },
+          {
+            "do": "Add one distance to the other number. Write it down.",
+            "math": ["$108 + 5 = 113$", "Write $\\underline{113}$"],
+            "soFar": "[113]40"
+          }
+        ]
       }
     ],
     null,
     [
       {
-        "do": "Guess a number close to all of them, such as 85. Write how far each number is from 85.",
-        "math": ["$-1, -5, -2, 0$"]
-      },
-      {
-        "do": "Add these, and divide by 4.",
-        "math": ["$-1 - 5 - 2 + 0 = -8$", "$-8 \\div 4 = -2$"]
-      },
-      {
-        "do": "So the average is 2 less than the guess.",
-        "math": ["$85 - 2 = 83$"]
-      }
-    ],
-    [
-      {
-        "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
-        "math": [
-          "$\\text{MM} = 1000 + 1000 = 2000$",
-          "$\\text{CM} = 1000 - 100 = 900$",
-          "$\\text{XXX} = 10 + 10 + 10 = 30$"
+        "name": "Squares",
+        "steps": [
+          {
+            "do": "24 is 4 away from 20. Go 4 down and 4 up from 24, and multiply those two numbers.",
+            "math": ["$20 \\times 28 = 560$"]
+          },
+          {
+            "do": "That is always $4^2$ less than the square, so add $4^2$.",
+            "math": ["$4^2 = 16$", "$560 + 16 = 576$"]
+          }
         ]
-      },
-      { "do": "Add the groups.", "math": ["$2000 + 900 + 30 = 2930$"] }
-    ],
-    null,
-    [
-      { "do": "Square the number first.", "math": ["$8^2 = 64$"] },
-      { "do": "Multiply by 8 once more.", "math": ["$64 \\times 8 = 512$"] }
-    ],
-    [
-      {
-        "do": "Know the fact that links pounds and ounces.",
-        "math": ["1 pound = $16$ ounces"]
-      },
-      {
-        "do": "It takes 16 ounces to make 1 pound, so divide by 16.",
-        "math": ["$48 \\div 16 = 3$"]
       }
     ],
     [
       {
-        "do": "**Ones:** multiply the ones digits.",
-        "math": ["$6 \\times 1 = 6$", "Write $\\underline{6}$"],
-        "soFar": "___[6]"
-      },
-      {
-        "do": "**Cross:** multiply the two outside digits, then the two inside digits. Add both products.",
-        "math": [
-          "$5 \\times 1 = 5$",
-          "$6 \\times 4 = 24$",
-          "$5 + 24 = 29$",
-          "Write $\\underline{9}$, carry $\\boxed{2}$"
-        ],
-        "soFar": "__[9]6"
-      },
-      {
-        "do": "**Tens:** multiply the tens digits, and add the carry.",
-        "math": [
-          "$5 \\times 4 = 20$",
-          "$20 + \\boxed{2} = 22$",
-          "Write $\\underline{22}$"
-        ],
-        "soFar": "[22]96"
-      }
-    ],
-    [
-      {
-        "do": "Round one up and one down, to keep the answer close.",
-        "math": ["$776 \\times 62 ≈ 800 \\times 60$"]
-      },
-      { "do": "Multiply.", "math": ["$800 \\times 60 = 48000$"] }
-    ],
-    [
-      {
-        "do": "Turn the percent into a fraction.",
-        "math": ["$20\\% = \\frac{1}{5}$"]
-      },
-      {
-        "do": "To multiply by $\\frac{1}{5}$, divide by 5.",
-        "math": ["$20 \\div 5 = 4$"]
-      }
-    ],
-    [
-      {
-        "do": "125 is 1000 ÷ 8, so divide 68 by 8. Write the whole number.",
-        "math": ["$68 \\div 8 = 8\\text{ R}4$", "Write $\\underline{8}$"],
-        "soFar": "[8]___"
-      },
-      {
-        "do": "Multiply the remainder, 4, by 125. That gives the last 3 digits.",
-        "math": ["$4 \\times 125 = 500$", "Write $\\underline{500}$"],
-        "soFar": "8[500]"
+        "name": "Multiplying by 11",
+        "steps": [
+          {
+            "do": "Write the last digit.",
+            "math": ["Write $\\underline{7}$"],
+            "soFar": "___[7]"
+          },
+          {
+            "do": "Add the last two digits.",
+            "math": [
+              "$9 + 7 = 16$",
+              "Write $\\underline{6}$, carry $\\boxed{1}$"
+            ],
+            "soFar": "__[6]7"
+          },
+          {
+            "do": "Move left and add the next two digits, plus the carry.",
+            "math": [
+              "$2 + 9 + \\boxed{1} = 12$",
+              "Write $\\underline{2}$, carry $\\boxed{1}$"
+            ],
+            "soFar": "_[2]67"
+          },
+          {
+            "do": "Write the first digit, plus the carry.",
+            "math": ["$2 + \\boxed{1} = 3$", "Write $\\underline{3}$"],
+            "soFar": "[3]267"
+          }
+        ]
       }
     ],
     null,
     [
       {
-        "do": "The whole numbers are the same, and the fractions add up to 1. Multiply 2 by the next number, 3.",
-        "math": ["$2 \\times 3 = 6$"]
-      },
-      {
-        "do": "Multiply the fractions.",
-        "math": ["$\\frac{3}{5} \\times \\frac{2}{5} = \\frac{6}{25}$"]
-      },
-      {
-        "do": "Put both parts together.",
-        "math": ["$6 + \\frac{6}{25} = 6\\frac{6}{25}$"]
+        "name": "Averages",
+        "steps": [
+          {
+            "do": "Guess a number close to all of them, such as 85. Write how far each number is from 85.",
+            "math": ["$-1, -5, -2, 0$"]
+          },
+          {
+            "do": "Add these, and divide by 4.",
+            "math": ["$-1 - 5 - 2 + 0 = -8$", "$-8 \\div 4 = -2$"]
+          },
+          {
+            "do": "So the average is 2 less than the guess.",
+            "math": ["$85 - 2 = 83$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "Find how far each number is from 100.",
-        "math": ["$100 - 92 = 8$", "$100 - 95 = 5$"]
-      },
-      {
-        "do": "Multiply 8 and 5. Those are the last 2 digits.",
-        "math": ["$8 \\times 5 = 40$", "Write $\\underline{40}$"],
-        "soFar": "__[40]"
-      },
-      {
-        "do": "95 is 5 below 100, so take 5 away from 92. Write that in front.",
-        "math": ["$92 - 5 = 87$", "Write $\\underline{87}$"],
-        "soFar": "[87]40"
+        "name": "Roman Numerals",
+        "steps": [
+          {
+            "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
+            "math": [
+              "$\\text{MM} = 1000 + 1000 = 2000$",
+              "$\\text{CM} = 1000 - 100 = 900$",
+              "$\\text{XXX} = 10 + 10 + 10 = 30$"
+            ]
+          },
+          { "do": "Add the groups.", "math": ["$2000 + 900 + 30 = 2930$"] }
+        ]
       }
-    ],
-    [
-      { "do": "Start from $30^2$, which is easy.", "math": ["$30^2 = 900$"] },
-      {
-        "do": "To go from $30^2$ up to $31^2$, add 30 and 31.",
-        "math": ["$900 + 30 + 31 = 961$"]
-      }
-    ],
-    [
-      {
-        "do": "The GCD of two numbers also divides their difference. So subtract the smaller number from the larger one.",
-        "math": ["$76 - 57 = 19$"]
-      },
-      {
-        "do": "Now 19 divides 57, so 19 is the GCD.",
-        "math": ["$57 \\div 19 = 3$, so the GCD is $19$"]
-      }
-    ],
-    [
-      {
-        "do": "A fraction plus its reciprocal is always 2 and a fraction. For the top of that fraction, subtract 5 from 6, and square.",
-        "math": ["$6 - 5 = 1$ and $1^2 = 1$"]
-      },
-      {
-        "do": "For the bottom, multiply 6 and 5.",
-        "math": ["$6 \\times 5 = 30$"]
-      },
-      {
-        "do": "Add 2 to the fraction.",
-        "math": ["$2 + \\frac{1}{30} = 2\\frac{1}{30}$"]
-      }
-    ],
-    [
-      {
-        "do": "Multiply the ones digits. Write it as 2 digits.",
-        "math": ["$9 \\times 9 = 81$"],
-        "soFar": "__[81]"
-      },
-      {
-        "do": "Multiply the tens digits, and add the ones digit. Write it down.",
-        "math": ["$4 \\times 6 + 9 = 33$"],
-        "soFar": "[33]81"
-      }
-    ],
-    [
-      {
-        "do": "17246 is close to 18000, and 20 goes into that evenly.",
-        "math": ["$17246 \\div 20 ≈ 18000 \\div 20$"]
-      },
-      { "do": "Divide.", "math": ["$18000 \\div 20 = 900$"] }
     ],
     null,
     [
       {
-        "do": "Simplify the fraction without $x$: divide both by 5.",
-        "math": ["$\\frac{35}{25} = \\frac{7}{5}$"]
-      },
-      {
-        "do": "7 times what number is 84? Divide to find it.",
-        "math": ["$84 \\div 7 = 12$"]
-      },
-      {
-        "do": "Multiply the bottom, 5, by the same number.",
-        "math": ["$5 \\times 12 = 60$, so $x = 60$"]
-      }
-    ],
-    [
-      {
-        "do": "Break 40 into primes, with exponents.",
-        "math": ["$40 = 2^3 \\times 5^1$"]
-      },
-      {
-        "do": "A factor can use 0 to 3 of the 2s. That is 1 more choice than the exponent, so add 1 to each exponent.",
-        "math": ["$3 + 1 = 4$", "$1 + 1 = 2$"]
-      },
-      {
-        "do": "Multiply the numbers of choices.",
-        "math": ["$4 \\times 2 = 8$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the step, then how many steps there are from the first number to the last.",
-        "math": ["$15 - 9 = 6$", "$(33 - 9) \\div 6 = 4$"]
-      },
-      {
-        "do": "There is always 1 more number than there are steps.",
-        "math": ["$4 + 1 = 5$"]
-      },
-      {
-        "do": "Add the first and the last number, and take half. That is the average of all the numbers.",
-        "math": ["$(9 + 33) \\div 2 = 21$"]
-      },
-      {
-        "do": "Multiply the average by the 5 numbers.",
-        "math": ["$5 \\times 21 = 105$"]
-      }
-    ],
-    [
-      {
-        "do": "101 is 100 + 1, so write 94, then write 94 again.",
-        "math": ["$9400 + 94 = 9494$"]
-      }
-    ],
-    [
-      {
-        "do": "The first odd number below 84 is 83. None of 3, 5 and 7 divides it, and that is enough below 121, because $11 \\times 11 = 121$. So it is prime.",
-        "math": ["$83$"]
-      }
-    ],
-    [
-      {
-        "do": "$7 \\times 143 = 1001$. So divide 77 by 7, and multiply by 1001 instead.",
-        "math": ["$77 \\div 7 = 11$"]
-      },
-      {
-        "do": "To multiply 11 by 1001, write 11, then write it again as 3 digits, 011.",
-        "math": ["$11 \\times 1001 = 11011$"]
-      }
-    ],
-    [
-      {
-        "do": "To add 1 to 40, multiply 40 by the next number, 41, and take half.",
-        "math": ["$40 \\times 41 \\div 2$"]
-      },
-      {
-        "do": "Halve the even number, 40, first.",
-        "math": ["$40 \\div 2 = 20$"]
-      },
-      {
-        "do": "Multiply by the other number.",
-        "math": ["$20 \\times 41 = 820$"]
-      }
-    ],
-    [
-      {
-        "do": "Count by the larger number, 36, until 30 goes into it.",
-        "math": [
-          "$36,\\ 72,\\ 108,\\ 144,\\ 180$",
-          "$180 \\div 30 = 6$, so the LCM is $180$"
+        "name": "Cubes & Higher Powers",
+        "steps": [
+          { "do": "Square the number first.", "math": ["$8^2 = 64$"] },
+          { "do": "Multiply by 8 once more.", "math": ["$64 \\times 8 = 512$"] }
         ]
       }
     ],
     [
       {
-        "do": "Split off a 100, because its root is easy.",
-        "math": ["$316744 ≈ 3167 \\times 100$"]
-      },
-      { "do": "Find an easy square close to 3167.", "math": ["$55^2 = 3025$"] },
-      {
-        "do": "So the root of 3167 is about 55. The root of 100 is 10, so multiply by 10.",
-        "math": ["$55 \\times 10 = 550$"]
+        "name": "Unit Conversions",
+        "steps": [
+          {
+            "do": "Know the fact that links pounds and ounces.",
+            "math": ["1 pound = $16$ ounces"]
+          },
+          {
+            "do": "It takes 16 ounces to make 1 pound, so divide by 16.",
+            "math": ["$48 \\div 16 = 3$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "The ones digits add up to 10. Multiply them.",
-        "math": ["$3 \\times 7 = 21$", "Write $\\underline{21}$"],
-        "soFar": "___[21]"
-      },
-      {
-        "do": "Both numbers start with 10. Multiply 10 by the next number, 11, and write the product in front.",
-        "math": ["$10 \\times 11 = 110$", "Write $\\underline{110}$"],
-        "soFar": "[110]21"
+        "name": "FOIL 2-digit Multiplication",
+        "steps": [
+          {
+            "do": "**Ones:** multiply the ones digits.",
+            "math": ["$6 \\times 1 = 6$", "Write $\\underline{6}$"],
+            "soFar": "___[6]"
+          },
+          {
+            "do": "**Cross:** multiply the two outside digits, then the two inside digits. Add both products.",
+            "math": [
+              "$5 \\times 1 = 5$",
+              "$6 \\times 4 = 24$",
+              "$5 + 24 = 29$",
+              "Write $\\underline{9}$, carry $\\boxed{2}$"
+            ],
+            "soFar": "__[9]6"
+          },
+          {
+            "do": "**Tens:** multiply the tens digits, and add the carry.",
+            "math": [
+              "$5 \\times 4 = 20$",
+              "$20 + \\boxed{2} = 22$",
+              "Write $\\underline{22}$"
+            ],
+            "soFar": "[22]96"
+          }
+        ]
       }
     ],
     [
       {
-        "do": "Work out both factorials.",
-        "math": ["$5! = 120$", "$4! = 24$"]
-      },
-      { "do": "Multiply.", "math": ["$120 \\times 24 = 2880$"] }
-    ],
-    [
-      {
-        "do": "Each element is either in the subset or not, which is 2 choices. Multiply the choices: use 2 as a factor 8 times.",
-        "math": ["$2^{8} = 256$"]
+        "steps": [
+          {
+            "do": "Round one up and one down, to keep the answer close.",
+            "math": ["$776 \\times 62 ≈ 800 \\times 60$"]
+          },
+          { "do": "Multiply.", "math": ["$800 \\times 60 = 48000$"] }
+        ]
       }
     ],
     [
       {
-        "do": "Find how far the number is from 50.",
-        "math": ["$50 - 44 = 6$"]
-      },
-      {
-        "do": "Square it. Write it as 2 digits.",
-        "math": ["$6^2 = 36$", "Write $\\underline{36}$"],
-        "soFar": "__[36]"
-      },
-      {
-        "do": "Subtract the distance from 25. Write it down.",
-        "math": ["$25 - 6 = 19$", "Write $\\underline{19}$"],
-        "soFar": "[19]36"
+        "name": "Percent of a Number",
+        "steps": [
+          {
+            "do": "Turn the percent into a fraction.",
+            "math": ["$20\\% = \\frac{1}{5}$"]
+          },
+          {
+            "do": "To multiply by $\\frac{1}{5}$, divide by 5.",
+            "math": ["$20 \\div 5 = 4$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "The slope of $ax + by = c$ is $-\\frac{a}{b}$. Here $a$ is $2$ and $b$ is $-8$, so $-a$ is $-2$.",
-        "math": ["$-2 \\div (-8) = \\frac{1}{4}$"]
+        "name": "Multiplying by 125",
+        "steps": [
+          {
+            "do": "125 is 1000 ÷ 8, so divide 68 by 8. Write the whole number.",
+            "math": ["$68 \\div 8 = 8\\text{ R}4$", "Write $\\underline{8}$"],
+            "soFar": "[8]___"
+          },
+          {
+            "do": "Multiply the remainder, 4, by 125. That gives the last 3 digits.",
+            "math": ["$4 \\times 125 = 500$", "Write $\\underline{500}$"],
+            "soFar": "8[500]"
+          }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "name": "Multiplying: Same Whole Numbers",
+        "steps": [
+          {
+            "do": "The whole numbers are the same, and the fractions add up to 1. Multiply 2 by the next number, 3.",
+            "math": ["$2 \\times 3 = 6$"]
+          },
+          {
+            "do": "Multiply the fractions.",
+            "math": ["$\\frac{3}{5} \\times \\frac{2}{5} = \\frac{6}{25}$"]
+          },
+          {
+            "do": "Put both parts together.",
+            "math": ["$6 + \\frac{6}{25} = 6\\frac{6}{25}$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "The supplement of the complement is always 90° more than the angle.",
-        "math": ["$180 - (90 - 31) = 31 + 90 = 121$"]
+        "name": "Near 100: Both Smaller",
+        "steps": [
+          {
+            "do": "Find how far each number is from 100.",
+            "math": ["$100 - 92 = 8$", "$100 - 95 = 5$"]
+          },
+          {
+            "do": "Multiply 8 and 5. Those are the last 2 digits.",
+            "math": ["$8 \\times 5 = 40$", "Write $\\underline{40}$"],
+            "soFar": "__[40]"
+          },
+          {
+            "do": "95 is 5 below 100, so take 5 away from 92. Write that in front.",
+            "math": ["$92 - 5 = 87$", "Write $\\underline{87}$"],
+            "soFar": "[87]40"
+          }
+        ]
       }
     ],
     [
       {
-        "do": "8 is 2³, so make groups of 3 digits, from the right.",
-        "math": ["$10\\ \\ 110$"]
-      },
-      {
-        "do": "In each group, the places are worth 4, 2 and 1. Add up what each group is worth.",
-        "math": ["$10 \\rightarrow 2$", "$110 \\rightarrow 4 + 2 = 6$"]
-      },
-      { "do": "Write the digits side by side.", "math": ["$26$"] }
+        "name": "Squares",
+        "steps": [
+          {
+            "do": "Start from $30^2$, which is easy.",
+            "math": ["$30^2 = 900$"]
+          },
+          {
+            "do": "To go from $30^2$ up to $31^2$, add 30 and 31.",
+            "math": ["$900 + 30 + 31 = 961$"]
+          }
+        ]
+      }
     ],
     [
       {
-        "do": "Pair the numbers from the left. Each pair makes $-2$.",
-        "math": ["$1 - 3 = -2$ and $5 - 7 = -2$"]
-      },
+        "name": "Greatest Common Divisor",
+        "steps": [
+          {
+            "do": "The GCD of two numbers also divides their difference. So subtract the smaller number from the larger one.",
+            "math": ["$76 - 57 = 19$"]
+          },
+          {
+            "do": "Now 19 divides 57, so 19 is the GCD.",
+            "math": ["$57 \\div 19 = 3$, so the GCD is $19$"]
+          }
+        ]
+      }
+    ],
+    [
       {
-        "do": "The numbers go up by 2, so count them.",
-        "math": [
-          "$(21 - 1) \\div 2 + 1 = 11$ numbers",
-          "That makes $5$ pairs, and $21$ is left over"
+        "name": "Sum of Reciprocals",
+        "steps": [
+          {
+            "do": "A fraction plus its reciprocal is always 2 and a fraction. For the top of that fraction, subtract 5 from 6, and square.",
+            "math": ["$6 - 5 = 1$ and $1^2 = 1$"]
+          },
+          {
+            "do": "For the bottom, multiply 6 and 5.",
+            "math": ["$6 \\times 5 = 30$"]
+          },
+          {
+            "do": "Add 2 to the fraction.",
+            "math": ["$2 + \\frac{1}{30} = 2\\frac{1}{30}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Tens Sum to 10, Same Units",
+        "steps": [
+          {
+            "do": "Multiply the ones digits. Write it as 2 digits.",
+            "math": ["$9 \\times 9 = 81$"],
+            "soFar": "__[81]"
+          },
+          {
+            "do": "Multiply the tens digits, and add the ones digit. Write it down.",
+            "math": ["$4 \\times 6 + 9 = 33$"],
+            "soFar": "[33]81"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "17246 is close to 18000, and 20 goes into that evenly.",
+            "math": ["$17246 \\div 20 ≈ 18000 \\div 20$"]
+          },
+          { "do": "Divide.", "math": ["$18000 \\div 20 = 900$"] }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "name": "Solving for x",
+        "steps": [
+          {
+            "do": "Simplify the fraction without $x$: divide both by 5.",
+            "math": ["$\\frac{35}{25} = \\frac{7}{5}$"]
+          },
+          {
+            "do": "7 times what number is 84? Divide to find it.",
+            "math": ["$84 \\div 7 = 12$"]
+          },
+          {
+            "do": "Multiply the bottom, 5, by the same number.",
+            "math": ["$5 \\times 12 = 60$, so $x = 60$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Divisors & Factors",
+        "steps": [
+          {
+            "do": "Break 40 into primes, with exponents.",
+            "math": ["$40 = 2^3 \\times 5^1$"]
+          },
+          {
+            "do": "A factor can use 0 to 3 of the 2s. That is 1 more choice than the exponent, so add 1 to each exponent.",
+            "math": ["$3 + 1 = 4$", "$1 + 1 = 2$"]
+          },
+          {
+            "do": "Multiply the numbers of choices.",
+            "math": ["$4 \\times 2 = 8$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Sum of Arithmetic Sequence",
+        "steps": [
+          {
+            "do": "Find the step, then how many steps there are from the first number to the last.",
+            "math": ["$15 - 9 = 6$", "$(33 - 9) \\div 6 = 4$"]
+          },
+          {
+            "do": "There is always 1 more number than there are steps.",
+            "math": ["$4 + 1 = 5$"]
+          },
+          {
+            "do": "Add the first and the last number, and take half. That is the average of all the numbers.",
+            "math": ["$(9 + 33) \\div 2 = 21$"]
+          },
+          {
+            "do": "Multiply the average by the 5 numbers.",
+            "math": ["$5 \\times 21 = 105$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Near 100: One of Each",
+        "steps": [
+          {
+            "do": "Find how far each number is from 100.",
+            "math": ["$100 - 94 = 6$", "$101 - 100 = 1$"]
+          },
+          {
+            "do": "Multiply these, and take that from 100.",
+            "math": [
+              "$6 \\times 1 = 6$",
+              "$100 - 6 = 94$",
+              "Write $\\underline{94}$"
+            ],
+            "soFar": "__[94]"
+          },
+          {
+            "do": "Start with 99. Subtract the smaller number’s distance, 6, and add the greater number’s, 1. Write that in front.",
+            "math": ["$99 - 6 + 1 = 94$", "Write $\\underline{94}$"],
+            "soFar": "[94]94"
+          }
         ]
       },
       {
-        "do": "Multiply to add up the pairs.",
-        "math": ["$5 \\times (-2) = -10$"]
-      },
-      { "do": "Add the 21 that is left over.", "math": ["$-10 + 21 = 11$"] }
-    ],
-    [
-      {
-        "do": "The area needs both legs, so find the other one first. 4 goes into both 12 and 20, so divide them by 4.",
-        "math": ["$12 \\div 4 = 3$", "$20 \\div 4 = 5$"]
-      },
-      {
-        "do": "3 and 5 belong to the 3-4-5 triangle. Its other leg is 4, so multiply that by 4.",
-        "math": ["$4 \\times 4 = 16$"]
-      },
-      {
-        "do": "The area is half of leg × leg. Take half of one leg first.",
-        "math": ["$12 \\div 2 = 6$", "$6 \\times 16 = 96$"]
-      }
-    ],
-    [
-      {
-        "do": "Round some up and some down, to keep the answer close.",
-        "math": ["$25 \\times 33 \\times 30 ≈ 20 \\times 40 \\times 30$"]
-      },
-      {
-        "do": "Multiply the round numbers first.",
-        "math": ["$20 \\times 40 = 800$", "$800 \\times 30 = 24000$"]
-      }
-    ],
-    [
-      {
-        "do": "Find the step from one term to the next.",
-        "math": ["$17 - 10 = 7$"]
-      },
-      {
-        "do": "Take 1 less than 10. That is how many steps you need.",
-        "math": ["$10 - 1 = 9$"]
-      },
-      {
-        "do": "Multiply, and add the first term.",
-        "math": ["$9 \\times 7 = 63$", "$10 + 63 = 73$"]
-      }
-    ],
-    [
-      {
-        "do": "Break 30 into primes, with exponents.",
-        "math": ["$30 = 2^1 \\times 3^1 \\times 5^1$"]
-      },
-      {
-        "do": "For each prime, add 1 and all of its powers, up to the one in 30.",
-        "math": ["$1 + 2 = 3$", "$1 + 3 = 4$", "$1 + 5 = 6$"]
-      },
-      { "do": "Multiply the sums.", "math": ["$3 \\times 4 \\times 6 = 72$"] }
-    ],
-    [
-      {
-        "do": "42 is 3 times 14, so its square is 9 times as big as $14^2$.",
-        "math": ["$42 = 3 \\times 14$", "$42^2 = 9 \\times 14^2$"]
-      },
-      {
-        "do": "Together, that is 10 times $14^2$.",
-        "math": ["$14^2 + 9 \\times 14^2 = 10 \\times 14^2$"]
-      },
-      {
-        "do": "Square 14, and multiply by 10.",
-        "math": ["$14^2 = 196$", "$10 \\times 196 = 1960$"]
-      }
-    ],
-    [
-      {
-        "do": "Write all the digits, 81. Subtract the one that doesn’t repeat, 8. That is the top.",
-        "math": ["$81 - 8 = 73$"]
-      },
-      {
-        "do": "For the bottom, write one 9, because 1 digit repeats, and one 0, because 1 digit doesn’t.",
-        "math": ["$\\frac{73}{90}$"]
-      }
-    ],
-    [
-      { "do": "Write 32 as a power of 2.", "math": ["$32 = 2^5$"] },
-      {
-        "do": "So $32^k$ is a power raised to another power. Multiply the exponents.",
-        "math": ["$32^k = (2^5)^k = 2^{5 \\times k}$"]
-      },
-      {
-        "do": "Now both sides have the base 2, so the exponents are equal.",
-        "math": ["$5 \\times k = 35$", "$k = 35 \\div 5 = 7$"]
-      }
-    ],
-    [
-      {
-        "do": "The harmonic mean is double the product, over the sum.",
-        "math": [
-          "$\\frac{2 \\times 4 \\times 5}{4 + 5} = \\frac{2 \\times 4 \\times 5}{9}$"
+        "name": "Multiplying by 101 is easier here",
+        "steps": [
+          {
+            "do": "101 is 100 + 1, so write 94, then write 94 again.",
+            "math": ["$9400 + 94 = 9494$"]
+          }
         ]
-      },
-      {
-        "do": "Multiply the top, and simplify if you can.",
-        "math": ["$\\frac{40}{9}$"]
       }
     ],
     [
       {
-        "do": "Use the formula. $n$ is the last number, 5.",
-        "math": [
-          "$\\frac{n(n + 1)(2n + 1)}{6}$",
-          "$\\frac{5 \\times 6 \\times 11}{6}$"
+        "name": "Prime Numbers",
+        "steps": [
+          {
+            "do": "The first odd number below 84 is 83. None of 3, 5 and 7 divides it, and that is enough below 121, because $11 \\times 11 = 121$. So it is prime.",
+            "math": ["$83$"]
+          }
         ]
-      },
-      {
-        "do": "Cancel the 6 before you multiply.",
-        "math": ["$6 \\div 6 = 1$"]
-      },
-      { "do": "Multiply what is left on top.", "math": ["$5 \\times 11 = 55$"] }
-    ],
-    [
-      {
-        "do": "Add 1 to the last number, and take half.",
-        "math": ["$(129 + 1) \\div 2 = 65$"]
-      },
-      { "do": "Square it.", "math": ["$65^2 = 4225$"] }
-    ],
-    [
-      {
-        "do": "Find the number halfway between them: add them, and take half.",
-        "math": ["$794 + 806 = 1600$", "$1600 \\div 2 = 800$"]
-      },
-      {
-        "do": "Find how far each number is from 800.",
-        "math": ["$806 - 800 = 6$ and $800 - 794 = 6$"]
-      },
-      {
-        "do": "Square the 800 and the 6, and subtract.",
-        "math": ["$800^2 = 640000$ and $6^2 = 36$", "$640000 - 36 = 639964$"]
       }
     ],
     [
       {
-        "do": "Round one up and one down, to keep the answer close.",
-        "math": [
-          "$415^2 = 415 \\times 415$",
-          "$415 \\times 415 ≈ 400 \\times 420$"
+        "name": "Multiplying by 143",
+        "steps": [
+          {
+            "do": "$7 \\times 143 = 1001$. So divide 77 by 7, and multiply by 1001 instead.",
+            "math": ["$77 \\div 7 = 11$"]
+          },
+          {
+            "do": "To multiply 11 by 1001, write 11, then write it again as 3 digits, 011.",
+            "math": ["$11 \\times 1001 = 11011$"]
+          }
         ]
-      },
-      { "do": "Multiply.", "math": ["$400 \\times 420 = 168000$"] }
-    ],
-    [
-      {
-        "do": "205 ends in 5, so its square ends in 25.",
-        "math": ["Write $\\underline{25}$"],
-        "soFar": "___[25]"
-      },
-      {
-        "do": "Leave out the 5. Multiply 20 by the next number, 21, and write that in front.",
-        "math": ["$20 \\times 21 = 420$", "Write $\\underline{420}$"],
-        "soFar": "[420]25"
       }
     ],
     [
       {
-        "do": "**Fractions:** multiply the fractions.",
-        "math": ["$\\frac{3}{5} \\times \\frac{1}{2} = \\frac{3}{10}$"]
-      },
-      {
-        "do": "**Cross:** multiply each whole number by the other fraction, and add.",
-        "math": [
-          "$8 \\times \\frac{1}{2} = 4$ and $\\frac{3}{5} \\times 5 = 3$",
-          "$4 + 3 = 7$"
+        "name": "Sum of 1 to n",
+        "steps": [
+          {
+            "do": "To add 1 to 40, multiply 40 by the next number, 41, and take half.",
+            "math": ["$40 \\times 41 \\div 2$"]
+          },
+          {
+            "do": "Halve the even number, 40, first.",
+            "math": ["$40 \\div 2 = 20$"]
+          },
+          {
+            "do": "Multiply by the other number.",
+            "math": ["$20 \\times 41 = 820$"]
+          }
         ]
-      },
-      {
-        "do": "**Whole numbers:** multiply the whole numbers, and add the 7.",
-        "math": ["$8 \\times 5 + 7 = 47$"]
-      },
-      {
-        "do": "Put both parts together.",
-        "math": ["$47 + \\frac{3}{10} = 47\\frac{3}{10}$"]
       }
     ],
     [
       {
-        "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $-15$, so just change the sign of $b$.",
-        "math": ["$-b = 15$"]
-      }
-    ],
-    [
-      {
-        "do": "Divide 6! by 5!. Everything from 5 down cancels.",
-        "math": ["$6! \\div 5! = 6$"]
-      },
-      { "do": "Divide 5! by 5! too.", "math": ["$5! \\div 5! = 1$"] },
-      { "do": "Add.", "math": ["$6 + 1 = 7$"] }
-    ],
-    [
-      {
-        "do": "Find the difference between the top and the bottom of the fraction.",
-        "math": ["$19 - 18 = 1$"]
-      },
-      {
-        "do": "Square it, and put it over 18.",
-        "math": ["$1^2 = 1$", "$\\frac{1}{18}$"]
-      },
-      {
-        "do": "The fraction is more than 1, so the answer is more than 19. Add the difference, 1.",
-        "math": ["$19 + 1 = 20$"]
-      },
-      {
-        "do": "Add the two results.",
-        "math": ["$20 + \\frac{1}{18} = 20\\frac{1}{18}$"]
-      }
-    ],
-    [
-      {
-        "do": "Slope is up over across. Start with the point on the right, the one with the larger $x$. Subtract the $y$ numbers.",
-        "math": ["$-2 - 6 = -8$"]
-      },
-      {
-        "do": "Subtract the $x$ numbers in the same order.",
-        "math": ["$1 - (-5) = 6$"]
-      },
-      { "do": "Divide up by across.", "math": ["$-8 \\div 6 = -\\frac{4}{3}$"] }
-    ],
-    [
-      {
-        "do": "Find the step, then how many steps there are from the first number to the last.",
-        "math": ["$11 - 5 = 6$", "$(35 - 5) \\div 6 = 5$"]
-      },
-      {
-        "do": "There is always 1 more number than there are steps.",
-        "math": ["$5 + 1 = 6$"]
-      },
-      {
-        "do": "Pair the first number with the last, the second with the one before the last, and so on. Each pair has the same sum.",
-        "math": ["$5 + 35 = 40$"]
-      },
-      {
-        "do": "6 numbers make 3 pairs. Multiply.",
-        "math": ["$3 \\times 40 = 120$"]
-      }
-    ],
-    [
-      {
-        "do": "3 digits repeat, so put them over 999.",
-        "math": ["$.\\overline{297} = \\frac{297}{999}$"]
-      },
-      {
-        "do": "Simplify. The digits of 297 add up to 18, a multiple of 9. Divide both by 9, then by 3.",
-        "math": [
-          "$297 \\div 9 = 33$ and $999 \\div 9 = 111$",
-          "$33 \\div 3 = 11$ and $111 \\div 3 = 37$"
+        "name": "Least Common Multiple",
+        "steps": [
+          {
+            "do": "Count by the larger number, 36, until 30 goes into it.",
+            "math": [
+              "$36,\\ 72,\\ 108,\\ 144,\\ 180$",
+              "$180 \\div 30 = 6$, so the LCM is $180$"
+            ]
+          }
         ]
-      },
-      {
-        "do": "Write the new top over the new bottom.",
-        "math": ["$\\frac{297}{999} = \\frac{11}{37}$"]
       }
     ],
     [
       {
-        "do": "In the last column, 3 is less than 4, so borrow 7 from the left.",
-        "math": ["$3 + 7 - 4 = 6$"],
-        "soFar": "__[6]"
-      },
-      {
-        "do": "The 6 lent 1, so it is now 5.",
-        "math": ["$5 - 2 = 3$"],
-        "soFar": "_[3]6"
-      },
-      { "do": "Bring down the 3.", "math": [], "soFar": "[3]36" }
-    ],
-    [
-      {
-        "do": "Round some up and some down, to keep the answer close.",
-        "math": [
-          "$33^3 = 33 \\times 33 \\times 33$",
-          "$33 \\times 33 \\times 33 ≈ 30 \\times 30 \\times 40$"
+        "steps": [
+          {
+            "do": "Split off a 100, because its root is easy.",
+            "math": ["$316744 ≈ 3167 \\times 100$"]
+          },
+          {
+            "do": "Find an easy square close to 3167.",
+            "math": ["$55^2 = 3025$"]
+          },
+          {
+            "do": "So the root of 3167 is about 55. The root of 100 is 10, so multiply by 10.",
+            "math": ["$55 \\times 10 = 550$"]
+          }
         ]
-      },
-      {
-        "do": "Multiply the round numbers first.",
-        "math": ["$30 \\times 30 = 900$", "$900 \\times 40 = 36000$"]
       }
     ],
     [
       {
-        "do": "There are 8 choices for the first place, and 1 fewer for each place after it. Multiply the choices.",
-        "math": ["$8 \\times 7 = 56$"]
-      }
-    ],
-    [
-      {
-        "do": "Multiply 14 by the number before it, 13, and take half. Halve the 14 first.",
-        "math": ["$14 \\div 2 = 7$", "$7 \\times 13 = 91$"]
-      },
-      {
-        "do": "A pentagon has 5 sides. Multiply by 2 less than the number of sides.",
-        "math": ["$5 - 2 = 3$", "$91 \\times 3 = 273$"]
-      },
-      { "do": "Add 14, the place of the number.", "math": ["$273 + 14 = 287$"] }
-    ],
-    [
-      {
-        "do": "8 is 2³, so each digit turns into 3 digits in base 2. Their places are worth 4, 2 and 1.",
-        "math": [
-          "$5 = 4 + 1 \\rightarrow 101$",
-          "$3 = 2 + 1 \\rightarrow 011$",
-          "$7 = 4 + 2 + 1 \\rightarrow 111$"
+        "name": "Same Tens, Units Sum to 10",
+        "steps": [
+          {
+            "do": "The ones digits add up to 10. Multiply them.",
+            "math": ["$3 \\times 7 = 21$", "Write $\\underline{21}$"],
+            "soFar": "___[21]"
+          },
+          {
+            "do": "Both numbers start with 10. Multiply 10 by the next number, 11, and write the product in front.",
+            "math": ["$10 \\times 11 = 110$", "Write $\\underline{110}$"],
+            "soFar": "[110]21"
+          }
         ]
-      },
-      {
-        "do": "Write them side by side, in order.",
-        "math": ["$101\\ \\ 011\\ \\ 111 \\rightarrow 101011111$"]
       }
     ],
     [
       {
-        "do": "Turn the percent into a fraction. So 105 is $\\frac{7}{20}$ of the number we want.",
-        "math": ["$35\\% = \\frac{7}{20}$"]
-      },
-      {
-        "do": "Divide by 7 to find $\\frac{1}{20}$ of it.",
-        "math": ["$105 \\div 7 = 15$"]
-      },
-      {
-        "do": "Multiply by 20 to find the whole number we want.",
-        "math": ["$15 \\times 20 = 300$"]
+        "name": "Factorials",
+        "steps": [
+          {
+            "do": "Work out both factorials.",
+            "math": ["$5! = 120$", "$4! = 24$"]
+          },
+          { "do": "Multiply.", "math": ["$120 \\times 24 = 2880$"] }
+        ]
       }
     ],
     [
       {
-        "do": "When the other two sides are 1 apart, they add up to the square of the short leg.",
-        "math": ["$13^2 = 169$"]
-      },
-      {
-        "do": "Take half of 169. The two sides are the whole numbers just below and just above it.",
-        "math": ["$169 \\div 2 = 84\\frac{1}{2}$", "$84 + 85 = 169$"]
-      },
-      {
-        "do": "The hypotenuse is always the longest side.",
-        "math": ["The hypotenuse is $85$"]
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "Each element is either in the subset or not, which is 2 choices. Multiply the choices: use 2 as a factor 8 times.",
+            "math": ["$2^{8} = 256$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "Find $r$, the number you multiply by each time. Divide the second number by the first.",
-        "math": ["$r = 2 \\div 8 = \\frac{1}{4}$"]
-      },
-      {
-        "do": "The sum is the first number divided by $1 - r$. Find $1 - r$.",
-        "math": ["$1 - \\frac{1}{4} = \\frac{3}{4}$"]
-      },
-      {
-        "do": "To divide $8$ by $\\frac{3}{4}$, multiply by $\\frac{4}{3}$.",
-        "math": ["$8 \\times \\frac{4}{3} = \\frac{32}{3}$"]
+        "name": "Squaring Numbers 40–50",
+        "steps": [
+          {
+            "do": "Find how far the number is from 50.",
+            "math": ["$50 - 44 = 6$"]
+          },
+          {
+            "do": "Square it. Write it as 2 digits.",
+            "math": ["$6^2 = 36$", "Write $\\underline{36}$"],
+            "soFar": "__[36]"
+          },
+          {
+            "do": "Subtract the distance from 25. Write it down.",
+            "math": ["$25 - 6 = 19$", "Write $\\underline{19}$"],
+            "soFar": "[19]36"
+          }
+        ]
       }
     ],
     [
       {
-        "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is $3$ and $b$ is $15$, so $-b$ is $-15$.",
-        "math": ["$-15 \\div 3 = -5$"]
-      }
-    ],
-    [
-      { "do": "Write 9 as a power of 3.", "math": ["$9 = 3^2$"] },
-      {
-        "do": "So $9^x$ is the square of $3^x$.",
-        "math": ["$9^x = (3^2)^x = (3^x)^2$"]
-      },
-      { "do": "Put 10 in place of $3^x$.", "math": ["$10^2 = 100$"] }
-    ],
-    [
-      {
-        "do": "63 is 7 times 9, so its square is 49 times as big as $9^2$.",
-        "math": ["$63 = 7 \\times 9$", "$63^2 = 49 \\times 9^2$"]
-      },
-      {
-        "do": "Together, that is 50 times $9^2$.",
-        "math": ["$9^2 + 49 \\times 9^2 = 50 \\times 9^2$"]
-      },
-      {
-        "do": "Square 9, and multiply by 50.",
-        "math": ["$9^2 = 81$", "$50 \\times 81 = 4050$"]
+        "name": "Slope, Midpoint & Distance",
+        "steps": [
+          {
+            "do": "The slope of $ax + by = c$ is $-\\frac{a}{b}$. Here $a$ is $2$ and $b$ is $-8$, so $-a$ is $-2$.",
+            "math": ["$-2 \\div (-8) = \\frac{1}{4}$"]
+          }
+        ]
       }
     ],
     [
       {
-        "do": "Round one up and one down, to keep the answer close.",
-        "math": ["$121 \\times 887 ≈ 120 \\times 900$"]
-      },
-      { "do": "Multiply.", "math": ["$120 \\times 900 = 108000$"] }
+        "name": "Angles & Polygons",
+        "steps": [
+          {
+            "do": "The supplement of the complement is always 90° more than the angle.",
+            "math": ["$180 - (90 - 31) = 31 + 90 = 121$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Special Base Conversions",
+        "steps": [
+          {
+            "do": "8 is 2³, so make groups of 3 digits, from the right.",
+            "math": ["$10\\ \\ 110$"]
+          },
+          {
+            "do": "In each group, the places are worth 4, 2 and 1. Add up what each group is worth.",
+            "math": ["$10 \\rightarrow 2$", "$110 \\rightarrow 4 + 2 = 6$"]
+          },
+          { "do": "Write the digits side by side.", "math": ["$26$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Telescoping & Infinite Sums",
+        "steps": [
+          {
+            "do": "Pair the numbers from the left. Each pair makes $-2$.",
+            "math": ["$1 - 3 = -2$ and $5 - 7 = -2$"]
+          },
+          {
+            "do": "The numbers go up by 2, so count them.",
+            "math": [
+              "$(21 - 1) \\div 2 + 1 = 11$ numbers",
+              "That makes $5$ pairs, and $21$ is left over"
+            ]
+          },
+          {
+            "do": "Multiply to add up the pairs.",
+            "math": ["$5 \\times (-2) = -10$"]
+          },
+          { "do": "Add the 21 that is left over.", "math": ["$-10 + 21 = 11$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Right Triangles",
+        "steps": [
+          {
+            "do": "The area needs both legs, so find the other one first. 4 goes into both 12 and 20, so divide them by 4.",
+            "math": ["$12 \\div 4 = 3$", "$20 \\div 4 = 5$"]
+          },
+          {
+            "do": "3 and 5 belong to the 3-4-5 triangle. Its other leg is 4, so multiply that by 4.",
+            "math": ["$4 \\times 4 = 16$"]
+          },
+          {
+            "do": "The area is half of leg × leg. Take half of one leg first.",
+            "math": ["$12 \\div 2 = 6$", "$6 \\times 16 = 96$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Round some up and some down, to keep the answer close.",
+            "math": ["$25 \\times 33 \\times 30 ≈ 20 \\times 40 \\times 30$"]
+          },
+          {
+            "do": "Multiply the round numbers first.",
+            "math": ["$20 \\times 40 = 800$", "$800 \\times 30 = 24000$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Arithmetic Sequence Nth Term",
+        "steps": [
+          {
+            "do": "Find the step from one term to the next.",
+            "math": ["$17 - 10 = 7$"]
+          },
+          {
+            "do": "Take 1 less than 10. That is how many steps you need.",
+            "math": ["$10 - 1 = 9$"]
+          },
+          {
+            "do": "Multiply, and add the first term.",
+            "math": ["$9 \\times 7 = 63$", "$10 + 63 = 73$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Divisors & Factors",
+        "steps": [
+          {
+            "do": "Break 30 into primes, with exponents.",
+            "math": ["$30 = 2^1 \\times 3^1 \\times 5^1$"]
+          },
+          {
+            "do": "For each prime, add 1 and all of its powers, up to the one in 30.",
+            "math": ["$1 + 2 = 3$", "$1 + 3 = 4$", "$1 + 5 = 6$"]
+          },
+          {
+            "do": "Multiply the sums.",
+            "math": ["$3 \\times 4 \\times 6 = 72$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Adding Special Squares",
+        "steps": [
+          {
+            "do": "42 is 3 times 14, so its square is 9 times as big as $14^2$.",
+            "math": ["$42 = 3 \\times 14$", "$42^2 = 9 \\times 14^2$"]
+          },
+          {
+            "do": "Together, that is 10 times $14^2$.",
+            "math": ["$14^2 + 9 \\times 14^2 = 10 \\times 14^2$"]
+          },
+          {
+            "do": "Square 14, and multiply by 10.",
+            "math": ["$14^2 = 196$", "$10 \\times 196 = 1960$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Repeating Decimals to Fractions",
+        "steps": [
+          {
+            "do": "Write all the digits, 81. Subtract the one that doesn’t repeat, 8. That is the top.",
+            "math": ["$81 - 8 = 73$"]
+          },
+          {
+            "do": "For the bottom, write one 9, because 1 digit repeats, and one 0, because 1 digit doesn’t.",
+            "math": ["$\\frac{73}{90}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Exponent Rules",
+        "steps": [
+          { "do": "Write 32 as a power of 2.", "math": ["$32 = 2^5$"] },
+          {
+            "do": "So $32^k$ is a power raised to another power. Multiply the exponents.",
+            "math": ["$32^k = (2^5)^k = 2^{5 \\times k}$"]
+          },
+          {
+            "do": "Now both sides have the base 2, so the exponents are equal.",
+            "math": ["$5 \\times k = 35$", "$k = 35 \\div 5 = 7$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Averages",
+        "steps": [
+          {
+            "do": "The harmonic mean is how many numbers there are, divided by the sum of their reciprocals. Add the reciprocals first.",
+            "math": ["$\\frac{1}{4} + \\frac{1}{5} = \\frac{9}{20}$"]
+          },
+          {
+            "do": "There are 2 numbers, so divide 2 by that. To divide by a fraction, turn it upside down and multiply.",
+            "math": [
+              "$2 \\div \\frac{9}{20} = 2 \\times \\frac{20}{9} = \\frac{40}{9}$"
+            ]
+          },
+          {
+            "do": "For two numbers there is a shortcut: double the product, over the sum.",
+            "math": ["$\\dfrac{2 \\times 4 \\times 5}{4 + 5} = \\frac{40}{9}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Sum of Squares/Cubes 1 to n",
+        "steps": [
+          {
+            "do": "Use the formula. $n$ is the last number, 5.",
+            "math": [
+              "$\\frac{n(n + 1)(2n + 1)}{6}$",
+              "$\\frac{5 \\times 6 \\times 11}{6}$"
+            ]
+          },
+          {
+            "do": "Cancel the 6 before you multiply.",
+            "math": ["$6 \\div 6 = 1$"]
+          },
+          {
+            "do": "Multiply what is left on top.",
+            "math": ["$5 \\times 11 = 55$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Sum of Odds 1 to n",
+        "steps": [
+          {
+            "do": "Add 1 to the last number, and take half.",
+            "math": ["$(129 + 1) \\div 2 = 65$"]
+          },
+          { "do": "Square it.", "math": ["$65^2 = 4225$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Difference of Squares",
+        "steps": [
+          {
+            "do": "Find the number halfway between them: add them, and take half.",
+            "math": ["$794 + 806 = 1600$", "$1600 \\div 2 = 800$"]
+          },
+          {
+            "do": "Find how far each number is from 800.",
+            "math": ["$806 - 800 = 6$ and $800 - 794 = 6$"]
+          },
+          {
+            "do": "Square the 800 and the 6, and subtract.",
+            "math": [
+              "$800^2 = 640000$ and $6^2 = 36$",
+              "$640000 - 36 = 639964$"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Round one up and one down, to keep the answer close.",
+            "math": [
+              "$415^2 = 415 \\times 415$",
+              "$415 \\times 415 ≈ 400 \\times 420$"
+            ]
+          },
+          { "do": "Multiply.", "math": ["$400 \\times 420 = 168000$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Squaring Numbers Ending in 5",
+        "steps": [
+          {
+            "do": "205 ends in 5, so its square ends in 25.",
+            "math": ["Write $\\underline{25}$"],
+            "soFar": "___[25]"
+          },
+          {
+            "do": "Leave out the 5. Multiply 20 by the next number, 21, and write that in front.",
+            "math": ["$20 \\times 21 = 420$", "Write $\\underline{420}$"],
+            "soFar": "[420]25"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "FOIL Multiplying Mixed Numbers",
+        "steps": [
+          {
+            "do": "**Fractions:** multiply the fractions.",
+            "math": ["$\\frac{3}{5} \\times \\frac{1}{2} = \\frac{3}{10}$"]
+          },
+          {
+            "do": "**Cross:** multiply each whole number by the other fraction, and add.",
+            "math": [
+              "$8 \\times \\frac{1}{2} = 4$ and $\\frac{3}{5} \\times 5 = 3$",
+              "$4 + 3 = 7$"
+            ]
+          },
+          {
+            "do": "**Whole numbers:** multiply the whole numbers, and add the 7.",
+            "math": ["$8 \\times 5 + 7 = 47$"]
+          },
+          {
+            "do": "Put both parts together.",
+            "math": ["$47 + \\frac{3}{10} = 47\\frac{3}{10}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Roots of a Quadratic",
+        "steps": [
+          {
+            "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $-15$, so just change the sign of $b$.",
+            "math": ["$-b = 15$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Factorials",
+        "steps": [
+          {
+            "do": "Divide 6! by 5!. Everything from 5 down cancels.",
+            "math": ["$6! \\div 5! = 6$"]
+          },
+          { "do": "Divide 5! by 5! too.", "math": ["$5! \\div 5! = 1$"] },
+          { "do": "Add.", "math": ["$6 + 1 = 7$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Multiplying: Same Number & Numerator",
+        "steps": [
+          {
+            "do": "Find the difference between the top and the bottom of the fraction.",
+            "math": ["$19 - 18 = 1$"]
+          },
+          {
+            "do": "Square it, and put it over 18.",
+            "math": ["$1^2 = 1$", "$\\frac{1}{18}$"]
+          },
+          {
+            "do": "The fraction is more than 1, so add the difference to 19.",
+            "math": ["$19 + 1 = 20$"]
+          },
+          {
+            "do": "Put both parts together.",
+            "math": ["$20 + \\frac{1}{18} = 20\\frac{1}{18}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Slope, Midpoint & Distance",
+        "steps": [
+          {
+            "do": "Slope is up over across. Start with the point on the right, the one with the larger $x$. Subtract the $y$ numbers.",
+            "math": ["$-2 - 6 = -8$"]
+          },
+          {
+            "do": "Subtract the $x$ numbers in the same order.",
+            "math": ["$1 - (-5) = 6$"]
+          },
+          {
+            "do": "Divide up by across.",
+            "math": ["$-8 \\div 6 = -\\frac{4}{3}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Sum of Arithmetic Sequence",
+        "steps": [
+          {
+            "do": "Find the step, then how many steps there are from the first number to the last.",
+            "math": ["$11 - 5 = 6$", "$(35 - 5) \\div 6 = 5$"]
+          },
+          {
+            "do": "There is always 1 more number than there are steps.",
+            "math": ["$5 + 1 = 6$"]
+          },
+          {
+            "do": "Pair the first number with the last, the second with the one before the last, and so on. Each pair has the same sum.",
+            "math": ["$5 + 35 = 40$"]
+          },
+          {
+            "do": "6 numbers make 3 pairs. Multiply.",
+            "math": ["$3 \\times 40 = 120$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Repeating Decimals to Fractions",
+        "steps": [
+          {
+            "do": "3 digits repeat, so put them over 999.",
+            "math": ["$.\\overline{297} = \\frac{297}{999}$"]
+          },
+          {
+            "do": "Simplify. The digits of 297 add up to 18, a multiple of 9. Divide both by 9, then by 3.",
+            "math": [
+              "$297 \\div 9 = 33$ and $999 \\div 9 = 111$",
+              "$33 \\div 3 = 11$ and $111 \\div 3 = 37$"
+            ]
+          },
+          {
+            "do": "Write the new top over the new bottom.",
+            "math": ["$\\frac{297}{999} = \\frac{11}{37}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Addition & Subtraction with Bases",
+        "steps": [
+          {
+            "do": "In the last column, 3 is less than 4, so borrow 7 from the left.",
+            "math": ["$3 + 7 - 4 = 6$"],
+            "soFar": "__[6]"
+          },
+          {
+            "do": "The 6 lent 1, so it is now 5.",
+            "math": ["$5 - 2 = 3$"],
+            "soFar": "_[3]6"
+          },
+          { "do": "Bring down the 3.", "math": [], "soFar": "[3]36" }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Round some up and some down, to keep the answer close.",
+            "math": [
+              "$33^3 = 33 \\times 33 \\times 33$",
+              "$33 \\times 33 \\times 33 ≈ 30 \\times 30 \\times 40$"
+            ]
+          },
+          {
+            "do": "Multiply the round numbers first.",
+            "math": ["$30 \\times 30 = 900$", "$900 \\times 40 = 36000$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "There are 8 choices for the first place, and 1 fewer for each place after it. Multiply the choices.",
+            "math": ["$8 \\times 7 = 56$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Polygonal Numbers",
+        "steps": [
+          {
+            "do": "A pentagonal number has a short formula. Here $n$ is 14.",
+            "math": ["$\\dfrac{n(3n - 1)}{2}$"]
+          },
+          {
+            "do": "Work out the parentheses, and multiply by 14. Take half of the even number first.",
+            "math": [
+              "$3 \\times 14 - 1 = 41$",
+              "$\\dfrac{14 \\times 41}{2} = 7 \\times 41 = 287$"
+            ]
+          },
+          {
+            "do": "The general formula gives the same. It works for every shape, and $s$ is the number of sides, 5.",
+            "math": [
+              "$\\dfrac{n(n - 1)}{2} \\times (s - 2) + n$",
+              "$\\dfrac{14 \\times 13}{2} = 91$",
+              "$91 \\times 3 + 14 = 287$"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Special Base Conversions",
+        "steps": [
+          {
+            "do": "8 is 2³, so each digit turns into 3 digits in base 2. Their places are worth 4, 2 and 1.",
+            "math": [
+              "$5 = 4 + 1 \\rightarrow 101$",
+              "$3 = 2 + 1 \\rightarrow 011$",
+              "$7 = 4 + 2 + 1 \\rightarrow 111$"
+            ]
+          },
+          {
+            "do": "Write them side by side, in order.",
+            "math": ["$101\\ \\ 011\\ \\ 111 \\rightarrow 101011111$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Percent of a Number",
+        "steps": [
+          {
+            "do": "Turn the percent into a fraction. So 105 is $\\frac{7}{20}$ of the number we want.",
+            "math": ["$35\\% = \\frac{7}{20}$"]
+          },
+          {
+            "do": "Divide by 7 to find $\\frac{1}{20}$ of it.",
+            "math": ["$105 \\div 7 = 15$"]
+          },
+          {
+            "do": "Multiply by 20 to find the whole number we want.",
+            "math": ["$15 \\times 20 = 300$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Right Triangles",
+        "steps": [
+          {
+            "do": "When the other two sides are 1 apart, they add up to the square of the short leg.",
+            "math": ["$13^2 = 169$"]
+          },
+          {
+            "do": "Take half of 169. The two sides are the whole numbers just below and just above it.",
+            "math": ["$169 \\div 2 = 84\\frac{1}{2}$", "$84 + 85 = 169$"]
+          },
+          {
+            "do": "The hypotenuse is always the longest side.",
+            "math": ["The hypotenuse is $85$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Telescoping & Infinite Sums",
+        "steps": [
+          {
+            "do": "Find $r$, the number you multiply by each time. Divide the second number by the first.",
+            "math": ["$r = 2 \\div 8 = \\frac{1}{4}$"]
+          },
+          {
+            "do": "The sum is the first number divided by $1 - r$. Find $1 - r$.",
+            "math": ["$1 - \\frac{1}{4} = \\frac{3}{4}$"]
+          },
+          {
+            "do": "To divide $8$ by $\\frac{3}{4}$, multiply by $\\frac{4}{3}$.",
+            "math": ["$8 \\times \\frac{4}{3} = \\frac{32}{3}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Roots of a Quadratic",
+        "steps": [
+          {
+            "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is $3$ and $b$ is $15$, so $-b$ is $-15$.",
+            "math": ["$-15 \\div 3 = -5$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Exponent Rules",
+        "steps": [
+          { "do": "Write 9 as a power of 3.", "math": ["$9 = 3^2$"] },
+          {
+            "do": "So $9^x$ is the square of $3^x$.",
+            "math": ["$9^x = (3^2)^x = (3^x)^2$"]
+          },
+          { "do": "Put 10 in place of $3^x$.", "math": ["$10^2 = 100$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Adding Special Squares",
+        "steps": [
+          {
+            "do": "63 is 7 times 9, so its square is 49 times as big as $9^2$.",
+            "math": ["$63 = 7 \\times 9$", "$63^2 = 49 \\times 9^2$"]
+          },
+          {
+            "do": "Together, that is 50 times $9^2$.",
+            "math": ["$9^2 + 49 \\times 9^2 = 50 \\times 9^2$"]
+          },
+          {
+            "do": "Square 9, and multiply by 50.",
+            "math": ["$9^2 = 81$", "$50 \\times 81 = 4050$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Round one up and one down, to keep the answer close.",
+            "math": ["$121 \\times 887 ≈ 120 \\times 900$"]
+          },
+          { "do": "Multiply.", "math": ["$120 \\times 900 = 108000$"] }
+        ]
+      }
     ]
   ]
 }

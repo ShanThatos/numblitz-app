@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
-import { LessonStep } from "~/lib/trickPage";
+import { Solution } from "~/lib/trickPage";
 import {
   ask,
   Subject,
@@ -20,8 +20,8 @@ export interface PrintSummary {
 /** A test on paper. It is saved, so that it can be printed again. */
 export interface PrintedTest extends PrintSummary {
   questions: TestReview["questions"];
-  /** For each question, how to work it out, or null where its trick has no steps. */
-  steps?: (LessonStep[] | null)[];
+  /** For each question, how to work it out, or null where only the answer helps. */
+  solutions?: (Solution[] | null)[];
 }
 
 /** Short enough to tell tests apart, and on all of their pages. */

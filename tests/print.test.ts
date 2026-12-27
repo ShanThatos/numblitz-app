@@ -128,7 +128,9 @@ test("prints the steps after the key, or only the key without them", () => {
   const step = (math: string) => ({ do: "Do this.", math: [math] });
   const withSteps = (math: string) => ({
     ...test80,
-    steps: test80.questions.map(() => [step(math), step(math), step(math)]),
+    solutions: test80.questions.map(() => [
+      { steps: [step(math), step(math), step(math)] },
+    ]),
   });
   const short = pagesOf(printKey(test80));
   expect(short).toBe(1);
@@ -144,9 +146,9 @@ test("prints the steps after the key, or only the key without them", () => {
 
 test("leaves questions without steps out of the solutions, and says so", () => {
   const step = { do: "Do this.", math: ["$2 + 2 = 4$"] };
-  const textOf = (steps: PrintedTest["steps"]) => {
+  const textOf = (solutions: PrintedTest["solutions"]) => {
     const text = jest.spyOn(Pdf.prototype, "box");
-    printKey({ ...test80, steps });
+    printKey({ ...test80, solutions });
     const drawn = text.mock.calls
       .map(([box]) => box.shapes.map(({ char }) => char).join(""))
       .join("");
@@ -154,14 +156,22 @@ test("leaves questions without steps out of the solutions, and says so", () => {
     return drawn.slice(drawn.indexOf("Solutions"));
   };
   const some = textOf(
-    test80.questions.map((_, i) => ([4, 36].includes(i) ? [step] : null)),
+    test80.questions.map((_, i) =>
+      [4, 36].includes(i) ? [{ steps: [step] }] : null,
+    ),
   );
   expect(some.match(/Dothis/g)).toHaveLength(2);
   expect(some).toContain("Theotheranswersareintheanswerkey.");
   // They keep the numbers they have on the test.
   expect(some).toMatch(/5\..*37\./);
-  const all = textOf(test80.questions.map(() => [step]));
+  const all = textOf(test80.questions.map(() => [{ steps: [step] }]));
   expect(all).not.toContain("Theotheranswers");
+  const both = [
+    { name: "Double & Half", steps: [step] },
+    { name: "Regular way", steps: [step] },
+  ];
+  const named = textOf([both]);
+  expect(named).toMatch(/Double&Half.*Dothis.*Regularway.*Dothis/);
 });
 
 test("prints a remainder question", () => {
@@ -214,7 +224,7 @@ test("is an empty but whole file without pages' contents", () => {
 test("the sample has 80 problems, most with steps, and fits on its pages", () => {
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(80);
-  expect(paper.steps?.filter((x) => x?.length)).toHaveLength(72);
+  expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(72);
   // It would say here which steps can't be drawn.
   const log = jest.spyOn(console, "error").mockImplementation();
   expect(printTest(paper)).toContain("/Count 2");
