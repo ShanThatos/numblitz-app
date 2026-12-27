@@ -21,6 +21,10 @@ test.each([
   ["$\\sqrt[3]{8} = 2$", "the cube root of 8 = 2"],
   ["$2,\\ \\underline{\\qquad},\\ 8$", "2, blank, 8"],
   ["What is $22072 \\pmod 9$?", "What is 22072 (mod 9)?"],
+  ["$a \\equiv b \\pmod{x + 1}$", "a is congruent to b (mod x + 1)"],
+  ["$\\angle ABC \\neq \\theta$", "angle ABC is not equal to theta"],
+  ["$\\triangle ABC$", "triangle ABC"],
+  ["$\\ln 5 + \\sin(x)$", "ln 5 + sin(x)"],
 ])("reads %s aloud", (source, expected) => {
   expect(parseMathText(source)?.speech).toBe(expected);
 });
