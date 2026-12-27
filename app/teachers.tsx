@@ -38,6 +38,7 @@ const FILES = [
 
 type Kind = Pick<PrintSummary, "subject" | "level">;
 const KIND_LEVELS = ["elementary", "middle"] as const;
+const KIND_SUBJECTS = ["number_sense", "math"] as const;
 
 const monthOf = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL yyyy");
 
@@ -144,7 +145,7 @@ const PastPrints = ({ tests }: { tests: PrintSummary[] }) => {
   );
 };
 
-/** A button for each kind of test. */
+/** A section for each school level, with a button for each type of test. */
 const KindButtons = ({
   pending,
   disabled = false,
@@ -154,25 +155,25 @@ const KindButtons = ({
 }: {
   pending: Kind | undefined;
   disabled?: boolean;
-  labelFor: (level: string) => string;
+  labelFor: (subject: string) => string;
   look?: "outline";
   onPress: (kind: Kind) => void;
 }) => {
   const wide = useWideScreen();
-  return (["number_sense", "math"] as const).map((subject) => (
-    <View key={subject} className="gap-2.5">
-      <Heading>{SUBJECTS[subject]}</Heading>
+  return KIND_LEVELS.map((level) => (
+    <View key={level} className="gap-2.5">
+      <Heading>{LEVELS[level]}</Heading>
       <View className={wide ? "flex-row gap-3" : "gap-2.5"}>
-        {KIND_LEVELS.map((level) => {
-          const label = labelFor(LEVELS[level]);
+        {KIND_SUBJECTS.map((subject) => {
+          const label = labelFor(SUBJECTS[subject]);
           return (
             <Button
-              key={level}
+              key={subject}
               className={wide ? "flex-1" : ""}
               look={look}
               loading={pending?.subject === subject && pending.level === level}
               disabled={!!pending || disabled}
-              aria-label={`${label}, ${SUBJECTS[subject].toLowerCase()}`}
+              aria-label={`${label}, ${LEVELS[level].toLowerCase()}`}
               onPress={() => {
                 onPress({ subject, level });
               }}
@@ -200,7 +201,7 @@ const NewPrints = ({ left }: { left: number }) => {
       <KindButtons
         pending={print.isPending ? print.variables : undefined}
         disabled={!left}
-        labelFor={(level) => `Print a new ${level.toLowerCase()} test`}
+        labelFor={(subject) => `Print a new ${subject.toLowerCase()} test`}
         onPress={(kind) => {
           print.mutate(kind);
         }}
@@ -240,7 +241,7 @@ const Samples = () => {
       <KindButtons
         pending={save.isPending ? save.variables : undefined}
         look="outline"
-        labelFor={(level) => `${level} sample`}
+        labelFor={(subject) => `${subject} sample`}
         onPress={(kind) => {
           save.mutate(kind);
         }}
