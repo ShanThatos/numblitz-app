@@ -294,6 +294,14 @@ const evaluate = (nodes) => {
       case "frac":
         at++;
         return evaluate(node.top) / evaluate(node.bottom);
+      case "binom": {
+        at++;
+        const n = evaluate(node.top);
+        const k = evaluate(node.bottom);
+        if (!(n >= k && k >= 0 && n <= 100)) throw new CannotTell();
+        const { factorial } = HELPERS;
+        return factorial(n) / factorial(k) / factorial(n - k);
+      }
       case "delimited": {
         at++;
         const value = evaluate(node.body);

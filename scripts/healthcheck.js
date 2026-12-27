@@ -243,6 +243,8 @@ const takeQuiz = (context, trick, isPhone = false) =>
       await page.getByText("Sign in to keep this score").waitFor();
       // The device remembers it without an account.
       await page.goto(SITE);
+      await page.getByRole("radio", { name: /^Middle/ }).click();
+      await page.getByRole("tab", { name: TABS[trick.tab] }).click();
       await page
         .getByRole("button", { name: /, [1-9]\d* of \d+ done$/ })
 
@@ -345,7 +347,12 @@ const main = async () => {
       table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
-    tricks = visible.sort((a, b) => (a.name < b.name ? -1 : 1));
+    tricks = visible
+      .map((trick) => ({
+        ...trick,
+        tab: families.find(({ name }) => name === trick.family).tab,
+      }))
+      .sort((a, b) => (a.name < b.name ? -1 : 1));
     expect(tricks.length, "there are no visible tricks");
     const missing = all.filter(
       ({ name }) => !tricks.some((trick) => trick.name === name),

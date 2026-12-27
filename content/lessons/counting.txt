@@ -108,50 +108,53 @@ check Math.log2(128)
 - 7
 why Each element is either in or out. That is 2 choices for each one. The empty set counts too.
 ## Choosing
-find combinations, n choose k
-= ${}_nC_k = \frac{n!}{k! \times (n - k)!}$
-@ ${}_nC_k$ is read **n choose k**: how many ways you can choose $k$ of $n$ things
+find combinations, n choose k, nCr
+= $\dbinom{n}{k} = \dfrac{n!}{k! \times (n - k)!}$
+@ $\binom{n}{k}$ is read **n choose k**: how many ways you can choose $k$ of $n$ things
+@ ${}_nC_k$ and $C(n, k)$ mean the same. The C stands for combinations
 @ $5!$ means $5 \times 4 \times 3 \times 2 \times 1$
 when The order does not matter, as for a team
 ? How many ways can you choose 3 of 8 players? ==> 56
 check 8*7*6/6
 1. Write it as a choose problem, and use the formula.
-- ${}_8C_3 = \dfrac{8!}{3! \times 5!}$
+- $\dbinom{8}{3} = \dfrac{8!}{3! \times 5!}$
 2. Cancel the bigger factorial. One number is left on top for each choice.
 - $\dfrac{8!}{3! \times 5!}$ = {8 × 7 × 6/3 × 2 × 1}
 3. Cancel what you can, and multiply.
 - {8 × 7 × 6/6} = 8 × 7 = 56
-table Without the factorials : ${}_nC_2$ > $\dfrac{n \times (n - 1)}{2 \times 1}$ ; ${}_nC_3$ > $\dfrac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
+table Without the factorials : $\dbinom{n}{2}$ > $\dfrac{n \times (n - 1)}{2 \times 1}$ ; $\dbinom{n}{3}$ > $\dfrac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
 + Choose 2: take half : How many ways can you choose 2 of 9 players? ==> 36
 check 9*8/2
-- ${}_9C_2 = \dfrac{9!}{2! \times 7!}$
+- $\dbinom{9}{2} = \dfrac{9!}{2! \times 7!}$
 - $\dfrac{9!}{2! \times 7!}$ = {9 × 8/2 × 1}
 - {9 × 8/2} = 9 × 4 = 36
 + Handshakes: each one is a choice of 2 people : 12 people all shake hands with each other once. How many handshakes is that? ==> 66
 check 12*11/2
-- ${}_{12}C_2 = \dfrac{12!}{2! \times 10!}$
+- $\dbinom{12}{2} = \dfrac{12!}{2! \times 10!}$
 - $\dfrac{12!}{2! \times 10!}$ = {12 × 11/2 × 1}
 - {12 × 11/2} = 6 × 11 = 66
 + Rectangles: choose 2 lines each way : How many rectangles are in a grid that is 3 squares wide and 4 squares tall? ==> 60
 check 60
-- It has 4 lines one way and 5 the other: ${}_4C_2$ and ${}_5C_2$
+- It has 4 lines one way and 5 the other: $\dbinom{4}{2}$ and $\dbinom{5}{2}$
 - {4 × 3/2} = 6 ; {5 × 4/2} = 10
 - 6 × 10 = 60
-tip Choosing 7 of 10 is the same as leaving out 3 of 10, so ${}_{10}C_7 = {}_{10}C_3$.
+tip Choosing 7 of 10 is the same as leaving out 3 of 10, so $\binom{10}{7} = \binom{10}{3}$.
 why There are 8 choices for the first player, 7 for the second and 6 for the third. That is the top.
 why The same 3 players can be picked in 3 × 2 × 1 = 6 orders, and they are still one team. So divide by 6.
 ## In order
-find permutations, arrangements
+find permutations, arrangements, nPr
+= ${}_nP_k = \dfrac{n!}{(n - k)!}$
+@ ${}_nP_k$ is how many ways you can put $k$ of $n$ things in order. Some write $P(n, k)$. The P stands for permutations
 when The order matters, as in a race or a line
 ? 9 runners race. How many ways can first, second and third place turn out? ==> 504
 check 9*8*7
 1. Write the number of choices for each place. Someone who has a place can’t have another.
-- 9, then 8, then 7
+- ${}_9P_3 = 9 \times 8 \times 7$
 2. Multiply.
 - 9 × 8 = 72 ; 72 × 7 = 504
 + Everyone gets a place: a factorial : How many ways can 5 people stand in a line? ==> 120
 check 120
-- 5, then 4, 3, 2 and 1
+- ${}_5P_5 = 5 \times 4 \times 3 \times 2 \times 1$
 - 5! = 120
 + One of each kind: all choices stay open : You have 4 shirts, 3 pairs of pants and 5 hats. How many outfits with one of each can you make? ==> 60
 check 60
@@ -177,7 +180,7 @@ check 4/10
 + Coins: 2 ways for each coin : You flip 4 coins. What is the probability of exactly 2 heads? ==> {3/8}
 check range(0,15).filter(x=>x.toString(2).replaceAll("0","").length===2).length/16
 - 2^4 = 16
-- Choose which 2 of the 4 are heads: ${}_4C_2 = \frac{4 \times 3}{2 \times 1} = 6$
+- Choose which 2 of the 4 are heads: $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
 - {6/16} = {3/8}
 + Cards: 4 of each kind, 13 of each suit : You draw one card from a deck of 52. What is the probability that it is a king? ==> {1/13}
 check 4/52
@@ -224,8 +227,8 @@ say Give 4 cookies to 3 children. Draw the cookies as stars, and put 2 bars betw
 picture starsbars : 4 cookies for 3 children: 2, 1 and 1
 say Each way to share is a row of 4 stars and 2 bars. That is **stars and bars**.
 learn Choosing is the same
-say In a row of stars and bars, only the places of the bars matter. There are 6 places, and you choose 2 of them. That is written ${}_6C_2$ and read “6 choose 2”.
-show ${}_6C_2 = \dfrac{6 \times 5}{2 \times 1} = 15$
+say In a row of stars and bars, only the places of the bars matter. There are 6 places, and you choose 2 of them. That is written $\binom{6}{2}$ and read “6 choose 2”.
+show $\dbinom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$
 ## Letters
 find rearranging letters, anagrams, letters of a word, repeated letters, Mississippi
 = $\frac{n!}{a! \times b! \times \dots}$
@@ -297,7 +300,7 @@ check 120-48
 why Each order around the table can be turned in 5 ways, and all of them look the same. So 5! ÷ 5 = 4!.
 ## Stars & bars
 find stars and bars, sticks and stones, balls and urns, sharing candies, whole number solutions
-= $\text{ways} = {}_{n + k - 1}C_{k - 1}$
+= $\text{ways} = \dbinom{n + k - 1}{k - 1}$
 @ $n$ = how many equal things you share (the stars)
 @ $k$ = how many people or kinds there are. It takes $k - 1$ bars to separate them
 when The things are all alike, and someone may get none
@@ -306,19 +309,19 @@ check 28
 1. Draw a star for each cookie, and a bar between the children.
 - 6 stars and 2 bars make 8 places
 2. Choose the places of the bars.
-- ${}_8C_2 = \dfrac{8 \times 7}{2 \times 1} = 28$
+- $\dbinom{8}{2} = \dfrac{8 \times 7}{2 \times 1} = 28$
 + Everyone gets at least one: hand those out first : How many ways can you share 8 cookies among 3 children, if each gets at least one? ==> 21
 check 21
 - 8 − 3 = 5, so 5 stars and 2 bars make 7 places
-- ${}_7C_2 = \dfrac{7 \times 6}{2 \times 1} = 21$
+- $\dbinom{7}{2} = \dfrac{7 \times 6}{2 \times 1} = 21$
 + Kinds instead of people : A shop has 4 kinds of donuts. How many different boxes of 5 donuts are there? ==> 56
 check 56
 - 5 stars and 3 bars make 8 places
-- ${}_8C_3 = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$
+- $\dbinom{8}{3} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$
 + An equation : How many whole-number solutions, with 0 allowed, does $a + b + c = 10$ have? ==> 66
 check 66
 - 10 stars and 2 bars make 12 places
-- ${}_{12}C_2 = \dfrac{12 \times 11}{2 \times 1} = 66$
+- $\dbinom{12}{2} = \dfrac{12 \times 11}{2 \times 1} = 66$
 tip With only 2 people it is easy: the first gets 0, 1, 2 and so on up to $n$. That is $n + 1$ ways.
 ## No two touch
 find gaps, not next to each other, nonadjacent
@@ -330,12 +333,12 @@ check 20
 2. Count the gaps between them and at both ends.
 - 5 + 1 = 6 gaps
 3. Choose a gap for each of the rest.
-- ${}_6C_3 = \dfrac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$
+- $\dbinom{6}{3} = \dfrac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$
 + Empty chairs : 3 people sit in a row of 7 chairs. No two sit next to each other. How many ways can you choose the chairs? ==> 10
 check 10
 - 7 − 3 = 4 empty chairs
 - 4 + 1 = 5 gaps
-- ${}_5C_3 = \dfrac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$
+- $\dbinom{5}{3} = \dfrac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$
 + People are all different: order them too : 4 boys and 2 girls stand in a line. The girls don’t stand side by side. How many ways are there? ==> 480
 check 24*20
 - The boys: 4! = 24 orders
@@ -355,25 +358,25 @@ learn It is Pascal’s triangle
 say Turn the picture, so that A is at the top. Each number is the sum of the two above it, with 1s at the ends.
 show 1 ; 1 $\quad$ 1 ; 1 $\quad$ 2 $\quad$ 1 ; 1 $\quad$ 3 $\quad$ 3 $\quad$ 1
 learn Or choose
-say Every way from A to B has 5 steps, and 2 of them go up. Choose which 2. That is written ${}_5C_2$ and read “5 choose 2”.
-show ${}_5C_2 = \dfrac{5 \times 4}{2 \times 1} = 10$
+say Every way from A to B has 5 steps, and 2 of them go up. Choose which 2. That is written $\binom{5}{2}$ and read “5 choose 2”.
+show $\dbinom{5}{2} = \dfrac{5 \times 4}{2 \times 1} = 10$
 ## Count the paths
 find walking blocks, city blocks, shortest paths, taxicab
-= $\text{paths} = {}_{a + b}C_{b}$
+= $\text{paths} = \dbinom{a + b}{b}$
 @ $a$ = blocks one way, $b$ = blocks the other way
 ? You walk 4 blocks east and 3 blocks north, only east or north. How many ways are there? ==> 35
 check 35
 1. Count all the blocks.
 - 4 + 3 = 7
 2. Choose which of them go north.
-- ${}_7C_3 = \dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$
+- $\dbinom{7}{3} = \dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$
 + Through a place: multiply both parts : You walk 4 blocks east and 3 north, past a shop that is 2 blocks east and 1 north of the start. How many ways are there? ==> 18
 check 18
 - To the shop: 3 blocks, 1 north. After it: 4 blocks, 2 north.
-- ${}_3C_1 \times {}_4C_2 = 3 \times 6 = 18$
+- $\dbinom{3}{1} \times \dbinom{4}{2} = 3 \times 6 = 18$
 + A corner is closed: take away the ways through it : You walk 4 blocks east and 3 north. The corner 2 blocks east and 1 north is closed. How many ways are left? ==> 17
 check 17
-- All ways: ${}_7C_3 = 35$
+- All ways: $\dbinom{7}{3} = 35$
 - Through that corner: 3 × 6 = 18 ; 35 − 18 = 17
 tip If some streets are missing, write the number of ways at each corner, and add as you go.
 ## 3D paths
@@ -415,7 +418,7 @@ why The last step onto stair 6 came from stair 5 or stair 4. So the ways to 6 ar
 ## Pascal’s triangle
 find Pascal, rows of Pascal’s triangle, binomial coefficients
 = $\text{sum of row } n = 2^n$
-| the numbers in row $n$ : ${}_nC_0,\ {}_nC_1,\ {}_nC_2,\ \dots$
+| the numbers in row $n$ : $\dbinom{n}{0},\ \dbinom{n}{1},\ \dbinom{n}{2},\ \dots$
 when You need the numbers or the sum of a row. The 1 at the top is row 0
 ? What is the sum of the numbers in row 7 of Pascal’s triangle? ==> 128
 check 128
@@ -423,29 +426,29 @@ check 128
 - 2^7 = 128
 + One number: it is a choose number. Count from 0 : What is the third number in row 8? ==> 28
 check 28
-- The first number is ${}_8C_0$, so the third is ${}_8C_2 = \dfrac{8 \times 7}{2 \times 1} = 28$
+- The first number is $\dbinom{8}{0}$, so the third is $\dbinom{8}{2} = \dfrac{8 \times 7}{2 \times 1} = 28$
 + All rows together: 1 less than the next power : What is the sum of all numbers in rows 0 to 6? ==> 127
 check 127
 - 2^7 − 1 = 127
 table The first rows : row 0 > 1 ; row 1 > 1, 1 ; row 2 > 1, 2, 1 ; row 3 > 1, 3, 3, 1 ; row 4 > 1, 4, 6, 4, 1 ; row 5 > 1, 5, 10, 10, 5, 1 ; row 6 > 1, 6, 15, 20, 15, 6, 1
 ## Multiply out
 find binomial theorem, binomial expansion, coefficient
-= $(x + y)^n = {}_nC_0\, x^n + {}_nC_1\, x^{n - 1}y + \dots + {}_nC_n\, y^n$
+= $(x + y)^n = \dbinom{n}{0} x^n + \dbinom{n}{1} x^{n - 1}y + \dots + \dbinom{n}{n} y^n$
 when You need one term of a power such as $(x + y)^5$. This is the **binomial theorem**
 when They ask for a **coefficient**: the number in front of the letters
 ? What number stands before $x^3y^2$ in $(x + y)^5$? ==> 10
 check 10
 1. The number is in row 5 of Pascal’s triangle. Choose which 2 of the 5 parentheses give a $y$.
-- ${}_5C_2 = \dfrac{5 \times 4}{2 \times 1} = 10$
+- $\dbinom{5}{2} = \dfrac{5 \times 4}{2 \times 1} = 10$
 2. If numbers stand with the letters, multiply by their powers too.
 - 10
 + A number instead of $y$ : What number stands before $x^2$ in $(x + 3)^4$? ==> 54
 check 54
-- ${}_4C_2 = \dfrac{4 \times 3}{2 \times 1} = 6$
+- $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
 - 3^2 = 9 ; 6 × 9 = 54
 + Mind the sign : What number stands before $a^2b^3$ in $(a - 2b)^5$? ==> −80
 check -80
-- ${}_5C_3 = {}_5C_2 = 10$
+- $\dbinom{5}{3} = \dbinom{5}{2} = 10$
 - (−2)^3 = −8 ; 10 × (−8) = −80
 tip All the numbers of $(x + y)^n$ add up to $2^n$. Put 1 in place of each letter to see it.
 

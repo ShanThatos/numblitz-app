@@ -195,6 +195,27 @@ const kindsOf = (nodes: TexNode[]) => {
   return kinds;
 };
 
+/** Puts parentheses around a box, as tall as it needs. */
+const fenced = (
+  open: string,
+  close: string,
+  body: Box,
+  style: Style,
+): [number, ...Box[]] => {
+  const { axis } = style.font;
+  const tall = 2 * Math.max(body.height - axis, body.depth + axis);
+  const [left, right] = [open, close].map((char) => {
+    const box = tallEnough(char, tall * 0.88, style);
+    return { box, y: axis - (box.height - box.depth) / 2 };
+  });
+  return [
+    left.box.width + body.width + right.box.width,
+    place(left.box, 0, left.y),
+    place(body, left.box.width, 0),
+    place(right.box, left.box.width + body.width, right.y),
+  ];
+};
+
 const nodeBox = (node: TexNode, style: Style): Box => {
   const { axis, rules } = style.font;
   const rule = rules[style.weight];
@@ -250,6 +271,25 @@ const nodeBox = (node: TexNode, style: Style): Box => {
         },
       );
     }
+    case "binom": {
+      const scale = node.large ? 1 : 0.8;
+      const inside = { ...style, small: !node.large };
+      const gap = node.large ? 0.14 : 0.1;
+      const top = place(rowBox(node.top, inside), 0, 0, scale);
+      const bottom = place(rowBox(node.bottom, inside), 0, 0, scale);
+      const width = Math.max(top.width, bottom.width);
+      const digit = 0.666 * scale;
+      const stack = overlay(
+        width,
+        place(top, (width - top.width) / 2, axis + gap + top.depth),
+        place(
+          bottom,
+          (width - bottom.width) / 2,
+          axis - gap - Math.max(bottom.height, digit),
+        ),
+      );
+      return overlay(...fenced("(", ")", stack, style));
+    }
     case "script": {
       const mark = node.sup?.[0];
       if (mark?.type === "symbol" && mark.char === "∘") {
@@ -283,7 +323,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     }
     case "delimited": {
       const body = rowBox(node.body, style);
-      const tall = 2 * Math.max(body.height - axis, body.depth + axis);
       if (node.open === "|") {
         // Bars around a fraction are plain lines, as tall as it.
         const bar = character("|", style);
@@ -307,16 +346,7 @@ const nodeBox = (node: TexNode, style: Style): Box => {
           place(side, bar.width + body.width, 0),
         );
       }
-      const [open, close] = [node.open, node.close].map((char) => {
-        const box = tallEnough(char, tall * 0.88, style);
-        return { box, y: axis - (box.height - box.depth) / 2 };
-      });
-      return overlay(
-        open.box.width + body.width + close.box.width,
-        place(open.box, 0, open.y),
-        place(body, open.box.width, 0),
-        place(close.box, open.box.width + body.width, close.y),
-      );
+      return overlay(...fenced(node.open, node.close, body, style));
     }
     case "sqrt": {
       const body = rowBox(node.body, style);
