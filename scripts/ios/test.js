@@ -840,12 +840,10 @@ const main = async () => {
     await sleep(800);
     phone.shot("misses");
     await phone.saveTree("misses");
-    if (await hasNow("Show the steps")) {
-      await phone.tap("Show the steps");
-      await phone.find("Hide the steps");
-      await sleep(800);
-      phone.shot("misses with steps");
-    }
+    await phone.tapFirst("Show the steps");
+    await phone.find("Hide the steps");
+    await sleep(800);
+    phone.shot("misses with steps");
   });
 
   await check("tricks that explain an idea", async () => {
