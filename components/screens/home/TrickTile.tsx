@@ -36,7 +36,7 @@ export const TrickTile = memo(function TrickTile({
         : `, best score ${score.toFixed(0)}%`;
   const width = mathWidth(fromNotation(trick.example), 700);
   // Long examples get smaller, to fit a tile on the narrowest phones.
-  const small = Math.max(14.5, Math.min(19, 106 / width));
+  const small = Math.max(13.5, Math.min(19, 106 / width));
   // Beside an example that needs the whole tile, the mark moves to the name.
   const isBelow = !!room && small * width + 24 > room;
   return (

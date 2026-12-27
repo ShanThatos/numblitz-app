@@ -160,12 +160,25 @@ const isMath = (token: string, before = "", after = "") => {
   return !/[a-zA-Z]{2,}|\d[a-z]\b|[“”’"]/.test(bare) && /[\d(]/.test(bare);
 };
 
+/** √(6 + √(6 + …)): one root that has everything else in it. */
+const nestedRoots = (source: string): string =>
+  source.replace(
+    /√\((.*)\)/,
+    (_, inside: string) => `\\sqrt{${nestedRoots(inside)}}`,
+  );
+
 /**
  * Turns our short notation into text with LaTeX: {3/5} is a fraction, x^2 a
  * power, 14_5 a base, and {.3~6} digits that repeat. The tiles and the search
  * use it. In prose, a number on its own stays a word.
  */
-export const fromNotation = (source: string, prose = false) => {
+export const fromNotation = (written: string, prose = false): string => {
+  if (/^√\(.*\)$/.test(written)) return `$${nestedRoots(written)}$`;
+  // Lexend has only ¹, ² and ³.
+  const source = written.replace(
+    /[¹²³]*[⁰⁴-⁹][⁰¹²³⁴-⁹]*/g,
+    (digits) => `^${digits.normalize("NFKC")}`,
+  );
   // A comma or a point after a number belongs to the sentence.
   const tokens = [
     ...source.matchAll(/((?:\{[^}]*\}|\S)+?)([,.:;?!]*)(?:\s+|$)/g),

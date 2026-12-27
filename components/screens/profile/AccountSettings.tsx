@@ -1,4 +1,3 @@
-import { ComponentProps } from "react";
 import { useMembership } from "~/api/membership";
 import { useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
@@ -152,22 +151,15 @@ const StudentCard = () => {
   );
 };
 
-const HELP: ComponentProps<typeof LinkRows>["rows"] = [
-  { title: "Help", href: "/support" },
-  { title: "Privacy policy", href: "/privacy" },
-];
-
 /** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
   const { session } = useSession();
-  // Signed out, the policy stands beside the sign-in buttons.
-  const rows = session ? HELP : HELP.slice(0, 1);
   return (
     <>
       {session && <StudentCard />}
       {session && <MembershipRow />}
       <Colors />
-      <LinkRows rows={rows} />
+      <LinkRows rows={[{ title: "Help", href: "/support" }]} />
       {session && (
         <View className="gap-3">
           <Button

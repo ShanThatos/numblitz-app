@@ -120,6 +120,7 @@ export function ProgressView({
 
   return (
     <BandPage
+      isSection
       panel={
         <View className="gap-3">
           <View className="min-h-11 flex-row items-center">

@@ -4,7 +4,6 @@ import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { IconButton } from "~/components/ui/IconButton";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
-import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import { useNavigation, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
@@ -60,7 +59,6 @@ export default function AccountScreen() {
             router.dismissTo("/");
           }}
         />
-        <SmallPrint hasPrivacy={false} className="items-center" />
       </View>
     </SectionPage>
   );
