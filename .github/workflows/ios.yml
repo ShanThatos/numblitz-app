@@ -253,7 +253,10 @@ jobs:
           cp -R build/NumBlitz.app "$products/"
       - name: Start the simulator
         run: |
-          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
+          xcrun simctl list runtimes
+          # The pretend store fails on 26.3 to 26.5, and the app then asks the real one:
+          # https://developer.apple.com/forums/thread/826971
+          runtime="$(xcrun simctl list runtimes -j | jq -er '[.runtimes[] | select(.platform == "iOS" and .isAvailable and (.version | split(".") | map(tonumber)) < [26, 3])] | last.identifier')"
           UDID="$(xcrun simctl create store "iPhone 17" "$runtime")"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$UDID" -b > boot.log

@@ -2,6 +2,7 @@ import StoreKitTest
 import XCTest
 
 /// Buys the membership in Apple's pretend store, where no money moves and nothing reaches Apple.
+/// The price there is a cent lower than the real one, which shows that it isn't the real store.
 /// `scripts/ios/backend.js` stands in for our server, and believes every purchase it is told about.
 final class StoreTests: XCTestCase {
   private let app = XCUIApplication()
@@ -52,7 +53,7 @@ final class StoreTests: XCTestCase {
 
     app.launch()
     openMembership()
-    expect(text("$12.99"), "price while signed out")
+    expect(text("$12.98"), "price while signed out")
 
     text("Continue with Google").tap()
     let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -63,7 +64,7 @@ final class StoreTests: XCTestCase {
     if text("Not now").waitForExistence(timeout: 15) { text("Not now").tap() }
     if !text("Join for").waitForExistence(timeout: 10) { openMembership() }
 
-    expect(text("Join for $12.99 a month"), "button to join")
+    expect(text("Join for $12.98 a month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
     text("Restore a purchase").tap()
     let cancel = system.buttons["Cancel"]
