@@ -1,6 +1,6 @@
 # factorials
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
-inside Dividing and adding them
+inside Dividing, adding, zeros at the end
 find exclamation mark
 ## Dividing
 = $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
@@ -67,11 +67,32 @@ table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
 check 6
 - 720 ÷ 2 = 360 ; 360 ÷ 3 = 120 ; 120 ÷ 4 = 30 ; 30 ÷ 5 = 6 ; 6 ÷ 6 = 1
 - The last number was 6, so $n = 6$
+## Zeros at the end
+find trailing zeros
+when They ask how many zeros are at the end of a factorial
+? How many zeros are at the end of $60!$? ==> 14
+check 12+2
+1. Each zero needs a 2 and a 5, and the 5s are rare. Divide by 5, and ignore the remainder.
+- 60 ÷ 5 = 12
+2. 25 has two 5s, so divide by 25 too.
+- 60 ÷ 25 = 2R10
+3. Add.
+- 12 + 2 = 14
++ Less than 25 : How many zeros are at the end of $23!$? ==> 4
+check 4
+- 23 ÷ 5 = 4R3
+- Nothing to add
+- 4
++ 125 has three 5s : How many zeros are at the end of $130!$? ==> 32
+check 26+5+1
+- 130 ÷ 5 = 26
+- 130 ÷ 25 = 5R5 ; 130 ÷ 125 = 1R5
+- 26 + 5 + 1 = 32
 
 # counting_probability
-> Count without making a list. Probability puts one count over another.
-inside Combinations, permutations
-find combinatorics
+> Count without making a list. Ask first: does the order matter?
+inside Choosing, ordering, subsets
+find combinatorics, counting, how many ways
 ## The idea
 = 2 × 3 = 6
 learn Multiply the choices
@@ -83,10 +104,6 @@ learn Does the order matter?
 say In a race, Ana, Ben, Cal is not the same as Cal, Ben, Ana. But as a team of 3, it is the same team.
 show 3 × 2 × 1 = 6
 say 3 people can stand in 6 orders. So if the order doesn’t matter, you have counted each team 6 times. Divide by 6.
-learn Probability is a fraction
-say Put the ways that you want over all the ways. Each way must be just as likely as the others. A die has 6 sides, and one of them is a 4:
-show {1/6}
-say 0 means that it never happens, and 1 means that it always does.
 ## Subsets
 find sets, power set
 = $\text{subsets} = 2^n$
@@ -160,7 +177,45 @@ check 120
 check 60
 - 4, 3 and 5
 - 4 × 5 = 20 ; 20 × 3 = 60
-## Probability
+
+# pigeonhole_principle
+> How many must you take to be sure? Imagine the worst luck, and add 1.
+inside Socks in the dark, being sure
+find pigeonhole principle, socks in a drawer, at least how many
+when You must be sure, however unlucky you are
+? A drawer has socks in 4 colors. How many must you take in the dark to be sure of 2 of the same color? ==> 5
+check 5
+1. Imagine the worst luck. How many can you take without getting what you want?
+- One of each color: 4
+2. Add 1. The next one must do it.
+- 4 + 1 = 5
++ Three of the same : A drawer has socks in 4 colors. How many must you take to be sure of 3 of the same color? ==> 9
+check 9
+- Two of each color: 2 × 4 = 8
+- 8 + 1 = 9
++ One certain color: all the others may come first : A bag has 6 red, 4 blue and 5 green marbles. How many must you take to be sure of a red one? ==> 10
+check 10
+- All the blue and green ones: 4 + 5 = 9
+- 9 + 1 = 10
+why With 4 holes and 5 pigeons, two pigeons must share a hole. So this is called the **pigeonhole principle**.
+
+# probability
+> How likely is it? Put the ways that you want over all the ways.
+inside Dice, cards, coins, marbles
+find probability, chance
+## The idea
+= $\frac{\text{ways you want}}{\text{all ways}}$
+learn Probability is a fraction
+say Put the ways that you want over all the ways. Each way must be just as likely as the others. A die has 6 sides, and one of them is a 4:
+show {1/6}
+say 0 means that it never happens, and 1 means that it always does.
+learn “And” means multiply
+say Roll a die twice. A 6 comes {1/6} of the time. A second 6 comes {1/6} of those times.
+show {1/6} × {1/6} = {1/36}
+learn “Or” means add
+say A 5 or a 6 on one roll: both can’t happen together, so add.
+show {1/6} + {1/6} = {1/3}
+## Count the ways
 find chance, dice, coins, odds, likely
 = $\text{probability} = \frac{\text{ways you want}}{\text{all ways}}$
 ? You roll two dice. What is the probability that they add to 9? ==> {1/9}
@@ -192,28 +247,53 @@ check 3/8
 - 3 + 5 = 8
 - 3
 - {3/8}
-## Pigeonhole
-find pigeonhole principle, socks in a drawer, at least how many
-when You must be sure, however unlucky you are
-? A drawer has socks in 4 colors. How many must you take in the dark to be sure of 2 of the same color? ==> 5
-check 5
-1. Imagine the worst luck. How many can you take without getting what you want?
-- One of each color: 4
-2. Add 1. The next one must do it.
-- 4 + 1 = 5
-+ Three of the same : A drawer has socks in 4 colors. How many must you take to be sure of 3 of the same color? ==> 9
-check 9
-- Two of each color: 2 × 4 = 8
-- 8 + 1 = 9
-+ One certain color: all the others may come first : A bag has 6 red, 4 blue and 5 green marbles. How many must you take to be sure of a red one? ==> 10
-check 10
-- All the blue and green ones: 4 + 5 = 9
-- 9 + 1 = 10
-why With 4 holes and 5 pigeons, two pigeons must share a hole. So this is called the **pigeonhole principle**.
+## Two in a row
+find without replacement, with replacement, independent events, drawing marbles
+= $P(\text{first}) \times P(\text{second})$
+@ $P$ is short for probability. For the second, the first has already happened
+? A bag has 3 red and 5 blue marbles. You take 2 and don’t put the first one back. What is the probability that both are blue? ==> {5/14}
+check 5/8*4/7
+1. Write the probability for the first one.
+- 5 of 8 are blue, so {5/8}
+2. Take that one away. Write the probability for the second.
+- 4 of 7 are blue now, so {4/7}
+3. Multiply.
+- {5/8} × {4/7} = {5/14}
++ You put it back: nothing changes : A bag has 3 red and 5 blue marbles. You take one, put it back and take one again. What is the probability that both are red? ==> {9/64}
+check 9/64
+- 3 of 8 are red, so {3/8}
+- Still {3/8}
+- {3/8} × {3/8} = {9/64}
++ One of each: there are two orders : A bag has 3 red and 5 blue marbles. You take 2. What is the probability of one of each color? ==> {15/28}
+check 2*3*5/56
+- First red: {3/8}
+- Then blue: {5/7}
+- {3/8} × {5/7} = {15/56} ; 2 × {15/56} = {15/28}
+## This or that
+find mutually exclusive, add probabilities
+= $P(A) + P(B) - P(\text{both})$
+? You draw a card from a deck of 52. What is the probability that it is a king or a heart? ==> {4/13}
+check 16/52
+1. Count each kind.
+- 4 kings and 13 hearts
+2. Subtract what you counted twice.
+- 1 king of hearts: 4 + 13 − 1 = 16
+3. Put it over all the ways.
+- {16/52} = {4/13}
++ Both can’t happen: subtract nothing : You roll two dice. What is the probability that they add to 7 or 11? ==> {2/9}
+check 8/36
+- 6 ways for 7 and 2 ways for 11
+- 6 + 2 − 0 = 8
+- {8/36} = {2/9}
++ One die : You roll a die. What is the probability that the number is even or more than 4? ==> {2/3}
+check 4/6
+- 3 even numbers, and 2 numbers more than 4
+- 6 is both: 3 + 2 − 1 = 4
+- {4/6} = {2/3}
 
 # arrangements
 > Count the orders as if everything were different. Then divide by the swaps that change nothing.
-inside Letters, round tables, sharing
+inside Letters, lines, round tables
 find permutations, arrangements, ways to order, seating
 ## The idea
 = {3!/2!} = 3
@@ -223,12 +303,7 @@ show BEE, EBE, EEB
 say So the 6 orders come in pairs that look the same. Divide by 2! = 2.
 learn Many problems are letters in disguise
 say Walk 3 blocks east and 2 blocks north. Each way is a row of 3 E’s and 2 N’s, such as EENEN.
-say Give 4 cookies to 3 children. Draw the cookies as stars, and put 2 bars between the children. The picture at the top shows 2 cookies, 1 cookie and 1 cookie.
-picture starsbars : 4 cookies for 3 children: 2, 1 and 1
-say Each way to share is a row of 4 stars and 2 bars. That is **stars and bars**.
-learn Choosing is the same
-say In a row of stars and bars, only the places of the bars matter. There are 6 places, and you choose 2 of them. That is written $\binom{6}{2}$ and read “6 choose 2”.
-show $\dbinom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$
+say A row of 4 red and 3 blue beads is a word too, with 4 R’s and 3 B’s.
 ## Letters
 find rearranging letters, anagrams, letters of a word, repeated letters, Mississippi
 = $\frac{n!}{a! \times b! \times \dots}$
@@ -298,7 +373,40 @@ check 120-48
 - All ways: 6 − 1 = 5, and 5! = 120
 - Together: 4! × 2! = 48 ; 120 − 48 = 72
 why Each order around the table can be turned in 5 ways, and all of them look the same. So 5! ÷ 5 = 4!.
-## Stars & bars
+## No two touch
+find gaps, not next to each other, nonadjacent
+when Some things in a row must not be next to each other
+? How many ways can you put 5 white and 3 black tiles in a row, so that no two black tiles touch? ==> 20
+check 20
+1. Put the others in a row first.
+- 5 white tiles
+2. Count the gaps between them and at both ends.
+- 5 + 1 = 6 gaps
+3. Choose a gap for each of the rest.
+- $\dbinom{6}{3} = \dfrac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$
++ Empty chairs : 3 people sit in a row of 7 chairs. No two sit next to each other. How many ways can you choose the chairs? ==> 10
+check 10
+- 7 − 3 = 4 empty chairs
+- 4 + 1 = 5 gaps
+- $\dbinom{5}{3} = \dfrac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$
++ People are all different: order them too : 4 boys and 2 girls stand in a line. The girls don’t stand side by side. How many ways are there? ==> 480
+check 24*20
+- The boys: 4! = 24 orders
+- 4 + 1 = 5 gaps
+- 5 gaps for the first girl, 4 for the second: 5 × 4 = 20 ; 24 × 20 = 480
+
+# stars_and_bars
+> To share things that are all alike, draw them as stars, and put bars between the people.
+inside Sharing things that are alike
+## The idea
+= $\dbinom{6}{2} = 15$
+picture starsbars : 4 cookies for 3 children: 2, 1 and 1
+learn Draw the cookies as stars
+say Give 4 cookies to 3 children. Draw a star for each cookie, and put 2 bars between the children. The picture at the top shows 2 cookies, 1 cookie and 1 cookie.
+learn Count the rows of stars and bars
+say Each way to share is one such row, and each row is a way to share. So only the places of the bars matter. There are 6 places, and you choose 2 of them.
+show $\dbinom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$
+## Share things
 find stars and bars, sticks and stones, balls and urns, sharing candies, whole number solutions
 = $\text{ways} = \dbinom{n + k - 1}{k - 1}$
 @ $n$ = how many equal things you share (the stars)
@@ -323,40 +431,16 @@ check 66
 - 10 stars and 2 bars make 12 places
 - $\dbinom{12}{2} = \dfrac{12 \times 11}{2 \times 1} = 66$
 tip With only 2 people it is easy: the first gets 0, 1, 2 and so on up to $n$. That is $n + 1$ ways.
-## No two touch
-find gaps, not next to each other, nonadjacent
-when Some things in a row must not be next to each other
-? How many ways can you put 5 white and 3 black tiles in a row, so that no two black tiles touch? ==> 20
-check 20
-1. Put the others in a row first.
-- 5 white tiles
-2. Count the gaps between them and at both ends.
-- 5 + 1 = 6 gaps
-3. Choose a gap for each of the rest.
-- $\dbinom{6}{3} = \dfrac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$
-+ Empty chairs : 3 people sit in a row of 7 chairs. No two sit next to each other. How many ways can you choose the chairs? ==> 10
-check 10
-- 7 − 3 = 4 empty chairs
-- 4 + 1 = 5 gaps
-- $\dbinom{5}{3} = \dfrac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$
-+ People are all different: order them too : 4 boys and 2 girls stand in a line. The girls don’t stand side by side. How many ways are there? ==> 480
-check 24*20
-- The boys: 4! = 24 orders
-- 4 + 1 = 5 gaps
-- 5 gaps for the first girl, 4 for the second: 5 × 4 = 20 ; 24 × 20 = 480
 
 # grid_paths
 > To count the ways to a corner, add the ways to the corners before it.
-inside Streets, 3D lattices, stairs
+inside Streets, closed corners, 3D paths
 find lattice paths, grid paths, street map, routes
 ## The idea
 = 3 + 3 = 6
 learn Add at each corner
 say You start at A and walk only right or up. There is only 1 way to each corner on the bottom and on the left side. You reach any other corner from the left or from below, so add those two numbers.
 picture gridpaths : 10 ways from A to B
-learn It is Pascal’s triangle
-say Turn the picture, so that A is at the top. Each number is the sum of the two above it, with 1s at the ends.
-show 1 ; 1 $\quad$ 1 ; 1 $\quad$ 2 $\quad$ 1 ; 1 $\quad$ 3 $\quad$ 3 $\quad$ 1
 learn Or choose
 say Every way from A to B has 5 steps, and 2 of them go up. Choose which 2. That is written $\binom{5}{2}$ and read “5 choose 2”.
 show $\dbinom{5}{2} = \dfrac{5 \times 4}{2 \times 1} = 10$
@@ -397,7 +481,10 @@ check 720/8
 check 6
 - 1 + 1 + 1 = 3
 - 3! = 3 × 2 × 1 = 6
-## Stairs
+
+# climbing_stairs
+> To count the ways to a stair, add the ways to the stairs that you can come from.
+inside Steps of 1 or 2, no two heads
 find climbing stairs, steps, Fibonacci, recursion
 when You can take steps of different sizes. Add the ways to each place that is one step before
 ? You climb 6 stairs, 1 or 2 at a time. How many ways are there? ==> 13
@@ -415,7 +502,21 @@ check range(0,31).filter(x=>!(x&(x>>1))).length
 - 1 flip: 2 results. 2 flips: 3 results, all but HH.
 - The end is T after any result 1 flip shorter, or TH after any 2 flips shorter. So add the last two: 2, 3, 5, 8, 13
 why The last step onto stair 6 came from stair 5 or stair 4. So the ways to 6 are the ways to 5 plus the ways to 4.
-## Pascal’s triangle
+
+# pascals_triangle
+> Each number is the sum of the two above it. The rows are full of choose numbers.
+inside Rows, binomial theorem
+find Pascal
+## The idea
+= 1 + 2 = 3
+learn Add the two numbers above
+say Start with a 1 at the top, and put a 1 at both ends of each row. Every other number is the sum of the two above it.
+show 1 ; 1 $\quad$ 1 ; 1 $\quad$ 2 $\quad$ 1 ; 1 $\quad$ 3 $\quad$ 3 $\quad$ 1 ; 1 $\quad$ 4 $\quad$ 6 $\quad$ 4 $\quad$ 1
+say Count the rows from 0. The 1 at the top is row 0, and the last row here is row 4.
+learn The numbers count choices
+say Row 4 shows how many ways you can choose 0, 1, 2, 3 or 4 of 4 things. There are 6 ways to choose 2 of 4.
+show $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+## Rows
 find Pascal, rows of Pascal’s triangle, binomial coefficients
 = $\text{sum of row } n = 2^n$
 | the numbers in row $n$ : $\dbinom{n}{0},\ \dbinom{n}{1},\ \dbinom{n}{2},\ \dots$
@@ -453,24 +554,14 @@ check -80
 tip All the numbers of $(x + y)^n$ add up to $2^n$. Put 1 in place of each letter to see it.
 
 # probability_strategies
-> Three moves solve most problems: multiply for “and”, add for “or”, and count the opposite.
-inside At least one, areas, expected value
-find probability, odds, chance
-## The idea
-= $1 - \frac{5}{6} \times \frac{5}{6} = \frac{11}{36}$
-learn “And” means multiply
-say Roll a die twice. A 6 comes {1/6} of the time. A second 6 comes {1/6} of those times.
-show {1/6} × {1/6} = {1/36}
-learn “Or” means add
-say A 5 or a 6 on one roll: both can’t happen together, so add.
-show {1/6} + {1/6} = {1/3}
+> The opposite of “at least one” is “none at all”. Find that, and subtract it from 1.
+inside Find the opposite first
+find complement, complementary counting, probability of not, at least one
+= $1 - \text{probability of none}$
+when The question says “at least one”
 learn The opposite may be easier
 say “At least one 6 in two rolls” can mean a 6 first, a 6 second or both. Its opposite is just one thing to work out: no 6, and again no 6.
 show {5/6} × {5/6} = {25/36} ; 1 − {25/36} = {11/36}
-## At least one
-find complement, complementary counting, probability of not
-= $1 - \text{probability of none}$
-when The question says “at least one”
 ? You flip 4 coins. What is the probability of at least one head? ==> {15/16}
 check 15/16
 1. Find the probability of none at all.
@@ -485,53 +576,13 @@ check 3/4
 check 1-(4*3)/(7*6)
 - Both blue: {4/7} × {3/6} = {2/7}
 - 1 − {2/7} = {5/7}
-## Two in a row
-find without replacement, with replacement, independent events, drawing marbles
-= $P(\text{first}) \times P(\text{second})$
-@ $P$ is short for probability. For the second, the first has already happened
-? A bag has 3 red and 5 blue marbles. You take 2 and don’t put the first one back. What is the probability that both are blue? ==> {5/14}
-check 5/8*4/7
-1. Write the probability for the first one.
-- 5 of 8 are blue, so {5/8}
-2. Take that one away. Write the probability for the second.
-- 4 of 7 are blue now, so {4/7}
-3. Multiply.
-- {5/8} × {4/7} = {5/14}
-+ You put it back: nothing changes : A bag has 3 red and 5 blue marbles. You take one, put it back and take one again. What is the probability that both are red? ==> {9/64}
-check 9/64
-- 3 of 8 are red, so {3/8}
-- Still {3/8}
-- {3/8} × {3/8} = {9/64}
-+ One of each: there are two orders : A bag has 3 red and 5 blue marbles. You take 2. What is the probability of one of each color? ==> {15/28}
-check 2*3*5/56
-- First red: {3/8}
-- Then blue: {5/7}
-- {3/8} × {5/7} = {15/56} ; 2 × {15/56} = {15/28}
-## This or that
-find mutually exclusive, add probabilities
-= $P(A) + P(B) - P(\text{both})$
-? You draw a card from a deck of 52. What is the probability that it is a king or a heart? ==> {4/13}
-check 16/52
-1. Count each kind.
-- 4 kings and 13 hearts
-2. Subtract what you counted twice.
-- 1 king of hearts: 4 + 13 − 1 = 16
-3. Put it over all the ways.
-- {16/52} = {4/13}
-+ Both can’t happen: subtract nothing : You roll two dice. What is the probability that they add to 7 or 11? ==> {2/9}
-check 8/36
-- 6 ways for 7 and 2 ways for 11
-- 6 + 2 − 0 = 8
-- {8/36} = {2/9}
-+ One die : You roll a die. What is the probability that the number is even or more than 4? ==> {2/3}
-check 4/6
-- 3 even numbers, and 2 numbers more than 4
-- 6 is both: 3 + 2 − 1 = 4
-- {4/6} = {2/3}
-## Lengths & areas
+
+# geometric_probability
+> When any point is possible, compare lengths or areas instead of counting.
+inside Darts, lines and areas
 find geometric probability, dartboard, random point, spinner
 = $\frac{\text{area you want}}{\text{whole area}}$
-when You can’t count the ways, because any point is possible, and all are just as likely. This is **geometric probability**
+when You can’t count the ways, because any point is possible, and all are just as likely
 ? A dart lands anywhere on a round board of radius 5. What is the probability that it is inside the circle of radius 3 in the middle? ==> {9/25}
 check 9/25
 1. Find the area you want.
@@ -550,7 +601,10 @@ check 16/100
 - 4 × 4 = 16
 - 10 × 10 = 100
 - {16/100} = {4/25}
-## Expected value
+
+# expected_value
+> What do you get on average, if you try many times?
+inside Average of many tries
 find expected value, average winnings, fair game
 = $\text{each value} \times \text{its probability}\text{, all added}$
 when You want the average of many tries

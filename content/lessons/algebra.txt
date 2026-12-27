@@ -76,7 +76,7 @@ find negatives, integers, subtracting a negative, signed numbers
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
-inside Proportions, inequalities, ages
+inside Equations with one letter
 find algebra, equations, solve for x, unknown, variables
 ## The idea
 = $3x + 7 = 31$
@@ -87,10 +87,6 @@ say You can do anything to one side, as long as you do the same to the other sid
 learn Undo what was done
 say $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, just as you take off your shoes before your socks.
 show 31 − 7 = 24 ; 24 ÷ 3 = 8
-learn Every kind uses the same idea
-say A **proportion** is two fractions that are the same number. A **function** is a rule: put a number in, and get one out.
-say An **inequality** says which side is bigger. It has one trap: if you multiply or divide by a negative number, turn the sign around.
-show $2 < 3$, but $-2 > -3$
 ## Equations
 ? $3x + 7 = 31$. What is $x$? ==> 8
 check (31-7)/3
@@ -116,56 +112,20 @@ check 42/6+4
 - $x - 4 = 42 \div 6 = 7$, because the × is outside the parentheses
 - $x = 7 + 4 = 11$
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
-## Ages & numbers in a row
-find age problems, consecutive numbers, consecutive integers, word problems
-when A story tells you how the numbers are connected. Write all of them with one $x$
-when Tests say **consecutive** numbers. That means numbers in a row
-? Mia is 3 times as old as Leo. In 6 years, she will be 2 times as old. How old is Leo now? ==> 6
-check 6
-1. Call one of the numbers $x$, and write the others with it.
-- Leo is $x$ and Mia is $3x$. In 6 years: $x + 6$ and $3x + 6$
-2. Turn the story into an equation.
-- $3x + 6 = 2(x + 6)$
-3. Solve it.
-- $3x + 6 = 2x + 12$ ; $x + 6 = 12$ ; 12 − 6 = 6
-+ Numbers in a row: call the middle one $x$ : Three whole numbers in a row add up to 72. What is the largest? ==> 25
-check 25
-- $x - 1$, $x$ and $x + 1$
-- $3x = 72$
-- 72 ÷ 3 = 24 ; 24 + 1 = 25
-+ Odd or even numbers in a row are 2 apart : Four odd numbers in a row add up to 104. What is the smallest? ==> 23
-check 23
-- $x$, $x + 2$, $x + 4$ and $x + 6$
-- $4x + 12 = 104$
-- 104 − 12 = 92 ; 92 ÷ 4 = 23
-tip An odd count of numbers in a row adds up to the middle one × how many there are. So 3 in a row always make a multiple of 3.
-## Proportions
-find cross multiply
-= $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
-? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
-check 12*35/20
-1. Put the fraction you know in lowest terms.
-- {35/20} = {7/4}
-2. Cross multiply: multiply each top by the other bottom.
-- $4x = 12 \times 7$
-3. Divide by the number that is multiplied by $x$. Cancel before you multiply.
-- $x = \frac{12 \times 7}{4} = 3 \times 7 = 21$
-+ $x$ is on the bottom : $\frac{14}{21} = \frac{20}{x}$. What is $x$? ==> 30
-check 21*20/14
-- {14/21} = {2/3}
-- $2x = 3 \times 20$
-- $x = \frac{3 \times 20}{2} = 3 \times 10 = 30$
-+ Prices: put dollars on top : 6 hats cost 15 dollars. How many dollars do 8 hats cost? ==> 20
-check 15/6*8
-- {15/6} = {5/2}, and $\frac{x}{8} = \frac{5}{2}$
-- $2x = 8 \times 5$
-- $x = \frac{8 \times 5}{2} = 4 \times 5 = 20$
-+ Maps work the same way : On a map, 2 cm stand for 15 km. How many km do 8 cm stand for? ==> 60
-check 8/2*15
-- {15/2}, and $\frac{x}{8} = \frac{15}{2}$
-- $2x = 8 \times 15$
-- $x = \frac{8 \times 15}{2} = 4 \times 15 = 60$
-## Inequalities
+
+# inequalities
+> Solve it like an equation. The answer is not one number, but all numbers on one side of it.
+inside Largest number, between two numbers
+find inequality
+## The idea
+= $x + 2 > 5$ means $x > 3$
+learn Which side is bigger?
+say The sign opens to the bigger side. $x > 3$ means that $x$ can be 4, 5, 10 or 3.5, but not 3.
+say $\ge$ and $\le$ allow the number itself too: $x \ge 3$ can be 3.
+learn One trap: negative numbers
+say You can add, subtract, multiply and divide on both sides, as in an equation. But if you multiply or divide by a negative number, turn the sign around.
+show $2 < 3$, but $-2 > -3$
+## Largest or smallest
 find inequality, greater than, less than
 = < less than, > greater than
 = $\le$ and $\ge$ allow equal too
@@ -209,29 +169,56 @@ check range(-50,50).filter(x=>5<4*x-3&&4*x-3<29).length
 - From 3 to 7
 - 7 − 3 + 1 = 5
 tip Integers are 0, 1, 2, 3 and so on, and −1, −2, −3 and so on.
-## Functions
-find f(x), function notation
-= $f(3)$ means: put 3 in place of $x$
-= $f^{-1}(10)$ means: which $x$ gives 10?
-? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
-check 2*16-5*4+1
-1. See what goes in place of $x$.
-- $x = 4$
-2. Work it out.
-- 2 × 4^2 = 32 ; 5 × 4 = 20 ; 32 − 20 + 1 = 13
-+ A perfect square: big numbers get easy : $f(x) = x^2 + 6x + 9$. What is $f(47)$? ==> 2500
-check 47*47+6*47+9
-- $x^2 + 6x + 9 = (x + 3)^2$, and $x = 47$
-- (47 + 3)^2 = 50^2 = 2500
-+ $f^{-1}$ goes backwards, so solve : $f(x) = 3x - 5$. What is $f^{-1}(10)$? ==> 5
-check (10+5)/3
-- $3x - 5 = 10$
-- $3x = 10 + 5 = 15$ ; $x = 15 \div 3 = 5$
-+ Two functions: start inside : $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $f(g(4))$? ==> 33
-check 2*(16-3)+7
-- $g(4) = 4^2 - 3 = 13$, so $x = 13$
-- 2 × 13 + 7 = 33
-tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
+
+# age_problems
+> Call the youngest age $x$, and turn the story into an equation.
+inside Now, years ago, in some years
+find age problem, word problems
+when A story compares ages now, years ago or years from now
+? Mia is 3 times as old as Leo. In 6 years, she will be 2 times as old. How old is Leo now? ==> 6
+check 6
+1. Call one of the ages $x$, and write the others with it.
+- Leo is $x$ and Mia is $3x$. In 6 years: $x + 6$ and $3x + 6$
+2. Turn the story into an equation.
+- $3x + 6 = 2(x + 6)$
+3. Solve it.
+- $3x + 6 = 2x + 12$ ; $x + 6 = 12$ ; 12 − 6 = 6
++ Years ago: subtract from both ages : A father is 4 times as old as his son. 4 years ago, he was 6 times as old. How old is the son now? ==> 10
+check 6*(10-4)===40-4?10:0
+- The son is $x$ and the father is $4x$. 4 years ago: $x - 4$ and $4x - 4$
+- $4x - 4 = 6(x - 4)$
+- $4x - 4 = 6x - 24$ ; $2x = 20$ ; 20 ÷ 2 = 10
++ You know both ages together : Ana is 5 years older than Ben. Together they are 31 years old. How old is Ana? ==> 18
+check 18
+- Ben is $x$ and Ana is $x + 5$
+- $x + x + 5 = 31$
+- $2x = 26$ ; 26 ÷ 2 = 13 ; 13 + 5 = 18
+tip The difference between two ages never changes, because everyone gets a year older each year.
+
+# consecutive_numbers
+> Numbers in a row are 1 apart, so one letter is enough for all of them.
+inside Sums and products of a row
+find consecutive integers, consecutive numbers, numbers in a row, word problems
+when Tests say **consecutive** numbers. That means numbers in a row
+? Three whole numbers in a row add up to 72. What is the largest? ==> 25
+check 25
+1. Call one of them $x$, and write the others with it. With an odd count, the middle one is best.
+- $x - 1$, $x$ and $x + 1$
+2. Write the equation.
+- $3x = 72$
+3. Solve it, and answer what they ask.
+- 72 ÷ 3 = 24 ; 24 + 1 = 25
++ Odd or even numbers in a row are 2 apart : Four odd numbers in a row add up to 104. What is the smallest? ==> 23
+check 23
+- $x$, $x + 2$, $x + 4$ and $x + 6$
+- $4x + 12 = 104$
+- 104 − 12 = 92 ; 92 ÷ 4 = 23
++ You know the product: try numbers near its square root : Two whole numbers in a row multiply to 156. What is the larger one? ==> 13
+check 12*13===156?13:0
+- $x$ and $x + 1$
+- $x(x + 1) = 156$
+- 12^2 = 144 is just below 156 ; 12 × 13 = 156, so it is 13
+tip An odd count of numbers in a row adds up to the middle one × how many there are. So 3 in a row always make a multiple of 3.
 
 # two_equations
 > Two equations and two letters. Put the equations together so that one letter goes away.
@@ -328,7 +315,12 @@ check (35-9)/2
 check (51+17)/2
 - 51 + 17 = 68
 - 68 ÷ 2 = 34
-## Squares
+
+# squares_from_sum
+> You know a sum and a product. Find the squares without finding the two numbers.
+inside Sum and product, x + 1/x
+find sum of squares
+## Sum & product
 find a squared plus b squared
 = $a^2 + b^2 = (a + b)^2 - 2ab$
 = $a^2 + b^2 = (a - b)^2 + 2ab$
@@ -368,7 +360,10 @@ check 47
 - 7^2 = 49 ; 49 − 2 = 47
 tip For cubes: if $x + \frac{1}{x} = k$, then $x^3 + \frac{1}{x^3} = k^3 - 3k$. With $k = 3$, that is 27 − 9 = 18.
 why It is the rule $a^2 + b^2 = (a + b)^2 - 2ab$ with $b = \frac{1}{x}$. Then $ab$ is just 1.
-## Add them all
+
+# add_all_equations
+> Add all the equations at once, instead of solving for one letter at a time.
+inside Three letters, each in two equations
 find three equations, three unknowns, systems of three
 when Each equation leaves out one of the letters
 ? $x + y = 11$, $y + z = 15$ and $x + z = 12$. What is $x + y + z$? ==> 19
@@ -487,14 +482,11 @@ check Math.hypot(16,12)
 - $\sqrt{256 + 144} = \sqrt{400} = 20$
 tip The direction doesn’t matter for distance, so drop any minus sign.
 table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
-## Slide, turn & mirror
+
+# point_moves
+> Move a point: slide it, flip it in a mirror, or turn it. Only signs and places change.
+inside Translation, reflection, rotation
 find translation, rotation, reflection, transformations
-| mirror in the $x$-axis : $(x, y)$ turns into $(x, -y)$
-| mirror in the $y$-axis : $(x, y)$ turns into $(-x, y)$
-| mirror in the line $y = x$ : $(x, y)$ turns into $(y, x)$
-| turn 90° left around $(0, 0)$ : $(x, y)$ turns into $(-y, x)$
-| turn 90° right around $(0, 0)$ : $(x, y)$ turns into $(y, -x)$
-| turn 180° around $(0, 0)$ : $(x, y)$ turns into $(-x, -y)$
 ? $(3, -5)$ is reflected in the $x$-axis, and then moved 4 to the left. It lands on $(h, k)$. What is $h + k$? ==> 4
 check -1+5
 1. Do the first move.
@@ -503,6 +495,7 @@ check -1+5
 - 3 − 4 = −1, so $(-1, 5)$
 3. Answer the question.
 - −1 + 5 = 4
+table Where a move puts the point : Mirror in the $x$-axis > $(x, -y)$ ; Mirror in the $y$-axis > $(-x, y)$ ; Mirror in the line $y = x$ > $(y, x)$ ; Turn 90° left around $(0, 0)$ > $(-y, x)$ ; Turn 90° right around $(0, 0)$ > $(y, -x)$ ; Turn 180° around $(0, 0)$ > $(-x, -y)$
 + A turn to the left: swap the numbers, then change the sign of the new first one : $(4, 1)$ is turned 90° counterclockwise around $(0, 0)$. It lands on $(h, k)$. What is $h$? ==> −1
 check -1
 - $(-1, 4)$
@@ -516,9 +509,9 @@ check 8
 tip A slide is a **translation**, a mirror is a **reflection**, and a turn is a **rotation**. Counterclockwise means to the left, and clockwise to the right.
 
 # quadratic_roots
-> The roots are the values of $x$ that make the equation true. You can often answer without finding them.
-inside Vieta’s formulas, vertex
-find quadratic equations, parabola
+> An equation with $x^2$ in it can have two solutions. They are called its roots.
+inside Solving, discriminant, vertex
+find quadratic equations, parabola, roots of a quadratic, quadratics
 ## The idea
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
@@ -529,12 +522,89 @@ say 4 works too. A quadratic never has more than two roots.
 learn Factoring shows them
 say When two factors multiply to 0, one of them must be 0.
 show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
-learn Vieta’s formulas
-say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front. It is named after François Viète, Vieta in Latin.
 learn The middle of the graph
 say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
 show {2 + 4/2} = 3
-## Vieta’s formulas
+## Solve by factoring
+find solving quadratics, zero product
+? What is the larger solution of $x^2 - 5x - 14 = 0$? ==> 7
+check 49-35-14===0?7:0
+1. Get everything on one side, so that the other side is 0.
+- It is there already
+2. Factor. Find two numbers that multiply to the last number and add to the middle one.
+- $(x + 2)(x - 7) = 0$
+3. One of the factors must be 0.
+- $x = -2$ or $x = 7$, so the larger is 7
++ Move everything first : What is the larger solution of $x^2 = 3x + 10$? ==> 5
+check 25===15+10?5:0
+- $x^2 - 3x - 10 = 0$
+- $(x + 2)(x - 5) = 0$
+- $x = -2$ or $x = 5$, so the larger is 5
++ A square: take the root, with + and with − : What is the larger solution of $(x - 3)^2 = 16$? ==> 7
+check 7
+- Leave the square alone
+- 16 = 4^2, so $x - 3 = 4$ or $x - 3 = -4$
+- $x = 7$ or $x = -1$, so the larger is 7
+## Discriminant
+find quadratic formula, number of solutions
+= $b^2 - 4ac$
+| more than 0 : 2 roots
+| 0 : only 1 root
+| less than 0 : no real roots
+? What is the discriminant of $2x^2 - 5x + 3$? ==> 1
+check 25-24
+1. Find $a$, $b$ and $c$, with their signs.
+- $a = 2$, $b = -5$, $c = 3$
+2. Square $b$. It is never negative.
+- (−5)^2 = 25
+3. Subtract 4 × $a$ × $c$.
+- 4 × 2 × 3 = 24 ; 25 − 24 = 1
++ $c$ is negative, so add : What is the discriminant of $x^2 + 6x - 4$? ==> 52
+check 36+16
+- $a = 1$, $b = 6$, $c = -4$
+- 6^2 = 36
+- 4 × 1 × (−4) = −16 ; 36 + 16 = 52
++ Only one root: the discriminant is 0 : For what $k$ does $x^2 + 10x + k = 0$ have only one root? ==> 25
+check 100/4
+- $a = 1$, $b = 10$, $c = k$
+- 10^2 = 100
+- $4 \times k = 100$, so $k = 25$
+## Vertex
+find axis of symmetry, minimum, maximum
+= $y = ax^2 + bx + c$
+| vertex : $(h, k)$
+| h : $-\frac{b}{2a}$
+? The vertex of $y = 2x^2 - 12x + 5$ is $(h, k)$. What is $k$? ==> −13
+check 2*9-36+5
+1. Find $h$. It is the middle of the graph, halfway between the roots.
+- $a = 2$ and $b = -12$, so 12 ÷ 4 = 3
+2. Put it in place of $x$ to get $k$.
+- 2 × 3^2 = 18 ; 12 × 3 = 36 ; 18 − 36 + 5 = −13
++ $h$ is negative : The vertex of $y = x^2 + 8x + 26$ is $(h, k)$. What is $k$? ==> 10
+check 16-32+26
+- $a = 1$ and $b = 8$, so −8 ÷ 2 = −4
+- (−4)^2 = 16 ; 8 × (−4) = −32 ; 16 − 32 + 26 = 10
++ A square in parentheses: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
+check -8
+- $x + 8 = 0$ when $x = -8$
+- $k$ is the number at the end, −11
+tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
+
+# vietas_formulas
+> The sum and the product of the roots are right there in the equation.
+inside Sum and product of the roots
+find Vieta, Vieta’s formulas, Viete
+## The idea
+= $x^2 - 6x + 8 = 0$
+learn The sum and the product are in the equation
+say The roots of this equation are 2 and 4. The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front.
+learn Why it works
+say The roots are 2 and 4, so the equation is $(x - 2)(x - 4) = 0$. Multiply it out:
+show $x^2 - 4x - 2x + 8$ ; $= x^2 - 6x + 8$
+say The two roots are added in the middle, and multiplied at the end.
+learn Who was Vieta?
+say François Viète was a French mathematician, about 400 years ago. In Latin he is called Vieta. With his formulas you can answer many questions without ever finding the roots.
+## Sum & product
 find Vieta, Vieta’s formulas, Viete, sum of the roots, product of the roots
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$
@@ -554,6 +624,26 @@ check 1/2+1/3
 - $a = 1$, $b = -5$, $c = 6$
 - The sum is 5 and the product is 6, so {5/6}
 why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there. These are **Vieta’s formulas**.
+## The other root
+= $\text{other root} = \text{sum} - \text{root}$
+? One root of $x^2 - 12x + 32 = 0$ is 4. What is the other? ==> 8
+check 12-4
+1. Find the sum of the roots, $-\frac{b}{a}$.
+- $b = -12$, so the sum is 12
+2. Subtract the root you know.
+- 12 − 4 = 8
+3. Check: they multiply to $\frac{c}{a}$.
+- 4 × 8 = 32
++ The other root is negative : One root of $x^2 - 3x - 40 = 0$ is 8. What is the other? ==> −5
+check 3-8
+- $b = -3$, so the sum is 3
+- 3 − 8 = −5
+- 8 × (−5) = −40
++ Both are negative : One root of $x^2 + 11x + 24 = 0$ is $-3$. What is the other? ==> −8
+check -11+3
+- $b = 11$, so the sum is −11
+- −11 − (−3) = −8
+- −3 × (−8) = 24
 ## Both roots together
 find sum of the squares of the roots, sum of the reciprocals of the roots
 = $r^2 + s^2 = (r + s)^2 - 2rs$
@@ -600,70 +690,6 @@ check 11
 - $a = 1$, $b = -6$, $c = 11$, $d = -6$
 - $\frac{c}{a} = 11$
 tip The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are 1, 2 and 3. Check it: 1 × 2 + 1 × 3 + 2 × 3 = 11
-## The other root
-= $\text{other root} = \text{sum} - \text{root}$
-? One root of $x^2 - 12x + 32 = 0$ is 4. What is the other? ==> 8
-check 12-4
-1. Find the sum of the roots, $-\frac{b}{a}$.
-- $b = -12$, so the sum is 12
-2. Subtract the root you know.
-- 12 − 4 = 8
-3. Check: they multiply to $\frac{c}{a}$.
-- 4 × 8 = 32
-+ The other root is negative : One root of $x^2 - 3x - 40 = 0$ is 8. What is the other? ==> −5
-check 3-8
-- $b = -3$, so the sum is 3
-- 3 − 8 = −5
-- 8 × (−5) = −40
-+ Both are negative : One root of $x^2 + 11x + 24 = 0$ is $-3$. What is the other? ==> −8
-check -11+3
-- $b = 11$, so the sum is −11
-- −11 − (−3) = −8
-- −3 × (−8) = 24
-## Discriminant
-find quadratic formula, number of solutions
-= $b^2 - 4ac$
-| more than 0 : 2 roots
-| 0 : only 1 root
-| less than 0 : no real roots
-? What is the discriminant of $2x^2 - 5x + 3$? ==> 1
-check 25-24
-1. Find $a$, $b$ and $c$, with their signs.
-- $a = 2$, $b = -5$, $c = 3$
-2. Square $b$. It is never negative.
-- (−5)^2 = 25
-3. Subtract 4 × $a$ × $c$.
-- 4 × 2 × 3 = 24 ; 25 − 24 = 1
-+ $c$ is negative, so add : What is the discriminant of $x^2 + 6x - 4$? ==> 52
-check 36+16
-- $a = 1$, $b = 6$, $c = -4$
-- 6^2 = 36
-- 4 × 1 × (−4) = −16 ; 36 + 16 = 52
-+ Only one root: the discriminant is 0 : For what $k$ does $x^2 + 10x + k = 0$ have only one root? ==> 25
-check 100/4
-- $a = 1$, $b = 10$, $c = k$
-- 10^2 = 100
-- $4 \times k = 100$, so $k = 25$
-## Vertex
-find axis of symmetry, minimum, maximum
-= $y = ax^2 + bx + c$
-| vertex : $(h, k)$
-| h : $-\frac{b}{2a}$
-? The vertex of $y = 2x^2 - 12x + 5$ is $(h, k)$. What is $k$? ==> −13
-check 2*9-36+5
-1. Find $h$. It is the middle of the graph, halfway between the roots.
-- $a = 2$ and $b = -12$, so 12 ÷ 4 = 3
-2. Put it in place of $x$ to get $k$.
-- 2 × 3^2 = 18 ; 12 × 3 = 36 ; 18 − 36 + 5 = −13
-+ $h$ is negative : The vertex of $y = x^2 + 8x + 26$ is $(h, k)$. What is $k$? ==> 10
-check 16-32+26
-- $a = 1$ and $b = 8$, so −8 ÷ 2 = −4
-- (−4)^2 = 16 ; 8 × (−4) = −32 ; 16 − 32 + 26 = 10
-+ A square in parentheses: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
-check -8
-- $x + 8 = 0$ when $x = -8$
-- $k$ is the number at the end, −11
-tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
@@ -691,7 +717,7 @@ show 3 × 5 = 15 ; 3 + 5 = 8
 learn What is it good for?
 say Two numbers can only multiply to 0 if one of them is 0. So the factors show you which $x$ makes it all 0.
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
-say Those are its **roots**. The trick Roots of a Quadratic is about them.
+say Those are its **roots**. The page Quadratic Equations is about them.
 ## Expand
 find multiplying binomials, FOIL
 = $(a + b)(c + d) = ac + ad + bc + bd$
@@ -790,7 +816,10 @@ check 32-12+1
 - 2 × 4^2 = 32 ; 3 × 4 = 12
 - 32 − 12 + 1 = 21
 tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.
-## Simon’s trick
+
+# simons_factoring_trick
+> Add one number to both sides, and an equation with $xy$ turns into two factors.
+inside Whole numbers that fit an equation
 find Simon’s favorite factoring trick, SFFT, completing the rectangle
 = $xy + ax + by + ab = (x + b)(y + a)$
 @ $a$, $b$ = the numbers in front of $x$ and $y$
@@ -916,3 +945,32 @@ check Math.abs(-3-5)
 - −3 − 5 = −8
 - $|-8| = 8$
 tip Or just take the smaller number from the larger one. The distance is the same in both directions.
+
+# functions
+> A function is a rule: put a number in, and get one out.
+inside Putting in, going backwards
+find function, f(x), function notation
+= $f(3)$ means: put 3 in place of $x$
+= $f^{-1}(10)$ means: which $x$ gives 10?
+learn A function is a rule
+say $f(x) = 2x + 1$ is a rule with the name $f$. It says: double the number, and add 1. The $x$ only shows where the number goes.
+show $f(5) = 2 \times 5 + 1 = 11$
+? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
+check 2*16-5*4+1
+1. See what goes in place of $x$.
+- $x = 4$
+2. Work it out.
+- 2 × 4^2 = 32 ; 5 × 4 = 20 ; 32 − 20 + 1 = 13
++ A perfect square: big numbers get easy : $f(x) = x^2 + 6x + 9$. What is $f(47)$? ==> 2500
+check 47*47+6*47+9
+- $x^2 + 6x + 9 = (x + 3)^2$, and $x = 47$
+- (47 + 3)^2 = 50^2 = 2500
++ $f^{-1}$ goes backwards, so solve : $f(x) = 3x - 5$. What is $f^{-1}(10)$? ==> 5
+check (10+5)/3
+- $3x - 5 = 10$
+- $3x = 10 + 5 = 15$ ; $x = 15 \div 3 = 5$
++ Two functions: start inside : $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $f(g(4))$? ==> 33
+check 2*(16-3)+7
+- $g(4) = 4^2 - 3 = 13$, so $x = 13$
+- 2 × 13 + 7 = 33
+tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
