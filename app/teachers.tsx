@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useMembership } from "~/api/membership";
 import {
   PrintedTest,
   PrintFile,
@@ -43,10 +44,11 @@ const KINDS = {
 
 const monthOf = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL yyyy");
 
+const kindName = ({ subject, level }: Kind) =>
+  subject === "math" ? "general-math" : `number-sense-${level}`;
+
 const savePdf = (file: PrintFile, test: PrintSummary, pdf: string) => {
-  const kind =
-    test.subject === "math" ? "general-math" : `number-sense-${test.level}`;
-  const name = `${kind}-${testCode(test)}`;
+  const name = `${kindName(test)}-${testCode(test)}`;
   download(file === "test" ? name : `${name}-${file}`, pdf);
 };
 
@@ -145,9 +147,54 @@ const PastPrints = ({ tests }: { tests: PrintSummary[] }) => {
   );
 };
 
-const Prints = () => {
+/** A button for each kind of test. */
+const KindButtons = ({
+  pending,
+  disabled = false,
+  labelFor,
+  look,
+  onPress,
+}: {
+  pending: Kind | undefined;
+  disabled?: boolean;
+  labelFor: (level: string) => string;
+  look?: "outline";
+  onPress: (kind: Kind) => void;
+}) => {
   const wide = useWideScreen();
-  const { data, isError, refetch } = usePrints();
+  return (["number_sense", "math"] as const).map((subject) => (
+    <View key={subject} className="gap-2.5">
+      <Heading>{SUBJECTS[subject]}</Heading>
+      <View className={wide ? "flex-row gap-3" : "gap-2.5"}>
+        {KINDS[subject].map((level) => {
+          const label = labelFor(LEVELS[level]);
+          return (
+            <Button
+              key={level}
+              className={wide ? "flex-1" : ""}
+              look={look}
+              loading={pending?.subject === subject && pending.level === level}
+              disabled={!!pending || disabled}
+              aria-label={`${label}, ${SUBJECTS[subject].toLowerCase()}`}
+              onPress={() => {
+                onPress({ subject, level });
+              }}
+            >
+              {label}
+            </Button>
+          );
+        })}
+        {/* Keeps a single button as wide as the ones above it. */}
+        {wide && KINDS[subject].length === 1 && (
+          <View className="flex-1 px-4" />
+        )}
+      </View>
+    </View>
+  ));
+};
+
+/** For members. */
+const NewPrints = ({ left }: { left: number }) => {
   const make = useMakePrint();
   const print = useMutation({
     mutationFn: async (kind: Kind) => {
@@ -155,51 +202,16 @@ const Prints = () => {
       savePdf("test", test, (await makeFiles(test.id)).test);
     },
   });
-
-  if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
-
-  const { tests, left, locked } = data;
-  const maker = locked ? (
-    <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-      <Text className="leading-6">
-        New tests are part of the membership. You can still print the ones
-        below.
-      </Text>
-      <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">About the membership</Text>
-      </Link>
-    </View>
-  ) : (
+  return (
     <View className="gap-5">
-      {(["number_sense", "math"] as const).map((subject) => (
-        <View key={subject} className="gap-2.5">
-          <Heading>{SUBJECTS[subject]}</Heading>
-          <View className={wide ? "flex-row gap-3" : "gap-2.5"}>
-            {KINDS[subject].map((level) => (
-              <Button
-                key={level}
-                className={wide ? "flex-1" : ""}
-                loading={
-                  print.isPending &&
-                  print.variables.subject === subject &&
-                  print.variables.level === level
-                }
-                disabled={print.isPending || !left}
-                aria-label={`Print a new ${LEVELS[level].toLowerCase()} ${SUBJECTS[subject].toLowerCase()} test`}
-                onPress={() => {
-                  print.mutate({ subject, level });
-                }}
-              >
-                {`Print a new ${LEVELS[level].toLowerCase()} test`}
-              </Button>
-            ))}
-            {/* Keeps a single button as wide as the ones above it. */}
-            {wide && KINDS[subject].length === 1 && (
-              <View className="flex-1 px-4" />
-            )}
-          </View>
-        </View>
-      ))}
+      <KindButtons
+        pending={print.isPending ? print.variables : undefined}
+        disabled={!left}
+        labelFor={(level) => `Print a new ${level.toLowerCase()} test`}
+        onPress={(kind) => {
+          print.mutate(kind);
+        }}
+      />
       <Text className="text-[15px] text-soft">
         {left
           ? `${left.toString()} of 10 new tests left this month`
@@ -208,36 +220,71 @@ const Prints = () => {
       <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
     </View>
   );
+};
+
+/** One ready-made test of each kind, the same for everyone. */
+const Samples = () => {
+  const save = useMutation({
+    mutationFn: async ({ subject, level }: Kind) => {
+      const { default: sample } = await (subject === "math"
+        ? import("~/lib/print/samples/math.json")
+        : level === "elementary"
+          ? import("~/lib/print/samples/elementary.json")
+          : import("~/lib/print/samples/middle.json"));
+      const pdf = await drawFile("all", sample as unknown as PrintedTest);
+      download(`${kindName({ subject, level })}-sample`, pdf);
+    },
+  });
+  return (
+    <View className="gap-5">
+      <KindButtons
+        pending={save.isPending ? save.variables : undefined}
+        look="outline"
+        labelFor={(level) => `${level} sample`}
+        onPress={(kind) => {
+          save.mutate(kind);
+        }}
+      />
+      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+    </View>
+  );
+};
+
+/** What everyone but members sees. */
+const ForMembers = () => {
+  const { session } = useSession();
+  const { data: membership } = useMembership();
   return (
     <>
-      {maker}
-      {tests.length > 0 && <PastPrints tests={tests} />}
+      <Samples />
+      <View className="gap-3">
+        <Text className="text-lg leading-7">
+          {session
+            ? "Printing new tests is for members."
+            : "Printing new tests is for members. Sign in if you are one."}
+        </Text>
+        <Link href="/membership" className="self-start py-1">
+          <Text className="underline font-semibold">
+            {/* Nobody can pay until the membership is on, but codes work. */}
+            {membership?.is_on
+              ? "About the membership"
+              : "Have a membership code?"}
+          </Text>
+        </Link>
+        {!session && <SignInChoices to="/teachers" />}
+      </View>
     </>
   );
 };
 
-/** Made-up questions, so that anyone can see a test before signing in. */
-const Sample = () => {
-  const save = useMutation({
-    mutationFn: async () => {
-      const { default: sample } = await import("~/lib/print/sample.json");
-      const pdf = await drawFile("all", sample as unknown as PrintedTest);
-      download("number-sense-sample", pdf);
-    },
-  });
+const Prints = () => {
+  const { data, isError, refetch } = usePrints();
+  if (!data) return <Loading failed={isError} onRetry={() => void refetch()} />;
+  const { tests, left, locked } = data;
   return (
     <>
-      <Button
-        look="outline"
-        loading={save.isPending}
-        disabled={save.isPending}
-        onPress={() => {
-          save.mutate();
-        }}
-      >
-        Download a sample test
-      </Button>
-      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+      {locked ? <ForMembers /> : <NewPrints left={left} />}
+      {tests.length > 0 && <PastPrints tests={tests} />}
     </>
   );
 };
@@ -248,7 +295,7 @@ export default function TeachersScreen() {
   const goBack = useGoBack("/tests");
   return (
     <SectionPage
-      title="Print new tests"
+      title="Print tests"
       narrow
       hasAccountButton={false}
       before={
@@ -262,7 +309,7 @@ export default function TeachersScreen() {
     >
       <View className="gap-6">
         <Text className="text-lg leading-7">
-          New problems every time, with an answer key and solutions.
+          Every test comes with an answer key and solutions.
         </Text>
         {Platform.OS !== "web" ? (
           <Text className="text-lg leading-7">
@@ -273,13 +320,7 @@ export default function TeachersScreen() {
         ) : loading ? (
           <Loading />
         ) : (
-          <>
-            <Sample />
-            <Text className="text-lg leading-7">
-              Sign in to print new ones and find them again later.
-            </Text>
-            <SignInChoices to="/teachers" />
-          </>
+          <ForMembers />
         )}
         <Text className="text-lg leading-7">
           There’s also a{" "}

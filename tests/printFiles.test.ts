@@ -1,6 +1,6 @@
 import * as prints from "~/api/prints";
 import { getFile, makeFiles } from "~/lib/print/files";
-import sample from "~/lib/print/sample.json";
+import sample from "~/lib/print/samples/middle.json";
 import { printAll, printKey, printTest } from "~/lib/print/test";
 import { unzip, zip } from "~/lib/print/zip";
 

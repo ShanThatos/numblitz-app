@@ -35,7 +35,7 @@ const PastPracticeTests = (
   </View>
 );
 
-/** Timed practice for members, and tests on paper for everyone. */
+/** Timed practice for members, and tests on paper. */
 export default function TestsScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
@@ -117,7 +117,7 @@ export default function TestsScreen() {
             {/* The app can't save the files. */}
             {Platform.OS === "web" && (
               <View className="gap-2.5">
-                <Heading>Print new tests</Heading>
+                <Heading>Print tests</Heading>
                 <LinkRows
                   rows={[
                     {

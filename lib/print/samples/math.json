@@ -1,0 +1,1753 @@
+{
+  "id": "d624a",
+  "subject": "math",
+  "level": "middle",
+  "created_at": "2026-12-27T18:00:00Z",
+  "questions": [
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$2120$", "$424$", "$2544$", "$1272$", "$5088$"],
+      "written": "$2544$",
+      "any_form": false,
+      "question": "$212 \\times 12$"
+    },
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$4262$", "$4257$", "$8514$", "$4256$", "$4255$"],
+      "written": "$4257$",
+      "any_form": false,
+      "question": "$6862 - 2605$"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$285$", "$259$", "$295$", "$293$", "$275$"],
+      "written": "$295$",
+      "any_form": false,
+      "question": "$3540 \\div 12$"
+    },
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$13123$", "$13105$", "$13125$", "$13124$", "$13115$"],
+      "written": "$13125$",
+      "any_form": false,
+      "question": "$4623 + 8502$"
+    },
+    {
+      "rtl": false,
+      "name": "solving_for_x",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "\\$$5.00$",
+        "\\$$45.00$",
+        "\\$$45.10$",
+        "\\$$47.00$",
+        "\\$$46.00$"
+      ],
+      "written": "$45.00$",
+      "any_form": false,
+      "question": "If $21$ hats cost $35$ dollars, how many dollars do $27$ hats cost?"
+    },
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$6.8$", "$5.539$", "$110.78$", "$55.39$", "$55.37$"],
+      "written": "$55.39$",
+      "any_form": false,
+      "question": "$48.59 + 6.8$"
+    },
+    {
+      "rtl": false,
+      "name": "adding_subtracting_fractions",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{1}{3}$",
+        "$\\frac{7}{16}$",
+        "$\\frac{7}{15}$",
+        "$\\frac{2}{5}$",
+        "$\\frac{7}{30}$"
+      ],
+      "written": "$\\frac{7}{15}$",
+      "any_form": false,
+      "question": "$\\frac{4}{5} - \\frac{1}{3}$"
+    },
+    {
+      "rtl": false,
+      "name": "greatest_common_divisor",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$24$", "$17$", "$19$", "$14$", "$9$"],
+      "written": "$19$",
+      "any_form": false,
+      "question": "What is the GCD of 133 and 57?"
+    },
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$112.7$", "$11.27$", "$22.54$", "$11.37$", "$11.28$"],
+      "written": "$11.27$",
+      "any_form": false,
+      "question": "$4.9 \\times 2.3$"
+    },
+    {
+      "rtl": false,
+      "name": "roman_numerals",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$1319$", "$1000$", "$300$", "$1329$", "$2638$"],
+      "written": "$1319$",
+      "any_form": false,
+      "question": "What is MCCCXIX as an Arabic numeral?"
+    },
+    {
+      "rtl": false,
+      "name": "median_quartiles_spread",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$75$", "$29$", "$58$", "$34$", "$33$"],
+      "written": "$29$",
+      "any_form": false,
+      "question": "What is the range of $91$, $104$, $75$, $98$ and $103$?"
+    },
+    {
+      "rtl": false,
+      "name": "unit_conversions",
+      "units": "minutes",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$240$ minutes",
+        "$275$ minutes",
+        "$550$ minutes",
+        "$277$ minutes",
+        "$276$ minutes"
+      ],
+      "written": "$275$",
+      "any_form": false,
+      "question": "How many minutes are in $4$ hours $35$ minutes?"
+    },
+    {
+      "rtl": false,
+      "name": "area_perimeter_volume",
+      "units": "sq m",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": [
+        "$162$ sq m",
+        "$136$ sq m",
+        "$252$ sq m",
+        "$126$ sq m",
+        "$128$ sq m"
+      ],
+      "written": "$126$",
+      "any_form": false,
+      "question": "What is the area of a triangle with a base of $18$ m and a height of $14$ m?"
+    },
+    {
+      "rtl": false,
+      "name": "counting_probability",
+      "units": "(fraction)",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{3}{13}$",
+        "$\\frac{3}{26}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{5}{13}$",
+        "$\\frac{1}{13}$"
+      ],
+      "written": "$\\frac{3}{13}$",
+      "any_form": false,
+      "question": "You draw one card from a deck of $52$. What is the probability that it is a jack, queen or king?"
+    },
+    {
+      "rtl": false,
+      "name": "arithmetic_sequence_nth_term",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$8$", "$88$", "$78$", "$79$", "$156$"],
+      "written": "$78$",
+      "any_form": false,
+      "question": "What is the $9^{\\text{th}}$ term of $14, 22, 30, \\dots$"
+    },
+    {
+      "rtl": false,
+      "name": "percent_of_number",
+      "units": "dollars",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$11$ dollars",
+        "$66$ dollars",
+        "$99$ dollars",
+        "$97$ dollars",
+        "$98$ dollars"
+      ],
+      "written": "$99$",
+      "any_form": false,
+      "question": "How much simple interest do $1100$ dollars earn in $18$ months at $6\\%$ a year?"
+    },
+    {
+      "rtl": false,
+      "name": "prime_numbers",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$5$", "$8$", "$7$", "$6$", "$4$"],
+      "written": "$4$",
+      "any_form": false,
+      "question": "How many prime numbers are between 76 and 99?"
+    },
+    {
+      "rtl": false,
+      "name": "repeating_decimals",
+      "units": "(fraction)",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{4}{99}$",
+        "$\\frac{1}{99}$",
+        "$\\frac{1}{50}$",
+        "$\\frac{1}{33}$",
+        "$\\frac{2}{99}$"
+      ],
+      "written": "$\\frac{2}{99}$",
+      "any_form": false,
+      "question": "$.\\overline{02}$"
+    },
+    {
+      "rtl": false,
+      "name": "right_triangles",
+      "units": "yd",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$8$ yd", "$15$ yd", "$51$ yd", "$102$ yd", "$31$ yd"],
+      "written": "$51$",
+      "any_form": false,
+      "question": "A right triangle has legs of $45$ yd and $24$ yd. How long is its hypotenuse?"
+    },
+    {
+      "rtl": false,
+      "name": "order_of_operations",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$30$", "$5$", "$50$", "$26$", "$40$"],
+      "written": "$30$",
+      "any_form": false,
+      "question": "$(54 - 4) \\div 10 + 25$"
+    },
+    {
+      "rtl": false,
+      "name": "least_common_multiple",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$168$", "$42$", "$84$", "$86$", "$104$"],
+      "written": "$84$",
+      "any_form": false,
+      "question": "$\\text{LCM}(28, 6)$"
+    },
+    {
+      "rtl": false,
+      "name": "foil_multiplying_mixed_numbers_easy",
+      "units": "(mixed number)",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$32\\frac{1}{7}$",
+        "$14\\frac{1}{16}$",
+        "$28\\frac{1}{8}$",
+        "$27\\frac{1}{8}$",
+        "$29\\frac{1}{8}$"
+      ],
+      "written": "$28\\frac{1}{8}$",
+      "any_form": false,
+      "question": "$4\\frac{1}{2} \\times 6\\frac{1}{4}$"
+    },
+    {
+      "rtl": false,
+      "name": "factorials",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$24$", "$122$", "$118$", "$120$", "$240$"],
+      "written": "$120$",
+      "any_form": false,
+      "question": "$5!$"
+    },
+    {
+      "rtl": false,
+      "name": "averages",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$88$", "$100$", "$70$", "$9$", "$90$"],
+      "written": "$90$",
+      "any_form": false,
+      "question": "The mean of $77$, $70$ and $x$ is $79$. What is $x$?"
+    },
+    {
+      "rtl": false,
+      "name": "roman_numerals",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$877$", "$1754$", "$878$", "$879$", "$887$"],
+      "written": "$877$",
+      "any_form": false,
+      "question": "What is $\\text{CDXI} + \\text{CDLXVI}$ as an Arabic numeral?"
+    },
+    {
+      "rtl": false,
+      "name": "ratios_rates",
+      "units": "hours",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$8$ hours",
+        "$14$ hours",
+        "$6$ hours",
+        "$4$ hours",
+        "$7$ hours"
+      ],
+      "written": "$7$",
+      "any_form": false,
+      "question": "Two trucks are $770$ miles apart and drive toward each other at $65$ and $45$ miles per hour. After how many hours do they meet?"
+    },
+    {
+      "rtl": false,
+      "name": "divisors",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$3$", "$2$", "$6$", "$7$", "$5$"],
+      "written": "$6$",
+      "any_form": false,
+      "question": "How many positive factors does $50$ have?"
+    },
+    {
+      "rtl": false,
+      "name": "exponent_rules",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$9$", "$11$", "$10$", "$7$", "$1$"],
+      "written": "$11$",
+      "any_form": false,
+      "question": "If $2^{20} \\div 2^{9} = 2^k$, what is $k$?"
+    },
+    {
+      "rtl": false,
+      "name": "two_equations",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$11$", "$15$", "$14$", "$12$", "$16$"],
+      "written": "$16$",
+      "any_form": false,
+      "question": "A jar has $20$ coins, all quarters and dimes. They are worth $260$ cents. How many dimes are there?"
+    },
+    {
+      "rtl": false,
+      "name": "factoring_expanding",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$14$", "$-28$", "$-41$", "$-14$", "$-24$"],
+      "written": "$-14$",
+      "any_form": false,
+      "question": "$x^2 + kx + 45 = (x - 9)(x - 5)$. What is $k$?"
+    },
+    {
+      "rtl": false,
+      "name": "converting_between_bases",
+      "units": "(base 10)",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$48$ (base 10)",
+        "$117$ (base 10)",
+        "$64$ (base 10)",
+        "$118$ (base 10)",
+        "$137$ (base 10)"
+      ],
+      "written": "$117$",
+      "any_form": false,
+      "question": "$1311_4$"
+    },
+    {
+      "rtl": false,
+      "name": "telescoping_infinite_sums",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$2$", "$3$", "$1$", "$4$", "$7$"],
+      "written": "$4$",
+      "any_form": false,
+      "question": "$1 + \\frac{3}{4} + \\frac{9}{16} + \\dots$"
+    },
+    {
+      "rtl": false,
+      "name": "slope_midpoint_distance",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": [
+        "$-\\frac{4}{9}$",
+        "$\\frac{4}{9}$",
+        "$-\\frac{9}{4}$",
+        "$-\\frac{2}{9}$",
+        "$\\frac{5}{9}$"
+      ],
+      "written": "$-\\frac{4}{9}$",
+      "any_form": false,
+      "question": "What is the slope of a line parallel to $4x + 9y = 28$?"
+    },
+    {
+      "rtl": false,
+      "name": "area_perimeter_volume",
+      "units": "sq yd",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$125$ sq yd",
+        "$151$ sq yd",
+        "$300$ sq yd",
+        "$1500$ sq yd",
+        "$150$ sq yd"
+      ],
+      "written": "$150$",
+      "any_form": false,
+      "question": "What is the surface area of a cube with a volume of $125$ cu yd?"
+    },
+    {
+      "rtl": false,
+      "name": "quadratic_roots",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$13$", "$-31$", "$-3$", "$-13$", "$-8$"],
+      "written": "$-13$",
+      "any_form": false,
+      "question": "What is the sum of the roots of $x^2 + 13x - 10 = 0$?"
+    },
+    {
+      "rtl": false,
+      "name": "exponent_rules",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$36a^{7}b^{5}$",
+        "$36a^{10}b^{6}$",
+        "$12a^{10}b^{6}$",
+        "$36a^{10}b^{3}$",
+        "$36a^{10}b^{7}$"
+      ],
+      "any_form": false,
+      "question": "Which is equal to $(6a^{5}b^{3})^{2}$?"
+    },
+    {
+      "rtl": false,
+      "name": "sum_arithmetic_sequence",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$41$", "$122$", "$143$", "$246$", "$123$"],
+      "written": "$123$",
+      "any_form": false,
+      "question": "$13 + 16 + \\dots + 28$"
+    },
+    {
+      "rtl": true,
+      "name": "converting_between_bases",
+      "units": "(base 4)",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$230$ (base 4)",
+        "$232$ (base 4)",
+        "$221$ (base 4)",
+        "$331$ (base 4)",
+        "$231$ (base 4)"
+      ],
+      "written": "$231$",
+      "any_form": false,
+      "question": "$45$"
+    },
+    {
+      "rtl": false,
+      "name": "angles_polygons",
+      "units": "°",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$180$°", "$39$°", "$41$°", "$40$°", "$20$°"],
+      "written": "$40$",
+      "any_form": false,
+      "question": "What is the smaller angle between the hands of a clock at 6:40?"
+    },
+    {
+      "rtl": false,
+      "name": "averages",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$3$", "$2$", "$7$", "$6$", "$5$"],
+      "written": "$6$",
+      "any_form": false,
+      "question": "What is the geometric mean of $2$ and $18$?"
+    },
+    {
+      "rtl": false,
+      "name": "factoring_expanding",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$11$", "$-16$", "$-21$", "$-15$", "$-11$"],
+      "written": "$-11$",
+      "any_form": false,
+      "question": "What is the remainder when $3x^2 + 5x - 9$ is divided by $x + 1$?"
+    },
+    {
+      "rtl": false,
+      "name": "special_base_conversions",
+      "units": "(base 2)",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$100010$ (base 2)",
+        "$111010$ (base 2)",
+        "$101010$ (base 2)",
+        "$101000$ (base 2)",
+        "$101011$ (base 2)"
+      ],
+      "written": "$101010$",
+      "any_form": false,
+      "question": "$52_8$"
+    },
+    {
+      "rtl": false,
+      "name": "counting_probability",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$9$", "$90$", "$100$", "$91$", "$180$"],
+      "written": "$90$",
+      "any_form": false,
+      "question": "$10$ runners race. How many ways can first and second place turn out?"
+    },
+    {
+      "rtl": false,
+      "name": "quadratic_roots",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$-5$", "$3$", "$10$", "$5$", "$2$"],
+      "written": "$5$",
+      "any_form": false,
+      "question": "The vertex of $y = -2(x + 5)^2 + 5$ is $(h, k)$. What is $k$?"
+    },
+    {
+      "rtl": false,
+      "name": "solving_for_x",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$9800$", "$4900$", "$4901$", "$4902$", "$49000$"],
+      "written": "$4900$",
+      "any_form": false,
+      "question": "If $f(x) = x^2 + 8x + 16$, what is $f(66)$?"
+    },
+    {
+      "rtl": false,
+      "name": "simplifying_square_roots",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$4\\sqrt{10}$",
+        "$3\\sqrt{10}$",
+        "$20\\sqrt{10}$",
+        "$2\\sqrt{11}$",
+        "$2\\sqrt{10}$"
+      ],
+      "any_form": false,
+      "question": "Which is equal to $\\sqrt{40}$?"
+    },
+    {
+      "rtl": false,
+      "name": "right_triangles",
+      "units": "cm",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$2$ cm", "$4$ cm", "$3$ cm", "$1$ cm", "$6$ cm"],
+      "written": "$4$",
+      "any_form": false,
+      "question": "A right triangle has a short leg of $3$ cm. Its other two sides are whole numbers that are 1 apart. How long is its longer leg?"
+    },
+    {
+      "rtl": false,
+      "name": "two_equations",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$225$", "$88$", "$139$", "$147$", "$137$"],
+      "written": "$137$",
+      "any_form": false,
+      "question": "If $a + b = 15$ and $ab = 44$, what is $a^2 + b^2$?"
+    },
+    {
+      "rtl": false,
+      "name": "median_quartiles_spread",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$12$", "$1$", "$6$", "$3$", "$2$"],
+      "written": "$3$",
+      "any_form": false,
+      "question": "What is the mean absolute deviation of $56$, $54$, $62$ and $52$?"
+    },
+    {
+      "rtl": false,
+      "name": "telescoping_infinite_sums",
+      "units": "(fraction)",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{9}{8}$",
+        "$\\frac{1}{8}$",
+        "$\\frac{1}{9}$",
+        "$\\frac{1}{16}$",
+        "$\\frac{3}{8}$"
+      ],
+      "written": "$\\frac{1}{8}$",
+      "any_form": false,
+      "question": "$\\frac{1}{20} + \\frac{1}{30} + \\frac{1}{42} + \\frac{1}{56}$"
+    }
+  ],
+  "solutions": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      {
+        "name": "Greatest Common Divisor",
+        "steps": [
+          {
+            "do": "The GCD of two numbers also divides their difference. So subtract the smaller number from the larger one, as often as you can.",
+            "math": ["$133 - 2 \\times 57 = 19$"]
+          },
+          {
+            "do": "Now 19 divides 57, so 19 is the GCD.",
+            "math": ["$57 \\div 19 = 3$, so the GCD is $19$"]
+          }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "name": "Roman Numerals",
+        "steps": [
+          {
+            "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
+            "math": [
+              "$\\text{M} = 1000$",
+              "$\\text{CCC} = 100 + 100 + 100 = 300$",
+              "$\\text{X} = 10$",
+              "$\\text{IX} = 10 - 1 = 9$"
+            ]
+          },
+          {
+            "do": "Add the groups.",
+            "math": ["$1000 + 300 + 10 + 9 = 1319$"]
+          }
+        ]
+      }
+    ],
+    null,
+    null,
+    null,
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "There are 4 jacks, 4 queens and 4 kings.",
+            "math": ["$4 + 4 + 4 = 12$ cards"]
+          },
+          {
+            "do": "Put them over all 52 cards, and simplify.",
+            "math": ["$\\frac{12}{52} = \\frac{3}{13}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Arithmetic Sequence Nth Term",
+        "steps": [
+          {
+            "do": "Find the step from one term to the next.",
+            "math": ["$22 - 14 = 8$"]
+          },
+          {
+            "do": "Take 1 less than 9. That is how many steps you need.",
+            "math": ["$9 - 1 = 8$"]
+          },
+          {
+            "do": "Multiply, and add the first term.",
+            "math": ["$8 \\times 8 = 64$", "$14 + 64 = 78$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Percent of a Number",
+        "steps": [
+          {
+            "do": "Interest is the money × the yearly rate × the years: $I = Prt$. Write the rate as a decimal, and the months as years.",
+            "math": ["$6\\% = .06$", "$18 \\div 12 = 1.5$"]
+          },
+          {
+            "do": "Multiply.",
+            "math": ["$1100 \\times .06 \\times 1.5 = 99$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Prime Numbers",
+        "steps": [
+          {
+            "do": "List the odd numbers between 76 and 99 that don’t end in 5. No other number there can be prime.",
+            "math": ["$77,\\ 79,\\ 81,\\ 83,\\ 87,\\ 89,\\ 91,\\ 93,\\ 97$"]
+          },
+          {
+            "do": "Cross out the multiples of 3 and 7.",
+            "math": ["$77,\\ 81,\\ 87,\\ 91,\\ 93$"]
+          },
+          {
+            "do": "Count the primes that are left.",
+            "math": ["$79,\\ 83,\\ 89,\\ 97$: $4$ primes"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Repeating Decimals to Fractions",
+        "steps": [
+          {
+            "do": "2 digits repeat, so put them over 99.",
+            "math": ["$.\\overline{02} = \\frac{2}{99}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Right Triangles",
+        "steps": [
+          {
+            "do": "3 goes into both legs, so divide them by 3.",
+            "math": ["$24 \\div 3 = 8$", "$45 \\div 3 = 15$"]
+          },
+          {
+            "do": "8 and 15 are the legs of the 8-15-17 triangle, so its hypotenuse is 17.",
+            "math": ["$8^2 + 15^2 = 17^2$"]
+          },
+          {
+            "do": "Multiply back by 3.",
+            "math": ["$17 \\times 3 = 51$"]
+          }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "name": "Least Common Multiple",
+        "steps": [
+          {
+            "do": "The LCM is the product divided by the greatest common divisor. 2 is the largest number that divides both 28 and 6.",
+            "math": ["$\\frac{28 \\times 6}{2} = 28 \\times 3 = 84$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Change both to improper fractions.",
+            "math": [
+              "$4\\frac{1}{2} = \\frac{9}{2}$ and $6\\frac{1}{4} = \\frac{25}{4}$"
+            ]
+          },
+          {
+            "do": "Multiply the tops, then the bottoms.",
+            "math": ["$\\frac{9}{2} \\times \\frac{25}{4} = \\frac{225}{8}$"]
+          },
+          {
+            "do": "Divide, and write it as a mixed number.",
+            "math": [
+              "$225 \\div 8 = 28\\text{ R}1$",
+              "$\\frac{225}{8} = 28\\frac{1}{8}$"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Factorials",
+        "steps": [
+          {
+            "do": "5! is 5 times 4!.",
+            "math": ["$4! = 24$", "$5 \\times 24 = 120$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Averages",
+        "steps": [
+          {
+            "do": "Write how far each number is from the mean, 79.",
+            "math": ["$-2, -9$"]
+          },
+          {
+            "do": "Add these.",
+            "math": ["$-2 - 9 = -11$"]
+          },
+          {
+            "do": "With $x$, they must add up to 0. So $x$ is 11 above the mean.",
+            "math": ["$x = 79 + 11 = 90$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Roman Numerals",
+        "steps": [
+          {
+            "do": "Turn each one into a number.",
+            "math": [
+              "$\\text{CDXI} = 400 + 10 + 1 = 411$",
+              "$\\text{CDLXVI} = 400 + 60 + 6 = 466$"
+            ]
+          },
+          {
+            "do": "Add.",
+            "math": ["$411 + 466 = 877$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Ratios & Rates",
+        "steps": [
+          {
+            "do": "They come toward each other, so add the speeds. They get 110 miles closer each hour.",
+            "math": ["$65 + 45 = 110$"]
+          },
+          {
+            "do": "Divide the distance by 110.",
+            "math": ["$770 \\div 110 = 7$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Divisors & Factors",
+        "steps": [
+          {
+            "do": "Break 50 into primes, with exponents.",
+            "math": ["$50 = 2^1 \\times 5^2$"]
+          },
+          {
+            "do": "A factor can use 0 or 1 of the 2s. That is 1 more choice than the exponent, so add 1 to each exponent.",
+            "math": ["$1 + 1 = 2$", "$2 + 1 = 3$"]
+          },
+          {
+            "do": "Multiply the numbers of choices.",
+            "math": ["$2 \\times 3 = 6$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Exponent Rules",
+        "steps": [
+          {
+            "do": "The bases, the big numbers, are the same. To divide, subtract the exponents.",
+            "math": ["$20 - 9 = 11$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Two Equations at Once",
+        "steps": [
+          {
+            "do": "Let $d$ be the number of dimes. Then there are $20 - d$ quarters. Write what they are worth, in cents.",
+            "math": ["$10d + 25(20 - d) = 260$"]
+          },
+          {
+            "do": "Multiply out, and combine.",
+            "math": ["$10d + 500 - 25d = 260$"]
+          },
+          {
+            "do": "Subtract 500 from both sides, and divide.",
+            "math": ["$-15d = 260 - 500 = -240$", "$d = -240 \\div (-15) = 16$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Factoring & Expanding",
+        "steps": [
+          {
+            "do": "$kx$ is the middle term. It comes from the outer and the inner products of FOIL.",
+            "math": [
+              "Outer: $x \\times (-5) = -5x$",
+              "Inner: $-9 \\times x = -9x$"
+            ]
+          },
+          {
+            "do": "Add them.",
+            "math": ["$-5x - 9x = -14x$, so $k = -14$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Converting Between Bases",
+        "steps": [
+          {
+            "do": "Find what each place is worth. Start with 1 on the right, and multiply by 4 each time.",
+            "math": ["$64,\\ 16,\\ 4,\\ 1$"]
+          },
+          {
+            "do": "Multiply each digit by what its place is worth.",
+            "math": [
+              "$1 \\times 64 = 64$",
+              "$3 \\times 16 = 48$",
+              "$1 \\times 4 = 4$",
+              "$1 \\times 1 = 1$"
+            ]
+          },
+          {
+            "do": "Add.",
+            "math": ["$64 + 48 + 4 + 1 = 117$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Telescoping & Infinite Sums",
+        "steps": [
+          {
+            "do": "Find $r$, the number you multiply by each time. Divide the second number by the first.",
+            "math": ["$r = \\frac{3}{4} \\div 1 = \\frac{3}{4}$"]
+          },
+          {
+            "do": "The sum is the first number divided by $1 - r$. Find $1 - r$.",
+            "math": ["$1 - \\frac{3}{4} = \\frac{1}{4}$"]
+          },
+          {
+            "do": "To divide $1$ by $\\frac{1}{4}$, multiply by $4$.",
+            "math": ["$1 \\times 4 = 4$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Slope, Midpoint & Distance",
+        "steps": [
+          {
+            "do": "Parallel lines have the same slope. The slope of $ax + by = c$ is $-\\frac{a}{b}$. Here $a$ is $4$ and $b$ is $9$, so $-a$ is $-4$.",
+            "math": ["$-4 \\div 9 = -\\frac{4}{9}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Area, Perimeter & Volume",
+        "steps": [
+          {
+            "do": "Find the edge: which number, used 3 times, makes 125?",
+            "math": ["$5 \\times 5 \\times 5 = 125$"]
+          },
+          {
+            "do": "Find the area of one face.",
+            "math": ["$5 \\times 5 = 25$"]
+          },
+          {
+            "do": "A cube has 6 faces, so multiply by 6.",
+            "math": ["$6 \\times 25 = 150$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Roots of a Quadratic",
+        "steps": [
+          {
+            "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $13$, so just change the sign of $b$.",
+            "math": ["$-b = -13$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Exponent Rules",
+        "steps": [
+          {
+            "do": "The power goes to everything in the parentheses. Start with the number.",
+            "math": ["$6^{2} = 36$"]
+          },
+          {
+            "do": "Multiply the exponent of each letter by 2.",
+            "math": ["$a$: $5 \\times 2 = 10$", "$b$: $3 \\times 2 = 6$"]
+          },
+          {
+            "do": "Put them together.",
+            "math": ["$36a^{10}b^{6}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Sum of Arithmetic Sequence",
+        "steps": [
+          {
+            "do": "Find the step, then how many steps there are from the first number to the last.",
+            "math": ["$16 - 13 = 3$", "$(28 - 13) \\div 3 = 5$"]
+          },
+          {
+            "do": "There is always 1 more number than there are steps.",
+            "math": ["$5 + 1 = 6$"]
+          },
+          {
+            "do": "Pair the first number with the last, the second with the one before the last, and so on. Each pair has the same sum.",
+            "math": ["$13 + 28 = 41$"]
+          },
+          {
+            "do": "6 numbers make 3 pairs. Multiply.",
+            "math": ["$3 \\times 41 = 123$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Converting Between Bases",
+        "steps": [
+          {
+            "do": "Divide by 4. The remainder is the last digit of the answer.",
+            "math": ["$45 \\div 4 = 11\\text{ R}\\underline{1}$"],
+            "soFar": "__[1]"
+          },
+          {
+            "do": "Now divide the 11 by 4, and go on until you reach 0. Each remainder is the next digit to the left.",
+            "math": [
+              "$11 \\div 4 = 2\\text{ R}\\underline{3}$",
+              "$2 \\div 4 = 0\\text{ R}\\underline{2}$"
+            ],
+            "soFar": "[23]1"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Angles & Polygons",
+        "steps": [
+          {
+            "do": "There is a formula for clock hands. $h$ is the hour and $m$ is the minutes.",
+            "math": ["$\\text{angle} = 30 \\times h - 5.5 \\times m$"]
+          },
+          {
+            "do": "Put in 6 for $h$ and 40 for $m$.",
+            "math": ["$30 \\times 6 = 180$", "$5.5 \\times 40 = 220$"]
+          },
+          {
+            "do": "Subtract the smaller number from the bigger one.",
+            "math": ["$220 - 180 = 40$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Averages",
+        "steps": [
+          {
+            "do": "The geometric mean is the square root of the product.",
+            "math": ["$2 \\times 18 = 36$"]
+          },
+          {
+            "do": "Take the root.",
+            "math": ["$\\sqrt{36} = 6$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Factoring & Expanding",
+        "steps": [
+          {
+            "do": "Find the $x$ that makes the divisor 0.",
+            "math": ["$x + 1 = 0$, so $x = -1$"]
+          },
+          {
+            "do": "Put $-1$ in place of $x$. What you get is the remainder.",
+            "math": [
+              "$3 \\times (-1)^2 + 5 \\times (-1) - 9$",
+              "$3 - 5 - 9 = -11$"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Special Base Conversions",
+        "steps": [
+          {
+            "do": "8 is 2³, so each digit turns into 3 digits in base 2. Their places are worth 4, 2 and 1.",
+            "math": ["$5 = 4 + 1 \\rightarrow 101$", "$2 \\rightarrow 010$"]
+          },
+          {
+            "do": "Write them side by side, in order.",
+            "math": ["$101\\ \\ 010 \\rightarrow 101010$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "There are 10 choices for the first place, and 1 fewer for each place after it. Multiply the choices.",
+            "math": ["$10 \\times 9 = 90$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Roots of a Quadratic",
+        "steps": [
+          {
+            "do": "At the vertex, the part in parentheses is 0. Only the number at the end is left, and that is $k$.",
+            "math": ["$k = 5$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Solving for x",
+        "steps": [
+          {
+            "do": "Half of 8 is 4, and $4^2$ is 16. So this is a perfect square.",
+            "math": ["$x^2 + 8x + 16 = (x + 4)^2$"]
+          },
+          {
+            "do": "Put $66$ in place of $x$, and square.",
+            "math": ["$66 + 4 = 70$", "$70^2 = 4900$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Simplifying Square Roots",
+        "steps": [
+          {
+            "do": "Find the largest square that divides 40.",
+            "math": ["$40 = 4 \\times 10$"]
+          },
+          {
+            "do": "Its root goes in front. The rest stays inside.",
+            "math": ["$\\sqrt{4} = 2$, so $\\sqrt{40} = 2\\sqrt{10}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Right Triangles",
+        "steps": [
+          {
+            "do": "When the other two sides are 1 apart, they add up to the square of the short leg.",
+            "math": ["$3^2 = 9$"]
+          },
+          {
+            "do": "Take half of 9. The two sides are the whole numbers just below and just above it.",
+            "math": ["$9 \\div 2 = 4\\frac{1}{2}$", "$4 + 5 = 9$"]
+          },
+          {
+            "do": "The hypotenuse is always the longest side.",
+            "math": ["The hypotenuse is $5$, so the longer leg is $4$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Two Equations at Once",
+        "steps": [
+          {
+            "do": "Square the sum. That gives $a^2 + b^2$, but with $2ab$ too much.",
+            "math": ["$(a + b)^2 = a^2 + 2ab + b^2$", "$15^2 = 225$"]
+          },
+          {
+            "do": "Take away $2ab$.",
+            "math": ["$2 \\times 44 = 88$", "$225 - 88 = 137$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Median, Quartiles & Spread",
+        "steps": [
+          {
+            "do": "The mean absolute deviation is the average distance from the mean. Find the mean first.",
+            "math": ["$56 + 54 + 62 + 52 = 224$", "$224 \\div 4 = 56$"]
+          },
+          {
+            "do": "Find how far each number is from 56.",
+            "math": ["$0, 2, 6, 4$"]
+          },
+          {
+            "do": "Find the mean of these distances.",
+            "math": ["$0 + 2 + 6 + 4 = 12$", "$12 \\div 4 = 3$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Telescoping & Infinite Sums",
+        "steps": [
+          {
+            "do": "Write each bottom as a product, so that each one starts with the number the last one ended with.",
+            "math": [
+              "$4 \\times 5,\\ 5 \\times 6,\\ 6 \\times 7,\\ 7 \\times 8$"
+            ]
+          },
+          {
+            "do": "The numbers in the middle cancel. The bottom of the answer is the first number, 4, times the last, 8. The top is how many fractions there are, 4.",
+            "math": ["$\\frac{4}{4 \\times 8} = \\frac{1}{8}$"]
+          }
+        ]
+      }
+    ]
+  ],
+  "steps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      {
+        "do": "The GCD of two numbers also divides their difference. So subtract the smaller number from the larger one, as often as you can.",
+        "math": ["$133 - 2 \\times 57 = 19$"]
+      },
+      {
+        "do": "Now 19 divides 57, so 19 is the GCD.",
+        "math": ["$57 \\div 19 = 3$, so the GCD is $19$"]
+      }
+    ],
+    null,
+    [
+      {
+        "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
+        "math": [
+          "$\\text{M} = 1000$",
+          "$\\text{CCC} = 100 + 100 + 100 = 300$",
+          "$\\text{X} = 10$",
+          "$\\text{IX} = 10 - 1 = 9$"
+        ]
+      },
+      {
+        "do": "Add the groups.",
+        "math": ["$1000 + 300 + 10 + 9 = 1319$"]
+      }
+    ],
+    null,
+    null,
+    null,
+    [
+      {
+        "do": "There are 4 jacks, 4 queens and 4 kings.",
+        "math": ["$4 + 4 + 4 = 12$ cards"]
+      },
+      {
+        "do": "Put them over all 52 cards, and simplify.",
+        "math": ["$\\frac{12}{52} = \\frac{3}{13}$"]
+      }
+    ],
+    [
+      {
+        "do": "Find the step from one term to the next.",
+        "math": ["$22 - 14 = 8$"]
+      },
+      {
+        "do": "Take 1 less than 9. That is how many steps you need.",
+        "math": ["$9 - 1 = 8$"]
+      },
+      {
+        "do": "Multiply, and add the first term.",
+        "math": ["$8 \\times 8 = 64$", "$14 + 64 = 78$"]
+      }
+    ],
+    [
+      {
+        "do": "Interest is the money × the yearly rate × the years: $I = Prt$. Write the rate as a decimal, and the months as years.",
+        "math": ["$6\\% = .06$", "$18 \\div 12 = 1.5$"]
+      },
+      {
+        "do": "Multiply.",
+        "math": ["$1100 \\times .06 \\times 1.5 = 99$"]
+      }
+    ],
+    [
+      {
+        "do": "List the odd numbers between 76 and 99 that don’t end in 5. No other number there can be prime.",
+        "math": ["$77,\\ 79,\\ 81,\\ 83,\\ 87,\\ 89,\\ 91,\\ 93,\\ 97$"]
+      },
+      {
+        "do": "Cross out the multiples of 3 and 7.",
+        "math": ["$77,\\ 81,\\ 87,\\ 91,\\ 93$"]
+      },
+      {
+        "do": "Count the primes that are left.",
+        "math": ["$79,\\ 83,\\ 89,\\ 97$: $4$ primes"]
+      }
+    ],
+    [
+      {
+        "do": "2 digits repeat, so put them over 99.",
+        "math": ["$.\\overline{02} = \\frac{2}{99}$"]
+      }
+    ],
+    [
+      {
+        "do": "3 goes into both legs, so divide them by 3.",
+        "math": ["$24 \\div 3 = 8$", "$45 \\div 3 = 15$"]
+      },
+      {
+        "do": "8 and 15 are the legs of the 8-15-17 triangle, so its hypotenuse is 17.",
+        "math": ["$8^2 + 15^2 = 17^2$"]
+      },
+      {
+        "do": "Multiply back by 3.",
+        "math": ["$17 \\times 3 = 51$"]
+      }
+    ],
+    null,
+    [
+      {
+        "do": "The LCM is the product divided by the greatest common divisor. 2 is the largest number that divides both 28 and 6.",
+        "math": ["$\\frac{28 \\times 6}{2} = 28 \\times 3 = 84$"]
+      }
+    ],
+    [
+      {
+        "do": "Change both to improper fractions.",
+        "math": [
+          "$4\\frac{1}{2} = \\frac{9}{2}$ and $6\\frac{1}{4} = \\frac{25}{4}$"
+        ]
+      },
+      {
+        "do": "Multiply the tops, then the bottoms.",
+        "math": ["$\\frac{9}{2} \\times \\frac{25}{4} = \\frac{225}{8}$"]
+      },
+      {
+        "do": "Divide, and write it as a mixed number.",
+        "math": [
+          "$225 \\div 8 = 28\\text{ R}1$",
+          "$\\frac{225}{8} = 28\\frac{1}{8}$"
+        ]
+      }
+    ],
+    [
+      {
+        "do": "5! is 5 times 4!.",
+        "math": ["$4! = 24$", "$5 \\times 24 = 120$"]
+      }
+    ],
+    [
+      {
+        "do": "Write how far each number is from the mean, 79.",
+        "math": ["$-2, -9$"]
+      },
+      {
+        "do": "Add these.",
+        "math": ["$-2 - 9 = -11$"]
+      },
+      {
+        "do": "With $x$, they must add up to 0. So $x$ is 11 above the mean.",
+        "math": ["$x = 79 + 11 = 90$"]
+      }
+    ],
+    [
+      {
+        "do": "Turn each one into a number.",
+        "math": [
+          "$\\text{CDXI} = 400 + 10 + 1 = 411$",
+          "$\\text{CDLXVI} = 400 + 60 + 6 = 466$"
+        ]
+      },
+      {
+        "do": "Add.",
+        "math": ["$411 + 466 = 877$"]
+      }
+    ],
+    [
+      {
+        "do": "They come toward each other, so add the speeds. They get 110 miles closer each hour.",
+        "math": ["$65 + 45 = 110$"]
+      },
+      {
+        "do": "Divide the distance by 110.",
+        "math": ["$770 \\div 110 = 7$"]
+      }
+    ],
+    [
+      {
+        "do": "Break 50 into primes, with exponents.",
+        "math": ["$50 = 2^1 \\times 5^2$"]
+      },
+      {
+        "do": "A factor can use 0 or 1 of the 2s. That is 1 more choice than the exponent, so add 1 to each exponent.",
+        "math": ["$1 + 1 = 2$", "$2 + 1 = 3$"]
+      },
+      {
+        "do": "Multiply the numbers of choices.",
+        "math": ["$2 \\times 3 = 6$"]
+      }
+    ],
+    [
+      {
+        "do": "The bases, the big numbers, are the same. To divide, subtract the exponents.",
+        "math": ["$20 - 9 = 11$"]
+      }
+    ],
+    [
+      {
+        "do": "Let $d$ be the number of dimes. Then there are $20 - d$ quarters. Write what they are worth, in cents.",
+        "math": ["$10d + 25(20 - d) = 260$"]
+      },
+      {
+        "do": "Multiply out, and combine.",
+        "math": ["$10d + 500 - 25d = 260$"]
+      },
+      {
+        "do": "Subtract 500 from both sides, and divide.",
+        "math": ["$-15d = 260 - 500 = -240$", "$d = -240 \\div (-15) = 16$"]
+      }
+    ],
+    [
+      {
+        "do": "$kx$ is the middle term. It comes from the outer and the inner products of FOIL.",
+        "math": ["Outer: $x \\times (-5) = -5x$", "Inner: $-9 \\times x = -9x$"]
+      },
+      {
+        "do": "Add them.",
+        "math": ["$-5x - 9x = -14x$, so $k = -14$"]
+      }
+    ],
+    [
+      {
+        "do": "Find what each place is worth. Start with 1 on the right, and multiply by 4 each time.",
+        "math": ["$64,\\ 16,\\ 4,\\ 1$"]
+      },
+      {
+        "do": "Multiply each digit by what its place is worth.",
+        "math": [
+          "$1 \\times 64 = 64$",
+          "$3 \\times 16 = 48$",
+          "$1 \\times 4 = 4$",
+          "$1 \\times 1 = 1$"
+        ]
+      },
+      {
+        "do": "Add.",
+        "math": ["$64 + 48 + 4 + 1 = 117$"]
+      }
+    ],
+    [
+      {
+        "do": "Find $r$, the number you multiply by each time. Divide the second number by the first.",
+        "math": ["$r = \\frac{3}{4} \\div 1 = \\frac{3}{4}$"]
+      },
+      {
+        "do": "The sum is the first number divided by $1 - r$. Find $1 - r$.",
+        "math": ["$1 - \\frac{3}{4} = \\frac{1}{4}$"]
+      },
+      {
+        "do": "To divide $1$ by $\\frac{1}{4}$, multiply by $4$.",
+        "math": ["$1 \\times 4 = 4$"]
+      }
+    ],
+    [
+      {
+        "do": "Parallel lines have the same slope. The slope of $ax + by = c$ is $-\\frac{a}{b}$. Here $a$ is $4$ and $b$ is $9$, so $-a$ is $-4$.",
+        "math": ["$-4 \\div 9 = -\\frac{4}{9}$"]
+      }
+    ],
+    [
+      {
+        "do": "Find the edge: which number, used 3 times, makes 125?",
+        "math": ["$5 \\times 5 \\times 5 = 125$"]
+      },
+      {
+        "do": "Find the area of one face.",
+        "math": ["$5 \\times 5 = 25$"]
+      },
+      {
+        "do": "A cube has 6 faces, so multiply by 6.",
+        "math": ["$6 \\times 25 = 150$"]
+      }
+    ],
+    [
+      {
+        "do": "The sum of the roots is $-\\frac{b}{a}$. Here $a$ is 1 and $b$ is $13$, so just change the sign of $b$.",
+        "math": ["$-b = -13$"]
+      }
+    ],
+    [
+      {
+        "do": "The power goes to everything in the parentheses. Start with the number.",
+        "math": ["$6^{2} = 36$"]
+      },
+      {
+        "do": "Multiply the exponent of each letter by 2.",
+        "math": ["$a$: $5 \\times 2 = 10$", "$b$: $3 \\times 2 = 6$"]
+      },
+      {
+        "do": "Put them together.",
+        "math": ["$36a^{10}b^{6}$"]
+      }
+    ],
+    [
+      {
+        "do": "Find the step, then how many steps there are from the first number to the last.",
+        "math": ["$16 - 13 = 3$", "$(28 - 13) \\div 3 = 5$"]
+      },
+      {
+        "do": "There is always 1 more number than there are steps.",
+        "math": ["$5 + 1 = 6$"]
+      },
+      {
+        "do": "Pair the first number with the last, the second with the one before the last, and so on. Each pair has the same sum.",
+        "math": ["$13 + 28 = 41$"]
+      },
+      {
+        "do": "6 numbers make 3 pairs. Multiply.",
+        "math": ["$3 \\times 41 = 123$"]
+      }
+    ],
+    [
+      {
+        "do": "Divide by 4. The remainder is the last digit of the answer.",
+        "math": ["$45 \\div 4 = 11\\text{ R}\\underline{1}$"],
+        "soFar": "__[1]"
+      },
+      {
+        "do": "Now divide the 11 by 4, and go on until you reach 0. Each remainder is the next digit to the left.",
+        "math": [
+          "$11 \\div 4 = 2\\text{ R}\\underline{3}$",
+          "$2 \\div 4 = 0\\text{ R}\\underline{2}$"
+        ],
+        "soFar": "[23]1"
+      }
+    ],
+    [
+      {
+        "do": "There is a formula for clock hands. $h$ is the hour and $m$ is the minutes.",
+        "math": ["$\\text{angle} = 30 \\times h - 5.5 \\times m$"]
+      },
+      {
+        "do": "Put in 6 for $h$ and 40 for $m$.",
+        "math": ["$30 \\times 6 = 180$", "$5.5 \\times 40 = 220$"]
+      },
+      {
+        "do": "Subtract the smaller number from the bigger one.",
+        "math": ["$220 - 180 = 40$"]
+      }
+    ],
+    [
+      {
+        "do": "The geometric mean is the square root of the product.",
+        "math": ["$2 \\times 18 = 36$"]
+      },
+      {
+        "do": "Take the root.",
+        "math": ["$\\sqrt{36} = 6$"]
+      }
+    ],
+    [
+      {
+        "do": "Find the $x$ that makes the divisor 0.",
+        "math": ["$x + 1 = 0$, so $x = -1$"]
+      },
+      {
+        "do": "Put $-1$ in place of $x$. What you get is the remainder.",
+        "math": ["$3 \\times (-1)^2 + 5 \\times (-1) - 9$", "$3 - 5 - 9 = -11$"]
+      }
+    ],
+    [
+      {
+        "do": "8 is 2³, so each digit turns into 3 digits in base 2. Their places are worth 4, 2 and 1.",
+        "math": ["$5 = 4 + 1 \\rightarrow 101$", "$2 \\rightarrow 010$"]
+      },
+      {
+        "do": "Write them side by side, in order.",
+        "math": ["$101\\ \\ 010 \\rightarrow 101010$"]
+      }
+    ],
+    [
+      {
+        "do": "There are 10 choices for the first place, and 1 fewer for each place after it. Multiply the choices.",
+        "math": ["$10 \\times 9 = 90$"]
+      }
+    ],
+    [
+      {
+        "do": "At the vertex, the part in parentheses is 0. Only the number at the end is left, and that is $k$.",
+        "math": ["$k = 5$"]
+      }
+    ],
+    [
+      {
+        "do": "Half of 8 is 4, and $4^2$ is 16. So this is a perfect square.",
+        "math": ["$x^2 + 8x + 16 = (x + 4)^2$"]
+      },
+      {
+        "do": "Put $66$ in place of $x$, and square.",
+        "math": ["$66 + 4 = 70$", "$70^2 = 4900$"]
+      }
+    ],
+    [
+      {
+        "do": "Find the largest square that divides 40.",
+        "math": ["$40 = 4 \\times 10$"]
+      },
+      {
+        "do": "Its root goes in front. The rest stays inside.",
+        "math": ["$\\sqrt{4} = 2$, so $\\sqrt{40} = 2\\sqrt{10}$"]
+      }
+    ],
+    [
+      {
+        "do": "When the other two sides are 1 apart, they add up to the square of the short leg.",
+        "math": ["$3^2 = 9$"]
+      },
+      {
+        "do": "Take half of 9. The two sides are the whole numbers just below and just above it.",
+        "math": ["$9 \\div 2 = 4\\frac{1}{2}$", "$4 + 5 = 9$"]
+      },
+      {
+        "do": "The hypotenuse is always the longest side.",
+        "math": ["The hypotenuse is $5$, so the longer leg is $4$"]
+      }
+    ],
+    [
+      {
+        "do": "Square the sum. That gives $a^2 + b^2$, but with $2ab$ too much.",
+        "math": ["$(a + b)^2 = a^2 + 2ab + b^2$", "$15^2 = 225$"]
+      },
+      {
+        "do": "Take away $2ab$.",
+        "math": ["$2 \\times 44 = 88$", "$225 - 88 = 137$"]
+      }
+    ],
+    [
+      {
+        "do": "The mean absolute deviation is the average distance from the mean. Find the mean first.",
+        "math": ["$56 + 54 + 62 + 52 = 224$", "$224 \\div 4 = 56$"]
+      },
+      {
+        "do": "Find how far each number is from 56.",
+        "math": ["$0, 2, 6, 4$"]
+      },
+      {
+        "do": "Find the mean of these distances.",
+        "math": ["$0 + 2 + 6 + 4 = 12$", "$12 \\div 4 = 3$"]
+      }
+    ],
+    [
+      {
+        "do": "Write each bottom as a product, so that each one starts with the number the last one ended with.",
+        "math": ["$4 \\times 5,\\ 5 \\times 6,\\ 6 \\times 7,\\ 7 \\times 8$"]
+      },
+      {
+        "do": "The numbers in the middle cancel. The bottom of the answer is the first number, 4, times the last, 8. The top is how many fractions there are, 4.",
+        "math": ["$\\frac{4}{4 \\times 8} = \\frac{1}{8}$"]
+      }
+    ]
+  ]
+}
