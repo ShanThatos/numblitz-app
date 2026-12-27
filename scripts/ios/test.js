@@ -8,7 +8,7 @@
 // --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
 // --only=<words> runs the checks whose names match, such as --only="search|dark".
 // Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a parent signs up" to "practice tests", and the last five about updates.
+// "a parent signs up" to "grade 4 student", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -917,6 +917,56 @@ const main = async () => {
     await sleep(500);
     phone.shot("account of a member");
     await phone.waitGone("See more");
+  });
+
+  // The app draws bars, cube roots and blanks itself, on every kind of page.
+  contest.state.student = { name: "Maya Test", grade: 4 };
+  await check("general math practice test of a grade 4 student", async () => {
+    const total = contest.ELEMENTARY_MATH_QUESTIONS.length;
+    await phone.tap("Tests");
+    await phone.find("General math");
+    // Number sense comes first.
+    const starts = (await phone.elements()).filter(
+      (x) => x.label === "Start" && phone.isOnScreen(x),
+    );
+    expect(starts.length === 2, `${starts.length} tests to start`);
+    await phone.tapElement(starts[1]);
+    await phone.find(answered(0, total));
+    await sleep(1500);
+    phone.shot("elementary general math test");
+    await phone.saveTree("elementary general math test");
+    await phone.scroll();
+    await sleep(800);
+    phone.shot("elementary general math test further down");
+    await finishTest(total);
+    await phone.find("The whole test");
+    await sleep(800);
+    phone.shot("elementary general math results");
+    await phone.scroll();
+    await sleep(800);
+    phone.shot("elementary general math results further down");
+  });
+  await check("absolute values", async () => {
+    await scrollTo(/^Algebra and Graphs, /i);
+    await phone.tapWhenStill(/^Algebra and Graphs, /i);
+    await sleep(1500);
+    await scrollTo("Absolute Value");
+    phone.shot("drawer with absolute value");
+    await phone.tapWhenStill("Absolute Value");
+    await phone.find("5-minute quiz");
+    for (let i = 0; i < 4; i++) {
+      await sleep(1000);
+      phone.shot(`Absolute Value page ${i + 1}`);
+      await phone.scroll();
+    }
+    for (let i = 0; i < 5; i++) await phone.scroll(-0.6);
+    await startQuiz();
+    for (let number = 1; number <= 6; number++) {
+      await phone.find(`${number} of ${TOTAL}`);
+      await sleep(700);
+      phone.shot(`Absolute Value question ${number}`);
+      await phone.tap(/^(Enter|Skip)$/);
+    }
   });
 
   // Expo sends new code to installed apps. An app fetches it when it is opened

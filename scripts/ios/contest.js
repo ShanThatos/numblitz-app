@@ -68,6 +68,36 @@ const MATH_QUESTIONS = [
   ),
 ];
 
+// Signs that the app draws in its own way: bars, roots and a line to write on.
+const ELEMENTARY_MATH_QUESTIONS = [
+  choice(
+    "What is $|3 - 11| + |4 - 9|$?",
+    ["$3$", "$8$", "$13$", "$15$", "$27$"],
+    "C",
+  ),
+  choice(
+    "What number belongs on the line? $2,\\ 5,\\ \\underline{\\qquad},\\ 11,\\ 14$",
+    ["$6$", "$8$", "$9$", "$10$", "$12$"],
+    "B",
+  ),
+  choice(
+    "What is $\\sqrt[3]{64} + \\sqrt{49}$?",
+    ["$11$", "$14$", "$16$", "$20$", "$32$"],
+    "A",
+  ),
+  choice(
+    "Which is the same as $\\left|\\frac{1}{4} - \\frac{3}{4}\\right|$?",
+    [
+      "$\\frac{1}{8}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{8}$",
+      "$\\left|-\\frac{3}{4}\\right|$",
+    ],
+    "C",
+  ),
+];
+
 const state = {
   // Set by entering the code from the email, as in the real one.
   student: null,
@@ -115,7 +145,11 @@ const contests = () => {
 };
 
 const questionsFor = (subject) =>
-  subject === "math" ? MATH_QUESTIONS : state.numberSense;
+  subject === "number_sense"
+    ? state.numberSense
+    : state.student?.grade < 6
+      ? ELEMENTARY_MATH_QUESTIONS
+      : MATH_QUESTIONS;
 
 const grade = ({ subject, questions, answers }) => {
   const reached = answers.findLastIndex((answer) => !!answer) + 1;
@@ -333,4 +367,12 @@ const handle = async (
 
 const freeUntil = () => new Date(Date.now() + 60 * 24 * HOUR).toISOString();
 
-module.exports = { state, handle, grade, freeUntil, CODE, MATH_QUESTIONS };
+module.exports = {
+  state,
+  handle,
+  grade,
+  freeUntil,
+  CODE,
+  MATH_QUESTIONS,
+  ELEMENTARY_MATH_QUESTIONS,
+};
