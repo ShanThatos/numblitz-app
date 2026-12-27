@@ -3,13 +3,20 @@
 import { Fragment, ReactNode } from "react";
 import { Maths } from "~/components/math/Maths";
 import { fontFamily } from "~/components/ui/Text";
+import { useColors } from "~/lib/theme";
+import palettes from "~/lib/theme.json";
+import { cn } from "~/lib/utils";
 import { View } from "react-native";
 import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
 
 // Pictures stand on coral, in light and in dark.
 const INK = "#121014";
-const WHITE = "#fff";
-const LAYERS = [INK, WHITE, "#D8735A", "#FBDDD6", "#7A3A2B"];
+/** Of filled shapes. It is the same in both modes. */
+const DEEP = palettes.light.deep;
+/** Inside a drawing: white, but softer in dark mode. `Picture` sets it. */
+const WHITE = "currentColor";
+const BROWN = "#9C503E";
+const LAYERS = [DEEP, WHITE, "#D8735A", "#FBDDD6", BROWN];
 
 const Label = ({
   x,
@@ -54,6 +61,7 @@ const Picture = ({
       height={height}
       viewBox={`0 0 ${width.toString()} ${height.toString()}`}
       style={{ maxWidth: "100%" }}
+      color={useColors().tile}
     >
       {children}
     </Svg>
@@ -69,27 +77,22 @@ const Caption = ({ children }: { children: string }) => (
 const Square = ({
   size,
   width = size,
-  color = INK,
-  background = WHITE,
+  isDark,
   children,
 }: {
   size: number;
   width?: number;
-  color?: string;
-  background?: string;
+  isDark?: boolean;
   children: string | number;
 }) => (
   <View
-    style={{
-      width,
-      height: size,
-      borderRadius: size * 0.24,
-      backgroundColor: background,
-      alignItems: "center",
-      justifyContent: "center",
-    }}
+    className={cn(
+      "items-center justify-center",
+      isDark ? "bg-deep" : "bg-tile",
+    )}
+    style={{ width, height: size, borderRadius: size * 0.24 }}
   >
-    <Maths size={size * 0.5} weight={700} color={color}>
+    <Maths size={size * 0.5} weight={700} color={isDark ? "#fff" : INK}>
       {String(children)}
     </Maths>
   </View>
@@ -175,7 +178,7 @@ const NeighborSums = () => {
             className="items-center gap-1.5"
             style={{ width: size }}
           >
-            <Square size={size} color={WHITE} background={INK}>
+            <Square size={size} isDark>
               {digit}
             </Square>
             <View style={{ width: size + gap }}>
@@ -210,7 +213,7 @@ const Columns = ({
     </View>
   );
   return (
-    <View className="gap-1 self-center rounded-[20px] bg-[#fff] px-[22px] py-3.5">
+    <View className="gap-1 self-center rounded-[20px] bg-tile px-[22px] py-3.5">
       <View className="h-[30px]">
         {line(
           carries.map(
@@ -250,13 +253,7 @@ const Columns = ({
           answer.map(
             (digit, i) =>
               !!digit && (
-                <Square
-                  key={i}
-                  size={50}
-                  width={44}
-                  color={WHITE}
-                  background={INK}
-                >
+                <Square key={i} size={50} width={44} isDark>
                   {digit}
                 </Square>
               ),
@@ -318,7 +315,7 @@ const Bar = ({
           width={width - 3}
           height={height}
           rx={9}
-          fill={dark ? INK : WHITE}
+          fill={dark ? DEEP : WHITE}
         />
         <Label
           x={x + width / 2}
@@ -346,7 +343,7 @@ const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
         width={30}
         height={13}
         rx={4}
-        fill={i === 1 ? INK : WHITE}
+        fill={i === 1 ? DEEP : WHITE}
       />
     )),
   );
@@ -413,7 +410,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={48}
           height={4}
           rx={2}
-          fill={INK}
+          fill={DEEP}
         />,
         <Label key={`${x.toString()}b`} x={x} y={148} size={40}>
           {bottom}
@@ -442,7 +439,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={81}
           height={54}
           rx={12}
-          fill={i < 3 ? INK : WHITE}
+          fill={i < 3 ? DEEP : WHITE}
         />,
         <Label
           key={`${i.toString()}t`}
@@ -472,7 +469,7 @@ export const PICTURES: Record<string, ReactNode> = {
               {place}
             </Maths>
             <Square size={72}>{digit}</Square>
-            <Square size={50} width={72} color={WHITE} background={INK}>
+            <Square size={50} width={72} isDark>
               {value}
             </Square>
           </View>
@@ -506,7 +503,7 @@ export const PICTURES: Record<string, ReactNode> = {
       rows={5}
       columns={6}
       size={30}
-      colorAt={(row, column) => (column <= row ? INK : WHITE)}
+      colorAt={(row, column) => (column <= row ? DEEP : WHITE)}
       label="Two equal staircases make a 5 by 6 rectangle"
       caption="1 + 2 + 3 + 4 + 5 is half of 5 × 6"
     />
@@ -578,7 +575,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={48}
           height={26}
           rx={8}
-          fill={INK}
+          fill={DEEP}
         />,
         <Label key={`${y.toString()}t`} x={170} y={y + 19} color={WHITE}>
           40
@@ -607,13 +604,13 @@ export const PICTURES: Record<string, ReactNode> = {
       <Label x={256} y={58} size={38}>
         19
       </Label>
-      <Rect x={24} y={76} width={282} height={4} rx={2} fill={INK} />
+      <Rect x={24} y={76} width={282} height={4} rx={2} fill={DEEP} />
       <Label x={165} y={122} size={38}>
         6
       </Label>
       <Path
         d="M40 62L78 26M124 62L178 26M146 126L184 90"
-        stroke="#7A3A2B"
+        stroke={BROWN}
         strokeWidth={5}
         strokeLinecap="round"
       />
@@ -634,7 +631,7 @@ export const PICTURES: Record<string, ReactNode> = {
       {[3, 13, 23, 33, 43, 53, 63, 73].flatMap((number, i) => {
         const x = 20 + i * 43;
         return [
-          <Circle key={`${i.toString()}c`} cx={x} cy={62} r={6} fill={INK} />,
+          <Circle key={`${i.toString()}c`} cx={x} cy={62} r={6} fill={DEEP} />,
           <Label key={`${i.toString()}t`} x={x} y={88} size={15}>
             {number}
           </Label>,
@@ -673,7 +670,7 @@ export const PICTURES: Record<string, ReactNode> = {
             cy={104 + dot.y * 18}
             r={5.8}
             // White dots are the ones that are new.
-            fill={dot.layer === index + 1 ? WHITE : INK}
+            fill={dot.layer === index + 1 ? WHITE : DEEP}
           />
         )),
         <Label key={`${place}c`} x={x} y={134} size={18}>
@@ -713,7 +710,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={31}
           height={31}
           rx={7}
-          fill={INK}
+          fill={DEEP}
         />,
         <Label
           key={`${i.toString()}f`}
@@ -763,8 +760,8 @@ export const PICTURES: Record<string, ReactNode> = {
         strokeWidth={5}
         strokeLinejoin="round"
       />
-      <Circle cx={60} cy={158} r={7} fill={INK} />
-      <Circle cx={120} cy={38} r={7} fill={INK} />
+      <Circle cx={60} cy={158} r={7} fill={DEEP} />
+      <Circle cx={120} cy={38} r={7} fill={DEEP} />
       <Label x={90} y={181} size={18}>
         2
       </Label>
@@ -794,9 +791,9 @@ export const PICTURES: Record<string, ReactNode> = {
         strokeWidth={5}
         strokeLinecap="round"
       />
-      <Circle cx={90} cy={120} r={7} fill={INK} />
-      <Circle cx={190} cy={120} r={7} fill={INK} />
-      <Circle cx={140} cy={160} r={6} fill={INK} />
+      <Circle cx={90} cy={120} r={7} fill={DEEP} />
+      <Circle cx={190} cy={120} r={7} fill={DEEP} />
+      <Circle cx={140} cy={160} r={6} fill={DEEP} />
       <Label x={74} y={143} size={18}>
         2
       </Label>
@@ -851,7 +848,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={15}
           height={15}
           rx={4}
-          fill={i < 35 ? INK : WHITE}
+          fill={i < 35 ? DEEP : WHITE}
         />
       ))}
     </Picture>
@@ -884,7 +881,7 @@ export const PICTURES: Record<string, ReactNode> = {
           width={31}
           height={31}
           rx={7}
-          fill={i < 5 ? INK : WHITE}
+          fill={i < 5 ? DEEP : WHITE}
         />
       ))}
       <Label x={111} y={18}>
@@ -904,7 +901,7 @@ export const PICTURES: Record<string, ReactNode> = {
       {/* Sides of 3, 4 and 5, with 24 to a step. */}
       <Path d="M78 98V170H6V98Z" fill={WHITE} />
       <Path d="M78 170H174V266H78Z" fill={WHITE} />
-      <Path d="M78 98L174 170L246 74L150 2Z" fill={INK} />
+      <Path d="M78 98L174 170L246 74L150 2Z" fill={DEEP} />
       <Path d="M78 98V170H174Z" fill="#D8735A" stroke={INK} strokeWidth={3} />
       <Label x={42} y={141} size={22}>
         9
@@ -925,20 +922,14 @@ export const PICTURES: Record<string, ReactNode> = {
     >
       {/* 50°, 60° and 70°, in a triangle and then side by side. */}
       <Path d="M12 100H142L89.0 8.2Z" fill={WHITE} />
-      <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill="#121014" />
+      <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill={DEEP} />
       <Path
         d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z"
         fill="#D8735A"
       />
-      <Path d="M89.0 8.2L69.7 31.2A30 30 0 0 0 104.0 34.2Z" fill="#7A3A2B" />
-      <Path
-        d="M250.0 100.0L312.0 100.0A62 62 0 0 0 289.9 52.5Z"
-        fill="#121014"
-      />
-      <Path
-        d="M250.0 100.0L289.9 52.5A62 62 0 0 0 219.0 46.3Z"
-        fill="#7A3A2B"
-      />
+      <Path d="M89.0 8.2L69.7 31.2A30 30 0 0 0 104.0 34.2Z" fill={BROWN} />
+      <Path d="M250.0 100.0L312.0 100.0A62 62 0 0 0 289.9 52.5Z" fill={DEEP} />
+      <Path d="M250.0 100.0L289.9 52.5A62 62 0 0 0 219.0 46.3Z" fill={BROWN} />
       <Path
         d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z"
         fill="#D8735A"

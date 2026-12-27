@@ -23,16 +23,16 @@ const Choice = ({
     role="radio"
     aria-checked={selected}
     className={cn(
-      "flex-row items-center gap-4 rounded-[18px] border-4 border-[#fff] bg-[#fff] px-2.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
-      selected && "border-ink",
+      "flex-row items-center gap-4 rounded-[18px] border-4 border-tile bg-tile px-2.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
+      selected && "border-deep",
     )}
     style={{ minHeight: height }}
     {...useInstantPress(onSelect)}
   >
     <View
       className={cn(
-        "items-center justify-center rounded-xl bg-[#FBDDD6]",
-        selected && "bg-ink",
+        "items-center justify-center rounded-xl bg-key",
+        selected && "bg-deep",
       )}
       style={{ width: height - 24, height: height - 24 }}
     >

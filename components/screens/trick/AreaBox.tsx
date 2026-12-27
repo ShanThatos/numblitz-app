@@ -31,13 +31,13 @@ export function AreaBox({ top, left, cells }: NonNullable<LessonIdea["box"]>) {
             </View>
           ))}
         </View>
-        <View className="flex-1 overflow-hidden rounded-2xl border-2 border-fg">
+        <View className="flex-1 overflow-hidden rounded-2xl border-2 border-tick">
           {cells.map((row, i) => (
             <View
               key={i}
               className={cn(
                 "h-[64px] flex-row",
-                i > 0 && "border-t-2 border-fg",
+                i > 0 && "border-t-2 border-tick",
               )}
             >
               {row.map((cell, j) => (
@@ -45,7 +45,7 @@ export function AreaBox({ top, left, cells }: NonNullable<LessonIdea["box"]>) {
                   key={j}
                   className={cn(
                     "flex-1 items-center justify-center",
-                    j > 0 && "border-l-2 border-fg",
+                    j > 0 && "border-l-2 border-tick",
                     isPale(i, j) ? "bg-pale" : "bg-card",
                   )}
                 >

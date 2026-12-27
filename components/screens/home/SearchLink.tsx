@@ -11,7 +11,7 @@ export const SearchLink = ({ className }: { className?: string }) => {
     <Link href="/search" asChild>
       <Pressable
         className={cn(
-          "h-[54px] flex-row items-center gap-2.5 rounded-2xl border-2 border-fg bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
+          "h-[54px] flex-row items-center gap-2.5 rounded-2xl border-2 border-tick bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
           className,
         )}
       >

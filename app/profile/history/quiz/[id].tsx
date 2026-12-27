@@ -52,7 +52,7 @@ export default function PastQuizScreen() {
       footer={
         trick && (
           <Button
-            look={wide ? "ink" : "strong"}
+            look={wide ? "deep" : "strong"}
             onPress={() => {
               router.push(trickPath(trick));
             }}

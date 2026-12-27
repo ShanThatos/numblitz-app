@@ -21,7 +21,7 @@ export const KeyHints = ({ hints }: { hints: Hint[] }) => (
   <View className="flex-row flex-wrap items-center justify-center gap-x-7 gap-y-3">
     {hints.map(([key, action]) => (
       <View key={key} className="flex-row items-center gap-2">
-        <View className="rounded-lg bg-[#fff] px-2.5 py-1">
+        <View className="rounded-lg bg-tile px-2.5 py-1">
           <Text className="text-[15px] text-ink font-semibold">{key}</Text>
         </View>
         <Text className="text-ink">{action}</Text>

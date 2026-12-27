@@ -6,14 +6,12 @@ import { LETTERS } from "~/components/screens/quiz/Choices";
 import { Text } from "~/components/ui/Text";
 import { mathWidth } from "~/lib/math";
 import { InputState } from "~/lib/quiz/input";
+import { useColors } from "~/lib/theme";
 import { askedWithChoices } from "~/lib/tournament";
 import { isChoice, PaperEvent } from "~/lib/tournament/paper";
 import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
-const INK = "#121014";
-/** Like a pen: what is written this way stays. */
-const PEN = "#1E40AF";
 const GAP = 6;
 const CHOICE_SIZE = 17;
 
@@ -56,28 +54,28 @@ const PaperChoices = ({
               dispatch({ type: "choose", index, letter });
             }}
             className={cn(
-              "min-h-11 flex-row items-center gap-1.5 rounded-xl border-2 border-[#F1EBEA] px-1 py-1 active:opacity-60",
-              isSelected && "border-ink",
+              "min-h-11 flex-row items-center gap-1.5 rounded-xl border-2 border-blank px-1 py-1 active:opacity-60",
+              isSelected && "border-tick",
             )}
             style={{ width: Math.floor(width / inRow - GAP) }}
           >
             <View
               className={cn(
-                "h-7 w-7 items-center justify-center rounded-lg bg-[#F1EBEA]",
-                isSelected && "bg-ink",
+                "h-7 w-7 items-center justify-center rounded-lg bg-blank",
+                isSelected && "bg-strong",
               )}
             >
               <Text
                 className={cn(
-                  "text-[15px] text-ink font-semibold web:select-none",
-                  isSelected && "text-[#fff]",
+                  "text-[15px] font-semibold web:select-none",
+                  isSelected && "text-onstrong",
                 )}
               >
                 {letter}
               </Text>
             </View>
             <View className="shrink">
-              <ProblemText size={CHOICE_SIZE} weight={500} color={INK}>
+              <ProblemText size={CHOICE_SIZE} weight={500}>
                 {text}
               </ProblemText>
             </View>
@@ -96,41 +94,44 @@ const Blank = ({
   draft,
   active,
   dispatch,
-}: QuestionProps) => (
-  <View className="ml-auto flex-row items-center gap-1.5">
-    {problem.format === "money" && (
-      <ProblemText size={19} weight={600} color={INK}>
-        {"\\$"}
-      </ProblemText>
-    )}
-    {answer ? (
-      <View
-        testID="entered"
-        className="min-w-[88px] items-center border-b-2 px-2 pb-0.5"
-        style={{ borderColor: PEN }}
-      >
-        <ProblemText size={21} weight={700} color={PEN}>
-          {answer}
+}: QuestionProps) => {
+  const colors = useColors();
+  /** Like a pen: what is written this way stays. */
+  return (
+    <View className="ml-auto flex-row items-center gap-1.5">
+      {problem.format === "money" && (
+        <ProblemText size={19} weight={600}>
+          {"\\$"}
         </ProblemText>
-      </View>
-    ) : (
-      <AnswerBoxes
-        state={draft}
-        scale={0.5}
-        active={active}
-        onPaper
-        onPressBox={(box) => {
-          dispatch({ type: "go", index, box });
-        }}
-      />
-    )}
-    {!!problem.units && (
-      <ProblemText size={15} weight={500} color={INK}>
-        {problem.units.replace(/^\((.*)\)$/, "$1")}
-      </ProblemText>
-    )}
-  </View>
-);
+      )}
+      {answer ? (
+        <View
+          testID="entered"
+          className="min-w-[88px] items-center border-b-2 border-pen px-2 pb-0.5"
+        >
+          <ProblemText size={21} weight={700} color={colors.pen}>
+            {answer}
+          </ProblemText>
+        </View>
+      ) : (
+        <AnswerBoxes
+          state={draft}
+          scale={0.5}
+          active={active}
+          onPaper
+          onPressBox={(box) => {
+            dispatch({ type: "go", index, box });
+          }}
+        />
+      )}
+      {!!problem.units && (
+        <ProblemText size={15} weight={500}>
+          {problem.units.replace(/^\((.*)\)$/, "$1")}
+        </ProblemText>
+      )}
+    </View>
+  );
+};
 
 /** One question of a test, with its answer beside or below it. */
 export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
@@ -140,7 +141,6 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
     <ProblemText
       size={(width) => (width > 9 ? 17 : 20)}
       weight={600}
-      color={INK}
       lineHeight={1.3}
     >
       {hasChoices ? askedWithChoices(problem.question) : problem.question}
@@ -150,7 +150,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
     <>
       <Text
         aria-label={`Question ${(index + 1).toString()}`}
-        className="w-9 text-right text-[15px] leading-[34px] text-ink font-semibold"
+        className="w-9 text-right text-[15px] leading-[34px] font-semibold"
       >
         {/* Contests put a star at the number of an estimate. */}
         {problem.estimate && "*"}
@@ -173,7 +173,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
   );
   const className = cn(
     "min-h-[54px] flex-row gap-2 rounded-xl py-2 pl-1.5 pr-2",
-    active && "bg-[#FBDDD6]",
+    active && "bg-pale",
     hasChoices && "pb-3",
   );
   if (hasChoices || answer) return <View className={className}>{content}</View>;
