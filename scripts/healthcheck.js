@@ -306,8 +306,8 @@ const main = async () => {
     // tells in time when nobody has.
     const days = 14 * 24 * 3_600_000;
     const tests = [
-      ...contests.map((x) => ({ ...x, name: x.level })),
-      ...math_contests.map((x) => ({ ...x, name: "general math" })),
+      ...contests.map((x) => ({ ...x, name: `${x.level} number sense` })),
+      ...math_contests.map((x) => ({ ...x, name: `${x.level} general math` })),
     ];
     const names = tests
       .map(({ opens_at, name }) => ({
@@ -316,7 +316,12 @@ const main = async () => {
       }))
       .filter((contest) => contest.in > 0 && contest.in < days)
       .map(({ name }) => name);
-    for (const name of ["elementary", "middle", "general math"]) {
+    for (const name of [
+      "elementary number sense",
+      "middle number sense",
+      "elementary general math",
+      "middle general math",
+    ]) {
       const count = names.filter((x) => x === name).length;
       expect(
         count >= 2,

@@ -115,7 +115,7 @@ PRACTICE WITHOUT LIMITS
 Every quiz has new problems. Race the clock, or practice without one. Miss a problem, and see how to work out that exact one.
 
 COMPETE EVERY WEEK
-Take virtual competitions at home: number sense for grades 3 to 8, and general math for grades 6 to 8. See your score right away, and your rank after the competition ends. A parent signs up their student with an email address.
+Take virtual competitions at home: number sense and general math, for grades 3 to 8. See your score right away, and your rank after the competition ends. A parent signs up their student with an email address.
 
 SEE YOUR PROGRESS
 Know which tricks are done and which come next.
