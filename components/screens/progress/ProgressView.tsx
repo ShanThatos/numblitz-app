@@ -7,8 +7,8 @@ import { DoneBar } from "~/components/screens/home/Family";
 import { ScoreList } from "~/components/screens/profile/ScoreList";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { BandPage } from "~/components/ui/BandPage";
-import { Button } from "~/components/ui/Button";
 import { Fold } from "~/components/ui/Fold";
+import { Notice } from "~/components/ui/Notice";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { scoresOf } from "~/lib/scoreChart";
@@ -95,26 +95,6 @@ const Quizzes = () => {
     <Fold title="Quizzes" note={`${quizzes.data.length.toString()} taken`}>
       <ScoreList />
     </Fold>
-  );
-};
-
-/** What to do next, with its button. */
-const Notice = ({
-  text,
-  action,
-  onPress,
-}: {
-  text: string;
-  action: string;
-  onPress: () => void;
-}) => {
-  return (
-    <View className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5">
-      <Text className="flex-1 leading-[22px]">{text}</Text>
-      <Button small onPress={onPress}>
-        {action}
-      </Button>
-    </View>
   );
 };
 
