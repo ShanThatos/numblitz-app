@@ -227,16 +227,19 @@ test.each([
   ["elementary", elementary, 80, 65, 7],
   ["middle school", middle, 80, 72, 8],
   ["general math", math, 50, 38, 8],
-])("the %s sample is whole and can be drawn", (_, sample, size, solved, pages) => {
-  const paper = sample as unknown as PrintedTest;
-  expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
-  expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(solved);
-  // It would say here which steps can't be drawn.
-  const log = jest.spyOn(console, "error").mockImplementation();
-  expect(printAll(paper)).toContain(`/Count ${pages.toString()} `);
-  expect(log).not.toHaveBeenCalled();
-  log.mockRestore();
-});
+])(
+  "the %s sample is whole and can be drawn",
+  (_, sample, size, solved, pages) => {
+    const paper = sample as unknown as PrintedTest;
+    expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
+    expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(solved);
+    // It would say here which steps can't be drawn.
+    const log = jest.spyOn(console, "error").mockImplementation();
+    expect(printAll(paper)).toContain(`/Count ${pages.toString()} `);
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
+  },
+);
 
 const choices = ["$7$", "$\\frac{3}{4}$", "$x + 2$", "$12$ dollars", "$-1$"];
 const mathTest = (changes: Partial<Question> = {}): PrintedTest => ({
