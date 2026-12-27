@@ -47,7 +47,7 @@ export interface MathFont {
   rules: Record<MathWeight, number>;
 }
 
-const LEXEND: MathFont = {
+export const LEXEND: MathFont = {
   outlines: GLYPHS as unknown as MathFont["outlines"],
   axis: 0.292,
   rules: { 400: 0.08, 500: 0.09, 600: 0.1, 700: 0.11 },

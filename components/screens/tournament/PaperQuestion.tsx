@@ -1,5 +1,6 @@
 import { Dispatch, memo } from "react";
 import { MathProblem } from "~/api/types";
+import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { AnswerBoxes } from "~/components/screens/quiz/AnswerBoxes";
 import { LETTERS } from "~/components/screens/quiz/Choices";
@@ -159,6 +160,11 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
       {hasChoices ? (
         <View className="flex-1 gap-1">
           <View className="min-h-[34px] justify-center">{question}</View>
+          {problem.figure && (
+            <View className="items-center pb-3 pt-2">
+              <FigureView figure={problem.figure} />
+            </View>
+          )}
           <PaperChoices {...props} />
         </View>
       ) : (

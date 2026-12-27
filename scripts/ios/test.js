@@ -811,6 +811,9 @@ const main = async () => {
       await expectAnswer(index, questions[index].answer);
       phone.shot(`general math question ${index + 1}`);
     }
+    await goToQuestion(6);
+    await phone.find("A triangle with a base of 13 and a height of 6.");
+    phone.shot("general math question with a drawing");
     // The same choice again takes it back.
     await goToQuestion(4);
     await choose(3, "A");

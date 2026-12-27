@@ -21,6 +21,45 @@ const choice = (question, choices, answer) => ({
   any_form: false,
 });
 
+const TRIANGLE = {
+  about: "A triangle with a base of $13$ and a height of $6$.",
+  items: [
+    {
+      type: "outline",
+      points: [
+        [0, 0],
+        [13, 0],
+        [4, 6],
+      ],
+    },
+    {
+      type: "line",
+      points: [
+        [4, 6],
+        [4, 0],
+      ],
+      look: "dashed",
+    },
+    {
+      type: "corner",
+      points: [
+        [4, 6],
+        [4, 0],
+        [13, 0],
+      ],
+    },
+    {
+      type: "side",
+      points: [
+        [0, 0],
+        [13, 0],
+      ],
+      text: "$13$",
+    },
+    { type: "text", at: [5, 2.2], text: "$6$" },
+  ],
+};
+
 // Made up for this file, with choices of every width. No choice is used twice,
 // so that each can be found by its name.
 const MATH_QUESTIONS = [
@@ -61,11 +100,14 @@ const MATH_QUESTIONS = [
     ],
     "C",
   ),
-  choice(
-    "What is the area of a triangle with a base of $13$ and a height of $6$?",
-    ["$19$", "$36$", "$39$", "$42$", "$78$"],
-    "C",
-  ),
+  {
+    ...choice(
+      "What is the area of this triangle?",
+      ["$19$", "$36$", "$39$", "$42$", "$78$"],
+      "C",
+    ),
+    figure: TRIANGLE,
+  },
 ];
 
 // Signs that the app draws in its own way: bars, roots and a line to write on.

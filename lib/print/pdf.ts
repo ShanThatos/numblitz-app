@@ -1,7 +1,8 @@
+import { Drawing } from "~/lib/figure/layout";
 import { Box, SLANT } from "~/lib/latex/layout";
 
 /**
- * Writes PDF files that have only text, formulas and lines, in black. The
+ * Writes PDF files that have only text, formulas, lines and drawings, in black and gray. The
  * characters are the outlines that `lib/latex` draws, so paper looks like the
  * screen, and the text can still be searched and copied.
  *
@@ -130,6 +131,23 @@ export class Pdf {
       const code = hex(FIRST_CODE + (index % FONT_SIZE), 2);
       this.write(`BT /F${font} 1 Tf ${matrix} Tm <${code}> Tj ET`);
     }
+  }
+
+  /** `y` is its upper edge, and `size` the size of its text. */
+  drawing({ strokes, labels }: Drawing, x: number, y: number, size: number) {
+    // Upside down, because y goes down in the drawing.
+    const matrix = nums(size, 0, 0, -size, x, PAGE.height - y);
+    for (const { path, width, dash, ink } of strokes) {
+      const { commands } = readOutline(path);
+      const gray = { line: 0, faint: 0.6, shade: 0.78 }[ink];
+      const dashes = dash ? `[${nums(dash, dash * 0.8)}] 0 d` : "";
+      const paint = width
+        ? `${num(gray)} G ${num(width)} w 1 j ${dashes} ${commands} S`
+        : `${num(gray)} g ${commands} f*`;
+      this.write(`q ${matrix} cm ${paint} Q`);
+    }
+    for (const { box, x: left, y: baseline } of labels)
+      this.box(box, x + left * size, y + baseline * size, size);
   }
 
   line(x: number, y: number, width: number, thickness = 0.7) {
