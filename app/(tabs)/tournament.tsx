@@ -11,7 +11,6 @@ import { Text } from "~/components/ui/Text";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
-  allDatesOf,
   datesOf,
   dayAndHour,
   gradesOf,
@@ -51,24 +50,32 @@ const Step = ({
   </View>
 );
 
-/** What is on a test, how long it takes and who takes it. */
-const aboutTest = (test: Tournament, competition: Tournament[]) => {
-  const { subject, questions, minutes } = test;
-  const levels = competition
-    .filter((x) => x.subject === subject)
-    .map((x) => x.level);
-  const kind =
-    subject === "math"
-      ? "multiple-choice questions"
-      : "questions like 25\u00A0×\u00A032";
-  return `Grades ${gradesOf(levels)}, start by ${lastStart(test)}\n${questions.toString()} ${kind} in ${minutes.toString()}\u00A0minutes`;
+/** The grades that take a test, whichever level it is for. */
+const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
+  gradesOf(
+    competition.filter((x) => x.subject === subject).map((x) => x.level),
+  );
+
+/** "Number sense takes 10 minutes, and general math 40." */
+const howLong = (tests: Tournament[]) => {
+  const [first, second] = tests.map(({ subject, minutes }) => ({
+    name: SUBJECTS[subject],
+    minutes: minutes.toString(),
+  })) as [
+    { name: string; minutes: string },
+    { name: string; minutes: string }?,
+  ];
+  return second
+    ? `${first.name} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
+    : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
 /** What a parent wants to know before signing up. */
 const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
   <View className="gap-2">
     <Text className="leading-6">
-      {isSeveral && "Sign up once for all dates. "}
+      {isSeveral &&
+        "There’s a competition every week, and you sign up only once. "}
       We’ll email you a code. Enter it to give your permission.
     </Text>
     <Text className="leading-6">
@@ -251,12 +258,13 @@ export default function TournamentScreen() {
   // The email about the results leads here, so they are near the top until the next one opens.
   const isBetween = now < Date.parse(shown.opens_at);
 
-  const nextDates = allDatesOf(later).slice(0, 3);
   const card = (
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
       <View className="gap-1">
         <Text className="text-[15px] text-ink font-semibold">
-          Virtual math competition
+          {isFree
+            ? "Free virtual math competition"
+            : "Virtual math competition"}
         </Text>
         <Text
           role="heading"
@@ -273,21 +281,21 @@ export default function TournamentScreen() {
             ? now >= Date.parse(shown.results_at)
               ? "This competition is over. Results are out."
               : "This competition is over."
-            : `${timesOf(shown)}, at home.${isFree ? " Free." : ""}`}
+            : timesOf(shown)}
         </Text>
       </View>
       {!isOver && (
-        <View className="rounded-[14px] bg-tile px-3.5 py-1">
-          {tests.map((test, i) => (
+        <View>
+          {tests.map((test) => (
             <View
               key={test.id}
-              className={cn("py-2.5", i > 0 && "border-t border-key")}
+              className="flex-row justify-between gap-3 border-t border-[rgba(18,16,20,0.2)] py-2.5"
             >
               <Text className="text-[17px] text-ink font-semibold">
                 {SUBJECTS[test.subject]}
               </Text>
-              <Text className="text-[15px] leading-[21px] text-[#5E4B47]">
-                {aboutTest(test, current)}
+              <Text className="text-[17px] text-ink">
+                Grades {gradesFor(test, current)}
               </Text>
             </View>
           ))}
@@ -323,17 +331,7 @@ export default function TournamentScreen() {
       )}
       {student && isBetween && own.length > 0 && (
         <Text className="text-[17px] leading-6 text-ink font-semibold">
-          {`${student.name.split(" ")[0]} is signed up and can start on ${dayAndHour(shown.opens_at)}.`}
-        </Text>
-      )}
-      {nextDates.length > 0 && (
-        <Text
-          className={cn(
-            "text-[15px] leading-[21px] text-ink font-semibold",
-            canSignUp && "text-center",
-          )}
-        >
-          {`Next: ${nextDates.join(", ")}`}
+          {`${student.name.split(" ")[0]} is signed up.`}
         </Text>
       )}
     </View>
@@ -348,7 +346,7 @@ export default function TournamentScreen() {
           key={tournament.id}
           tournament={tournament}
           title={SUBJECTS[tournament.subject]}
-          about={`${tournament.minutes.toString()} minutes`}
+          about={`Start by ${lastStart(tournament)}`}
           member={data.member}
         />
       ))}
@@ -380,12 +378,12 @@ export default function TournamentScreen() {
                 title={
                   tests.length > 1 ? "Take one test or both" : "Take the test"
                 }
-                text="On a phone, tablet or computer, with no calculator. You get your score right away."
+                text={`At home, on any device, with no calculator. ${howLong(tests)}`}
               />
               <Step
                 number={2}
-                title="See your rank"
-                text={`Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
+                title="See your score and rank"
+                text={`You get your score right away. Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
               />
               <Step
                 number={3}
