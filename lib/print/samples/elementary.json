@@ -1192,12 +1192,10 @@
         "name": "Counting & Probability",
         "steps": [
           {
-            "do": "Each of the 9 players is in a pair with 8 others. That counts every game twice, so take half. Halve the even number first.",
-            "math": ["$8 \\div 2 = 4$"]
-          },
-          {
-            "do": "Multiply by the other number.",
-            "math": ["$4 \\times 9 = 36$"]
+            "do": "Every game is a choice of 2 of the 9 players. Cancel before you multiply.",
+            "math": [
+              "$\\dbinom{9}{2} = \\dfrac{9 \\times 8}{2 \\times 1} = 9 \\times 4 = 36$"
+            ]
           }
         ]
       }
