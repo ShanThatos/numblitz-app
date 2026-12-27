@@ -1,6 +1,6 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { estimateRange, LEVELS, SUBJECTS } from "~/lib/tournament";
-import { LessonStep } from "~/lib/trickPage";
+import { Solution } from "~/lib/trickPage";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
 import {
   BOTTOM,
@@ -292,12 +292,16 @@ const solvedQuestion = (question: Question): Item[] => {
   ];
 };
 
-const readSteps = (steps: LessonStep[], question: Question) => {
+/** Every way to work out a question, each below its name. */
+const readSolutions = (solutions: Solution[], question: Question) => {
   const style = { size: SOLUTION_TEXT - 0.5, width: COLUMN - INDENT };
   try {
-    return steps.map(({ do: words = "", math }) =>
-      typeset([[words, ...math].filter(Boolean)], style),
-    );
+    return solutions.flatMap(({ name, steps }) => [
+      ...(name ? [typeset(name, { ...style, weight: 600 })] : []),
+      ...steps.map(({ do: words = "", math }) =>
+        typeset([[words, ...math].filter(Boolean)], style),
+      ),
+    ]);
   } catch (error) {
     // The other solutions are still worth printing.
     console.error(`no steps for ${question.question}`, error);
@@ -310,7 +314,7 @@ const LINE_GAP = 2.5;
 /** Leaves out questions without steps, because the key has their answers. */
 const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
   const solutions = test.questions.flatMap((question, i) => {
-    const steps = readSteps(test.steps?.[i] ?? [], question);
+    const steps = readSolutions(test.solutions?.[i] ?? [], question);
     if (!steps.length) return [];
     const blocks = [
       typeset([solvedQuestion(question)], {
@@ -351,7 +355,7 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
           test,
           "Solutions",
           [
-            `One way to work out ${isAll ? "each problem" : "these problems"}${test.subject === "math" ? "" : " in your head"}.`,
+            `How to work out ${isAll ? "each problem" : "these problems"}${test.subject === "math" ? "" : " in your head"}.`,
             ...(isAll ? [] : ["The other answers are in the answer key."]),
           ].join(" "),
         );

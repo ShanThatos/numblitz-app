@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { LessonStep } from "~/lib/trickPage";
+import { Solution } from "~/lib/trickPage";
 import { MathProblem } from "./types";
 import { useMathgenFetchJson } from "./utils";
 
 /**
- * How to work out each problem with its own numbers, or null where the trick
- * has no such steps. The server makes them, and only for problems that come
+ * How to work out each problem with its own numbers, or null where only the
+ * answer helps. The server makes them, and only for problems that come
  * with their answers. Without a connection there are none.
  */
-export const useSteps = (
+export const useSolutions = (
   trick: string | undefined,
   problems: MathProblem[],
 ) => {
@@ -22,13 +22,15 @@ export const useSteps = (
   const { data } = useQuery({
     queryKey: ["steps", trick, solved],
     queryFn: async () => {
-      const { steps } = (await mathgenFetchJson({
+      const { solutions } = (await mathgenFetchJson({
         path: "/steps",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trick, problems: solved }),
-      })) as { steps?: (LessonStep[] | null)[] };
-      return steps ?? [];
+      })) as {
+        solutions?: (Solution[] | null)[];
+      };
+      return solutions ?? [];
     },
     enabled: !!trick && !!solved.length,
     staleTime: Infinity,

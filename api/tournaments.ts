@@ -3,7 +3,7 @@ import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { AnswerChanges } from "~/lib/tournament/paper";
-import { LessonStep } from "~/lib/trickPage";
+import { Solution } from "~/lib/trickPage";
 import { Platform } from "react-native";
 import { Trick } from "./tricks";
 import { MathProblem } from "./types";
@@ -79,8 +79,8 @@ export interface TestReview extends Score {
   tricks: string[];
   questions: (SentProblem & { name: string; answer: string; exact?: number })[];
   answers: string[];
-  /** For each miss, how to work it out, or null where the trick has no steps. */
-  steps?: (LessonStep[] | null)[];
+  /** For each miss, how to work it out, or null where only the answer helps. */
+  solutions?: (Solution[] | null)[];
 }
 
 export interface Ranking {

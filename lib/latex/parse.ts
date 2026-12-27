@@ -264,6 +264,8 @@ export const texToSpeech = (nodes: TexNode[]): string =>
     .join("")
     .replace(/\s+/g, " ")
     .trim()
+    // ₈C₃, the number of ways to choose 3 of 8.
+    .replace(/\bsub (\w+)C sub (\w+)/g, "$1 choose $2")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
 
 /** Written on one line, as people type it: 4 2/5, x^2 or 125 base 6. */
@@ -315,6 +317,7 @@ export const texToPlain = (nodes: TexNode[]): string =>
     .join("")
     .replace(/\s+/g, " ")
     .trim()
+    .replace(/_(\w+?)C_/g, "$1C")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
 
 /** In brackets when it is more than a number or a letter. */

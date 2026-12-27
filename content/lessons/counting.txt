@@ -33,6 +33,7 @@
 - 6! = 6 × 5 × 4! = 30 × 4!
 - 30 + 1 = 31
 - 31 × 4! = 31 × 24 = 744
+tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 126$
 ## Adding & dividing
 ? (7! + 6!) ÷ 5! ==> 48
 1. Divide the first factorial by the one at the end.
@@ -101,28 +102,32 @@ check Math.log2(128)
 - 7
 why Each element is either in or out. That is 2 choices for each one. The empty set counts too.
 ## Choosing
-= $\text{choose 2} = \frac{n \times (n - 1)}{2}$
-= $\text{choose 3} = \frac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
+= ${}_nC_k = \frac{n!}{k! \times (n - k)!}$
+@ ${}_nC_k$ is read **n choose k**: how many ways you can choose $k$ of $n$ things
+@ $5!$ means $5 \times 4 \times 3 \times 2 \times 1$
 when The order does not matter, as for a team
 ? How many ways can you choose 3 of 8 players? ==> 56
 check 8*7*6/6
-1. Start at $n$ and count down, one number for each choice.
-- 8 × 7 × 6
-2. Divide by the factorial of how many you choose. Cancel first.
-- 3! = 6
-3. Multiply what is left.
-- 8 × 7 × 6 ÷ 6 = 8 × 7 = 56
+1. Write it as a choose problem, and use the formula.
+- ${}_8C_3 = \dfrac{8!}{3! \times 5!}$
+2. Cancel the bigger factorial. One number is left on top for each choice.
+- $\dfrac{8!}{3! \times 5!}$ = {8 × 7 × 6/3 × 2 × 1}
+3. Cancel what you can, and multiply.
+- {8 × 7 × 6/6} = 8 × 7 = 56
+table Without the factorials : ${}_nC_2$ > $\dfrac{n \times (n - 1)}{2 \times 1}$ ; ${}_nC_3$ > $\dfrac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
 + Choose 2: take half : How many ways can you choose 2 of 9 players? ==> 36
 check 9*8/2
-- 9 × 8
-- 2! = 2
-- 9 × 8 ÷ 2 = 9 × 4 = 36
+- ${}_9C_2 = \dfrac{9!}{2! \times 7!}$
+- $\dfrac{9!}{2! \times 7!}$ = {9 × 8/2 × 1}
+- {9 × 8/2} = 9 × 4 = 36
 + Handshakes: each one is a choice of 2 people : 12 people all shake hands with each other once. How many handshakes is that? ==> 66
 check 12*11/2
-- 12 × 11
-- 2! = 2
-- 12 × 11 ÷ 2 = 6 × 11 = 66
-tip Choosing 7 of 10 is the same as leaving out 3 of 10.
+- ${}_{12}C_2 = \dfrac{12!}{2! \times 10!}$
+- $\dfrac{12!}{2! \times 10!}$ = {12 × 11/2 × 1}
+- {12 × 11/2} = 6 × 11 = 66
+tip Choosing 7 of 10 is the same as leaving out 3 of 10, so ${}_{10}C_7 = {}_{10}C_3$.
+why There are 8 choices for the first player, 7 for the second and 6 for the third. That is the top.
+why The same 3 players can be picked in 3 × 2 × 1 = 6 orders, and they are still one team. So divide by 6.
 ## In order
 when The order matters, as in a race or a line
 ? 9 runners race. How many ways can first, second and third place turn out? ==> 504
@@ -158,7 +163,7 @@ check 4/10
 + Coins: 2 ways for each coin : You flip 4 coins. What is the probability of exactly 2 heads? ==> {3/8}
 check range(0,15).filter(x=>x.toString(2).replaceAll("0","").length===2).length/16
 - 2^4 = 16
-- Choose which 2 of the 4 are heads: 4 × 3 ÷ 2 = 6
+- Choose which 2 of the 4 are heads: ${}_4C_2 = \frac{4 \times 3}{2 \times 1} = 6$
 - {6/16} = {3/8}
 + Cards: 4 of each kind, 13 of each suit : You draw one card from a deck of 52. What is the probability that it is a king? ==> {1/13}
 check 4/52
@@ -248,22 +253,35 @@ check Math.sqrt(225)
 - 5 = 5 × 1 ; 45 = 5 × 9
 - $5 \times \sqrt{1} \times \sqrt{9} = 5 \times 1 \times 3 = 15$
 ## Harmonic mean
-= $\frac{2 \times a \times b}{a + b}$
+= $\text{harmonic mean} = \frac{\text{how many numbers}}{\text{sum of the reciprocals}}$
+= $\text{for two numbers: } \frac{2 \times a \times b}{a + b}$
+@ The reciprocal of $a$ is $\frac{1}{a}$
 ? What is the harmonic mean of 6 and 3? ==> 4
 check 2*18/9
-1. Add the two numbers.
-- 6 + 3 = 9
-2. Put double their product on top, and cancel.
-- {2 × 6 × 3/9} = 4
+1. The full way: add the reciprocals.
+- {1/6} + {1/3} = {1/2}
+2. Divide how many numbers there are by that.
+- 2 ÷ {1/2} = 2 × 2 = 4
+3. The shortcut for two numbers: double the product, over the sum.
+- {2 × 6 × 3/6 + 3} = {36/9} = 4
 + The answer is a fraction : What is the harmonic mean of 4 and 6? ==> {24/5}
 check 48/10
-- 4 + 6 = 10
-- {2 × 4 × 6/10} = {24/5}
+- {1/4} + {1/6} = {5/12}
+- 2 ÷ {5/12} = 2 × {12/5} = {24/5}
+- {2 × 4 × 6/4 + 6} = {48/10} = {24/5}
 + Bigger numbers: cancel before you multiply : What is the harmonic mean of 20 and 30? ==> 24
 check 1200/50
-- 20 + 30 = 50
-- {2 × 20 × 30/50} = 2 × 2 × 6 = 24
-why It is 2 divided by the sum of the reciprocals, $\frac{1}{a} + \frac{1}{b}$.
+- {1/20} + {1/30} = {5/60} = {1/12}
+- 2 ÷ {1/12} = 2 × 12 = 24
+- {2 × 20 × 30/20 + 30} = 2 × 2 × 6 = 24
++ Three numbers: only the full way works : What is the harmonic mean of 2, 3 and 6? ==> 3
+check 3/(1/2+1/3+1/6)
+- {1/2} + {1/3} + {1/6} = 1
+- 3 ÷ 1 = 3
+- There are 3 numbers, so there is no shortcut
+tip For two numbers, go straight to the shortcut.
+why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}{b} = \frac{a + b}{a \times b}$. Dividing 2 by that turns it upside down.
+
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
 ## The idea
