@@ -56,8 +56,7 @@ final class StoreTests: XCTestCase {
     expect(text("$12.98"), "price while signed out")
 
     text("Continue with Google").tap()
-    let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-    let question = system.buttons["Continue"]
+    let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Continue"]
     XCTAssert(question.waitForExistence(timeout: 30))
     question.tap()
     // The first sign-in asks for the student's name.
@@ -67,11 +66,7 @@ final class StoreTests: XCTestCase {
     expect(text("Join for $12.98 a month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
     text("Restore a purchase").tap()
-    let cancel = system.buttons["Cancel"]
-    XCTAssert(cancel.waitForExistence(timeout: 30), "Apple didn't ask who they are")
-    keep("Apple asks who they are")
-    cancel.tap()
-    expect(text("Restore a purchase"), "after changing their mind")
+    expect(text("Apple found no membership"), "nothing to restore")
 
     // Someone else has to approve it, on their own device.
     store.askToBuyEnabled = true
