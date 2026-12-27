@@ -7,7 +7,7 @@ import { TrickSummary } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
-import { Text } from "~/components/ui/Text";
+import { Notice } from "~/components/ui/Notice";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
@@ -53,28 +53,6 @@ const scoreNote = (score: number, total: number) => {
   const needed = Math.ceil((total * DONE_SCORE) / 100);
   return `Get ${needed.toString()} of ${total.toString()} right to finish this trick.`;
 };
-
-const Notice = ({
-  role,
-  text,
-  action,
-  onPress,
-}: {
-  role?: "alert";
-  text: string;
-  action: string;
-  onPress: () => void;
-}) => (
-  <View
-    role={role}
-    className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5"
-  >
-    <Text className="flex-1 leading-[22px]">{text}</Text>
-    <Button small onPress={onPress}>
-      {action}
-    </Button>
-  </View>
-);
 
 export default function QuizResults({
   trick,
