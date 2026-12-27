@@ -1,5 +1,5 @@
 import { ReactNode, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
 import { messageFor, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
@@ -214,6 +214,33 @@ const Free = ({ until }: { until: string }) => (
   </View>
 );
 
+/** While nobody can pay, a code from the owner is the only way in. It names no price. */
+const WithCode = ({
+  hasPrints,
+  onChange,
+}: {
+  hasPrints: boolean;
+  onChange: () => Promise<unknown>;
+}) => {
+  const { session } = useSession();
+  return (
+    <>
+      <Paragraph>With a membership code, a student gets:</Paragraph>
+      <Included hasPrints={hasPrints} />
+      {session ? (
+        <AccessCode opensFirst onRedeemed={onChange} />
+      ) : (
+        <>
+          <Paragraph>
+            To use your code, sign in to the student’s account.
+          </Paragraph>
+          <SignInChoices to="/membership" />
+        </>
+      )}
+    </>
+  );
+};
+
 const Content = ({
   membership,
   onChange,
@@ -227,9 +254,6 @@ const Content = ({
     free_until: freeUntil,
     prints_locked: hasPrints,
   } = membership;
-  // The iPhone app sells nothing, so it can't say how to pay.
-  const isShop = Platform.OS === "web" && membership.is_on;
-
   if (payment && Platform.OS === "web")
     return (
       <>
@@ -246,7 +270,11 @@ const Content = ({
       </>
     );
   }
-  if (!isShop) return <Paragraph>Memberships aren’t available yet.</Paragraph>;
+  // The iPhone app can't say how to pay, or take a code.
+  if (Platform.OS !== "web")
+    return <Paragraph>This account doesn’t have a membership.</Paragraph>;
+  if (!membership.is_on)
+    return <WithCode hasPrints={hasPrints} onChange={onChange} />;
   return (
     <>
       <Text className="text-[33px] leading-10 font-bold">
@@ -272,12 +300,13 @@ const Content = ({
   );
 };
 
-/** What a parent sees before paying, and where they cancel. */
+/** Where a code is entered, what a parent sees before paying, and where they cancel. */
 export default function MembershipScreen() {
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { data, isError, refetch } = useMembership({
     cameBack: from === "stripe",
   });
+  const queryClient = useQueryClient();
   return (
     <PlainPage title="NumBlitz membership" parent="/profile">
       {data ? (
@@ -287,7 +316,11 @@ export default function MembershipScreen() {
               Test: no real money
             </Text>
           )}
-          <Content membership={data} onChange={refetch} />
+          <Content
+            membership={data}
+            // A code also opens tests and competitions on other pages.
+            onChange={() => queryClient.invalidateQueries()}
+          />
           {data.is_owner && (
             <Link href="/membership/give" className="self-start py-1">
               <Text className="underline font-semibold">Give it for free</Text>

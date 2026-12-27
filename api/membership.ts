@@ -4,7 +4,7 @@ import { askMembership, TournamentRefusal } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 export interface Membership {
-  /** Whether this person may see the paid membership at all. */
+  /** Whether this person may see how to pay. Codes work without it. */
   is_on: boolean;
   /** Whether they may give others free access. */
   is_owner: boolean;

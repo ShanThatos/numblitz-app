@@ -5,13 +5,16 @@ import { Button } from "~/components/ui/Button";
 import { TextField } from "~/components/ui/TextField";
 import { View } from "react-native";
 
-/** For those who got a code from us, and so don't pay. */
+/** For those who got a code from us, and so don't pay. Only on the website: Apple's rule 3.1.1. */
 export const AccessCode = ({
+  opensFirst = false,
   onRedeemed,
 }: {
+  /** Where paying comes first, the box waits behind a button. */
+  opensFirst?: boolean;
   onRedeemed: () => Promise<unknown>;
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(opensFirst);
   const [code, setCode] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
@@ -35,15 +38,15 @@ export const AccessCode = ({
           setIsOpen(true);
         }}
       >
-        I have an access code
+        I have a membership code
       </Button>
     );
   }
   return (
     <View className="gap-3">
       <TextField
-        label="Access code"
-        autoFocus
+        label="Membership code"
+        autoFocus={!opensFirst}
         onChangeText={(text) => {
           setCode(text);
           setProblem("");
@@ -55,7 +58,11 @@ export const AccessCode = ({
         autoComplete="off"
       />
       <Problem>{problem}</Problem>
-      <Button look="outline" loading={isSending} onPress={() => void send()}>
+      <Button
+        look={opensFirst ? "strong" : "outline"}
+        loading={isSending}
+        onPress={() => void send()}
+      >
         Use this code
       </Button>
     </View>
