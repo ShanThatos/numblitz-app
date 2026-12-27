@@ -11,7 +11,7 @@ declare class StoreModule extends NativeModule<{
   getProduct(id: string): Promise<{ price: string; country: string } | null>;
   buy(id: string, account: string): Promise<Sale>;
   getUnfinished(): Promise<string[]>;
-  restore(): Promise<string[]>;
+  restore(): Promise<string[] | null>;
   finish(transaction: string): Promise<void>;
   manage(): Promise<void>;
 }

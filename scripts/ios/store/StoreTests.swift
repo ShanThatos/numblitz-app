@@ -28,6 +28,21 @@ final class StoreTests: XCTestCase {
     app.open(URL(string: "numblitz://membership")!)
   }
 
+  private func openAgain() {
+    app.terminate()
+    app.launch()
+    openMembership()
+  }
+
+  private func forgetPurchase() {
+    let isForgotten = expectation(description: "our server forgot the purchase")
+    URLSession.shared.dataTask(with: URL(string: "http://localhost:4010/test/forget-purchase")!) { _, _, error in
+      XCTAssertNil(error)
+      isForgotten.fulfill()
+    }.resume()
+    wait(for: [isForgotten], timeout: 20)
+  }
+
   func testMembership() throws {
     continueAfterFailure = false
     let store = try SKTestSession(configurationFileNamed: "Membership")
@@ -40,7 +55,8 @@ final class StoreTests: XCTestCase {
     expect(text("$12.99"), "price while signed out")
 
     text("Continue with Google").tap()
-    let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Continue"]
+    let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    let question = system.buttons["Continue"]
     XCTAssert(question.waitForExistence(timeout: 30))
     question.tap()
     // The first sign-in asks for the student's name.
@@ -50,7 +66,11 @@ final class StoreTests: XCTestCase {
     expect(text("Join for $12.99 a month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
     text("Restore a purchase").tap()
-    expect(text("Apple found no membership"), "nothing to restore")
+    let cancel = system.buttons["Cancel"]
+    XCTAssert(cancel.waitForExistence(timeout: 30), "Apple didn't ask who they are")
+    keep("Apple asks who they are")
+    cancel.tap()
+    expect(text("Restore a purchase"), "after changing their mind")
 
     // Someone else has to approve it, on their own device.
     store.askToBuyEnabled = true
@@ -65,18 +85,18 @@ final class StoreTests: XCTestCase {
     sleep(5)
     keep("Apple's page to cancel")
 
+    // As on a new iPhone.
+    forgetPurchase()
+    openAgain()
+    expect(text("Restore a purchase"), "button to restore")
+    text("Restore a purchase").tap()
+    expect(text("You’re a member"), "member after restoring")
+
     // The usual way: Apple takes the payment at once.
-    let isForgotten = expectation(description: "our server forgot the purchase")
-    URLSession.shared.dataTask(with: URL(string: "http://localhost:4010/test/forget-purchase")!) { _, _, error in
-      XCTAssertNil(error)
-      isForgotten.fulfill()
-    }.resume()
-    wait(for: [isForgotten], timeout: 20)
+    forgetPurchase()
     store.clearTransactions()
     store.askToBuyEnabled = false
-    app.terminate()
-    app.launch()
-    openMembership()
+    openAgain()
     expect(text("Join for"), "button to join again")
     text("Join for").tap()
     expect(text("You’re a member"), "member at once")

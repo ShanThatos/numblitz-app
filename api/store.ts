@@ -79,12 +79,13 @@ export const useBuy = () => {
   });
 };
 
-/** For a new iPhone, or after the app was deleted. Says whether there was a membership. */
+/** For a new iPhone, or after the app was deleted. True if there was a membership, null if they changed their mind. */
 export const useRestore = () => {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const all = (await store?.restore()) ?? [];
+      const all = await store?.restore();
+      if (!all) return null;
       for (const transaction of all) await claim(client, transaction);
       return all.length > 0;
     },

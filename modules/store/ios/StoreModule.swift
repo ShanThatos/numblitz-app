@@ -61,14 +61,17 @@ public class StoreModule: Module {
       return ids
     }
 
-    // Everything that Apple Account has paid for. Apple may ask for its password.
-    AsyncFunction("restore") { () async throws -> [String] in
-      try await AppStore.sync()
-      var ids: [String] = []
-      for await case .verified(let transaction) in Transaction.currentEntitlements {
-        ids.append(String(transaction.id))
+    // Everything that Apple Account has paid for. Apple asks for its password only if this device
+    // knows of nothing. Null if nobody enters it.
+    AsyncFunction("restore") { () async throws -> [String]? in
+      let known = await self.getPaid()
+      if !known.isEmpty { return known }
+      do {
+        try await AppStore.sync()
+      } catch StoreKitError.userCancelled {
+        return nil
       }
-      return ids
+      return await self.getPaid()
     }
 
     // Until then Apple gives us the purchase again each time the app starts.
@@ -83,6 +86,14 @@ public class StoreModule: Module {
     AsyncFunction("manage") { () async throws in
       try await self.openManager()
     }
+  }
+
+  private func getPaid() async -> [String] {
+    var ids: [String] = []
+    for await case .verified(let transaction) in Transaction.currentEntitlements {
+      ids.append(String(transaction.id))
+    }
+    return ids
   }
 
   @MainActor
