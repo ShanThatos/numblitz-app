@@ -186,7 +186,7 @@ tip When 4 doesn’t divide the number, FOIL or Double & Half may be easier.
 why 75 is a quarter of 300, so a quarter of the number times 300 gives the same answer.
 
 # multiplying_by_101
-> For 101, write the number twice, two places apart, and add. For 99, take one away from 100 times the number.
+> Write the number twice, two places apart, and add.
 find times 101
 ## 3 digits
 = $abc \times 101$
@@ -261,7 +261,9 @@ find times 1001
 - w 6
 - w 006
 why 1001 is 1000 + 1, so two copies are added, three places apart: 347000 + 347 = 347347
-## By 99
+
+# multiplying_by_99
+> 99 is 1 less than 100, so multiply by 100 and take one away.
 find times 99, one less than 100
 = $n \times 99 = n \times 100 - n$
 ? 46 × 99 ==> 4554

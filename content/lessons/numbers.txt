@@ -123,7 +123,7 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
-inside Prime factorization, how many factors
+inside Prime factors, how many divisors
 find factors, factors of a number
 ## The idea
 = 12 = 2^2 × 3
@@ -270,27 +270,6 @@ check 2+3+5
 - 60 ÷ 2 ÷ 2 = 15
 - 15 ÷ 3 ÷ 5 = 1
 - 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
-## Zeros at the end
-find trailing zeros
-when They ask how many zeros are at the end of a factorial
-? How many zeros are at the end of $60!$? ==> 14
-check 12+2
-1. Each zero needs a 2 and a 5, and the 5s are rare. Divide by 5, and ignore the remainder.
-- 60 ÷ 5 = 12
-2. 25 has two 5s, so divide by 25 too.
-- 60 ÷ 25 = 2R10
-3. Add.
-- 12 + 2 = 14
-+ Less than 25 : How many zeros are at the end of $23!$? ==> 4
-check 4
-- 23 ÷ 5 = 4R3
-- Nothing to add
-- 4
-+ 125 has three 5s : How many zeros are at the end of $130!$? ==> 32
-check 26+5+1
-- 130 ÷ 5 = 26
-- 130 ÷ 25 = 5R5 ; 130 ÷ 125 = 1R5
-- 26 + 5 + 1 = 32
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
@@ -434,7 +413,7 @@ check range(1,199).filter(n=>n%6===2&&n%8===2).pop()
 
 # remainders
 > Find what is left over after a division, without working out the large number.
-inside Powers, weekdays, pack sizes
+inside Powers, last digits, weekdays
 find mod, modulo, modular arithmetic
 ## Expressions
 = Use only the remainders, and divide again at the end.
@@ -482,6 +461,29 @@ check Number(5n**12n%13n)
 - 5, 12, 8, 1 repeats after 4
 - 12 ÷ 4 = 3, so it is the last one: 1
 tip Once a power leaves 1, the list starts again. The last digit of a power is its remainder by 10, so it repeats in the same way.
+## Last digit
+find units digit, ones digit, last digit of a power
+when They ask for the last digit or the units digit
+? Units digit of $7^{43}$ ==> 3
+check Number(7n**43n%10n)
+1. Divide the exponent by 4. Only the remainder matters.
+- 43 ÷ 4 = 10R3
+2. Use the remainder as the exponent.
+- 7^3 = 343
+3. Keep the last digit.
+- 3
+table Last digits, in order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
++ No remainder: use 4 : Units digit of $2^{40}$ ==> 6
+check Number(2n**40n%10n)
+- 40 ÷ 4 = 10R0
+- 2^4 = 16
+- 6
++ A bigger base: only its last digit matters : Units digit of $18^{21}$ ==> 8
+check Number(18n**21n%10n)
+- 21 ÷ 4 = 5R1
+- 8^1 = 8
+- 8
+tip Numbers that end in 0, 1, 5 or 6 always keep that last digit.
 ## Days of the week
 find calendar, weekday, what day will it be, clock arithmetic, modular arithmetic
 = $\text{days} \div 7$: only the remainder counts
@@ -500,7 +502,10 @@ check ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][4
 - 28 days to March 31, and 20 more: 48 ÷ 7 = 6R6
 - Monday + 6 days is Monday − 1 day = Sunday
 tip A leap year has 366 days, which leaves 2. Months with 31 days: January, March, May, July, August, October and December.
-## Two pack sizes
+
+# chicken_mcnugget
+> You can buy only packs of two sizes. Which numbers can you never get?
+inside Two pack sizes, what you can’t make
 find Chicken McNugget, Frobenius, largest number you cannot make, coin problem
 = $\text{largest you can’t make} = a \times b - a - b$
 = $\text{how many you can’t make} = \frac{(a - 1)(b - 1)}{2}$
