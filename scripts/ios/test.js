@@ -427,6 +427,8 @@ const main = async () => {
     await openEleven();
     await phone.tap("Practice");
     await phone.waitGone("5-minute quiz");
+    await phone.find(`1 of ${TOTAL}`);
+    await until("the problems", () => state.quizzes.length);
     const [problem] = state.quizzes.at(-1).problems;
     await pressKeys(keysFor(problem.answer));
     await phone.tap("Enter");
@@ -802,7 +804,7 @@ const main = async () => {
     phone.shot("competitions when it is over");
     await phone.tapFirst("See results");
     await phone.find("22");
-    await phone.find("1st of 2");
+    await phone.find("1st of 2 in grade 6");
     await phone.find("Maya T. (you)");
     await sleep(500);
     phone.shot("ranking");

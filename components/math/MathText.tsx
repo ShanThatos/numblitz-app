@@ -184,7 +184,7 @@ export const MathText = memo(function MathText({
       role="img"
       style={{
         flexDirection: "row",
-        flexWrap: "wrap",
+        flexWrap: isOneLine ? "nowrap" : "wrap",
         justifyContent: JUSTIFY[align],
         columnGap: size * 0.27,
         rowGap: Math.max(0, size * (lineHeight - LINE)),
