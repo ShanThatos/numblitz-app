@@ -133,7 +133,6 @@ test("opens the same section after a restart, but not at later starts", async ()
   await screen.unmount();
 
   mockRouter.navigate.mockClear();
-  await wait(60_000);
   await render(app());
   await wait();
   expect(mockRouter.navigate).not.toHaveBeenCalled();

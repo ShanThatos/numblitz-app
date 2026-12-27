@@ -20,7 +20,8 @@ const RESTARTS_ON = ["/", "/tests", "/tournament", "/progress"];
 
 interface Restart {
   update: string;
-  page: string;
+  /** Where to go after it, until the app has gone there. */
+  page?: string;
   at: number;
 }
 
@@ -54,12 +55,14 @@ export function AppUpdates({ children }: PropsWithChildren) {
   const canRestart = isFresh && RESTARTS_ON.includes(page);
 
   useEffect(() => {
-    lastRestart()
-      .then((last) => {
-        if (last && Date.now() - last.at < COME_BACK_WITHIN_MS)
-          router.navigate(last.page as "/");
-      })
-      .catch(console.error);
+    const goBack = async () => {
+      const { page: before, ...last } = (await lastRestart()) ?? { at: 0 };
+      if (!before) return;
+      await AsyncStorage.setItem(KEY, JSON.stringify(last));
+      if (Date.now() - last.at < COME_BACK_WITHIN_MS)
+        router.navigate(before as "/");
+    };
+    goBack().catch(console.error);
   }, [router]);
 
   useEffect(() => {
