@@ -16,7 +16,7 @@ export const SearchLink = ({ className }: { className?: string }) => {
       >
         <Search size={22} strokeWidth={2.4} color="#5E4B47" />
         <Text numberOfLines={1} className="shrink text-[17px] text-[#5E4B47]">
-          Type a problem or a trick
+          Type a problem or a topic
         </Text>
       </Pressable>
     </Link>

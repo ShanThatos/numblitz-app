@@ -150,7 +150,7 @@ const Test = ({
 }: {
   tournament: Tournament;
   title: string;
-  /** Stands below the title until the test is started. */
+  /** Stands below the title while the test can be started. */
   about: string;
   member: boolean;
 }) => {
@@ -198,7 +198,9 @@ const Test = ({
             ? `${(entry.score ?? 0).toString()} points`
             : isAhead
               ? `Opens ${dayAndHour(opens)}`
-              : about
+              : isOpen
+                ? about
+                : "Closed"
       }
     >
       {action}

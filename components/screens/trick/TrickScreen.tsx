@@ -19,6 +19,8 @@ const INK = "#121014";
 
 interface TrickScreenProps {
   trick: Trick;
+  /** Counted from 0. */
+  firstTab?: number;
   bestScore?: number;
   onPractice: () => void;
   onQuiz: () => void;
@@ -27,6 +29,7 @@ interface TrickScreenProps {
 
 export default function TrickScreen({
   trick,
+  firstTab = 0,
   bestScore,
   onPractice,
   onQuiz,
@@ -34,7 +37,7 @@ export default function TrickScreen({
 }: TrickScreenProps) {
   const goBack = useGoBack("/");
   const { idea, sections } = trick.lesson;
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(sections[firstTab] ? firstTab : 0);
   const section = sections[current] ?? sections[0];
 
   return (

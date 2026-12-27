@@ -31,6 +31,11 @@ const FORMATS = [
 const GROUPS = 5;
 const QUIZ_LENGTH = 20;
 const TIMEOUT = 30_000;
+const TABS = {
+  mental: "Mental math",
+  concepts: "Concepts",
+  problems: "Problem solving",
+};
 
 const env = require("../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
@@ -238,6 +243,8 @@ const takeQuiz = (context, trick, isPhone = false) =>
       await page.getByText("Sign in to keep this score").waitFor();
       // The device remembers it without an account.
       await page.goto(SITE);
+      await page.getByRole("radio", { name: /^Middle/ }).click();
+      await page.getByRole("tab", { name: TABS[trick.tab] }).click();
       await page
         .getByRole("button", { name: /, [1-9]\d* of \d+ done$/ })
 
@@ -306,8 +313,8 @@ const main = async () => {
     // tells in time when nobody has.
     const days = 14 * 24 * 3_600_000;
     const tests = [
-      ...contests.map((x) => ({ ...x, name: x.level })),
-      ...math_contests.map((x) => ({ ...x, name: "general math" })),
+      ...contests.map((x) => ({ ...x, name: `${x.level} number sense` })),
+      ...math_contests.map((x) => ({ ...x, name: `${x.level} general math` })),
     ];
     const names = tests
       .map(({ opens_at, name }) => ({
@@ -316,7 +323,12 @@ const main = async () => {
       }))
       .filter((contest) => contest.in > 0 && contest.in < days)
       .map(({ name }) => name);
-    for (const name of ["elementary", "middle", "general math"]) {
+    for (const name of [
+      "elementary number sense",
+      "middle number sense",
+      "elementary general math",
+      "middle general math",
+    ]) {
       const count = names.filter((x) => x === name).length;
       expect(
         count >= 2,
@@ -332,10 +344,15 @@ const main = async () => {
   await check("trick list", async () => {
     const [visible, families, all] = await Promise.all([
       table("tricks_view?select=name,category_name,title,family,typing"),
-      table("trick_families?select=name,display_name&order=order"),
+      table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
-    tricks = visible.sort((a, b) => (a.name < b.name ? -1 : 1));
+    tricks = visible
+      .map((trick) => ({
+        ...trick,
+        tab: families.find(({ name }) => name === trick.family).tab,
+      }))
+      .sort((a, b) => (a.name < b.name ? -1 : 1));
     expect(tricks.length, "there are no visible tricks");
     const missing = all.filter(
       ({ name }) => !tricks.some((trick) => trick.name === name),
@@ -346,10 +363,11 @@ const main = async () => {
     );
     const [blank] = await table("tricks_view?select=name&lesson=is.null");
     expect(!blank, `no explanation for ${blank?.name}`);
-    drawer = families.at(-1).display_name;
-    firstInDrawer = tricks.find(
-      ({ family }) => family === families.at(-1).name,
-    ).title;
+    // The last one with pages. New drawers can still be empty.
+    drawer = families.findLast(({ name }) =>
+      tricks.some(({ family }) => family === name),
+    );
+    firstInDrawer = tricks.find(({ family }) => family === drawer.name).title;
     return `${tricks.length} visible`;
   });
 
@@ -474,12 +492,15 @@ const main = async () => {
   });
 
   await checkPage(context, "home page", "/", async (page) => {
-    await page.getByRole("button", { name: `${drawer}, 0 of` }).click();
+    await page.getByRole("tab", { name: TABS[drawer.tab] }).click();
+    await page
+      .getByRole("button", { name: `${drawer.display_name}, 0 of` })
+      .click();
     await page.getByRole("link", { name: firstInDrawer, exact: true }).click();
     await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
   });
   await checkPage(context, "search page", "/", async (page) => {
-    await page.getByText("Type a problem or a trick").click();
+    await page.getByText("Type a problem or a topic").click();
     const input = page.getByRole("textbox");
     await input.fill("32x25");
     await page.getByRole("img", { name: /tricks work on/ }).waitFor();
@@ -494,9 +515,9 @@ const main = async () => {
         .getByRole("heading", { name, exact: true, level: 1 })
         .waitFor();
     }
-    // Every trick is on one of the two lists.
-    await page.getByRole("link", { name: "Tricks", exact: true }).click();
-    const count = async () => {
+    // Every trick is on one of the tabs.
+    await page.getByRole("link", { name: "Learn", exact: true }).click();
+    const countTab = async () => {
       const drawers = page.getByRole("button", { name: / of \d+ done$/ });
       const names = await drawers.evaluateAll((all) =>
         all.map((x) => x.getAttribute("aria-label")),
@@ -505,6 +526,14 @@ const main = async () => {
         (sum, x) => sum + Number(/(\d+) done$/.exec(x)[1]),
         0,
       );
+    };
+    const count = async () => {
+      let sum = 0;
+      for (const tab of await page.getByRole("tab").all()) {
+        await tab.click();
+        sum += await countTab();
+      }
+      return sum;
     };
     expect(
       (await count()) === tricks.length,

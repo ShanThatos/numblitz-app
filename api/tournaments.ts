@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
+import { FIGURES } from "~/lib/figure";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Solution } from "~/lib/trickPage";
 import { store } from "~/modules/store";
@@ -121,9 +122,10 @@ export const messageFor = (error: unknown) =>
     : "That didn’t work. Check your internet connection and try again.";
 
 const askFunction = async <T>(
-  name: "contest" | "membership",
+  name: "contest" | "membership" | "tutor",
   path: string,
   body?: unknown,
+  waits?: number[],
 ): Promise<T> => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -141,6 +143,7 @@ const askFunction = async <T>(
       },
       body: body ? JSON.stringify(body) : undefined,
     },
+    waits,
   );
   const answer = (await response.json()) as T & { detail?: string };
   if (!response.ok) throw new TournamentRefusal(answer.detail, response.status);
@@ -153,6 +156,10 @@ export const ask = <T>(path: string, body?: unknown) =>
 
 export const askMembership = <T>(path: string, body?: unknown) =>
   askFunction<T>("membership", path, body);
+
+/** Never tried again by itself, because the tutor would answer twice. */
+export const askTutor = <T>(path: string, body?: unknown) =>
+  askFunction<T>("tutor", path, body, body ? [] : undefined);
 
 /** The email is the parent's. */
 export type SignUp = TournamentStudent & { email: string };
@@ -219,14 +226,15 @@ export const useMail = (token: string) => {
 };
 
 export const startTest = (contest: string) =>
-  ask<RunningTest>("/start", { contest });
+  ask<RunningTest>("/start", { contest, figures: FIGURES });
 
 /** For members. Goes on with the one that is running, if there is one. */
-export const startPracticeTest = () => ask<RunningTest>("/practice", {});
+export const startPracticeTest = () =>
+  ask<RunningTest>("/practice", { figures: FIGURES });
 
 /** The same in general math. */
 export const startMathPracticeTest = () =>
-  ask<RunningTest>("/practice", { subject: "math" });
+  ask<RunningTest>("/practice", { subject: "math", figures: FIGURES });
 
 /** Only new and changed answers are sent, so that a second device can't wipe any. */
 export const saveTest = (

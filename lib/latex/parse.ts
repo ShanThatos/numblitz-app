@@ -10,8 +10,12 @@ export type TexNode =
   | { type: "symbol"; char: string; italic?: boolean; kind: Kind }
   | { type: "text"; text: string }
   | { type: "space"; width: number }
+  /** An empty box, for something that is still to be found. */
+  | { type: "blank" }
   | { type: "group"; body: TexNode[] }
   | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
+  /** n over k in tall parentheses: the number of ways to choose k of n. */
+  | { type: "binom"; top: TexNode[]; bottom: TexNode[]; large: boolean }
   | { type: "script"; base: TexNode; sup?: TexNode[]; sub?: TexNode[] }
   | { type: "delimited"; open: string; close: string; body: TexNode[] }
   | { type: "sqrt"; body: TexNode[]; index?: TexNode[] }
@@ -55,6 +59,7 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   " ": { type: "space", width: 0.25 },
   quad: { type: "space", width: 1 },
   qquad: { type: "space", width: 2 },
+  square: { type: "blank" },
 };
 
 const KINDS: Record<string, Kind | undefined> = {
@@ -140,6 +145,12 @@ class Reader {
         const top = this.argument();
         const bottom = this.argument();
         return { type: "frac", top, bottom, large: name === "dfrac" };
+      }
+      case "binom":
+      case "dbinom": {
+        const top = this.argument();
+        const bottom = this.argument();
+        return { type: "binom", top, bottom, large: name === "dbinom" };
       }
       case "sqrt": {
         if (this.source[this.at] !== "[")
@@ -269,8 +280,12 @@ export const texToSpeech = (nodes: TexNode[]): string =>
           return node.text;
         case "space":
           return " ";
+        case "blank":
+          return " blank ";
         case "frac":
           return ` ${texToSpeech(node.top)} over ${texToSpeech(node.bottom)} `;
+        case "binom":
+          return ` ${texToSpeech(node.top)} choose ${texToSpeech(node.bottom)} `;
         case "script": {
           const base = texToSpeech([node.base]);
           const isNumber = node.base.type === "symbol" && !node.base.italic;
@@ -304,8 +319,9 @@ export const texToSpeech = (nodes: TexNode[]): string =>
     .join("")
     .replace(/\s+/g, " ")
     .trim()
-    // ₈C₃, the number of ways to choose 3 of 8.
+    // ₈C₃ is another way to write 8 choose 3, and ₈P₃ also counts the orders.
     .replace(/\bsub (\w+)C sub (\w+)/g, "$1 choose $2")
+    .replace(/\bsub (\w+)P sub (\w+)/g, "$1 permute $2")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−")
     .replace(/\uE001+$/, "")
     .replace(/\uE001+/g, ",");
@@ -329,6 +345,8 @@ export const texToPlain = (nodes: TexNode[]): string =>
           return node.text;
         case "space":
           return " ";
+        case "blank":
+          return " ___ ";
         case "frac": {
           const fraction = `${texToTerm(node.top)}/${texToTerm(node.bottom)}`;
           // A mixed number, such as 4 2/5.
@@ -337,6 +355,8 @@ export const texToPlain = (nodes: TexNode[]): string =>
             ? ` ${fraction}`
             : fraction;
         }
+        case "binom":
+          return ` ${texToTerm(node.top)} choose ${texToTerm(node.bottom)} `;
         case "script": {
           const isNumber = node.base.type === "symbol" && !node.base.italic;
           const sub = node.sub ? texToPlain(node.sub) : "";
@@ -365,7 +385,7 @@ export const texToPlain = (nodes: TexNode[]): string =>
     .join("")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/_(\w+?)C_/g, "$1C")
+    .replace(/_(\w+?)([CP])_/g, "$1$2")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
 
 /** In brackets when it is more than a number or a letter. */

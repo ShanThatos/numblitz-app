@@ -8,7 +8,7 @@
 // --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
 // --only=<words> runs the checks whose names match, such as --only="search|dark".
 // Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a parent signs up" to "practice tests", and the last five about updates.
+// "a parent signs up" to "grade 4 student", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -22,7 +22,7 @@ const option = (name) =>
 const PART = Number(option("part") ?? 0);
 const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
-const HOME = "Type a problem or a trick";
+const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
 
@@ -263,7 +263,7 @@ const warmUp = async () => {
     await phone.find(HOME, 180_000);
     const seconds = (Date.now() - started) / 1000;
     console.log(`warming up: opened in ${seconds.toFixed(0)}s`);
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
     await sleep(3000);
     if (seconds < 10) return;
   }
@@ -329,6 +329,7 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
+    await phone.tap("Concepts");
     await scrollTo(/^Fractions and percents, 0 of/i);
     await phone.tap(/^Fractions and percents, 0 of/i);
     await scrollTo("Percent of a Number");
@@ -341,14 +342,15 @@ const main = async () => {
     for (const [section, words] of [
       ["Tests", /^Weekly competitions, Timed/],
       ["Compete", "Compete"],
-      ["Progress", "Tricks done by topic"],
+      ["Progress", "Topics done"],
     ]) {
       await phone.tap(section);
       await phone.find(words);
       await sleep(1000);
       phone.shot(`section ${section}`);
     }
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
+    await phone.tap("Concepts");
     const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
@@ -377,9 +379,9 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
+    await phone.tap("Concepts");
     await scrollTo(/^Fractions and percents, 0 of/i);
     await phone.tap(/^Fractions and percents, 0 of/i);
-    // The drawer above closes at the same time, which moves this one.
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -473,7 +475,7 @@ const main = async () => {
     await expectResult(TOTAL);
     await sleep(1000);
     phone.shot("results all right");
-    await phone.find(/^Next trick: /);
+    await phone.find(/^Next: /);
     expect(state.scores.length === 0, "a score was saved without an account");
     await phone.tap("Sign in");
     await phone.find("Continue with Apple");
@@ -498,7 +500,7 @@ const main = async () => {
     await phone.waitGone(/^Sign in to keep this score/);
     await sleep(1000);
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
-    await phone.tap("Back to the trick");
+    await phone.tap("Back to the steps");
     await phone.find("Best score 100%");
     expect(
       Object.values(state.deviceScores).join() === "100",
@@ -570,7 +572,7 @@ const main = async () => {
     await phone.tap("Dark");
     await sleep(800);
     phone.shot("dark account");
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
     await phone.find(HOME);
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
@@ -809,6 +811,9 @@ const main = async () => {
       await expectAnswer(index, questions[index].answer);
       phone.shot(`general math question ${index + 1}`);
     }
+    await goToQuestion(6);
+    await phone.find("A triangle with a base of 13 and a height of 6.");
+    phone.shot("general math question with a drawing");
     // The same choice again takes it back.
     await goToQuestion(4);
     await choose(3, "A");
@@ -857,6 +862,7 @@ const main = async () => {
   });
 
   await check("tricks that explain an idea", async () => {
+    await phone.tap("Concepts");
     for (const [drawer, trick] of [
       ["Shapes and Measuring", "Right Triangles"],
       ["Counting and Averages", "Counting & Probability"],
@@ -902,7 +908,7 @@ const main = async () => {
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("Tricks done by topic");
+    await scrollTo("Topics done");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);
@@ -917,6 +923,64 @@ const main = async () => {
     await sleep(500);
     phone.shot("account of a member");
     await phone.waitGone("See more");
+  });
+
+  // The app draws bars, cube roots and blanks itself, on every kind of page.
+  contest.state.student = { name: "Maya Test", grade: 4 };
+  await check("general math practice test of a grade 4 student", async () => {
+    const total = contest.ELEMENTARY_MATH_QUESTIONS.length;
+    await phone.tap("Tests");
+    await phone.find("General math");
+    // Number sense comes first.
+    const starts = (await phone.elements()).filter(
+      (x) => x.label === "Start" && phone.isOnScreen(x),
+    );
+    expect(starts.length === 2, `${starts.length} tests to start`);
+    await phone.tapElement(starts[1]);
+    await phone.find(answered(0, total));
+    await sleep(1500);
+    phone.shot("elementary general math test");
+    await phone.saveTree("elementary general math test");
+    await phone.scroll();
+    await sleep(800);
+    phone.shot("elementary general math test further down");
+    await finishTest(total);
+    await phone.find("The whole test");
+    await sleep(800);
+    phone.shot("elementary general math results");
+    await phone.scroll();
+    await sleep(800);
+    phone.shot("elementary general math results further down");
+  });
+  await check("absolute values", async () => {
+    await phone.tap("Concepts");
+    await scrollTo(/^Algebra and Graphs, /i);
+    await phone.tapWhenStill(/^Algebra and Graphs, /i);
+    await sleep(1500);
+    await scrollTo("Absolute Value");
+    phone.shot("drawer with absolute value");
+    await phone.tapWhenStill("Absolute Value");
+    await phone.find("5-minute quiz");
+    for (let i = 0; i < 4; i++) {
+      await sleep(1000);
+      phone.shot(`Absolute Value page ${i + 1}`);
+      await phone.scroll();
+    }
+    for (let i = 0; i < 5; i++) await phone.scroll(-0.6);
+    // On the iPad this one was once wider than its box, and the answer covered
+    // its second line.
+    const [first, ...rest] = await backend.getProblems("absolute_value", TOTAL);
+    state.nextProblems = [
+      { ...first, question: "What is $|3 - 9| - |1 - 24|$?" },
+      ...rest,
+    ];
+    await startQuiz();
+    for (let number = 1; number <= 6; number++) {
+      await phone.find(`${number} of ${TOTAL}`);
+      await sleep(700);
+      phone.shot(`Absolute Value question ${number}`);
+      await phone.tap(/^(Enter|Skip)$/);
+    }
   });
 
   // Expo sends new code to installed apps. An app fetches it when it is opened

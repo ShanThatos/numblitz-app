@@ -4,7 +4,7 @@ import GLYPHS from "./glyphs.json";
 import { Pdf } from "./pdf";
 
 /** Looks like Times New Roman, which real number sense tests use. It has two weights. */
-const SERIF: MathFont = {
+export const SERIF: MathFont = {
   outlines: {
     ...GLYPHS,
     500: GLYPHS[400],

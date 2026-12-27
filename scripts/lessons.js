@@ -119,7 +119,10 @@ const read = (source) => {
     const [, key, rest] = /^(\S+)\s*(.*)$/.exec(line.trim());
     if (key === ">") lesson.idea = words(rest);
     else if (key === "##") newSection(tex(rest));
-    else {
+    else if (key === "inside") lesson.inside = rest;
+    else if (key === "find") {
+      (section ?? lesson).find = rest.split(",").map((part) => part.trim());
+    } else {
       if (!section) newSection();
       if (key in FORMULA_KEYS) {
         const text = tex(rest, key === "@");
@@ -291,6 +294,14 @@ const evaluate = (nodes) => {
       case "frac":
         at++;
         return evaluate(node.top) / evaluate(node.bottom);
+      case "binom": {
+        at++;
+        const n = evaluate(node.top);
+        const k = evaluate(node.bottom);
+        if (!(n >= k && k >= 0 && n <= 100)) throw new CannotTell();
+        const { factorial } = HELPERS;
+        return factorial(n) / factorial(k) / factorial(n - k);
+      }
       case "delimited": {
         at++;
         const value = evaluate(node.body);

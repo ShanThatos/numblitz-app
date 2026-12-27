@@ -1,5 +1,6 @@
 # multiplying_by_5
 > Multiplying by 5 is the same as dividing by 2 and multiplying by 10.
+find times 5
 = a × 5 = {a/2} × 10
 ? 162 × 5 ==> 810
 1. Divide by 2. Write the whole number.
@@ -16,6 +17,7 @@ why 5 is half of 10. An odd number leaves 1 when you halve it, and half of 10 is
 
 # multiplying_by_11
 > Write the last digit, add each pair of neighbors, then write the first digit.
+find times 11
 ## By 11
 = $abc \times 11$
 | first : $a$
@@ -50,6 +52,7 @@ rtl
 - w 2
 why 11 is 10 + 1, so the number is added to itself, one place over: 4320 + 432 = 4752
 ## By 111
+find times 111
 = $abc \times 111$
 | first : $a$
 | add : $a + b$
@@ -84,6 +87,7 @@ why 111 is 100 + 10 + 1, so three shifted copies are added: 23400 + 2340 + 234 =
 
 # multiplying_by_15
 > Multiplying by 15 is the same as dividing by 2 and multiplying by 30.
+find times 15
 = a × 15 = {a/2} × 30
 when The number is even
 ? 48 × 15 ==> 720
@@ -105,6 +109,7 @@ why 15 is half of 30, so half of the number times 30 gives the same answer.
 
 # multiplying_by_25
 > Multiplying by 25 is the same as dividing by 4 and multiplying by 100. It works with any number.
+find times 25
 ## By 25
 = a × 25 = {a/4} × 100
 ? 53 × 25 ==> 1325
@@ -125,6 +130,7 @@ table Last two digits : R0 > 00 ; R1 > 25 ; R2 > 50 ; R3 > 75
 tip If the number ends in 0, multiply without it: 7 × 25 = 175, so 70 × 25 = 1750
 why 25 is a quarter of 100. It is like counting quarters: 4 quarters make a dollar.
 ## By 250
+find times 250
 = a × 250 = {a/4} × 1000
 ? 48 × 250 ==> 12000
 1. Divide by 4. Write the whole number.
@@ -142,6 +148,7 @@ why 250 is a quarter of 1000.
 
 # multiplying_by_50
 > Multiplying by 50 is the same as dividing by 2 and multiplying by 100. It works with any number.
+find times 50
 = a × 50 = {a/2} × 100
 ? 478 × 50 ==> 23900
 1. Divide by 2. Write the whole number.
@@ -158,6 +165,7 @@ why 50 is half of 100. An odd number leaves 1 when you halve it, and half of 100
 
 # multiplying_by_75
 > Multiplying by 75 is the same as dividing by 4 and multiplying by 300.
+find times 75
 = a × 75 = {a/4} × 300
 ? 36 × 75 ==> 2700
 1. Divide by 4.
@@ -179,6 +187,7 @@ why 75 is a quarter of 300, so a quarter of the number times 300 gives the same 
 
 # multiplying_by_101
 > Write the number twice, two places apart, and add.
+find times 101
 ## 3 digits
 = $abc \times 101$
 | first two : $ab$
@@ -238,6 +247,7 @@ rtl
 - w 35
 why Two copies are added, two places apart: 231400 + 2314 = 233714
 ## By 1001
+find times 1001
 = $abc \times 1001 = abcabc$
 ? 347 × 1001 ==> 347347
 1. Write the number.
@@ -252,8 +262,26 @@ why Two copies are added, two places apart: 231400 + 2314 = 233714
 - w 006
 why 1001 is 1000 + 1, so two copies are added, three places apart: 347000 + 347 = 347347
 
+# multiplying_by_99
+> 99 is 1 less than 100, so multiply by 100 and take one away.
+find times 99, one less than 100
+= $n \times 99 = n \times 100 - n$
+? 46 × 99 ==> 4554
+1. Multiply by 100 instead: write two zeros.
+- 46 × 100 = 4600
+2. That is one 46 too many. Take it away.
+- 4600 − 46 = 4554
++ By 98: two too many : 35 × 98 ==> 3430
+- 35 × 100 = 3500
+- 35 × 2 = 70 ; 3500 − 70 = 3430
++ By 999 : 999 × 27 ==> 26973
+- 27 × 1000 = 27000
+- 27000 − 27 = 26973
+tip If both numbers are near 100, as in 97 × 99, the trick Near 100: Both Smaller is faster.
+
 # multiplying_by_125
 > Multiplying by 125 is the same as dividing by 8 and multiplying by 1000. It works with any number.
+find times 125
 = a × 125 = {a/8} × 1000
 ? 38 × 125 ==> 4750
 1. Divide by 8. Write the whole number.
@@ -275,6 +303,7 @@ why 125 is one eighth of 1000.
 
 # multiplying_by_143
 > Multiplying by 143 is the same as dividing by 7 and multiplying by 1001.
+find times 143
 ## By 143
 = a × 143 = {a/7} × 1001
 when 7 divides the number
@@ -312,6 +341,7 @@ when 7 divides the other number
 
 # 2_digit_multiplication_foil
 > Multiply any two 2-digit numbers. Use it when no faster trick fits.
+find multiplying, multiplication, 2-digit times 2-digit
 ## Any two
 = $ab \times cd$
 | Tens : $a \times c$
@@ -397,6 +427,7 @@ why The 0 leaves room for 2 digits in each part, so most of the time nothing is 
 - 140 × 7 = 980
 why One number is multiplied by 2 and the other is divided by 2, so the answer stays the same.
 ## Make 100
+find times 33 1/3, times 16 2/3
 = a × 33{1/3} = {a/3} × 100
 when One number is a simple part of 100, such as 33{1/3} or 12{1/2}
 ? 48 × 33{1/3} ==> 1600
@@ -417,6 +448,7 @@ table How many make 100 : 33{1/3} > 3 ; 16{2/3} > 6 ; 12{1/2} > 8 ; 8{1/3} > 12 
 - 9 × 300 = 2700
 why 3 × 33{1/3} = 100, so three times as much of one number and a third of the other give the same answer.
 ## Make 111
+find times 37
 = a × 37 = {a/3} × 111
 when One number is 37, and 3 divides the other
 ? 24 × 37 ==> 888
@@ -438,6 +470,7 @@ tip It helps with dividing too: 111 ÷ 37 = 3, so 444 ÷ 37 = 4 × 3 = 12
 
 # multiplying_same_tens_units_sum_to_10
 > Multiply the tens digit by the number after it, then multiply the ones digits.
+find ones add up to 10, units add up to 10
 = $ab \times ac$
 | tens : $a \times (a + 1)$
 | ones : $b \times c$
@@ -466,6 +499,7 @@ why $b(10 - b)$ is step 1, and $100a(a + 1)$ is step 2.
 
 # multiplying_tens_sum_to_10_same_units
 > Multiply the tens digits and add the ones digit, then square the ones digit.
+find tens add up to 10, same ones
 = $ab \times cb$
 | tens, plus ones : $a \times c + b$
 | ones : $b \times b$
@@ -491,6 +525,7 @@ why $b^2$ is step 1, and $a(10 - a) + b$ is step 2.
 
 # multiplying_slightly_smaller_than_100
 > Both numbers are a little smaller than 100, or than 1000. Use how far away each one is.
+find multiplying by 99, multiplying by 98, times 99, just under 100
 ## Below 100
 = $(100 - a) \times (100 - b)$
 | Left : $100 - a - b$
@@ -544,6 +579,7 @@ rtl
 
 # multiplying_slightly_greater_than_100
 > Both numbers are a little greater than 100, or than 1000. Use how far away each one is.
+find just over 100
 ## Above 100
 = $(100 + a) \times (100 + b)$
 | Left : $100 + a + b$
@@ -597,6 +633,7 @@ rtl
 
 # multiplying_one_smaller_one_greater_than_100
 > One number is a little smaller than 100, and the other a little greater.
+find above and below 100
 = $(100 - a) \times (100 + b)$
 | Left : $99 - a + b$
 | Right : $100 - a \times b$
@@ -625,6 +662,7 @@ why Step 2 is $100 - ab$, and step 3 is $99 - a + b$.
 
 # distributive_property
 > Two products that share a number can become one easy product.
+find common factor, factoring out
 = $ab + ac = a(b + c)$
 = $ab - ac = a(b - c)$
 picture area

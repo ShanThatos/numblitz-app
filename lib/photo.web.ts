@@ -1,0 +1,55 @@
+import type { Photo } from "./photo";
+
+export type { Photo };
+
+/** Enough to read small print, and quick to send. */
+const MOST_PIXELS = 1600;
+
+/** Makes it smaller. It also leaves out where and when the photo was taken. */
+const shrink = async (file: Blob): Promise<Photo> => {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("no canvas");
+  // Clear parts of a screenshot would turn black.
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  const type = "image/jpeg";
+  return { type, data: canvas.toDataURL(type, 0.85).split(",")[1] };
+};
+
+export const choosePhoto = () =>
+  new Promise<Photo | null>((resolve, reject) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (file) shrink(file).then(resolve, reject);
+      else resolve(null);
+    });
+    input.addEventListener("cancel", () => {
+      resolve(null);
+    });
+    input.click();
+  });
+
+export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
+  const paste = (event: ClipboardEvent) => {
+    const file = [...(event.clipboardData?.files ?? [])].find((x) =>
+      x.type.startsWith("image/"),
+    );
+    if (!file) return;
+    event.preventDefault();
+    take(shrink(file));
+  };
+  document.addEventListener("paste", paste);
+  return () => {
+    document.removeEventListener("paste", paste);
+  };
+};

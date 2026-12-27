@@ -897,11 +897,11 @@ grant delete, insert, references, select, trigger, truncate, update on dashboard
 grant select on dashboard_completed_scores_view to anon;
 grant select on dashboard_completed_scores_view to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on dashboard_completed_scores_view to service_role;
-grant delete, insert, references, select, trigger, truncate, update on mathgen_categories to anon;
-grant delete, insert, references, select, trigger, truncate, update on mathgen_categories to authenticated;
+grant select on mathgen_categories to anon;
+grant select on mathgen_categories to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on mathgen_categories to service_role;
-grant delete, insert, references, select, trigger, truncate, update on mathgen_models to anon;
-grant delete, insert, references, select, trigger, truncate, update on mathgen_models to authenticated;
+grant select on mathgen_models to anon;
+grant select on mathgen_models to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on mathgen_models to service_role;
 grant select on mathgen_models_view to anon;
 grant select on mathgen_models_view to authenticated;
@@ -914,10 +914,10 @@ grant delete, insert, references, select, trigger, truncate, update on models_to
 grant delete, insert, references, select, trigger, truncate, update on owner_mail to service_role;
 grant delete, insert, references, select, trigger, truncate, update on printed_files to service_role;
 grant delete, insert, references, select, trigger, truncate, update on printed_tests to service_role;
-grant delete, insert, references, select, trigger, truncate, update on profiles to anon;
+grant select on profiles to anon;
 grant delete, insert, references, select, trigger, truncate, update on profiles to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on profiles to service_role;
-grant delete, insert, references, select, trigger, truncate, update on scores to anon;
+grant select on scores to anon;
 grant delete, insert, references, select, trigger, truncate, update on scores to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on scores to service_role;
 grant delete, insert, references, select, trigger, truncate, update on stripe_setup to service_role;
@@ -935,9 +935,12 @@ grant select on tricks_view to authenticated;
 grant delete, insert, references, select, trigger, truncate, update on tricks_view to service_role;
 grant delete, insert, references, select, trigger, truncate, update on trick_versions to service_role;
 
-grant usage, select, update on sequence scores_id_seq to anon, authenticated, service_role;
-grant usage, select, update on sequence mathgen_categories_id_seq to anon, authenticated, service_role;
-grant usage, select, update on sequence mathgen_models_id_seq to anon, authenticated, service_role;
+grant select on sequence scores_id_seq to anon;
+grant usage, select, update on sequence scores_id_seq to authenticated, service_role;
+grant select on sequence mathgen_categories_id_seq to anon, authenticated;
+grant usage, select, update on sequence mathgen_categories_id_seq to service_role;
+grant select on sequence mathgen_models_id_seq to anon, authenticated;
+grant usage, select, update on sequence mathgen_models_id_seq to service_role;
 
 grant select (id) on contests to anon, authenticated;
 grant select (title) on contests to anon, authenticated;

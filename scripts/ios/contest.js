@@ -21,6 +21,45 @@ const choice = (question, choices, answer) => ({
   any_form: false,
 });
 
+const TRIANGLE = {
+  about: "A triangle with a base of $13$ and a height of $6$.",
+  items: [
+    {
+      type: "outline",
+      points: [
+        [0, 0],
+        [13, 0],
+        [4, 6],
+      ],
+    },
+    {
+      type: "line",
+      points: [
+        [4, 6],
+        [4, 0],
+      ],
+      look: "dashed",
+    },
+    {
+      type: "corner",
+      points: [
+        [4, 6],
+        [4, 0],
+        [13, 0],
+      ],
+    },
+    {
+      type: "side",
+      points: [
+        [0, 0],
+        [13, 0],
+      ],
+      text: "$13$",
+    },
+    { type: "text", at: [5, 2.2], text: "$6$" },
+  ],
+};
+
 // Made up for this file, with choices of every width. No choice is used twice,
 // so that each can be found by its name.
 const MATH_QUESTIONS = [
@@ -61,9 +100,42 @@ const MATH_QUESTIONS = [
     ],
     "C",
   ),
+  {
+    ...choice(
+      "What is the area of this triangle?",
+      ["$19$", "$36$", "$39$", "$42$", "$78$"],
+      "C",
+    ),
+    figure: TRIANGLE,
+  },
+];
+
+// Signs that the app draws in its own way: bars, roots and a line to write on.
+const ELEMENTARY_MATH_QUESTIONS = [
   choice(
-    "What is the area of a triangle with a base of $13$ and a height of $6$?",
-    ["$19$", "$36$", "$39$", "$42$", "$78$"],
+    "What is $|3 - 11| + |4 - 9|$?",
+    ["$3$", "$8$", "$13$", "$15$", "$27$"],
+    "C",
+  ),
+  choice(
+    "What number belongs on the line? $2,\\ 5,\\ \\underline{\\qquad},\\ 11,\\ 14$",
+    ["$6$", "$8$", "$9$", "$10$", "$12$"],
+    "B",
+  ),
+  choice(
+    "What is $\\sqrt[3]{64} + \\sqrt{49}$?",
+    ["$11$", "$14$", "$16$", "$20$", "$32$"],
+    "A",
+  ),
+  choice(
+    "Which is the same as $\\left|\\frac{1}{4} - \\frac{3}{4}\\right|$?",
+    [
+      "$\\frac{1}{8}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{8}$",
+      "$\\left|-\\frac{3}{4}\\right|$",
+    ],
     "C",
   ),
 ];
@@ -87,6 +159,7 @@ const contests = () => {
     ["number_sense", "elementary", "aaaaaaaa-0000-4000-8000-000000000001"],
     ["number_sense", "middle", "aaaaaaaa-0000-4000-8000-000000000002"],
     ["math", "middle", "aaaaaaaa-0000-4000-8000-000000000003"],
+    ["math", "elementary", "aaaaaaaa-0000-4000-8000-000000000004"],
   ].map(([subject, level, id]) => {
     const entry = Object.values(state.entries).find((x) => x.contest === id);
     const suits =
@@ -115,7 +188,11 @@ const contests = () => {
 };
 
 const questionsFor = (subject) =>
-  subject === "math" ? MATH_QUESTIONS : state.numberSense;
+  subject === "number_sense"
+    ? state.numberSense
+    : state.student?.grade < 6
+      ? ELEMENTARY_MATH_QUESTIONS
+      : MATH_QUESTIONS;
 
 const grade = ({ subject, questions, answers }) => {
   const reached = answers.findLastIndex((answer) => !!answer) + 1;
@@ -333,4 +410,12 @@ const handle = async (
 
 const freeUntil = () => new Date(Date.now() + 60 * 24 * HOUR).toISOString();
 
-module.exports = { state, handle, grade, freeUntil, CODE, MATH_QUESTIONS };
+module.exports = {
+  state,
+  handle,
+  grade,
+  freeUntil,
+  CODE,
+  MATH_QUESTIONS,
+  ELEMENTARY_MATH_QUESTIONS,
+};

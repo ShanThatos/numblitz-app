@@ -47,7 +47,7 @@ export interface MathFont {
   rules: Record<MathWeight, number>;
 }
 
-const LEXEND: MathFont = {
+export const LEXEND: MathFont = {
   outlines: GLYPHS as unknown as MathFont["outlines"],
   axis: 0.292,
   rules: { 400: 0.08, 500: 0.09, 600: 0.1, 700: 0.11 },
@@ -179,11 +179,29 @@ const kindOf = (node: TexNode): Kind => {
   }
 };
 
+/**
+ * What a blank between two numbers stands for: <, > or = in 1 + 4 □ 7, and
+ * an operation in 8 □ 2 = 4. Any other blank is a number.
+ */
+const kindOfBlank = (nodes: TexNode[], at: number): Kind => {
+  const near = [nodes.slice(0, at).reverse(), nodes.slice(at + 1)].map((side) =>
+    side.find(({ type }) => type !== "space"),
+  );
+  const [isAfter, isBefore] = near.map(
+    (node, i) =>
+      !!node &&
+      node.type !== "blank" &&
+      ["ord", "inner", i ? "open" : "close"].includes(kindOf(node)),
+  );
+  if (!isAfter || !isBefore) return "ord";
+  return nodes.some((node) => kindOf(node) === "rel") ? "bin" : "rel";
+};
+
 /** The kinds of a row. A sign with nothing before it is not an operation. */
 const kindsOf = (nodes: TexNode[]) => {
   const kinds: Kind[] = [];
-  for (const node of nodes) {
-    const kind = kindOf(node);
+  for (const [i, node] of nodes.entries()) {
+    const kind = node.type === "blank" ? kindOfBlank(nodes, i) : kindOf(node);
     const previous = kinds.at(-1);
     const isSign =
       kind === "bin" &&
@@ -193,6 +211,27 @@ const kindsOf = (nodes: TexNode[]) => {
     kinds.push(isSign ? "ord" : kind);
   }
   return kinds;
+};
+
+/** Puts parentheses around a box, as tall as it needs. */
+const fenced = (
+  open: string,
+  close: string,
+  body: Box,
+  style: Style,
+): [number, ...Box[]] => {
+  const { axis } = style.font;
+  const tall = 2 * Math.max(body.height - axis, body.depth + axis);
+  const [left, right] = [open, close].map((char) => {
+    const box = tallEnough(char, tall * 0.88, style);
+    return { box, y: axis - (box.height - box.depth) / 2 };
+  });
+  return [
+    left.box.width + body.width + right.box.width,
+    place(left.box, 0, left.y),
+    place(body, left.box.width, 0),
+    place(right.box, left.box.width + body.width, right.y),
+  ];
 };
 
 const nodeBox = (node: TexNode, style: Style): Box => {
@@ -214,6 +253,22 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     }
     case "space":
       return { ...EMPTY, width: node.width };
+    case "blank": {
+      // As tall as a digit with some room around it.
+      const [side, bottom, width, height] = [0.1, -0.09, 0.8, 0.84];
+      const line = rule * 0.75;
+      return {
+        width: width + 2 * side,
+        height: bottom + height,
+        depth: -bottom,
+        shapes: [
+          rectangle(side, bottom, width, line),
+          rectangle(side, bottom + height - line, width, line),
+          rectangle(side, bottom, line, height),
+          rectangle(side + width - line, bottom, line, height),
+        ],
+      };
+    }
     case "group":
       return rowBox(node.body, style);
     case "marked": {
@@ -250,6 +305,25 @@ const nodeBox = (node: TexNode, style: Style): Box => {
         },
       );
     }
+    case "binom": {
+      const scale = node.large ? 1 : 0.8;
+      const inside = { ...style, small: !node.large };
+      const gap = node.large ? 0.14 : 0.1;
+      const top = place(rowBox(node.top, inside), 0, 0, scale);
+      const bottom = place(rowBox(node.bottom, inside), 0, 0, scale);
+      const width = Math.max(top.width, bottom.width);
+      const digit = 0.666 * scale;
+      const stack = overlay(
+        width,
+        place(top, (width - top.width) / 2, axis + gap + top.depth),
+        place(
+          bottom,
+          (width - bottom.width) / 2,
+          axis - gap - Math.max(bottom.height, digit),
+        ),
+      );
+      return overlay(...fenced("(", ")", stack, style));
+    }
     case "script": {
       const mark = node.sup?.[0];
       if (mark?.type === "symbol" && mark.char === "∘") {
@@ -283,7 +357,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     }
     case "delimited": {
       const body = rowBox(node.body, style);
-      const tall = 2 * Math.max(body.height - axis, body.depth + axis);
       if (node.open === "|") {
         // Bars around a fraction are plain lines, as tall as it.
         const bar = character("|", style);
@@ -307,16 +380,7 @@ const nodeBox = (node: TexNode, style: Style): Box => {
           place(side, bar.width + body.width, 0),
         );
       }
-      const [open, close] = [node.open, node.close].map((char) => {
-        const box = tallEnough(char, tall * 0.88, style);
-        return { box, y: axis - (box.height - box.depth) / 2 };
-      });
-      return overlay(
-        open.box.width + body.width + close.box.width,
-        place(open.box, 0, open.y),
-        place(body, open.box.width, 0),
-        place(close.box, open.box.width + body.width, close.y),
-      );
+      return overlay(...fenced(node.open, node.close, body, style));
     }
     case "sqrt": {
       const body = rowBox(node.body, style);
@@ -403,6 +467,13 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       };
     }
   }
+};
+
+/** How wide the part before the first =, < and so on is. 0 without one. */
+export const widthBeforeRelation = (nodes: TexNode[], weight: MathWeight) => {
+  const at = kindsOf(nodes).indexOf("rel");
+  const style = { weight, font: LEXEND, small: false };
+  return at > 0 ? rowBox(nodes.slice(0, at), style).width : 0;
 };
 
 const rowBox = (nodes: TexNode[], style: Style): Box => {

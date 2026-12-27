@@ -77,6 +77,21 @@ test("draws bars as tall as what they hold, and the 3 of a cube root", () => {
   expect(box("\\underline{\\qquad}").width).toBe(2);
 });
 
+test("gives a box the space of the sign or number that goes in it", () => {
+  const box = (tex: string) => layoutTex(parseTex(tex) ?? [])[0];
+  const width = (tex: string) => box(tex).width;
+  const [one, blank] = [width("1"), width("\\square")];
+  // The student picks <, > or =.
+  expect(width("1 \\square 1") - 2 * one - blank).toBeCloseTo(2 * 0.2778);
+  expect(width("1 \\square 1 = 1")).toBeCloseTo(
+    width("1 + 1 = 1") - width("+") + blank,
+  );
+  expect(width("1 = \\square")).toBeCloseTo(width("1 = 1") - one + blank);
+  expect(width("\\square 1")).toBeCloseTo(one + blank);
+  expect(parseMathText("$1 + 4 \\square 7$")?.speech).toBe("1 + 4 blank 7");
+  expect(toPlainText("$1 + 4 \\square 7$")).toBe("1 + 4 ___ 7");
+});
+
 test("writes absolute values, roots and blanks as people type them", () => {
   expect(toPlainText("$|x - 3| = 7$")).toBe("|x − 3| = 7");
   expect(toPlainText("$\\sqrt[3]{27} + \\sqrt{x + 1}$")).toBe("∛27 + √(x + 1)");
@@ -89,6 +104,8 @@ test.each([
   ["and", "and"],
   ["MCM", "MCM"],
   ["(7! + 6!) ÷ 5!", "$(7! + 6!) ÷ 5!$"],
+  ["√(6 + √(6 + …))", "$\\sqrt{6 + \\sqrt{6 + …}}$"],
+  ["4.7 × 10⁴", "$4.7 × 10^{4}$"],
   ["√72 = 6√2", "$\\sqrt{72} = 6\\sqrt{2}$"],
   ["|x − 3| = 7", "$|x − 3| = 7$"],
 ])("turns the short notation %s into LaTeX", (source, expected) => {
@@ -119,4 +136,12 @@ test("n choose k is read and written the way people say it", () => {
   const line = "${}_{12}C_3 = \\frac{12!}{3! \\times 9!}$";
   expect(parseMathText(line)?.speech).toContain("12 choose 3 =");
   expect(toPlainText("${}_8C_3$")).toBe("8C3");
+  const stacked = "$\\dbinom{12}{3} = \\frac{12!}{3! \\times 9!}$";
+  expect(parseMathText(stacked)?.speech).toContain("12 choose 3 =");
+  expect(toPlainText("$\\binom{8}{3}$")).toBe("8 choose 3");
+});
+
+test("orders are read and written apart from choices", () => {
+  expect(parseMathText("${}_8P_3 = 336$")?.speech).toContain("8 permute 3 =");
+  expect(toPlainText("${}_8P_3$")).toBe("8P3");
 });
