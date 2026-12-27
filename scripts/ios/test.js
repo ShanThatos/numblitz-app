@@ -339,7 +339,7 @@ const main = async () => {
 
   await check("sections and the school switch", async () => {
     for (const [section, words] of [
-      ["Tests", /^Saturday competitions, Timed/],
+      ["Tests", /^Weekly competitions, Timed/],
       ["Compete", "Compete"],
       ["Progress", "Tricks done by topic"],
     ]) {
@@ -625,7 +625,7 @@ const main = async () => {
   });
 
   part = 2;
-  // From here on a family signs up for the Saturday competitions. These tests
+  // From here on a family signs up for the weekly competitions. These tests
   // are taken as on paper: many questions at once, in any order.
   contest.state.numberSense = numberSense;
   const lastTest = () => Object.values(contest.state.entries).at(-1);

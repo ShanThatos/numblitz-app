@@ -87,7 +87,7 @@ export default function TestsScreen() {
                   <LinkRows
                     rows={[
                       {
-                        title: "Saturday competitions",
+                        title: "Weekly competitions",
                         note: "Timed, graded and ranked by grade",
                         href: "/tournament",
                       },

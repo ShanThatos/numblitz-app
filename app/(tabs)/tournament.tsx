@@ -11,13 +11,11 @@ import { Text } from "~/components/ui/Text";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
 import {
-  competitionDay,
-  dates,
-  day,
+  allDatesOf,
+  datesOf,
   dayAndHour,
-  daysOf,
   gradesOf,
-  hour,
+  lastStart,
   SUBJECTS,
   takenBefore,
   testsFor,
@@ -55,7 +53,7 @@ const Step = ({
 
 /** What is on a test, how long it takes and who takes it. */
 const aboutTest = (test: Tournament, competition: Tournament[]) => {
-  const { subject, questions, minutes, closes_at: closes } = test;
+  const { subject, questions, minutes } = test;
   const levels = competition
     .filter((x) => x.subject === subject)
     .map((x) => x.level);
@@ -63,7 +61,7 @@ const aboutTest = (test: Tournament, competition: Tournament[]) => {
     subject === "math"
       ? "multiple-choice questions"
       : "questions like 25\u00A0×\u00A032";
-  return `Grades ${gradesOf(levels)}, start by ${hour(closes)}\n${questions.toString()} ${kind} in ${minutes.toString()}\u00A0minutes`;
+  return `Grades ${gradesOf(levels)}, start by ${lastStart(test)}\n${questions.toString()} ${kind} in ${minutes.toString()}\u00A0minutes`;
 };
 
 /** What a parent wants to know before signing up. */
@@ -247,13 +245,13 @@ export default function TournamentScreen() {
   const past = takenBefore(byTime, shown).map((x) => ({
     entry: x.entry.id,
     subject: SUBJECTS[x.subject],
-    date: dates(x.opens_at, x.closes_at),
+    date: datesOf(x),
     score: x.entry.score ?? 0,
   }));
   // The email about the results leads here, so they are near the top until the next one opens.
   const isBetween = now < Date.parse(shown.opens_at);
 
-  const nextDays = daysOf(later).slice(0, 3);
+  const nextDates = allDatesOf(later).slice(0, 3);
   const card = (
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
       <View className="gap-1">
@@ -268,7 +266,7 @@ export default function TournamentScreen() {
             wide ? "text-[32px] leading-10" : "text-[25px] leading-8",
           )}
         >
-          {competitionDay(shown.opens_at)}
+          {datesOf(shown)}
         </Text>
         <Text className="leading-[23px] text-ink">
           {isOver
@@ -325,24 +323,23 @@ export default function TournamentScreen() {
       )}
       {student && isBetween && own.length > 0 && (
         <Text className="text-[17px] leading-6 text-ink font-semibold">
-          {`${student.name.split(" ")[0]} is signed up. `}
-          Come back on {day(shown.opens_at)} to start.
+          {`${student.name.split(" ")[0]} is signed up and can start on ${dayAndHour(shown.opens_at)}.`}
         </Text>
       )}
-      {nextDays.length > 0 && (
+      {nextDates.length > 0 && (
         <Text
           className={cn(
             "text-[15px] leading-[21px] text-ink font-semibold",
             canSignUp && "text-center",
           )}
         >
-          {`Next: ${nextDays.join(", ")}`}
+          {`Next: ${nextDates.join(", ")}`}
         </Text>
       )}
     </View>
   );
 
-  // Before the day, the coral card says all there is to say.
+  // Before it opens, the coral card says all there is to say.
   const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
       <Heading>{`${student.name.split(" ")[0]}’s tests`}</Heading>
@@ -367,7 +364,7 @@ export default function TournamentScreen() {
     <SectionPage title="Compete" onRefresh={() => void refetch()}>
       <View className={wide ? "flex-row items-start gap-11" : "gap-6"}>
         <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
-          {/* On the day itself the student's own tests come first. */}
+          {/* While it is open, the student's own tests come first. */}
           {ownTests}
           {isBetween && past.length > 0 && (
             <PastTests title="Past competitions" tests={past} shown={2} />

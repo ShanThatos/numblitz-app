@@ -39,7 +39,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
       {[
         "A short list of tricks to practice, based on missed problems",
         "Virtual practice tests with instant solutions",
-        ...(isForMembers ? ["Every Saturday competition"] : []),
+        ...(isForMembers ? ["Every weekly competition"] : []),
         ...(hasPrints
           ? ["Tests to print, with answer keys and solutions"]
           : []),
