@@ -169,7 +169,7 @@ const kindOf = (node: TexNode): Kind => {
     case "symbol":
       return node.kind;
     case "delimited":
-      return "inner";
+      return node.open === "|" ? "ord" : "inner";
     case "script":
       return kindOf(node.base);
     case "marked":
@@ -284,6 +284,29 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     case "delimited": {
       const body = rowBox(node.body, style);
       const tall = 2 * Math.max(body.height - axis, body.depth + axis);
+      if (node.open === "|") {
+        // Bars around a fraction are plain lines, as tall as it.
+        const bar = character("|", style);
+        const height = Math.max(bar.height, body.height + 0.05);
+        const depth = Math.max(bar.depth, body.depth + 0.05);
+        const isTall = height > bar.height || depth > bar.depth;
+        const side = isTall
+          ? overlay(bar.width, {
+              ...EMPTY,
+              height,
+              depth,
+              shapes: [
+                rectangle((bar.width - rule) / 2, -depth, rule, height + depth),
+              ],
+            })
+          : bar;
+        return overlay(
+          2 * bar.width + body.width,
+          side,
+          place(body, bar.width, 0),
+          place(side, bar.width + body.width, 0),
+        );
+      }
       const [open, close] = [node.open, node.close].map((char) => {
         const box = tallEnough(char, tall * 0.88, style);
         return { box, y: axis - (box.height - box.depth) / 2 };
@@ -299,7 +322,7 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       const body = rowBox(node.body, style);
       const height = Math.max(body.height, 0.65) + 0.13;
       const sign = tallEnough("√", height + Math.max(body.depth, 0.05), style);
-      return overlay(
+      const root = overlay(
         sign.width + body.width + 0.05,
         place(sign, 0, height + 0.04 - sign.height),
         place(body, sign.width, 0),
@@ -310,6 +333,16 @@ const nodeBox = (node: TexNode, style: Style): Box => {
           ],
         },
       );
+      if (!node.index) return root;
+      // The 3 of a cube root sits on the short arm of the sign.
+      const index = place(
+        rowBox(node.index, { ...style, small: true }),
+        0,
+        0.42,
+        0.55,
+      );
+      const before = Math.max(0, index.width - sign.width * 0.5);
+      return overlay(before + root.width, index, place(root, before, 0));
     }
     case "over": {
       const body = rowBox(node.body, style);

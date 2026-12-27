@@ -37,15 +37,12 @@ const FILES = [
 ] as const;
 
 type Kind = Pick<PrintSummary, "subject" | "level">;
-const KINDS = {
-  number_sense: ["elementary", "middle"],
-  math: ["middle"],
-} as const;
+const KIND_LEVELS = ["elementary", "middle"] as const;
 
 const monthOf = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL yyyy");
 
 const kindName = ({ subject, level }: Kind) =>
-  subject === "math" ? "general-math" : `number-sense-${level}`;
+  `${subject === "math" ? "general-math" : "number-sense"}-${level}`;
 
 const savePdf = (file: PrintFile, test: PrintSummary, pdf: string) => {
   const name = `${kindName(test)}-${testCode(test)}`;
@@ -166,7 +163,7 @@ const KindButtons = ({
     <View key={subject} className="gap-2.5">
       <Heading>{SUBJECTS[subject]}</Heading>
       <View className={wide ? "flex-row gap-3" : "gap-2.5"}>
-        {KINDS[subject].map((level) => {
+        {KIND_LEVELS.map((level) => {
           const label = labelFor(LEVELS[level]);
           return (
             <Button
@@ -184,10 +181,6 @@ const KindButtons = ({
             </Button>
           );
         })}
-        {/* Keeps a single button as wide as the ones above it. */}
-        {wide && KINDS[subject].length === 1 && (
-          <View className="flex-1 px-4" />
-        )}
       </View>
     </View>
   ));
@@ -222,15 +215,22 @@ const NewPrints = ({ left }: { left: number }) => {
   );
 };
 
+const SAMPLES = {
+  number_sense: {
+    elementary: () => import("~/lib/print/samples/elementary.json"),
+    middle: () => import("~/lib/print/samples/middle.json"),
+  },
+  math: {
+    elementary: () => import("~/lib/print/samples/elementary-math.json"),
+    middle: () => import("~/lib/print/samples/math.json"),
+  },
+};
+
 /** One ready-made test of each kind, the same for everyone. */
 const Samples = () => {
   const save = useMutation({
     mutationFn: async ({ subject, level }: Kind) => {
-      const { default: sample } = await (subject === "math"
-        ? import("~/lib/print/samples/math.json")
-        : level === "elementary"
-          ? import("~/lib/print/samples/elementary.json")
-          : import("~/lib/print/samples/middle.json"));
+      const { default: sample } = await SAMPLES[subject][level]();
       const pdf = await drawFile("all", sample as unknown as PrintedTest);
       download(`${kindName({ subject, level })}-sample`, pdf);
     },

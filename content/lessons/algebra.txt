@@ -304,6 +304,7 @@ check 16+90
 check 48/12
 - 48 is the sum times the difference
 - 48 ÷ 12 = 4
+
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
 ## The idea
@@ -499,6 +500,7 @@ check -8
 - $x + 8 = 0$ when $x = -8$
 - $k$ is the number at the end, −11
 tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
+
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
 ## The idea
@@ -618,3 +620,99 @@ check 32-12+1
 - 2 × 4^2 = 32 ; 3 × 4 = 12
 - 32 − 12 + 1 = 21
 tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.
+
+# absolute_value
+> The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
+## The idea
+= $|x|$ is the distance from $x$ to 0
+= $|x - 3|$ is the distance from $x$ to 3
+learn A distance is never negative
+say From 0, the numbers 5 and −5 are both 5 steps away. So both have the absolute value 5.
+show $|5| = 5$ ; $|-5| = 5$
+learn Two numbers are equally far away
+say If $|x - 3| = 5$, then $x$ is 5 steps from 3. You can walk to the right or to the left, so there are **two solutions**.
+show 3 + 5 = 8 ; 3 − 5 = −2
+learn The number in the middle is the center
+say The solutions 8 and −2 lie on both sides of 3, equally far away. Their sum is always twice the center, so you often don't need them.
+show 8 + (−2) = 6 ; 2 × 3 = 6
+## Equations
+= $|x - c| = d$
+| larger : $c + d$
+| smaller : $c - d$
+@ $c$ : the center, which makes the bars 0
+@ $d$ : the distance
+? What is the larger solution of $|x - 7| = 12$? ==> 19
+check 7+12
+1. Find the center: which $x$ makes the inside 0?
+- $x - 7 = 0$, so $x = 7$
+2. Go the distance: to the right for the larger, to the left for the smaller.
+- 7 + 12 = 19
++ A plus inside: the center is negative : What is the smaller solution of $|x + 4| = 9$? ==> −13
+check -4-9
+- $x + 4 = 0$, so $x = -4$
+- −4 − 9 = −13
++ A number in front of $x$: divide the distance too : What is the larger solution of $|3x - 6| = 15$? ==> 7
+check 6/3+15/3
+- $3x - 6 = 0$, so $x = 2$
+- 15 ÷ 3 = 5 ; 2 + 5 = 7
+tip If the right side is negative, there is no solution, because a distance is never negative.
+## Center and sum
+= $\text{sum of the solutions} = 2 \times \text{center}$
+when they ask for the sum: you don't need the solutions
+? What is the sum of the solutions of $|2x - 10| = 6$? ==> 10
+check (10+6)/2+(10-6)/2
+1. Find the center.
+- $2x - 10 = 0$, so $x = 5$
+2. Double it. The 6 doesn't matter, because one solution is as much above the center as the other is below.
+- 2 × 5 = 10
++ The center is negative : What is the sum of the solutions of $|x + 8| = 5$? ==> −16
+check -8+5-8-5
+- $x + 8 = 0$, so $x = -8$
+- 2 × (−8) = −16
++ The distance: half of the way between them : The solutions of $|x - c| = d$ are −3 and 17. What is $d$? ==> 10
+check (17+3)/2
+- $d$ is half of the distance from −3 to 17
+- 17 − (−3) = 20 ; 20 ÷ 2 = 10
++ Backwards: the center is halfway between : The solutions of $|x - c| = d$ are 3 and 17. What is $c$? ==> 10
+check (3+17)/2
+- $c$ is halfway from 3 to 17
+- 3 + 17 = 20 ; 20 ÷ 2 = 10
+## How many integers
+= $|x - c| \le d$ means: at most $d$ steps from $c$
+| how many : $2 \times d + 1$
+| their sum : $\text{how many} \times c$
+? How many integers $x$ make $|x - 4| \le 6$ true? ==> 13
+check range(-50,50).filter(x=>Math.abs(x-4)<=6).length
+1. See how many steps you may go. With < the last step isn't allowed, so go one less.
+- $\le$ allows all 6 steps
+2. Count both sides of the center, and the center itself.
+- 2 × 6 + 1 = 13
++ With < one step less : How many integers $x$ make $|x - 9| < 5$ true? ==> 9
+check range(-50,50).filter(x=>Math.abs(x-9)<5).length
+- 5 − 1 = 4
+- 2 × 4 + 1 = 9
++ A number in front of $x$: divide first : How many integers $x$ make $|2x - 8| < 15$ true? ==> 15
+check range(-50,50).filter(x=>Math.abs(2*x-8)<15).length
+- 15 ÷ 2 = 7{1/2}, so 7 whole steps
+- 2 × 7 + 1 = 15
++ Their sum: the average is the center : What is the sum of all integers $x$ that make $|x - 6| \le 3$ true? ==> 42
+check total(range(-50,50).filter(x=>Math.abs(x-6)<=3))
+- $\le$ allows all 3 steps
+- 2 × 3 + 1 = 7 ; 7 × 6 = 42
+## Numbers
+= $|a - b| = |b - a|$
+? What is $|3 - 11| + |9 - 4|$? ==> 13
+check Math.abs(3-11)+Math.abs(9-4)
+1. The bars work like parentheses, so do the inside first. Then leave out a minus sign.
+- 3 − 11 = −8, so $|3 - 11| = 8$ ; 9 − 4 = 5
+2. Now add, subtract or multiply.
+- 8 + 5 = 13
++ Times : What is $|2 - 9| \times |6 - 12|$? ==> 42
+check Math.abs(2-9)*Math.abs(6-12)
+- 2 − 9 = −7 and 6 − 12 = −6, so 7 and 6
+- 7 × 6 = 42
++ Letters: put the numbers in first : If $a = -3$ and $b = 5$, what is $|a - b|$? ==> 8
+check Math.abs(-3-5)
+- −3 − 5 = −8
+- $|-8| = 8$
+tip Or just take the smaller number from the larger one. The distance is the same in both directions.

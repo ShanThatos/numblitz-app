@@ -105,6 +105,7 @@ why 15 is half of 30, so half of the number times 30 gives the same answer.
 
 # multiplying_by_25
 > Multiplying by 25 is the same as dividing by 4 and multiplying by 100. It works with any number.
+## By 25
 = a × 25 = {a/4} × 100
 ? 53 × 25 ==> 1325
 1. Divide by 4. Write the whole number.
@@ -123,6 +124,21 @@ table Last two digits : R0 > 00 ; R1 > 25 ; R2 > 50 ; R3 > 75
 - 3 × 25 = 75 ; w 75
 tip If the number ends in 0, multiply without it: 7 × 25 = 175, so 70 × 25 = 1750
 why 25 is a quarter of 100. It is like counting quarters: 4 quarters make a dollar.
+## By 250
+= a × 250 = {a/4} × 1000
+? 48 × 250 ==> 12000
+1. Divide by 4. Write the whole number.
+- 48 ÷ 4 = 12R0 ; w 12
+2. Multiply the remainder by 250. Write it as 3 digits.
+- 0 × 250 = 0 ; w 000
+table Last three digits : R0 > 000 ; R1 > 250 ; R2 > 500 ; R3 > 750
++ Remainder 3 : 250 × 27 ==> 6750
+- 27 ÷ 4 = 6R3 ; w 6
+- 3 × 250 = 750 ; w 750
++ Three digits, remainder 1 : 141 × 250 ==> 35250
+- 141 ÷ 4 = 35R1 ; w 35
+- 1 × 250 = 250 ; w 250
+why 250 is a quarter of 1000.
 
 # multiplying_by_50
 > Multiplying by 50 is the same as dividing by 2 and multiplying by 100. It works with any number.
@@ -199,6 +215,42 @@ why 101 is 100 + 1, so two copies are added, two places apart: 28500 + 285 = 287
 - w 7
 - w 07
 why 101 is 100 + 1, so two copies are added, two places apart: 8500 + 85 = 8585
+## 4 digits
+= $abcd \times 101$
+| first two, plus any carry : $ab$
+| middle : $ab + cd$
+| last two : $cd$
+rtl
+? 2314 × 101 ==> 233714
+1. Write the last two digits.
+- w 14
+2. Add the first two digits, as one number, to the last two. Write 2 digits and carry the rest.
+- 23 + 14 = 37 ; w 37
+3. Write the first two digits, plus any carry.
+- w 23
++ With a carry : 101 × 4872 ==> 492072
+- w 72
+- 48 + 72 = 120 ; w 20 1
+- 48 + [1] = 49 ; w 49
++ The last two digits start with 0 : 3506 × 101 ==> 354106
+- w 06
+- 35 + 6 = 41 ; w 41
+- w 35
+why Two copies are added, two places apart: 231400 + 2314 = 233714
+## By 1001
+= $abc \times 1001 = abcabc$
+? 347 × 1001 ==> 347347
+1. Write the number.
+- w 347
+2. Write it again, as 3 digits.
+- w 347
++ Two digits: think of 58 as 058 : 1001 × 58 ==> 58058
+- w 58
+- w 058
++ One digit: think of 6 as 006 : 6 × 1001 ==> 6006
+- w 6
+- w 006
+why 1001 is 1000 + 1, so two copies are added, three places apart: 347000 + 347 = 347347
 
 # multiplying_by_125
 > Multiplying by 125 is the same as dividing by 8 and multiplying by 1000. It works with any number.
@@ -215,11 +267,15 @@ table Last three digits : R0 > 000 ; R1 > 125 ; R2 > 250 ; R3 > 375 ; R4 > 500 ;
 + An odd number : 43 × 125 ==> 5375
 - 43 ÷ 8 = 5R3 ; w 5
 - 3 × 125 = 375 ; w 375
++ Three digits : 268 × 125 ==> 33500
+- 268 ÷ 8 = 33R4 ; w 33
+- 4 × 125 = 500 ; w 500
 tip The endings are the same as the eighths: {3/8} = .375
 why 125 is one eighth of 1000.
 
 # multiplying_by_143
 > Multiplying by 143 is the same as dividing by 7 and multiplying by 1001.
+## By 143
 = a × 143 = {a/7} × 1001
 when 7 divides the number
 ? 294 × 143 ==> 42042
@@ -234,9 +290,29 @@ when 7 divides the number
 - 861 ÷ 7 = 123
 - 123 × 1001 = 123123
 why 7 × 143 = 1001
+## Multiples of 143
+= a × 286 = {a/7} × 2 × 1001
+when The number is 286, 429, 572, 715 or 858: 2 to 6 times 143
+when 7 divides the other number
+? 63 × 286 ==> 18018
+1. Divide by 7.
+- 63 ÷ 7 = 9
+2. See how many times 143 the number is, and multiply by that.
+- 286 = 2 × 143 ; 9 × 2 = 18
+3. Multiply by 1001: write the number, then write it again as 3 digits.
+- 18 × 1001 = 18018
++ 3 times 143 : 429 × 56 ==> 24024
+- 56 ÷ 7 = 8
+- 429 = 3 × 143 ; 8 × 3 = 24
+- 24 × 1001 = 24024
++ 6 times 143 : 858 × 91 ==> 78078
+- 91 ÷ 7 = 13
+- 858 = 6 × 143 ; 13 × 6 = 78
+- 78 × 1001 = 78078
 
 # 2_digit_multiplication_foil
 > Multiply any two 2-digit numbers. Use it when no faster trick fits.
+## Any two
 = $ab \times cd$
 | Tens : $a \times c$
 | Cross : $a \times d + b \times c$
@@ -261,9 +337,49 @@ rtl
 - 9 × 6 = 54 ; w 4 5
 - 7 × 6 = 42 ; 9 × 8 = 72 ; 42 + 72 + [5] = 119 ; w 9 11
 - 7 × 8 = 56 ; 56 + [11] = 67 ; w 67
+## Both in the teens
+= $1b \times 1d$
+| Left, plus any carry : $1b + d$
+| Ones : $b \times d$
+rtl
+? 13 × 12 ==> 156
+1. Multiply the ones digits. Write the ones digit and carry the rest.
+- 3 × 2 = 6 ; w 6
+2. Add one whole number and the ones digit of the other, plus any carry. Write it in front.
+- 13 + 2 = 15 ; w 15
++ With a carry : 17 × 16 ==> 272
+- 7 × 6 = 42 ; w 2 4
+- 17 + 6 = 23 ; 23 + [4] = 27 ; w 27
++ A square : 14^2 ==> 196
+- 4 × 4 = 16 ; w 6 1
+- 14 + 4 = 18 ; 18 + [1] = 19 ; w 19
+why Both tens digits are 1, so tens and cross together are 10 + 3 + 2 = 13 + 2
+## 0 in the middle
+= $a0b \times c0d$
+| First : $a \times c$
+| Cross : $a \times d + b \times c$
+| Last : $b \times d$
+rtl
+? 304 × 206 ==> 62624
+1. Multiply the last digits. Write it as 2 digits.
+- 4 × 6 = 24 ; w 24
+2. Multiply across and add. Write 2 digits again, and carry the rest.
+- 3 × 6 = 18 ; 4 × 2 = 8 ; 18 + 8 = 26 ; w 26
+3. Multiply the first digits. Add any carry.
+- 3 × 2 = 6 ; w 6
++ With a carry : 807 × 908 ==> 732756
+- 7 × 8 = 56 ; w 56
+- 8 × 8 = 64 ; 7 × 9 = 63 ; 64 + 63 = 127 ; w 27 1
+- 8 × 9 = 72 ; 72 + [1] = 73 ; w 73
++ A square: the cross part is there twice : 603^2 ==> 363609
+- 3 × 3 = 9 ; w 09
+- 6 × 3 = 18 ; 18 × 2 = 36 ; w 36
+- 6 × 6 = 36 ; w 36
+why The 0 leaves room for 2 digits in each part, so most of the time nothing is carried.
 
 # double_and_half
 > Double one number and halve the other. Aim for a multiple of 10, or for another trick you know.
+## Double & halve
 = $a \times b = 2a \times \frac{b}{2}$
 ? 45 × 14 ==> 630
 1. Double one number and halve the other.
@@ -280,6 +396,45 @@ rtl
 - 35 × 4 = 140 ; 28 ÷ 4 = 7
 - 140 × 7 = 980
 why One number is multiplied by 2 and the other is divided by 2, so the answer stays the same.
+## Make 100
+= a × 33{1/3} = {a/3} × 100
+when One number is a simple part of 100, such as 33{1/3} or 12{1/2}
+? 48 × 33{1/3} ==> 1600
+1. See how many of that number make 100.
+- 33{1/3} × 3 = 100
+2. Divide the other number by that, so that the answer stays the same.
+- 48 ÷ 3 = 16
+3. Multiply the easier pair.
+- 16 × 100 = 1600
+table How many make 100 : 33{1/3} > 3 ; 16{2/3} > 6 ; 12{1/2} > 8 ; 8{1/3} > 12 ; 6{1/4} > 16
++ It doesn’t divide evenly: half of 100 is 50 : 12{1/2} × 28 ==> 350
+- 12{1/2} × 8 = 100
+- 28 ÷ 8 = 3{1/2}
+- 3{1/2} × 100 = 350
++ Make 200, 300 or 500 instead : 72 × 37{1/2} ==> 2700
+- 37{1/2} × 8 = 300
+- 72 ÷ 8 = 9
+- 9 × 300 = 2700
+why 3 × 33{1/3} = 100, so three times as much of one number and a third of the other give the same answer.
+## Make 111
+= a × 37 = {a/3} × 111
+when One number is 37, and 3 divides the other
+? 24 × 37 ==> 888
+1. Triple the 37.
+- 37 × 3 = 111
+2. Divide the other number by 3.
+- 24 ÷ 3 = 8
+3. Multiply by 111. For one digit, write it three times.
+- 8 × 111 = 888
++ Two digits: add three copies, each one place over : 37 × 54 ==> 1998
+- 37 × 3 = 111
+- 54 ÷ 3 = 18
+- 18 × 111 = 1800 + 180 + 18 = 1998
++ 74 makes 222, which is 2 × 111 : 74 × 36 ==> 2664
+- 74 × 3 = 222
+- 36 ÷ 3 = 12 ; 12 × 2 = 24
+- 24 × 111 = 2400 + 240 + 24 = 2664
+tip It helps with dividing too: 111 ÷ 37 = 3, so 444 ÷ 37 = 4 × 3 = 12
 
 # multiplying_same_tens_units_sum_to_10
 > Multiply the tens digit by the number after it, then multiply the ones digits.
@@ -301,6 +456,9 @@ rtl
 + Three digits: use 12 as the tens : 126 × 124 ==> 15624
 - 6 × 4 = 24 ; w 24
 - 12 × (12 + 1) = 156 ; w 156
++ Decimals: leave out the points, and put 2 decimal places back : 15.2 × 15.8 ==> 240.16
+- 2 × 8 = 16 ; s 16
+- 15 × (15 + 1) = 240 ; s 240.
 why $(10a + b)(10a + 10 - b)$
 why $= 100a^2 + 100a + 10b - b^2$
 why $= 100a(a + 1) + b(10 - b)$
@@ -332,7 +490,8 @@ why $= 100(a(10 - a) + b) + b^2$
 why $b^2$ is step 1, and $a(10 - a) + b$ is step 2.
 
 # multiplying_slightly_smaller_than_100
-> Both numbers are a little smaller than 100. Use how far each one is from 100.
+> Both numbers are a little smaller than 100, or than 1000. Use how far away each one is.
+## Below 100
 = $(100 - a) \times (100 - b)$
 | Left : $100 - a - b$
 | Right : $a \times b$
@@ -353,13 +512,39 @@ rtl
 - 100 − 88 = 12 ; 100 − 89 = 11
 - 12 × 11 = 132 ; w 32 1
 - 88 − 11 = 77 ; 77 + [1] = 78 ; w 78
++ A square: both are 6 away : 94^2 ==> 8836
+- 100 − 94 = 6
+- 6 × 6 = 36 ; w 36
+- 94 − 6 = 88 ; w 88
 tip Both ways give the same in step 3: 88 − 4 = 84 and 96 − 12 = 84
 why $(100 - a)(100 - b)$
 why $= 100^2 - 100a - 100b + ab$
 why $= 100(100 - a - b) + ab$
+## Below 1000
+= $(1000 - a) \times (1000 - b)$
+| Left : $1000 - a - b$
+| Right : $a \times b$
+@ $a$ and $b$ = how far each number is from 1000
+rtl
+? 988 × 991 ==> 979108
+1. Find how far each number is from 1000.
+- 1000 − 988 = 12 ; 1000 − 991 = 9
+2. Multiply these. Write it as 3 digits, because 1000 has three zeros.
+- 12 × 9 = 108 ; w 108
+3. Subtract one number’s distance from the other number. Write it down.
+- 988 − 9 = 979 ; w 979
++ 5 × 7 has only two digits: write 035 : 995 × 993 ==> 988035
+- 1000 − 995 = 5 ; 1000 − 993 = 7
+- 5 × 7 = 35 ; w 035
+- 995 − 7 = 988 ; w 988
++ A square : 992^2 ==> 984064
+- 1000 − 992 = 8
+- 8 × 8 = 64 ; w 064
+- 992 − 8 = 984 ; w 984
 
 # multiplying_slightly_greater_than_100
-> Both numbers are a little greater than 100. Use how far each one is from 100.
+> Both numbers are a little greater than 100, or than 1000. Use how far away each one is.
+## Above 100
 = $(100 + a) \times (100 + b)$
 | Left : $100 + a + b$
 | Right : $a \times b$
@@ -380,10 +565,35 @@ rtl
 - 114 − 100 = 14 ; 120 − 100 = 20
 - 14 × 20 = 280 ; w 80 2
 - 120 + 14 = 134 ; 134 + [2] = 136 ; w 136
++ A square: both are 7 away : 107^2 ==> 11449
+- 107 − 100 = 7
+- 7 × 7 = 49 ; w 49
+- 107 + 7 = 114 ; w 114
 tip Both ways give the same in step 3: 103 + 8 = 111 and 108 + 3 = 111
 why $(100 + a)(100 + b)$
 why $= 100^2 + 100a + 100b + ab$
 why $= 100(100 + a + b) + ab$
+## Above 1000
+= $(1000 + a) \times (1000 + b)$
+| Left : $1000 + a + b$
+| Right : $a \times b$
+@ $a$ and $b$ = how far each number is from 1000
+rtl
+? 1012 × 1011 ==> 1023132
+1. Find how far each number is from 1000.
+- 1012 − 1000 = 12 ; 1011 − 1000 = 11
+2. Multiply these. Write it as 3 digits, because 1000 has three zeros.
+- 12 × 11 = 132 ; w 132
+3. Add one number’s distance to the other number. Write it down.
+- 1012 + 11 = 1023 ; w 1023
++ 4 × 9 has only two digits: write 036 : 1004 × 1009 ==> 1013036
+- 1004 − 1000 = 4 ; 1009 − 1000 = 9
+- 4 × 9 = 36 ; w 036
+- 1009 + 4 = 1013 ; w 1013
++ A square : 1015^2 ==> 1030225
+- 1015 − 1000 = 15
+- 15 × 15 = 225 ; w 225
+- 1015 + 15 = 1030 ; w 1030
 
 # multiplying_one_smaller_one_greater_than_100
 > One number is a little smaller than 100, and the other a little greater.
@@ -433,3 +643,30 @@ picture area
 - 40
 - 27 − 47 = −20
 - −20 × 40 = −800
++ A square is a product too : 23^2 + 23 × 17 ==> 920
+- 23^2 = 23 × 23, so 23
+- 23 + 17 = 40
+- 40 × 23 = 920
+
+# multiplying_two_numbers_ending_in_5
+> Multiply two different numbers that end in 5. The answer always ends in 25 or 75.
+= $a5 \times b5$
+| Left : $a \times b + \frac{a + b}{2}$
+| Right : $25$ or $75$
+@ $a$ and $b$ = what is in front of the 5s
+rtl
+? 35 × 95 ==> 3325
+1. Add what is in front of the 5s. If the sum is even, write 25. If it is odd, write 75.
+- 3 + 9 = 12, even ; w 25
+2. Multiply them, and add half of that sum.
+- 3 × 9 = 27 ; 27 + 6 = 33 ; w 33
++ The sum is odd: write 75, and leave out the .5 : 45 × 75 ==> 3375
+- 4 + 7 = 11, odd ; w 75
+- 4 × 7 = 28 ; 28 + 5 = 33 ; w 33
++ Three digits: use 11 : 115 × 35 ==> 4025
+- 11 + 3 = 14, even ; w 25
+- 11 × 3 = 33 ; 33 + 7 = 40 ; w 40
+tip Are both numbers 10 apart, as in 35 × 45? Then square the 40 between them and subtract 25: 1600 − 25 = 1575
+why $(10a + 5)(10b + 5)$
+why $= 100ab + 50a + 50b + 25$
+why $= 100(ab + \frac{a + b}{2}) + 25$

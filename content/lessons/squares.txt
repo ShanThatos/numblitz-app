@@ -1,5 +1,6 @@
 # squares
-> Squaring means multiplying a number by itself. Learn these by heart.
+> Squaring means multiplying a number by itself. A square root goes back.
+## Squares
 = a^2 = a × a
 chart squares
 ? 21^2 ==> 441
@@ -15,9 +16,28 @@ chart squares
 - 900 − 30 − 29 = 841
 tip Farther from a ten? 23 is 3 away from 20. Go 3 down and 3 up, multiply, and add 3^2: 20 × 26 + 9 = 529
 why $(a + 1)^2 = a^2 + a + (a + 1)$
+## Square roots
+= $\sqrt{a^2} = a$
+? $\sqrt{729}$ ==> 27
+1. Find the two tens that it is between.
+- 20^2 = 400 ; 30^2 = 900
+2. Look at the last digit. Which digits have a square that ends like that?
+- It ends in 9: 23 or 27
+3. Compare with the number that ends in 5, in the middle.
+- 25^2 = 625, and 729 is more
+table The square ends in : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
++ A root above 50 : $\sqrt{2704}$ ==> 52
+- 50^2 = 2500 ; 60^2 = 3600
+- It ends in 4: 52 or 58
+- 55^2 = 3025, and 2704 is less
++ It ends in 5: only one digit fits : $\sqrt{4225}$ ==> 65
+- 60^2 = 3600 ; 70^2 = 4900
+- It ends in 5: 65
+- Nothing to compare
 
 # cubes_higher_powers
-> A cube is a number multiplied by itself, and by itself again. Learn these by heart.
+> A cube is a number multiplied by itself, and by itself again. A cube root goes back.
+## Cubes
 = a^3 = a × a × a
 chart cubes
 ? 7^3 ==> 343
@@ -32,6 +52,27 @@ chart cubes
 - 2^10 = 1024
 - 1024 × 2 = 2048
 tip Each power of 2 is double the one before.
+## Cube roots
+? What is the cube root of 13,824? ==> 24
+check Math.cbrt(13824)
+1. The last digit gives the last digit of the root. Look it up in the table.
+- 4 comes from 4, because 4^3 = 64
+2. Find the two tens that it is between.
+- 20^3 = 8000 ; 30^3 = 27000
+3. Put both together.
+- Between 20 and 30, and it ends in 4
+table The cube ends in : 1 > 1 ; 2 > 8 ; 3 > 7 ; 4 > 4 ; 5 > 5 ; 6 > 6 ; 7 > 3 ; 8 > 2 ; 9 > 9 ; 0 > 0
++ 3 and 7 trade places, like 2 and 8 : What is the cube root of 50,653? ==> 37
+check Math.cbrt(50653)
+- 3 comes from 7, because 7^3 = 343
+- 30^3 = 27000 ; 40^3 = 64000
+- Between 30 and 40, and it ends in 7
++ It ends in 5 : What is the cube root of 91,125? ==> 45
+check Math.cbrt(91125)
+- 5 comes from 5, because 5^3 = 125
+- 40^3 = 64000 ; 50^3 = 125000
+- Between 40 and 50, and it ends in 5
+why Every last digit comes from only one digit, so there is nothing to compare. With square roots there are two.
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
@@ -161,7 +202,6 @@ check `${12/4}a^${5-2}b^${3-1}`
 - $a$: 5 − 2 = 3 ; $b$: 3 − 1 = 2
 tip Multiply the numbers, but add the exponents. Mixing those up is a common mistake.
 
-
 # simplifying_square_roots
 > A square inside a root can come out. The rest stays inside.
 ## The idea
@@ -252,6 +292,7 @@ check String.raw`7sqrt{10}`
 check String.raw`2sqrt{11}`
 - $\sqrt{11} \times \sqrt{11} = 11$
 - 22 ÷ 11 = 2, so $2\sqrt{11}$
+
 # squaring_ending_in_5
 > The answer always ends in 25.
 = $a5^2$
@@ -362,11 +403,13 @@ when Both numbers are equally far from an easy number
 - 25^2 − 2^2 = 625 − 4 = 621
 
 # adding_squares
-> Add two squares when the bigger number is 2, 3, 7 or 10 times the smaller one.
+> Add two squares without working out both of them.
+## One is a multiple
 = $a^2 + (2a)^2 = 5a^2$
 = $a^2 + (3a)^2 = 10a^2$
 = $a^2 + (7a)^2 = 50a^2$
 = $a^2 + (10a)^2 = 101a^2$
+when The bigger number is 2, 3, 7 or 10 times the smaller one
 ? 4^2 + 12^2 ==> 160
 1. Divide the bigger number by the smaller one. That picks the formula.
 - 12 ÷ 4 = 3, so $10a^2$
@@ -388,3 +431,25 @@ when Both numbers are equally far from an easy number
 - 101 × 64 = 6464
 tip If you know both squares by heart, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
+## The 101 pattern
+= $101 \times (a^2 + b^2)$
+@ $a$ and $b$ = the digits of the number with the larger inside digit
+when The inside digits are neighbors: 4 and 3
+when The outside digits add to 10: 2 + 8 = 10
+? 24^2 + 38^2 ==> 2020
+1. Check the digits of the two numbers.
+- 4 and 3 are neighbors ; 2 + 8 = 10
+2. Take the number with the larger inside digit. Square its digits and add.
+- 24: 2^2 + 4^2 = 20
+3. Multiply by 101.
+- 20 × 101 = 2020
++ The other number comes first : 57^2 + 65^2 ==> 7474
+- 7 and 6 are neighbors ; 5 + 5 = 10
+- 57: 5^2 + 7^2 = 74
+- 74 × 101 = 7474
++ More than 100 : 88^2 + 72^2 ==> 12928
+- 8 and 7 are neighbors ; 8 + 2 = 10
+- 88: 8^2 + 8^2 = 128
+- 128 × 101 = 12928
+why The numbers are $10a + b$ and $10(b - 1) + (10 - a)$, which is $10b - a$
+why $(10a + b)^2 + (10b - a)^2 = 101a^2 + 101b^2$
