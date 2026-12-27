@@ -2,9 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
 import { askTutor, TournamentRefusal } from "./tournaments";
 
+import type { Figure } from "~/lib/figure";
 import type { Photo } from "~/lib/photo";
 
-/** The server checks all of it, so everything here can be drawn. */
+/** The first kind of drawing, which older conversations still have. */
 export interface Drawing {
   width: number;
   height: number;
@@ -25,6 +26,7 @@ export interface TutorMessage {
   text: string;
   /** The photo itself isn't kept. */
   has_photo?: boolean;
+  figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
   /** What the owner would have said instead. */

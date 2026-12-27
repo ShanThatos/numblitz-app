@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { widthBefore } from "~/components/screens/tutor/Equations";
 import { pageHead } from "~/lib/site/pageHead";
 import TutorScreen from "../app/tutor";
 
@@ -22,6 +23,31 @@ const CHAT: TutorChat = {
         ],
       },
       page: { name: "squares", title: "Squares", category_name: "powers" },
+    },
+    {
+      who: "tutor",
+      text: "What goes in the blank?\n$3x + 2 = 11$\n$3x = \\underline{\\quad}$",
+      figure: {
+        about: "A red side",
+        items: [
+          {
+            type: "line",
+            points: [
+              [0, 0],
+              [4, 0],
+            ],
+            color: "red",
+          },
+          {
+            type: "side",
+            points: [
+              [0, 0],
+              [4, 0],
+            ],
+            text: "4",
+          },
+        ],
+      },
     },
   ],
 };
@@ -68,6 +94,16 @@ test("shows the conversation with its drawing and page", async () => {
   screen.getByText("Picture it first.");
   screen.getByLabelText("Two dots on a line");
   screen.getByText("Squares");
+  screen.getByText("What goes in the blank?");
+  screen.getByLabelText("A red side");
+});
+
+test("lines up equations by their equals signs", () => {
+  expect(widthBefore("$3x + 2 = 11$")).toBeGreaterThan(
+    widthBefore("$3x = 9$") + 1,
+  );
+  expect(widthBefore("$\\frac{a = 1}{2}$")).toBe(0);
+  expect(widthBefore("$x \\left(2\\right) \\le 3$")).toBeGreaterThan(1);
 });
 
 test("sends what was typed, and starts a new problem", async () => {

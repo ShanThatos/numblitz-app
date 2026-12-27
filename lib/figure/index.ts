@@ -26,10 +26,13 @@ type Item =
  * The drawing of a question, as the server describes it. `figure.ts` in numblitz-server explains the
  * parts.
  */
+/** Only the tutor uses colors. A question must make sense in black and white. */
+export type FigureColor = "red" | "blue" | "green" | "gold" | "gray";
+
 export interface Figure {
   /** What can be seen, in words. */
   about: string;
-  items: Item[];
+  items: (Item & { color?: FigureColor })[];
   /** How wide and high it can be, as a multiple of the size of its text. */
   size?: Point;
 }
