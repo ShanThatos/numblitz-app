@@ -171,39 +171,71 @@ check 50-4*8
 - 8 × (−4) = −32 ; 50 − 32 = 18
 
 # polygonal_numbers
-> How many dots make a polygon pattern? Triangular, square, pentagonal and other numbers all use one formula.
-= {n(n − 1)/2} × (s − 2) + n
+> How many dots make a polygon pattern? The common shapes have short formulas, and one formula works for every shape.
+## Short formulas
+= $\text{pentagonal} = \frac{n(3n - 1)}{2}$
+= $\text{hexagonal} = n(2n - 1)$
+= $\text{heptagonal} = \frac{n(5n - 3)}{2}$
+= $\text{octagonal} = n(3n - 2)$
 @ $n$ = which number in the pattern
-@ $s$ = how many sides the polygon has
+@ $3n$ means $3 \times n$
 picture poly : Pentagonal numbers: the 4th has 4 dots on each side, and 22 in all.
 ? 6th pentagonal number ==> 51
-given $n = 6$, and a pentagon has $s = 5$ sides
+given $n = 6$
 check polygonal(5,6)
-1. Multiply $n$ by the number before it, and take half.
-- {6 × 5/2} = 15
-2. Multiply by 2 less than the number of sides, $s - 2$.
-- 5 − 2 = 3 ; 15 × 3 = 45
-3. Add $n$.
-- 45 + 6 = 51
-table Sides to know : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8
-+ Triangular: step 2 changes nothing : 9th triangular number ==> 45
-given $n = 9$, $s = 3$
-check polygonal(3,9)
-- {9 × 8/2} = 36
-- 3 − 2 = 1 ; 36 × 1 = 36
-- 36 + 9 = 45
-+ More sides : 7th hexagonal number ==> 91
-given $n = 7$, $s = 6$
+1. Put $n$ in the formula for the shape.
+- $\dfrac{n(3n - 1)}{2} = \dfrac{6 \times (3 \times 6 - 1)}{2}$
+2. Work out the parentheses.
+- 3 × 6 − 1 = 17
+3. Multiply. If the formula has a 2 on the bottom, take half of the even number first.
+- {6 × 17/2} = 3 × 17 = 51
+table Two you may know : triangular > $\dfrac{n(n + 1)}{2}$ ; square > $n^2$
++ Hexagonal: nothing to divide : 7th hexagonal number ==> 91
+given $n = 7$
 check polygonal(6,7)
-- {7 × 6/2} = 21
-- 6 − 2 = 4 ; 21 × 4 = 84
-- 84 + 7 = 91
-+ Bigger numbers : 12th octagonal number ==> 408
-given $n = 12$, $s = 8$
+- $n(2n - 1) = 7 \times (2 \times 7 - 1)$
+- 2 × 7 − 1 = 13
+- 7 × 13 = 91
++ Heptagonal : 10th heptagonal number ==> 235
+given $n = 10$
+check polygonal(7,10)
+- $\dfrac{n(5n - 3)}{2} = \dfrac{10 \times (5 \times 10 - 3)}{2}$
+- 5 × 10 − 3 = 47
+- {10 × 47/2} = 5 × 47 = 235
++ Octagonal : 12th octagonal number ==> 408
+given $n = 12$
 check polygonal(8,12)
-- {12 × 11/2} = 66
-- 8 − 2 = 6 ; 66 × 6 = 396
-- 396 + 12 = 408
+- $n(3n - 2) = 12 \times (3 \times 12 - 2)$
+- 3 × 12 − 2 = 34
+- 12 × 34 = 408
+tip Forgot one, or is it another shape? The formula under “Any shape” always works.
+## Any shape
+= {n(n − 1)/2} × (s − 2) + n
+@ $n$ = which number in the pattern
+@ $s$ = how many sides the shape has
+when The shape has no short formula, or you forgot it
+? 8th nonagonal number ==> 204
+given $n = 8$, and a nonagon has $s = 9$ sides
+check polygonal(9,8)
+1. Multiply $n$ by the number before it, and take half.
+- {8 × 7/2} = 28
+2. Multiply by 2 less than the number of sides, $s - 2$.
+- 9 − 2 = 7 ; 28 × 7 = 196
+3. Add $n$.
+- 196 + 8 = 204
+table Sides to know : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8 ; nonagonal > 9 ; decagonal > 10
++ Ten sides : 5th decagonal number ==> 85
+given $n = 5$, $s = 10$
+check polygonal(10,5)
+- {5 × 4/2} = 10
+- 10 − 2 = 8 ; 10 × 8 = 80
+- 80 + 5 = 85
++ You forgot a short formula : 6th pentagonal number ==> 51
+given $n = 6$, $s = 5$
+check polygonal(5,6)
+- {6 × 5/2} = 15
+- 5 − 2 = 3 ; 15 × 3 = 45
+- 45 + 6 = 51
 
 # telescoping_infinite_sums
 > Some long sums fold up into almost nothing. Look for the pattern before you add.

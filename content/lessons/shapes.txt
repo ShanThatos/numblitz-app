@@ -418,45 +418,54 @@ check 360/24
 - 360 ÷ 24 = 15
 why Walk once around any polygon and you turn 360° in all. The interior and exterior angle at a corner make a straight line, 180°.
 ## Diagonals
-= $\frac{n \times (n - 3)}{2}$
+= $\text{diagonals} = \frac{n \times (n - 3)}{2}$
+@ $n$ = how many sides it has
 ? How many diagonals does a decagon have? ==> 35
+given A decagon has $n = 10$ sides
 check 10*7/2
 1. Subtract 3 from the number of sides.
 - 10 − 3 = 7
 2. Multiply by the number of sides, and take half.
-- 10 × 7 ÷ 2 = 35
+- {10 × 7/2} = 35
 + An odd number of sides : How many diagonals does a heptagon have? ==> 14
+given $n = 7$
 check 7*4/2
 - 7 − 3 = 4
-- 7 × 4 ÷ 2 = 14
+- {7 × 4/2} = 14
 + More sides : How many diagonals does a polygon with 15 sides have? ==> 90
+given $n = 15$
 check 15*12/2
 - 15 − 3 = 12
-- 15 × 12 ÷ 2 = 90
-why From a corner you can’t draw a diagonal to itself or to its 2 neighbors. Each diagonal has 2 ends, so take half.
+- {15 × 12/2} = 90
+why It has $n$ corners. From each corner you can’t draw a diagonal to itself or to its 2 neighbors, so $n - 3$ are left.
+why That counts each diagonal from both of its ends, so take half.
 ## Clock hands
-| each hour : 30°
-| hour hand : {1/2}° a minute
-| minute hand : 6° a minute
+= $\text{angle} = 30 \times h - 5.5 \times m$
+@ $h$ = the hour, $m$ = the minutes
 ? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
+given $h = 4$, $m = 20$
 check '10°'
-1. Find the hour hand: 30 for each hour, and half of the minutes.
-- 4 × 30 = 120 ; 120 + 10 = 130
-2. Find the minute hand: 6 for each minute.
-- 20 × 6 = 120
-3. Subtract. If you get more than 180, take it from 360.
-- 130 − 120 = 10
-+ The minute hand is ahead : What is the smaller angle between the hands of a clock at 2:40? ==> 160°
+1. Multiply the hour by 30.
+- 30 × 4 = 120
+2. Multiply the minutes by 5.5.
+- 5.5 × 20 = 110
+3. Subtract the smaller number from the bigger one. If you get more than 180, take it from 360.
+- 120 − 110 = 10
++ The minutes give the bigger number : What is the smaller angle between the hands of a clock at 2:40? ==> 160°
+given $h = 2$, $m = 40$
 check '160°'
-- 2 × 30 = 60 ; 60 + 20 = 80
-- 40 × 6 = 240
-- 240 − 80 = 160
+- 30 × 2 = 60
+- 5.5 × 40 = 220
+- 220 − 60 = 160
 + More than 180 : What is the smaller angle between the hands of a clock at 10:10? ==> 115°
+given $h = 10$, $m = 10$
 check '115°'
-- 10 × 30 = 300 ; 300 + 5 = 305
-- 10 × 6 = 60
-- 305 − 60 = 245 ; 360 − 245 = 115
-tip At 12, the hour hand starts from 0.
+- 30 × 10 = 300
+- 5.5 × 10 = 55
+- 300 − 55 = 245 ; 360 − 245 = 115
+tip At 12, use $h = 0$, because the hour hand starts there. To multiply by 5.5, add half to 5 times the number: 5 × 20 + 10 = 110.
+why In a minute, the minute hand turns 6° and the hour hand turns {1/2}°. So the minute hand gains 5.5° every minute.
+why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minute hand has gained 110° of that.
 ## Radians
 = $\pi \text{ radians} = 180^{\circ}$
 ? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
