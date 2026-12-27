@@ -244,8 +244,6 @@ const scrollTo = async (wanted) => {
   throw new Error(`${wanted} is not on the page`);
 };
 
-const hasNow = async (wanted) => !!phone.pick(await phone.elements(), wanted);
-
 const signIn = async () => {
   await phone.tap("Continue with Google");
   await phone.find("Continue");
