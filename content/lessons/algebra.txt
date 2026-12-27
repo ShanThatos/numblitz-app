@@ -1,5 +1,7 @@
 # order_of_operations
 > Not always left to right. Some operations go first.
+inside PEMDAS, negative numbers
+find PEMDAS, GEMDAS, parentheses
 ## The idea
 = 2 + 3 × 4 = 14
 learn One answer for everyone
@@ -36,6 +38,7 @@ show 10 − 4 + 3 = 6 + 3 = 9
 - 8 + 36 = 44
 tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
 ## Parentheses & powers
+find brackets, exponents first
 ? 5 + (12 − 9)^2 × 4 ==> 41
 1. Do the parentheses first, then the powers.
 - 12 − 9 = 3 ; 3^2 = 9
@@ -52,6 +55,7 @@ tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is o
 - 3 × 25 = 75
 - 75 − 8 = 67
 ## Negative numbers
+find negatives, integers, subtracting a negative, signed numbers
 = a − (−b) = a + b
 | same signs : (−) × (−) = +
 | different signs : (−) × (+) = −
@@ -72,6 +76,8 @@ tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is o
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
+inside Proportions, inequalities, ages
+find algebra, equations, solve for x, unknown, variables
 ## The idea
 = $3x + 7 = 31$
 picture equation : Both bars are the same length
@@ -111,6 +117,7 @@ check 42/6+4
 - $x = 7 + 4 = 11$
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
 ## Ages & numbers in a row
+find age problems, consecutive numbers, consecutive integers, word problems
 when A story tells you how the numbers are connected. Write all of them with one $x$
 when Tests say **consecutive** numbers. That means numbers in a row
 ? Mia is 3 times as old as Leo. In 6 years, she will be 2 times as old. How old is Leo now? ==> 6
@@ -133,6 +140,7 @@ check 23
 - 104 − 12 = 92 ; 92 ÷ 4 = 23
 tip An odd count of numbers in a row adds up to the middle one × how many there are. So 3 in a row always make a multiple of 3.
 ## Proportions
+find cross multiply
 = $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
 ? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
 check 12*35/20
@@ -158,6 +166,7 @@ check 8/2*15
 - $2x = 8 \times 15$
 - $x = \frac{8 \times 15}{2} = 4 \times 15 = 60$
 ## Inequalities
+find inequality, greater than, less than
 = < less than, > greater than
 = $\le$ and $\ge$ allow equal too
 ? The largest whole number $x$ with $3x + 5 < 26$ ==> 6
@@ -175,6 +184,7 @@ check range(0,99).find(x=>5*x+2>49)
 - $5x > 49 - 2$ ; $5x > 47$ ; $x > 9\frac{2}{5}$
 - The next whole number is 10, so the smallest is 10
 ## Between two numbers
+find compound inequality, how many integers
 when $x$ is in the middle, with a sign on each side
 ? How many integers $x$ make $-3 < 2x + 1 \le 9$ true? ==> 6
 check range(-50,50).filter(x=>-3<2*x+1&&2*x+1<=9).length
@@ -200,6 +210,7 @@ check range(-50,50).filter(x=>5<4*x-3&&4*x-3<29).length
 - 7 − 3 + 1 = 5
 tip Integers are 0, 1, 2, 3 and so on, and −1, −2, −3 and so on.
 ## Functions
+find f(x), function notation
 = $f(3)$ means: put 3 in place of $x$
 = $f^{-1}(10)$ means: which $x$ gives 10?
 ? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
@@ -224,6 +235,8 @@ tip To spot a perfect square, take half of the middle number and square it. In $
 
 # two_equations
 > Two equations and two letters. Put the equations together so that one letter goes away.
+inside Systems, coins and tickets
+find systems of equations, simultaneous equations
 ## The idea
 = $x + y = 10$
 = $x - y = 4$
@@ -272,6 +285,7 @@ check 55/5
 - $2p + 3b = 32$ ; $3p + 2b = 23$ ; $5p + 5b = 55$
 - $p + b = 55 \div 5 = 11$
 ## Coins & tickets
+find word problems, money
 when You know how many there are in all, and what they are worth
 ? A jar has 20 coins, all quarters and dimes. They are worth 320 cents. How many quarters are there? ==> 8
 check (320-200)/15
@@ -297,6 +311,7 @@ check (250-90)/20
 - $20q = 160$ ; $q = 160 \div 20 = 8$
 tip In your head: 20 dimes would be 200 cents, so 120 are missing. Each quarter adds 15 more than a dime, and 120 ÷ 15 = 8.
 ## Sum & difference
+find word problems
 = $\text{larger} = \frac{\text{sum} + \text{difference}}{2}$
 = $\text{smaller} = \frac{\text{sum} - \text{difference}}{2}$
 ? Two numbers add up to 46. One is 12 more than the other. What is the larger number? ==> 29
@@ -314,6 +329,7 @@ check (51+17)/2
 - 51 + 17 = 68
 - 68 ÷ 2 = 34
 ## Squares
+find a squared plus b squared
 = $a^2 + b^2 = (a + b)^2 - 2ab$
 = $a^2 + b^2 = (a - b)^2 + 2ab$
 = $a^2 - b^2 = (a + b)(a - b)$
@@ -332,6 +348,7 @@ check 48/12
 - 48 is the sum times the difference
 - 48 ÷ 12 = 4
 ## $x + \frac{1}{x}$
+find reciprocal sum, x squared plus 1 over x squared
 = $x^2 + \frac{1}{x^2} = \left(x + \frac{1}{x}\right)^2 - 2$
 = $x^2 + \frac{1}{x^2} = \left(x - \frac{1}{x}\right)^2 + 2$
 when You know $x + \frac{1}{x}$. You never need $x$ itself
@@ -352,6 +369,7 @@ check 47
 tip For cubes: if $x + \frac{1}{x} = k$, then $x^3 + \frac{1}{x^3} = k^3 - 3k$. With $k = 3$, that is 27 − 9 = 18.
 why It is the rule $a^2 + b^2 = (a + b)^2 - 2ab$ with $b = \frac{1}{x}$. Then $ab$ is just 1.
 ## Add them all
+find three equations, three unknowns, systems of three
 when Each equation leaves out one of the letters
 ? $x + y = 11$, $y + z = 15$ and $x + z = 12$. What is $x + y + z$? ==> 19
 check 19
@@ -370,6 +388,8 @@ check 30
 
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
+inside Lines on a graph
+find coordinate plane, coordinates, graphs, points on a graph
 ## The idea
 = $\text{slope} = \frac{\text{up}}{\text{across}}$
 picture slope : Up 4 and across 2, so the slope is 2
@@ -386,6 +406,7 @@ learn The midpoint is an average
 say Halfway between 2 and 8 is their average. Do that for the $x$ numbers, and again for the $y$ numbers.
 show {2 + 8/2} = 5
 ## Slope
+find rise over run, steepness
 = $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
 ? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
 check (11-2)/(4-1)
@@ -406,6 +427,7 @@ check (-8-7)/(2+3)
 - 2 − (−3) = 5
 - −15 ÷ 5 = −3
 ## Lines
+find y = mx + b, slope intercept form, y-intercept, x-intercept, linear equations, parallel, perpendicular
 = $ax + by = c$
 | slope : $-\frac{a}{b}$
 | $x$-intercept : $\frac{c}{a}$
@@ -447,6 +469,7 @@ check 6+(6-2)
 - From 2 to 6 is 4 steps
 - 6 + 4 = 10
 ## Distance
+find distance formula, distance between points
 = $\text{distance} = \sqrt{\text{across}^2 + \text{up}^2}$
 ? What is the distance between $(1, 2)$ and $(7, 10)$? ==> 10
 check Math.hypot(6,8)
@@ -465,6 +488,7 @@ check Math.hypot(16,12)
 tip The direction doesn’t matter for distance, so drop any minus sign.
 table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
 ## Slide, turn & mirror
+find translation, rotation, reflection, transformations
 | mirror in the $x$-axis : $(x, y)$ turns into $(x, -y)$
 | mirror in the $y$-axis : $(x, y)$ turns into $(-x, y)$
 | mirror in the line $y = x$ : $(x, y)$ turns into $(y, x)$
@@ -493,6 +517,8 @@ tip A slide is a **translation**, a mirror is a **reflection**, and a turn is a 
 
 # quadratic_roots
 > The roots are the values of $x$ that make the equation true. You can often answer without finding them.
+inside Vieta’s formulas, vertex
+find quadratic equations, parabola
 ## The idea
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
@@ -509,6 +535,7 @@ learn The middle of the graph
 say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
 show {2 + 4/2} = 3
 ## Vieta’s formulas
+find Vieta, Vieta’s formulas, Viete, sum of the roots, product of the roots
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$
 | product : $\frac{c}{a}$
@@ -528,6 +555,7 @@ check 1/2+1/3
 - The sum is 5 and the product is 6, so {5/6}
 why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there. These are **Vieta’s formulas**.
 ## Both roots together
+find sum of the squares of the roots, sum of the reciprocals of the roots
 = $r^2 + s^2 = (r + s)^2 - 2rs$
 = $(r - s)^2 = (r + s)^2 - 4rs$
 @ $r$ and $s$ = the two roots
@@ -551,6 +579,7 @@ check 11
 - $(r + 1)(s + 1) = rs + (r + s) + 1$
 - 4 + 6 + 1 = 11
 ## Cubics
+find cubic equation, three roots, sum of three roots
 = $ax^3 + bx^2 + cx + d = 0$
 when An equation has an $x^3$ in it. This is a **cubic**. It has 3 roots, but some can be equal, or not real numbers
 | sum of the 3 roots : $-\frac{b}{a}$
@@ -592,6 +621,7 @@ check -11+3
 - −11 − (−3) = −8
 - −3 × (−8) = 24
 ## Discriminant
+find quadratic formula, number of solutions
 = $b^2 - 4ac$
 | more than 0 : 2 roots
 | 0 : only 1 root
@@ -615,6 +645,7 @@ check 100/4
 - 10^2 = 100
 - $4 \times k = 100$, so $k = 25$
 ## Vertex
+find axis of symmetry, minimum, maximum
 = $y = ax^2 + bx + c$
 | vertex : $(h, k)$
 | h : $-\frac{b}{2a}$
@@ -636,6 +667,8 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
+inside Perfect squares, remainders
+find polynomials, binomials, FOIL with letters
 ## The idea
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
@@ -660,6 +693,7 @@ say Two numbers can only multiply to 0 if one of them is 0. So the factors show 
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
 say Those are its **roots**. The trick Roots of a Quadratic is about them.
 ## Expand
+find multiplying binomials, FOIL
 = $(a + b)(c + d) = ac + ad + bc + bd$
 ? Expand $(2x + 3)(x - 5)$ ==> $2x^2 - 7x - 15$
 check expand(2,3,1,-5)
@@ -681,6 +715,7 @@ check expand(1,7,1,-4)==='x^2 + 3x - 28'?3:0
 - −28 is there already
 tip The sign belongs to the number after it. In $x - 5$, the second term is −5.
 ## Factor
+find factoring trinomials
 = $x^2 + (m + n)x + mn = (x + m)(x + n)$
 ? Factor $x^2 - 5x - 14$ ==> $(x + 2)(x - 7)$
 check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
@@ -708,6 +743,7 @@ check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 - Split the middle: $2x^2 + 10x - 3x - 15$ ; Take out what each half shares: $2x(x + 5) - 3(x + 5)$ ; $x + 5$ is in both: $(x + 5)(2x - 3)$
 tip Expand your answer to check it. You should get back what you started with.
 ## Perfect squares
+find completing the square
 = $(x + n)^2 = x^2 + 2nx + n^2$
 learn Both factors are the same
 say Then the box is a square, and two of its pieces are equal.
@@ -729,6 +765,7 @@ check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 - 3 × (−4) = −12
 - 2 × (−12) = −24
 ## Remainder
+find remainder theorem, polynomial division
 = $\text{divide by } x - r \text{: put in } r$
 learn It works like whole numbers
 say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
@@ -754,6 +791,7 @@ check 32-12+1
 - 32 − 12 + 1 = 21
 tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.
 ## Simon’s trick
+find Simon’s favorite factoring trick, SFFT, completing the rectangle
 = $xy + ax + by + ab = (x + b)(y + a)$
 @ $a$, $b$ = the numbers in front of $x$ and $y$
 when An equation has $xy$, $x$ and $y$ in it, with no number in front of $xy$, and you look for whole numbers
@@ -783,6 +821,8 @@ tip Many people know this as **Simon’s Favorite Factoring Trick**.
 
 # absolute_value
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
+inside Equations, inequalities
+find absolute value bars
 ## The idea
 = $|x|$ is the distance from $x$ to 0
 = $|x - 3|$ is the distance from $x$ to 3

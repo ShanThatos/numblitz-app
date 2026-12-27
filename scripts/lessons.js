@@ -119,7 +119,10 @@ const read = (source) => {
     const [, key, rest] = /^(\S+)\s*(.*)$/.exec(line.trim());
     if (key === ">") lesson.idea = words(rest);
     else if (key === "##") newSection(tex(rest));
-    else {
+    else if (key === "inside") lesson.inside = rest;
+    else if (key === "find") {
+      (section ?? lesson).find = rest.split(",").map((part) => part.trim());
+    } else {
       if (!section) newSection();
       if (key in FORMULA_KEYS) {
         const text = tex(rest, key === "@");

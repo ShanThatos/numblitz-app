@@ -96,7 +96,7 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
       <Section key={i} section={section} />
     ))}
     <p>
-      <a href="/">All number sense and mental math tricks</a>
+      <a href="/">All mental math tricks and concepts</a>
     </p>
   </main>
 );

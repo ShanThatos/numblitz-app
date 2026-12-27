@@ -1,5 +1,7 @@
 # fractions_decimals_percents
 > The same amount, written three ways. Learn this table by heart.
+inside One amount, three ways
+find fraction to decimal, decimal to fraction, fraction to percent, percent to fraction, decimal to percent, percent to decimal, conversions, eighths, sixths, twelfths, sixteenths
 = {3/8} = .375 = 37{1/2}%
 chart fdp
 ? {3/8} as a percent ==> 37{1/2}%
@@ -23,6 +25,8 @@ check .6
 
 # adding_subtracting_fractions
 > Fractions need the same denominator, the bottom number, before you add or subtract.
+inside Fractions, mixed numbers
+find common denominator, unlike denominators
 ## The idea
 = {1/2} + {1/3} = {5/6}
 picture sixths
@@ -64,6 +68,7 @@ show {1/2} + {1/2} = {2/2} = 1
 - {14/30} = {7/15}
 tip No common factor in the denominators, as in {1/3} + {3/4}? Multiply them for the bottom, 12, and cross multiply for the top: 1 × 4 + 3 × 3 = 13. That makes {13/12}.
 ## Mixed numbers
+find adding mixed numbers, subtracting mixed numbers, improper fractions
 ? 2{1/2} + 1{3/4} ==> 4{1/4}
 1. Work from right to left. If you are subtracting, first check if you need to borrow.
 - Adding: no need
@@ -83,6 +88,7 @@ tip You can also change both to improper fractions and use the first method.
 
 # comparing_fractions
 > Which fraction is larger, or smaller? Cross multiply and compare.
+find larger fraction, smaller fraction, greater than, less than, cross multiply, ordering fractions
 = {a/b} or {c/d}
 | left : $a \times d$
 | right : $b \times c$
@@ -109,6 +115,7 @@ why Over the same denominator, $b \times d$, the tops become $a \times d$ and $b
 
 # sum_of_reciprocals
 > Add a fraction and its reciprocal, the same fraction upside down.
+find fraction plus its reciprocal, flipped fractions
 = $\frac{a}{b} + \frac{b}{a} = 2 + \frac{(a - b)^2}{a \times b}$
 ? {5/8} + {8/5} ==> 2{9/40}
 1. Square the difference of $a$ and $b$. This is the numerator.
@@ -135,6 +142,7 @@ why $= \frac{(a - b)^2}{ab} + 2$
 
 # multiplying_fractions_same_number_numerator
 > Multiply a fraction by its own numerator, the top number.
+find whole number times a fraction, multiplying fractions
 = $a \times \frac{a}{b} = a + (a - b) + \frac{(a - b)^2}{b}$
 when The number and the numerator are the same: 8 and 8
 ? 8 × {8/11} ==> 5{9/11}
@@ -160,6 +168,7 @@ why $2a - b$ is the same as $a + (a - b)$.
 
 # multiplying_mixed_numbers_same_whole_numbers_fractions_add_to_1
 > Multiply the whole number by the number after it, then multiply the fractions.
+find mixed numbers, multiplying fractions
 = $a\frac{b}{d} \times a\frac{c}{d}$
 | whole number : $a \times (a + 1)$
 | fraction : $\frac{b}{d} \times \frac{c}{d}$
@@ -180,6 +189,7 @@ why $a$ times the two fractions makes $a \times 1$, one more $a$. So $a \times a
 
 # foil_multiplying_mixed_numbers_easy
 > FOIL, with the fractions as the ones digits and the whole numbers as the tens digits.
+find multiplying fractions
 = $a\frac{b}{c} \times d\frac{e}{f}$
 | Whole numbers : $a \times d$
 | Cross : $a \times \frac{e}{f} + \frac{b}{c} \times d$
@@ -203,6 +213,8 @@ tip This is easiest when step 2 gives whole numbers. In the first example, 5 div
 
 # percent_of_number
 > Percent means out of 100. Pick the quick way that fits the numbers.
+inside Discounts, tax, simple interest
+find percentage, percentages
 ## The idea
 = 35% = {35/100} = .35
 picture hundred : 35 of 100 squares
@@ -287,6 +299,7 @@ check .24*75
 - 24 ÷ 4 = 6 ; 6 × 3 = 18
 why $\frac{a}{100} \times b = \frac{b}{100} \times a$
 ## Backwards
+find percent of what
 = $\text{whole} = \text{part} \div \text{percent}$
 ? 45 is 62{1/2}% of what? ==> 72
 check 45/.625
@@ -307,6 +320,7 @@ check 30/1.25
 - 30 ÷ 5 = 6
 - 6 × 4 = 24
 ## Discounts & tax
+find discount, sale, tax, tip, percent off, sale price, markup
 = 25% off means you pay 75%
 = 5% tax means you pay 105%
 ? A 60 dollar tent is 25% off. What does it cost? ==> 45
@@ -329,6 +343,7 @@ check 36/.8
 - 36 ÷ 4 × 5 = 45
 tip Cents need two places: 74.20, not 74.2.
 ## Find the percent
+find percent increase, percent decrease, percent change, percent more, percent less
 = $\frac{\text{change}}{\text{old}} \times 100$
 ? A price goes from 40 to 50 dollars. By what percent does it go up? ==> 25%
 check (50-40)/40
@@ -371,6 +386,7 @@ check 21
 - 1.1 × 1.1 = 1.21
 - 121 − 100 = 21
 ## Simple interest
+find interest, bank, savings
 = $\text{interest} = \text{money} \times \text{rate} \times \text{years}$
 ? How much simple interest do 600 dollars earn in 3 years at 4% a year? ==> 72
 check 600*.04*3
@@ -389,6 +405,8 @@ check 90/3/500
 
 # repeating_decimals
 > Put 9s under the digits that repeat.
+inside All repeat, some repeat
+find recurring decimals, bar over digits, decimal to fraction
 ## All repeat
 = $.\overline{ab} = \frac{ab}{99}$
 when The line is over every digit
@@ -441,6 +459,8 @@ why Subtract, and 90 times the number is 73.
 
 # ratios_rates
 > A ratio such as 3:5 counts equal parts. Find out how big one part is.
+inside Sharing, speed, working together
+find ratio, rate
 ## The idea
 picture ratio : 40 cards in the ratio 3:5
 learn A ratio counts equal parts
@@ -456,6 +476,7 @@ say One hose fills a tank in 20 hours, so it fills {1/20} of it each hour. Anoth
 show {1/20} + {1/30} = {5/60} = {1/12}
 say Each hour they fill {1/12} of the tank, so together they need 12 hours.
 ## Sharing
+find split in a ratio, proportion
 = $\text{one part} = \text{total} \div \text{all parts}$
 ? Ana and Ben share 40 cards in the ratio 3:5. How many does Ben get? ==> 25
 check 40/8*5
@@ -493,6 +514,7 @@ check 5/8*8/3
 - $\frac{5}{8} \times \frac{8}{3}$
 - The 8s cancel, so {5/3}
 ## Two speeds
+find speed, miles per hour, distance rate time, travel, trains
 = $\text{time} = \text{distance} \div \text{both speeds}$
 ? Two cars are 340 miles apart and drive toward each other at 40 and 45 miles per hour. After how many hours do they meet? ==> 4
 check 340/85
@@ -509,6 +531,7 @@ check 90/15
 - $65t - 50t = 90$ ; $15t = 90$
 - $t = 90 \div 15 = 6$
 ## Working together
+find work problems, pipes, hoses
 = $\text{together} = \frac{a \times b}{a + b}$
 ? One hose fills a tank in 20 hours, and another in 30 hours. How many hours do both need together? ==> 12
 check 1/(1/20+1/30)
@@ -530,6 +553,7 @@ check 1/(1/15+1/10)
 - 5 × {6/5} = 6
 why In one hour the first does $\frac{1}{a}$ of the job and the second does $\frac{1}{b}$. Add those, and turn the fraction over.
 ## More workers
+find work problems, inverse proportion
 = $\text{workers} \times \text{days} = \text{the whole job}$
 ? 6 workers build a wall in 10 days. At the same speed, how many days do 4 workers need? ==> 15
 check 6*10/4
