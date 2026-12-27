@@ -142,6 +142,14 @@ class Phone {
     }
   }
 
+  // Leaves the app for the home screen and opens it again, still running.
+  async leaveAndReturn() {
+    await this.call("POST", "/wda/homescreen", {});
+    await sleep(3000);
+    simctl("launch", this.udid, BUNDLE);
+    await sleep(1000);
+  }
+
   isRunning() {
     return simctl("spawn", this.udid, "launchctl", "list").includes(BUNDLE);
   }
