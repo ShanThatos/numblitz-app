@@ -53,8 +53,8 @@ beforeEach(async () => {
   mockPage = "/";
   setUpdate();
   jest.spyOn(AppState, "addEventListener").mockImplementation((_, listen) => {
-    changeStatus = listen as typeof changeStatus;
-    return { remove: jest.fn() } as never;
+    changeStatus = listen;
+    return { remove: jest.fn() };
   });
 });
 
