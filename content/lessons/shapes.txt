@@ -427,7 +427,7 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
-inside Diagonals, clock hands, third side
+inside Triangles, polygons, diagonals
 find geometry, angle
 ## The idea
 | square corner : 90°
@@ -441,9 +441,6 @@ say Cut any triangle out of paper and tear off its three corners. Put them side 
 learn Other shapes are made of triangles
 say Pick one corner of a polygon, and cut from there to the other corners. A square makes 2 triangles, a pentagon 3 and a hexagon 4: always 2 less than the number of sides.
 show (6 − 2) × 180 = 720
-learn A clock is a full turn
-say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
-show 360 ÷ 12 = 30
 ## Pairs & triangles
 find complementary, supplementary, complement, supplement, angles of a triangle
 | complements : add to 90°
@@ -482,29 +479,6 @@ check '70°'
 - 180°
 - 40
 - 180 − 40 = 140 ; 140 ÷ 2 = 70
-## Third side
-find triangle inequality, possible sides of a triangle
-= $\text{difference} < \text{third side} < \text{sum}$
-when You know two sides of a triangle. This is the **triangle inequality**
-? Two sides of a triangle are 5 and 9. How many whole numbers can the third side be? ==> 9
-check range(1,30).filter(n=>n>4&&n<14).length
-1. Subtract and add the two sides. The third side is between them, and never equal to them.
-- 9 − 5 = 4 ; 9 + 5 = 14
-2. Find the first and the last whole number.
-- From 5 to 13
-3. Subtract, then add 1 to count both.
-- 13 − 5 + 1 = 9
-+ The largest perimeter : Two sides of a triangle are 7 and 10. The third side is a whole number. What is the largest perimeter? ==> 33
-check 33
-- 10 − 7 = 3 ; 10 + 7 = 17
-- From 4 to 16
-- 7 + 10 + 16 = 33
-+ Two equal sides: only one of them can close the triangle : An isosceles triangle has sides 4 and 9. What is its perimeter? ==> 22
-check 22
-- 9 − 4 = 5, so the third side is more than 5
-- It is 4 or 9, so it is 9
-- 4 + 9 + 9 = 22
-why If the third side were 5 + 9 = 14, the two others would lie flat on it. If it were longer, they couldn’t meet. If it were 4 or less, 5 and the third side couldn’t reach around the 9.
 ## Ratios
 ? The angles of a triangle are in the ratio 2:3:4. What is the largest angle? ==> 80°
 check '80°'
@@ -568,10 +542,60 @@ check 15*12/2
 - {15 × 12/2} = 90
 why It has $n$ corners. From each corner you can’t draw a diagonal to itself or to its 2 neighbors, so $n - 3$ are left.
 why That counts each diagonal from both of its ends, so take half.
-## Clock hands
+## Radians
+find degrees, pi
+= $\pi \text{ radians} = 180^{\circ}$
+? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
+check `${2*180/5}°`
+1. Put 180 in place of π.
+- $\frac{2 \times 180}{5}$
+2. Divide first, then multiply.
+- 180 ÷ 5 = 36 ; 36 × 2 = 72
++ The numerator is 1 : How many degrees is $\frac{\pi}{12}$ radians? ==> 15°
+check `${180/12}°`
+- {180/12}
+- 180 ÷ 12 = 15
++ From degrees: put them over 180 : 40° is $k\pi$ radians. What is $k$? ==> {2/9}
+check 40/180
+- {40/180}
+- Divide both by 20: {2/9}
+table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
+
+# triangle_inequality
+> Two sides of a triangle tell you how long the third can be.
+inside How long can the third side be?
+find triangle inequality, possible sides of a triangle
+= $\text{difference} < \text{third side} < \text{sum}$
+when You know two sides of a triangle
+? Two sides of a triangle are 5 and 9. How many whole numbers can the third side be? ==> 9
+check range(1,30).filter(n=>n>4&&n<14).length
+1. Subtract and add the two sides. The third side is between them, and never equal to them.
+- 9 − 5 = 4 ; 9 + 5 = 14
+2. Find the first and the last whole number.
+- From 5 to 13
+3. Subtract, then add 1 to count both.
+- 13 − 5 + 1 = 9
++ The largest perimeter : Two sides of a triangle are 7 and 10. The third side is a whole number. What is the largest perimeter? ==> 33
+check 33
+- 10 − 7 = 3 ; 10 + 7 = 17
+- From 4 to 16
+- 7 + 10 + 16 = 33
++ Two equal sides: only one of them can close the triangle : An isosceles triangle has sides 4 and 9. What is its perimeter? ==> 22
+check 22
+- 9 − 4 = 5, so the third side is more than 5
+- It is 4 or 9, so it is 9
+- 4 + 9 + 9 = 22
+why If the third side were 5 + 9 = 14, the two others would lie flat on it. If it were longer, they couldn’t meet. If it were 4 or less, 5 and the third side couldn’t reach around the 9.
+
+# clock_angles
+> The hour hand moves too. Find where both hands are.
+inside Angle between the hands
 find time, clock angle
 = $\text{angle} = 30 \times h - 5.5 \times m$
 @ $h$ = the hour, $m$ = the minutes
+learn A clock is a full turn
+say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
+show 360 ÷ 12 = 30
 ? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
 given $h = 4$, $m = 20$
 check '10°'
@@ -596,24 +620,6 @@ check '115°'
 tip At 12, use $h = 0$, because the hour hand starts there. To multiply by 5.5, add half to 5 times the number: 5 × 20 + 10 = 110.
 why In a minute, the minute hand turns 6° and the hour hand turns {1/2}°. So the minute hand gains 5.5° every minute.
 why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minute hand has gained 110° of that.
-## Radians
-find degrees, pi
-= $\pi \text{ radians} = 180^{\circ}$
-? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
-check `${2*180/5}°`
-1. Put 180 in place of π.
-- $\frac{2 \times 180}{5}$
-2. Divide first, then multiply.
-- 180 ÷ 5 = 36 ; 36 × 2 = 72
-+ The numerator is 1 : How many degrees is $\frac{\pi}{12}$ radians? ==> 15°
-check `${180/12}°`
-- {180/12}
-- 180 ÷ 12 = 15
-+ From degrees: put them over 180 : 40° is $k\pi$ radians. What is $k$? ==> {2/9}
-check 40/180
-- {40/180}
-- Divide both by 20: {2/9}
-table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
 
 # similar_shapes
 > Similar shapes have the same form but not the same size. One number, the scale factor, takes you from one to the other.
@@ -679,9 +685,8 @@ check 1/8
 tip Units work the same way: 1 yard is 3 feet, so 1 square yard is 3 × 3 = 9 square feet.
 
 # triangle_area_formulas
-> Three ways to find an area without knowing the height: from the sides, from the corners, or by counting dots.
-inside Areas from sides, corners, dots
-## Heron’s formula
+> Find the area of a triangle from its three sides, without a height.
+inside Area from the three sides
 find Heron, Hero’s formula, area from three sides, semiperimeter, inradius
 = $s = \frac{a + b + c}{2}$
 = $\text{area} = \sqrt{s(s - a)(s - b)(s - c)}$
@@ -710,7 +715,10 @@ check 30/15
 - 15 × 10 × 3 × 2 = 900 = 30^2, so the area is 30
 - $\text{radius} = \frac{\text{area}}{s} = \frac{30}{15} = 2$
 why Why divide by $s$ for the circle inside? Join its center to the corners. That cuts the triangle into 3 small ones, each with the radius as its height. Together: $\text{area} = \text{radius} \times s$.
-## Shoelace formula
+
+# shoelace_formula
+> Find an area from the corners alone.
+inside Area from the corners
 find shoelace, area from coordinates, area from corners, polygon area
 = $\text{area} = \frac{\text{down} - \text{up}}{2}$
 when You know the corners $(x, y)$ of a triangle, or of any shape with straight sides
@@ -737,7 +745,10 @@ check (0+20+18+0-0-0-4-0)/2
 - 0 + 0 + 4 × 1 + 0 = 4
 - {38 − 4/2} = 17
 tip If you get a negative number, you went around the other way. Drop the minus sign.
-## Pick’s theorem
+
+# picks_theorem
+> Count dots, and you have the area.
+inside Area by counting dots
 find Pick, dots on a grid, lattice points, geoboard, boundary points
 = $\text{area} = I + \frac{B}{2} - 1$
 @ $I$ = dots inside the shape
@@ -761,7 +772,7 @@ check 10
 
 # solids
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
-inside Faces, edges, painted cubes
+inside Faces, edges, Euler’s formula
 find polyhedron, 3D shapes, faces, edges, vertices
 ## The idea
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
@@ -836,13 +847,16 @@ check 24+2-14
 - 48 ÷ 2 = 24 ; 24 + 2 − 14 = 12
 table The five regular solids, with their faces : tetrahedron > 4 triangles ; cube > 6 squares ; octahedron > 8 triangles ; dodecahedron > 12 pentagons ; icosahedron > 20 triangles
 why Every edge belongs to 2 faces, so the sides of all faces count each edge twice.
-## Painted cubes
+
+# painted_cubes
+> A painted cube is cut into small cubes. Corners, edges, faces and the inside get different paint.
+inside 3, 2, 1 or no painted sides
 find painted cube, cut into small cubes, painted faces
-| 3 painted sides : 8
-| 2 painted sides : $12 \times (n - 2)$
-| 1 painted side : $6 \times (n - 2)^2$
-| no paint : $(n - 2)^3$
-@ $n$ = how many small cubes fit along each edge
+| 3 sides : 8
+| 2 sides : $12 \times (n - 2)$
+| 1 side : $6 \times (n - 2)^2$
+| none : $(n - 2)^3$
+@ painted sides, $n$ = small cubes along each edge
 ? A cube is painted red and cut into small cubes, 5 along each edge. How many small cubes have exactly 2 red sides? ==> 36
 check 36
 1. Leave out the two small cubes at the ends of each edge.
