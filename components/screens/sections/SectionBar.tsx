@@ -32,17 +32,14 @@ export function SectionBar() {
 
   if (wide) {
     return (
-      <View
-        className="border-b border-line bg-card"
-        style={{ paddingTop: insets.top }}
-      >
+      <View className="bg-coral" style={{ paddingTop: insets.top }}>
         <View className="mx-auto h-[76px] w-full max-w-[1280px] flex-row items-center gap-2.5 px-9">
           <Logo size={36} />
           <View>
-            <Text className="text-2xl leading-7 tracking-tight font-bold">
+            <Text className="text-2xl leading-7 tracking-tight text-ink font-bold">
               NumBlitz
             </Text>
-            <Text className="text-[13px] leading-4 text-soft font-medium">
+            <Text className="text-[13px] leading-4 text-ink font-medium">
               Competition math
             </Text>
           </View>
@@ -55,13 +52,13 @@ export function SectionBar() {
                     aria-current={isHere ? "page" : undefined}
                     className={cn(
                       "h-11 justify-center rounded-[14px] px-4 active:opacity-70 web:transition web:duration-150",
-                      isHere ? "bg-coral" : "web:hover:bg-pale",
+                      isHere ? "bg-tile" : "web:hover:bg-key",
                     )}
                   >
                     <Text
                       className={cn(
-                        "text-[17px]",
-                        isHere ? "text-ink font-bold" : "font-medium",
+                        "text-[17px] text-ink",
+                        isHere ? "font-bold" : "font-medium",
                       )}
                     >
                       {name}
@@ -73,7 +70,7 @@ export function SectionBar() {
           </View>
           <View className="ml-auto flex-1 flex-row items-center justify-end gap-3">
             <SearchLink className="h-[50px] max-w-[300px] flex-1" />
-            <AccountButton />
+            <AccountButton color={colors.ink} />
           </View>
         </View>
       </View>
