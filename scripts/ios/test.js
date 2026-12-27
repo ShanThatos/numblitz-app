@@ -931,23 +931,23 @@ const main = async () => {
       `the app runs ${state.runningUpdate}, not ${update}`,
     );
   };
-  const fetched = async (update) => {
-    await until("the app to fetch the update", () =>
-      state.updateFiles.has(update.manifest.launchAsset.key),
-    );
-    await sleep(8000);
-  };
   const send = (update) => {
-    state.updateFiles.clear();
+    state.runningUpdate = null;
     state.update = update;
     return update;
+  };
+  // Asking gives it the update. It doesn't fetch files again that it has from
+  // an earlier update, so waiting for those would never end.
+  const fetched = async () => {
+    await until("the app to ask for updates", () => state.runningUpdate);
+    await sleep(8000);
   };
   let newest;
 
   await check("new code is used right after opening the app", async () => {
     newest = send(backend.makeUpdate());
     await phone.launch();
-    await fetched(newest);
+    await fetched();
     await phone.find(FIRST_DRAWER);
     await runs(newest.id);
     phone.shot("home from an update");
@@ -961,7 +961,7 @@ const main = async () => {
     await phone.waitGone(FIRST_DRAWER);
     newest = send(backend.makeUpdate());
     await phone.leaveAndReturn();
-    await fetched(newest);
+    await fetched();
     await phone.waitGone(FIRST_DRAWER);
     phone.shot("progress after an update");
     await runs(newest.id);
@@ -973,7 +973,7 @@ const main = async () => {
     const before = newest.id;
     newest = send(backend.makeUpdate());
     await phone.leaveAndReturn();
-    await fetched(newest);
+    await fetched();
     await runs(before);
     await phone.find(`1 of ${TOTAL}`);
     await pressKeys(keysFor(problems[0].answer));
@@ -988,12 +988,11 @@ const main = async () => {
   });
 
   await check("code that can't start is thrown away", async () => {
-    const broken = send(
-      backend.makeUpdate('throw new Error("broken on purpose");'),
-    );
-    // It restarts with the broken code, which fails and goes back by itself.
+    send(backend.makeUpdate('throw new Error("broken on purpose");'));
+    // It restarts with the broken code, which closes the app. The next start
+    // goes back by itself.
     await phone.launch();
-    await fetched(broken);
+    await fetched();
     if (!phone.isRunning()) await phone.launch();
     await phone.find(FIRST_DRAWER);
     await runs(newest.id);

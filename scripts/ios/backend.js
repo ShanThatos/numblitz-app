@@ -59,8 +59,6 @@ const state = {
   // What Expo would answer when the app asks for a new version of its code:
   // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
   update: null,
-  // Files of the update that the app has fetched.
-  updateFiles: new Set(),
   // The versions of the code that the app says it runs and was built with.
   runningUpdate: null,
   builtInUpdate: null,
@@ -241,7 +239,6 @@ const handle = async (request, body) => {
     const [, , id, key] = pathname.split("/");
     const content = state.update?.id === id && state.update.contents.get(key);
     if (!content) return { status: 404, json: {} };
-    state.updateFiles.add(key);
     return {
       headers: { "content-type": "application/octet-stream" },
       text: content,
