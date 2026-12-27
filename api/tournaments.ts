@@ -120,9 +120,10 @@ export const messageFor = (error: unknown) =>
     : "That didn’t work. Check your internet connection and try again.";
 
 const askFunction = async <T>(
-  name: "contest" | "membership",
+  name: "contest" | "membership" | "tutor",
   path: string,
   body?: unknown,
+  waits?: number[],
 ): Promise<T> => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -138,6 +139,7 @@ const askFunction = async <T>(
       },
       body: body ? JSON.stringify(body) : undefined,
     },
+    waits,
   );
   const answer = (await response.json()) as T & { detail?: string };
   if (!response.ok) throw new TournamentRefusal(answer.detail, response.status);
@@ -150,6 +152,10 @@ export const ask = <T>(path: string, body?: unknown) =>
 
 export const askMembership = <T>(path: string, body?: unknown) =>
   askFunction<T>("membership", path, body);
+
+/** Never tried again by itself, because the tutor would answer twice. */
+export const askTutor = <T>(path: string, body?: unknown) =>
+  askFunction<T>("tutor", path, body, body ? [] : undefined);
 
 /** The email is the parent's. */
 export type SignUp = TournamentStudent & { email: string };
