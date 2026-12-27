@@ -11,6 +11,7 @@ import {
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { fontFamily, Text } from "~/components/ui/Text";
+import { TextBox } from "~/components/ui/TextBox";
 import useDebounced from "~/hooks/use-debounced";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
@@ -24,7 +25,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  TextInput,
   TextInputInstance,
   View,
 } from "react-native";
@@ -192,7 +192,7 @@ export default function SearchScreen() {
         <View className="flex-row items-center gap-1.5 py-3 pl-1 pr-3">
           <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
           <View className="h-14 flex-1 flex-row items-center rounded-2xl border-2 border-tick bg-card pl-3.5">
-            <TextInput
+            <TextBox
               ref={input}
               autoFocus
               aria-label="Type a problem or a trick"

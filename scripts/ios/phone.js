@@ -312,10 +312,9 @@ class Phone {
   /**
    * Types into the text box `name`, and corrects it as a person would.
    *
-   * React Native 0.88 puts the first letter back into the box a moment after it
-   * was typed. A letter that arrives just then ends up behind the cursor: "Tst
-   * Learnere". Rare, and only seen on very busy simulators so far. It is printed
-   * each time, so that it isn't forgotten.
+   * The driver hands its letters straight to iOS, which can mix them up on a busy
+   * Mac. Until `TextBox` (December 2026) the app could too, right after the first
+   * letter: "Tst Learnere". It is printed each time, so that it isn't forgotten.
    */
   async fillBox(name, text) {
     for (let tries = 1; ; tries++) {
