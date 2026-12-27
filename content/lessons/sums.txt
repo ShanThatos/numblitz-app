@@ -304,7 +304,7 @@ tip To count the numbers, subtract the first from the last, divide by the step, 
 
 # fibonacci_sums
 > Add a long sequence in which each number is the sum of the two before it.
-= Sum = next number but one − second number
+= Sum = number two places later − second number
 ? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228
 1. Go two numbers further.
 - 55 + 89 = 144 ; 89 + 144 = 233
