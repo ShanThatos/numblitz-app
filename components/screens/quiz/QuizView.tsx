@@ -235,12 +235,7 @@ export default function QuizView({
       {/* Quick, because the clock is running. As wide as the page: a box that
           fits its words can be rounded down, and then they go on below it,
           under the answer. */}
-      <Appear
-        key={index}
-        from="right"
-        duration={160}
-        style={{ width: "100%" }}
-      >
+      <Appear key={index} from="right" duration={160} style={{ width: "100%" }}>
         <ProblemText
           size={(width) =>
             clamp(questionWidth / (width * 1.1), 26 * scale, 60 * scale)
