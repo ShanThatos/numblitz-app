@@ -1,30 +1,19 @@
 {
-  "id": "73251",
+  "id": "04e93",
   "subject": "math",
   "level": "elementary",
-  "created_at": "2026-12-27T10:14:10.680905+00:00",
+  "created_at": "2026-12-27T11:26:02.294687+00:00",
   "questions": [
     {
       "rtl": true,
       "name": "warmup",
       "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$5261$", "$5267$", "$5257$", "$5256$", "$5255$"],
-      "written": "$5257$",
-      "any_form": false,
-      "question": "$2396 + 2861$"
-    },
-    {
-      "rtl": true,
-      "name": "warmup",
-      "units": "",
       "answer": "B",
       "format": "multiplechoice",
-      "choices": ["$62$", "$112$", "$122$", "$224$", "$113$"],
-      "written": "$112$",
+      "choices": ["$619$", "$629$", "$529$", "$628$", "$627$"],
+      "written": "$629$",
       "any_form": false,
-      "question": "$18 + 22 + 22 + 19 + 31$"
+      "question": "$1019 - 390$"
     },
     {
       "rtl": true,
@@ -32,581 +21,153 @@
       "units": "",
       "answer": "C",
       "format": "multiplechoice",
-      "choices": ["$8234$", "$8225$", "$8224$", "$8244$", "$8226$"],
-      "written": "$8224$",
+      "choices": ["$75$", "$84$", "$83$", "$103$", "$85$"],
+      "written": "$83$",
       "any_form": false,
-      "question": "$5684 + 2540$"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": ["$200$", "$229$", "$458$", "$239$", "$230$"],
-      "written": "$229$",
-      "any_form": false,
-      "question": "$1832 \\div 8$"
-    },
-    {
-      "rtl": false,
-      "name": "greatest_common_divisor",
-      "units": "(fraction)",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": [
-        "$\\frac{2}{5}$",
-        "$\\frac{2}{3}$",
-        "$\\frac{4}{5}$",
-        "$\\frac{3}{5}$",
-        "$\\frac{3}{4}$"
-      ],
-      "written": "$\\frac{4}{5}$",
-      "any_form": false,
-      "question": "Write $\\frac{8}{10}$ in lowest terms."
+      "question": "$31 + 12 + 20 + 12 + 8$"
     },
     {
       "rtl": true,
-      "name": "warmup",
-      "units": "",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": ["$4$", "$2$", "$5$", "$3$", "$0$"],
-      "written": "$2$",
-      "any_form": false,
-      "question": "$\\frac{3}{5} + \\frac{7}{5}$"
-    },
-    {
-      "rtl": false,
-      "name": "solving_for_x",
-      "units": "",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": ["$8$", "$16$", "$11$", "$21$", "$26$"],
-      "written": "$16$",
-      "any_form": false,
-      "question": "A recipe uses $2$ tablespoons of honey for $24$ rolls. How many tablespoons of honey do $192$ rolls need?"
-    },
-    {
-      "rtl": false,
-      "name": "prime_numbers",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$185$", "$189$", "$191$", "$187$", "$183$"],
-      "written": "$191$",
-      "any_form": false,
-      "question": "What is the smallest prime number greater than $188$?"
-    },
-    {
-      "rtl": false,
       "name": "warmup",
       "units": "",
       "answer": "A",
       "format": "multiplechoice",
-      "choices": [
-        "$\\text{2:50 p.m.}$",
-        "$\\text{1:50 p.m.}$",
-        "$\\text{3:50 p.m.}$",
-        "$\\text{2:30 p.m.}$",
-        "$\\text{2:50 a.m.}$"
-      ],
+      "choices": ["$1985$", "$1958$", "$1965$", "$1986$", "$1987$"],
+      "written": "$1985$",
       "any_form": false,
-      "question": "Ana drove for $3$ hours $25$ minutes and arrived at 6:15 p.m. When did the trip start?"
+      "question": "$397 \\times 5$"
     },
     {
-      "rtl": false,
+      "rtl": true,
       "name": "warmup",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$100$", "$15$", "$10$", "$14$", "$11$"],
-      "written": "$10$",
-      "any_form": false,
-      "question": "How many twenty-fourths are equal to $\\frac{5}{12}$?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "",
-      "answer": "E",
-      "format": "multiplechoice",
-      "choices": ["$10$", "$14$", "$8$", "$5$", "$7$"],
-      "written": "$7$",
-      "any_form": false,
-      "question": "Each word stands for one number. red + red = $20$. green + green + red = $24$. What number is green?"
-    },
-    {
-      "rtl": false,
-      "name": "roman_numerals",
       "units": "",
       "answer": "D",
       "format": "multiplechoice",
-      "choices": ["$800$", "$863$", "$875$", "$865$", "$885$"],
-      "written": "$865$",
+      "choices": ["$610$", "$603$", "$620$", "$630$", "$530$"],
+      "written": "$630$",
       "any_form": false,
-      "question": "What is DCCCLXV as an Arabic numeral?"
-    },
-    {
-      "rtl": true,
-      "name": "warmup",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$748$", "$308$", "$758$", "$784$", "$750$"],
-      "written": "$748$",
-      "any_form": false,
-      "question": "$44 \\times 17$"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "miles",
-      "answer": "D",
-      "format": "multiplechoice",
-      "choices": [
-        "$338$ miles",
-        "$666$ miles",
-        "$656$ miles",
-        "$676$ miles",
-        "$674$ miles"
-      ],
-      "written": "$676$",
-      "any_form": false,
-      "question": "A car goes $26$ miles with each gallon of gas. How many miles does it go with $26$ gallons?"
-    },
-    {
-      "rtl": false,
-      "name": "arithmetic_sequence_nth_term",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$61$", "$6$", "$48$", "$63$", "$62$"],
-      "written": "$61$",
-      "any_form": false,
-      "question": "What is the 9th term of $13, 19, 25, 31, \\dots$?"
-    },
-    {
-      "rtl": false,
-      "name": "averages",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$79$", "$59$", "$78$", "$69$", "$77$"],
-      "written": "$79$",
-      "any_form": false,
-      "question": "What is the mean of $79$, $72$, $83$, $80$ and $81$?"
-    },
-    {
-      "rtl": false,
-      "name": "unit_conversions",
-      "units": "months",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": [
-        "$380$ months",
-        "$456$ months",
-        "$446$ months",
-        "$454$ months",
-        "$436$ months"
-      ],
-      "written": "$456$",
-      "any_form": false,
-      "question": "How many months are in $38$ years?"
-    },
-    {
-      "rtl": false,
-      "name": "order_of_operations",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$45$", "$8$", "$54$", "$55$", "$46$"],
-      "written": "$45$",
-      "any_form": false,
-      "question": "$85 - 5 \\times (10 - (3 - 1))$"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "",
-      "answer": "E",
-      "format": "multiplechoice",
-      "choices": [
-        "$\\text{Molly}$",
-        "$\\text{Rocky}$",
-        "$\\text{Luna}$",
-        "$\\text{Bella}$",
-        "$\\text{Bruno}$"
-      ],
-      "any_form": false,
-      "question": "Rocky is heavier than Bella. Molly is lighter than Bruno. Bruno is lighter than Luna. Rocky is lighter than Molly. Which dog is the second heaviest of the five?"
-    },
-    {
-      "rtl": false,
-      "name": "solving_for_x",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$9$", "$92$", "$90$", "$89$", "$110$"],
-      "written": "$90$",
-      "any_form": false,
-      "question": "What number is $n$ if $n \\div 10 - 4 = 5$?"
-    },
-    {
-      "rtl": false,
-      "name": "divisors",
-      "units": "",
-      "answer": "D",
-      "format": "multiplechoice",
-      "choices": ["$77$", "$155$", "$144$", "$154$", "$145$"],
-      "written": "$154$",
-      "any_form": false,
-      "question": "What is the difference between the two largest divisors of $231$?"
-    },
-    {
-      "rtl": false,
-      "name": "adding_subtracting_fractions",
-      "units": "",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": [
-        "$\\frac{1}{2}$",
-        "$\\frac{1}{8}$",
-        "$\\frac{1}{9}$",
-        "$\\frac{1}{16}$",
-        "$\\frac{1}{4}$"
-      ],
-      "written": "$\\frac{1}{8}$",
-      "any_form": false,
-      "question": "$\\frac{1}{2} - \\frac{3}{8}$"
+      "question": "$7 \\times 6 \\times 15$"
     },
     {
       "rtl": false,
       "name": "percent_of_number",
       "units": "",
-      "answer": "C",
+      "answer": "D",
       "format": "multiplechoice",
-      "choices": ["$17$", "$170$", "$85$", "$87$", "$105$"],
-      "written": "$85$",
+      "choices": ["$420$", "$860$", "$1680$", "$840$", "$940$"],
+      "written": "$840$",
       "any_form": false,
-      "question": "$40\\%$ of the books on a shelf are about animals. The other $51$ are about space. How many books are on the shelf?"
+      "question": "$20\\%$ of $4200$ is what number?"
     },
     {
-      "rtl": false,
-      "name": "counting_probability",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$31$", "$32$", "$30$", "$62$", "$13$"],
-      "written": "$31$",
-      "any_form": false,
-      "question": "A set has the elements $1$, $2$, $7$, $11$ and $13$. How many of its subsets have at least one element?"
-    },
-    {
-      "rtl": false,
-      "name": "unit_conversions",
-      "units": "minutes",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": [
-        "$12\\frac{2}{3}$ minutes",
-        "$9\\frac{1}{2}$ minutes",
-        "$13\\frac{1}{3}$ minutes",
-        "$12\\frac{1}{3}$ minutes",
-        "$13\\frac{2}{3}$ minutes"
-      ],
-      "written": "$12\\frac{2}{3}$",
-      "any_form": false,
-      "question": "How many minutes are in $760$ seconds?"
-    },
-    {
-      "rtl": false,
-      "name": "area_perimeter_volume",
-      "units": "sq m",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": [
-        "$226$ sq m",
-        "$217$ sq m",
-        "$216$ sq m",
-        "$218$ sq m",
-        "$432$ sq m"
-      ],
-      "written": "$216$",
-      "any_form": false,
-      "question": "What is the area of a rhombus with diagonals of $24$ m and $18$ m?"
-    },
-    {
-      "rtl": false,
-      "name": "arithmetic_sequence_nth_term",
+      "rtl": true,
+      "name": "warmup",
       "units": "",
       "answer": "D",
       "format": "multiplechoice",
-      "choices": ["$8$", "$9$", "$67$", "$76$", "$66$"],
-      "written": "$76$",
+      "choices": ["$44.89$", "$448.8$", "$44.9$", "$44.88$", "$44.98$"],
+      "written": "$44.88$",
       "any_form": false,
-      "question": "What is the $10^{\\text{th}}$ term of $4, 12, 20, \\dots$"
-    },
-    {
-      "rtl": false,
-      "name": "greatest_common_divisor",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$38$", "$6$", "$19$", "$4$", "$8$"],
-      "written": "$38$",
-      "any_form": false,
-      "question": "What is the greatest common divisor of $152$ and $114$?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": [
-        "$\\text{39 ft 6 in}$",
-        "$\\text{39 ft 8 in}$",
-        "$\\text{38 ft 6 in}$",
-        "$\\text{37 ft 6 in}$",
-        "$\\text{38 ft 8 in}$"
-      ],
-      "any_form": false,
-      "question": "$6$ shelves are each $6$ ft $5$ in long. How long are they end to end?"
-    },
-    {
-      "rtl": false,
-      "name": "adding_subtracting_fractions",
-      "units": "(mixed number)",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": [
-        "$2\\frac{1}{3}$",
-        "$1\\frac{1}{2}$",
-        "$3\\frac{1}{2}$",
-        "$4\\frac{2}{3}$",
-        "$1\\frac{1}{6}$"
-      ],
-      "written": "$2\\frac{1}{3}$",
-      "any_form": false,
-      "question": "$\\frac{3}{2} + \\frac{5}{6}$"
-    },
-    {
-      "rtl": false,
-      "name": "percent_of_number",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$4390$", "$3723$", "$667$", "$4309$", "$4290$"],
-      "written": "$4390$",
-      "any_form": false,
-      "question": "What is $73\\%$ of $5100$ plus $29\\%$ of $2300$?"
-    },
-    {
-      "rtl": false,
-      "name": "angles_polygons",
-      "units": "",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$20$", "$5$", "$200$", "$21$", "$30$"],
-      "written": "$20$",
-      "any_form": false,
-      "question": "How many diagonals does an octagon have?"
+      "question": "$37.48 + 7.4$"
     },
     {
       "rtl": false,
       "name": "unit_conversions",
-      "units": "feet",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": [
-        "$7920$ feet",
-        "$9000$ feet",
-        "$2640$ feet",
-        "$15840$ feet",
-        "$7940$ feet"
-      ],
-      "written": "$7920$",
-      "any_form": false,
-      "question": "A bus drives at $45$ miles per hour. How many feet does it go in $2$ minutes?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "m",
-      "answer": "E",
-      "format": "multiplechoice",
-      "choices": ["$15$ m", "$8$ m", "$11$ m", "$14$ m", "$16$ m"],
-      "written": "$16$",
-      "any_form": false,
-      "question": "The perimeter of a regular octagon is $128$ m. How long is each side?"
-    },
-    {
-      "rtl": false,
-      "name": "divisibility_rules",
-      "units": "",
+      "units": "inches",
       "answer": "B",
       "format": "multiplechoice",
-      "choices": ["$1$", "$0$", "$3$", "$2$", "$8$"],
-      "written": "$0$",
-      "any_form": false,
-      "question": "What is the remainder of $977,580,549 \\div 9$?"
-    },
-    {
-      "rtl": false,
-      "name": "counting_probability",
-      "units": "(fraction)",
-      "answer": "D",
-      "format": "multiplechoice",
       "choices": [
-        "$\\frac{1}{5}$",
-        "$\\frac{1}{7}$",
-        "$\\frac{1}{2}$",
-        "$\\frac{1}{6}$",
-        "$\\frac{1}{12}$"
+        "$59$ inches",
+        "$60$ inches",
+        "$61$ inches",
+        "$40$ inches",
+        "$50$ inches"
       ],
-      "written": "$\\frac{1}{6}$",
-      "any_form": false,
-      "question": "Two dice are rolled. What is the probability that they add to $4$ or $10$?"
-    },
-    {
-      "rtl": false,
-      "name": "area_perimeter_volume",
-      "units": "m",
-      "answer": "E",
-      "format": "multiplechoice",
-      "choices": ["$80$ m", "$62$ m", "$120$ m", "$61$ m", "$60$ m"],
       "written": "$60$",
       "any_form": false,
-      "question": "A circle has a radius of $10$ m. What is its circumference? Use $3$ for π."
+      "question": "How many inches are in $5$ feet?"
     },
     {
       "rtl": false,
-      "name": "roman_numerals",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$1952$", "$1942$", "$1932$", "$1934$", "$3864$"],
-      "written": "$1932$",
-      "any_form": false,
-      "question": "What number is the Roman numeral $\\text{MCMXXXII}$?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "",
-      "answer": "B",
-      "format": "multiplechoice",
-      "choices": ["$5$", "$8$", "$11$", "$9$", "$10$"],
-      "written": "$8$",
-      "any_form": false,
-      "question": "How many vertices does a cube have?"
-    },
-    {
-      "rtl": false,
-      "name": "percent_of_number",
-      "units": "dollars",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": [
-        "$8$ dollars",
-        "$42$ dollars",
-        "$24$ dollars",
-        "$48$ dollars",
-        "$29$ dollars"
-      ],
-      "written": "$24$",
-      "any_form": false,
-      "question": "How much simple interest do $400$ dollars earn in $3$ years at $2\\%$ a year?"
-    },
-    {
-      "rtl": false,
-      "name": "converting_between_bases",
-      "units": "(base 5)",
-      "answer": "E",
-      "format": "multiplechoice",
-      "choices": [
-        "$3423$ (base 5)",
-        "$4422$ (base 5)",
-        "$3432$ (base 5)",
-        "$3322$ (base 5)",
-        "$3422$ (base 5)"
-      ],
-      "written": "$3422$",
-      "any_form": false,
-      "question": "$487$"
-    },
-    {
-      "rtl": false,
-      "name": "unit_conversions",
-      "units": "decimeters",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": [
-        "$.089854$ decimeters",
-        "$8.9854$ decimeters",
-        "$.89854$ decimeters",
-        "$.89954$ decimeters",
-        "$.89856$ decimeters"
-      ],
-      "written": "$.89854$",
-      "any_form": false,
-      "question": "How many decimeters are in $8.9854$ centimeters?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
-      "units": "cm",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$66$ cm", "$68$ cm", "$78$ cm", "$76$ cm", "$58$ cm"],
-      "written": "$78$",
-      "any_form": false,
-      "question": "A square with sides of $6$ cm is cut out of one corner of a rectangle that is $22$ cm by $17$ cm. What is the perimeter of the shape that is left?"
-    },
-    {
-      "rtl": false,
-      "name": "divisors",
-      "units": "",
-      "answer": "D",
-      "format": "multiplechoice",
-      "choices": ["$6$", "$62$", "$36$", "$72$", "$70$"],
-      "written": "$72$",
-      "any_form": false,
-      "question": "What is the sum of the positive divisors of $30$?"
-    },
-    {
-      "rtl": false,
-      "name": "solving_for_x",
-      "units": "",
-      "answer": "C",
-      "format": "multiplechoice",
-      "choices": ["$28$", "$16$", "$15$", "$14$", "$20$"],
-      "written": "$15$",
-      "any_form": false,
-      "question": "Jay adds $13$ to a number, and then multiplies by $7$. The result is $196$. What is the number?"
-    },
-    {
-      "rtl": false,
-      "name": "area_perimeter_volume",
-      "units": "m",
-      "answer": "A",
-      "format": "multiplechoice",
-      "choices": ["$8$ m", "$7$ m", "$4$ m", "$6$ m", "$5$ m"],
-      "written": "$8$",
-      "any_form": false,
-      "question": "A rhombus has an area of $44$ sq m. One diagonal is $11$ m long. How long is the other diagonal?"
-    },
-    {
-      "rtl": false,
-      "name": "warmup",
+      "name": "fractions_decimals_percents",
       "units": "(decimal)",
       "answer": "D",
       "format": "multiplechoice",
-      "choices": ["$15$", "$1.65$", "$1.665$", "$16.65$", "$16.55$"],
-      "written": "$16.65$",
+      "choices": ["$.23$", "$.47$", "$.046$", "$.46$", "$.36$"],
+      "written": "$.46$",
       "any_form": false,
-      "question": "Add. Write the answer as a decimal. $6\\frac{3}{4} + 8\\frac{2}{5} + 1\\frac{1}{2}$"
+      "question": "$\\frac{23}{50}$"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\text{right}$",
+        "$\\text{acute}$",
+        "$\\text{obtuse}$",
+        "$\\text{straight}$",
+        "$\\text{reflex}$"
+      ],
+      "any_form": false,
+      "question": "What kind of angle measures $133$°?"
+    },
+    {
+      "rtl": false,
+      "name": "solving_for_x",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": [
+        "\\$$108.00$",
+        "\\$$56.00$",
+        "\\$$64.00$",
+        "\\$$54.00$",
+        "\\$$55.00$"
+      ],
+      "written": "$54.00$",
+      "any_form": false,
+      "question": "If $8$ tickets cost $36$ dollars, how many dollars do $12$ tickets cost?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$1200$", "$900$", "$1500$", "$1400$", "$1300$"],
+      "any_form": false,
+      "question": "Round $870$ and $332$ to the nearest hundred. What is the sum of the rounded numbers?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "yd",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": [
+        "$720$ yd",
+        "$21600$ yd",
+        "$2170$ yd",
+        "$2160$ yd",
+        "$2180$ yd"
+      ],
+      "written": "$2160$",
+      "any_form": false,
+      "question": "Ella walks $3$ times around a rectangular field that is $230$ yd long and $130$ yd wide. How far is that?"
+    },
+    {
+      "rtl": true,
+      "name": "warmup",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$1077$", "$997$", "$979$", "$977$", "$987$"],
+      "written": "$977$",
+      "any_form": false,
+      "question": "$21 \\times 18 + 23 + 23 \\times 10 + 21 + 15 \\times 21 + 10$"
     },
     {
       "rtl": false,
@@ -614,32 +175,453 @@
       "units": "°",
       "answer": "B",
       "format": "multiplechoice",
-      "choices": ["$540$°", "$150$°", "$140$°", "$130$°", "$15$°"],
-      "written": "$150$",
+      "choices": ["$35$°", "$39$°", "$34$°", "$43$°", "$49$°"],
+      "written": "$39$",
       "any_form": false,
-      "question": "Four of the interior angles of a pentagon are $60$°, $125$°, $105$° and $100$°. What is the fifth one?"
+      "question": "What is the complement of a $51$° angle?"
     },
     {
       "rtl": false,
-      "name": "squares",
+      "name": "roman_numerals",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$3379$", "$3000$", "$3399$", "$3397$", "$3381$"],
+      "written": "$3379$",
+      "any_form": false,
+      "question": "What number is the Roman numeral $\\text{MMMCCCLXXIX}$?"
+    },
+    {
+      "rtl": true,
+      "name": "2_digit_multiplication_foil",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$2240$", "$2204$", "$2224$", "$2214$", "$2304$"],
+      "written": "$2204$",
+      "any_form": false,
+      "question": "$29 \\times 76$"
+    },
+    {
+      "rtl": false,
+      "name": "greatest_common_divisor",
       "units": "",
       "answer": "E",
       "format": "multiplechoice",
-      "choices": ["$56$", "$57$", "$110$", "$65$", "$55$"],
-      "written": "$55$",
+      "choices": ["$52$", "$26$", "$2$", "$5$", "$13$"],
+      "written": "$13$",
       "any_form": false,
-      "question": "What is the square root of $3025$?"
+      "question": "$\\text{GCF}(65, 52)$"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "(mixed number)",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": [
+        "$6\\frac{2}{7}$",
+        "$3\\frac{1}{7}$",
+        "$7\\frac{2}{7}$",
+        "$12\\frac{4}{7}$",
+        "$6\\frac{3}{7}$"
+      ],
+      "written": "$6\\frac{2}{7}$",
+      "any_form": false,
+      "question": "Write $\\frac{44}{7}$ as a mixed number."
+    },
+    {
+      "rtl": false,
+      "name": "order_of_operations",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$72$", "$91$", "$81$", "$99$", "$101$"],
+      "written": "$101$",
+      "any_form": false,
+      "question": "$29 + 9 \\times (18 - 10)$"
+    },
+    {
+      "rtl": false,
+      "name": "divisibility_rules",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$6$", "$9$", "$7$", "$8$", "$4$"],
+      "written": "$9$",
+      "any_form": false,
+      "question": "In the 4-digit number $7\\,4\\,1\\,n$, $n$ is a digit. What is the largest $n$ that makes the number divisible by $3$?"
+    },
+    {
+      "rtl": false,
+      "name": "solving_for_x",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$28$", "$2$", "$3$", "$1$", "$4$"],
+      "written": "$4$",
+      "any_form": false,
+      "question": "What number is $n$ if $7 \\times n - 9 = 19$?"
+    },
+    {
+      "rtl": false,
+      "name": "counting_probability",
+      "units": "(fraction)",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{1}{130}$",
+        "$\\frac{1}{13}$",
+        "$\\frac{10}{13}$",
+        "$\\frac{1}{5}$",
+        "$\\frac{1}{3}$"
+      ],
+      "written": "$\\frac{1}{13}$",
+      "any_form": false,
+      "question": "You draw one card from a deck of $52$. What is the probability that it is a king?"
+    },
+    {
+      "rtl": false,
+      "name": "arithmetic_sequence_nth_term",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$10$", "$7$", "$84$", "$48$", "$64$"],
+      "written": "$84$",
+      "any_form": false,
+      "question": "What is the 11th term of $14, 21, 28, \\dots$?"
+    },
+    {
+      "rtl": false,
+      "name": "prime_numbers",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$87$", "$79$", "$77$", "$97$", "$78$"],
+      "written": "$77$",
+      "any_form": false,
+      "question": "What is the sum of the first $8$ prime numbers?"
+    },
+    {
+      "rtl": false,
+      "name": "unit_conversions",
+      "units": "seconds",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "$133$ seconds",
+        "$151$ seconds",
+        "$153$ seconds",
+        "$135$ seconds",
+        "$152$ seconds"
+      ],
+      "written": "$153$",
+      "any_form": false,
+      "question": "How many seconds are in $2.55$ minutes?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$(8, 4)$", "$(3, 6)$", "$(2, 4)$", "$(4, 2)$", "$(4, 3)$"],
+      "any_form": false,
+      "question": "The point $(6, 3)$ moves $2$ units to the left and $1$ unit down. Where is it now?"
+    },
+    {
+      "rtl": false,
+      "name": "adding_subtracting_fractions",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{5}{8}$",
+        "$\\frac{5}{9}$",
+        "$\\frac{14}{9}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{9}{5}$"
+      ],
+      "written": "$\\frac{5}{9}$",
+      "any_form": false,
+      "question": "$\\frac{2}{3} - \\frac{1}{9}$"
+    },
+    {
+      "rtl": false,
+      "name": "divisors",
+      "units": "",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$2$", "$9$", "$11$", "$8$", "$10$"],
+      "written": "$8$",
+      "any_form": false,
+      "question": "How many positive divisors does $114$ have?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$390$", "$570$", "$180$", "$507$", "$1140$"],
+      "written": "$570$",
+      "any_form": false,
+      "question": "A train goes $30$ miles per hour for $6$ hours, and then $65$ miles per hour for $6$ hours. How many miles is that in all?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$4$", "$20$", "$22$", "$24$", "$30$"],
+      "written": "$20$",
+      "any_form": false,
+      "question": "What number is missing from the sequence $2,\\ 6,\\ 12,\\ \\underline{\\qquad},\\ 30,\\ 42$?"
+    },
+    {
+      "rtl": false,
+      "name": "prime_numbers",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$4$", "$8$", "$9$", "$11$", "$16$"],
+      "written": "$8$",
+      "any_form": false,
+      "question": "How many prime numbers are between 30 and 66?"
+    },
+    {
+      "rtl": false,
+      "name": "polygonal_numbers",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$79$", "$78$", "$68$", "$76$", "$88$"],
+      "written": "$78$",
+      "any_form": false,
+      "question": "What is the 12th triangular number?"
+    },
+    {
+      "rtl": false,
+      "name": "percent_of_number",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$192$", "$992$", "$972$", "$929$", "$990$"],
+      "written": "$992$",
+      "any_form": false,
+      "question": "Maya puts $800$ dollars into an account that earns $8\\%$ simple interest a year. How many dollars are in the account after $3$ years?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "dollars",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": [
+        "$30$ dollars",
+        "$6$ dollars",
+        "$600$ dollars",
+        "$60$ dollars",
+        "$59$ dollars"
+      ],
+      "written": "$60$",
+      "any_form": false,
+      "question": "Ben spends half of the money on a backpack, and then $3$ dollars on lunch. Now Ben has $27$ dollars. How many dollars did Ben have at first?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$22$", "$16$", "$15$", "$2$", "$20$"],
+      "written": "$20$",
+      "any_form": false,
+      "question": "The sign $\\Rightarrow$ is made up: $a\\ \\Rightarrow\\ b = a^2 + b^2$. What is $4\\ \\Rightarrow\\ 2$?"
+    },
+    {
+      "rtl": false,
+      "name": "angles_polygons",
+      "units": "°",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$1620$°", "$1610$°", "$810$°", "$1520$°", "$162$°"],
+      "written": "$1620$",
+      "any_form": false,
+      "question": "What do the interior angles of a polygon with $11$ sides add to?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$30$", "$20$", "$40$", "$2$", "$16$"],
+      "written": "$20$",
+      "any_form": false,
+      "question": "How many whole numbers from $38$ to $256$, including both, have an $8$ in the tens place?"
+    },
+    {
+      "rtl": false,
+      "name": "counting_probability",
+      "units": "",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": ["$7$", "$5$", "$6$", "$4$", "$14$"],
+      "written": "$7$",
+      "any_form": false,
+      "question": "The streets of a town make a square grid. From home, the library is $6$ blocks west and $1$ block south. Hana only walks west and south. How many different ways are there?"
+    },
+    {
+      "rtl": false,
+      "name": "unit_conversions",
+      "units": "milligrams",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": [
+        "$14660$ milligrams",
+        "$3665$ milligrams",
+        "$73300$ milligrams",
+        "$7350$ milligrams",
+        "$7330$ milligrams"
+      ],
+      "written": "$7330$",
+      "any_form": false,
+      "question": "How many milligrams are in $7.33$ grams?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "(decimal)",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$15$", "$31.9$", "$15.96$", "$15.95$", "$1.595$"],
+      "written": "$15.95$",
+      "any_form": false,
+      "question": "What is $6\\frac{1}{2} + 6\\frac{1}{4} + 3\\frac{1}{5}$, written as a decimal?"
+    },
+    {
+      "rtl": false,
+      "name": "percent_of_number",
+      "units": "%",
+      "answer": "D",
+      "format": "multiplechoice",
+      "choices": ["$180$%", "$900$%", "$100$%", "$90$%", "$92$%"],
+      "written": "$90$",
+      "any_form": false,
+      "question": "$54$ is what percent of $60$?"
+    },
+    {
+      "rtl": false,
+      "name": "arithmetic_sequence_nth_term",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$4$", "$1$", "$2$", "$3$", "$0$"],
+      "written": "$2$",
+      "any_form": false,
+      "question": "What is the 22nd term of $86, 82, 78, 74, \\dots$?"
+    },
+    {
+      "rtl": false,
+      "name": "averages",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$6$", "$48$", "$34$", "$35$", "$44$"],
+      "written": "$34$",
+      "any_form": false,
+      "question": "Theo read $24$ pages a day for $2$ days, and then $39$ pages a day for $4$ days. How many pages a day is that on average?"
     },
     {
       "rtl": false,
       "name": "warmup",
       "units": "m",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": ["$24$ m", "$56$ m", "$68$ m", "$34$ m", "$66$ m"],
+      "written": "$68$",
+      "any_form": false,
+      "question": "A square with sides of $14$ m and a square with sides of $6$ m are put side by side, so that one side of the small square lies fully on a side of the large one. What is the perimeter of the whole shape?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "",
       "answer": "E",
       "format": "multiplechoice",
-      "choices": ["$64$ m", "$63$ m", "$72$ m", "$82$ m", "$62$ m"],
-      "written": "$62$",
+      "choices": ["$3$", "$2$", "$6$", "$5$", "$4$"],
+      "written": "$4$",
       "any_form": false,
-      "question": "Two sides of an isosceles triangle are $20$ m and $22$ m. What is the smallest perimeter it can have?"
+      "question": "How many ways can you pay exactly $25$ dollars with $20$, $10$ and $5$ dollar bills? You don't have to use every kind."
+    },
+    {
+      "rtl": false,
+      "name": "counting_probability",
+      "units": "(fraction)",
+      "answer": "A",
+      "format": "multiplechoice",
+      "choices": [
+        "$\\frac{3}{11}$",
+        "$\\frac{6}{11}$",
+        "$\\frac{7}{11}$",
+        "$\\frac{4}{11}$",
+        "$\\frac{5}{11}$"
+      ],
+      "written": "$\\frac{3}{11}$",
+      "any_form": false,
+      "question": "The odds that the Lions win are $8$ to $3$. What is the probability that they don't win?"
+    },
+    {
+      "rtl": false,
+      "name": "angles_polygons",
+      "units": "°",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$28$°", "$29$°", "$20$°", "$26$°", "$30$°"],
+      "written": "$30$",
+      "any_form": false,
+      "question": "What is the smaller angle between the hands of a clock at 1:00?"
+    },
+    {
+      "rtl": false,
+      "name": "median_quartiles_spread",
+      "units": "",
+      "answer": "E",
+      "format": "multiplechoice",
+      "choices": ["$17$", "$26$", "$23$", "$56$", "$28$"],
+      "written": "$28$",
+      "any_form": false,
+      "question": "What is the lower quartile of $28$, $40$, $51$, $17$, $69$, $56$, $50$, $24$, $63$, $67$ and $36$?"
+    },
+    {
+      "rtl": false,
+      "name": "warmup",
+      "units": "ft",
+      "answer": "B",
+      "format": "multiplechoice",
+      "choices": ["$30$ ft", "$60$ ft", "$80$ ft", "$6$ ft", "$59$ ft"],
+      "written": "$60$",
+      "any_form": false,
+      "question": "The sides of a triangle are $5$ ft, $12$ ft and $13$ ft long. In a similar triangle, the longest side is $26$ ft long. What is the perimeter of that triangle?"
+    },
+    {
+      "rtl": false,
+      "name": "unit_conversions",
+      "units": "",
+      "answer": "C",
+      "format": "multiplechoice",
+      "choices": [
+        "\\$$21.40$",
+        "\\$$22.15$",
+        "\\$$21.15$",
+        "\\$$19.15$",
+        "\\$$21.05$"
+      ],
+      "written": "$21.15$",
+      "any_form": false,
+      "question": "A coin box holds $21$ half dollars, $36$ quarters, $25$ nickels and $40$ pennies. How much is that, in dollars?"
     }
   ],
   "solutions": [
@@ -649,272 +631,31 @@
     null,
     [
       {
-        "name": "Greatest Common Divisor",
-        "steps": [
-          {
-            "do": "2 goes into both 8 and 10, and nothing larger does. Divide both by 2.",
-            "math": [
-              "$8 \\div 2 = 4$ and $10 \\div 2 = 5$",
-              "$\\frac{8}{10} = \\frac{4}{5}$"
-            ]
-          }
-        ]
-      }
-    ],
-    null,
-    [
-      {
-        "name": "Solving for x",
-        "steps": [
-          {
-            "do": "Find how many times as many 192 is.",
-            "math": ["$192 \\div 24 = 8$"]
-          },
-          {
-            "do": "So it needs 8 times as much.",
-            "math": ["$2 \\times 8 = 16$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Prime Numbers",
-        "steps": [
-          {
-            "do": "Check the odd numbers, starting next to 188. This one is not prime.",
-            "math": ["$189 = 3 \\times 63$"]
-          },
-          {
-            "do": "The next odd number is 191. 3, 5, 7, 11 and 13 don't divide it, and that is enough below 289, because $17 \\times 17 = 289$. So it is prime.",
-            "math": ["$191$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "steps": [
-          { "do": "Go back 3 hours first.", "math": ["6:15 → 3:15"] },
-          {
-            "do": "Then go back 25 minutes: 15 to the full hour, and 10 more.",
-            "math": ["3:15 → 3:00 → 2:50 p.m."]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "steps": [
-          {
-            "do": "For twenty-fourths, the bottom must be 24. See what you multiply 12 by to get 24.",
-            "math": ["$24 \\div 12 = 2$"]
-          },
-          {
-            "do": "Multiply the top by the same number, 2. Then the fraction keeps its value.",
-            "math": ["$5 \\times 2 = 10$, so $\\frac{5}{12} = \\frac{10}{24}$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "steps": [
-          {
-            "do": "Start with the row that has only one word: 2 times red is 20.",
-            "math": ["$20 \\div 2 = 10$"]
-          },
-          {
-            "do": "Two times green is what is left without red.",
-            "math": ["$24 - 10 = 14$", "$14 \\div 2 = 7$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Roman Numerals",
-        "steps": [
-          {
-            "do": "Split it into groups, and add up what the letters are worth.",
-            "math": [
-              "$\\text{DCCC} = 500 + 100 + 100 + 100 = 800$",
-              "$\\text{LX} = 50 + 10 = 60$",
-              "$\\text{V} = 5$"
-            ]
-          },
-          { "do": "Add the groups.", "math": ["$800 + 60 + 5 = 865$"] }
-        ]
-      }
-    ],
-    null,
-    [
-      {
-        "steps": [
-          {
-            "do": "Every gallon goes 26 miles, so multiply.",
-            "math": ["$26 \\times 26 = 676$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Arithmetic Sequence Nth Term",
-        "steps": [
-          {
-            "do": "Find the step from one term to the next.",
-            "math": ["$19 - 13 = 6$"]
-          },
-          {
-            "do": "There is 1 step fewer than there are terms.",
-            "math": ["$9 - 1 = 8$ steps"]
-          },
-          {
-            "do": "Multiply, and add the first term.",
-            "math": ["$8 \\times 6 = 48$", "$13 + 48 = 61$"]
-          }
-        ]
-      }
-    ],
-    null,
-    [
-      {
-        "name": "Unit Conversions",
-        "steps": [
-          {
-            "do": "Know the fact that links the two units.",
-            "math": ["1 year = $12$ months"]
-          },
-          {
-            "do": "Going to a smaller unit gives more of them, so multiply by 12.",
-            "math": ["$38 \\times 12 = 456$"]
-          }
-        ]
-      }
-    ],
-    null,
-    [
-      {
-        "steps": [
-          {
-            "do": "Begin with one clue, and add the next one that has a name you already know. That puts all five in order, from the heaviest to the lightest.",
-            "math": [
-              "$\\text{Luna},\\ \\text{Bruno},\\ \\text{Molly},\\ \\text{Rocky},\\ \\text{Bella}$"
-            ]
-          },
-          { "do": "Count from the heaviest.", "math": ["Number $2$ is Bruno"] }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Solving for x",
-        "steps": [
-          {
-            "do": "Undo the last thing first. The opposite of − is +.",
-            "math": ["$5 + 4 = 9$"]
-          },
-          { "do": "Now undo the ÷: multiply.", "math": ["$9 \\times 10 = 90$"] }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Divisors & Factors",
-        "steps": [
-          {
-            "do": "The largest divisor is 231 itself. For the next one, divide by the smallest prime that goes into 231. That is 3.",
-            "math": ["$231 \\div 3 = 77$"]
-          },
-          { "do": "Subtract.", "math": ["$231 - 77 = 154$"] }
-        ]
-      }
-    ],
-    null,
-    [
-      {
         "name": "Percent of a Number",
         "steps": [
           {
-            "do": "All of them together are 100%, so the other 51 are what is left.",
-            "math": ["$100\\% - 40\\% = 60\\%$"]
+            "do": "10% is a tenth. Take away one zero.",
+            "math": ["$4200 \\div 10 = 420$"]
           },
-          {
-            "do": "Write that as a fraction. So 51 is $\\frac{3}{5}$ of the whole group.",
-            "math": ["$60\\% = \\frac{3}{5}$"]
-          },
-          {
-            "do": "Divide by 3 to find $\\frac{1}{5}$ of the group. Then multiply by 5 to find all of it.",
-            "math": ["$51 \\div 3 = 17$", "$17 \\times 5 = 85$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Counting & Probability",
-        "steps": [
-          {
-            "do": "The set has 5 elements, and each one is either in the subset or not. That is 2 choices, 5 times.",
-            "math": ["$2^{5} = 32$"]
-          },
-          {
-            "do": "The empty set has no element, so subtract 1.",
-            "math": ["$32 - 1 = 31$"]
-          }
+          { "do": "20% is 2 times as much.", "math": ["$420 \\times 2 = 840$"] }
         ]
       }
     ],
     null,
+    null,
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "The area is half of diagonal × diagonal. Take half of one first.",
-            "math": ["$24 \\div 2 = 12$"]
-          },
-          {
-            "do": "Multiply by the other diagonal.",
-            "math": ["$12 \\times 18 = 216$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Arithmetic Sequence Nth Term",
-        "steps": [
-          {
-            "do": "Find the step from one term to the next.",
-            "math": ["$12 - 4 = 8$"]
-          },
-          {
-            "do": "Take 1 less than 10. That is how many steps you need.",
-            "math": ["$10 - 1 = 9$"]
-          },
-          {
-            "do": "Multiply, and add the first term.",
-            "math": ["$9 \\times 8 = 72$", "$4 + 72 = 76$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Greatest Common Divisor",
-        "steps": [
-          {
-            "do": "Break both numbers into primes.",
+            "do": "Make the bottom 100. Multiply the top and the bottom by 2.",
             "math": [
-              "$152 = 2 \\times 2 \\times 2 \\times 19$",
-              "$114 = 2 \\times 3 \\times 19$"
+              "$\\frac{23}{50} = \\frac{23 \\times 2}{50 \\times 2} = \\frac{46}{100}$"
             ]
           },
           {
-            "do": "Multiply the primes that are in both.",
-            "math": ["$2 \\times 19 = 38$"]
+            "do": "Hundredths have 2 places after the point.",
+            "math": ["$\\frac{46}{100} = .46$"]
           }
         ]
       }
@@ -923,16 +664,8 @@
       {
         "steps": [
           {
-            "do": "Multiply the feet and the inches separately.",
-            "math": ["$6 \\times 6 = 36$ ft", "$6 \\times 5 = 30$ in"]
-          },
-          {
-            "do": "Every 12 inches make 1 foot. Take out as many as you can.",
-            "math": ["$30 \\div 12 = 2\\text{ R}6$"]
-          },
-          {
-            "do": "Add the 2 new feet.",
-            "math": ["$36 + 2 = 38$ ft, and $6$ in"]
+            "do": "Compare it with a square corner, 90°, and a straight line, 180°. Between 90° and 180° is obtuse.",
+            "math": ["$90 < 133 < 180$"]
           }
         ]
       }
@@ -940,105 +673,34 @@
     null,
     [
       {
-        "name": "Percent of a Number",
         "steps": [
           {
-            "do": "1% of 5100 is 51: take away the two zeros. So 73% is 73 times 51.",
-            "math": ["$51 \\times 73 = 3723$"]
+            "do": "Round each number to the nearest hundred.",
+            "math": ["$870 ≈ 900$", "$332 ≈ 300$"]
           },
-          {
-            "do": "Do the same with the other one: 1% of 2300 is 23.",
-            "math": ["$23 \\times 29 = 667$"]
-          },
-          { "do": "Add.", "math": ["$3723 + 667 = 4390$"] }
+          { "do": "Add the rounded numbers.", "math": ["$900 + 300 = 1200$"] }
         ]
       }
     ],
+    [
+      {
+        "steps": [
+          {
+            "do": "One time around is the perimeter: 2 lengths and 2 widths.",
+            "math": ["$2 \\times (230 + 130) = 720$"]
+          },
+          { "do": "Multiply by 3.", "math": ["$720 \\times 3 = 2160$"] }
+        ]
+      }
+    ],
+    null,
     [
       {
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "There is a formula for diagonals. $n$ is the number of sides, 8.",
-            "math": ["$\\dfrac{n \\times (n - 3)}{2}$"]
-          },
-          {
-            "do": "It has 8 corners. From each one you can draw a diagonal to every corner except 3: itself and its 2 neighbors.",
-            "math": ["$8 - 3 = 5$"]
-          },
-          {
-            "do": "Multiply by the 8 corners. Then take half, because that counts each diagonal from both ends.",
-            "math": ["$\\dfrac{8 \\times 5}{2} = \\dfrac{40}{2} = 20$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Unit Conversions",
-        "steps": [
-          {
-            "do": "Find the miles first. 45 miles take 60 minutes, so multiply by 2, and divide by 60.",
-            "math": ["$\\frac{45 \\times 2}{60} = 1\\frac{1}{2}$"]
-          },
-          {
-            "do": "A mile is 5280 feet.",
-            "math": ["$1\\frac{1}{2} \\times 5280 = 7920$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "steps": [
-          {
-            "do": "All sides are equal, and a regular octagon has 8 of them. So divide the perimeter by 8.",
-            "math": ["$128 \\div 8 = 16$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Divisibility Rules",
-        "steps": [
-          {
-            "do": "For 9, add the digits. Leave out every 9 and 0, because they change nothing.",
-            "math": ["$7 + 7 + 5 + 8 + 5 + 4 = 36$"]
-          },
-          {
-            "do": "The sum has the same remainder as the number.",
-            "math": ["$36 \\div 9 = 4\\text{ R}0$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Counting & Probability",
-        "steps": [
-          {
-            "do": "Two dice can land in 6 × 6 = 36 ways. The sums 2, 3, 4, 5, 6, 7 can be made in 1, 2, 3, 4, 5, 6 ways, and 8 to 12 in 5, 4, 3, 2, 1 ways. Add the ways for 4 and for 10.",
-            "math": ["$3 + 3 = 6$"]
-          },
-          {
-            "do": "Put 6 over all 36 ways, and simplify.",
-            "math": ["$\\frac{6}{36} = \\frac{1}{6}$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Area, Perimeter & Volume",
-        "steps": [
-          {
-            "do": "The circumference is π × diameter. The diameter is twice the radius.",
-            "math": ["$2 \\times 10 = 20$"]
-          },
-          {
-            "do": "Multiply by 3, the number to use for π.",
-            "math": ["$3 \\times 20 = 60$"]
+            "do": "Two complements add up to 90°, so subtract from 90.",
+            "math": ["$90 - 51 = 39$"]
           }
         ]
       }
@@ -1050,70 +712,28 @@
           {
             "do": "Split it into thousands, hundreds, tens and ones. A letter before a bigger one is taken away from it.",
             "math": [
-              "$\\text{M} = 1000$",
-              "$\\text{CM} = 900$",
-              "$\\text{XXX} = 30$",
-              "$\\text{II} = 2$"
+              "$\\text{MMM} = 3000$",
+              "$\\text{CCC} = 300$",
+              "$\\text{LXX} = 70$",
+              "$\\text{IX} = 9$"
             ]
           },
-          { "do": "Add the groups.", "math": ["$1000 + 900 + 30 + 2 = 1932$"] }
+          { "do": "Add the groups.", "math": ["$3000 + 300 + 70 + 9 = 3379$"] }
         ]
       }
     ],
+    null,
     [
       {
+        "name": "Greatest Common Divisor",
         "steps": [
           {
-            "do": "A vertex is a corner. There are 4 at the top and 4 at the bottom.",
-            "math": ["$4 + 4 = 8$"]
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Percent of a Number",
-        "steps": [
-          {
-            "do": "Interest is the money × the yearly rate × the years: $I = Prt$. Write the rate as a decimal.",
-            "math": ["$2\\% = .02$"]
-          },
-          { "do": "Multiply.", "math": ["$400 \\times .02 \\times 3 = 24$"] }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Converting Between Bases",
-        "steps": [
-          {
-            "do": "Divide by 5. The remainder is the last digit of the answer.",
-            "math": ["$487 \\div 5 = 97\\text{ R}\\underline{2}$"],
-            "soFar": "___[2]"
+            "do": "The GCF of two numbers also divides their difference. So subtract the smaller number from the larger one.",
+            "math": ["$65 - 52 = 13$"]
           },
           {
-            "do": "Now divide the 97 by 5, and go on until you reach 0. Each remainder is the next digit to the left.",
-            "math": [
-              "$97 \\div 5 = 19\\text{ R}\\underline{2}$",
-              "$19 \\div 5 = 3\\text{ R}\\underline{4}$",
-              "$3 \\div 5 = 0\\text{ R}\\underline{3}$"
-            ],
-            "soFar": "[342]2"
-          }
-        ]
-      }
-    ],
-    [
-      {
-        "name": "Unit Conversions",
-        "steps": [
-          {
-            "do": "Write the units in order: kilo, hecto, deka, meter, deci, centi, milli. Count the steps between them.",
-            "math": ["centimeters → decimeters: $1$ step"]
-          },
-          {
-            "do": "Each step is 10 times bigger, so you get fewer. Move the decimal point 1 place to the left.",
-            "math": ["$8.9854 \\div 10 = .89854$"]
+            "do": "Now 13 divides 52, so 13 is the GCF.",
+            "math": ["$52 \\div 13 = 4$, so the GCF is $13$"]
           }
         ]
       }
@@ -1122,27 +742,28 @@
       {
         "steps": [
           {
-            "do": "The cut takes 6 off two sides, and adds two new sides of 6. So the perimeter is still that of the whole rectangle.",
-            "math": ["$2 \\times (22 + 17) = 78$"]
+            "do": "The line of a fraction means divide. See how many times 7 goes into 44.",
+            "math": ["$6 \\times 7 = 42$"]
+          },
+          {
+            "do": "Find what is left over, and put it over 7.",
+            "math": ["$44 - 42 = 2$, so the answer is $6\\frac{2}{7}$"]
           }
         ]
       }
     ],
+    null,
     [
       {
-        "name": "Divisors & Factors",
+        "name": "Divisibility Rules",
         "steps": [
           {
-            "do": "Break 30 into primes, with exponents.",
-            "math": ["$30 = 2^1 \\times 3^1 \\times 5^1$"]
+            "do": "The sum of the digits must be a multiple of 3. Add the digits that you know.",
+            "math": ["$7 + 4 + 1 = 12$"]
           },
           {
-            "do": "For each prime, add 1 and all of its powers, up to the one in 30.",
-            "math": ["$1 + 2 = 3$", "$1 + 3 = 4$", "$1 + 5 = 6$"]
-          },
-          {
-            "do": "Multiply the sums.",
-            "math": ["$3 \\times 4 \\times 6 = 72$"]
+            "do": "$n$ can be 0, 3, 6 or 9, because the sum of all digits must be 12, 15, 18 or 21. Take the largest.",
+            "math": ["$21 - 12 = 9$"]
           }
         ]
       }
@@ -1152,27 +773,69 @@
         "name": "Solving for x",
         "steps": [
           {
-            "do": "Go backwards, and undo the last thing first. That was multiplying by 7, so divide.",
-            "math": ["$196 \\div 7 = 28$"]
+            "do": "Undo the last thing first. The opposite of − is +.",
+            "math": ["$19 + 9 = 28$"]
+          },
+          { "do": "Now undo the ×: divide.", "math": ["$28 \\div 7 = 4$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "There are 4 kings in the deck, one in each suit.",
+            "math": ["$4$ cards"]
           },
           {
-            "do": "The 13 was added, so subtract it.",
-            "math": ["$28 - 13 = 15$"]
+            "do": "Put them over all 52 cards, and simplify.",
+            "math": ["$\\frac{4}{52} = \\frac{1}{13}$"]
           }
         ]
       }
     ],
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Arithmetic Sequence Nth Term",
         "steps": [
           {
-            "do": "The area is half of diagonal × diagonal. Double the area to undo the half.",
-            "math": ["$2 \\times 44 = 88$"]
+            "do": "Find the step from one term to the next.",
+            "math": ["$21 - 14 = 7$"]
           },
           {
-            "do": "Divide by the diagonal you know.",
-            "math": ["$88 \\div 11 = 8$"]
+            "do": "Take 1 less than 11. That is how many steps you need.",
+            "math": ["$11 - 1 = 10$"]
+          },
+          {
+            "do": "Multiply, and add the first term.",
+            "math": ["$10 \\times 7 = 70$", "$14 + 70 = 84$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Prime Numbers",
+        "steps": [
+          {
+            "do": "List the prime numbers. Only 1 and the number itself divide them.",
+            "math": ["$2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19$"]
+          },
+          {
+            "do": "Add them.",
+            "math": ["$2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 = 77$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Unit Conversions",
+        "steps": [
+          {
+            "do": "A minute is 60 seconds, not 100. So multiply by 60.",
+            "math": ["$2.55 \\times 60 = 153$"]
           }
         ]
       }
@@ -1181,16 +844,140 @@
       {
         "steps": [
           {
-            "do": "Change the fractions to decimals.",
+            "do": "Left and right change the first number, $x$. Left takes away.",
+            "math": ["$6 - 2 = 4$"]
+          },
+          {
+            "do": "Up and down change the second number, $y$. Down takes away.",
+            "math": ["$3 - 1 = 2$"]
+          },
+          { "do": "Write the new point.", "math": ["$(4, 2)$"] }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "name": "Divisors & Factors",
+        "steps": [
+          {
+            "do": "Break 114 into primes.",
+            "math": ["$114 = 2 \\times 3 \\times 19$"]
+          },
+          {
+            "do": "A divisor can use none, some or all of each prime. So add 1 to each exponent. A prime without an exponent has exponent 1.",
+            "math": ["$1 + 1 = 2$", "$1 + 1 = 2$", "$1 + 1 = 2$"]
+          },
+          {
+            "do": "Multiply the numbers of choices.",
+            "math": ["$2 \\times 2 \\times 2 = 8$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Find the miles of each part, and add them.",
             "math": [
-              "$\\frac{3}{4} = .75$, $\\frac{2}{5} = .4$ and $\\frac{1}{2} = .5$"
+              "$30 \\times 6 = 180$",
+              "$65 \\times 6 = 390$",
+              "$180 + 390 = 570$"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Look at the steps from one number to the next. They grow by 2 each time.",
+            "math": ["$6 - 2 = 4$", "$12 - 6 = 6$"]
+          },
+          { "do": "So the next step is 8.", "math": ["$12 + 8 = 20$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Prime Numbers",
+        "steps": [
+          {
+            "do": "List the odd numbers between 30 and 66 that don't end in 5. No other number there can be prime.",
+            "math": [
+              "$31,\\ 33,\\ 37,\\ 39,\\ 41,\\ 43,\\ 47,\\ 49,\\ 51,\\ 53,\\ 57,\\ 59,\\ 61,\\ 63$"
             ]
           },
           {
-            "do": "Add the decimals, and add the whole numbers.",
-            "math": ["$.75 + .4 + .5 = 1.65$", "$6 + 8 + 1 = 15$"]
+            "do": "Cross out the multiples of 3 and 7.",
+            "math": ["$33,\\ 39,\\ 49,\\ 51,\\ 57,\\ 63$"]
           },
-          { "do": "Put them together.", "math": ["$15 + 1.65 = 16.65$"] }
+          {
+            "do": "Count the primes that are left.",
+            "math": [
+              "$31,\\ 37,\\ 41,\\ 43,\\ 47,\\ 53,\\ 59,\\ 61$: $8$ primes"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Polygonal Numbers",
+        "steps": [
+          {
+            "do": "The dots of a triangle stand in rows of 1, 2, 3 and so on. So the 12th triangular number is the sum of 1 to 12.",
+            "math": ["$1 + 2 + \\dots + 12$"]
+          },
+          {
+            "do": "Multiply 12 by the next number, and take half.",
+            "math": ["$12 \\times 13 \\div 2 = 78$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Percent of a Number",
+        "steps": [
+          {
+            "do": "Find the interest for one year: 8% of 800.",
+            "math": ["$800 \\times .08 = 64$"]
+          },
+          {
+            "do": "Simple interest is the same every year, so multiply by the years.",
+            "math": ["$64 \\times 3 = 192$"]
+          },
+          {
+            "do": "The money that was there from the start counts too.",
+            "math": ["$800 + 192 = 992$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Go back from the end. Before lunch, Ben had 3 dollars more.",
+            "math": ["$27 + 3 = 30$"]
+          },
+          {
+            "do": "That was the other half of the money, so double it.",
+            "math": ["$30 \\times 2 = 60$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "The sign is only a rule. The first number stands for $a$ and the second for $b$, so put them in.",
+            "math": ["$a = 4$ and $b = 2$", "$4^2 + 2^2 = 16 + 4 = 20$"]
+          }
         ]
       }
     ],
@@ -1199,33 +986,116 @@
         "name": "Angles & Polygons",
         "steps": [
           {
-            "do": "Diagonals from one corner cut a pentagon into 3 triangles, so its angles add up to 3 × 180°.",
-            "math": ["$3 \\times 180 = 540$"]
+            "do": "A polygon can be cut into triangles, 2 fewer than it has sides. This one has 11 sides.",
+            "math": ["$11 - 2 = 9$"]
           },
           {
-            "do": "Add the angles you know.",
-            "math": ["$60 + 125 + 105 + 100 = 390$"]
-          },
-          {
-            "do": "Subtract to find the last one.",
-            "math": ["$540 - 390 = 150$"]
+            "do": "The angles of each triangle add up to 180°, so multiply by 180.",
+            "math": ["$9 \\times 180 = 1620$"]
           }
         ]
       }
     ],
     [
       {
-        "name": "Squares",
         "steps": [
           {
-            "do": "The root of 3025 is between two tens.",
+            "do": "Each hundred has ten such numbers in a row, such as 180 to 189. Check how many lie between 38 and 256.",
+            "math": ["$80$ to $89$: $10$", "$180$ to $189$: $10$"]
+          },
+          { "do": "Add.", "math": ["$10 + 10 = 20$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "Every way has 7 blocks, and only 1 of them goes south. It can be any of the 7.",
+            "math": ["$6 + 1 = 7$"]
+          }
+        ]
+      }
+    ],
+    null,
+    [
+      {
+        "steps": [
+          {
+            "do": "Change the fractions to decimals.",
             "math": [
-              "$50^2 = 2500$ and $60^2 = 3600$, so it is between 50 and 60"
+              "$\\frac{1}{2} = .5$, $\\frac{1}{4} = .25$ and $\\frac{1}{5} = .2$"
             ]
           },
           {
-            "do": "3025 ends in 5, so its root does too.",
-            "math": ["$55^2 = 3025$"]
+            "do": "Add the decimals, and add the whole numbers.",
+            "math": ["$.5 + .25 + .2 = .95$", "$6 + 6 + 3 = 15$"]
+          },
+          { "do": "Put them together.", "math": ["$15 + .95 = 15.95$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Percent of a Number",
+        "steps": [
+          {
+            "do": "Write the part over the whole. Divide both by 6 to simplify.",
+            "math": ["$\\frac{54}{60} = \\frac{9}{10}$"]
+          },
+          {
+            "do": "Multiply by 100 to get the percent.",
+            "math": ["$\\frac{9}{10} \\times 100 = 90$, so it is $90\\%$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Arithmetic Sequence Nth Term",
+        "steps": [
+          {
+            "do": "Find the step from one term to the next.",
+            "math": ["$86 - 82 = 4$"]
+          },
+          {
+            "do": "There is 1 step fewer than there are terms.",
+            "math": ["$22 - 1 = 21$ steps"]
+          },
+          {
+            "do": "The sequence goes down. Multiply, and take that away from the first term.",
+            "math": ["$21 \\times 4 = 84$", "$86 - 84 = 2$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Averages",
+        "steps": [
+          {
+            "do": "The two groups are not the same size, so you can't just take the middle of 24 and 39. Find the total of each one.",
+            "math": ["$2 \\times 24 = 48$", "$4 \\times 39 = 156$"]
+          },
+          {
+            "do": "Add the totals, and add how many there are.",
+            "math": ["$48 + 156 = 204$", "$2 + 4 = 6$"]
+          },
+          { "do": "Divide.", "math": ["$204 \\div 6 = 34$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Find the perimeter of each square.",
+            "math": ["$4 \\times 14 = 56$", "$4 \\times 6 = 24$"]
+          },
+          {
+            "do": "Where they touch, 6 is lost from both squares, because it is inside now.",
+            "math": ["$56 + 24 - 6 - 6 = 68$"]
           }
         ]
       }
@@ -1234,10 +1104,97 @@
       {
         "steps": [
           {
-            "do": "Two sides are equal, so the third one is 20 or 22. Both make a triangle, because 20 and 20 together are longer than 22. Take the shorter one.",
-            "math": ["$20 + 20 = 40$"]
+            "do": "Try each number of 20 dollar bills. For each one, count how many 10 dollar bills you can use, from 0 on. The 5 dollar bills fill up the rest.",
+            "math": [
+              "With $0$, $25$ dollars are left: $3$ ways",
+              "With $1$, $5$ dollars are left: $1$ way"
+            ]
           },
-          { "do": "Add the three sides.", "math": ["$20 + 22 + 20 = 62$"] }
+          { "do": "Add them.", "math": ["$3 + 1 = 4$"] }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Counting & Probability",
+        "steps": [
+          {
+            "do": "Odds of 8 to 3 mean 8 ways to win and 3 ways not to win. Add them to get all the ways.",
+            "math": ["$8 + 3 = 11$"]
+          },
+          {
+            "do": "Put the 3 other ways over all 11.",
+            "math": ["$\\frac{3}{11}$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Angles & Polygons",
+        "steps": [
+          {
+            "do": "At 1:00 the minute hand points to 12. The 12 numbers on the clock split the full turn into equal parts.",
+            "math": ["$360 \\div 12 = 30$"]
+          },
+          {
+            "do": "The hour hand points to 1. That is 1 number away from 12, the short way around. So multiply.",
+            "math": ["$1 \\times 30 = 30$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Median, Quartiles & Spread",
+        "steps": [
+          {
+            "do": "Put the numbers in order. There are 11, so check that you still have all of them.",
+            "math": ["$17, 24, 28, 36, 40, 50, 51, 56, 63, 67, 69$"]
+          },
+          {
+            "do": "Leave out the number in the middle, 50, and take the lower half. The quartile is its median.",
+            "math": ["$17, 24, 28, 36, 40$"]
+          },
+          {
+            "do": "The one in the middle has as many numbers before it as after it.",
+            "math": ["$28$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "steps": [
+          {
+            "do": "Similar shapes have the same form, so all sides grow by the same factor. Compare the two sides you know.",
+            "math": ["$26 \\div 13 = 2$"]
+          },
+          {
+            "do": "The perimeter becomes $2$ times as long too. Find the first perimeter.",
+            "math": ["$5 + 12 + 13 = 30$"]
+          },
+          {
+            "do": "Multiply it by that factor.",
+            "math": ["$30 \\times 2 = 60$"]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Unit Conversions",
+        "steps": [
+          {
+            "do": "Find what each kind is worth in dollars. 2 half dollars or 4 quarters make 1 dollar.",
+            "math": [
+              "Half dollars: $21 \\div 2 = 10.50$",
+              "Quarters: $36 \\div 4 = 9.00$",
+              "Nickels: $25 \\times .05 = 1.25$",
+              "Pennies: $40 \\times .01 = .40$"
+            ]
+          },
+          { "do": "Add.", "math": ["$10.50 + 9.00 + 1.25 + .40 = 21.15$"] }
         ]
       }
     ]
