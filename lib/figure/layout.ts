@@ -6,7 +6,7 @@ import {
   MathWeight,
 } from "~/lib/latex/layout";
 import { parseMathText } from "~/lib/math";
-import { Figure } from ".";
+import { Figure, FigureColor } from ".";
 
 // Places everything in a drawing, for the screen and for paper. Lengths are in em, so 1 is the size of
 // the text. x goes to the right and y down, both from the top left corner.
@@ -20,6 +20,7 @@ export interface Stroke {
   /** How long the dashes and the gaps between them are. */
   dash?: number;
   ink: "line" | "faint" | "shade";
+  color?: FigureColor;
 }
 
 export interface Label {
@@ -27,6 +28,7 @@ export interface Label {
   /** Where it starts, and its baseline. */
   x: number;
   y: number;
+  color?: FigureColor;
 }
 
 export interface Drawing {
@@ -254,11 +256,19 @@ export const layoutFigure = (
   const labels: Label[] = [];
   const thinLines: { stroke: Stroke; pieces: [Point, Point][] }[] = [];
   let corners: Point[] = [];
+  /** Of the item that is being drawn. */
+  let color: FigureColor | undefined;
   const cover = (...points: Point[]) => {
     corners = [...corners, ...points];
   };
   const draw = (path: string, look: Partial<Stroke> = {}) => {
-    strokes.push({ path, width: LINE, ink: "line", ...look });
+    strokes.push({
+      path,
+      width: LINE,
+      ink: "line",
+      ...look,
+      ...(color && { color }),
+    });
   };
   const label = (source: string, place: (box: Box) => Point) => {
     const box = textBox(source, weight, font);
@@ -266,7 +276,7 @@ export const layoutFigure = (
     const [x, y] = place(box);
     const start = x - box.width / 2;
     const base = y + (box.height - box.depth) / 2;
-    labels.push({ box, x: start, y: base });
+    labels.push({ box, x: start, y: base, ...(color && { color }) });
     cover([start, base - box.height], [start + box.width, base + box.depth]);
   };
   /** How far the middle of a label must be from a point in this direction, to stay clear of it. */
@@ -285,6 +295,7 @@ export const layoutFigure = (
   };
 
   for (const item of items) {
+    color = item.color;
     switch (item.type) {
       case "line": {
         const points = item.points.map(at);
@@ -471,10 +482,10 @@ export const layoutFigure = (
           write(moved([Number(x), Number(y)], shift)),
       ),
     })),
-    labels: labels.map(({ box, x, y }) => ({
-      box,
-      x: x + shift[0],
-      y: y + shift[1],
+    labels: labels.map((label) => ({
+      ...label,
+      x: label.x + shift[0],
+      y: label.y + shift[1],
     })),
   };
 };
