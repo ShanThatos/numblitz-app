@@ -217,7 +217,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "inequalities",
       "units": "",
       "answer": "C",
       "format": "multiplechoice",
@@ -537,7 +537,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "proportions",
       "units": "miles",
       "answer": "C",
       "format": "multiplechoice",
@@ -872,7 +872,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "E",
       "format": "multiplechoice",
@@ -987,7 +987,7 @@
     },
     {
       "rtl": false,
-      "name": "ratios_rates",
+      "name": "working_together",
       "units": "hours",
       "answer": "B",
       "format": "multiplechoice",
@@ -1032,7 +1032,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "B",
       "format": "multiplechoice",
@@ -1110,7 +1110,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Inequalities",
         "steps": [
           { "do": "Subtract 8 from both sides.", "math": ["$-6x > -12$"] },
           {
@@ -1222,7 +1222,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           {
             "do": "The $n$th term is $a + (n - 1)d$. Here $a = 7$ is the first term, $d = 19 - 7 = 12$ is the step, and $n = 7$.",
@@ -1341,7 +1341,7 @@
     ],
     [
       {
-        "name": "Paths on a Grid & Pascal’s Triangle",
+        "name": "Paths on a Grid",
         "steps": [
           {
             "do": "Count the paths from A to C: each number is the sum of the one above and the one to its left.",
@@ -1439,7 +1439,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "Factor the perfect square: half of 10 is 5, and $5^2 = 25$.",
@@ -1510,7 +1510,7 @@
     ],
     [
       {
-        "name": "Remainders of Powers & Sums",
+        "name": "Remainders",
         "steps": [
           {
             "do": "Find the remainders of the first few powers. Multiply the last remainder by 4, and divide by 9 again.",
@@ -1532,7 +1532,7 @@
     ],
     [
       {
-        "name": "Roots of a Quadratic",
+        "name": "Quadratic Equations",
         "steps": [
           {
             "do": "The axis of symmetry is at $-\\frac{b}{2a}$. Here $a = -2$ and $b = -48$.",
@@ -1581,7 +1581,7 @@
     ],
     [
       {
-        "name": "Ratios & Rates",
+        "name": "Working Together",
         "steps": [
           {
             "do": "Let $t$ be the hours together. Each one does a part of the job, and the parts add up to 1.",
@@ -1631,7 +1631,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "Swap $x$ and $y$ in $y = \\frac{x - 2}{10}$. Then solve for $y$.",
@@ -1646,7 +1646,7 @@
     ],
     [
       {
-        "name": "Roots of a Quadratic",
+        "name": "Quadratic Equations",
         "steps": [
           {
             "do": "With exactly one root, $b^2 - 4ac$ is 0. Here $c$ is $k$.",

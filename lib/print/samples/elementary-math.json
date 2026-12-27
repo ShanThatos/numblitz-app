@@ -99,7 +99,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "E",
       "format": "multiplechoice",
@@ -502,7 +502,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "E",
       "format": "multiplechoice",
@@ -645,7 +645,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "proportions",
       "units": "cm",
       "answer": "C",
       "format": "multiplechoice",
@@ -667,7 +667,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "E",
       "format": "multiplechoice",
@@ -806,7 +806,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "proportions",
       "units": "",
       "answer": "D",
       "format": "multiplechoice",
@@ -913,7 +913,7 @@
     },
     {
       "rtl": false,
-      "name": "remainders",
+      "name": "chicken_mcnugget",
       "units": "",
       "answer": "B",
       "format": "multiplechoice",
@@ -957,7 +957,7 @@
     },
     {
       "rtl": false,
-      "name": "exponent_rules",
+      "name": "scientific_notation",
       "units": "",
       "answer": "C",
       "format": "multiplechoice",
@@ -1106,7 +1106,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Combinations & Permutations",
         "steps": [
           {
             "do": "Every choice from the soups goes with every one of the main dishes and desserts. So multiply.",
@@ -1148,7 +1148,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           {
             "do": "The $n$th term is $a + (n - 1)d$. Here $a = 14$ is the first term, $d = 25 - 14 = 11$ is the step, and $n = 10$.",
@@ -1181,7 +1181,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Probability",
         "steps": [
           {
             "do": "There are four 4s in the deck, one in each suit.",
@@ -1271,7 +1271,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Probability",
         "steps": [
           {
             "do": "Two dice can land in 6 × 6 = 36 ways. The sum 12 comes in 1 way, 11 in 2 ways, 10 in 3 ways, and so on.",
@@ -1357,7 +1357,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Proportions",
         "steps": [
           {
             "do": "Let $x$ be the number of minutes. The speed stays the same.",
@@ -1419,7 +1419,7 @@
     ],
     [
       {
-        "name": "Remainders of Powers & Sums",
+        "name": "Chicken McNugget Theorem",
         "steps": [
           {
             "do": "5 and 12 have no common factor. Then the largest number that can't be made is always their product minus both numbers.",
@@ -1476,7 +1476,7 @@
     ],
     [
       {
-        "name": "Exponent Rules",
+        "name": "Scientific Notation",
         "steps": [
           {
             "do": "The first number must be at least 1 and less than 10. So put the point after the first digit that isn't 0.",
@@ -1495,7 +1495,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           { "do": "Find the ratio $r$.", "math": ["$r = 6 \\div 3 = 2$"] },
           {
