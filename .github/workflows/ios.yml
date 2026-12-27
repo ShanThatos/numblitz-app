@@ -40,10 +40,13 @@ jobs:
       key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@v7
-      # The same app code gives the same build, so test changes don't rebuild it.
+      # The same app code, built the same way, gives the same build, so test changes don't rebuild it.
       - id: key
         run: |
-          hash="$(git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt' | shasum -a 256 | cut -c1-20)"
+          hash="$({
+            git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt'
+            git ls-files -s .github/workflows/ios.yml
+          } | shasum -a 256 | cut -c1-20)"
           echo "key=ios-app-$hash" >> "$GITHUB_OUTPUT"
       - id: app
         uses: actions/cache@v5
@@ -67,7 +70,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: build/native/NumBlitz.app
-          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**') }}
+          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**', 'modules/**') }}
       # A release build like the one in the App Store, except for its database address.
       - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true'
         name: Build the app
