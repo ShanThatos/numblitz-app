@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
+import { FIGURES } from "~/lib/figure";
 import { Solution } from "~/lib/trickPage";
 import {
   ask,
@@ -48,12 +49,13 @@ export const useMakePrint = () => {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (test: Pick<PrintSummary, "subject" | "level">) =>
-      ask<PrintedTest>("/prints", test),
+      ask<PrintedTest>("/prints", { ...test, figures: FIGURES }),
     onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
   });
 };
 
-export const getPrint = (id: string) => ask<PrintedTest>(`/prints?id=${id}`);
+export const getPrint = (id: string) =>
+  ask<PrintedTest>(`/prints?id=${id}&figures=${FIGURES.toString()}`);
 
 /** The test, the key with the solutions, and both together. */
 export type PrintFile = "test" | "key" | "all";

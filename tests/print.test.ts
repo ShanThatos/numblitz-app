@@ -267,6 +267,43 @@ test("prints a general math test on both sides of two sheets", () => {
   expect(printAll(mathTest())).toMatch(/\/Count 5 /);
 });
 
+test("prints a drawing on the test and in the solutions", () => {
+  const figure: Question["figure"] = {
+    about: "A right triangle with legs of 6 in and 9 in.",
+    items: [
+      {
+        type: "outline",
+        points: [
+          [0, 0],
+          [9, 0],
+          [0, 6],
+        ],
+      },
+      {
+        type: "side",
+        points: [
+          [0, 0],
+          [9, 0],
+        ],
+        text: "9 in",
+      },
+    ],
+  };
+  const drawn = mathTest();
+  drawn.questions[0] = { ...drawn.questions[0], figure };
+  expect(printTest(drawn).length).toBeGreaterThan(printTest(mathTest()).length);
+  const steps = [{ do: "Multiply.", math: ["$6 \\times 9 = 54$"] }];
+  const solved = (test: PrintedTest) =>
+    printAll({ ...test, solutions: test.questions.map(() => [{ steps }]) });
+  expect(solved(drawn).length).toBeGreaterThan(solved(mathTest()).length + 200);
+  // A drawing that nobody can print must not be left out silently.
+  drawn.questions[0].figure = {
+    about: "?",
+    items: [{ type: "text", at: [0, 0], text: "$\\unknown$" }],
+  };
+  expect(() => printTest(drawn)).toThrow();
+});
+
 test("says which test it is and when it was made, on every page", () => {
   const text = jest.spyOn(Pdf.prototype, "box");
   printTest(test80);
