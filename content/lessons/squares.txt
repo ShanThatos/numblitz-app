@@ -79,6 +79,7 @@ why Every last digit comes from only one digit, so there is nothing to compare. 
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
+inside Same base, last digit
 find exponents, powers, laws of exponents
 ## The idea
 = 2^5 = 2 × 2 × 2 × 2 × 2
@@ -210,6 +211,7 @@ tip Multiply the numbers, but add the exponents. Mixing those up is a common mis
 
 # simplifying_square_roots
 > A square inside a root can come out. The rest stays inside.
+inside Add, multiply, divide roots
 find radicals, roots
 ## The idea
 = $\sqrt{25} = 5$

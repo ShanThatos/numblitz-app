@@ -1,5 +1,6 @@
 # roman_numerals
 > Seven letters make every number. Work from left to right.
+inside To and from Roman
 find XIV
 ## To Roman
 chart roman
@@ -67,6 +68,7 @@ check 490+16
 
 # prime_numbers
 > A prime number is only divisible by 1 and itself. Learn these 25 by heart.
+inside The primes to know by heart
 find primes, composite numbers
 chart primes
 ? Is 91 prime? ==> No
@@ -91,6 +93,7 @@ tip 1 is not prime. 2 is the only even prime.
 
 # divisibility_rules
 > See if one number divides another, and often find the remainder, without dividing.
+inside By 3, 4, 6, 8, 9, 11
 find divisible by 3, divisible by 4, divisible by 6, divisible by 8, divisible by 9, divisible by 11, remainder
 chart div
 ? Remainder of 23897 ÷ 9 ==> 2
@@ -120,6 +123,7 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
+inside Prime factorization, how many factors
 find factors, factors of a number
 ## The idea
 = 12 = 2^2 × 3
@@ -248,6 +252,7 @@ check 26+5+1
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
+inside GCD, also called GCF
 find GCD, GCF, greatest common factor, highest common factor, HCF
 ## The idea
 = $\text{GCD}(45, 20) = 5$
@@ -311,6 +316,7 @@ check gcd(gcd(18,30),42)
 
 # least_common_multiple
 > The smallest number that is a multiple of both numbers.
+inside LCM
 find LCM, lowest common multiple, common multiples, LCD, least common denominator
 learn When do they meet?
 say One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
@@ -347,6 +353,7 @@ tip For small numbers, count up by the bigger one until the smaller one divides 
 
 # remainders
 > Find what is left over after a division, without working out the large number.
+inside Powers and long expressions
 find mod, modulo, modular arithmetic
 ## Expressions
 = Use only the remainders, and divide again at the end.

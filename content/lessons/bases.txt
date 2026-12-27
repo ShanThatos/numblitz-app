@@ -1,5 +1,6 @@
 # converting_between_bases
 > Each place of a number is worth a power of its base.
+inside To and from base 10
 find number bases, base 2, base 3, base 4, base 5, base 6, base 7, base 8, base 9, base 12, binary, base ten
 ## The idea
 = 25_6 = 2 × 6 + 5 = 17
@@ -58,6 +59,7 @@ tip To go from one base to another, go through base 10. Bases 2, 4 and 8, or 3 a
 
 # special_base_conversions
 > Switch between bases 2, 4 and 8, or 3 and 9, one group of digits at a time.
+inside Between 2, 4, 8 and 3, 9
 find binary, octal, base 2, base 4, base 8, base 3, base 9
 ## 2 → 4
 = 2^2 = 4, so 2 digits become 1
@@ -173,6 +175,7 @@ check from(302,9)
 
 # addition_subtraction_bases
 > Add and subtract as usual, but carry and borrow the base instead of 10.
+inside Different bases too
 find adding in other bases, subtracting in other bases, base arithmetic
 ## Adding
 = Divide each sum by the base: write the remainder, carry the rest

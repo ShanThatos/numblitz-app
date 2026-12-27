@@ -203,16 +203,19 @@ export type Database = {
           display_name: string;
           name: string;
           order: number;
+          tab: string;
         };
         Insert: {
           display_name: string;
           name: string;
           order: number;
+          tab: string;
         };
         Update: {
           display_name?: string;
           name?: string;
           order?: number;
+          tab?: string;
         };
         Relationships: [];
       };
@@ -362,6 +365,7 @@ export type Database = {
           example: string;
           family: string;
           id: number;
+          inside: string | null;
           name: string;
           order: number;
           lesson: Json | null;

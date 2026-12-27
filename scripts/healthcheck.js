@@ -31,6 +31,11 @@ const FORMATS = [
 const GROUPS = 5;
 const QUIZ_LENGTH = 20;
 const TIMEOUT = 30_000;
+const TABS = {
+  mental: "Mental math",
+  concepts: "Concepts",
+  problems: "Problem solving",
+};
 
 const env = require("../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
@@ -337,7 +342,7 @@ const main = async () => {
   await check("trick list", async () => {
     const [visible, families, all] = await Promise.all([
       table("tricks_view?select=name,category_name,title,family,typing"),
-      table("trick_families?select=name,display_name&order=order"),
+      table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
     tricks = visible.sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -351,10 +356,11 @@ const main = async () => {
     );
     const [blank] = await table("tricks_view?select=name&lesson=is.null");
     expect(!blank, `no explanation for ${blank?.name}`);
-    drawer = families.at(-1).display_name;
-    firstInDrawer = tricks.find(
-      ({ family }) => family === families.at(-1).name,
-    ).title;
+    // The last one with pages. New drawers can still be empty.
+    drawer = families.findLast(({ name }) =>
+      tricks.some(({ family }) => family === name),
+    );
+    firstInDrawer = tricks.find(({ family }) => family === drawer.name).title;
     return `${tricks.length} visible`;
   });
 
@@ -479,7 +485,10 @@ const main = async () => {
   });
 
   await checkPage(context, "home page", "/", async (page) => {
-    await page.getByRole("button", { name: `${drawer}, 0 of` }).click();
+    await page.getByRole("tab", { name: TABS[drawer.tab] }).click();
+    await page
+      .getByRole("button", { name: `${drawer.display_name}, 0 of` })
+      .click();
     await page.getByRole("link", { name: firstInDrawer, exact: true }).click();
     await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
   });
@@ -499,9 +508,9 @@ const main = async () => {
         .getByRole("heading", { name, exact: true, level: 1 })
         .waitFor();
     }
-    // Every trick is on one of the two lists.
-    await page.getByRole("link", { name: "Tricks", exact: true }).click();
-    const count = async () => {
+    // Every trick is on one of the tabs.
+    await page.getByRole("link", { name: "Learn", exact: true }).click();
+    const countTab = async () => {
       const drawers = page.getByRole("button", { name: / of \d+ done$/ });
       const names = await drawers.evaluateAll((all) =>
         all.map((x) => x.getAttribute("aria-label")),
@@ -510,6 +519,14 @@ const main = async () => {
         (sum, x) => sum + Number(/(\d+) done$/.exec(x)[1]),
         0,
       );
+    };
+    const count = async () => {
+      let sum = 0;
+      for (const tab of await page.getByRole("tab").all()) {
+        await tab.click();
+        sum += await countTab();
+      }
+      return sum;
     };
     expect(
       (await count()) === tricks.length,

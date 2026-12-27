@@ -1,5 +1,6 @@
 # area_perimeter_volume
 > Know the formula, find the missing side, then put it in.
+inside Circles, triangles, cylinders
 find geometry, shapes
 ## The idea
 = 3 × 5 = 15
@@ -143,6 +144,7 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the distan
 
 # unit_conversions
 > To a smaller unit, multiply. To a bigger unit, divide.
+inside Feet, liters, temperature, coins
 find measurement, measurements, converting units
 ## Everyday
 find feet, inches, yards, miles, pounds, ounces, cups, pints, quarts, gallons, length, weight, capacity
@@ -285,6 +287,7 @@ check (7*25+12*10)/100
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
+inside Pythagorean theorem, 45-45-90
 find Pythagorean theorem, Pythagorean triples, hypotenuse, legs, special right triangles
 ## The idea
 = a^2 + b^2 = c^2
@@ -424,6 +427,7 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
+inside Diagonals, clock hands
 find geometry, angle
 ## The idea
 | square corner : 90°
@@ -590,6 +594,7 @@ table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\fr
 
 # solids
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
+inside Faces, edges, vertices
 find polyhedron, 3D shapes, faces, edges, vertices
 ## The idea
 = $\text{faces} + \text{vertices} = \text{edges} + 2$

@@ -11,7 +11,7 @@ const FRESH_MS = 60_000;
 // Longer than that, and the page goes out without it. The app then loads it.
 const LONGEST_MS = 3000;
 
-const SUMMARY = "id,name,category_name,title,family,example,elementary";
+const SUMMARY = "id,name,category_name,title,family,example,elementary,inside";
 
 // Values, never promises: a server on Cloudflare can't wait for the promise of
 // another request.
@@ -42,7 +42,7 @@ const read = async (query: string) => {
 };
 
 const TRICKS = `tricks_view?select=${SUMMARY}&order=order`;
-const FAMILIES = "trick_families?select=name,display_name&order=order";
+const FAMILIES = "trick_families?select=name,display_name,tab&order=order";
 const trickQuery = (name: string) =>
   `tricks_view?select=${SUMMARY},typing,lesson&name=eq.${encodeURIComponent(name)}`;
 

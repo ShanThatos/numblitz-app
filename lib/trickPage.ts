@@ -22,6 +22,8 @@ export interface Lesson {
   idea: string;
   /** More than one when the trick has kinds that work differently. */
   sections: LessonSection[];
+  /** What the page has, for the list of concepts. */
+  inside?: string;
   /** Other words that the search finds it by. */
   find?: string[];
 }

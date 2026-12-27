@@ -31,7 +31,7 @@ export function ScoreList() {
     return (
       <View className="rounded-[18px] bg-pale p-4">
         <Text className="leading-[22px]">
-          Your quiz scores show up here. Pick a trick and take its quiz.
+          Your quiz scores show up here. Pick a topic and take its quiz.
         </Text>
       </View>
     );

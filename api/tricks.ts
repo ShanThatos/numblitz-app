@@ -15,11 +15,10 @@ export interface TrickSummary {
   title: string;
   family: string;
   example: string;
-  /**
-   * Whether elementary tests ask it: early on, or only in their second half.
-   * Null if only middle school does.
-   */
-  elementary: "main" | "harder" | null;
+  /** Null if only middle school tests ask it, or else "main". */
+  elementary: "main" | null;
+  /** What a concept's page has, in a few words. Mental math tricks have none. */
+  inside: string | null;
 }
 
 export interface Trick extends TrickSummary {
@@ -28,13 +27,18 @@ export interface Trick extends TrickSummary {
   lesson: Lesson;
 }
 
+/** The parts of Learn. */
+export type LearnTab = "mental" | "concepts" | "problems";
+
+/** A drawer. */
 export interface TrickFamily {
   name: string;
+  tab: LearnTab;
   display_name: string;
 }
 
 const SUMMARY =
-  "id, name, category_name, title, family, example, elementary" as const;
+  "id, name, category_name, title, family, example, elementary, inside" as const;
 
 // React Query tries again already. Both together kept people waiting for half a minute.
 export const useTricks = () =>
@@ -74,7 +78,7 @@ export const useTrickFamilies = () =>
       (
         await supabase
           .from("trick_families")
-          .select("name, display_name")
+          .select("name, display_name, tab")
           .order("order", { ascending: true })
           .retry(false)
           .throwOnError()

@@ -48,7 +48,7 @@ const scoreNote = (score: number, total: number) => {
   if (score >= DONE_SCORE) {
     return score === 100
       ? "You got them all right!"
-      : "You finished this trick!";
+      : "You finished this topic!";
   }
   const needed = Math.ceil((total * DONE_SCORE) / 100);
   return `Get ${needed.toString()} of ${total.toString()} right to finish this trick.`;
@@ -196,7 +196,7 @@ export default function QuizResults({
       note={
         isPractice
           ? wasOnList && saveState === "idle"
-            ? "This trick is off your list."
+            ? "This topic is off your list."
             : "Practice scores are not kept."
           : scoreNote(score, problems.length) + comparison
       }
@@ -204,7 +204,7 @@ export default function QuizResults({
         <>
           {isPassed && nextTrick && (
             <Notice
-              text={`Next trick: ${nextTrick.title}`}
+              text={`Next: ${nextTrick.title}`}
               action="Open"
               onPress={() => {
                 onNextTrick(nextTrick);
@@ -230,8 +230,8 @@ export default function QuizResults({
           >
             {showTrick
               ? missed.length
-                ? "See the trick again"
-                : "Back to the trick"
+                ? "See the steps again"
+                : "Back to the steps"
               : missed.length === 1
                 ? "Redo this one"
                 : `Redo these ${missed.length.toString()}`}

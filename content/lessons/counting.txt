@@ -1,5 +1,6 @@
 # factorials
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
+inside Dividing and adding them
 find exclamation mark
 ## Dividing
 = $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
@@ -69,6 +70,7 @@ check 6
 
 # counting_probability
 > Count without making a list. Probability puts one count over another.
+inside Combinations, permutations
 find combinatorics
 ## The idea
 = 2 × 3 = 6
@@ -185,6 +187,7 @@ check 3/8
 
 # averages
 > The mean, or average, is what everyone gets when you share evenly.
+inside Mean, a missing number
 find average
 ## The idea
 = {3 + 4 + 8/3} = 5
@@ -294,6 +297,7 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
+inside Median, range
 find statistics, data
 ## The idea
 | middle : median

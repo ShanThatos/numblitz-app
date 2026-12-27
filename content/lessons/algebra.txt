@@ -1,5 +1,6 @@
 # order_of_operations
 > Not always left to right. Some operations go first.
+inside PEMDAS, negative numbers
 find PEMDAS, GEMDAS, parentheses
 ## The idea
 = 2 + 3 × 4 = 14
@@ -75,6 +76,7 @@ find negatives, integers, subtracting a negative, signed numbers
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
+inside Proportions, inequalities, functions
 find algebra, equations, solve for x, unknown, variables
 ## The idea
 = $3x + 7 = 31$
@@ -210,6 +212,7 @@ tip To spot a perfect square, take half of the middle number and square it. In $
 
 # two_equations
 > Two equations and two letters. Put the equations together so that one letter goes away.
+inside Systems, coins and tickets
 find systems of equations, simultaneous equations
 ## The idea
 = $x + y = 10$
@@ -319,6 +322,7 @@ check 48/12
 
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
+inside Lines on a graph
 find coordinate plane, coordinates, graphs, points on a graph
 ## The idea
 = $\text{slope} = \frac{\text{up}}{\text{across}}$
@@ -420,6 +424,7 @@ table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64
 
 # quadratic_roots
 > The roots are the values of $x$ that make the equation true. You can often answer without finding them.
+inside Sum and product, vertex
 find quadratic equations, parabola
 ## The idea
 = $x^2 - 6x + 8 = 0$
@@ -523,6 +528,7 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
+inside Perfect squares, remainders
 find polynomials, binomials, FOIL with letters
 ## The idea
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
@@ -648,6 +654,7 @@ tip Remainder 0 means that it is a factor. So when a test gives you choices for 
 
 # absolute_value
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
+inside Equations, inequalities
 find absolute value bars
 ## The idea
 = $|x|$ is the distance from $x$ to 0
