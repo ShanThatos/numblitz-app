@@ -1,15 +1,13 @@
-import { useState } from "react";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
-import { Button } from "~/components/ui/Button";
 import { Appear } from "~/components/ui/motion";
-import { fontFamily, Text } from "~/components/ui/Text";
-import { TextBox } from "~/components/ui/TextBox";
+import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { Link } from "expo-router";
 import { ChevronRight, Image } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+import { withBoxes } from "./blanks";
 import { Equations } from "./Equations";
 import { Sketch } from "./Sketch";
 
@@ -19,7 +17,7 @@ const isEquation = (line: string) => /^\$[^$]+\$$/.test(line);
 
 /** Each line is drawn by itself, because a formula in a text makes one line of it. */
 const Lines = ({ children }: { children: string }) => {
-  const lines = children
+  const lines = withBoxes(children)
     .split(/\n+/)
     .map((line) => line.trim())
     .filter(Boolean);
@@ -63,91 +61,10 @@ export const Said = ({
   );
 };
 
-/** For the owner, whose notes shape how the tutor teaches. */
-const Note = ({
-  note = "",
-  onSave,
-}: {
-  note?: string;
-  onSave: (note: string) => Promise<unknown>;
-}) => {
-  const colors = useColors();
-  const [text, setText] = useState<string | null>(null);
-  const [state, setState] = useState<"saving" | "failed" | null>(null);
-  if (text === null) {
-    return (
-      <Pressable
-        role="button"
-        className="min-h-8 justify-center self-start active:opacity-60"
-        onPress={() => {
-          setText(note);
-        }}
-      >
-        <Text className="text-[15px] leading-5 text-soft underline">
-          {note ? `Your note: ${note}` : "I’d say something else"}
-        </Text>
-      </Pressable>
-    );
-  }
-  return (
-    <View className="gap-2">
-      <TextBox
-        autoFocus
-        multiline
-        aria-label="What would you say?"
-        placeholder="What would you say?"
-        placeholderTextColor={colors.soft}
-        className="min-h-[72px] rounded-2xl border border-line bg-card p-3 focus:border-tick web:outline-none"
-        style={{
-          color: colors.fg,
-          fontFamily: fontFamily(400),
-          fontSize: 16,
-        }}
-        value={text}
-        onChangeText={setText}
-      />
-      {state === "failed" && (
-        <Text role="alert">The note wasn’t saved. Try again.</Text>
-      )}
-      <View className="flex-row gap-2">
-        <Button
-          small
-          loading={state === "saving"}
-          onPress={() => {
-            setState("saving");
-            onSave(text).then(
-              () => {
-                setState(null);
-                setText(null);
-              },
-              () => {
-                setState("failed");
-              },
-            );
-          }}
-        >
-          Save note
-        </Button>
-        <Button
-          small
-          look="outline"
-          onPress={() => {
-            setText(null);
-          }}
-        >
-          Cancel
-        </Button>
-      </View>
-    </View>
-  );
-};
-
 export function TutorSaid({
-  message: { text, figure, drawing, page, note },
-  onNote,
+  message: { text, figure, drawing, page },
 }: {
   message: TutorMessage;
-  onNote: (note: string) => Promise<unknown>;
 }) {
   const colors = useColors();
   return (
@@ -171,7 +88,6 @@ export function TutorSaid({
             </Pressable>
           </Link>
         )}
-        <Note note={note} onSave={onNote} />
       </View>
     </Appear>
   );

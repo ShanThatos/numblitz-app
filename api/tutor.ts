@@ -29,8 +29,6 @@ export interface TutorMessage {
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
-  /** What the owner would have said instead. */
-  note?: string;
 }
 
 export interface TutorChat {
@@ -73,6 +71,3 @@ export const useSay = () =>
   useChangeTutor<{ chat: string | null; text: string; photo: Photo | null }>(
     "/say",
   );
-
-export const useNote = () =>
-  useChangeTutor<{ chat: string; index: number; note: string }>("/note");
