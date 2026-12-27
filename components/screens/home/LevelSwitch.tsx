@@ -9,13 +9,21 @@ const LEVELS: [Level, string, string][] = [
 ];
 
 /** Which tricks to show. It starts from the student's grade. */
-export function LevelSwitch({ short }: { short?: boolean }) {
+export function LevelSwitch({
+  short,
+}: {
+  /** On a phone, where it stands on coral. */
+  short?: boolean;
+}) {
   const { level, setLevel } = useLevel();
   return (
     <View
       role="radiogroup"
       aria-label="School"
-      className="flex-row rounded-[14px] bg-pale p-[3px]"
+      className={cn(
+        "flex-row rounded-[14px] p-[3px]",
+        short ? "bg-key" : "bg-pale",
+      )}
     >
       {LEVELS.map(([value, name, shortName]) => (
         <Pressable
@@ -30,14 +38,15 @@ export function LevelSwitch({ short }: { short?: boolean }) {
           className={cn(
             "h-[38px] items-center justify-center rounded-[11px] active:opacity-70",
             short ? "px-2" : "flex-1 px-3",
-            level === value && "bg-strong",
+            level === value && (short ? "bg-deep" : "bg-strong"),
           )}
         >
           <Text
             numberOfLines={1}
             className={cn(
               "text-sm font-semibold",
-              level === value && "text-onstrong",
+              short && "text-ink",
+              level === value && (short ? "text-[#fff]" : "text-onstrong"),
             )}
           >
             {short ? shortName : name}
