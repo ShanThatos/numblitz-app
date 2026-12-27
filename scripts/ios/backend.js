@@ -197,6 +197,9 @@ const makeUpdate = (code) => {
 };
 
 const BACK_TO_BUILT_IN = "back to built in";
+// The same time in every answer, as from Expo. An app takes another time for
+// another undo.
+let undoneAt;
 
 const answerUpdate = (headers) => {
   state.runningUpdate = headers["expo-current-update-id"]?.toLowerCase();
@@ -206,7 +209,7 @@ const answerUpdate = (headers) => {
   if (state.update === BACK_TO_BUILT_IN) {
     const directive = {
       type: "rollBackToEmbedded",
-      parameters: { commitTime: new Date().toISOString() },
+      parameters: { commitTime: (undoneAt ??= new Date().toISOString()) },
     };
     return {
       headers: { ...common, "content-type": "multipart/mixed; boundary=part" },
