@@ -3,7 +3,7 @@ import { AnswerTiles } from "~/components/math/AnswerTiles";
 import { ArcProblem } from "~/components/math/ArcProblem";
 import { MathText } from "~/components/math/MathText";
 import { Text } from "~/components/ui/Text";
-import useWideScreen from "~/hooks/use-wide-screen";
+import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { LessonStep, parseSoFar, WorkedProblem } from "~/lib/trickPage";
@@ -122,7 +122,7 @@ export const StepRow = ({
 /** Each step in words, beside what it does to one problem. */
 export function StepsCard({ worked }: { worked: WorkedProblem }) {
   const { problem, given, steps, answer } = worked;
-  const wide = useWideScreen();
+  const roomy = useRoomyCards();
   const isLong = mathWidth(problem) > 9;
   return (
     <Card
@@ -149,7 +149,7 @@ export function StepsCard({ worked }: { worked: WorkedProblem }) {
           number={i + 1}
           step={step}
           problem={problem}
-          wide={wide}
+          wide={roomy}
         />
       ))}
     </Card>
