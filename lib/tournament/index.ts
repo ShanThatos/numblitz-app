@@ -52,29 +52,21 @@ export const lastStart = ({ opens_at: opens, closes_at: closes }: Times) => {
 };
 
 /**
- * "Friday 9 AM to Saturday 8 PM CT", or "9 AM to 5 PM CT" when all is on one day. Outside Central
- * Time, "(Friday 10 AM to Saturday 9 PM your time)" follows.
+ * "Friday 9 AM to Saturday 8 PM CT", or "Friday 10 AM to Saturday 9 PM your time" outside Central
+ * Time.
  */
 export const timesOf = ({
   opens_at: opens,
   closes_at: closes,
   minutes,
 }: Times) => {
-  const inZone = (zone?: string) => [
-    DateTime.fromISO(opens, { zone }),
-    // The last test ends this long after the last start.
-    DateTime.fromISO(closes, { zone }).plus({ minutes }),
-  ];
-  const [central, own] = [inZone(CENTRAL), inZone()];
-  const write = (times: DateTime[], withDays: boolean) =>
-    times
-      .map((x) => (withDays ? `${x.toFormat("cccc")} ` : "") + timeOfDay(x))
-      .join(" to ");
-  const isLong = !central[0].hasSame(central[1], "day");
-  const text = `${write(central, isLong)} CT`;
-  if (isCentralTime(opens)) return text;
-  const isOtherDay = own.some((x) => x.weekday !== central[0].weekday);
-  return `${text} (${write(own, isLong || isOtherDay)} your time)`;
+  const first = DateTime.fromISO(opens);
+  // The last test ends this long after the last start.
+  const last = DateTime.fromISO(closes).plus({ minutes });
+  const write = (time: DateTime) =>
+    `${time.toFormat("cccc")} ${timeOfDay(time)}`;
+  const end = first.hasSame(last, "day") ? timeOfDay(last) : write(last);
+  return `${write(first)} to ${end} ${isCentralTime(opens) ? "CT" : "your time"}`;
 };
 
 /**
@@ -111,23 +103,16 @@ export const askedWithChoices = (question: string) =>
     ? `${question.slice(0, -1)} = ?$`
     : question;
 
-/** "January 1 to 2", or "January 1" when all is on one day, in Central Time. */
+/** "January 1 to 2", or "January 1" when all is on one day, in the time zone of the device. */
 export const datesOf = ({
   opens_at: opens,
   closes_at: closes,
 }: Pick<Tournament, "opens_at" | "closes_at">) => {
-  const [first, last] = [opens, closes].map((x) =>
-    DateTime.fromISO(x, { zone: CENTRAL }),
-  );
+  const [first, last] = [DateTime.fromISO(opens), DateTime.fromISO(closes)];
   const start = first.toFormat("LLLL d");
   if (first.hasSame(last, "day")) return start;
   return `${start} to ${last.toFormat(first.hasSame(last, "month") ? "d" : "LLLL d")}`;
 };
-
-/** The same, once for all tests of a competition. */
-export const allDatesOf = (tests: Parameters<typeof datesOf>[0][]) => [
-  ...new Set(tests.map(datesOf)),
-];
 
 /** "March 31", in the time zone of the device. */
 export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");

@@ -631,7 +631,7 @@ const main = async () => {
   const lastTest = () => Object.values(contest.state.entries).at(-1);
   const openCompetitions = async () => {
     await phone.tapWhenStill("Compete");
-    await phone.find("Virtual math competition");
+    await phone.find("Free virtual math competition");
     await sleep(500);
   };
   // Apple allows no word about paying on the website.
