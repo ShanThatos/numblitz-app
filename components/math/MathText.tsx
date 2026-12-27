@@ -15,6 +15,8 @@ export interface MathTextProps {
   color?: string;
   align?: "left" | "center" | "right";
   lineHeight?: number;
+  /** Never breaks words. iOS may break a label whose width it rounded down. */
+  isOneLine?: boolean;
 }
 
 /** Draws a formula, with its baseline `top` below its upper edge. */
@@ -86,6 +88,7 @@ export const MathText = memo(function MathText({
   color,
   align = "left",
   lineHeight = 1.4,
+  isOneLine,
 }: MathTextProps) {
   const colors = useColors();
   const ink = color ?? colors.fg;
@@ -117,7 +120,10 @@ export const MathText = memo(function MathText({
     .flatMap((piece) => (piece.type === "tex" ? piece.boxes : []));
   if (!boxes.length) {
     return (
-      <NativeText style={{ ...style, lineHeight: size * lineHeight }}>
+      <NativeText
+        style={{ ...style, lineHeight: size * lineHeight }}
+        {...(isOneLine && { numberOfLines: 1, ellipsizeMode: "clip" })}
+      >
         {line.words.map((word, i) => (
           <Fragment key={i}>
             {i ? " " : ""}
@@ -178,7 +184,7 @@ export const MathText = memo(function MathText({
       role="img"
       style={{
         flexDirection: "row",
-        flexWrap: "wrap",
+        flexWrap: isOneLine ? "nowrap" : "wrap",
         justifyContent: JUSTIFY[align],
         columnGap: size * 0.27,
         rowGap: Math.max(0, size * (lineHeight - LINE)),

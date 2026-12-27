@@ -1,3 +1,4 @@
+import { Problem } from "~/components/screens/tournament/Problem";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { ALL_GRADES } from "~/lib/tournament";
@@ -7,11 +8,14 @@ import { Pressable, View } from "react-native";
 export function StudentFields({
   name,
   grade,
+  missing,
   onChangeName,
   onChangeGrade,
 }: {
   name: string;
   grade: number | undefined;
+  /** What was left out when the button was pressed. */
+  missing?: "name" | "grade";
   onChangeName: (name: string) => void;
   onChangeGrade: (grade: number) => void;
 }) {
@@ -28,6 +32,7 @@ export function StudentFields({
         autoCorrect={false}
         autoComplete="off"
       />
+      <Problem>{missing === "name" ? "Add the student’s name." : ""}</Problem>
       <View className="gap-1.5">
         <Text className="text-[17px] font-semibold">Grade</Text>
         <View role="radiogroup" aria-label="Grade" className="flex-row gap-1.5">
@@ -58,6 +63,7 @@ export function StudentFields({
           ))}
         </View>
       </View>
+      <Problem>{missing === "grade" ? "Pick a grade." : ""}</Problem>
     </>
   );
 }

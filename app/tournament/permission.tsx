@@ -73,9 +73,9 @@ export default function TournamentPermissionScreen() {
   return (
     <PlainPage title={`Your permission for ${firstName}`}>
       <Text className="text-lg leading-7">
-        We save {firstName}’s name, grade, sign-in email, test and practice
-        results, and your email. Others see “{publicName(student.name)}”, the
-        grade and the score.
+        We save {firstName}’s name and grade, test and practice results, your
+        email, and the email used to sign in. Others see “
+        {publicName(student.name)}”, the grade and the score.
       </Text>
       <Text className="text-lg leading-7">
         To take back your permission, delete {firstName}’s account. This also

@@ -55,7 +55,7 @@ export const AccessCode = ({
         autoComplete="off"
       />
       <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Button look="outline" loading={isSending} onPress={() => void send()}>
         Use this code
       </Button>
     </View>

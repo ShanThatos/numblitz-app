@@ -147,7 +147,7 @@
     },
     {
       "name": "roman_numerals",
-      "question": "What is MMCMXXX as an arabic numeral?",
+      "question": "What is MMCMXXX as an Arabic numeral?",
       "choices": null,
       "answer": "$2930$",
       "format": "number",

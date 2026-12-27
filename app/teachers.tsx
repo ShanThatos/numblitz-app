@@ -202,7 +202,7 @@ const Prints = () => {
       ))}
       <Text className="text-[15px] text-soft">
         {left
-          ? `${left.toString()} of 10 left this month`
+          ? `${left.toString()} of 10 new tests left this month`
           : "You printed all 10 new tests for this month. You can still print the ones below again."}
       </Text>
       <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
