@@ -849,7 +849,17 @@
         ]
       }
     ],
-    null,
+    [
+      {
+        "name": "Fractions, Decimals & Percents",
+        "steps": [
+          {
+            "do": "Know this one by heart.",
+            "math": ["$\\frac{2}{5} = .4 = 40\\%$"]
+          }
+        ]
+      }
+    ],
     null,
     [
       {
@@ -1077,8 +1087,7 @@
       {
         "name": "Cubes & Higher Powers",
         "steps": [
-          { "do": "Square the number first.", "math": ["$8^2 = 64$"] },
-          { "do": "Multiply by 8 once more.", "math": ["$64 \\times 8 = 512$"] }
+          { "do": "Know this one by heart.", "math": ["$8^{3} = 512$"] }
         ]
       }
     ],

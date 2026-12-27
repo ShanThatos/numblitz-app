@@ -863,16 +863,7 @@
     [
       {
         "name": "Squares",
-        "steps": [
-          {
-            "do": "13 is 3 away from 10. Go 3 down and 3 up from 13, and multiply those two numbers.",
-            "math": ["$10 \\times 16 = 160$"]
-          },
-          {
-            "do": "That is always $3^2$ less than the square, so add $3^2$.",
-            "math": ["$3^2 = 9$", "$160 + 9 = 169$"]
-          }
-        ]
+        "steps": [{ "do": "Know this one by heart.", "math": ["$13^2 = 169$"] }]
       }
     ],
     [
@@ -1061,8 +1052,7 @@
       {
         "name": "Cubes & Higher Powers",
         "steps": [
-          { "do": "Square the number first.", "math": ["$5^2 = 25$"] },
-          { "do": "Multiply by 5 once more.", "math": ["$25 \\times 5 = 125$"] }
+          { "do": "Know this one by heart.", "math": ["$5^{3} = 125$"] }
         ]
       }
     ],
@@ -1215,12 +1205,7 @@
     [
       {
         "name": "Squares",
-        "steps": [
-          {
-            "do": "Which number times itself is 100?",
-            "math": ["$10 \\times 10 = 100$"]
-          }
-        ]
+        "steps": [{ "do": "Know this one by heart.", "math": ["$10^2 = 100$"] }]
       }
     ],
     [
@@ -1279,7 +1264,7 @@
         "steps": [
           {
             "do": "Only the 5 has the factorial sign. Work out 5! first.",
-            "math": ["$5! = 5 \\times 4 \\times 3 \\times 2 = 120$"]
+            "math": ["$5! = 120$"]
           },
           { "do": "Subtract 36.", "math": ["$120 - 36 = 84$"] }
         ]
@@ -1351,12 +1336,8 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Start from the eighth to know by heart.",
-            "math": ["$\\frac{1}{8} = .125$"]
-          },
-          {
-            "do": "$.625$ is 5 times as much.",
-            "math": ["$5 \\times .125 = .625$, so it is $\\frac{5}{8}$"]
+            "do": "Know this one by heart.",
+            "math": ["$\\frac{5}{8} = .625 = 62\\frac{1}{2}\\%$"]
           }
         ]
       }
@@ -1802,12 +1783,8 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "A whole is 100%. Divide it by the bottom, 11.",
-            "math": ["$100\\% \\div 11 = 9\\frac{1}{11}\\%$"]
-          },
-          {
-            "do": "Multiply by the top, 8.",
-            "math": ["$9\\frac{1}{11}\\% \\times 8 = 72\\frac{8}{11}\\%$"]
+            "do": "Know this one by heart.",
+            "math": ["$\\frac{8}{11} = .\\overline{72} = 72\\frac{8}{11}\\%$"]
           }
         ]
       }
