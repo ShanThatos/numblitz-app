@@ -116,13 +116,13 @@ const getProblems = async (trick, amount) => {
   return (await response.json()).problems;
 };
 
-const getSteps = async (problem) => {
+const getSolutions = async (problem) => {
   const response = await fromProblemServer("/steps", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ trick: problem.name, problems: [problem] }),
   });
-  return response.ok ? ((await response.json()).steps?.[0] ?? null) : null;
+  return response.ok ? ((await response.json()).solutions?.[0] ?? null) : null;
 };
 
 // The parts of the database that belong to one account.
@@ -344,7 +344,7 @@ const handle = async (request, body) => {
       body: sent,
       signedIn,
       token: "test-token-hash",
-      getSteps,
+      getSolutions,
     });
     if (answer) {
       const student = path === "/student" ? sent : contest.state.student;

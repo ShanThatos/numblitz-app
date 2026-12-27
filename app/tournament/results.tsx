@@ -5,12 +5,13 @@ import {
   useTestReview,
   useTournaments,
 } from "~/api/tournaments";
-import { Misses, missesTitle } from "~/components/screens/tournament/Misses";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
+import { WholeTest } from "~/components/screens/tournament/WholeTest";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
+import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -26,7 +27,7 @@ import {
 import { cn } from "~/lib/utils";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 const INK = "#121014";
 /** After these, only the student's own place is shown. */
@@ -40,33 +41,16 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
   const shown = entries.filter((entry, i) => i < SHOWN || entry.you);
   return (
     <View className="gap-3">
-      <View role="tablist" className="flex-row gap-2">
-        {[true, false].map((isGrade) => (
-          <Pressable
-            key={isGrade.toString()}
-            role="tab"
-            aria-selected={byGrade === isGrade}
-            onPress={() => {
-              setByGrade(isGrade);
-            }}
-            className={cn(
-              "h-11 justify-center rounded-xl border px-4 active:opacity-70",
-              byGrade === isGrade
-                ? "border-strong bg-strong"
-                : "border-line bg-card",
-            )}
-          >
-            <Text
-              className={cn(
-                "font-semibold",
-                byGrade === isGrade && "text-onstrong",
-              )}
-            >
-              {isGrade ? `Grade ${grade.toString()}` : LEVELS[ranking.level]}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <Tabs
+        tabs={[
+          { key: "grade", label: `Grade ${grade.toString()}` },
+          { key: "level", label: LEVELS[ranking.level] },
+        ]}
+        active={byGrade ? "grade" : "level"}
+        onPress={(key) => {
+          setByGrade(key === "grade");
+        }}
+      />
       <View className="overflow-hidden rounded-[18px] border border-line bg-card">
         {shown.map((entry, i) => {
           const weight = entry.you ? "font-bold" : "font-normal";
@@ -173,16 +157,14 @@ export default function TournamentResultsScreen() {
           }
           footer={
             !isPractice &&
-            missed > 0 && (
+            review.out && (
               <Button
                 look={wide ? "deep" : "strong"}
                 onPress={() => {
-                  router.push(`/tournament/misses?entry=${entry}`);
+                  router.push(`/tournament/review?entry=${entry}`);
                 }}
               >
-                {missed === 1
-                  ? "See my miss"
-                  : `See my ${missed.toString()} misses`}
+                See the whole test
               </Button>
             )
           }
@@ -193,27 +175,13 @@ export default function TournamentResultsScreen() {
                 Results come out {dayAndHour(review.results_at)}
               </Text>
               <Text className="leading-[22px]">
-                Come back then to see your rank and go over your misses.
+                Come back then to see your rank and the whole test with
+                solutions.
               </Text>
             </View>
           ) : isPractice ? (
             // Nobody else took it, so there are no places to show.
-            missed === 0 ? (
-              review.reached > 0 && (
-                <Text className="text-xl font-bold">No misses!</Text>
-              )
-            ) : (
-              <View className="gap-3">
-                <Text
-                  role="heading"
-                  aria-level={2}
-                  className="text-xl font-bold"
-                >
-                  {missesTitle(review)}
-                </Text>
-                <Misses review={review} isShort />
-              </View>
-            )
+            <WholeTest review={review} />
           ) : ranking && grade !== undefined ? (
             <Places ranking={ranking} grade={grade} />
           ) : (

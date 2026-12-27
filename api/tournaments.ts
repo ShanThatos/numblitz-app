@@ -46,6 +46,8 @@ export interface RunningTest {
   milliseconds_left: number;
   /** Up to the last question with an answer. The ones before it can be empty. */
   answers: string[];
+  /** Spent on each question so far. Empty at the start. */
+  seconds: number[];
   points: Points;
   questions: (SentProblem & { estimate: boolean })[];
 }
@@ -79,7 +81,11 @@ export interface TestReview extends Score {
   tricks: string[];
   questions: (SentProblem & { name: string; answer: string; exact?: number })[];
   answers: string[];
-  /** For each miss, how to work it out, or null where only the answer helps. */
+  /** In seconds, from start to finish. */
+  time?: number;
+  /** For each question. Empty for tests from before December 27, 2026. */
+  seconds?: number[];
+  /** For each question, how to work it out, or null where only the answer helps. */
   solutions?: (Solution[] | null)[];
 }
 
@@ -220,11 +226,18 @@ export const startMathPracticeTest = () =>
   ask<RunningTest>("/practice", { subject: "math" });
 
 /** Only new and changed answers are sent, so that a second device can't wipe any. */
-export const saveTest = (entry: string, changes: AnswerChanges) =>
-  ask("/save", { entry, changes });
+export const saveTest = (
+  entry: string,
+  changes: AnswerChanges,
+  /** Spent on each question so far. */
+  seconds: number[],
+) => ask("/save", { entry, changes, seconds });
 
-export const finishTest = (entry: string, changes: AnswerChanges) =>
-  ask("/finish", { entry, changes });
+export const finishTest = (
+  entry: string,
+  changes: AnswerChanges,
+  seconds: number[],
+) => ask("/finish", { entry, changes, seconds });
 
 interface TournamentList {
   member: boolean;

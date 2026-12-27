@@ -154,6 +154,7 @@ const start = (contest, subject) => {
       subject,
       questions: questionsFor(subject),
       answers: [],
+      seconds: [],
       startedAt: Date.now(),
       isFinished: false,
     };
@@ -163,6 +164,7 @@ const start = (contest, subject) => {
     entry: entry.id,
     milliseconds_left: entry.startedAt + MINUTES[subject] * 60_000 - Date.now(),
     answers: entry.answers,
+    seconds: entry.seconds,
     points: POINTS[subject],
     questions: entry.questions.map(
       ({ name: _, answer: __, exact, ...question }) => ({
@@ -173,8 +175,9 @@ const start = (contest, subject) => {
   };
 };
 
-const save = ({ entry: id, changes }) => {
+const save = ({ entry: id, changes, seconds = [] }) => {
   const entry = state.entries[id];
+  entry.seconds = seconds;
   for (const [index, answer] of Object.entries(changes)) {
     // Number sense is written with a pen.
     if (entry.subject === "math" || !entry.answers[index])
@@ -184,8 +187,8 @@ const save = ({ entry: id, changes }) => {
   return entry;
 };
 
-// `getSteps` asks the real server how to work out a problem.
-const review = async (entry, getSteps) => {
+// `getSolutions` asks the real server how to work out a problem.
+const review = async (entry, getSolutions) => {
   const isOut = !entry.contest || state.areResultsOut;
   const { score, ...rest } = grade(entry);
   const early = {
@@ -203,13 +206,9 @@ const review = async (entry, getSteps) => {
     tricks: entry.questions.map(({ name }) => name),
     questions: entry.questions,
     answers: entry.answers,
-    steps: await Promise.all(
-      entry.questions.map((question, i) =>
-        ["wrong", "skipped"].includes(rest.marks[i])
-          ? getSteps(question)
-          : null,
-      ),
-    ),
+    time: Math.round((entry.finishedAt - entry.startedAt) / 1000),
+    seconds: entry.seconds,
+    solutions: await Promise.all(entry.questions.map(getSolutions)),
   };
 };
 
@@ -256,7 +255,10 @@ const progress = () => {
 };
 
 /** Answers a request below /functions/v1/contest, or gives null. */
-const handle = async (route, { params, body, signedIn, token, getSteps }) => {
+const handle = async (
+  route,
+  { params, body, signedIn, token, getSolutions },
+) => {
   if (route === "GET ") {
     const all = contests();
     const student = signedIn ? state.student : null;
@@ -302,10 +304,10 @@ const handle = async (route, { params, body, signedIn, token, getSteps }) => {
       save(body);
       return { json: { saved: true } };
     case "POST /finish":
-      save(body).isFinished = true;
+      Object.assign(save(body), { isFinished: true, finishedAt: Date.now() });
       return { json: { finished: true } };
     case "GET /review":
-      return { json: await review(entry, getSteps) };
+      return { json: await review(entry, getSolutions) };
     case "GET /ranking": {
       const contest = contests().find(({ id }) => id === params.get("contest"));
       const own = Object.values(state.entries).find(

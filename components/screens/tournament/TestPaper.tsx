@@ -19,6 +19,7 @@ import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
+import useQuestionTimes from "~/hooks/use-question-times";
 import useQuizSpace from "~/hooks/use-quiz-space";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -164,9 +165,11 @@ interface TestPaperProps {
   endsAt: number;
   /** Given before, to go on with them. */
   firstAnswers: string[];
-  onAnswer: (changes: AnswerChanges) => void;
+  /** Spent on each question before. */
+  firstSeconds: number[];
+  onAnswer: (changes: AnswerChanges, seconds: number[]) => void;
   /** Called once. */
-  onFinish: () => void;
+  onFinish: (seconds: number[]) => void;
   onLeave: () => void;
 }
 
@@ -177,6 +180,7 @@ export function TestPaper({
   points,
   endsAt,
   firstAnswers,
+  firstSeconds,
   onAnswer,
   onFinish,
   onLeave,
@@ -201,6 +205,8 @@ export function TestPaper({
   const [showsNumbers, setShowsNumbers] = useState(false);
   const [isAsking, setIsAsking] = useState(false);
 
+  // Before the answers are reported, so that their time is counted.
+  const secondsSoFar = useQuestionTimes(state, firstSeconds);
   const latestOnAnswer = useRef(onAnswer);
   useEffect(() => {
     latestOnAnswer.current = onAnswer;
@@ -208,15 +214,18 @@ export function TestPaper({
   const reported = useRef(answers);
   useEffect(() => {
     if (reported.current === answers) return;
-    latestOnAnswer.current(changesBetween(reported.current, answers));
+    latestOnAnswer.current(
+      changesBetween(reported.current, answers),
+      secondsSoFar(),
+    );
     reported.current = answers;
-  }, [answers]);
+  }, [answers, secondsSoFar]);
 
   const isFinished = useRef(false);
   const finish = () => {
     if (isFinished.current) return;
     isFinished.current = true;
-    onFinish();
+    onFinish(secondsSoFar(true));
   };
 
   const list = useRef<ComponentRef<typeof ScrollView>>(null);

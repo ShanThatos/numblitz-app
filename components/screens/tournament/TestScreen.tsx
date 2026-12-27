@@ -28,14 +28,18 @@ const TRY_LATER_MS = 30_000;
 /** Sends one request at a time, so that an older answer never arrives last. */
 const makeSaver = (
   entry: string,
+  /** Spent on each question so far. */
+  firstSeconds: number[],
   /** The test has ended, such as on a second device. */
   onOver: () => void,
 ) => {
   /** What the server doesn't have yet. */
   let unsaved: AnswerChanges = {};
+  let seconds = firstSeconds;
   let isBusy = false;
   let isWaiting = false;
-  const save = (changes: AnswerChanges) => {
+  const save = (changes: AnswerChanges, soFar: number[]) => {
+    seconds = soFar;
     unsaved = { ...unsaved, ...changes };
     isWaiting = true;
     if (isBusy) return;
@@ -45,7 +49,7 @@ const makeSaver = (
         isWaiting = false;
         const sent = unsaved;
         try {
-          await saveTest(entry, sent);
+          await saveTest(entry, sent, seconds);
           unsaved = Object.fromEntries(
             Object.entries(unsaved).filter(
               ([index, answer]) => sent[Number(index)] !== answer,
@@ -61,7 +65,7 @@ const makeSaver = (
       isBusy = false;
     })();
   };
-  return { save, unsaved: () => unsaved };
+  return { save, unsaved: () => unsaved, seconds: () => seconds };
 };
 
 /** The browser gets no names, because they would give the tricks away. */
@@ -112,7 +116,7 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
   const userId = session?.user.id;
 
   const [test, setTest] = useState<
-    | (Pick<RunningTest, "entry" | "answers" | "points"> & {
+    | (Pick<RunningTest, "entry" | "answers" | "seconds" | "points"> & {
         questions: PaperProblem[];
         endsAt: number;
         saver: ReturnType<typeof makeSaver>;
@@ -125,10 +129,10 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
   const [isSending, setIsSending] = useState(false);
 
   const send = useCallback(
-    async (entry: string, changes: AnswerChanges) => {
+    async (entry: string, changes: AnswerChanges, seconds: number[]) => {
       setIsSending(true);
       try {
-        await finishTest(entry, changes);
+        await finishTest(entry, changes, seconds);
         void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
         void queryClient.invalidateQueries({ queryKey: ["progress"] });
         router.replace(`/tournament/results?entry=${entry}`);
@@ -146,11 +150,16 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     try {
       const running = await request();
       setProblem("");
-      const { entry, answers, points } = running;
-      const saver = makeSaver(entry, () => void send(entry, saver.unsaved()));
+      const { entry, answers, seconds, points } = running;
+      const saver = makeSaver(
+        entry,
+        seconds,
+        () => void send(entry, saver.unsaved(), saver.seconds()),
+      );
       setTest({
         entry,
         answers,
+        seconds,
         points,
         questions: toPaper(running),
         endsAt: Date.now() + running.milliseconds_left,
@@ -174,7 +183,7 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     if (!unsent || isSending) return;
     const wait = failedTries <= QUICK_TRIES ? TRY_AGAIN_MS : TRY_LATER_MS;
     const timer = setTimeout(
-      () => void send(unsent.entry, unsent.saver.unsaved()),
+      () => void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds),
       wait,
     );
     return () => {
@@ -190,7 +199,9 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         text="Your last answers were not sent yet. Check your internet connection and stay on this page."
         action="Send again"
         loading={isSending}
-        onPress={() => void send(unsent.entry, unsent.saver.unsaved())}
+        onPress={() =>
+          void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds)
+        }
       />
     );
   }
@@ -217,7 +228,12 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
             endsAt={test.endsAt}
             firstAnswers={test.answers}
             onAnswer={test.saver.save}
-            onFinish={() => void send(test.entry, test.saver.unsaved())}
+            firstSeconds={test.seconds}
+            onFinish={(seconds) => {
+              // Kept for another try, if this one fails.
+              setTest({ ...test, seconds });
+              void send(test.entry, test.saver.unsaved(), seconds);
+            }}
             onLeave={goBack}
           />
         )

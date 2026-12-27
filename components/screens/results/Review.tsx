@@ -13,10 +13,11 @@ import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { WorkedSteps } from "./WorkedSteps";
 
-const MARK_COLORS: Record<Mark, string> = {
+const MARK_COLORS: Record<Mark | "not reached", string> = {
   right: "bg-good",
   wrong: "bg-bad",
   skipped: "bg-skip",
+  "not reached": "border border-line",
 };
 
 /** The number of a problem, colored by how it went. */
@@ -26,7 +27,7 @@ export const MarkNumber = ({
   star,
 }: {
   number: number;
-  mark: Mark;
+  mark: keyof typeof MARK_COLORS;
   /** Contests put one at each estimate. */
   star?: boolean;
 }) => (
