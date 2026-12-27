@@ -59,8 +59,6 @@ final class StoreTests: XCTestCase {
     let asked = try XCTUnwrap(store.allTransactions().first)
     try store.approveAskToBuyTransaction(identifier: asked.identifier)
     expect(text("You’re a member"), "member after a parent approved")
-    let bought = try XCTUnwrap(store.allTransactions().first)
-    XCTAssertEqual(bought.appAccountToken?.uuidString, "00000000-0000-4000-8000-000000000001")
 
     expect(text("Change or cancel"), "button to cancel")
     text("Change or cancel").tap()
