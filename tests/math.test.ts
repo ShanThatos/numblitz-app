@@ -2,7 +2,12 @@ import { execFileSync } from "node:child_process";
 import { decimalOf, percentOf } from "~/lib/decimals";
 import { layoutTex, toPath } from "~/lib/latex/layout";
 import { parseTex } from "~/lib/latex/parse";
-import { fromNotation, mathWidth, parseMathText } from "~/lib/math";
+import {
+  fromNotation,
+  mathWidth,
+  parseMathText,
+  toPlainText,
+} from "~/lib/math";
 
 test.each([
   ["$2 + 3 =$", "2 + 3 ="],
@@ -81,4 +86,10 @@ test.each([
 ])("%i/%i as a decimal and a percent", (top, bottom, decimal, percent) => {
   expect(decimalOf(top, bottom)).toBe(decimal);
   expect(percentOf(top, bottom)).toBe(percent);
+});
+
+test("n choose k is read and written the way people say it", () => {
+  const line = "${}_{12}C_3 = \\frac{12!}{3! \\times 9!}$";
+  expect(parseMathText(line)?.speech).toContain("12 choose 3 =");
+  expect(toPlainText("${}_8C_3$")).toBe("8C3");
 });
