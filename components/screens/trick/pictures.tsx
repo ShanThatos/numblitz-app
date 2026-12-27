@@ -348,6 +348,139 @@ const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
     )),
   );
 
+const STAR =
+  "M0-19l5.6 11.6 12.7 1.8-9.2 9 2.2 12.6L0 10l-11.3 6 2.2-12.6-9.2-9 12.7-1.8z";
+
+/** 2 cookies, 1 cookie and 1 cookie, with bars between them. */
+const StarsAndBars = () => (
+  <Picture
+    width={300}
+    height={64}
+    label="Two stars, a bar, one star, a bar, one star"
+  >
+    {Array.from("**|*|*", (sign, i) =>
+      sign === "|" ? (
+        <Rect
+          key={i}
+          x={i * 50 + 22}
+          y={6}
+          width={6}
+          height={52}
+          rx={3}
+          fill={DEEP}
+        />
+      ) : (
+        <Path key={i} x={i * 50 + 25} y={33} d={STAR} fill={WHITE} />
+      ),
+    )}
+  </Picture>
+);
+
+/** The number of ways to each corner, from A at the bottom left. */
+const GridPaths = () => {
+  const size = 62;
+  const xOf = (column: number) => column * size + 44;
+  const yOf = (row: number) => (2 - row) * size + 22;
+  const ways = [
+    [1, 1, 1, 1],
+    [1, 2, 3, 4],
+    [1, 3, 6, 10],
+  ];
+  return (
+    <Picture
+      width={size * 3 + 88}
+      height={size * 2 + 44}
+      label="A grid 3 wide and 2 tall. The ways to its corners, from the bottom: 1, 1, 1, 1, then 1, 2, 3, 4, then 1, 3, 6, 10"
+    >
+      {[0, 1, 2].map((row) => (
+        <Rect
+          key={`row${row.toString()}`}
+          x={xOf(0)}
+          y={yOf(row) - 2}
+          width={size * 3}
+          height={4}
+          fill={DEEP}
+        />
+      ))}
+      {[0, 1, 2, 3].map((column) => (
+        <Rect
+          key={`column${column.toString()}`}
+          x={xOf(column) - 2}
+          y={yOf(2)}
+          width={4}
+          height={size * 2}
+          fill={DEEP}
+        />
+      ))}
+      {ways.flatMap((numbers, row) =>
+        numbers.map((number, column) => (
+          <Fragment key={`${row.toString()} ${column.toString()}`}>
+            <Circle cx={xOf(column)} cy={yOf(row)} r={18} fill={WHITE} />
+            <Label x={xOf(column)} y={yOf(row) + 6}>
+              {number}
+            </Label>
+          </Fragment>
+        )),
+      )}
+      <Label x={12} y={yOf(0) + 7} size={20}>
+        A
+      </Label>
+      <Label x={xOf(3) + 32} y={yOf(2) + 7} size={20}>
+        B
+      </Label>
+    </Picture>
+  );
+};
+
+/** A shape on dots, with 7 of them inside and 10 on its border. */
+const DotShape = () => {
+  const size = 38;
+  const border = new Set([
+    "00",
+    "10",
+    "20",
+    "30",
+    "40",
+    "41",
+    "24",
+    "13",
+    "02",
+    "01",
+  ]);
+  const inside = new Set(["11", "21", "31", "12", "22", "32", "23"]);
+  return (
+    <Picture
+      width={size * 4 + 32}
+      height={size * 4 + 32}
+      label="A shape on a grid of dots, with 7 dots inside and 10 on its border"
+    >
+      <Path
+        d={`M16 ${(size * 4 + 16).toString()}h${(size * 4).toString()}v${(-size).toString()}L${(size * 2 + 16).toString()} 16L16 ${(size * 2 + 16).toString()}z`}
+        fill="#FBDDD6"
+        stroke={DEEP}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      {Array.from({ length: 25 }, (_, i) => {
+        const x = i % 5;
+        const y = Math.floor(i / 5);
+        const name = `${x.toString()}${y.toString()}`;
+        return (
+          <Circle
+            key={name}
+            cx={x * size + 16}
+            cy={(4 - y) * size + 16}
+            r={border.has(name) || inside.has(name) ? 7 : 3.5}
+            fill={
+              border.has(name) ? DEEP : inside.has(name) ? "#D8735A" : BROWN
+            }
+          />
+        );
+      })}
+    </Picture>
+  );
+};
+
 /** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
   eleven: <NeighborSums />,
@@ -953,6 +1086,83 @@ export const PICTURES: Record<string, ReactNode> = {
         strokeLinejoin="round"
       />
       <Towers heights={[5, 5, 5]} x={172} />
+    </Picture>
+  ),
+  starsbars: <StarsAndBars />,
+  gridpaths: <GridPaths />,
+  pick: <DotShape />,
+  venn: (
+    <Picture
+      width={300}
+      height={176}
+      label="Two circles that overlap: 10 only soccer, 5 both, 7 only piano"
+    >
+      <Circle cx={110} cy={102} r={70} fill={WHITE} />
+      <Circle cx={190} cy={102} r={70} fill="#FBDDD6" />
+      <Path
+        d="M150 44.6a70 70 0 0 1 0 114.8a70 70 0 0 1 0-114.8z"
+        fill="#D8735A"
+      />
+      <Circle
+        cx={110}
+        cy={102}
+        r={70}
+        fill="none"
+        stroke={DEEP}
+        strokeWidth={4}
+      />
+      <Circle
+        cx={190}
+        cy={102}
+        r={70}
+        fill="none"
+        stroke={DEEP}
+        strokeWidth={4}
+      />
+      <Label x={84} y={20}>
+        soccer 15
+      </Label>
+      <Label x={218} y={20}>
+        piano 12
+      </Label>
+      <Label x={82} y={110} size={26}>
+        10
+      </Label>
+      <Label x={150} y={110} size={26}>
+        5
+      </Label>
+      <Label x={218} y={110} size={26}>
+        7
+      </Label>
+    </Picture>
+  ),
+  scale: (
+    <Picture
+      width={260}
+      height={158}
+      label="A small square, and one with sides 3 times as long, which holds 9 of them"
+    >
+      <Rect x={14} y={82} width={42} height={42} rx={6} fill={WHITE} />
+      <Label x={35} y={148}>
+        1
+      </Label>
+      {Array.from({ length: 9 }, (_, i) => (
+        <Rect
+          key={i}
+          x={110 + (i % 3) * 42}
+          y={(i - (i % 3)) * 14}
+          width={39}
+          height={39}
+          rx={6}
+          fill={i === 6 ? WHITE : "#FBDDD6"}
+        />
+      ))}
+      <Label x={172} y={148}>
+        3
+      </Label>
+      <Label x={248} y={68}>
+        3
+      </Label>
     </Picture>
   ),
 };

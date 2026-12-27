@@ -110,6 +110,28 @@ check 42/6+4
 - 42 ÷ 6 = 7, because the × is outside the parentheses
 - 7 + 4 = 11
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
+## Ages & numbers in a row
+when A story tells you how the numbers are connected. Write all of them with one $x$
+when Tests say **consecutive** numbers. That means numbers in a row
+? Mia is 3 times as old as Leo. In 6 years, she will be 2 times as old. How old is Leo now? ==> 6
+check 6
+1. Call one of the numbers $x$, and write the others with it.
+- Leo is $x$ and Mia is $3x$. In 6 years: $x + 6$ and $3x + 6$
+2. Turn the story into an equation.
+- $3x + 6 = 2(x + 6)$
+3. Solve it.
+- $3x + 6 = 2x + 12$ ; $x + 6 = 12$ ; 12 − 6 = 6
++ Numbers in a row: call the middle one $x$ : Three whole numbers in a row add up to 72. What is the largest? ==> 25
+check 25
+- $x - 1$, $x$ and $x + 1$
+- $3x = 72$
+- 72 ÷ 3 = 24 ; 24 + 1 = 25
++ Odd or even numbers in a row are 2 apart : Four odd numbers in a row add up to 104. What is the smallest? ==> 23
+check 23
+- $x$, $x + 2$, $x + 4$ and $x + 6$
+- $4x + 12 = 104$
+- 104 − 12 = 92 ; 92 ÷ 4 = 23
+tip An odd count of numbers in a row adds up to the middle one × how many there are. So 3 in a row always make a multiple of 3.
 ## Proportions
 = $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
 ? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
@@ -304,6 +326,42 @@ check 16+90
 check 48/12
 - 48 is the sum times the difference
 - 48 ÷ 12 = 4
+## $x + \frac{1}{x}$
+= $x^2 + \frac{1}{x^2} = \left(x + \frac{1}{x}\right)^2 - 2$
+= $x^2 + \frac{1}{x^2} = \left(x - \frac{1}{x}\right)^2 + 2$
+when You know $x + \frac{1}{x}$. You never need $x$ itself
+? $x + \frac{1}{x} = 5$. What is $x^2 + \frac{1}{x^2}$? ==> 23
+check 23
+1. Square the number you know.
+- 5^2 = 25
+2. Squaring makes a middle part: 2 × $x$ × $\frac{1}{x}$ = 2. Take it away.
+- 25 − 2 = 23
++ With a minus: add 2 : $x - \frac{1}{x} = 4$. What is $x^2 + \frac{1}{x^2}$? ==> 18
+check 18
+- 4^2 = 16
+- 16 + 2 = 18
++ The 4th power: do it twice : $x + \frac{1}{x} = 3$. What is $x^4 + \frac{1}{x^4}$? ==> 47
+check 47
+- 3^2 = 9 ; 9 − 2 = 7
+- 7^2 = 49 ; 49 − 2 = 47
+tip For cubes: if $x + \frac{1}{x} = k$, then $x^3 + \frac{1}{x^3} = k^3 - 3k$. With $k = 3$, that is 27 − 9 = 18.
+why It is the rule $a^2 + b^2 = (a + b)^2 - 2ab$ with $b = \frac{1}{x}$. Then $ab$ is just 1.
+## Add them all
+when Each equation leaves out one of the letters
+? $x + y = 11$, $y + z = 15$ and $x + z = 12$. What is $x + y + z$? ==> 19
+check 19
+1. Add all the equations.
+- 11 + 15 + 12 = 38
+2. Each letter is in there twice. Take half.
+- 38 ÷ 2 = 19
++ One letter: take away the pair without it : $x + y = 9$, $y + z = 14$ and $x + z = 11$. What is $z$? ==> 8
+check 17-9
+- 9 + 14 + 11 = 34
+- 34 ÷ 2 = 17 ; 17 − 9 = 8
++ Products: multiply them all, then take the root : $a$, $b$ and $c$ are positive. $ab = 6$, $bc = 15$ and $ac = 10$. What is $abc$? ==> 30
+check 30
+- 6 × 15 × 10 = 900. Each letter is in there twice, so that is $abc \times abc$
+- $\sqrt{900} = 30$
 
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
@@ -401,6 +459,32 @@ check Math.hypot(16,12)
 - $\sqrt{256 + 144} = \sqrt{400} = 20$
 tip The direction doesn’t matter for distance, so drop any minus sign.
 table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
+## Slide, turn & mirror
+| mirror in the $x$-axis : $(x, y)$ turns into $(x, -y)$
+| mirror in the $y$-axis : $(x, y)$ turns into $(-x, y)$
+| mirror in the line $y = x$ : $(x, y)$ turns into $(y, x)$
+| turn 90° left around $(0, 0)$ : $(x, y)$ turns into $(-y, x)$
+| turn 90° right around $(0, 0)$ : $(x, y)$ turns into $(y, -x)$
+| turn 180° around $(0, 0)$ : $(x, y)$ turns into $(-x, -y)$
+? $(3, -5)$ is reflected in the $x$-axis, and then moved 4 to the left. It lands on $(h, k)$. What is $h + k$? ==> 4
+check -1+5
+1. Do the first move.
+- $(3, 5)$: the $x$-axis is the mirror, so only $y$ changes its sign
+2. Do the next move with the new point.
+- 3 − 4 = −1, so $(-1, 5)$
+3. Answer the question.
+- −1 + 5 = 4
++ A turn to the left: swap the numbers, then change the sign of the new first one : $(4, 1)$ is turned 90° counterclockwise around $(0, 0)$. It lands on $(h, k)$. What is $h$? ==> −1
+check -1
+- $(-1, 4)$
+- There is no second move
+- $h = -1$
++ Another mirror line: go the same distance to the other side : $(2, 7)$ is reflected in the line $x = 5$. It lands on $(h, k)$. What is $h$? ==> 8
+check 8
+- 5 − 2 = 3 to the line, and 3 more: 5 + 3 = 8
+- There is no second move
+- $h = 8$
+tip A slide is a **translation**, a mirror is a **reflection**, and a turn is a **rotation**. Counterclockwise means to the left, and clockwise to the right.
 
 # quadratic_roots
 > The roots are the values of $x$ that make the equation true. You can often answer without finding them.
@@ -414,12 +498,12 @@ say 4 works too. A quadratic never has more than two roots.
 learn Factoring shows them
 say When two factors multiply to 0, one of them must be 0.
 show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
-learn The sum and product of the roots
-say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots. The 8 is 2 × 4, their **product**.
+learn Vieta’s formulas
+say Look at the 6 and the 8. The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front. It is named after François Viète, Vieta in Latin.
 learn The middle of the graph
 say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
 show {2 + 4/2} = 3
-## Sum & product
+## Vieta’s formulas
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$
 | product : $\frac{c}{a}$
@@ -437,7 +521,51 @@ check -6/3
 check 1/2+1/3
 - $a = 1$, $b = -5$, $c = 6$
 - The sum is 5 and the product is 6, so {5/6}
-why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there.
+why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there. These are **Vieta’s formulas**.
+## Both roots together
+= $r^2 + s^2 = (r + s)^2 - 2rs$
+= $(r - s)^2 = (r + s)^2 - 4rs$
+@ $r$ and $s$ = the two roots
+when They ask for something made of both roots. You never need the roots themselves
+? $r$ and $s$ are the roots of $x^2 - 7x + 5 = 0$. What is $r^2 + s^2$? ==> 39
+check 49-10
+1. Find the sum and the product with Vieta’s formulas.
+- $r + s = 7$ and $rs = 5$
+2. Write what they ask with $r + s$ and $rs$.
+- $r^2 + s^2 = (r + s)^2 - 2rs$
+3. Put the numbers in.
+- 7^2 − 2 × 5 = 39
++ How far apart are they? : What is the positive difference of the roots of $x^2 - 9x + 14 = 0$? ==> 5
+check 5
+- $r + s = 9$ and $rs = 14$
+- $(r - s)^2 = (r + s)^2 - 4rs$
+- 9^2 − 4 × 14 = 25 = 5^2
++ Multiply out first : $r$ and $s$ are the roots of $x^2 - 6x + 4 = 0$. What is $(r + 1)(s + 1)$? ==> 11
+check 11
+- $r + s = 6$ and $rs = 4$
+- $(r + 1)(s + 1) = rs + (r + s) + 1$
+- 4 + 6 + 1 = 11
+## Cubics
+= $ax^3 + bx^2 + cx + d = 0$
+when An equation has an $x^3$ in it. This is a **cubic**. It has 3 roots, but some can be equal, or not real numbers
+| sum of the 3 roots : $-\frac{b}{a}$
+| product of each pair, added : $\frac{c}{a}$
+| product of all 3 : $-\frac{d}{a}$
+? What is the sum of the roots of $2x^3 - 12x^2 + 5x - 8 = 0$? ==> 6
+check 6
+1. Find $a$, $b$, $c$ and $d$, with their signs. A missing term is 0.
+- $a = 2$, $b = -12$, $c = 5$, $d = -8$
+2. Put them in the formula you need. The signs go −, +, −.
+- $-\frac{b}{a} = \frac{12}{2} = 6$
++ The product : What is the product of the roots of $2x^3 - 12x^2 + 5x - 8 = 0$? ==> 4
+check 4
+- $a = 2$, $b = -12$, $c = 5$, $d = -8$
+- $-\frac{d}{a} = \frac{8}{2} = 4$
++ Pairs : The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are $p$, $q$ and $r$. What is $pq + pr + qr$? ==> 11
+check 11
+- $a = 1$, $b = -6$, $c = 11$, $d = -6$
+- $\frac{c}{a} = 11$
+tip The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are 1, 2 and 3. Check it: 1 × 2 + 1 × 3 + 2 × 3 = 11
 ## The other root
 = $\text{other root} = \text{sum} - \text{root}$
 ? One root of $x^2 - 12x + 32 = 0$ is 4. What is the other? ==> 8
@@ -620,6 +748,33 @@ check 32-12+1
 - 2 × 4^2 = 32 ; 3 × 4 = 12
 - 32 − 12 + 1 = 21
 tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.
+## Simon’s trick
+= $xy + ax + by + ab = (x + b)(y + a)$
+@ $a$, $b$ = the numbers in front of $x$ and $y$
+when An equation has $xy$, $x$ and $y$ in it, with no number in front of $xy$, and you look for whole numbers
+learn One piece of the box is missing
+say $xy + x + y$ is three pieces of a box. The missing piece is a 1. Add it to both sides, and you can factor.
+box $x$ , 1 by $y$ , 1 > $xy$ , $x$ ; $y$ , 1
+show $xy + x + y + 1 = (x + 1)(y + 1)$
+? $x$ and $y$ are positive whole numbers, and $xy + x + y = 34$. What is $x + y$? ==> 10
+check 4*6+4+6===34?10:0
+1. Add the missing piece to both sides. It is the two numbers in front of $x$ and $y$, multiplied.
+- $xy + x + y + 1 = 35$
+2. Factor.
+- $(x + 1)(y + 1) = 35$
+3. Try the factor pairs. 1 × 35 would make one letter 0.
+- 5 × 7 = 35, so 4 and 6 ; 4 + 6 = 10
++ Bigger numbers in front : $x$ and $y$ are positive whole numbers, and $xy + 5x + 2y = 45$. What is $x + y$? ==> 9
+check 3*6+15+12===45?9:0
+- $xy + 5x + 2y + 10 = 55$
+- $(x + 2)(y + 5) = 55$
+- $x + 2$ is more than 2, and $y + 5$ is more than 5. Only 5 × 11 = 55 fits, so $x = 3$ and $y = 6$ ; 3 + 6 = 9
++ A rectangle: area and perimeter are the same number : A rectangle has whole-number sides. Its area and its perimeter are the same number, and it is not a square. What is that number? ==> 18
+check 18
+- $xy = 2x + 2y$, so $xy - 2x - 2y + 4 = 4$
+- $(x - 2)(y - 2) = 4$
+- 2 × 2 makes the square, so take 1 × 4 = 4. The sides are 3 and 6 ; 3 × 6 = 18
+tip Many people know this as **Simon’s Favorite Factoring Trick**.
 
 # absolute_value
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.

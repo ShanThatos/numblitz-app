@@ -349,6 +349,27 @@ check 27/90
 - {27/90} = {3/10}
 - {3/10} × 100 = 30
 tip From 40 to 50 is 25% up, but from 50 to 40 is only 20% down. The old number is different.
+## One after another
+= +20% then −20% is × 1.2 × .8
+when Percents follow each other. Never add them, because each one is of a new number
+? A price goes up 20%, and then the new price goes down 20%. What percent of the first price is it now? ==> 96
+check 96
+1. Turn each percent into a number to multiply by.
+- 1 + .2 = 1.2 ; 1 − .2 = .8
+2. Multiply them.
+- 1.2 × .8 = .96
+3. Read it as a percent. 100% is where you started.
+- 96%
++ Two discounts : A coat is 50% off, and then another 20% off. What percent off is that in all? ==> 60
+check 60
+- 1 − .5 = .5 ; 1 − .2 = .8
+- .5 × .8 = .4
+- You pay 40%, so 100 − 40 = 60
++ Length and width : The length and the width of a rectangle grow by 10%. By what percent does its area grow? ==> 21
+check 21
+- 1 + .1 = 1.1, for each side
+- 1.1 × 1.1 = 1.21
+- 121 − 100 = 21
 ## Simple interest
 = $\text{interest} = \text{money} \times \text{rate} \times \text{years}$
 ? How much simple interest do 600 dollars earn in 3 years at 4% a year? ==> 72
