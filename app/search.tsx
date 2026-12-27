@@ -191,7 +191,7 @@ export default function SearchScreen() {
       >
         <View className="flex-row items-center gap-1.5 py-3 pl-1 pr-3">
           <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
-          <View className="h-14 flex-1 flex-row items-center rounded-2xl border-2 border-fg bg-card pl-3.5">
+          <View className="h-14 flex-1 flex-row items-center rounded-2xl border-2 border-tick bg-card pl-3.5">
             <TextBox
               ref={input}
               autoFocus

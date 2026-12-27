@@ -78,10 +78,10 @@ const Numbers = ({
             onPress(i);
           }}
           className={cn(
-            "h-9 items-center justify-center rounded-lg border-2 border-transparent bg-[rgba(255,255,255,0.62)] active:opacity-60",
-            answer && "bg-ink",
-            i === active && "border-ink",
-            i === active && !answer && "bg-[#fff]",
+            "h-9 items-center justify-center rounded-lg border-2 border-transparent bg-key active:opacity-60",
+            answer && "bg-deep",
+            i === active && "border-deep",
+            i === active && !answer && "bg-tile",
           )}
         >
           <Text
@@ -114,7 +114,7 @@ const Finish = ({
   if (open && !asking) {
     return (
       <Button
-        look="ink"
+        look="deep"
         onPress={() => {
           onAsk(true);
         }}
@@ -135,7 +135,7 @@ const Finish = ({
       <View className={wide ? "gap-2" : "flex-row gap-2"}>
         {open > 0 && (
           <Button
-            look="white"
+            look="tile"
             className={wide ? undefined : "flex-1"}
             onPress={() => {
               onAsk(false);
@@ -145,7 +145,7 @@ const Finish = ({
           </Button>
         )}
         <Button
-          look="ink"
+          look="deep"
           className={wide ? undefined : "flex-1"}
           onPress={onFinish}
         >
@@ -313,10 +313,10 @@ export function TestPaper({
       <View
         ref={paper}
         collapsable={false}
-        className="rounded-[18px] bg-[#fff] px-2 py-3"
+        className="rounded-[18px] bg-card px-2 py-3"
         style={{ width: paperWidth }}
       >
-        <Text className="px-3 pb-3 text-[15px] leading-[21px] text-[#5E4B47]">
+        <Text className="px-3 pb-3 text-[15px] leading-[21px] text-soft">
           {rulesFor(
             isAllChoices,
             points,
@@ -328,7 +328,7 @@ export function TestPaper({
             key={page}
             className={cn(
               "flex-row",
-              page > 0 && "mt-3 border-t border-[#EDB9AD] pt-3",
+              page > 0 && "mt-3 border-t border-line pt-3",
             )}
           >
             {starts(page, page + inColumn * columns, inColumn).map((first) => (
@@ -362,7 +362,6 @@ export function TestPaper({
         {!wide && (open > 0 || isAllChoices) && (
           <View className="px-2 pt-4">
             <Button
-              look="ink"
               onPress={() => {
                 setShowsNumbers(true);
                 setIsAsking(true);
@@ -444,7 +443,7 @@ export function TestPaper({
             setIsAsking(false);
             setShowsNumbers(!showsNumbers);
           }}
-          className="h-10 flex-row items-center gap-2 rounded-xl bg-[rgba(255,255,255,0.62)] px-3.5 active:opacity-60"
+          className="h-10 flex-row items-center gap-2 rounded-xl bg-key px-3.5 active:opacity-60"
         >
           <LayoutGrid size={18} strokeWidth={2.4} color={INK} />
           <Text className="text-ink font-semibold">{count}</Text>

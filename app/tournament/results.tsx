@@ -175,7 +175,7 @@ export default function TournamentResultsScreen() {
             !isPractice &&
             missed > 0 && (
               <Button
-                look={wide ? "ink" : "strong"}
+                look={wide ? "deep" : "strong"}
                 onPress={() => {
                   router.push(`/tournament/misses?entry=${entry}`);
                 }}

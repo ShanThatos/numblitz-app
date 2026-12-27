@@ -28,7 +28,7 @@ const rangeOf = (exact: number) => {
 const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
   const router = useRouter();
   const colors = useColors();
-  const { number, mark, problem, answer, exact, steps } = miss;
+  const { number, mark, problem, answer, exact, solutions } = miss;
   const rightAnswer = written(problem, problem.answer);
   // An answer in words would leave the question only a narrow column beside it.
   const isWordy = mathWidth(rightAnswer) > 5;
@@ -101,7 +101,9 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           </Pressable>
         )}
       </View>
-      {steps && <WorkedSteps steps={steps} problem={problem.question} />}
+      {solutions && (
+        <WorkedSteps solutions={solutions} problem={problem.question} />
+      )}
     </View>
   );
 };

@@ -22,7 +22,7 @@ jest.mock("~/api/progress", () => ({
 }));
 const mockSteps = jest.fn();
 jest.mock("~/api/steps", () => ({
-  useSteps: (...args: unknown[]) => mockSteps(...args) as unknown,
+  useSolutions: (...args: unknown[]) => mockSteps(...args) as unknown,
 }));
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
@@ -199,7 +199,13 @@ test("offers only the missed problems again after a good score", async () => {
 
 test("shows how to work out a missed problem, when asked", async () => {
   const steps = [{ do: "Count on from 2.", math: ["$2 + 3 = 5$"] }];
-  mockSteps.mockReturnValue([null, steps]);
+  mockSteps.mockReturnValue([
+    null,
+    [
+      { name: "Adding", steps },
+      { name: "The regular way", steps: [{ do: "Know it.", math: [] }] },
+    ],
+  ]);
   await render(resultsPage(["$5$", "$6$", "$7$", "$5$"]));
   // Only the misses are asked for.
   expect(mockSteps).toHaveBeenCalledWith("times_11", [
@@ -209,7 +215,8 @@ test("shows how to work out a missed problem, when asked", async () => {
   expect(screen.queryByText("Count on from 2.")).toBeNull();
   // The first miss has no steps, so there is one button.
   await fireEvent.press(screen.getByText("Show the steps"));
-  screen.getByText("Count on from 2.");
+  for (const text of ["Adding", "Count on from 2.", "The regular way"])
+    screen.getByText(text);
   await fireEvent.press(screen.getByText("Hide the steps"));
   expect(screen.queryByText("Count on from 2.")).toBeNull();
 });

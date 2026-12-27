@@ -52,7 +52,7 @@ const Key = ({
       role="button"
       aria-label={label}
       className={cn(
-        "flex-1 items-center justify-center rounded-[15px] bg-[#fff] active:scale-95 active:opacity-60 web:touch-none web:select-none web:transition web:duration-75",
+        "flex-1 items-center justify-center rounded-[15px] bg-tile active:scale-95 active:opacity-60 web:touch-none web:select-none web:transition web:duration-75",
         className,
       )}
       style={{ height }}
@@ -101,7 +101,7 @@ const Helper = ({
       label={label}
       height={height}
       onPress={onPress}
-      className={on ? "bg-ink" : "bg-[#FBDDD6]"}
+      className={on ? "bg-deep" : "bg-key"}
     >
       <View className="items-center">
         {typeof Symbol === "string" ? (
@@ -222,7 +222,7 @@ export function Keypad({
       key="backspace"
       label="Backspace"
       height={keyHeight}
-      className="bg-[#F6CFC6]"
+      className="bg-key"
       onPress={() => {
         press({ type: "backspace" });
       }}
@@ -308,7 +308,7 @@ export function Keypad({
       key="enter"
       label={enterLabel}
       height={keyHeight}
-      className="bg-ink"
+      className="bg-deep"
       onPress={onEnter}
     >
       <Text className="text-xl text-[#fff] font-semibold web:select-none">

@@ -160,7 +160,7 @@ const Prints = () => {
 
   const { tests, left, locked } = data;
   const maker = locked ? (
-    <View className="gap-3 rounded-[18px] border-2 border-fg bg-pale px-4 py-3.5">
+    <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
       <Text className="leading-6">
         New tests are part of the membership. You can still print the ones
         below.

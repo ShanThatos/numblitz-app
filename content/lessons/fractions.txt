@@ -152,6 +152,7 @@ when The number and the numerator are the same: 8 and 8
 - $(12 - 7)^2 = 5^2 = 25$ ; {25/12}
 - {25/12} = 2{1/12} ; Write $\underline{\frac{1}{12}}$, carry $\boxed{2}$
 - 7 − 5 = 2 ; 2 + [2] = 4 ; Write $\underline{4}$
+tip For small numbers, the regular way is just as quick: 5 × {5/3} = {25/3} = 8{1/3}
 why $a \times \frac{a}{b} = \frac{a^2}{b}$
 why $= \frac{(a - b)^2 + 2ab - b^2}{b}$
 why $= \frac{(a - b)^2}{b} + 2a - b$

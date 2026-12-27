@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { fontFamily } from "~/components/ui/Text";
 import { InputState } from "~/lib/quiz/input";
+import { useColors } from "~/lib/theme";
 import { Pressable, Text, View } from "react-native";
 
-const INK = "#121014";
-
-const Cursor = ({ height }: { height: number }) => {
+const Cursor = ({ height, color }: { height: number; color: string }) => {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const interval = setInterval(() => {
@@ -22,7 +21,7 @@ const Cursor = ({ height }: { height: number }) => {
         marginHorizontal: 1,
         height,
         borderRadius: 2,
-        backgroundColor: INK,
+        backgroundColor: color,
         opacity: visible ? 1 : 0,
       }}
     />
@@ -56,6 +55,9 @@ const Box = ({
   label,
   onPress,
 }: BoxProps) => {
+  const colors = useColors();
+  const ink = onPaper ? colors.fg : colors.ink;
+  const filled = onPaper ? colors.card : colors.tile;
   // Long answers shrink as they are typed, so the box gives no hint before that.
   const length = text.length + (negative ? 1 : 0);
   const fontSize = Math.min(size, (width - size * 0.8) / (length * 0.66 + 0.2));
@@ -64,8 +66,8 @@ const Box = ({
       <Text
         numberOfLines={1}
         style={{
-          color: highlighted ? "#fff" : INK,
-          backgroundColor: highlighted ? INK : undefined,
+          color: highlighted ? filled : ink,
+          backgroundColor: highlighted ? ink : undefined,
           fontFamily: fontFamily(700),
           fontSize,
           lineHeight: fontSize * 1.25,
@@ -87,12 +89,8 @@ const Box = ({
         paddingHorizontal: size * 0.3,
         borderRadius: size * 0.4,
         borderWidth: onPaper ? 2 : 3,
-        borderColor: active ? INK : "transparent",
-        backgroundColor: active
-          ? "#fff"
-          : onPaper
-            ? "#F1EBEA"
-            : "rgba(255,255,255,0.62)",
+        borderColor: active ? ink : "transparent",
+        backgroundColor: active ? filled : onPaper ? colors.blank : colors.key,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: centered ? "center" : "flex-end",
@@ -109,6 +107,7 @@ const Box = ({
             <Cursor
               key={`${cursor.toString()}-${text}`}
               height={fontSize * 0.95}
+              color={ink}
             />
           )}
           {piece(text.slice(cursor))}
@@ -124,7 +123,7 @@ interface AnswerBoxesProps {
   scale: number;
   /** Whether what is typed goes here. On a test there are more questions below each other. */
   active?: boolean;
-  /** On white, empty boxes need a color of their own. */
+  /** On the paper of a test, which is dark in dark mode, not on coral. */
   onPaper?: boolean;
   onPressBox: (box: number) => void;
 }
@@ -136,6 +135,7 @@ export function AnswerBoxes({
   onPaper,
   onPressBox,
 }: AnswerBoxesProps) {
+  const colors = useColors();
   const { boxes } = state;
   const box = (
     index: number,
@@ -174,7 +174,7 @@ export function AnswerBoxes({
             width: 118 * scale,
             height: 4 * scale,
             borderRadius: 2,
-            backgroundColor: INK,
+            backgroundColor: onPaper ? colors.fg : colors.ink,
           }}
         />
         {box(top + 1, "Bottom", 104, 36)}

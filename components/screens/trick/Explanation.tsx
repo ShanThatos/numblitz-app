@@ -24,7 +24,7 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
 const UseWhen = ({ reasons }: { reasons: string[] }) => {
   const colors = useColors();
   return (
-    <View className="gap-1.5 rounded-2xl border-2 border-fg bg-card px-3.5 py-3">
+    <View className="gap-1.5 rounded-2xl border-2 border-coral bg-card px-3.5 py-3">
       <Text className="font-bold">Use it when</Text>
       {reasons.map((reason) => (
         <View key={reason} className="flex-row items-center gap-2">

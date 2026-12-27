@@ -30,9 +30,9 @@ export function MathKeys({ onType }: { onType: (text: string) => void }) {
           onPress={() => {
             onType(types);
           }}
-          className="h-11 flex-1 items-center justify-center rounded-[10px] bg-ink active:opacity-70 dark:bg-pale"
+          className="h-11 flex-1 items-center justify-center rounded-[10px] bg-pale active:opacity-70"
         >
-          <Maths size={size} weight={600} color="#fff">
+          <Maths size={size} weight={600}>
             {shows}
           </Maths>
         </Pressable>

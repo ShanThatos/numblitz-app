@@ -5,7 +5,14 @@ import { colorScheme, useColorScheme } from "nativewind";
 import { Platform } from "react-native";
 import palettes from "./theme.json";
 
-/** `theme.json` also gives Tailwind its colors, such as `bg-page`. */
+/**
+ * `theme.json` also gives Tailwind its colors, such as `bg-page`. No large area is white in dark
+ * mode or black in light mode:
+ * - `strong` is the main button of a page, what is selected, and an answer.
+ * - On coral, which is the same in both modes, boxes are `tile` or the quieter `key`, and the main
+ *   button is `deep` with white text.
+ * - `blank` and `pen` are the empty boxes and the written answers on a test's paper.
+ */
 export type Colors = typeof palettes.light;
 
 /** For what cannot take a class name, such as icons and drawings. */

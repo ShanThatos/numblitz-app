@@ -70,7 +70,7 @@ export default function HomeScreen() {
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { families, level, isDone, failed, refresh } = useFamilies();
+  const { families, level, best, failed, refresh } = useFamilies();
   const [refreshing, setRefreshing] = useState(false);
   const [open, setOpen] = useState<string>();
 
@@ -119,7 +119,7 @@ export default function HomeScreen() {
                     large
                     tricks={selected.tricks}
                     level={level}
-                    isDone={isDone}
+                    best={best}
                     columns={width >= 1150 ? 3 : 2}
                   />
                 </Appear>
@@ -191,7 +191,7 @@ export default function HomeScreen() {
                   <LevelTiles
                     tricks={family.tricks}
                     level={level}
-                    isDone={isDone}
+                    best={best}
                     columns={width >= 560 ? 3 : 2}
                   />
                 </Family>

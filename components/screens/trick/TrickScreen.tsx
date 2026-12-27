@@ -72,8 +72,8 @@ export default function TrickScreen({
                     setCurrent(i);
                   }}
                   className={cn(
-                    "h-10 justify-center rounded-xl border-2 border-ink px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
-                    i === current && "bg-ink",
+                    "h-10 justify-center rounded-xl border-2 border-deep px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
+                    i === current && "bg-deep",
                   )}
                 >
                   <MathText
@@ -112,14 +112,14 @@ const Footer = ({
   return (
     <View className="flex-row gap-2.5">
       <Button
-        look={wide ? "white" : "coral"}
+        look={wide ? "tile" : "outline"}
         className="flex-[1.35] px-2"
         onPress={onPractice}
       >
         Practice
       </Button>
       <Button
-        look={wide ? "ink" : "strong"}
+        look={wide ? "deep" : "strong"}
         className="flex-1 px-2"
         onPress={onQuiz}
       >

@@ -18,7 +18,7 @@ export function TextField({ label, defaultValue, ...props }: TextFieldProps) {
       <Text className="text-[17px] font-semibold">{label}</Text>
       <TextBox
         aria-label={label}
-        className="h-14 rounded-2xl border border-line bg-card px-3.5 focus:border-fg web:outline-none"
+        className="h-14 rounded-2xl border border-line bg-card px-3.5 focus:border-tick web:outline-none"
         style={{
           color: colors.fg,
           fontFamily: fontFamily(500),
