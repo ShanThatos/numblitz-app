@@ -1,6 +1,6 @@
 import { useTestReview } from "~/api/tournaments";
-import { Misses, missesTitle } from "~/components/screens/tournament/Misses";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
+import { WholeTest } from "~/components/screens/tournament/WholeTest";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
@@ -10,7 +10,8 @@ import { ChevronLeft } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function TournamentMissesScreen() {
+/** A competition test, once the results are out. The results page itself has the ranks. */
+export default function TournamentReviewScreen() {
   useStatusBar("page");
   const { entry } = useLocalSearchParams<{ entry: string }>();
   const insets = useSafeAreaInsets();
@@ -27,18 +28,18 @@ export default function TournamentMissesScreen() {
     >
       <View className="flex-1 bg-page" style={{ paddingTop: insets.top }}>
         <ScrollView className="flex-1">
-          <View className="mx-auto w-full max-w-[640px] gap-3 px-4 pb-6 pt-2">
-            <View className="-ml-2 flex-row items-center gap-1 pb-1">
+          <View className="mx-auto w-full max-w-[640px] gap-5 px-4 pb-10 pt-2">
+            <View className="-ml-2 flex-row items-center gap-1">
               <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
               <Text
                 role="heading"
                 aria-level={1}
                 className="text-[25px] leading-8 tracking-tight font-bold"
               >
-                {review && missesTitle(review)}
+                Your test
               </Text>
             </View>
-            {review && <Misses review={review} />}
+            {review && <WholeTest review={review} />}
           </View>
         </ScrollView>
       </View>

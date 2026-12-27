@@ -24,7 +24,7 @@ export const gradesOf = (levels: Tournament["level"][]) => {
 const TEXAS = "America/Chicago";
 
 /** On one line: "4:50 PM" with a space that doesn’t break. */
-const clock = (time: DateTime) =>
+const timeOfDay = (time: DateTime) =>
   time.toFormat(time.minute ? "h:mm\u00A0a" : "h\u00A0a");
 
 const isTexasTime = (iso: string) =>
@@ -33,7 +33,7 @@ const isTexasTime = (iso: string) =>
 
 /** "4:50 PM", or "5:50 PM your time" outside Texas. */
 export const hour = (iso: string) =>
-  clock(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
+  timeOfDay(DateTime.fromISO(iso)) + (isTexasTime(iso) ? "" : " your time");
 
 /**
  * "January 2 at 9 AM", or "January 2 at 7:30 AM your time" outside Texas. With the date, because
@@ -59,7 +59,7 @@ export const hours = (
       : `${last.toFormat("cccc, LLLL d")}, `;
     return [
       `${first.toFormat("cccc, LLLL d")}, `,
-      `${clock(first)} to ${lastDay}${clock(last)}`,
+      `${timeOfDay(first)} to ${lastDay}${timeOfDay(last)}`,
     ];
   };
   const [day, time] = write(TEXAS);
@@ -167,38 +167,65 @@ export const estimateRange = (exact: number) => [
 /** Questions without a trick of their own. */
 const NO_TRICK = ["estimate", "warmup"];
 
-/** The questions that cost points, in the order of the test. */
-export const missesOf = ({
+/** Every question of a test, with what the student did and how to solve it. */
+export const questionsOf = ({
   marks,
   questions,
   answers,
   tricks,
   solutions,
+  seconds,
 }: TestReview) =>
-  marks.flatMap((mark, i) => {
-    if (mark !== "wrong" && mark !== "skipped") return [];
-    const { choices, exact, ...question } = questions[i];
+  questions.map(({ choices, exact, ...question }, i) => {
     const problem: MathProblem = {
       ...question,
       ...(choices && { choices }),
     };
-    return [
-      {
-        number: i + 1,
-        mark,
-        problem,
-        exact,
-        answer: answers[i] ?? "",
-        solutions: solutions?.[i] ?? undefined,
-        trick: NO_TRICK.includes(tricks[i]) ? undefined : tricks[i],
-      },
-    ];
+    return {
+      number: i + 1,
+      mark: marks[i],
+      problem,
+      exact,
+      answer: answers[i] ?? "",
+      seconds: seconds?.[i] ?? 0,
+      solutions: solutions?.[i] ?? undefined,
+      trick: NO_TRICK.includes(tricks[i]) ? undefined : tricks[i],
+    };
   });
 
-export type Miss = ReturnType<typeof missesOf>[number];
+export type ReviewedQuestion = ReturnType<typeof questionsOf>[number];
 
-export const missedTrickNames = (misses: Miss[]) => [
-  ...new Set(misses.flatMap(({ trick }) => trick ?? [])),
+export const isMiss = ({ mark }: ReviewedQuestion) =>
+  mark === "wrong" || mark === "skipped";
+
+/** The questions that took the most time, slowest first. */
+export const slowestOf = (questions: ReviewedQuestion[]) =>
+  questions
+    .filter(({ seconds }) => seconds > 0)
+    .sort((a, b) => b.seconds - a.seconds)
+    .slice(0, 10);
+
+/** "9:05" */
+export const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60).toString()}:${Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, "0")}`;
+
+/** "45 sec", "2 min" or "9 min 5 sec" */
+export const duration = (time: number) => {
+  const seconds = Math.round(time);
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return [
+    minutes && `${minutes.toString()} min`,
+    (rest || !minutes) && `${rest.toString()} sec`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+};
+
+export const trickNamesOf = (questions: ReviewedQuestion[]) => [
+  ...new Set(questions.flatMap(({ trick }) => trick ?? [])),
 ];
 
 /** What others see, such as "Maya P.". The server does the same (names.ts). */

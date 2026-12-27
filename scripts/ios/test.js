@@ -835,17 +835,19 @@ const main = async () => {
     await phone.tap("Middle school");
     await phone.find("Noah T.");
     await expectNothingToBuy();
-    await phone.tap("See my 2 misses");
-    await phone.find("Your 2 misses");
+    await phone.tap("See the whole test");
+    await phone.find(/^Your time: /);
+    await phone.find("Took longest");
+    await sleep(800);
+    phone.shot("whole test");
+    await phone.saveTree("whole test");
+    await phone.tap("Missed 2");
     await sleep(800);
     phone.shot("misses");
-    await phone.saveTree("misses");
-    if (await hasNow("Show the steps")) {
-      await phone.tap("Show the steps");
-      await phone.find("Hide the steps");
-      await sleep(800);
-      phone.shot("misses with steps");
-    }
+    await phone.tapFirst(/, (You typed|Skipped)/);
+    await phone.find(/^Learn the trick: /);
+    await sleep(800);
+    phone.shot("misses with steps");
   });
 
   await check("tricks that explain an idea", async () => {
@@ -884,7 +886,8 @@ const main = async () => {
     await answerOnPaper(numberSense[1], true);
     await phone.find(answered(2, 12));
     await finishTest(10);
-    await phone.find("Your miss");
+    await phone.find("The whole test");
+    await phone.find("Missed 1");
     await sleep(500);
     phone.shot("practice test results");
     await phone.tap("Close");

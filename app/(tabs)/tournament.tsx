@@ -392,8 +392,8 @@ export default function TournamentScreen() {
               />
               <Step
                 number={3}
-                title="Go over your misses"
-                text="See the right answers and the tricks to use."
+                title="Go over your test"
+                text="See every question with its answer, and how to solve it."
               />
             </View>
           )}

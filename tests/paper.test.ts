@@ -5,6 +5,7 @@ import {
   paperReducer,
   PaperState,
   startPaper,
+  workedOn,
 } from "~/lib/tournament/paper";
 import { makeProblem } from "./problems";
 
@@ -130,4 +131,24 @@ test("tells which answers are new", () => {
     0: "$1$",
     2: "",
   });
+});
+
+test("knows which question the time went to", () => {
+  const typing = run(paper([{}, {}, {}]), ...digits("1"));
+  const step = (state: PaperState, ...events: PaperEvent[]) =>
+    workedOn(state, run(state, ...events));
+  expect(step(typing, ...digits("2"))).toBeNull();
+  expect(step(typing, ENTER)).toBe(0);
+  expect(step(typing, go(2))).toBe(0);
+
+  const choices = paper([CHOICES, CHOICES, CHOICES]);
+  const choose = (index: number): PaperEvent => ({
+    type: "choose",
+    index,
+    letter: "A",
+  });
+  // After a choice, a student reads on.
+  expect(step(run(choices, choose(0)), choose(2))).toBe(2);
+  expect(step(run(choices, choose(0)), ENTER)).toBeNull();
+  expect(step(choices, { type: "move", step: 1 })).toBe(0);
 });

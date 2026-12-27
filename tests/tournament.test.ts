@@ -5,16 +5,19 @@ import {
   competitionDay,
   dates,
   dayAndHour,
+  duration,
   gradesOf,
   hour,
   hours,
-  missedTrickNames,
-  missesOf,
+  isMiss,
   ordinal,
   pointsText,
   publicName,
+  questionsOf,
+  slowestOf,
   takenBefore,
   testsFor,
+  trickNamesOf,
   withPlaces,
 } from "~/lib/tournament";
 import { Settings } from "luxon";
@@ -172,7 +175,7 @@ test("writes places", () => {
   expect(withPlaces(entries).map(({ place }) => place)).toEqual([1, 2, 2, 4]);
 });
 
-test("collects the misses and the tricks behind them", () => {
+test("goes over every question, with the misses and the slowest ones", () => {
   const question = {
     name: "part",
     question: "?",
@@ -189,15 +192,31 @@ test("collects the misses and the tricks behind them", () => {
       i === 3 ? { ...question, exact: 5 } : question,
     ),
     answers: ["$5$", "$6$", "$$", "$9$", "$6$"],
+    seconds: [4, 30, 0, 45, 2, 0],
   } as TestReview;
-  const misses = missesOf(review);
+  const all = questionsOf(review);
+  expect(all.map(({ mark }) => mark)).toEqual(review.marks);
+  expect(slowestOf(all).map(({ number }) => number)).toEqual([4, 2, 1, 5]);
+  // Tests from before we counted the time.
+  expect(slowestOf(questionsOf({ ...review, seconds: [] }))).toEqual([]);
+  const misses = all.filter(isMiss);
   expect(misses.map(({ number, trick }) => [number, trick])).toEqual([
     [2, "b"],
     [3, "b"],
     [4, undefined],
     [5, undefined],
   ]);
-  expect(missedTrickNames(misses)).toEqual(["b"]);
+  expect(trickNamesOf(misses)).toEqual(["b"]);
+});
+
+test("writes how long something took", () => {
+  expect([0, 45, 60, 119.7, 605].map(duration)).toEqual([
+    "0 sec",
+    "45 sec",
+    "1 min",
+    "2 min",
+    "10 min 5 sec",
+  ]);
 });
 
 test("shows others a first name and an initial", () => {

@@ -158,3 +158,15 @@ export const changesBetween = (
   Object.fromEntries(
     after.flatMap((answer, i) => (answer === before[i] ? [] : [[i, answer]])),
   );
+
+/**
+ * The question that the time since the last step went to, or null if that can't be told yet: after
+ * a choice, a student reads on, and the next choice says which question that was.
+ */
+export const workedOn = (before: PaperState, after: PaperState) => {
+  const changed = after.answers.findIndex((x, i) => x !== before.answers[i]);
+  if (changed >= 0) return changed;
+  const { active, answers } = before;
+  const isLeft = active !== after.active;
+  return isLeft && active !== null && !answers[active] ? active : null;
+};

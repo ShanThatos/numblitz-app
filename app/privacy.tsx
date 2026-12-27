@@ -125,12 +125,12 @@ export default function PrivacyScreen() {
             ],
             [
               "A student takes a competition test",
-              "The questions, answers, score, the student’s grade, and start and end times.",
+              "The questions, answers, time spent on each question, score, the student’s grade, and start and end times.",
               "Why: to grade and rank the test, and show what to practice.",
             ],
             [
               "A member takes a practice test",
-              "The questions, answers, score, and start and end times. Only the member’s account can see them.",
+              "The questions, answers, time spent on each question, score, and start and end times. Only the member’s account can see them.",
               "Why: to grade the test, and show progress and what to practice.",
             ],
             [

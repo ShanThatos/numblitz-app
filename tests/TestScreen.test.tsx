@@ -58,6 +58,7 @@ const open = async (
       entry: "e1",
       milliseconds_left: 60_000,
       answers,
+      seconds: [],
       points: POINTS,
       questions,
     });
@@ -89,7 +90,7 @@ test("sends the last answers by itself once the connection is back", async () =>
   screen.getByText(/were not sent yet/);
   expect(mockRouter.replace).not.toHaveBeenCalled();
   await wait(2500);
-  expect(finish).toHaveBeenLastCalledWith("e1", { 0: "$5$" });
+  expect(finish).toHaveBeenLastCalledWith("e1", { 0: "$5$" }, [0, 60, 0]);
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });
 
@@ -107,10 +108,10 @@ test("sends each answer once, and again only when it wasn't saved", async () => 
   await answer("6");
   await answer("7");
   expect(finish).not.toHaveBeenCalled();
-  expect(save.mock.calls).toEqual([
-    ["e1", { 0: "$5$" }],
-    ["e1", { 1: "$6$" }],
-    ["e1", { 1: "$6$", 2: "$7$" }],
+  expect(save.mock.calls.map(([, changes]) => changes)).toEqual([
+    { 0: "$5$" },
+    { 1: "$6$" },
+    { 1: "$6$", 2: "$7$" },
   ]);
 });
 
@@ -146,4 +147,21 @@ test("saves a changed choice", async () => {
     { 1: "B" },
     { 1: "" },
   ]);
+});
+
+test("counts how long each question takes", async () => {
+  await open();
+  await wait(4000);
+  await answer();
+  await wait(9000);
+  // Skips it, and answers the next one.
+  await type("Skip");
+  await wait(2000);
+  await answer();
+  expect(save).toHaveBeenLastCalledWith("e1", { 2: "$5$" }, [4, 9, 2]);
+  // Back at the second one.
+  await wait(3000);
+  await press("Finish");
+  await press("Finish test");
+  expect(finish).toHaveBeenLastCalledWith("e1", {}, [4, 12, 2]);
 });

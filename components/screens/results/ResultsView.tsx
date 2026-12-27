@@ -6,17 +6,13 @@ import { Appear, Grow } from "~/components/ui/motion";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import { gradeQuiz } from "~/lib/quiz/grade";
+import { clock } from "~/lib/tournament";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 import { Review } from "./Review";
 import { TimeChart } from "./TimeChart";
 
 const INK = "#121014";
-
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60).toString()}:${Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, "0")}`;
 
 const ScoreBar = ({ score }: { score: number }) => (
   <View
