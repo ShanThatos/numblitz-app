@@ -25,8 +25,9 @@ export function SectionPage({
   onRefresh?: () => void;
   children: ReactNode;
 }) {
-  useStatusBar("page");
   const wide = useWideScreen();
+  // On an iPad the bar on top is coral.
+  useStatusBar(wide ? "coral" : "page");
   const insets = useSafeAreaInsets();
   return (
     <ScrollView
