@@ -119,4 +119,12 @@ test("n choose k is read and written the way people say it", () => {
   const line = "${}_{12}C_3 = \\frac{12!}{3! \\times 9!}$";
   expect(parseMathText(line)?.speech).toContain("12 choose 3 =");
   expect(toPlainText("${}_8C_3$")).toBe("8C3");
+  const stacked = "$\\dbinom{12}{3} = \\frac{12!}{3! \\times 9!}$";
+  expect(parseMathText(stacked)?.speech).toContain("12 choose 3 =");
+  expect(toPlainText("$\\binom{8}{3}$")).toBe("8 choose 3");
+});
+
+test("orders are read and written apart from choices", () => {
+  expect(parseMathText("${}_8P_3 = 336$")?.speech).toContain("8 permute 3 =");
+  expect(toPlainText("${}_8P_3$")).toBe("8P3");
 });
