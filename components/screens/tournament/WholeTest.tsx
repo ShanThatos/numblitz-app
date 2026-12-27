@@ -74,7 +74,7 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
   return (
     <Pressable
       role="link"
-      className="h-11 flex-row items-center gap-0.5 self-start active:opacity-60"
+      className="h-11 max-w-full flex-row items-center gap-0.5 self-start active:opacity-60"
       onPress={() => {
         router.push(trickPath(trick));
       }}
