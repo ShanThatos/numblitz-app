@@ -7,7 +7,13 @@ import { useColors } from "~/lib/theme";
 import palettes from "~/lib/theme.json";
 import { cn } from "~/lib/utils";
 import { View } from "react-native";
-import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
+import Svg, {
+  Circle,
+  Path,
+  Polygon,
+  Rect,
+  Text as SvgText,
+} from "react-native-svg";
 
 // Pictures stand on coral, in light and in dark.
 const INK = "#121014";
@@ -348,8 +354,13 @@ const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
     )),
   );
 
-const STAR =
-  "M0-19l5.6 11.6 12.7 1.8-9.2 9 2.2 12.6L0 10l-11.3 6 2.2-12.6-9.2-9 12.7-1.8z";
+/** Its ten corners, around the middle at `x`, `y`. */
+const starAt = (x: number, y: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const radius = i % 2 ? 8.5 : 19;
+    const angle = (i * Math.PI) / 5;
+    return `${(x + radius * Math.sin(angle)).toFixed(1)},${(y - radius * Math.cos(angle)).toFixed(1)}`;
+  }).join(" ");
 
 /** 2 cookies, 1 cookie and 1 cookie, with bars between them. */
 const StarsAndBars = () => (
@@ -370,7 +381,7 @@ const StarsAndBars = () => (
           fill={DEEP}
         />
       ) : (
-        <Path key={i} x={i * 50 + 25} y={33} d={STAR} fill={WHITE} />
+        <Polygon key={i} points={starAt(i * 50 + 25, 34)} fill={WHITE} />
       ),
     )}
   </Picture>
