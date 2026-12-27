@@ -845,7 +845,9 @@ const main = async () => {
     await sleep(800);
     phone.shot("misses");
     await phone.tapFirst(/, (You typed|Skipped)/);
-    await phone.find(/^Learn the trick: /);
+    const link = await phone.find(/^Learn the trick: /);
+    // The solution above it has the name of the trick.
+    await phone.find(link.label.replace("Learn the trick: ", ""));
     await sleep(800);
     phone.shot("misses with steps");
   });
