@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { FamilyWithTricks } from "~/api/families";
+import { DoneMark } from "~/components/ui/DoneMark";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
@@ -69,9 +70,13 @@ export function Family({
             {title}
           </Text>
           <View className="flex-row items-center gap-2">
-            <Text className="text-[15px] text-soft">
-              {done} of {count}
-            </Text>
+            {done === count ? (
+              <DoneMark score={100} size={20} />
+            ) : (
+              <Text className="text-[15px] text-soft">
+                {done} of {count}
+              </Text>
+            )}
             {isDrawer && (
               <Turn on={selected}>
                 <ChevronDown size={20} color={colors.soft} />
