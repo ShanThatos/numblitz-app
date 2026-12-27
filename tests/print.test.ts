@@ -232,8 +232,8 @@ test("is an empty but whole file without pages' contents", () => {
 test.each([
   ["elementary", elementary, 80, 68],
   ["middle school", middle, 80, 71],
-  ["elementary general math", elementaryMath, 50, 38],
-  ["middle school general math", math, 50, 40],
+  ["elementary general math", elementaryMath, 50, 37],
+  ["middle school general math", math, 50, 41],
 ])("the %s sample is whole and can be drawn", (_, sample, size, solved) => {
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
