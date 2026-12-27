@@ -94,7 +94,7 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- Virtual math competitions on Saturdays, for grades 3 to 8. A parent signs up their student with an email address.
+const WHATS_NEW = `- Virtual math competitions every week, for grades 3 to 8. A parent signs up their student with an email address.
 - Missed a problem? See how to work out that exact problem, step by step.
 - New tricks, from averages and angles to ratios and square roots.
 - NumBlitz now remembers the tricks you finished without an account, and offers the next one.
@@ -114,7 +114,7 @@ More than 60 number sense and mental math tricks, from multiplying by 11 to frac
 PRACTICE WITHOUT LIMITS
 Every quiz has new problems. Race the clock, or practice without one. Miss a problem, and see how to work out that exact one.
 
-COMPETE ON SATURDAYS
+COMPETE EVERY WEEK
 Take virtual competitions at home: number sense for grades 3 to 8, and general math for grades 6 to 8. See your score right away, and your rank after the competition ends. A parent signs up their student with an email address.
 
 SEE YOUR PROGRESS
@@ -124,7 +124,7 @@ No ads. Tricks and quizzes need no account.`;
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
-  "Competition math for grades 3 to 8: learn number sense and mental math tricks, practice with endless new problems, and compete from home on Saturdays.";
+  "Competition math for grades 3 to 8: learn number sense and mental math tricks, practice with endless new problems, and compete from home every week.";
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -142,7 +142,7 @@ const NEW_AGE_RATING_ANSWERS = {
   userGeneratedContent: false,
 };
 
-// The Saturday competitions, which are a small part of the app.
+// The weekly competitions, which are a small part of the app.
 const CONTESTS = "INFREQUENT_OR_MILD";
 
 // For what the library doesn't know, and to change one text without the others.
