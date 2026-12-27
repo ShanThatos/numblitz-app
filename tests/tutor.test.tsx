@@ -119,9 +119,10 @@ test("shows the conversation with its drawing and page", async () => {
 });
 
 test("shows a photo that was kept, and lists past problems", async () => {
-  jest
-    .spyOn(Image, "getSize")
-    .mockImplementation((_uri, done) => Promise.resolve(done?.(3, 4)) as never);
+  jest.spyOn(Image, "getSize").mockImplementation((_uri, done) => {
+    done(3, 4);
+    return Promise.resolve() as never;
+  });
   const [first, ...rest] = CHAT.messages;
   const chat = { ...CHAT, messages: [{ ...first, photo: "2" }, ...rest] };
   mockTutor = { data: { is_ready: true, chat } };
