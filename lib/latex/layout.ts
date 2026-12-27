@@ -179,11 +179,29 @@ const kindOf = (node: TexNode): Kind => {
   }
 };
 
+/**
+ * What a blank between two numbers stands for: <, > or = in 1 + 4 □ 7, and
+ * an operation in 8 □ 2 = 4. Any other blank is a number.
+ */
+const kindOfBlank = (nodes: TexNode[], at: number): Kind => {
+  const near = [nodes.slice(0, at).reverse(), nodes.slice(at + 1)].map((side) =>
+    side.find(({ type }) => type !== "space"),
+  );
+  const [isAfter, isBefore] = near.map(
+    (node, i) =>
+      !!node &&
+      node.type !== "blank" &&
+      ["ord", "inner", i ? "open" : "close"].includes(kindOf(node)),
+  );
+  if (!isAfter || !isBefore) return "ord";
+  return nodes.some((node) => kindOf(node) === "rel") ? "bin" : "rel";
+};
+
 /** The kinds of a row. A sign with nothing before it is not an operation. */
 const kindsOf = (nodes: TexNode[]) => {
   const kinds: Kind[] = [];
-  for (const node of nodes) {
-    const kind = kindOf(node);
+  for (const [i, node] of nodes.entries()) {
+    const kind = node.type === "blank" ? kindOfBlank(nodes, i) : kindOf(node);
     const previous = kinds.at(-1);
     const isSign =
       kind === "bin" &&
@@ -235,6 +253,22 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     }
     case "space":
       return { ...EMPTY, width: node.width };
+    case "blank": {
+      // As tall as a digit with some room around it.
+      const [side, bottom, width, height] = [0.1, -0.09, 0.8, 0.84];
+      const line = rule * 0.75;
+      return {
+        width: width + 2 * side,
+        height: bottom + height,
+        depth: -bottom,
+        shapes: [
+          rectangle(side, bottom, width, line),
+          rectangle(side, bottom + height - line, width, line),
+          rectangle(side, bottom, line, height),
+          rectangle(side + width - line, bottom, line, height),
+        ],
+      };
+    }
     case "group":
       return rowBox(node.body, style);
     case "marked": {
@@ -433,6 +467,13 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       };
     }
   }
+};
+
+/** How wide the part before the first =, < and so on is. 0 without one. */
+export const widthBeforeRelation = (nodes: TexNode[], weight: MathWeight) => {
+  const at = kindsOf(nodes).indexOf("rel");
+  const style = { weight, font: LEXEND, small: false };
+  return at > 0 ? rowBox(nodes.slice(0, at), style).width : 0;
 };
 
 const rowBox = (nodes: TexNode[], style: Style): Box => {

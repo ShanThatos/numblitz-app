@@ -10,6 +10,8 @@ export type TexNode =
   | { type: "symbol"; char: string; italic?: boolean; kind: Kind }
   | { type: "text"; text: string }
   | { type: "space"; width: number }
+  /** An empty box, for something that is still to be found. */
+  | { type: "blank" }
   | { type: "group"; body: TexNode[] }
   | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
   /** n over k in tall parentheses: the number of ways to choose k of n. */
@@ -57,6 +59,7 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   " ": { type: "space", width: 0.25 },
   quad: { type: "space", width: 1 },
   qquad: { type: "space", width: 2 },
+  square: { type: "blank" },
 };
 
 const KINDS: Record<string, Kind | undefined> = {
@@ -277,6 +280,8 @@ export const texToSpeech = (nodes: TexNode[]): string =>
           return node.text;
         case "space":
           return " ";
+        case "blank":
+          return " blank ";
         case "frac":
           return ` ${texToSpeech(node.top)} over ${texToSpeech(node.bottom)} `;
         case "binom":
@@ -340,6 +345,8 @@ export const texToPlain = (nodes: TexNode[]): string =>
           return node.text;
         case "space":
           return " ";
+        case "blank":
+          return " ___ ";
         case "frac": {
           const fraction = `${texToTerm(node.top)}/${texToTerm(node.bottom)}`;
           // A mixed number, such as 4 2/5.

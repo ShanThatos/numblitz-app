@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
 import { pageHead } from "~/lib/site/pageHead";
 import TutorScreen from "../app/tutor";
@@ -57,7 +58,6 @@ let mockTutor: object = {};
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
 jest.mock("~/api/tutor", () => ({
   useTutor: () => mockTutor,
-  useNote: () => ({ mutateAsync: jest.fn() }),
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
@@ -121,4 +121,26 @@ test("sends what was typed, and starts a new problem", async () => {
     text: "48 x 52",
     photo: null,
   });
+});
+
+test.each([
+  ["$1 + 4 \\underline{\\quad} 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4\\ \\underline{\\hspace{1cm}}\\ 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 \\boxed{?} 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 \\underline{\\text{ }} 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 ____ 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 \\_\\_ 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 \\text{__} 7$", "$1 + 4 \\square 7$"],
+  ["$1 + 4 \\Box 7$", "$1 + 4 \\square 7$"],
+  ["What is ___?", "What is $\\square$?"],
+  ["Is it < or >?", "Is it $<$ or $>$?"],
+  ["$\\dfrac{\\underline{\\quad}}{36}$", "$\\dfrac{ \\square }{36}$"],
+])("writes the blank in %s as a box", (source, expected) => {
+  expect(withBoxes(source)).toBe(expected);
+});
+
+test("leaves everything else as it is", () => {
+  const text =
+    "It costs \\$5 at $x_1 + \\underline{12} \\boxed{7}$ or $2\\ \\text{cm}$";
+  expect(withBoxes(text)).toBe(text);
 });
