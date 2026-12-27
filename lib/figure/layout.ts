@@ -49,6 +49,8 @@ const ANGLE = 1.25;
 const MARK = 0.32;
 const ARROW = 0.6;
 const EDGE = 0.12;
+/** The shortest piece of a grid line that stays beside a label. */
+const STUB = 0.5;
 /** How high the letters without a tail are, on average. */
 const LETTERS = 0.7;
 
@@ -175,8 +177,10 @@ const cutBehind = (
   }
   if (enter >= leave) return [[a, b]];
   const pieces: [Point, Point][] = [];
-  if (enter > 0) pieces.push([a, moved(a, way, enter)]);
-  if (leave < 1) pieces.push([moved(a, way, leave), b]);
+  // A short rest beside a number would look like a minus sign.
+  const least = STUB / length(way);
+  if (enter > least) pieces.push([a, moved(a, way, enter)]);
+  if (1 - leave > least) pieces.push([moved(a, way, leave), b]);
   return pieces;
 };
 
@@ -240,6 +244,8 @@ export const layoutFigure = (
     ((right - left) * scale) / 2,
     ((top - bottom) * scale) / 2,
   ];
+  /** The arcs that are drawn so far. Those side by side get different sizes, to look like two angles. */
+  const arcs: { corner: Point; radius: number; ways: number[] }[] = [];
   const holes = items.flatMap((item) =>
     item.type === "dot" && item.open ? [at(item.at)] : [],
   );
@@ -361,8 +367,18 @@ export const layoutFigure = (
         const from = degreesOf(a);
         // The angle that is below 180°.
         const turn = ((((degreesOf(b) - from + 180) % 360) + 360) % 360) - 180;
+        const ways = [a, b].map((x) => Math.round(degreesOf(x) + 360) % 360);
+        const beside = arcs.filter(
+          (x) =>
+            length(minus(x.corner, q)) < 0.01 &&
+            x.ways.some((way) => ways.includes(way)),
+        );
+        const size = beside.some((x) => x.radius === ANGLE)
+          ? ANGLE + 0.35
+          : ANGLE;
+        arcs.push({ corner: q, radius: size, ways });
         const radius = Math.min(
-          item.radius ?? ANGLE,
+          item.radius ?? size,
           length(a) * 0.4,
           length(b) * 0.4,
         );
@@ -377,7 +393,7 @@ export const layoutFigure = (
                 const [x, y] = unit(side);
                 return reach(box, [y, x]);
               }),
-            ) + 0.14;
+            ) + 0.22;
           const out = reach(box, way);
           return moved(
             q,

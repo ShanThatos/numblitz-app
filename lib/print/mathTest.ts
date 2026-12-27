@@ -99,7 +99,7 @@ const fill = (rows: Row[], top: number, gap: number) => {
   const counts = [0];
   let y = top;
   for (const { height } of rows) {
-    if (y + height > BOTTOM) {
+    if (y + height > BOTTOM - AROUND) {
       counts.push(0);
       y = NEXT_TOP;
     }
