@@ -1,0 +1,88 @@
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import { pageHead } from "~/lib/site/pageHead";
+import TutorScreen from "../app/tutor";
+
+import type { TutorChat } from "~/api/tutor";
+
+const CHAT: TutorChat = {
+  id: "1",
+  messages: [
+    { who: "student", text: "is it $53", has_photo: true },
+    {
+      who: "tutor",
+      text: "What is $9 \\times 11$?\nPicture it first.",
+      drawing: {
+        width: 40,
+        height: 20,
+        about: "Two dots on a line",
+        shapes: [
+          { kind: "line", look: "dashed", points: [0, 10, 40, 10] },
+          { kind: "dot", look: "strong", points: [10, 10] },
+          { kind: "text", look: "plain", points: [10, 4], text: "A" },
+        ],
+      },
+      page: { name: "squares", title: "Squares", category_name: "powers" },
+    },
+  ],
+};
+
+let mockSession: object | null = {};
+let mockTutor: object = {};
+const mockSay = jest.fn(() => Promise.resolve(CHAT));
+jest.mock("~/api/tutor", () => ({
+  useTutor: () => mockTutor,
+  useNote: () => ({ mutateAsync: jest.fn() }),
+  useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
+}));
+jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
+jest.mock("expo-router", () => ({
+  Link: ({ children }: { children: unknown }) => children,
+  useRouter: () => ({ replace: jest.fn() }),
+}));
+jest.mock("~/hooks/use-go-back", () => () => jest.fn());
+jest.mock("~/components/contexts/session", () => ({
+  useSession: () => ({ session: mockSession, loading: false }),
+}));
+
+const NOWHERE = "We can’t find this page";
+
+test("nobody else finds the tutor", async () => {
+  mockSession = null;
+  mockTutor = { data: { is_ready: true, chat: CHAT } };
+  await render(<TutorScreen />);
+  screen.getByText(NOWHERE);
+  await screen.unmount();
+  mockSession = {};
+  mockTutor = { error: new Error("Not Found") };
+  await render(<TutorScreen />);
+  screen.getByText(NOWHERE);
+  expect(pageHead("/tutor").isListed).toBe(false);
+  expect(pageHead("/tutor").title).not.toMatch(/tutor/i);
+});
+
+test("shows the conversation with its drawing and page", async () => {
+  mockTutor = { data: { is_ready: true, chat: CHAT } };
+  await render(<TutorScreen />);
+  screen.getByText("is it $53");
+  screen.getByText("Photo");
+  screen.getByText("Picture it first.");
+  screen.getByLabelText("Two dots on a line");
+  screen.getByText("Squares");
+});
+
+test("sends what was typed, and starts a new problem", async () => {
+  mockTutor = { data: { is_ready: true, chat: CHAT } };
+  await render(<TutorScreen />);
+  await fireEvent.press(screen.getByText("New problem"));
+  screen.getByText("What are you working on?");
+  await fireEvent.changeText(
+    screen.getByLabelText("Your message"),
+    " 48 x 52 ",
+  );
+  await fireEvent.press(screen.getByLabelText("Send"));
+  expect(mockSay).toHaveBeenCalledWith({
+    chat: null,
+    text: "48 x 52",
+    photo: null,
+  });
+});
