@@ -1,5 +1,7 @@
 # area_perimeter_volume
 > Know the formula, find the missing side, then put it in.
+inside Circles, triangles, cylinders
+find geometry, shapes
 ## The idea
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
@@ -16,6 +18,7 @@ learn Volume counts cubes
 say Count the cubes in the bottom layer. Then multiply by the number of layers. This works for boxes and for cylinders, and a cone is a third of its cylinder.
 show 3 × 5 × 2 = 30
 ## Rectangles
+find square, rectangle, area of a rectangle
 = $\text{area} = \text{length} \times \text{width}$
 = $\text{perimeter} = 2 \times (\text{length} + \text{width})$
 ? A square has area 144. What is its perimeter? ==> 48
@@ -37,6 +40,7 @@ check 10*10/2
 - No side needed
 - {10 × 10/2} = 50
 ## Triangles & more
+find area of a triangle, trapezoid, parallelogram, rhombus
 = $\text{triangle} = \frac{\text{base} \times \text{height}}{2}$
 = $\text{trapezoid} = \frac{\text{base} + \text{base}}{2} \times \text{height}$
 = $\text{rhombus} = \frac{\text{diagonal} \times \text{diagonal}}{2}$
@@ -64,6 +68,7 @@ check (8+15)/2
 - 23 ÷ 2 = 11.5
 why Two copies of a trapezoid, one upside down, fit together. They make a shape 8 + 14 long and 5 high.
 ## Cubes & boxes
+find surface area, cube, rectangular prism, volume of a box
 = $\text{volume} = \text{length} \times \text{width} \times \text{height}$
 = $\text{cube volume} = \text{edge}^3$
 = $\text{cube surface} = 6 \times \text{edge}^2$
@@ -92,6 +97,7 @@ check Math.sqrt(15*24*40)
 - 40 × 3 = 120
 why Two faces of a box share an edge. Multiply their areas, and that edge is in there twice. Divide by the third face, and the other two edges cancel.
 ## Circles
+find circumference, radius, diameter, pi, area of a circle
 = $\text{area} = \pi \times r^2$
 = $\text{circumference} = \pi \times d$
 @ $r$ = radius, $d$ = diameter = 2 × $r$
@@ -110,6 +116,7 @@ check '12pi'
 - 6 × 6 = 36, so the radius is 6
 - $\pi \times 12 = 12\pi$
 ## Cylinders, cones & spheres
+find volume of a cylinder, sphere, cone
 = $\text{cylinder} = \pi r^2h$
 = $\text{cone} = \pi r^2h \div 3$
 = $\text{sphere} = 4\pi r^3 \div 3$
@@ -137,7 +144,10 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the distan
 
 # unit_conversions
 > To a smaller unit, multiply. To a bigger unit, divide.
+inside Feet, liters, temperature, coins
+find measurement, measurements, converting units
 ## Everyday
+find feet, inches, yards, miles, pounds, ounces, cups, pints, quarts, gallons, length, weight, capacity
 ? How many feet are in 90 inches? ==> 7{1/2}
 check 90/12
 1. Find how many of the smaller unit make the bigger one.
@@ -168,6 +178,7 @@ check 15*12
 - 15 × 12 = 180
 - No remainder
 ## Two units
+find hours, minutes, seconds, time, feet and inches
 ? How many minutes are in 2 hours 25 minutes? ==> 145
 check 145
 1. Change the bigger unit.
@@ -188,6 +199,7 @@ check 2*16+3*4+1
 - 32 + 12 + 1 = 45
 tip To add two amounts, add each unit by itself, then trade: 9 inches + 8 inches = 17 inches = 1 foot 5 inches.
 ## Metric
+find centimeters, meters, millimeters, kilometers, grams, kilograms, liters, milliliters
 ? How many centimeters are in 2.5 meters? ==> 250
 check 250
 1. Find how many of the smaller unit make the bigger one: 10, 100 or 1000.
@@ -209,6 +221,7 @@ check 47000
 - 4.7 × 10000 = 47000
 tip The order is kilo, hecto, deka, meter, deci, centi, milli. Each one is 10 times smaller than the one before.
 ## Temperature
+find Celsius, Fahrenheit, degrees
 = $F = \frac{9}{5} \times C + 32$
 ? What is $35^{\circ}\text{C}$ in $^{\circ}\text{F}$? ==> 95
 check 35*9/5+32
@@ -230,6 +243,7 @@ check (77-32)*5/9
 - 5 × 5 = 25
 why {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
 ## Speed, area & volume
+find miles per hour, feet per second, square feet, cubic feet
 ? How many feet per second is 60 miles per hour? ==> 88
 check 60/15*22
 1. Start from the fact that links the two units.
@@ -250,6 +264,7 @@ check 4*27
 - 4 ÷ 1 = 4
 - 4 × 27 = 108
 ## Coins
+find money, cents, quarters, dimes, nickels, pennies
 table Cents : quarter > 25 ; dime > 10 ; nickel > 5 ; penny > 1
 ? How many cents are 13 quarters, 7 dimes and 9 nickels? ==> 440
 check 13*25+70+45
@@ -272,6 +287,8 @@ check (7*25+12*10)/100
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
+inside Pythagorean theorem, 45-45-90
+find Pythagorean theorem, Pythagorean triples, hypotenuse, legs, special right triangles
 ## The idea
 = a^2 + b^2 = c^2
 picture triple : 9 + 16 = 25
@@ -286,6 +303,7 @@ say Make every side twice as long, and the angles stay the same. So 6-8-10 is th
 learn The angles fix the shape
 say All 45-45-90 triangles have the same shape, and so do all 30-60-90 triangles. That is why one side is enough to find the other two.
 ## 3-4-5 and friends
+find 3 4 5 triangle, 5 12 13
 = a^2 + b^2 = c^2
 @ $a$, $b$ = the legs, $c$ = the hypotenuse
 ? The legs are 9 and 12. What is the hypotenuse? ==> 15
@@ -346,6 +364,7 @@ check 10
 - 2 × 5 = 10
 why It is half of a triangle with three equal sides. The short leg is half of one side.
 ## Equilateral triangles
+find area of an equilateral triangle
 = $\text{area} = \frac{\text{side} \times \text{side}}{4} \times \sqrt{3}$
 when All three sides are the same
 ? An equilateral triangle has side 10. Its area is $k\sqrt{3}$. What is $k$? ==> 25
@@ -365,6 +384,7 @@ check 12*12/3
 tip From the height there is a shortcut: height × height ÷ 3. Here that is 144 ÷ 3 = 48.
 why The height cuts it into two 30-60-90 triangles. So the height is half of a side times $\sqrt{3}$, and the area is half of a side times that height.
 ## Diagonal of a box
+find space diagonal
 = a^2 + b^2 + c^2 = d^2
 @ $a$, $b$, $c$ = the edges, $d$ = the diagonal from one corner to the farthest corner
 ? A box is 2 by 3 by 6. How long is its inner diagonal? ==> 7
@@ -407,6 +427,8 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
+inside Diagonals, clock hands, third side
+find geometry, angle
 ## The idea
 | square corner : 90°
 | straight line : 180°
@@ -423,6 +445,7 @@ learn A clock is a full turn
 say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
 show 360 ÷ 12 = 30
 ## Pairs & triangles
+find complementary, supplementary, complement, supplement, angles of a triangle
 | complements : add to 90°
 | supplements : add to 180°
 | a triangle’s angles : add to 180°
@@ -459,6 +482,29 @@ check '70°'
 - 180°
 - 40
 - 180 − 40 = 140 ; 140 ÷ 2 = 70
+## Third side
+find triangle inequality, possible sides of a triangle
+= $\text{difference} < \text{third side} < \text{sum}$
+when You know two sides of a triangle. This is the **triangle inequality**
+? Two sides of a triangle are 5 and 9. How many whole numbers can the third side be? ==> 9
+check range(1,30).filter(n=>n>4&&n<14).length
+1. Subtract and add the two sides. The third side is between them, and never equal to them.
+- 9 − 5 = 4 ; 9 + 5 = 14
+2. Find the first and the last whole number.
+- From 5 to 13
+3. Subtract, then add 1 to count both.
+- 13 − 5 + 1 = 9
++ The largest perimeter : Two sides of a triangle are 7 and 10. The third side is a whole number. What is the largest perimeter? ==> 33
+check 33
+- 10 − 7 = 3 ; 10 + 7 = 17
+- From 4 to 16
+- 7 + 10 + 16 = 33
++ Two equal sides: only one of them can close the triangle : An isosceles triangle has sides 4 and 9. What is its perimeter? ==> 22
+check 22
+- 9 − 4 = 5, so the third side is more than 5
+- It is 4 or 9, so it is 9
+- 4 + 9 + 9 = 22
+why If the third side were 5 + 9 = 14, the two others would lie flat on it. If it were longer, they couldn’t meet. If it were 4 or less, 5 and the third side couldn’t reach around the 9.
 ## Ratios
 ? The angles of a triangle are in the ratio 2:3:4. What is the largest angle? ==> 80°
 check '80°'
@@ -479,6 +525,7 @@ check '81°'
 - 180 ÷ 20 = 9
 - 9 × 9 = 81
 ## Polygons
+find interior angle, exterior angle, pentagon, hexagon, octagon, sum of the angles
 = $\text{exterior angle} = \frac{360}{n}$
 = $\text{interior angle} = 180 - \frac{360}{n}$
 = $\text{all interior angles} = (n - 2) \times 180$
@@ -522,6 +569,7 @@ check 15*12/2
 why It has $n$ corners. From each corner you can’t draw a diagonal to itself or to its 2 neighbors, so $n - 3$ are left.
 why That counts each diagonal from both of its ends, so take half.
 ## Clock hands
+find time, clock angle
 = $\text{angle} = 30 \times h - 5.5 \times m$
 @ $h$ = the hour, $m$ = the minutes
 ? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
@@ -549,6 +597,7 @@ tip At 12, use $h = 0$, because the hour hand starts there. To multiply by 5.5, 
 why In a minute, the minute hand turns 6° and the hour hand turns {1/2}°. So the minute hand gains 5.5° every minute.
 why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minute hand has gained 110° of that.
 ## Radians
+find degrees, pi
 = $\pi \text{ radians} = 180^{\circ}$
 ? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
 check `${2*180/5}°`
@@ -566,8 +615,154 @@ check 40/180
 - Divide both by 20: {2/9}
 table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
 
+# similar_shapes
+> Similar shapes have the same form but not the same size. One number, the scale factor, takes you from one to the other.
+inside Scale factor, shadows, maps
+find similar triangles, similar figures, scale factor
+## The idea
+= lengths × $k$, areas × $k^2$, volumes × $k^3$
+@ $k$ = the scale factor: how many times as long each side is
+picture scale : Sides 3 times as long, so 3 × 3 = 9 times the area
+learn All lengths grow alike
+say Make a photo 3 times as wide, and it is 3 times as tall too. Every length is multiplied by 3, even the diagonal and the perimeter.
+learn Area: multiply by 3 twice
+say An area is one length times another. Both are 3 times as long, so multiply by 3 for each of them.
+show 3 × 3 = 9
+learn Volume: multiply by 3 three times
+say A box has a length, a width and a height. Multiply by 3 for each of them.
+show 3 × 3 × 3 = 27
+## Missing side
+find shadow, proportional sides, matching sides
+= $\frac{\text{side}}{\text{matching side}}$ is always the same
+? A triangle has sides 4, 6 and 9. The shortest side of a similar triangle is 10. How long is its longest side? ==> 22.5
+check 9*10/4
+1. Divide two matching sides to find the scale factor.
+- {10/4} = 2.5
+2. Multiply the side you need by it.
+- 9 × 2.5 = 22.5
++ Shadows at the same time of day : A person 6 feet tall has a shadow 4 feet long. A tree has a shadow 30 feet long. How many feet tall is the tree? ==> 45
+check 45
+- {30/4} = 7.5
+- 6 × 7.5 = 45
++ Perimeters grow like sides : A triangle has sides 5, 6 and 7. The longest side of a similar triangle is 21. What is its perimeter? ==> 54
+check 54
+- {21/7} = 3
+- 5 + 6 + 7 = 18 ; 18 × 3 = 54
+why All angles stay the same, so the shape stays the same. Two triangles with the same angles are always similar.
+## Area & volume
+find ratio of areas, ratio of volumes, scale model
+= $\text{areas: } k^2$
+= $\text{volumes: } k^3$
+? The sides of two similar rectangles are in the ratio 3 to 5. The smaller area is 18. What is the larger area? ==> 50
+check 50
+1. Write the scale factor: the new side over the old one. They ask for the larger area, so the larger side goes on top.
+- {5/3}
+2. Square it for an area. Cube it for a volume.
+- $\left(\frac{5}{3}\right)^2 = \frac{25}{9}$
+3. Multiply.
+- 18 × {25/9} = 2 × 25 = 50
++ A volume : The radius of a ball is made 3 times as long. How many times as large is its volume? ==> 27
+check 27
+- 3
+- 3^3 = 27
+- 27 times as large
++ Back from an area: take the square root : A square gets 9 times as much area. Its perimeter was 20. What is it now? ==> 60
+check 60
+- $k^2 = 9$
+- $k = \sqrt{9} = 3$
+- A perimeter is a length: 20 × 3 = 60
++ The water in a cone is a similar cone : A cone stands on its tip. Water fills it to half its height. What fraction of the cone is full? ==> {1/8}
+check 1/8
+- {1/2}
+- $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$
+- {1/8} of the cone
+tip Units work the same way: 1 yard is 3 feet, so 1 square yard is 3 × 3 = 9 square feet.
+
+# triangle_area_formulas
+> Three ways to find an area without knowing the height: from the sides, from the corners, or by counting dots.
+inside Areas from sides, corners, dots
+## Heron’s formula
+find Heron, Hero’s formula, area from three sides, semiperimeter, inradius
+= $s = \frac{a + b + c}{2}$
+= $\text{area} = \sqrt{s(s - a)(s - b)(s - c)}$
+@ $a$, $b$, $c$ = the three sides, $s$ = half of the perimeter
+when You know all three sides of a triangle
+? A triangle has sides 13, 14 and 15. What is its area? ==> 84
+check Math.sqrt(21*8*7*6)
+1. Take half of the perimeter.
+- 13 + 14 + 15 = 42 ; $s = 21$
+2. Subtract each side from it.
+- 21 − 13 = 8 ; 21 − 14 = 7 ; 21 − 15 = 6
+3. Multiply all four numbers under the root. Split them up to find pairs.
+- 21 × 8 × 7 × 6 = 7 × 3 × 8 × 7 × 6 = 7^2 × 12^2
+4. Take the root.
+- 7 × 12 = 84
++ Two equal sides : A triangle has sides 5, 5 and 6. What is its area? ==> 12
+check 12
+- 5 + 5 + 6 = 16 ; $s = 8$
+- 8 − 5 = 3 ; 8 − 5 = 3 ; 8 − 6 = 2
+- 8 × 3 × 3 × 2 = 16 × 9 = 4^2 × 3^2
+- 4 × 3 = 12
++ Then the circle inside: divide by $s$ : A triangle has sides 5, 12 and 13. What is the radius of the circle that touches all three sides from inside? ==> 2
+check 30/15
+- 5 + 12 + 13 = 30 ; $s = 15$
+- 15 − 5 = 10 ; 15 − 12 = 3 ; 15 − 13 = 2
+- 15 × 10 × 3 × 2 = 900 = 30^2, so the area is 30
+- $\text{radius} = \frac{\text{area}}{s} = \frac{30}{15} = 2$
+why Why divide by $s$ for the circle inside? Join its center to the corners. That cuts the triangle into 3 small ones, each with the radius as its height. Together: $\text{area} = \text{radius} \times s$.
+## Shoelace formula
+find shoelace, area from coordinates, area from corners, polygon area
+= $\text{area} = \frac{\text{down} - \text{up}}{2}$
+when You know the corners $(x, y)$ of a triangle, or of any shape with straight sides
+? A triangle has corners $(1, 1)$, $(5, 2)$ and $(3, 6)$. What is its area? ==> 9
+check Math.abs((1*2+5*6+3*1)-(1*5+2*3+6*1))/2
+1. Go around the shape and write the corners below each other. Write the first one again at the end.
+- 1, 1 ; 5, 2 ; 3, 6 ; 1, 1
+2. Down: multiply each $x$ by the next $y$, and add.
+- 1 × 2 + 5 × 6 + 3 × 1 = 35
+3. Up: multiply each $y$ by the next $x$, and add.
+- 1 × 5 + 2 × 3 + 6 × 1 = 17
+4. Subtract, and take half.
+- {35 − 17/2} = 9
++ A corner at $(0, 0)$: most of it is 0 : A triangle has corners $(0, 0)$, $(6, 1)$ and $(2, 5)$. What is its area? ==> 14
+check 14
+- 0, 0 ; 6, 1 ; 2, 5 ; 0, 0
+- 0 + 6 × 5 + 0 = 30
+- 0 + 1 × 2 + 0 = 2
+- {30 − 2/2} = 14
++ Four corners: keep going around : A shape has corners $(0, 0)$, $(5, 0)$, $(6, 4)$ and $(1, 3)$, in this order. What is its area? ==> 17
+check (0+20+18+0-0-0-4-0)/2
+- 0, 0 ; 5, 0 ; 6, 4 ; 1, 3 ; 0, 0
+- 0 + 5 × 4 + 6 × 3 + 0 = 38
+- 0 + 0 + 4 × 1 + 0 = 4
+- {38 − 4/2} = 17
+tip If you get a negative number, you went around the other way. Drop the minus sign.
+## Pick’s theorem
+find Pick, dots on a grid, lattice points, geoboard, boundary points
+= $\text{area} = I + \frac{B}{2} - 1$
+@ $I$ = dots inside the shape
+@ $B$ = dots on its border, corners too
+picture pick : 7 dots inside and 10 on the border
+when All corners are on dots of a grid, the dots are 1 apart, and the shape has no holes
+? A shape has all its corners on dots of a grid. It has 7 dots inside and 10 on its border. What is its area? ==> 11
+check 7+5-1
+1. Take half of the dots on the border.
+- {10/2} = 5
+2. Add the dots inside, and subtract 1.
+- 7 + 5 − 1 = 11
++ An odd number on the border : A shape has all its corners on dots of a grid. It has 4 dots inside and 9 on its border. What is its area? ==> 7.5
+check 7.5
+- {9/2} = 4.5
+- 4 + 4.5 − 1 = 7.5
++ Backwards: how many dots are inside? : A shape has all its corners on dots of a grid. It has area 15 and 12 dots on its border. How many dots are inside? ==> 10
+check 10
+- {12/2} = 6
+- $15 = I + 6 - 1$, so $I = 10$
+
 # solids
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
+inside Faces, edges, painted cubes
+find polyhedron, 3D shapes, faces, edges, vertices
 ## The idea
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
 learn A prism has the same top and bottom
@@ -582,6 +777,7 @@ learn One rule for all of them
 say Add the faces and the vertices of any solid with flat faces and no holes. The sum is always 2 more than the number of edges. This is Euler’s formula.
 show 6 + 8 = 12 + 2
 ## Prisms & pyramids
+find prism, pyramid
 | prism : $n + 2$ faces, $3n$ edges, $2n$ vertices
 | pyramid : $n + 1$ faces, $2n$ edges, $n + 1$ vertices
 @ $n$ = how many sides the base has
@@ -604,6 +800,7 @@ check 3+1
 - A triangle has $n = 3$ sides
 - 3 + 1 = 4
 ## Euler’s formula
+find Euler, F + V = E + 2
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
 when You know two of the three numbers
 ? A solid has 9 faces and 14 vertices. How many edges does it have? ==> 21
@@ -639,3 +836,28 @@ check 24+2-14
 - 48 ÷ 2 = 24 ; 24 + 2 − 14 = 12
 table The five regular solids, with their faces : tetrahedron > 4 triangles ; cube > 6 squares ; octahedron > 8 triangles ; dodecahedron > 12 pentagons ; icosahedron > 20 triangles
 why Every edge belongs to 2 faces, so the sides of all faces count each edge twice.
+## Painted cubes
+find painted cube, cut into small cubes, painted faces
+| 3 painted sides : 8
+| 2 painted sides : $12 \times (n - 2)$
+| 1 painted side : $6 \times (n - 2)^2$
+| no paint : $(n - 2)^3$
+@ $n$ = how many small cubes fit along each edge
+? A cube is painted red and cut into small cubes, 5 along each edge. How many small cubes have exactly 2 red sides? ==> 36
+check 36
+1. Leave out the two small cubes at the ends of each edge.
+- 5 − 2 = 3
+2. See where they are: corners have 3 painted sides, edges 2, faces 1, and the inside none.
+- 2 sides: along the 12 edges
+3. Multiply.
+- 12 × 3 = 36
++ One side: in the middle of the 6 faces : A cube is painted and cut into small cubes, 6 along each edge. How many have exactly 1 painted side? ==> 96
+check 96
+- 6 − 2 = 4
+- 4 × 4 = 16 on each face
+- 6 × 16 = 96
++ No paint: the cube inside : A cube is painted and cut into 64 equal small cubes. How many have no paint at all? ==> 8
+check 8
+- 64 = 4^3, so 4 along each edge ; 4 − 2 = 2
+- 2 wide, 2 deep and 2 tall
+- 2^3 = 8

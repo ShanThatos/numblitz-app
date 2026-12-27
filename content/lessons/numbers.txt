@@ -1,5 +1,7 @@
 # roman_numerals
 > Seven letters make every number. Work from left to right.
+inside To and from Roman
+find XIV
 ## To Roman
 chart roman
 ? 2849 ==> MMDCCCXLIX
@@ -66,6 +68,8 @@ check 490+16
 
 # prime_numbers
 > A prime number is only divisible by 1 and itself. Learn these 25 by heart.
+inside The primes to know by heart
+find primes, composite numbers
 chart primes
 ? Is 91 prime? ==> No
 check [2,3,5,7].some(p=>91%p===0)?'No':'Yes'
@@ -89,6 +93,8 @@ tip 1 is not prime. 2 is the only even prime.
 
 # divisibility_rules
 > See if one number divides another, and often find the remainder, without dividing.
+inside By 3, 4, 6, 8, 9, 11
+find divisible by 3, divisible by 4, divisible by 6, divisible by 8, divisible by 9, divisible by 11, remainder
 chart div
 ? Remainder of 23897 ÷ 9 ==> 2
 check 23897%9
@@ -117,6 +123,8 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
+inside Prime factorization, how many factors
+find factors, factors of a number
 ## The idea
 = 12 = 2^2 × 3
 learn What is a divisor?
@@ -130,6 +138,7 @@ box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
 show 2 × 3 = 6
 say Every divisor is in the box once. So you can count divisors without listing them: just multiply the choices.
 ## How many
+find number of divisors, number of factors
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
 ? How many divisors does 60 have? ==> 12
@@ -152,6 +161,7 @@ check divisors(72).length
 - 4 × 3 = 12
 tip 1 and the number itself count too.
 ## Sum of divisors
+find sum of factors
 = $n = p^a \times q^b$
 = $(1 + p + \dots + p^a) \times (1 + q + \dots + q^b)$
 ? Sum of the divisors of 28 ==> 56
@@ -174,7 +184,50 @@ check total(divisors(30))
 - 3 × 4 × 6 = 72
 tip For powers of 2, the sum is 1 less than the next power: 1 + 2 + 4 + 8 = 15
 why Multiply out (1 + 2 + 4) × (1 + 7), and you get every divisor of 28 once.
+## Some divisors
+find odd divisors, even divisors, divisors that are squares
+when They ask only for square, odd or other special divisors
+? How many divisors of 3600 are perfect squares? ==> 12
+check range(1,60).filter(n=>3600%(n*n)===0).length
+1. Write the prime factors.
+- 3600 = 2^4 × 3^2 × 5^2
+2. For each prime, count the exponents that are allowed. In a square, all exponents are even, because each prime comes twice as often as in its root.
+- 2: 0, 2 or 4 ; 3: 0 or 2 ; 5: 0 or 2
+3. Multiply the counts.
+- 3 × 2 × 2 = 12
++ Odd divisors: no 2 at all : How many odd divisors does 360 have? ==> 6
+check divisors(360).filter(n=>n%2).length
+- 360 = 2^3 × 3^2 × 5
+- 2: only 0 ; 3: 0, 1 or 2 ; 5: 0 or 1
+- 1 × 3 × 2 = 6
++ Multiples of 6: at least one 2 and one 3 : How many divisors of 72 are multiples of 6? ==> 6
+check divisors(72).filter(n=>n%6===0).length
+- 72 = 2^3 × 3^2
+- 2: 1, 2 or 3 ; 3: 1 or 2
+- 3 × 2 = 6
+## Product of divisors
+find product of all factors
+= $\text{product} = n^{\text{how many} \div 2}$
+? What is the product of all divisors of 12? ==> 1728
+check divisors(12).reduce((a,b)=>a*b,1)
+1. Count the divisors.
+- 12 = 2^2 × 3, so 3 × 2 = 6 divisors
+2. They come in pairs that make $n$. Count the pairs.
+- 1 × 12, 2 × 6 and 3 × 4: 3 pairs
+3. Use that as the power.
+- 12^3 = 1728
++ As a power : The product of all divisors of 60 is $60^k$. What is $k$? ==> 6
+check divisors(60).length/2
+- 60 = 2^2 × 3 × 5, so 3 × 2 × 2 = 12 divisors
+- 12 ÷ 2 = 6 pairs
+- $60^6$, so $k = 6$
++ A square number: the middle one is alone, so use half a power : What is the product of all divisors of 16? ==> 1024
+check divisors(16).reduce((a,b)=>a*b,1)
+- 16 = 2^4, so 5 divisors
+- 5 ÷ 2 = 2.5 pairs
+- 16 is $4^2$, so $16^{2.5} = 4^5 = 1024$
 ## Relatively prime
+find coprime, totient, phi
 = $n \times \frac{p - 1}{p} \times \frac{q - 1}{q} \times \cdots$
 @ $p$, $q$ = the primes that divide $n$
 ? How many numbers less than 36 are relatively prime to 36? ==> 12
@@ -198,6 +251,7 @@ check range(1,26).filter(d=>gcd(d,27)===1).length
 - No other primes
 why Relatively prime numbers share no factor except 1. For 36, the even numbers are out, which leaves half. Then the multiples of 3 are out, which leaves {2/3} of those.
 ## Prime factors
+find prime factorization, factor tree
 ? $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
 check 3+2
 1. Divide by the smallest prime as long as you can.
@@ -217,6 +271,7 @@ check 2+3+5
 - 15 ÷ 3 ÷ 5 = 1
 - 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
 ## Zeros at the end
+find trailing zeros
 when They ask how many zeros are at the end of a factorial
 ? How many zeros are at the end of $60!$? ==> 14
 check 12+2
@@ -239,6 +294,8 @@ check 26+5+1
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
+inside GCD, also called GCF
+find GCD, GCF, greatest common factor, highest common factor, HCF
 ## The idea
 = $\text{GCD}(45, 20) = 5$
 learn What does it ask?
@@ -251,6 +308,7 @@ learn What is it good for?
 say Divide the top and the bottom of a fraction by their GCD, and it is in lowest terms in one step.
 show {20/45} = {4/9}
 ## Quick way
+find Euclidean algorithm
 = $\text{GCD}(a, b) = \text{GCD}(a - b, b)$
 picture chop
 ? $\text{GCD}(45, 20)$ ==> 5
@@ -300,6 +358,9 @@ check gcd(gcd(18,30),42)
 
 # least_common_multiple
 > The smallest number that is a multiple of both numbers.
+inside LCM, same remainder
+find LCM, lowest common multiple, common multiples, LCD, least common denominator
+## The idea
 learn When do they meet?
 say One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
 show 4, 8, 12 ; 6, 12
@@ -307,6 +368,7 @@ say 12 is the smallest number that both reach. You also need it to add fractions
 learn Why not just multiply?
 say 24 is a multiple of 4 and of 6 too, but not the smallest. 4 and 6 share a 2, and 4 × 6 counts it twice. So divide by what they share, the GCD.
 show {4 × 6/2} = 12
+## Quick way
 = $\text{LCM}(a, b) = \frac{a \times b}{\text{GCD}(a, b)}$
 ? $\text{LCM}(21, 35)$ ==> 105
 check lcm(21,35)
@@ -332,9 +394,48 @@ check lcm(24,60)
 - 24 ÷ 12 = 2
 - 2 × 60 = 120
 tip For small numbers, count up by the bigger one until the smaller one divides it. For 12 and 8: 12, 24.
+## GCD × LCM
+find product of two numbers, GCF times LCM
+= $\text{GCD}(a, b) \times \text{LCM}(a, b) = a \times b$
+when You know three of these four numbers. It works only for two numbers $a$ and $b$, not for three
+? The GCD of two numbers is 6 and their LCM is 72. One of them is 18. What is the other? ==> 24
+check 24
+1. Multiply the GCD and the LCM. That is the product of the two numbers.
+- 6 × 72 = 432
+2. Divide by the number you know. Cancel first if you can.
+- 432 ÷ 18 = 24
++ They ask for the product: you are done early : What is the product of the GCD and the LCM of 24 and 36? ==> 864
+check 864
+- 24 × 36 = 864
+- Nothing to divide
++ The LCM is missing : The GCD of 28 and 42 is 14. What is their LCM? ==> 84
+check 84
+- 28 × 42 is the product
+- {28 × 42/14} = 2 × 42 = 84
+why The GCD has the primes that both share, and the LCM has all the others too. Together they have each prime as often as both numbers do.
+## Same remainder
+find leaves a remainder, one more than a multiple, smallest number that leaves
+= $\text{LCM} + \text{remainder}$
+when A number leaves the same remainder when you divide it by several numbers
+? What is the smallest number above 1 that leaves remainder 1 when it is divided by each of 4, 5 and 6? ==> 61
+check range(2,200).find(n=>n%4===1&&n%5===1&&n%6===1)
+1. Without the remainder, all of them divide it. So start with their LCM.
+- $\text{LCM}(4, 5, 6) = 60$
+2. Add the remainder.
+- 60 + 1 = 61
++ Always one short: subtract 1 : What is the smallest number that leaves remainder 3 when divided by 4, 4 when divided by 5, and 5 when divided by 6? ==> 59
+check range(2,200).find(n=>n%4===3&&n%5===4&&n%6===5)
+- $\text{LCM}(4, 5, 6) = 60$
+- Each remainder is 1 less than what you divide by, so the number is 1 less than a multiple: 60 − 1 = 59
++ The largest one below a number : What is the largest number below 200 that leaves remainder 2 when it is divided by 6, and also by 8? ==> 194
+check range(1,199).filter(n=>n%6===2&&n%8===2).pop()
+- $\text{LCM}(6, 8) = 24$, and 8 × 24 = 192
+- 192 + 2 = 194
 
 # remainders
 > Find what is left over after a division, without working out the large number.
+inside Powers, weekdays, pack sizes
+find mod, modulo, modular arithmetic
 ## Expressions
 = Use only the remainders, and divide again at the end.
 ? Remainder of (17 × 23 + 29 × 15) ÷ 7 ==> 0
@@ -360,6 +461,7 @@ why 17 is 14 + 3, and 7 divides the 14 evenly.
 why Whatever you multiply the 14 by, it leaves nothing.
 why So only the 3 counts.
 ## Powers
+find remainder of a power
 = The remainders of the powers repeat.
 ? Remainder of 7^11 ÷ 12 ==> 7
 check Number(7n**11n%12n)
@@ -380,3 +482,42 @@ check Number(5n**12n%13n)
 - 5, 12, 8, 1 repeats after 4
 - 12 ÷ 4 = 3, so it is the last one: 1
 tip Once a power leaves 1, the list starts again. The last digit of a power is its remainder by 10, so it repeats in the same way.
+## Days of the week
+find calendar, weekday, what day will it be, clock arithmetic, modular arithmetic
+= $\text{days} \div 7$: only the remainder counts
+? Today is Tuesday. What day of the week will it be in 100 days? ==> Thursday
+check ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","Monday"][100%7]
+1. Divide by 7. Whole weeks change nothing.
+- 100 ÷ 7 = 14R2
+2. Count on by the remainder.
+- Tuesday + 2 days = Thursday
++ A year later: 365 leaves 1 : July 4 is a Friday this year, and next year has no February 29. What day is July 4 next year? ==> Saturday
+check ["Friday","Saturday"][365%7]
+- 365 ÷ 7 = 52R1
+- Friday + 1 day = Saturday
++ Between two dates: count the days first : March 3 is a Monday. What day is April 20? ==> Sunday
+check ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][48%7]
+- 28 days to March 31, and 20 more: 48 ÷ 7 = 6R6
+- Monday + 6 days is Monday − 1 day = Sunday
+tip A leap year has 366 days, which leaves 2. Months with 31 days: January, March, May, July, August, October and December.
+## Two pack sizes
+find Chicken McNugget, Frobenius, largest number you cannot make, coin problem
+= $\text{largest you can’t make} = a \times b - a - b$
+= $\text{how many you can’t make} = \frac{(a - 1)(b - 1)}{2}$
+when Things come only in packs of $a$ and packs of $b$, and the two numbers have no common factor
+? Stickers come in packs of 4 and packs of 7. What is the largest number that you can’t buy exactly? ==> 17
+check range(1,60).filter(n=>!range(0,15).some(a=>range(0,9).some(b=>4*a+7*b===n))).pop()
+1. Multiply the two sizes.
+- 4 × 7 = 28
+2. Subtract both of them.
+- 28 − 4 − 7 = 17
++ How many numbers can’t you make? : Stickers come in packs of 4 and packs of 7. How many numbers of stickers can’t you buy exactly? ==> 9
+check range(1,60).filter(n=>!range(0,15).some(a=>range(0,9).some(b=>4*a+7*b===n))).length
+- Take 1 from each size: 3 and 6
+- {3 × 6/2} = 9
++ Points in a game : You score 5 or 8 points at a time. What is the largest total you can’t reach? ==> 27
+check range(1,99).filter(n=>!range(0,20).some(a=>range(0,13).some(b=>5*a+8*b===n))).pop()
+- 5 × 8 = 40
+- 40 − 5 − 8 = 27
+why With packs of 4, only the remainder after ÷ 4 matters. One, two or three packs of 7 leave 3, 2 or 1. So 21 is the first number you can make that leaves 1. The one before it, 21 − 4 = 17, you can’t.
+tip This is called the **Chicken McNugget Theorem**, because nuggets came in boxes of 9 and 20.

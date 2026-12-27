@@ -53,7 +53,7 @@ const ToFix = ({ tricks }: { tricks: TrickSummary[] }) =>
   ) : (
     <View className="rounded-[18px] bg-pale p-4">
       <Text className="leading-[22px]">
-        Nothing to work on right now. Tricks you miss in a quiz or a test show
+        Nothing to work on right now. Topics you miss in a quiz or a test show
         up here.
       </Text>
     </View>
@@ -66,7 +66,7 @@ const TricksDone = () => {
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Tricks done by topic
+        Topics done
       </Text>
       <View className="rounded-[18px] border border-line bg-card px-4 py-1.5">
         {families.map(({ name, title, tricks, done }) => (
@@ -137,12 +137,12 @@ export function ProgressView({
           {toFix ? (
             <BigCount
               count={toFix.length}
-              lines={[toFix.length === 1 ? "trick" : "tricks", "to work on"]}
+              lines={[toFix.length === 1 ? "topic" : "topics", "to work on"]}
             />
           ) : (
             <BigCount
               count={done}
-              lines={[`of ${count.toString()} tricks`, "done"]}
+              lines={[`of ${count.toString()} topics`, "done"]}
             />
           )}
         </View>
@@ -168,8 +168,8 @@ export function ProgressView({
           !progress &&
           !done && (
             <Notice
-              text="Pass a trick’s quiz, and it counts here."
-              action="See tricks"
+              text="Pass a topic’s quiz, and it counts here."
+              action="See topics"
               onPress={() => {
                 router.navigate("/");
               }}

@@ -1,5 +1,7 @@
 # factorials
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
+inside Dividing and adding them
+find exclamation mark
 ## Dividing
 = $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
 ? 7! ÷ 5! ==> 42
@@ -51,6 +53,7 @@ tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 12
 - 8! ÷ 8! = 1
 - 9 + 1 = 10
 ## Small factorials
+find 5!
 table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
 ? 5! × 3! ==> 720
 1. Remember the factorials, or build each from the one before.
@@ -67,6 +70,8 @@ check 6
 
 # counting_probability
 > Count without making a list. Probability puts one count over another.
+inside Combinations, permutations
+find combinatorics
 ## The idea
 = 2 × 3 = 6
 learn Multiply the choices
@@ -83,6 +88,7 @@ say Put the ways that you want over all the ways. Each way must be just as likel
 show {1/6}
 say 0 means that it never happens, and 1 means that it always does.
 ## Subsets
+find sets, power set
 = $\text{subsets} = 2^n$
 = $\text{proper subsets} = 2^n - 1$
 @ $n$ = how many elements the set has
@@ -102,6 +108,7 @@ check Math.log2(128)
 - 7
 why Each element is either in or out. That is 2 choices for each one. The empty set counts too.
 ## Choosing
+find combinations, n choose k
 = ${}_nC_k = \frac{n!}{k! \times (n - k)!}$
 @ ${}_nC_k$ is read **n choose k**: how many ways you can choose $k$ of $n$ things
 @ $5!$ means $5 \times 4 \times 3 \times 2 \times 1$
@@ -125,10 +132,16 @@ check 12*11/2
 - ${}_{12}C_2 = \dfrac{12!}{2! \times 10!}$
 - $\dfrac{12!}{2! \times 10!}$ = {12 × 11/2 × 1}
 - {12 × 11/2} = 6 × 11 = 66
++ Rectangles: choose 2 lines each way : How many rectangles are in a grid that is 3 squares wide and 4 squares tall? ==> 60
+check 60
+- It has 4 lines one way and 5 the other: ${}_4C_2$ and ${}_5C_2$
+- {4 × 3/2} = 6 ; {5 × 4/2} = 10
+- 6 × 10 = 60
 tip Choosing 7 of 10 is the same as leaving out 3 of 10, so ${}_{10}C_7 = {}_{10}C_3$.
 why There are 8 choices for the first player, 7 for the second and 6 for the third. That is the top.
 why The same 3 players can be picked in 3 × 2 × 1 = 6 orders, and they are still one team. So divide by 6.
 ## In order
+find permutations, arrangements
 when The order matters, as in a race or a line
 ? 9 runners race. How many ways can first, second and third place turn out? ==> 504
 check 9*8*7
@@ -145,6 +158,7 @@ check 60
 - 4, 3 and 5
 - 4 × 5 = 20 ; 20 × 3 = 60
 ## Probability
+find chance, dice, coins, odds, likely
 = $\text{probability} = \frac{\text{ways you want}}{\text{all ways}}$
 ? You roll two dice. What is the probability that they add to 9? ==> {1/9}
 check total(range(1,6).map(a=>range(1,6).filter(b=>a+b===9).length))/36
@@ -175,9 +189,467 @@ check 3/8
 - 3 + 5 = 8
 - 3
 - {3/8}
+## Pigeonhole
+find pigeonhole principle, socks in a drawer, at least how many
+when You must be sure, however unlucky you are
+? A drawer has socks in 4 colors. How many must you take in the dark to be sure of 2 of the same color? ==> 5
+check 5
+1. Imagine the worst luck. How many can you take without getting what you want?
+- One of each color: 4
+2. Add 1. The next one must do it.
+- 4 + 1 = 5
++ Three of the same : A drawer has socks in 4 colors. How many must you take to be sure of 3 of the same color? ==> 9
+check 9
+- Two of each color: 2 × 4 = 8
+- 8 + 1 = 9
++ One certain color: all the others may come first : A bag has 6 red, 4 blue and 5 green marbles. How many must you take to be sure of a red one? ==> 10
+check 10
+- All the blue and green ones: 4 + 5 = 9
+- 9 + 1 = 10
+why With 4 holes and 5 pigeons, two pigeons must share a hole. So this is called the **pigeonhole principle**.
+
+# arrangements
+> Count the orders as if everything were different. Then divide by the swaps that change nothing.
+inside Letters, round tables, sharing
+find permutations, arrangements, ways to order, seating
+## The idea
+= {3!/2!} = 3
+learn Two letters look the same
+say How many ways can you arrange the letters of BEE? Three different letters would have 3! = 3 × 2 × 1 = 6 orders. But when the two E’s trade places, you can’t tell.
+show BEE, EBE, EEB
+say So the 6 orders come in pairs that look the same. Divide by 2! = 2.
+learn Many problems are letters in disguise
+say Walk 3 blocks east and 2 blocks north. Each way is a row of 3 E’s and 2 N’s, such as EENEN.
+say Give 4 cookies to 3 children. Draw the cookies as stars, and put 2 bars between the children. The picture at the top shows 2 cookies, 1 cookie and 1 cookie.
+picture starsbars : 4 cookies for 3 children: 2, 1 and 1
+say Each way to share is a row of 4 stars and 2 bars. That is **stars and bars**.
+learn Choosing is the same
+say In a row of stars and bars, only the places of the bars matter. There are 6 places, and you choose 2 of them. That is written ${}_6C_2$ and read “6 choose 2”.
+show ${}_6C_2 = \dfrac{6 \times 5}{2 \times 1} = 15$
+## Letters
+find rearranging letters, anagrams, letters of a word, repeated letters, Mississippi
+= $\frac{n!}{a! \times b! \times \dots}$
+@ $n$ = how many letters there are
+@ $a$, $b$ = how many times each repeated letter comes
+? How many ways can you arrange the letters of BANANA? ==> 60
+check 720/(6*2)
+1. Count the letters, and those that repeat.
+- 6 letters, with 3 A’s and 2 N’s
+2. Write the factorial of all over the factorials of the repeated ones.
+- $\dfrac{6!}{3! \times 2!}$
+3. Cancel, and multiply.
+- {6 × 5 × 4/2} = 60
++ No letter repeats: just the factorial : How many ways can you arrange the letters of MATH? ==> 24
+check 24
+- 4 letters, all different
+- $4!$
+- 4 × 3 × 2 × 1 = 24
++ Things that look the same : How many different rows can you make with all of 4 red and 3 blue beads? ==> 35
+check factorial(7)/factorial(4)/factorial(3)
+- 7 beads, with 4 red and 3 blue
+- $\dfrac{7!}{4! \times 3!}$
+- {7 × 6 × 5/3 × 2 × 1} = 35
++ Three groups : How many different rows can you make with all of 2 red, 2 blue and 1 green bead? ==> 30
+check 120/4
+- 5 beads, with 2 red and 2 blue
+- $\dfrac{5!}{2! \times 2!}$
+- {120/4} = 30
+## Together or apart
+find next to each other, not next to each other, sit together
+when Two people must stand side by side, or must not
+? 5 friends stand in a line. Ana and Ben must stand together. How many ways are there? ==> 48
+check 48
+1. Tie the ones that belong together into one block. Count what is left to arrange.
+- 1 block and 3 friends, so 4 things
+2. Arrange the things. Then arrange the inside of the block.
+- 4! = 24 ; 2! = 2
+3. Multiply.
+- 24 × 2 = 48
++ A block of three : 6 different books stand on a shelf. The 3 math books must stay together. How many ways are there? ==> 144
+check 24*6
+- 1 block and 3 books, so 4 things
+- 4! = 24 ; 3! = 6
+- 24 × 6 = 144
++ Apart: take the ones together away from all : 5 friends stand in a line. Ana and Ben must not stand together. How many ways are there? ==> 72
+check 120-48
+- All ways: 5! = 120
+- Together: 4! × 2! = 48
+- 120 − 48 = 72
+## Round table
+find circular permutations, circle, seating around a table
+= $\text{orders} = (n - 1)!$
+@ $n$ = how many people sit around the table
+when Turning the whole table doesn’t make a new order
+? How many ways can 5 people sit around a round table? ==> 24
+check 24
+1. Let one person sit down first. It doesn’t matter where.
+- 5 − 1 = 4 people are left
+2. Arrange the others in the seats that are left.
+- 4! = 4 × 3 × 2 × 1 = 24
++ Two of them side by side: a block again : 6 people sit around a round table. Two of them must sit side by side. How many ways are there? ==> 48
+check 48
+- 1 block and 4 people make 5 things, and 5 − 1 = 4
+- 4! × 2! = 48
++ Apart: take the ones together away : 6 people sit around a round table. Two of them must not sit side by side. How many ways are there? ==> 72
+check 120-48
+- All ways: 6 − 1 = 5, and 5! = 120
+- Together: 4! × 2! = 48 ; 120 − 48 = 72
+why Each order around the table can be turned in 5 ways, and all of them look the same. So 5! ÷ 5 = 4!.
+## Stars & bars
+find stars and bars, sticks and stones, balls and urns, sharing candies, whole number solutions
+= $\text{ways} = {}_{n + k - 1}C_{k - 1}$
+@ $n$ = how many equal things you share (the stars)
+@ $k$ = how many people or kinds there are. It takes $k - 1$ bars to separate them
+when The things are all alike, and someone may get none
+? How many ways can you share 6 cookies among 3 children? The cookies are all alike, and a child may get none. ==> 28
+check 28
+1. Draw a star for each cookie, and a bar between the children.
+- 6 stars and 2 bars make 8 places
+2. Choose the places of the bars.
+- ${}_8C_2 = \dfrac{8 \times 7}{2 \times 1} = 28$
++ Everyone gets at least one: hand those out first : How many ways can you share 8 cookies among 3 children, if each gets at least one? ==> 21
+check 21
+- 8 − 3 = 5, so 5 stars and 2 bars make 7 places
+- ${}_7C_2 = \dfrac{7 \times 6}{2 \times 1} = 21$
++ Kinds instead of people : A shop has 4 kinds of donuts. How many different boxes of 5 donuts are there? ==> 56
+check 56
+- 5 stars and 3 bars make 8 places
+- ${}_8C_3 = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$
++ An equation : How many whole-number solutions, with 0 allowed, does $a + b + c = 10$ have? ==> 66
+check 66
+- 10 stars and 2 bars make 12 places
+- ${}_{12}C_2 = \dfrac{12 \times 11}{2 \times 1} = 66$
+tip With only 2 people it is easy: the first gets 0, 1, 2 and so on up to $n$. That is $n + 1$ ways.
+## No two touch
+find gaps, not next to each other, nonadjacent
+when Some things in a row must not be next to each other
+? How many ways can you put 5 white and 3 black tiles in a row, so that no two black tiles touch? ==> 20
+check 20
+1. Put the others in a row first.
+- 5 white tiles
+2. Count the gaps between them and at both ends.
+- 5 + 1 = 6 gaps
+3. Choose a gap for each of the rest.
+- ${}_6C_3 = \dfrac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$
++ Empty chairs : 3 people sit in a row of 7 chairs. No two sit next to each other. How many ways can you choose the chairs? ==> 10
+check 10
+- 7 − 3 = 4 empty chairs
+- 4 + 1 = 5 gaps
+- ${}_5C_3 = \dfrac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$
++ People are all different: order them too : 4 boys and 2 girls stand in a line. The girls don’t stand side by side. How many ways are there? ==> 480
+check 24*20
+- The boys: 4! = 24 orders
+- 4 + 1 = 5 gaps
+- 5 gaps for the first girl, 4 for the second: 5 × 4 = 20 ; 24 × 20 = 480
+
+# grid_paths
+> To count the ways to a corner, add the ways to the corners before it.
+inside Streets, 3D lattices, stairs
+find lattice paths, grid paths, street map, routes
+## The idea
+= 3 + 3 = 6
+learn Add at each corner
+say You start at A and walk only right or up. There is only 1 way to each corner on the bottom and on the left side. You reach any other corner from the left or from below, so add those two numbers.
+picture gridpaths : 10 ways from A to B
+learn It is Pascal’s triangle
+say Turn the picture, so that A is at the top. Each number is the sum of the two above it, with 1s at the ends.
+show 1 ; 1 $\quad$ 1 ; 1 $\quad$ 2 $\quad$ 1 ; 1 $\quad$ 3 $\quad$ 3 $\quad$ 1
+learn Or choose
+say Every way from A to B has 5 steps, and 2 of them go up. Choose which 2. That is written ${}_5C_2$ and read “5 choose 2”.
+show ${}_5C_2 = \dfrac{5 \times 4}{2 \times 1} = 10$
+## Count the paths
+find walking blocks, city blocks, shortest paths, taxicab
+= $\text{paths} = {}_{a + b}C_{b}$
+@ $a$ = blocks one way, $b$ = blocks the other way
+? You walk 4 blocks east and 3 blocks north, only east or north. How many ways are there? ==> 35
+check 35
+1. Count all the blocks.
+- 4 + 3 = 7
+2. Choose which of them go north.
+- ${}_7C_3 = \dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$
++ Through a place: multiply both parts : You walk 4 blocks east and 3 north, past a shop that is 2 blocks east and 1 north of the start. How many ways are there? ==> 18
+check 18
+- To the shop: 3 blocks, 1 north. After it: 4 blocks, 2 north.
+- ${}_3C_1 \times {}_4C_2 = 3 \times 6 = 18$
++ A corner is closed: take away the ways through it : You walk 4 blocks east and 3 north. The corner 2 blocks east and 1 north is closed. How many ways are left? ==> 17
+check 17
+- All ways: ${}_7C_3 = 35$
+- Through that corner: 3 × 6 = 18 ; 35 − 18 = 17
+tip If some streets are missing, write the number of ways at each corner, and add as you go.
+## 3D paths
+find 3D lattice, cube paths, three directions
+= $\text{paths} = \frac{(a + b + c)!}{a! \times b! \times c!}$
+@ $a$, $b$, $c$ = steps in each of the three directions
+? From $(0, 0, 0)$ to $(2, 1, 1)$, each step adds 1 to one coordinate. How many ways are there? ==> 12
+check 12
+1. Count all the steps.
+- 2 + 1 + 1 = 4
+2. Each way is a row of letters, such as XXYZ. Divide by the orders of equal ones.
+- $\dfrac{4!}{2! \times 1! \times 1!} = \dfrac{24}{2} = 12$
++ A bigger box : An ant climbs from $(0, 0, 0)$ to $(2, 2, 2)$. Each step adds 1 to one coordinate. How many ways are there? ==> 90
+check 720/8
+- 2 + 2 + 2 = 6
+- $\dfrac{6!}{2! \times 2! \times 2!} = \dfrac{720}{8} = 90$
++ Along the edges of a cube : An ant walks along 3 edges of a cube to the opposite corner. How many ways are there? ==> 6
+check 6
+- 1 + 1 + 1 = 3
+- 3! = 3 × 2 × 1 = 6
+## Stairs
+find climbing stairs, steps, Fibonacci, recursion
+when You can take steps of different sizes. Add the ways to each place that is one step before
+? You climb 6 stairs, 1 or 2 at a time. How many ways are there? ==> 13
+check 13
+1. Write the ways for 1 and for 2 stairs.
+- 1 stair: 1 way. 2 stairs: 2 ways, 1 + 1 or 2.
+2. You reach any other stair from 1 below or from 2 below. So add the last two numbers.
+- 1, 2, 3, 5, 8, 13
++ 1, 2 or 3 at a time: add the last three : You climb 5 stairs, 1, 2 or 3 at a time. How many ways are there? ==> 13
+check 13
+- 1 stair: 1 way. 2 stairs: 2 ways. 3 stairs: 4 ways.
+- 1, 2, 4, 7, 13
++ Coins without two heads in a row : You flip a coin 5 times. How many of the results never have two heads in a row? ==> 13
+check range(0,31).filter(x=>!(x&(x>>1))).length
+- 1 flip: 2 results. 2 flips: 3 results, all but HH.
+- The end is T after any result 1 flip shorter, or TH after any 2 flips shorter. So add the last two: 2, 3, 5, 8, 13
+why The last step onto stair 6 came from stair 5 or stair 4. So the ways to 6 are the ways to 5 plus the ways to 4.
+## Pascal’s triangle
+find Pascal, rows of Pascal’s triangle, binomial coefficients
+= $\text{sum of row } n = 2^n$
+| the numbers in row $n$ : ${}_nC_0,\ {}_nC_1,\ {}_nC_2,\ \dots$
+when You need the numbers or the sum of a row. The 1 at the top is row 0
+? What is the sum of the numbers in row 7 of Pascal’s triangle? ==> 128
+check 128
+1. Double 1 once for each row. Each row has twice the sum of the row above it.
+- 2^7 = 128
++ One number: it is a choose number. Count from 0 : What is the third number in row 8? ==> 28
+check 28
+- The first number is ${}_8C_0$, so the third is ${}_8C_2 = \dfrac{8 \times 7}{2 \times 1} = 28$
++ All rows together: 1 less than the next power : What is the sum of all numbers in rows 0 to 6? ==> 127
+check 127
+- 2^7 − 1 = 127
+table The first rows : row 0 > 1 ; row 1 > 1, 1 ; row 2 > 1, 2, 1 ; row 3 > 1, 3, 3, 1 ; row 4 > 1, 4, 6, 4, 1 ; row 5 > 1, 5, 10, 10, 5, 1 ; row 6 > 1, 6, 15, 20, 15, 6, 1
+## Multiply out
+find binomial theorem, binomial expansion, coefficient
+= $(x + y)^n = {}_nC_0\, x^n + {}_nC_1\, x^{n - 1}y + \dots + {}_nC_n\, y^n$
+when You need one term of a power such as $(x + y)^5$. This is the **binomial theorem**
+when They ask for a **coefficient**: the number in front of the letters
+? What number stands before $x^3y^2$ in $(x + y)^5$? ==> 10
+check 10
+1. The number is in row 5 of Pascal’s triangle. Choose which 2 of the 5 parentheses give a $y$.
+- ${}_5C_2 = \dfrac{5 \times 4}{2 \times 1} = 10$
+2. If numbers stand with the letters, multiply by their powers too.
+- 10
++ A number instead of $y$ : What number stands before $x^2$ in $(x + 3)^4$? ==> 54
+check 54
+- ${}_4C_2 = \dfrac{4 \times 3}{2 \times 1} = 6$
+- 3^2 = 9 ; 6 × 9 = 54
++ Mind the sign : What number stands before $a^2b^3$ in $(a - 2b)^5$? ==> −80
+check -80
+- ${}_5C_3 = {}_5C_2 = 10$
+- (−2)^3 = −8 ; 10 × (−8) = −80
+tip All the numbers of $(x + y)^n$ add up to $2^n$. Put 1 in place of each letter to see it.
+
+# probability_strategies
+> Three moves solve most problems: multiply for “and”, add for “or”, and count the opposite.
+inside At least one, areas, expected value
+find probability, odds, chance
+## The idea
+= $1 - \frac{5}{6} \times \frac{5}{6} = \frac{11}{36}$
+learn “And” means multiply
+say Roll a die twice. A 6 comes {1/6} of the time. A second 6 comes {1/6} of those times.
+show {1/6} × {1/6} = {1/36}
+learn “Or” means add
+say A 5 or a 6 on one roll: both can’t happen together, so add.
+show {1/6} + {1/6} = {1/3}
+learn The opposite may be easier
+say “At least one 6 in two rolls” can mean a 6 first, a 6 second or both. Its opposite is just one thing to work out: no 6, and again no 6.
+show {5/6} × {5/6} = {25/36} ; 1 − {25/36} = {11/36}
+## At least one
+find complement, complementary counting, probability of not
+= $1 - \text{probability of none}$
+when The question says “at least one”
+? You flip 4 coins. What is the probability of at least one head? ==> {15/16}
+check 15/16
+1. Find the probability of none at all.
+- No heads: {1/2} × {1/2} × {1/2} × {1/2} = {1/16}
+2. Subtract it from 1.
+- 1 − {1/16} = {15/16}
++ Two dice : You roll two dice. What is the probability of at least one even number? ==> {3/4}
+check 3/4
+- No even number: {1/2} × {1/2} = {1/4}
+- 1 − {1/4} = {3/4}
++ Marbles : A bag has 3 red and 4 blue marbles. You take 2 at once. What is the probability of at least one red? ==> {5/7}
+check 1-(4*3)/(7*6)
+- Both blue: {4/7} × {3/6} = {2/7}
+- 1 − {2/7} = {5/7}
+## Two in a row
+find without replacement, with replacement, independent events, drawing marbles
+= $P(\text{first}) \times P(\text{second})$
+@ $P$ is short for probability. For the second, the first has already happened
+? A bag has 3 red and 5 blue marbles. You take 2 and don’t put the first one back. What is the probability that both are blue? ==> {5/14}
+check 5/8*4/7
+1. Write the probability for the first one.
+- 5 of 8 are blue, so {5/8}
+2. Take that one away. Write the probability for the second.
+- 4 of 7 are blue now, so {4/7}
+3. Multiply.
+- {5/8} × {4/7} = {5/14}
++ You put it back: nothing changes : A bag has 3 red and 5 blue marbles. You take one, put it back and take one again. What is the probability that both are red? ==> {9/64}
+check 9/64
+- 3 of 8 are red, so {3/8}
+- Still {3/8}
+- {3/8} × {3/8} = {9/64}
++ One of each: there are two orders : A bag has 3 red and 5 blue marbles. You take 2. What is the probability of one of each color? ==> {15/28}
+check 2*3*5/56
+- First red: {3/8}
+- Then blue: {5/7}
+- {3/8} × {5/7} = {15/56} ; 2 × {15/56} = {15/28}
+## This or that
+find mutually exclusive, add probabilities
+= $P(A) + P(B) - P(\text{both})$
+? You draw a card from a deck of 52. What is the probability that it is a king or a heart? ==> {4/13}
+check 16/52
+1. Count each kind.
+- 4 kings and 13 hearts
+2. Subtract what you counted twice.
+- 1 king of hearts: 4 + 13 − 1 = 16
+3. Put it over all the ways.
+- {16/52} = {4/13}
++ Both can’t happen: subtract nothing : You roll two dice. What is the probability that they add to 7 or 11? ==> {2/9}
+check 8/36
+- 6 ways for 7 and 2 ways for 11
+- 6 + 2 − 0 = 8
+- {8/36} = {2/9}
++ One die : You roll a die. What is the probability that the number is even or more than 4? ==> {2/3}
+check 4/6
+- 3 even numbers, and 2 numbers more than 4
+- 6 is both: 3 + 2 − 1 = 4
+- {4/6} = {2/3}
+## Lengths & areas
+find geometric probability, dartboard, random point, spinner
+= $\frac{\text{area you want}}{\text{whole area}}$
+when You can’t count the ways, because any point is possible, and all are just as likely. This is **geometric probability**
+? A dart lands anywhere on a round board of radius 5. What is the probability that it is inside the circle of radius 3 in the middle? ==> {9/25}
+check 9/25
+1. Find the area you want.
+- $3^2 \times \pi = 9\pi$
+2. Find the whole area.
+- $5^2 \times \pi = 25\pi$
+3. Put one over the other. What is on both sides cancels.
+- $\frac{9\pi}{25\pi} = \frac{9}{25}$
++ A line: use lengths : A point is picked on a line that is 12 long. What is the probability that it is less than 3 from the left end? ==> {1/4}
+check 3/12
+- 3
+- 12
+- {3/12} = {1/4}
++ Squares : A square with side 4 is inside a square with side 10. A point is picked in the large one. What is the probability that it is in the small one? ==> {4/25}
+check 16/100
+- 4 × 4 = 16
+- 10 × 10 = 100
+- {16/100} = {4/25}
+## Expected value
+find expected value, average winnings, fair game
+= $\text{each value} \times \text{its probability}\text{, all added}$
+when You want the average of many tries
+? A spinner pays 10 points {1/5} of the time, and 2 points otherwise. How many points do you expect for each spin? ==> 3.6
+check 10/5+2*4/5
+1. Write the probability of each value. Together they make 1.
+- 10 points: {1/5} ; 2 points: 1 − {1/5} = {4/5}
+2. Multiply each value by its probability.
+- 10 × {1/5} = 2 ; 2 × {4/5} = 1.6
+3. Add.
+- 2 + 1.6 = 3.6
++ All values just as likely: the ordinary average : What do you expect for one roll of a die? ==> 3.5
+check 3.5
+- 1, 2, 3, 4, 5 and 6, each {1/6}
+- 1 + 2 + 3 + 4 + 5 + 6 = 21
+- 21 × {1/6} = 3.5
++ How many times something happens : You roll a die 30 times. How many sixes do you expect? ==> 5
+check 5
+- A six: {1/6}
+- 30 × {1/6} = 5
+- 5
+
+# overlapping_groups
+> When groups overlap, adding them counts some things twice. Take away what you counted twice.
+inside Venn diagrams, two or three groups
+find Venn diagram, sets, union, intersection, inclusion-exclusion
+## The idea
+= 15 + 12 − 5 = 22
+picture venn : 15 play soccer, 12 play piano, and 5 do both
+learn Why take 5 away?
+say 15 + 12 = 27 counts the 5 in the middle twice, once as soccer and once as piano. So take them away once. This is called **inclusion-exclusion**.
+show 15 + 12 − 5 = 22
+learn Fill a Venn diagram from the middle
+say Write the 5 first. Then soccer has 15 − 5 = 10 left, and piano has 12 − 5 = 7 left. All parts together:
+show 10 + 5 + 7 = 22
+learn The words
+say The **union** is everyone who is in at least one group: 22. The **intersection** is everyone who is in both: 5.
+## Two groups
+= $\text{one or the other} = A + B - \text{both}$
+? Of 30 students, 15 play soccer, 12 play piano and 5 do both. How many do neither? ==> 8
+check 30-22
+1. Add the two groups, and take away those who are in both.
+- 15 + 12 − 5 = 22
+2. If you need those in neither group, subtract from all.
+- 30 − 22 = 8
++ How many do both? : 25 students take art or music. 16 take art and 14 take music. How many take both? ==> 5
+check 5
+- 16 + 14 = 30
+- 30 − 25 = 5
++ Exactly one: leave the middle out : 18 students have a dog, 14 have a cat and 6 have both. How many have exactly one of them? ==> 20
+check 20
+- Only a dog: 18 − 6 = 12 ; Only a cat: 14 − 6 = 8
+- 12 + 8 = 20
+## Three groups
+find three circles, three sets, principle of inclusion and exclusion
+= $A + B + C - \text{pairs} + \text{all three}$
+@ pairs = those in two of the groups, also if they are in all three
+? 20 students like red, 18 like blue and 15 like green. 8 like red and blue, 7 red and green, 6 blue and green, and 3 like all three. How many like at least one? ==> 35
+check 20+18+15-8-7-6+3
+1. Add the three groups.
+- 20 + 18 + 15 = 53
+2. Subtract each pair.
+- 8 + 7 + 6 = 21 ; 53 − 21 = 32
+3. Add those in all three. They were added 3 times and taken away 3 times.
+- 32 + 3 = 35
++ Neither: subtract from all : Of 50 people, 24 read news, 20 read comics and 16 read novels. 9 read news and comics, 7 news and novels, 6 comics and novels, and 4 read all three. How many read none? ==> 8
+check 50-(24+20+16-9-7-6+4)
+- 24 + 20 + 16 = 60
+- 9 + 7 + 6 = 22 ; 60 − 22 = 38
+- 38 + 4 = 42 ; 50 − 42 = 8
++ Multiples of 2, 3 or 5: each pair needs its LCM : How many whole numbers from 1 to 60 are multiples of 2, 3 or 5? ==> 44
+check range(1,60).filter(n=>n%2===0||n%3===0||n%5===0).length
+- 60 ÷ 2 = 30 ; 60 ÷ 3 = 20 ; 60 ÷ 5 = 12 ; 30 + 20 + 12 = 62
+- 60 ÷ 6 = 10 ; 60 ÷ 10 = 6 ; 60 ÷ 15 = 4 ; 62 − 10 − 6 − 4 = 42
+- 60 ÷ 30 = 2 ; 42 + 2 = 44
+## Multiples
+find multiples of 3 or 5, divisible by either
+= $\text{multiples of } a + \text{multiples of } b - \text{multiples of both}$
+when You count numbers that are multiples of one number or another
+? How many whole numbers from 1 to 100 are multiples of 3 or 5? ==> 47
+check range(1,100).filter(n=>n%3===0||n%5===0).length
+1. Divide to count the multiples of each. Drop the remainder.
+- 100 ÷ 3 gives 33 ; 100 ÷ 5 gives 20
+2. Do the same with their LCM, which counts the multiples of both.
+- The LCM is 15, and 100 ÷ 15 gives 6
+3. Add the first two and take away the third.
+- 33 + 20 − 6 = 47
++ Use the LCM, not the product : How many whole numbers from 1 to 50 are multiples of 4 or 6? ==> 16
+check range(1,50).filter(n=>n%4===0||n%6===0).length
+- 50 ÷ 4 gives 12 ; 50 ÷ 6 gives 8
+- The LCM is 12, and 50 ÷ 12 gives 4
+- 12 + 8 − 4 = 16
++ Neither one: subtract from all : How many whole numbers from 1 to 30 are not multiples of 2 or 5? ==> 12
+check range(1,30).filter(n=>n%2&&n%5).length
+- 30 ÷ 2 = 15 ; 30 ÷ 5 = 6
+- The LCM is 10, and 30 ÷ 10 = 3
+- 15 + 6 − 3 = 18 ; 30 − 18 = 12
 
 # averages
 > The mean, or average, is what everyone gets when you share evenly.
+inside Mean, a missing number
+find average
 ## The idea
 = {3 + 4 + 8/3} = 5
 picture level : 3, 4 and 8 shared evenly
@@ -193,6 +665,7 @@ say The mean keeps the **sum** the same. The geometric mean keeps the **product*
 show 4 × 25 = 10 × 10
 say The harmonic mean is for speeds. It is your average speed when you go somewhere at one speed and come back at another.
 ## Mean
+find average, arithmetic mean
 = $\text{mean} = \text{guess} + \text{average of the differences}$
 ? What is the mean of 86, 91, 88 and 99? ==> 91
 check total([86,91,88,99])/4
@@ -218,6 +691,7 @@ check total([68,71,62,73,66])/5
 - 70 − 2 = 68
 why Any guess works. A close one keeps the numbers small.
 ## A missing number
+find missing score
 ? The mean of 84, 91, 88 and $x$ is 90. What is $x$? ==> 97
 check 4*90-84-91-88
 1. Write how far each number is from the mean.
@@ -236,7 +710,31 @@ check 4*35-32-38-41
 - −3, +3, +6
 - −3 + 3 + 6 = 6
 - 35 − 6 = 29
+## Different sizes
+= $\text{mean} = \text{lower mean} + \text{difference} \times \frac{\text{higher group}}{\text{all}}$
+why The 20 students have 15 extra each, and 20 × 15 = 300. Shared by all 30, that is 10 more for everyone.
+when You put two groups together, and they are not the same size. This is a **weighted average**
+? 10 students have a mean of 80, and 20 others have a mean of 95. What is the mean of all 30? ==> 90
+check 90
+1. Find how far apart the two means are.
+- 95 − 80 = 15
+2. Find what part of all the higher group is.
+- {20/30} = {2/3}
+3. Go that far up from the lower mean.
+- 15 × {2/3} = 10 ; 80 + 10 = 90
++ Mixtures : 2 liters of juice with 20% sugar are mixed with 3 liters with 40% sugar. What percent of the mix is sugar? ==> 32
+check (40+120)/5
+- 40 − 20 = 20
+- {3/5}
+- 20 × {3/5} = 12 ; 20 + 12 = 32
++ Speeds: weigh them by time, not by distance : You drive 2 hours at 60 miles an hour, and 1 hour at 45. What is your average speed? ==> 55
+check 165/3
+- 60 − 45 = 15
+- {2/3}
+- 15 × {2/3} = 10 ; 45 + 10 = 55
+tip The answer is always closer to the mean of the larger group. Only with groups of the same size is it halfway.
 ## Geometric mean
+find geometric mean, mean proportional
 = $\sqrt{a \times b}$
 ? What is the geometric mean of 4 and 25? ==> 10
 check Math.sqrt(100)
@@ -253,6 +751,7 @@ check Math.sqrt(225)
 - 5 = 5 × 1 ; 45 = 5 × 9
 - $5 \times \sqrt{1} \times \sqrt{9} = 5 \times 1 \times 3 = 15$
 ## Harmonic mean
+find harmonic mean, average speed, round trip
 = $\text{harmonic mean} = \frac{\text{how many numbers}}{\text{sum of the reciprocals}}$
 = $\text{for two numbers: } \frac{2 \times a \times b}{a + b}$
 @ The reciprocal of $a$ is $\frac{1}{a}$
@@ -284,6 +783,8 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
+inside Median, range
+find statistics, data
 ## The idea
 | middle : median
 | spread : range, quartiles
@@ -298,6 +799,7 @@ say The **mean absolute deviation** shows it in another way: how far the numbers
 learn Quartiles cut it in four
 say The median cuts the list in half. The quartiles cut each half in half again. The middle half of the numbers lies between them, so one very big or small number hardly matters.
 ## Median & range
+find middle number
 | median : the middle number
 | range : largest − smallest
 ? What is the median of 16, 7, 30, 12 and 21? ==> 16
@@ -316,6 +818,7 @@ check 31-9
 - 31 − 9 = 22
 tip Cross out the smallest and the largest again and again. What is left is the middle.
 ## Quartiles
+find IQR, interquartile range, box plot
 = $\text{quartile} = \text{middle of a half}$
 ? What is the interquartile range of 15, 4, 22, 9, 30, 11 and 26? ==> 17
 check 26-9
@@ -340,6 +843,7 @@ check 45-33
 - 33 and 45
 - 45 − 33 = 12
 ## Mean absolute deviation
+find MAD, spread
 = $\text{average distance from the mean}$
 ? What is the mean absolute deviation of 12, 20, 15 and 17? ==> 2.5
 check (4+4+1+1)/4

@@ -22,7 +22,7 @@ const option = (name) =>
 const PART = Number(option("part") ?? 0);
 const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
-const HOME = "Type a problem or a trick";
+const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
 
@@ -263,7 +263,7 @@ const warmUp = async () => {
     await phone.find(HOME, 180_000);
     const seconds = (Date.now() - started) / 1000;
     console.log(`warming up: opened in ${seconds.toFixed(0)}s`);
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
     await sleep(3000);
     if (seconds < 10) return;
   }
@@ -329,6 +329,7 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
+    await phone.tap("Concepts");
     await scrollTo(/^Fractions and percents, 0 of/i);
     await phone.tap(/^Fractions and percents, 0 of/i);
     await scrollTo("Percent of a Number");
@@ -341,14 +342,15 @@ const main = async () => {
     for (const [section, words] of [
       ["Tests", /^Weekly competitions, Timed/],
       ["Compete", "Compete"],
-      ["Progress", "Tricks done by topic"],
+      ["Progress", "Topics done"],
     ]) {
       await phone.tap(section);
       await phone.find(words);
       await sleep(1000);
       phone.shot(`section ${section}`);
     }
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
+    await phone.tap("Concepts");
     const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
@@ -377,9 +379,9 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
+    await phone.tap("Concepts");
     await scrollTo(/^Fractions and percents, 0 of/i);
     await phone.tap(/^Fractions and percents, 0 of/i);
-    // The drawer above closes at the same time, which moves this one.
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -473,7 +475,7 @@ const main = async () => {
     await expectResult(TOTAL);
     await sleep(1000);
     phone.shot("results all right");
-    await phone.find(/^Next trick: /);
+    await phone.find(/^Next: /);
     expect(state.scores.length === 0, "a score was saved without an account");
     await phone.tap("Sign in");
     await phone.find("Continue with Apple");
@@ -498,7 +500,7 @@ const main = async () => {
     await phone.waitGone(/^Sign in to keep this score/);
     await sleep(1000);
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
-    await phone.tap("Back to the trick");
+    await phone.tap("Back to the steps");
     await phone.find("Best score 100%");
     expect(
       Object.values(state.deviceScores).join() === "100",
@@ -570,7 +572,7 @@ const main = async () => {
     await phone.tap("Dark");
     await sleep(800);
     phone.shot("dark account");
-    await phone.tap("Tricks");
+    await phone.tap("Learn");
     await phone.find(HOME);
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
@@ -809,6 +811,9 @@ const main = async () => {
       await expectAnswer(index, questions[index].answer);
       phone.shot(`general math question ${index + 1}`);
     }
+    await goToQuestion(6);
+    await phone.find("A triangle with a base of 13 and a height of 6.");
+    phone.shot("general math question with a drawing");
     // The same choice again takes it back.
     await goToQuestion(4);
     await choose(3, "A");
@@ -857,6 +862,7 @@ const main = async () => {
   });
 
   await check("tricks that explain an idea", async () => {
+    await phone.tap("Concepts");
     for (const [drawer, trick] of [
       ["Shapes and Measuring", "Right Triangles"],
       ["Counting and Averages", "Counting & Probability"],
@@ -902,7 +908,7 @@ const main = async () => {
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("Tricks done by topic");
+    await scrollTo("Topics done");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);
@@ -947,6 +953,7 @@ const main = async () => {
     phone.shot("elementary general math results further down");
   });
   await check("absolute values", async () => {
+    await phone.tap("Concepts");
     await scrollTo(/^Algebra and Graphs, /i);
     await phone.tapWhenStill(/^Algebra and Graphs, /i);
     await sleep(1500);

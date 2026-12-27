@@ -1,5 +1,6 @@
 # sum_1_to_n
 > Add all numbers from 1 up to any number.
+find consecutive numbers, adding consecutive numbers, triangular numbers, Gauss
 = 1 + 2 + 3 + … + n = {n × (n + 1)/2}
 picture stairs
 ? 1 + 2 + 3 + … + 50 ==> 1275
@@ -26,6 +27,7 @@ check total(range(1,22))
 
 # sum_odds_1_to_n
 > Add the odd numbers from 1 up to any odd number.
+find odd numbers, consecutive odd numbers
 = $1 + 3 + 5 + \dots + n = \left(\frac{n + 1}{2}\right)^2$
 picture odds
 ? 1 + 3 + 5 + … + 51 ==> 676
@@ -48,6 +50,7 @@ check total(range(1,89,2))
 
 # sum_evens_2_to_n
 > Add the even numbers from 2 up to any even number.
+find even numbers, consecutive even numbers
 = $2 + 4 + 6 + \dots + n = \frac{n}{2} \times \left(\frac{n}{2} + 1\right)$
 picture evens
 ? 2 + 4 + 6 + … + 44 ==> 506
@@ -72,6 +75,7 @@ why It is double the Sum of 1 to n: 2 + 4 + 6 = 2 × (1 + 2 + 3)
 
 # sum_arithmetic_sequence
 > Add numbers that go up by the same step each time.
+find arithmetic series, adding a sequence
 = $\text{sum} = \frac{(\text{first} + \text{last}) \times \text{terms}}{2}$
 = $\text{terms} = \frac{\text{last} - \text{first}}{\text{step}} + 1$
 picture pairs : Pairs from both ends have the same sum
@@ -97,6 +101,7 @@ check total(range(3,39,6))
 # sum_squares_cubes_1_to_n
 > Add the squares, or the cubes, of the numbers from 1 up.
 ## Squares
+find sum of squares
 = $1^2 + 2^2 + 3^2 + \dots + n^2$
 = $= \frac{n(n + 1)(2n + 1)}{6}$
 ? 1^2 + 2^2 + 3^2 + … + 9^2 ==> 285
@@ -121,6 +126,7 @@ check total(range(1,10).map(n=>n*n))
 - 10 ÷ 2 = 5 ; 21 ÷ 3 = 7
 - 5 × 11 × 7 = 385
 ## Cubes
+find sum of cubes
 = $1^3 + 2^3 + 3^3 + \dots + n^3$
 = $= \left(\frac{n(n + 1)}{2}\right)^2$
 picture cubes
@@ -144,7 +150,10 @@ check total(range(1,10).map(n=>n**3))
 tip It is the Sum of 1 to n trick, squared.
 
 # arithmetic_sequence_nth_term
-> Jump straight to any term of a sequence that goes up by the same step.
+> Find any term of a sequence without writing them all. First see how you get from one term to the next.
+find sequences, next term, number patterns
+## Same step
+find arithmetic sequence, nth term, common difference
 = $\text{first} + \text{step} \times (n - 1)$
 @ $n$ = which term you want
 picture jumps : The 8th term is 7 steps after the first
@@ -169,9 +178,55 @@ check 50-4*8
 - 46 − 50 = −4
 - 9 − 1 = 8
 - 8 × (−4) = −32 ; 50 − 32 = 18
+## Growing steps
+find quadratic sequence, second differences
+= $\text{first} + \text{all the steps}$
+when The steps are not the same, but they grow by the same number each time
+? What is the 7th term of 2, 5, 10, 17, 26, …? ==> 50
+check 50
+1. Write the steps. See how they grow.
+- 3, 5, 7 and 9, so each is 2 more
+2. Keep going until you have one step less than the term you want.
+- 3, 5, 7, 9, 11, 13: that is 6 steps for the 7th term
+3. Add them to the first term. They go up evenly, so take their average × how many.
+- 6 × 8 = 48 ; 2 + 48 = 50
++ Triangular numbers : What is the 8th term of 1, 3, 6, 10, 15, …? ==> 36
+check 36
+- 2, 3, 4 and 5, so each is 1 more
+- 2, 3, 4, 5, 6, 7, 8: that is 7 steps
+- 7 × 5 = 35 ; 1 + 35 = 36
++ Only the next one: one more step : What comes next in 4, 6, 11, 19, 30, …? ==> 44
+check 44
+- 2, 5, 8 and 11, so each is 3 more
+- The next step is 14
+- 30 + 14 = 44
+## Multiply each time
+find geometric sequence, common ratio
+= $\text{first} \times r^{n - 1}$
+@ $r$ = what you multiply by each time, $n$ = which term you want
+when You multiply by the same number to get each next term. This is a **geometric sequence**
+? What is the 6th term of 3, 6, 12, …? ==> 96
+check 96
+1. Divide the second term by the first.
+- 6 ÷ 3 = 2
+2. Take 1 less than $n$ as the power.
+- 6 − 1 = 5 ; 2^5 = 32
+3. Multiply by the first term.
+- 3 × 32 = 96
++ It gets smaller: multiply by a fraction : What is the 5th term of 162, 54, 18, …? ==> 2
+check 2
+- 54 ÷ 162 = {1/3}
+- 5 − 1 = 4 ; $\left(\frac{1}{3}\right)^4 = \frac{1}{81}$
+- 162 × {1/81} = 2
++ Two terms that are far apart : In a geometric sequence of positive numbers, the 2nd term is 6 and the 5th is 48. What is the 1st? ==> 3
+check 3
+- From the 2nd to the 5th are 3 steps: 48 ÷ 6 = 8 = 2^3, so $r = 2$
+- The 1st is one step back
+- 6 ÷ 2 = 3
 
 # polygonal_numbers
 > How many dots make a polygon pattern? The common shapes have short formulas, and one formula works for every shape.
+find triangular numbers, pentagonal numbers, hexagonal numbers, octagonal numbers
 ## Short formulas
 = $\text{pentagonal} = \frac{n(3n - 1)}{2}$
 = $\text{hexagonal} = n(2n - 1)$
@@ -239,6 +294,7 @@ check polygonal(5,6)
 
 # telescoping_infinite_sums
 > Some long sums fold up into almost nothing. Look for the pattern before you add.
+find series
 ## Telescoping
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
 when Every top is 1, and the bottoms link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
@@ -259,6 +315,7 @@ check total(range(1,9).map(n=>1/(n*(n+1))))
 - 9 fractions, so {9/1 × 10} = {9/10}
 why {1/2 × 3} = {1/2} − {1/3} and {1/3 × 4} = {1/3} − {1/4}. When you add them, the middle fractions cancel.
 ## Infinite
+find geometric series, infinite geometric series
 = $a + ar + ar^2 + \dots = \frac{a}{1 - r}$
 @ $a$ = the first number, $r$ = what you multiply by each time
 when It never ends, and $r$ is between −1 and 1
@@ -281,6 +338,7 @@ check 18/(1+1/3)
 - 1 + {1/3} = {4/3}
 - 18 ÷ {4/3} = 18 × {3/4} = {27/2}
 ## Plus & minus
+find alternating sum
 when The signs go +, −, +, − and the numbers go up evenly
 ? $1 - 2 + 3 - 4 + \dots + 25$ ==> 13
 check total(range(1,25).map(n=>n%2?n:-n))
@@ -301,9 +359,134 @@ check 5-8+11-14+17-20+23-26+29
 - 9 numbers: 4 pairs, and 29 is left
 - 4 × (−3) = −12 ; −12 + 29 = 17
 tip To count the numbers, subtract the first from the last, divide by the step, and add 1. For 5 to 29 by 3s: 24 ÷ 3 = 8, so 9 numbers.
+## Products
+find telescoping product
+= $\frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \dots \times \frac{n - 1}{n} = \frac{1}{n}$
+when Each top cancels the bottom of the fraction beside it
+? $\left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{4}\right) \dots \left(1 - \frac{1}{20}\right)$ ==> {1/20}
+check range(2,20).reduce((p,n)=>p*(1-1/n),1)
+1. Work out each pair of parentheses.
+- $\frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \dots \times \frac{19}{20}$
+2. Cancel. Look at what is left at both ends.
+- The first top, 1, and the last bottom, 20: {1/20}
++ With plus signs : $\left(1 + \frac{1}{2}\right)\left(1 + \frac{1}{3}\right)\left(1 + \frac{1}{4}\right) \dots \left(1 + \frac{1}{15}\right)$ ==> 8
+check range(2,15).reduce((p,n)=>p*(1+1/n),1)
+- $\frac{3}{2} \times \frac{4}{3} \times \frac{5}{4} \times \dots \times \frac{16}{15}$
+- The last top, 16, and the first bottom, 2: {16/2} = 8
++ Squares: split each one in two : $\left(1 - \frac{1}{4}\right)\left(1 - \frac{1}{9}\right)\left(1 - \frac{1}{16}\right) \dots \left(1 - \frac{1}{100}\right)$ ==> {11/20}
+check range(2,10).reduce((p,n)=>p*(1-1/(n*n)),1)
+- $\frac{1 \times 3}{2 \times 2} \times \frac{2 \times 4}{3 \times 3} \times \dots \times \frac{9 \times 11}{10 \times 10}$
+- Left parts: $\frac{1}{2} \times \frac{2}{3} \times \dots \times \frac{9}{10} = \frac{1}{10}$ ; Right parts: $\frac{3}{2} \times \frac{4}{3} \times \dots \times \frac{11}{10} = \frac{11}{2}$ ; {1/10} × {11/2} = {11/20}
+## Doubling sums
+find powers of 2, geometric sum, finite geometric series
+= $a + ar + ar^2 + \dots + \text{last} = \frac{\text{last} \times r - a}{r - 1}$
+@ $a$ = the first number, $r$ = what you multiply by each time
+when You multiply by the same number each time, and the sum has a last number
+? 1 + 2 + 4 + 8 + … + 512 ==> 1023
+check 1023
+1. Find what you multiply by. Take the last number one step further.
+- $r = 2$ ; 512 × 2 = 1024
+2. Subtract the first number.
+- 1024 − 1 = 1023
+3. Divide by $r - 1$.
+- 1023 ÷ 1 = 1023
++ Tripling : 2 + 6 + 18 + 54 + 162 ==> 242
+- $r = 3$ ; 162 × 3 = 486
+- 486 − 2 = 484
+- 484 ÷ 2 = 242
++ It starts later : 8 + 16 + 32 + 64 + 128 + 256 ==> 504
+- $r = 2$ ; 256 × 2 = 512
+- 512 − 8 = 504
+- 504 ÷ 1 = 504
+why Call the sum $S$. In $r \times S$ every number moves up one place. So $rS - S$ loses all but the two ends.
+
+# endless_roots
+> The same thing repeats inside itself forever. Call all of it $x$, and find $x$ again inside.
+inside Infinite roots and fractions
+find infinite roots, nested roots, nested radicals, infinite fractions
+## The idea
+= $x = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$
+learn The part inside is the whole
+say Cover the first 6 and its root sign. What is left goes on forever, just like the whole thing. So it is the same number.
+show $x = \sqrt{6 + x}$
+learn Now it is an ordinary equation
+say Square both sides, and look for the number that fits. −2 fits too, but a root is never negative, so take the positive one.
+show $x^2 = 6 + x$ ; 3^2 = 6 + 3
+say So $x$ is 3, and the whole endless root is just 3.
+learn It works for fractions too
+say Any pattern that starts over inside itself can be found this way.
+show $x = 2 + \frac{3}{2 + \frac{3}{2 + \dots}} = 2 + \frac{3}{x}$
+## Roots with + or −
+find infinite root sum, infinite sum of roots
+= $x = \sqrt{n + x}$ means $x^2 - x = n$
+= $x = \sqrt{n - x}$ means $x^2 + x = n$
+? $\sqrt{20 + \sqrt{20 + \sqrt{20 + \dots}}}$ ==> 5
+check 5
+1. Call the whole root $x$. The same root is inside, so write $x$ there.
+- $x = \sqrt{20 + x}$
+2. Square both sides.
+- $x^2 = 20 + x$
+3. Put the $x$’s together, and take out $x$. Find two numbers that fit, here 1 apart.
+- $x^2 - x = 20$ ; $x(x - 1) = 20$ ; 5 × 4 = 20
++ With a minus: the larger number is $x + 1$ : $\sqrt{42 - \sqrt{42 - \sqrt{42 - \dots}}}$ ==> 6
+check 6
+- $x = \sqrt{42 - x}$
+- $x^2 = 42 - x$
+- $x^2 + x = 42$ ; $x(x + 1) = 42$ ; 6 × 7 = 42
++ A number in front of the root : $\sqrt{8 + 2\sqrt{8 + 2\sqrt{8 + \dots}}}$ ==> 4
+check 4
+- $x = \sqrt{8 + 2x}$
+- $x^2 = 8 + 2x$
+- $x^2 - 2x = 8$ ; $x(x - 2) = 8$ ; 4 × 2 = 8
+tip With +, the answer is the larger of the two numbers. With −, it is the smaller one.
+## Roots with ×
+find infinite root product, infinite product of roots
+= $\sqrt{n\sqrt{n\sqrt{n \dots}}} = n$
+? $\sqrt{7\sqrt{7\sqrt{7 \dots}}}$ ==> 7
+check 7
+1. Call the whole root $x$.
+- $x = \sqrt{7x}$
+2. Square both sides.
+- $x^2 = 7x$
+3. Divide both sides by $x$.
+- $x = 7$
++ Two numbers take turns: square twice : $\sqrt{2\sqrt{16\sqrt{2\sqrt{16 \dots}}}}$ ==> 4
+check Math.cbrt(2*2*16)
+- $x = \sqrt{2\sqrt{16x}}$
+- $x^2 = 2\sqrt{16x}$ ; $x^4 = 4 \times 16x = 64x$
+- $x^3 = 64$, so $x = 4$
++ Cube roots : $\sqrt[3]{25\sqrt[3]{25\sqrt[3]{25 \dots}}}$ ==> 5
+check 5
+- $x = \sqrt[3]{25x}$
+- $x^3 = 25x$
+- $x^2 = 25$, so $x = 5$
+## Endless fractions
+find continued fractions, infinite fraction, golden ratio
+= $x = a + \frac{b}{x}$ means $x^2 - ax = b$
+when A fraction has the same fraction inside it, forever. This is a **continued fraction**
+? $2 + \frac{3}{2 + \frac{3}{2 + \dots}}$ ==> 3
+check 3
+1. Call all of it $x$. The bottom is the same thing again.
+- $x = 2 + \frac{3}{x}$
+2. Multiply both sides by $x$.
+- $x^2 = 2x + 3$
+3. Put the $x$’s together, and take out $x$. Find two numbers that fit.
+- $x^2 - 2x = 3$ ; $x(x - 2) = 3$ ; 3 × 1 = 3
++ Bigger numbers : $4 + \frac{5}{4 + \frac{5}{4 + \dots}}$ ==> 5
+check 5
+- $x = 4 + \frac{5}{x}$
+- $x^2 = 4x + 5$
+- $x^2 - 4x = 5$ ; $x(x - 4) = 5$ ; 5 × 1 = 5
++ It starts with 1 : $1 + \frac{6}{1 + \frac{6}{1 + \dots}}$ ==> 3
+check 3
+- $x = 1 + \frac{6}{x}$
+- $x^2 = x + 6$
+- $x^2 - x = 6$ ; $x(x - 1) = 6$ ; 3 × 2 = 6
+tip With only 1s, $x = 1 + \frac{1}{x}$ is the **golden ratio**, $\frac{1 + \sqrt{5}}{2}$, about 1.618.
 
 # fibonacci_sums
 > Add a long sequence in which each number is the sum of the two before it.
+find Fibonacci numbers, Lucas numbers
 = Sum = number two places later − second number
 ? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228
 1. Go two numbers further.

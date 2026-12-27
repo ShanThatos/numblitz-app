@@ -6,7 +6,7 @@ import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Link, usePathname } from "expo-router";
 import {
-  Calculator,
+  BookOpen,
   ChartNoAxesColumn,
   ClipboardCheck,
   Trophy,
@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountButton } from "./AccountButton";
 
 const SECTIONS = [
-  { href: "/", name: "Tricks", icon: Calculator },
+  { href: "/", name: "Learn", icon: BookOpen },
   { href: "/tests", name: "Tests", icon: ClipboardCheck },
   // Its address is older than the bar, and emails and Google lead there.
   { href: "/tournament", name: "Compete", icon: Trophy },

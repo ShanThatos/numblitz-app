@@ -6,7 +6,7 @@ import { MathKeys } from "~/components/screens/search/MathKeys";
 import {
   problemResults,
   Results,
-  useNameSearch,
+  useTopicSearch,
 } from "~/components/screens/search/SearchResults";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
@@ -92,8 +92,8 @@ const NothingFound = ({ offline }: { offline: boolean }) => (
     </Text>
     <Text className="leading-[22px]">
       {offline
-        ? "Check your internet connection, or type the name of a trick."
-        : "Type a problem, such as 32 × 25, or the name of a trick."}
+        ? "Check your internet connection, or type a topic, such as fractions."
+        : "Type a problem, such as 32 × 25, or a topic, such as fractions."}
     </Text>
   </View>
 );
@@ -111,7 +111,7 @@ export default function SearchScreen() {
   const query = useDebounced(text.trim(), 250);
   const { data: tricks, isError: tricksFailed, refetch } = useTricks();
   const { data: search, isError, isPlaceholderData } = useProblemSearch(query);
-  const searchNames = useNameSearch(tricks);
+  const searchTopics = useTopicSearch(tricks);
 
   const isProblem = !!search?.problem && !isError;
   const isSettled = query === text.trim() && !isPlaceholderData;
@@ -120,7 +120,7 @@ export default function SearchScreen() {
     ? []
     : isProblem
       ? problemResults(search, tricks)
-      : searchNames(query);
+      : searchTopics(query);
 
   const type = (added: string) => {
     const next = (text.slice(0, cursor) + added + text.slice(cursor)).replace(
@@ -166,9 +166,7 @@ export default function SearchScreen() {
     return results.length ? (
       <Results
         heading={
-          results.length === 1
-            ? "A trick with that name"
-            : "Tricks with that name"
+          results.length === 1 ? "This page can help" : "These pages can help"
         }
         results={results}
       />
@@ -195,8 +193,8 @@ export default function SearchScreen() {
             <TextBox
               ref={input}
               autoFocus
-              aria-label="Type a problem or a trick"
-              placeholder="Type a problem or a trick"
+              aria-label="Type a problem or a topic"
+              placeholder="Type a problem or a topic"
               placeholderTextColor={colors.soft}
               {...boxProps}
               onChangeText={(typed) => {

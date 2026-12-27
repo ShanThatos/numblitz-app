@@ -164,7 +164,7 @@ test("a member's practice takes the trick off the list, whatever the score", asy
   // The list that arrives after saving no longer has it.
   mockProgress.mockReturnValue({ member: true, to_fix: [] });
   await view.rerender(resultsPage(["$6$"], { isPractice: true }));
-  screen.getByText("This trick is off your list.");
+  screen.getByText("This topic is off your list.");
 });
 
 test("lets the user try again when saving fails", async () => {
@@ -256,7 +256,7 @@ test("offers the next trick after a passed quiz, not otherwise", async () => {
   await fireEvent.press(screen.getByText("Open"));
   expect(onNextTrick).toHaveBeenCalledWith(next);
   await view.rerender(resultsPage([...right.slice(1), "$6$"]));
-  expect(screen.queryByText("Next trick: Times 12")).toBeNull();
+  expect(screen.queryByText("Next: Times 12")).toBeNull();
   await view.rerender(resultsPage(right, { isPractice: true }));
-  expect(screen.queryByText("Next trick: Times 12")).toBeNull();
+  expect(screen.queryByText("Next: Times 12")).toBeNull();
 });

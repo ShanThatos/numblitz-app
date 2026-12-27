@@ -1,4 +1,5 @@
 import { PrintedTest, testCode } from "~/api/prints";
+import { layoutFigure } from "~/lib/figure/layout";
 import { estimateRange, LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Solution } from "~/lib/trickPage";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
@@ -15,7 +16,7 @@ import {
   withEquals,
 } from "./page";
 import { Pdf } from "./pdf";
-import { Block, draw, Item, typeset } from "./typeset";
+import { Block, draw, Item, SERIF, typeset } from "./typeset";
 
 type Question = PrintedTest["questions"][number];
 
@@ -315,6 +316,10 @@ const readSolutions = (solutions: Solution[], question: Question) => {
 };
 
 const LINE_GAP = 2.5;
+/** The size of the text in a drawing, which is smaller here than on the test. */
+const FIGURE_TEXT = 7.5;
+/** Above and below a drawing. */
+const AROUND = 5;
 
 /** Leaves out questions without steps, because the key has their answers. */
 const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
@@ -330,8 +335,13 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
       }),
       ...steps,
     ];
-    const height = blocks.reduce((sum, x) => sum + x.height + LINE_GAP, 0);
-    return [{ number: numberOf(question, i), blocks, height }];
+    const figure = question.figure
+      ? layoutFigure(question.figure, 400, SERIF)
+      : null;
+    const height =
+      blocks.reduce((sum, x) => sum + x.height + LINE_GAP, 0) +
+      (figure ? figure.height * FIGURE_TEXT + 2 * AROUND : 0);
+    return [{ number: numberOf(question, i), blocks, figure, height }];
   });
   const isAll = solutions.length === test.questions.length;
 
@@ -350,7 +360,7 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
   });
 
   const pages = Math.ceil(columns.length / 2);
-  solutions.forEach(({ number: label, blocks }, i) => {
+  solutions.forEach(({ number: label, blocks, figure }, i) => {
     const { column, y: start } = places[i];
     if (columns[column].first === i && column % 2 === 0) {
       pdf.addPage();
@@ -375,10 +385,13 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
     let line = start;
     const baseline = line + blocks[0].lines[0].baseline;
     draw(pdf, number, x + INDENT - 5, baseline - number.baseline, "right");
-    for (const block of blocks) {
+    blocks.forEach((block, j) => {
       draw(pdf, block, x + INDENT, line);
       line += block.height + LINE_GAP;
-    }
+      if (j || !figure) return;
+      pdf.drawing(figure, x + INDENT, line + AROUND, FIGURE_TEXT);
+      line += figure.height * FIGURE_TEXT + 2 * AROUND;
+    });
   });
 };
 
