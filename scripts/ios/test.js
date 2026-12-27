@@ -1009,6 +1009,13 @@ const main = async () => {
     await sleep(8000);
     await phone.find(FIRST_DRAWER);
     await runs(state.builtInUpdate);
+    // It doesn't start again for the same undo.
+    for (const end = Date.now() + 5000; Date.now() < end;) {
+      expect(
+        phone.pick(await phone.elements(), FIRST_DRAWER),
+        "the app started again",
+      );
+    }
     phone.shot("home after undoing an update");
   });
 
