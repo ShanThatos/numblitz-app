@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useColors } from "~/lib/theme";
-import { TextInput, TextInputProps, View } from "react-native";
+import { TextInputProps, View } from "react-native";
 import { fontFamily, Text } from "./Text";
+import { TextBox } from "./TextBox";
 
 interface TextFieldProps extends Omit<TextInputProps, "aria-label"> {
   label: string;
@@ -15,7 +16,7 @@ export function TextField({ label, defaultValue, ...props }: TextFieldProps) {
   return (
     <View className="gap-1.5">
       <Text className="text-[17px] font-semibold">{label}</Text>
-      <TextInput
+      <TextBox
         aria-label={label}
         className="h-14 rounded-2xl border border-line bg-card px-3.5 focus:border-fg web:outline-none"
         style={{
