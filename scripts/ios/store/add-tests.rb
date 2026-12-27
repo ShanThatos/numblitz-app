@@ -11,6 +11,7 @@ tests.add_resources([files.new_file("Membership.storekit")])
 tests.build_configurations.each do |configuration|
   configuration.build_settings.merge!(
     "GENERATE_INFOPLIST_FILE" => "YES",
+    "PRODUCT_NAME" => "StoreTests",
     "PRODUCT_BUNDLE_IDENTIFIER" => "com.shanthatos.numblitz.storetests",
     "SWIFT_VERSION" => "5.0",
     "TEST_TARGET_NAME" => "NumBlitz",
