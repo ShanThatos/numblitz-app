@@ -1,8 +1,10 @@
 import { ReactNode } from "react";
 import useStatusBar from "~/hooks/use-status-bar";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SmallPrint } from "./SmallPrint";
 
 export interface BandPageProps {
   /** The coral part on top. */
@@ -11,6 +13,8 @@ export interface BandPageProps {
   /** Buttons that always stay in view. */
   footer?: ReactNode;
   onRefresh?: () => void;
+  /** One of the sections, which end with the small print. */
+  isSection?: boolean;
   /** How wide the column can get on a large screen. */
   width?: string;
 }
@@ -27,9 +31,11 @@ export function BandPage({
   children,
   footer,
   onRefresh,
+  isSection,
   width = "max-w-[640px]",
 }: BandPageProps) {
   useStatusBar("coral");
+  const wide = useWideScreen();
   const insets = useSafeAreaInsets();
   const column = cn("mx-auto w-full px-4", width);
   const refreshControl = onRefresh && (
@@ -43,13 +49,19 @@ export function BandPage({
     <View className="flex-1 bg-page">
       {/* Keeps the page from sliding under the phone's clock. */}
       <View className="bg-coral" style={{ height: insets.top }} />
-      <ScrollView className="flex-1" refreshControl={refreshControl} {...FORMS}>
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="min-h-full"
+        refreshControl={refreshControl}
+        {...FORMS}
+      >
         <View className="bg-coral">
           {/* Pulling the page down shows more coral, not a gap. */}
           <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />
           <View className={cn(column, "pb-5 pt-2")}>{panel}</View>
         </View>
         <View className={cn(column, "pb-10 pt-5")}>{children}</View>
+        {isSection && !wide && <SmallPrint className="mt-auto px-4 pb-5" />}
       </ScrollView>
       {footer && (
         <View

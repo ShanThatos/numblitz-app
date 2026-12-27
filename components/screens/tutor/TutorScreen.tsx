@@ -1,6 +1,6 @@
 import { ComponentRef, ReactNode, useRef, useState } from "react";
 import { messageFor } from "~/api/tournaments";
-import { TutorChat, useNote, useSay, useTutor } from "~/api/tutor";
+import { TutorChat, useSay, useTutor } from "~/api/tutor";
 import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
@@ -29,12 +29,11 @@ const Conversation = ({
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
   const say = useSay();
-  const note = useNote();
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const [isNew, setIsNew] = useState(false);
   const chat = isNew ? null : latest;
   const waiting = say.isPending ? say.variables : null;
-  // Follows the conversation, but stays put while someone writes a note.
+  // Scrolls only to what is new.
   const newest = [chat?.id, chat?.messages.length, say.status].join();
   const shown = useRef("");
 
@@ -117,13 +116,7 @@ const Conversation = ({
                 hasPhoto={message.has_photo}
               />
             ) : (
-              <TutorSaid
-                key={index}
-                message={message}
-                onNote={(text) =>
-                  note.mutateAsync({ chat: chat.id, index, note: text })
-                }
-              />
+              <TutorSaid key={index} message={message} />
             ),
           )}
           {waiting && (

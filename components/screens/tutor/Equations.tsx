@@ -1,29 +1,15 @@
 import { MathText } from "~/components/math/MathText";
-import { parseMathText } from "~/lib/math";
+import { widthBeforeRelation } from "~/lib/latex/layout";
+import { parseTex } from "~/lib/latex/parse";
 import { View } from "react-native";
 
 const SIZE = 22;
 /** A long left side doesn't push the others further than this. */
 const MOST_INDENT = 140;
-const RELATION = /^(?:[=<>]|\\(?:leq?|geq?|neq?|approx)(?![a-z]))/;
 
 /** How wide the part before the first =, < and so on is. 0 without one. */
-export const widthBefore = (equation: string) => {
-  const tex = equation.slice(1, -1);
-  let depth = 0;
-  for (let i = 0; i < tex.length; i++) {
-    if (tex[i] === "{") depth++;
-    else if (tex[i] === "}") depth--;
-    else if (!depth && RELATION.test(tex.slice(i))) {
-      const left = parseMathText(`$${tex.slice(0, i).trim()}$`, 400);
-      return (left?.words ?? [])
-        .flat()
-        .flatMap((piece) => (piece.type === "tex" ? piece.boxes : []))
-        .reduce((sum, { width }) => sum + width, 0);
-    }
-  }
-  return 0;
-};
+export const widthBefore = (equation: string) =>
+  widthBeforeRelation(parseTex(equation.slice(1, -1)) ?? [], 400);
 
 /** Lines of algebra under each other, with their equals signs in one column. */
 export const Equations = ({ lines }: { lines: string[] }) => {
