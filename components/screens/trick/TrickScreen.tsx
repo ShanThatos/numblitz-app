@@ -79,6 +79,7 @@ export default function TrickScreen({
                   <MathText
                     size={15}
                     weight={600}
+                    isOneLine
                     color={i === current ? "#fff" : INK}
                   >
                     {label ?? ""}

@@ -121,7 +121,7 @@ why Over the same denominator, $b \times d$, the tops become $a \times d$ and $b
 - $(7 - 6)^2 = 1^2 = 1$
 - 6 × 7 = 42
 - 2 + {1/42} = 2{1/42}
-+ The fraction is more than 1 : {2/7} + {7/2} ==> 3{11/14}
++ The fraction part is more than 1 : {2/7} + {7/2} ==> 3{11/14}
 - $(7 - 2)^2 = 5^2 = 25$
 - 2 × 7 = 14
 - {25/14} = 1{11/14} ; 2 + 1{11/14} = 3{11/14}

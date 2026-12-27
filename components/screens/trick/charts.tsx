@@ -260,11 +260,15 @@ const DIVISIBILITY: [divisor: number, rule: string, remainder: boolean][] = [
   [4, "Divide the last two digits by 4", true],
   [5, "Divide the last digit by 5", true],
   [6, "2 and 3 both divide it", false],
-  [7, "Double the last digit, take it from the rest. Repeat.", false],
+  [
+    7,
+    "Double the last digit, take it from the rest. See if 7 divides that.",
+    false,
+  ],
   [8, "Divide the last three digits by 8", true],
   [9, "Add the digits, divide by 9", true],
   [10, "The last digit is 0", true],
-  [11, "From the right: add, subtract, add, …", true],
+  [11, "From the right: add, subtract, add, … Divide by 11", true],
   [12, "3 and 4 both divide it", false],
 ];
 

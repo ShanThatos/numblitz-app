@@ -107,7 +107,7 @@ check 23897%4
 + Two rules together : Does 6 divide 12786? ==> Yes
 check 12786%6===0?'Yes':'No'
 - For 6, check 2 and 3
-- 6 is even, so 2 divides it ; 1 + 2 + 7 + 8 + 6 = 24
+- It ends in 6, so 2 divides it ; 1 + 2 + 7 + 8 + 6 = 24
 - 24 ÷ 3 = 8, so 3 divides it too
 + Alternate the signs, from the right : Does 11 divide 2816? ==> Yes
 check 2816%11===0?'Yes':'No'

@@ -16,12 +16,12 @@ export function StudentForm({
 }) {
   const [name, setName] = useState(first.name);
   const [grade, setGrade] = useState(first.grade);
-  const [missing, setMissing] = useState("");
+  const [missing, setMissing] = useState<"name" | "grade">();
   const save = useSaveStudent();
 
   const send = () => {
     if (!name.trim() || !grade) {
-      setMissing(name.trim() ? "Pick a grade." : "Add the student’s name.");
+      setMissing(name.trim() ? "grade" : "name");
       return;
     }
     save.mutate({ name: name.trim(), grade }, { onSuccess: onSaved });
@@ -31,16 +31,17 @@ export function StudentForm({
       <StudentFields
         name={name}
         grade={grade}
+        missing={missing}
         onChangeName={(name) => {
           setName(name);
-          setMissing("");
+          setMissing(undefined);
         }}
         onChangeGrade={(grade) => {
           setGrade(grade);
-          setMissing("");
+          setMissing(undefined);
         }}
       />
-      <Problem>{missing || (save.error ? messageFor(save.error) : "")}</Problem>
+      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
       <Button loading={save.isPending} onPress={send}>
         Save
       </Button>

@@ -53,7 +53,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
         )}
       </View>
       {isWordy && (
-        <View className="flex-row items-baseline gap-3">
+        <View className="flex-row items-center gap-3">
           <Text className="text-[15px] text-soft">
             {exact === undefined ? "Answer" : "About"}
           </Text>
@@ -65,7 +65,6 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
         </View>
       )}
       {exact !== undefined && <Text>{rangeOf(exact)}</Text>}
-      {steps && <WorkedSteps steps={steps} problem={problem.question} />}
       <View
         className={cn(
           "flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line",
@@ -102,6 +101,7 @@ const MissCard = ({ miss, trick }: { miss: Miss; trick?: MissedTrick }) => {
           </Pressable>
         )}
       </View>
+      {steps && <WorkedSteps steps={steps} problem={problem.question} />}
     </View>
   );
 };

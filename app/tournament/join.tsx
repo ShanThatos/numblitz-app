@@ -35,18 +35,18 @@ const Form = ({
   const [name, setName] = useState(first.name ?? "");
   const [grade, setGrade] = useState(first.grade);
   const [email, setEmail] = useState(first.email ?? "");
-  const [missing, setMissing] = useState("");
+  const [missing, setMissing] = useState<"name" | "grade" | "email">();
 
   const read = (): SignUp | null => {
     const hasEmail = looksLikeEmail(email);
     setMissing(
       !name.trim()
-        ? "Add the student’s name."
+        ? "name"
         : !grade
-          ? "Pick a grade."
+          ? "grade"
           : !hasEmail
-            ? "Check your email address."
-            : "",
+            ? "email"
+            : undefined,
     );
     return name.trim() && grade && hasEmail
       ? { name: name.trim(), grade, email: email.trim() }
@@ -57,13 +57,14 @@ const Form = ({
       <StudentFields
         name={name}
         grade={grade}
+        missing={missing === "email" ? undefined : missing}
         onChangeName={(name) => {
           setName(name);
-          setMissing("");
+          setMissing(undefined);
         }}
         onChangeGrade={(grade) => {
           setGrade(grade);
-          setMissing("");
+          setMissing(undefined);
         }}
       />
       <TextField
@@ -71,7 +72,7 @@ const Form = ({
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
-          setMissing("");
+          setMissing(undefined);
         }}
         maxLength={200}
         keyboardType="email-address"
@@ -79,7 +80,9 @@ const Form = ({
         autoCorrect={false}
         autoComplete="email"
       />
-      <Problem>{missing || problem}</Problem>
+      <Problem>
+        {missing === "email" ? "Check your email address." : problem}
+      </Problem>
       <Button
         loading={isSending}
         onPress={() => {
