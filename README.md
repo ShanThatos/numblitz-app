@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/images/icon-rounded.png" width="96" alt="NumBlitz icon">
   <h1>NumBlitz</h1>
-  <p>Competition math for grades 3 to 8: learn number sense and mental math tricks, practice them on endless generated problems, and compete on Saturdays.</p>
+  <p>Competition math for grades 3 to 8: learn number sense and mental math tricks, practice them on endless generated problems, and compete every week.</p>
   <p>
     <a href="https://numblitz.app"><b>Website</b></a> ·
     <a href="https://apps.apple.com/us/app/numblitz/id6737863219"><b>App Store</b></a>

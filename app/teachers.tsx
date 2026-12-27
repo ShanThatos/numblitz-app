@@ -327,7 +327,7 @@ export default function TeachersScreen() {
           <Link href="/tournament" className="underline">
             virtual competition
           </Link>{" "}
-          every Saturday.
+          every week.
         </Text>
         {!session && <PrivacyLink />}
       </View>

@@ -141,6 +141,11 @@ export default function PrivacyScreen() {
               "Why: to open it for you when you sign in.",
             ],
             [
+              "You email us",
+              "Your email address, what you write and our answer.",
+              "Why: to help you.",
+            ],
+            [
               "You print a new test while signed in",
               "Its questions, answers and PDF files, whether it is for elementary or middle school, and when you made it.",
               "Why: so that you can print it again, and to limit how many are made each month.",
@@ -190,11 +195,13 @@ export default function PrivacyScreen() {
             [
               "Cloudflare and Expo",
               "Deliver the website. They receive internet addresses and the pages asked for.",
+              "Cloudflare also passes on emails that you send to our address.",
               "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
             ],
             [
               "Google or Apple",
               "Sign you in, if you choose it. They learn that you use NumBlitz, and your internet address.",
+              "Google’s Gmail also holds the emails that you send us, and our answers.",
             ],
             [
               "UI Avatars",
@@ -202,7 +209,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Anthropic",
-              "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it.",
+              "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it, and read and answer emails that you send us.",
             ],
           ]}
         />
@@ -307,6 +314,10 @@ export default function PrivacyScreen() {
             [
               "Free memberships",
               "Kept to open the membership. The email address is deleted within a month after the last day, and everything with the account.",
+            ],
+            [
+              "Emails you send us, and our answers",
+              "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
             [
               "Copies of emails we sent",
