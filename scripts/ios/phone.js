@@ -8,11 +8,15 @@ const WDA = "http://127.0.0.1:8100";
 const BUNDLE = "com.shanthatos.numblitz";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const simctl = (...args) =>
-  execFileSync("xcrun", ["simctl", ...args], {
+/** The first argument can hold other options, such as a shorter timeout. */
+const simctl = (...args) => {
+  const options = typeof args[0] === "object" ? args.shift() : {};
+  return execFileSync("xcrun", ["simctl", ...args], {
     encoding: "utf8",
     timeout: 120_000,
+    ...options,
   });
+};
 
 class Phone {
   constructor(udid, outDir) {
