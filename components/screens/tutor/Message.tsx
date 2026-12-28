@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTutorPhoto } from "~/api/tutor";
+import { largePhoto, useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
@@ -120,13 +120,14 @@ export interface Carried {
 
 const NewChatButton = ({
   asked: { text, photo: id },
-  photo,
+  photo: sent,
   onPress,
 }: {
   asked: NonNullable<TutorMessage["new_chat"]>;
   photo: ChosenPhoto | null;
   onPress: (carried: Carried) => void;
 }) => {
+  const photo = sent ?? largePhoto(id);
   const { data, isLoading } = useTutorPhoto(photo ? undefined : id);
   return (
     <Button
