@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { largePhoto, useTutorPhoto } from "~/api/tutor";
+import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
@@ -15,7 +15,7 @@ import { Equations } from "./Equations";
 import { Sketch } from "./Sketch";
 
 import type { TutorMessage } from "~/api/tutor";
-import type { ChosenPhoto, Photo } from "~/lib/photo";
+import type { Photo } from "~/lib/photo";
 
 const isEquation = (line: string) => /^\$[^$]+\$$/.test(line);
 
@@ -115,23 +115,22 @@ export const Said = ({
 /** What a new conversation starts with. */
 export interface Carried {
   text: string;
-  photo: ChosenPhoto | null;
+  photo: Photo | null;
 }
 
 /** Sends something that was typed before, with its photo. */
 export const CarryButton = ({
   asked: { text, photo: id },
-  photo: sent,
+  photo,
   children,
   onPress,
 }: {
   asked: NonNullable<TutorMessage["new_chat"]>;
-  /** As large as it was, if it was just chosen. */
-  photo: ChosenPhoto | null;
+  /** If it was just chosen. */
+  photo: Photo | null;
   children: string;
   onPress: (carried: Carried) => void;
 }) => {
-  const photo = sent ?? largePhoto(id);
   const { data, isLoading } = useTutorPhoto(photo ? undefined : id);
   return (
     <Button
@@ -139,11 +138,7 @@ export const CarryButton = ({
       className="self-start"
       loading={isLoading}
       onPress={() => {
-        // After a while only the small copy is left.
-        onPress({
-          text,
-          photo: photo ?? (data ? { ...data, small: data } : null),
-        });
+        onPress({ text, photo: photo ?? data ?? null });
       }}
     >
       {children}
@@ -158,8 +153,8 @@ export function TutorSaid({
   onNewChat,
 }: {
   message: TutorMessage;
-  /** The one that was just sent, as large as it was. */
-  photo?: ChosenPhoto | null;
+  /** The one that was just sent. */
+  photo?: Photo | null;
   /** Whether it just came. */
   isNew?: boolean;
   onNewChat: (carried: Carried) => void;

@@ -142,7 +142,7 @@ export default function PrivacyScreen() {
             ],
             [
               "A member uses the math tutor",
-              "What the student writes, the tutor’s answers, a small copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
+              "What the student writes, the tutor’s answers, a copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
               "Why: to answer, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
             ],
             [
