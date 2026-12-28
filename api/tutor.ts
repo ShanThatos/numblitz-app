@@ -237,7 +237,10 @@ export const useSay = (onStart: (chat: string) => void) => {
       // Without a chat, it is as if it never began.
       keep(id, chat ?? null);
     },
-    onSettled: () => client.invalidateQueries({ queryKey: names }),
+    onSettled: () => {
+      // Nobody has to wait for the names.
+      void client.invalidateQueries({ queryKey: names });
+    },
   });
   return {
     ...say,
