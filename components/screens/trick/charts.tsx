@@ -69,7 +69,7 @@ function FractionChart() {
   const colors = useColors();
   const [covered, setCovered] = useState<number | null>(null);
   const [peeked, setPeeked] = useState<string[]>([]);
-  const [open, setOpen] = useState<string[]>([]);
+  const [open, setOpen] = useState<string>();
 
   return (
     <View className="gap-5">
@@ -100,7 +100,7 @@ function FractionChart() {
         ))}
       </View>
       {DECIMAL_FAMILIES.map(({ name, folded, fractions }) => {
-        const isOpen = !folded || open.includes(name);
+        const isOpen = !folded || open === name;
         return (
           <View key={name}>
             {folded ? (
@@ -108,9 +108,7 @@ function FractionChart() {
                 role="button"
                 aria-expanded={isOpen}
                 onPress={() => {
-                  setOpen(
-                    isOpen ? open.filter((x) => x !== name) : [...open, name],
-                  );
+                  setOpen(isOpen ? undefined : name);
                 }}
                 className="h-14 flex-row items-center justify-between rounded-2xl border border-line bg-card px-4 active:opacity-70"
               >

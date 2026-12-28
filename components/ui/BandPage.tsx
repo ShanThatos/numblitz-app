@@ -1,14 +1,10 @@
-import { ReactNode, Ref } from "react";
+import { ReactNode, RefObject } from "react";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
-import {
-  RefreshControl,
-  ScrollView,
-  ScrollViewInstance,
-  View,
-} from "react-native";
+import { RefreshControl, ScrollViewInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { PageScroll } from "./PageScroll";
 import { SmallPrint } from "./SmallPrint";
 
 export interface BandPageProps {
@@ -19,7 +15,7 @@ export interface BandPageProps {
   footer?: ReactNode;
   onRefresh?: () => void;
   /** To scroll the page. */
-  scroll?: Ref<ScrollViewInstance>;
+  scroll?: RefObject<ScrollViewInstance | null>;
   /** One of the sections, which end with the small print. */
   isSection?: boolean;
   /** How wide the column can get on a large screen. */
@@ -57,7 +53,7 @@ export function BandPage({
     <View className="flex-1 bg-page">
       {/* Keeps the page from sliding under the phone's clock. */}
       <View className="bg-coral" style={{ height: insets.top }} />
-      <ScrollView
+      <PageScroll
         ref={scroll}
         className="flex-1"
         contentContainerClassName="grow"
@@ -71,7 +67,7 @@ export function BandPage({
         </View>
         <View className={cn(column, "pb-10 pt-5")}>{children}</View>
         {isSection && !wide && <SmallPrint className="mt-auto px-4 pb-5" />}
-      </ScrollView>
+      </PageScroll>
       {footer && (
         <View
           className="border-t border-line bg-page"

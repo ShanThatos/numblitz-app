@@ -25,3 +25,9 @@ jest.mock("react-native-safe-area-context", () => ({
   ...jest.requireActual<object>("react-native-safe-area-context"),
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
 }));
+
+// Nothing has a place on the screen in tests.
+jest.mock("~/components/ui/PageScroll", () => ({
+  ...jest.requireActual<object>("~/components/ui/PageScroll"),
+  useStayInPlace: () => () => undefined,
+}));

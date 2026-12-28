@@ -98,12 +98,16 @@ const Mistake = ({
   number,
   mark,
   solutions,
+  isOpen,
+  onToggle,
 }: {
   problem: MathProblem;
   answer: string;
   number: number;
   mark: Mark;
   solutions?: Solution[] | null;
+  isOpen: boolean;
+  onToggle: () => void;
 }) => {
   const { exact } = problem;
   const digits =
@@ -151,7 +155,12 @@ const Mistake = ({
       {solutions && (
         <Appear from="still">
           <View className="-mb-2 pt-1">
-            <WorkedSteps solutions={solutions} problem={problem.question} />
+            <WorkedSteps
+              solutions={solutions}
+              problem={problem.question}
+              isOpen={isOpen}
+              onToggle={onToggle}
+            />
           </View>
         </Appear>
       )}
@@ -180,7 +189,12 @@ export function Review({
 }: ReviewProps) {
   const colors = useColors();
   const [showAll, setShowAll] = useState(false);
-  const [showRight, setShowRight] = useState(false);
+  // The number of a mistake with its steps, or the right answers: one at a time.
+  const [open, setOpen] = useState<number | "right">();
+  const showRight = open === "right";
+  const toggle = (what: number | "right") => {
+    setOpen(open === what ? undefined : what);
+  };
   const indexes = problems.map((_, i) => i);
   const byMark = (mark: Mark) => indexes.filter((i) => marks[i] === mark);
   const right = byMark("right");
@@ -210,6 +224,10 @@ export function Review({
                 number={i + 1}
                 mark={marks[i]}
                 solutions={solutions[at]}
+                isOpen={open === i}
+                onToggle={() => {
+                  toggle(i);
+                }}
               />
             </Appear>
           ))}
@@ -235,7 +253,7 @@ export function Review({
             aria-expanded={showRight}
             className="h-14 flex-row items-center justify-between active:opacity-70"
             onPress={() => {
-              setShowRight(!showRight);
+              toggle("right");
             }}
           >
             <Text className="text-[17px] font-bold">

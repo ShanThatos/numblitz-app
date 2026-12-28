@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
 import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
@@ -86,12 +86,15 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
 const QuestionRow = memo(function QuestionRow({
   question,
   trick,
+  isOpen,
+  onToggle,
 }: {
   question: ReviewedQuestion;
   trick?: MissedTrick;
+  isOpen: boolean;
+  onToggle: (number: number) => void;
 }) {
   const colors = useColors();
-  const [isOpen, setIsOpen] = useState(false);
   const { number, mark, problem, answer, exact, solutions, seconds } = question;
   const rightAnswer = written(problem, problem.answer);
   // A long answer would leave the question only a narrow column beside it.
@@ -118,7 +121,7 @@ const QuestionRow = memo(function QuestionRow({
         disabled={!opens}
         className="min-h-14 flex-row items-center gap-3 px-3.5 py-2.5 active:opacity-70"
         onPress={() => {
-          setIsOpen(!isOpen);
+          onToggle(number);
         }}
       >
         <MarkNumber number={number} mark={mark} star={exact !== undefined} />
@@ -190,6 +193,10 @@ type Shown = "all" | "missed" | "slowest";
 /** Where the time went, then every question of a test with its answer and solution. */
 export function WholeTest({ review }: { review: TestReview }) {
   const [shown, setShown] = useState<Shown>("all");
+  const [open, setOpen] = useState<number>();
+  const toggle = useCallback((number: number) => {
+    setOpen((open) => (open === number ? undefined : number));
+  }, []);
   const questions = questionsOf(review);
   const { data: tricks } = useMissedTricks(trickNamesOf(questions));
   const lists: Record<Shown, ReviewedQuestion[]> = {
@@ -245,6 +252,8 @@ export function WholeTest({ review }: { review: TestReview }) {
             >
               <QuestionRow
                 question={question}
+                isOpen={open === question.number}
+                onToggle={toggle}
                 trick={tricks?.find(({ name }) => name === question.trick)}
               />
             </View>

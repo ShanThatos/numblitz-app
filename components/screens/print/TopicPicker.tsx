@@ -8,6 +8,7 @@ import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { Drawer, Sheet, Turn } from "~/components/ui/motion";
+import { PageScroll } from "~/components/ui/PageScroll";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
@@ -19,7 +20,7 @@ import { useColors } from "~/lib/theme";
 import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Choice } from "./Choice";
 
@@ -320,7 +321,7 @@ export const TopicPicker = ({
             ) : null}
           </View>
         </View>
-        <ScrollView
+        <PageScroll
           className="flex-1"
           keyboardShouldPersistTaps="handled"
           contentContainerClassName="gap-3 px-4 pt-3"
@@ -335,7 +336,7 @@ export const TopicPicker = ({
           ) : (
             <Text>Nothing found. Try another word, such as fractions.</Text>
           )}
-        </ScrollView>
+        </PageScroll>
       </View>
     </Sheet>
   );
