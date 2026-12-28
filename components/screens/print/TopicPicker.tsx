@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FamilyWithTricks, useFamilies } from "~/api/families";
-import { MOST_QUIZ_PROBLEMS, QuizTopic } from "~/api/prints";
+import { MOST_QUIZ_PROBLEMS, MOST_QUIZ_TOPICS, QuizTopic } from "~/api/prints";
 import { LearnTab, TrickSummary, useTricks } from "~/api/tricks";
 import { LEARN_TABS, TAB_NAMES } from "~/components/screens/home/LearnTabs";
 import { useTopicSearch } from "~/components/screens/search/SearchResults";
@@ -14,7 +14,7 @@ import { TextBox } from "~/components/ui/TextBox";
 import useBackCloses from "~/hooks/use-back-closes";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useLevel } from "~/lib/level";
-import { roomIn, totalOf } from "~/lib/print/pick";
+import { hasMostTopics, roomIn, totalOf } from "~/lib/print/pick";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
@@ -38,7 +38,7 @@ const TopicRows = ({
   onToggle,
 }: Picking & { tricks: TrickSummary[] }) => {
   const colors = useColors();
-  const isFull = roomIn(picked) <= 0;
+  const isFull = hasMostTopics(picked) || roomIn(picked) <= 0;
   return tricks.map(({ name, title }) => {
     const isPicked = picked.some((topic) => topic.name === name);
     const isOff = isFull && !isPicked;
@@ -134,6 +134,16 @@ export const TopicPicker = ({
   const [tab, setTab] = useState<LearnTab>("mental");
   const found = text.trim() ? search(text).map(({ trick }) => trick) : null;
   const { picked } = picking;
+  const most = MOST_QUIZ_TOPICS.toString();
+  const count = picked.length.toString();
+  // One line on a phone too, so that nothing moves below it.
+  const about = !picked.length
+    ? `Up to ${most} for one quiz`
+    : hasMostTopics(picked)
+      ? `${count} topics, the most for one quiz`
+      : roomIn(picked) <= 0
+        ? `${MOST_QUIZ_PROBLEMS.toString()} problems, the most for one quiz`
+        : `${count} of ${most} picked, ${countOf(totalOf(picked))}`;
   const tabs = LEARN_TABS.filter((key) =>
     families?.some((family) => family.tab === key),
   );
@@ -191,11 +201,9 @@ export const TopicPicker = ({
               <Text role="heading" aria-level={2} className="text-xl font-bold">
                 Pick topics
               </Text>
-              {picked.length > 0 && (
-                <Text aria-live="polite" className="text-[15px] text-soft">
-                  {`${picked.length.toString()} picked, ${countOf(totalOf(picked))}`}
-                </Text>
-              )}
+              <Text aria-live="polite" className="text-[15px] text-soft">
+                {about}
+              </Text>
             </View>
             <Button small className="px-5" onPress={close}>
               Done
@@ -236,11 +244,6 @@ export const TopicPicker = ({
           contentContainerClassName="gap-3 px-4 pt-3"
           contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
         >
-          {roomIn(picked) <= 0 && (
-            <Text className="text-soft">
-              {`That’s ${MOST_QUIZ_PROBLEMS.toString()} problems, the most for one quiz. To add a topic, first lower a number in your quiz.`}
-            </Text>
-          )}
           {!found ? (
             all()
           ) : found.length ? (
