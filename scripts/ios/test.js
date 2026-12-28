@@ -8,7 +8,7 @@
 // --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
 // --only=<words> runs the checks whose names match, such as --only="search|dark".
 // Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a parent signs up" to "grade 4 student", and the last five about updates.
+// "a parent registers" to "grade 4 student", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -723,7 +723,7 @@ const main = async () => {
   });
 
   part = 2;
-  // From here on a family signs up for the weekly competitions. These tests
+  // From here on a family registers for the weekly competitions. These tests
   // are taken as on paper: many questions at once, in any order.
   contest.state.numberSense = numberSense;
   const lastTest = () => Object.values(contest.state.entries).at(-1);
@@ -766,7 +766,7 @@ const main = async () => {
     await phone.tap("Enter");
   };
 
-  await check("a parent signs up a student with an email", async () => {
+  await check("a parent registers a student with an email", async () => {
     await openCompetitions();
     phone.shot("competitions");
     await phone.saveTree("competitions");
@@ -777,30 +777,38 @@ const main = async () => {
     // Back up, where the button is.
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
-    await phone.tap("Sign up");
-    await phone.find("Sign up your student");
+    // An account comes first, and leads back to the competitions.
+    await phone.tap("Register");
+    await phone.find("First, sign up your student");
+    phone.shot("sign up before registering");
+    await signIn();
+    await phone.find("About your student");
     await phone.tap("6");
     await phone.fillBox("Student’s name", "Maya Test");
-    await phone.fillBox("Your email", "parent@example.com");
-    phone.shot("sign up for competitions");
+    await phone.tap("Save");
+    await phone.waitGone("About your student");
+    await phone.tapWhenStill("Register Maya");
+    await phone.find("Register for competitions");
+    await phone.fillBox("Parent’s email", "parent@example.com");
+    phone.shot("register for competitions");
     // Closes the keyboard.
-    await phone.tap("Sign up your student");
+    await phone.tap("Register for competitions");
     await sleep(800);
-    await phone.tap("Email me a code");
-    await phone.find("Check your email");
+    await phone.tap("Email the code");
+    await phone.find("Parent’s OK to compete");
     await phone.fillBox("Code", contest.CODE);
     phone.shot("code from the email");
-    await phone.tap("Check your email");
+    await phone.tap("Parent’s OK to compete");
     await sleep(800);
     await phone.tap("Yes, Maya can compete");
     await phone.find("Maya’s tests");
     await sleep(500);
-    phone.shot("competitions after signing up");
+    phone.shot("competitions after registering");
     await expectNothingToBuy();
-    const { name, grade, email } = contest.state.signUp;
+    const { name, grade, email } = contest.state.registration;
     expect(
       `${name}, ${grade}, ${email}` === "Maya Test, 6, parent@example.com",
-      `signed up ${name}, ${grade}, ${email}`,
+      `registered ${name}, ${grade}, ${email}`,
     );
   });
 

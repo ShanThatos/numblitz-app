@@ -176,7 +176,7 @@ const ELEMENTARY_MATH_QUESTIONS = [
 const state = {
   // Set by entering the code from the email, as in the real one.
   student: null,
-  signUp: null,
+  registration: null,
   member: false,
   areResultsOut: false,
   numberSense: [],
@@ -386,13 +386,13 @@ const handle = async (
     };
   }
   if (route === "POST /code") {
-    state.signUp = body;
+    state.registration = body;
     return { json: { id: "code-1" } };
   }
   if (route === "POST /enter") {
     if (body.code !== CODE)
       return { status: 422, json: { detail: "This code isn't right" } };
-    const { name, grade } = state.signUp;
+    const { name, grade } = state.registration;
     state.student = { name, grade };
     return { json: { token: signedIn ? null : token, student: name } };
   }

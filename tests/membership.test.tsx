@@ -124,11 +124,11 @@ test("nobody gets to the payment without agreeing first", async () => {
   });
 });
 
-test("a member without a student is asked to sign one up", async () => {
+test("a member without a student is asked to register one", async () => {
   jest.replaceProperty(Platform, "OS", "web");
   mockMembership = { ...NOBODY, payment: PAYMENT };
   mockStudent = null;
-  const name = "Sign up the student";
+  const name = "Register the student";
   const { unmount } = await open();
   await fireEvent.press(screen.getByRole("button", { name }));
   expect(mockPush).toHaveBeenCalledWith("/tournament/join");

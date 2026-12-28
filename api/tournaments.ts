@@ -10,7 +10,7 @@ import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
-/** Each account has one student, signed up by a parent. */
+/** Each account has one student, registered for competitions by a parent. */
 export interface TournamentStudent {
   name: string;
   grade: number;
@@ -159,10 +159,10 @@ export const askTutor = <T>(path: string, body?: unknown) =>
   askFunction<T>("tutor", path, body, body ? [] : undefined);
 
 /** The email is the parent's. */
-export type SignUp = TournamentStudent & { email: string };
+export type Registration = TournamentStudent & { email: string };
 
-/** Emails a code that signs the student up, or that signs in if there is no student. */
-export const sendCode = (to: SignUp | { email: string }) =>
+/** Emails a code that registers the student, or that signs in if there is no student. */
+export const sendCode = (to: Registration | { email: string }) =>
   ask<{ id: string }>("/code", to);
 
 /** Signs in, and gives the name of the account's student. */
@@ -251,7 +251,7 @@ interface TournamentList {
   member: boolean;
   /** When free access ends. Null without free access. */
   free_until: string | null;
-  /** Whether students can sign up. */
+  /** Whether students can register. */
   open: boolean;
   student: TournamentStudent | null;
   /** Number sense first. */
