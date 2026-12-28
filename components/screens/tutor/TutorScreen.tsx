@@ -21,6 +21,7 @@ import { ChatList } from "./ChatList";
 import { ChatPlaceholder } from "./ChatPlaceholder";
 import { Carried, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
+import { TurnedOff } from "./TurnedOff";
 import { TutorIntro } from "./TutorIntro";
 
 import type { ChosenPhoto } from "~/lib/photo";
@@ -250,7 +251,11 @@ export function TutorScreen() {
     return <Redirect href="/tutor" />;
   if (access === "member" && !error) return <TutorIntro />;
   if (data?.access === "permission")
-    return <AskParent parentEmail={data.parent_email} name={data.name} />;
+    return data.is_off ? (
+      <TurnedOff />
+    ) : (
+      <AskParent parentEmail={data.parent_email} name={data.name} />
+    );
 
   if (error || access !== "open") {
     return (
