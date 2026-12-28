@@ -1,6 +1,6 @@
 import { useSession } from "~/components/contexts/session";
 import { TutorScreen } from "~/components/screens/tutor/TutorScreen";
-import NotFoundScreen from "./+not-found";
+import NotFoundScreen from "../+not-found";
 
 /**
  * Being tried out by the owner, and by nobody else: nothing links here, and the
