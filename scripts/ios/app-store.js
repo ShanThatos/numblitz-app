@@ -3,7 +3,9 @@
 // Expo can upload a build but can't send a version to Apple's review. This
 // signs in to Apple with the App Store Connect key saved in the Expo account
 // and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
-// set, it first sends that build to review. It prints no secrets.
+// set, it first sends that build to review. SUBMIT_NOTE is the id of our note to
+// the reviewers: the migration let_apples_reviewers_sign_in explains it. It
+// prints no secrets.
 
 const fs = require("fs");
 const path = require("path");
@@ -98,6 +100,7 @@ const WHATS_NEW = `- Learn has three parts now: mental math, concepts and proble
 - Compete in general math too, not only number sense. Both are for grades 3 to 8, every week.
 - General math questions can have drawings, such as triangles, clocks and graphs.
 - After a test, go over every question and see how to solve it.
+- For members: an AI math tutor. Type a problem or take a photo of it, and it guides you to the answer.
 - A new look, and an easier keypad.`;
 
 // Apple changes the name, subtitle, description and keywords only with a new version.
@@ -152,23 +155,75 @@ const NEW_AGE_RATING_ANSWERS = {
 const CONTESTS = "INFREQUENT_OR_MILD";
 
 // For what the library doesn't know, and to change one text without the others.
-async function patch(context, type, id, attributes) {
+async function send(context, method, path, data) {
   const response = await fetch(
-    `https://api.appstoreconnect.apple.com/v1/${type}/${id}`,
+    `https://api.appstoreconnect.apple.com/v1/${path}`,
     {
-      method: "PATCH",
+      method,
       headers: {
         Authorization: `Bearer ${await context.token.getToken()}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        data: { type, id, attributes },
-      }),
+      body: JSON.stringify({ data }),
     },
   );
   if (!response.ok) {
-    throw new Error(`Apple refused ${type}: ${await response.text()}`);
+    throw new Error(`Apple refused ${path}: ${await response.text()}`);
   }
+}
+
+const patch = (context, type, id, attributes) =>
+  send(context, "PATCH", `${type}/${id}`, { type, id, attributes });
+
+/** What the reviewers need to try everything. It works once, so ask for it only when it is used. */
+async function takeNote(id) {
+  const env = require("../../eas.json").build.production.env;
+  const response = await fetch(
+    `${env.EXPO_PUBLIC_SUPABASE_API_URL}/rest/v1/rpc/take_review_note`,
+    {
+      method: "POST",
+      headers: {
+        apikey: env.EXPO_PUBLIC_SUPABASE_API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ note_id: id }),
+    },
+  );
+  const [found] = response.ok ? await response.json() : [];
+  if (!found) throw new Error("The note to the reviewers is gone or too old.");
+  return found;
+}
+
+async function tellReviewers(context, version, live, id) {
+  const { note, account, password } = await takeNote(id);
+  const attributes = {
+    notes: note,
+    demoAccountName: account,
+    demoAccountPassword: password,
+    demoAccountRequired: true,
+  };
+  const detail = await version.getAppStoreReviewDetailAsync();
+  if (detail) {
+    await patch(context, "appStoreReviewDetails", detail.id, attributes);
+  } else {
+    const { contactFirstName, contactLastName, contactPhone, contactEmail } = (
+      await live.getAppStoreReviewDetailAsync()
+    ).attributes;
+    await send(context, "POST", "appStoreReviewDetails", {
+      type: "appStoreReviewDetails",
+      attributes: {
+        contactFirstName,
+        contactLastName,
+        contactPhone,
+        contactEmail,
+        ...attributes,
+      },
+      relationships: {
+        appStoreVersion: { data: { type: "appStoreVersions", id: version.id } },
+      },
+    });
+  }
+  console.log("Wrote the note to the reviewers.");
 }
 
 async function promote(apple, context) {
@@ -221,7 +276,11 @@ async function withdrawWaiting(app) {
   throw new Error("Apple hasn't withdrawn the version that was waiting.");
 }
 
-async function submit(apple, context, versionString, buildNumber) {
+async function submit(
+  apple,
+  context,
+  { SUBMIT_VERSION: versionString, SUBMIT_BUILD: buildNumber, SUBMIT_NOTE },
+) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
 
   const build = (await app.getBuildsAsync()).find(
@@ -280,6 +339,7 @@ async function submit(apple, context, versionString, buildNumber) {
     await replacePictures(text);
   }
   await version.updateBuildAsync({ buildId: build.id });
+  if (SUBMIT_NOTE) await tellReviewers(context, version, live, SUBMIT_NOTE);
 
   const info = await app.getEditAppInfoAsync();
   for (const text of await info.getLocalizationsAsync()) {
@@ -346,7 +406,7 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       try {
         if (PROMOTE) await promote(apple, context);
         if (SUBMIT_VERSION && SUBMIT_BUILD) {
-          await submit(apple, context, SUBMIT_VERSION, SUBMIT_BUILD);
+          await submit(apple, context, process.env);
         }
       } finally {
         await inspect(apple, context);
