@@ -49,7 +49,11 @@ type Tutor =
       /** The address of the parent who signed up the student. */
       parent_email: string | null;
       name: string | null;
+      /** A parent asked us to turn the tutor off, so no code opens it. */
+      is_off?: boolean;
     };
+
+export type TutorAccess = Tutor["access"];
 
 interface OpenTutor {
   access: "open";

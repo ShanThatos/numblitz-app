@@ -15,6 +15,8 @@ export interface MathProblem {
    * all right. Problems saved before 2026-12-25 don't have it.
    */
   any_form?: boolean;
+  /** The exact answer of an estimate, where any whole number within 5% is right. */
+  exact?: number;
   /** Only some questions of a test have a drawing. */
   figure?: Figure;
 }

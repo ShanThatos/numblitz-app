@@ -1,4 +1,4 @@
-import { useMySections } from "~/api/sections";
+import { useHasTutor } from "~/api/sections";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { Logo } from "~/components/ui/Logo";
 import { Text } from "~/components/ui/Text";
@@ -17,14 +17,13 @@ import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountButton } from "./AccountButton";
 
-const SECTIONS = [
+export const SECTIONS = [
   { href: "/", name: "Learn", icon: BookOpen },
   { href: "/tests", name: "Tests", icon: ClipboardCheck },
   // Its address is older than the bar, and emails and Google lead there.
   { href: "/tournament", name: "Compete", icon: Trophy },
   { href: "/progress", name: "Progress", icon: ChartNoAxesColumn },
 ] as const;
-/** The server says whether it is open. */
 const TUTOR = { href: "/tutor", name: "Tutor", icon: MessageCircle } as const;
 
 /** Moves between the sections: at the bottom of a phone, at the top of a laptop. */
@@ -33,9 +32,7 @@ export function SectionBar() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
-  const sections = useMySections().includes("tutor")
-    ? [...SECTIONS, TUTOR]
-    : SECTIONS;
+  const sections = useHasTutor() ? [...SECTIONS, TUTOR] : SECTIONS;
 
   if (wide) {
     return (
