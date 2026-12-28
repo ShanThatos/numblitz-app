@@ -4,9 +4,10 @@
 // signs in to Apple with the App Store Connect key saved in the Expo account
 // and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
 // set, it first sends that build to review. SUBMIT_NOTE is the id of our note to
-// the reviewers: the migration let_apples_reviewers_sign_in explains it. It
-// prints no secrets.
+// the reviewers: the migration let_apples_reviewers_sign_in explains it. With
+// SUBMIT_MEMBERSHIP the subscription goes to review with it. It prints no secrets.
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -16,6 +17,10 @@ const SITE = "https://numblitz.app";
 
 // One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
+
+// The monthly membership, and the picture of its page that only reviewers see.
+const MEMBERSHIP_GROUP = "22764872";
+const MEMBERSHIP_PICTURE = path.join(__dirname, "../../store/membership.jpg");
 
 // The library's objects carry the private key they were fetched with, also when
 // nested inside another object's attributes. Print none of them.
@@ -129,7 +134,9 @@ Take virtual competitions at home in number sense and general math. See your sco
 SEE YOUR PROGRESS
 Know which topics are done and which come next.
 
-No ads. Topics and quizzes need no account.`;
+No ads. Topics and quizzes need no account.
+
+Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`;
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
@@ -164,13 +171,17 @@ async function send(context, method, path, data) {
         Authorization: `Bearer ${await context.token.getToken()}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ data }),
+      body: data && JSON.stringify({ data }),
     },
   );
+  const answer = await response.text();
   if (!response.ok) {
-    throw new Error(`Apple refused ${path}: ${await response.text()}`);
+    throw new Error(`Apple refused ${method} ${path}: ${answer}`);
   }
+  return answer ? JSON.parse(answer).data : undefined;
 }
+
+const get = (context, path) => send(context, "GET", path);
 
 const patch = (context, type, id, attributes) =>
   send(context, "PATCH", `${type}/${id}`, { type, id, attributes });
@@ -276,10 +287,112 @@ async function withdrawWaiting(app) {
   throw new Error("Apple hasn't withdrawn the version that was waiting.");
 }
 
+/** Gives what has to be in the submission beside the app version. */
+async function prepareMembership(context) {
+  const group = `subscriptionGroups/${MEMBERSHIP_GROUP}`;
+  const products = await get(context, `${group}/subscriptions`);
+  if (products.length !== 1) {
+    throw new Error(`Expected one subscription, not ${products.length}.`);
+  }
+  const [{ id }] = products;
+
+  // Without a picture it can't be reviewed.
+  const old = await get(
+    context,
+    `subscriptions/${id}/appStoreReviewScreenshot`,
+  ).catch(() => null);
+  if (!old) {
+    const bytes = fs.readFileSync(MEMBERSHIP_PICTURE);
+    const type = "subscriptionAppStoreReviewScreenshots";
+    const picture = await send(context, "POST", type, {
+      type,
+      attributes: { fileName: "membership.jpg", fileSize: bytes.length },
+      relationships: { subscription: { data: { type: "subscriptions", id } } },
+    });
+    for (const part of picture.attributes.uploadOperations) {
+      const { method, url, offset, length, requestHeaders } = part;
+      const sent = await fetch(url, {
+        method,
+        headers: Object.fromEntries(
+          requestHeaders.map(({ name, value }) => [name, value]),
+        ),
+        body: bytes.subarray(offset, offset + length),
+      });
+      if (!sent.ok) throw new Error(`The picture failed: ${sent.status}`);
+    }
+    await patch(context, type, picture.id, {
+      uploaded: true,
+      sourceFileChecksum: crypto.createHash("md5").update(bytes).digest("hex"),
+    });
+    for (let tries = 0; ; tries++) {
+      const { attributes } = await get(context, `${type}/${picture.id}`);
+      const { state } = attributes.assetDeliveryState;
+      if (state === "COMPLETE") break;
+      if (state === "FAILED" || tries === 30) {
+        throw new Error(`Apple didn't take the picture: ${state}.`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 5_000));
+    }
+    console.log("Sent the picture of the membership page.");
+  }
+
+  const waiting = [];
+  for (const [path, type, relationship] of [
+    [group, "subscriptionGroupVersions", "subscriptionGroupVersion"],
+    [`subscriptions/${id}`, "subscriptionVersions", "subscriptionVersion"],
+  ]) {
+    const versions = await get(context, `${path}/versions`);
+    const ready = versions.filter(
+      ({ attributes }) => attributes.state === "PREPARE_FOR_SUBMISSION",
+    );
+    if (ready.length !== 1) {
+      const states = versions.map(({ attributes }) => attributes.state);
+      throw new Error(`No ${type} to send, only ${JSON.stringify(states)}.`);
+    }
+    waiting.push([relationship, { type, id: ready[0].id }]);
+  }
+  return waiting;
+}
+
+/** Adds what is missing. Stops before anything is sent if Apple refuses a part. */
+async function fillReview(context, review, parts) {
+  const names = parts.map(([relationship]) => relationship).join();
+  const read = async () => {
+    const items = await get(
+      context,
+      `reviewSubmissions/${review.id}/items?include=${names}&limit=50`,
+    );
+    return parts.filter(
+      ([name, { id }]) =>
+        !items.some((item) => item.relationships?.[name]?.data?.id === id),
+    );
+  };
+  for (const [name, data] of await read()) {
+    await send(context, "POST", "reviewSubmissionItems", {
+      type: "reviewSubmissionItems",
+      relationships: {
+        reviewSubmission: {
+          data: { type: "reviewSubmissions", id: review.id },
+        },
+        [name]: { data },
+      },
+    });
+  }
+  const missing = await read();
+  if (missing.length) {
+    throw new Error(`Not in the submission: ${JSON.stringify(missing)}.`);
+  }
+}
+
 async function submit(
   apple,
   context,
-  { SUBMIT_VERSION: versionString, SUBMIT_BUILD: buildNumber, SUBMIT_NOTE },
+  {
+    SUBMIT_VERSION: versionString,
+    SUBMIT_BUILD: buildNumber,
+    SUBMIT_NOTE,
+    SUBMIT_MEMBERSHIP,
+  },
 ) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
 
@@ -315,7 +428,12 @@ async function submit(
   if (version.attributes.appStoreState === "READY_FOR_SALE") {
     throw new Error(`${versionString} is already live.`);
   }
-  await version.updateAsync({ versionString, releaseType: "AFTER_APPROVAL" });
+  // Once Apple approves the subscription, the App Store can show its price. While
+  // nobody may buy it, take it off sale first, then release the version by hand.
+  await version.updateAsync({
+    versionString,
+    releaseType: SUBMIT_MEMBERSHIP ? "MANUAL" : "AFTER_APPROVAL",
+  });
 
   // An update blanks every text it leaves out, so carry over the live ones.
   const live = versions.find(
@@ -365,8 +483,10 @@ async function submit(
   const review =
     reviews.find(({ attributes }) => attributes.state === "READY_FOR_REVIEW") ??
     (await app.createReviewSubmissionAsync({ platform: "IOS" }));
-  const items = await review.getReviewSubmissionItemsAsync();
-  if (!items.length) await review.addAppStoreVersionToReviewItems(version.id);
+  await fillReview(context, review, [
+    ["appStoreVersion", { type: "appStoreVersions", id: version.id }],
+    ...(SUBMIT_MEMBERSHIP ? await prepareMembership(context) : []),
+  ]);
   await review.submitForReviewAsync();
   console.log(`Sent ${versionString} (build ${buildNumber}) to review.`);
 }
