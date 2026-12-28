@@ -25,6 +25,7 @@ Competition math for grades 3 to 8: number sense, mental math, and general math.
 - The app reads tricks from `tricks_view`. Apps released before the redesign read `mathgen_models_view` with the old explanations, so keep those working.
 - The website's pages are made on the server for each request (`web.output` is `server`), so that Google and link previews get the title, words and data of each page. The app then draws the page itself in the browser. New and changed tricks show up within minutes, without a release.
   - `app/+html.tsx` writes the page, with titles and descriptions from `lib/site/pageHead.ts` and tricks from `lib/site/pageData.ts`. `/sitemap.xml` is made the same way.
+  - Titles are "Name: what it is | NumBlitz" or "Name | NumBlitz", with the name that the bar and the page itself use (the owner's wish, December 28, 2026). Every new page needs one in `pageHead.ts`, which a test checks.
   - A new page isn't listed by search engines until it is added to `PAGES` in `lib/site/pageHead.ts`. Sign-up and accounts must stay unlisted, and `/tournament` is the only competition page that is listed.
 - Merging to `main` in this repo ships nothing by itself.
 
