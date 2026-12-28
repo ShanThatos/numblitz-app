@@ -1,21 +1,33 @@
 # fractions_decimals_percents
 > The same amount, written three ways. Memorize this table.
-inside One amount, three ways
+inside Converting, a table to memorize
 find fraction to decimal, decimal to fraction, fraction to percent, percent to fraction, decimal to percent, percent to decimal, conversions, eighths, sixths, twelfths, sixteenths
+## How they convert
+= {35/100} = .35 = 35%
+picture hundred : 35 of 100 squares
+learn Percent means “out of 100”
+say 35% is 35 hundredths. So from a decimal to a percent, multiply by 100: move the point 2 places to the right. From a percent to a decimal, move it 2 places to the left.
+show .35 = 35% ; .4 = 40% ; 7% = .07
+learn Fraction to decimal: divide
+say The line of a fraction means “divided by”. Divide the numerator (top) by the denominator (bottom).
+show {3/8} = 3 ÷ 8 = .375
+learn Decimal to fraction: read the last place
+say The last digit of .35 is in the hundredths place, so put 35 over 100. Then simplify. A percent goes over 100 too.
+show .35 = {35/100} = {7/20} ; 45% = {45/100} = {9/20}
 ## Memorize
 = {3/8} = .375 = 37{1/2}%
 chart fdp
 ? {3/8} as a percent ==> 37{1/2}%
 1. Forgot one? Start from the fraction with 1 on top.
 - {1/8} = 12{1/2}%
-2. Multiply by the top.
+2. Multiply by the numerator.
 - 12{1/2}% × 3 = 37{1/2}%
 check .375
-+ Ninths repeat the top : {4/9} as a decimal ==> {.~4}
++ Ninths repeat the numerator : {4/9} as a decimal ==> {.~4}
 check 4/9
 - {1/9} = {.~1}
 - {.~1} × 4 = {.~4}
-+ Elevenths repeat the top times 9 : {4/11} as a decimal ==> {.~36}
++ Elevenths repeat the numerator times 9 : {4/11} as a decimal ==> {.~36}
 check 4/11
 - {1/11} = {.~09}
 - {.~09} × 4 = {.~36}
@@ -23,20 +35,28 @@ check 4/11
 check .6
 - 20% = {1/5}
 - {1/5} × 3 = {3/5}
-## Make 100
-find twentieths, twenty-fifths, fortieths, hundredths
-when The bottom isn’t in the table, but it goes into 100 or 1000
++ Sixteenths are half of eighths : {3/16} as a decimal ==> .1875
+check 3/16
+- {1/16} is half of {1/8}: .125 ÷ 2 = .0625
+- .0625 × 3 = .1875
++ More than 100% : 175% as a mixed number ==> 1{3/4}
+check 1.75
+- 100% is 1 whole, and 25% = {1/4}
+- 75% = 3 × {1/4} = {3/4}, so 1{3/4}
+## Denominator of 100
+find make 100, twentieths, twenty-fifths, fortieths, hundredths
+when The denominator isn’t in the table, but it goes into 100 or 1000
 ? {7/20} as a percent ==> 35%
 check .35
-1. See how many times the bottom goes into 100.
+1. See how many times the denominator goes into 100.
 - 100 ÷ 20 = 5
-2. Multiply the top by that. It is the percent.
+2. Multiply the numerator by that. It is the percent.
 - 7 × 5 = 35, so 35%
 + To a decimal: two places : {12/25} as a decimal ==> .48
 check .48
 - 100 ÷ 25 = 4
 - 12 × 4 = 48, so .48
-+ A bottom of 40 needs 1000 : {13/40} as a decimal ==> .325
++ A denominator of 40 needs 1000 : {13/40} as a decimal ==> .325
 check .325
 - 1000 ÷ 40 = 25
 - 13 × 25 = 325, so .325
@@ -44,32 +64,37 @@ check .325
 check .175
 - .175 = {175/1000}
 - Divide both by 25: {7/40}
+why Multiplying the numerator and the denominator by the same number keeps the value: {7/20} = {35/100}.
 
 # adding_subtracting_fractions
 > Fractions need the same denominator, the bottom number, before you add or subtract.
-inside Fractions, mixed numbers
+inside LCM, cross multiply, mixed numbers
 find common denominator, unlike denominators
-## Basics
+## Common denominators
 = {1/2} + {1/3} = {5/6}
 picture sixths
-learn You can only count equal pieces
-say The bottom number says how big the pieces are. The top number says how many you have. 2 sevenths and 3 sevenths are 5 sevenths, just as 2 apples and 3 apples are 5 apples.
+learn Same denominator: add the numerators
+say The **denominator**, the bottom number, says how big the pieces are. The **numerator**, the top number, says how many you have. 2 sevenths and 3 sevenths are 5 sevenths, just as 2 apples and 3 apples are 5 apples.
 show {2/7} + {3/7} = {5/7}
-learn Cut them into the same pieces
+learn Different denominators: match them first
 say Halves and thirds are different sizes, so you can’t count them together yet. Cut both into sixths.
 show {1/2} = {3/6} ; {1/3} = {2/6}
 say The amounts stay the same. There are only more pieces, and they are smaller.
-learn Never add the bottoms
-say Two halves are 1 whole. If you added the bottoms too, you would get {2/4}, and that is only one half.
+learn Never add the denominators
+say Two halves are 1 whole. If you added the denominators too, you would get {2/4}, and that is only one half.
 show {1/2} + {1/2} = {2/2} = 1
-## Fractions
+learn Mixed numbers and improper fractions
+say An **improper fraction** has a numerator as large as its denominator, or larger. Divide to write it as a **mixed number**: 13 ÷ 6 = 2R1, so it is 2 wholes and 1 sixth. To go back, multiply 2 by 6 and add 1.
+show {13/6} = 2{1/6} ; 2{1/6} = {2 × 6 + 1/6} = {13/6}
+## Use the LCM
+find least common denominator, LCD
 = {a/c} + {b/c} = {a + b/c}
 ? {1/2} + {1/3} ==> {5/6}
-1. Find the least common multiple (LCM) of the denominators.
+1. Find the least common multiple (LCM) of the denominators. That is the smallest number that both of them divide.
 - $\text{LCM}(2, 3) = 6$
 2. Change both fractions to that denominator.
 - {1/2} = {3/6} ; {1/3} = {2/6}
-3. Add or subtract the numerators, the top numbers.
+3. Add or subtract the numerators.
 - {3/6} + {2/6} = {5/6}
 4. Simplify. Write it as a mixed number if they ask for one.
 - {5/6} is in simplest form
@@ -88,7 +113,31 @@ show {1/2} + {1/2} = {2/2} = 1
 - {1/6} = {5/30} ; {3/10} = {9/30}
 - {5/30} + {9/30} = {14/30}
 - {14/30} = {7/15}
-tip No common factor in the denominators, as in {1/3} + {3/4}? Multiply them for the bottom, 12, and cross multiply for the top: 1 × 4 + 3 × 3 = 13. That makes {13/12}.
++ Three fractions : {1/2} + {1/3} + {1/4} ==> 1{1/12}
+- $\text{LCM}(2, 3, 4) = 12$
+- {1/2} = {6/12} ; {1/3} = {4/12} ; {1/4} = {3/12}
+- {6/12} + {4/12} + {3/12} = {13/12}
+- {13/12} = 1{1/12}
+## Cross multiply
+find butterfly method
+= $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$
+when The denominators share no factor: 3 and 4
+? {1/3} + {3/4} ==> {13/12}
+1. Multiply the denominators.
+- 3 × 4 = 12
+2. Multiply each numerator by the other denominator. Add or subtract them in order.
+- 1 × 4 = 4 ; 3 × 3 = 9 ; 4 + 9 = 13
+3. Put that over the new denominator.
+- {13/12}
++ Subtract : {4/5} − {2/3} ==> {2/15}
+- 5 × 3 = 15
+- 4 × 3 = 12 ; 2 × 5 = 10 ; 12 − 10 = 2
+- {2/15}
++ More than 1 : {2/3} + {5/7} ==> 1{8/21}
+- 3 × 7 = 21
+- 2 × 7 = 14 ; 5 × 3 = 15 ; 14 + 15 = 29
+- {29/21} = 1{8/21}
+why $\frac{a}{b} = \frac{ad}{bd}$ and $\frac{c}{d} = \frac{bc}{bd}$, so both have the denominator $bd$.
 ## Mixed numbers
 find adding mixed numbers, subtracting mixed numbers, improper fractions
 ? 2{1/2} + 1{3/4} ==> 4{1/4}
@@ -103,10 +152,10 @@ find adding mixed numbers, subtracting mixed numbers, improper fractions
 - {8/12} − {3/12} = {5/12} ; Write $\underline{\frac{5}{12}}$
 - 5 − 2 = 3 ; Write $\underline{3}$
 + Subtract, borrow 1 : 3{1/4} − 1{3/4} ==> 1{1/2}
-- {1/4} is less than {3/4}: borrow ; 3{1/4} = 2{5/4}
+- {1/4} is less than {3/4}: borrow 1 = {4/4} ; 3{1/4} = 2{5/4}
 - {5/4} − {3/4} = {2/4} = {1/2} ; Write $\underline{\frac{1}{2}}$
 - 2 − 1 = 1 ; Write $\underline{1}$
-tip You can also change both to improper fractions and use the first method.
+tip You can also change both to improper fractions first.
 
 # comparing_fractions
 > Which fraction is larger, or smaller? Cross multiply and compare.
@@ -117,9 +166,9 @@ find larger fraction, smaller fraction, greater than, less than, cross multiply,
 picture cross
 ? Which is larger, {3/5} or {5/9}? ==> {3/5}
 check Math.max(3/5,5/9)
-1. Multiply the left top by the right bottom. Write it above the left fraction.
+1. Multiply the left numerator by the right denominator. Write it above the left fraction.
 - 3 × 9 = 27
-2. Multiply the right top by the left bottom. Write it above the right fraction.
+2. Multiply the right numerator by the left denominator. Write it above the right fraction.
 - 5 × 5 = 25
 3. Compare. The larger product is above the larger fraction.
 - 27 > 25, so {3/5} is larger
@@ -133,7 +182,8 @@ check Math.min(11/16,2/3)
 - 11 × 3 = 33
 - 2 × 16 = 32
 - 32 < 33, so {2/3} is smaller
-why Over the same denominator, $b \times d$, the tops become $a \times d$ and $b \times c$.
+tip Same numerator? The smaller denominator wins: {5/7} > {5/9}, because sevenths are bigger pieces than ninths.
+why Over the same denominator, $b \times d$, the numerators become $a \times d$ and $b \times c$.
 
 # sum_of_reciprocals
 > Add a fraction and its reciprocal, the same fraction upside down.
@@ -219,7 +269,7 @@ find multiplying fractions
 ? 5{2/3} × 6{1/5} ==> 35{2/15}
 1. **Fractions:** multiply them. Write it down.
 - {2/3} × {1/5} = {2/15} ; Write $\underline{\frac{2}{15}}$
-2. **Cross:** multiply each whole number by the other fraction. Add them and carry it.
+2. **Cross:** multiply each whole number by the other fraction. Add the two, and carry the sum.
 - 5 × {1/5} = 1 ; {2/3} × 6 = 4 ; 1 + 4 = 5 ; Carry $\boxed{5}$
 3. **Whole numbers:** multiply them. Add the carry and write it down.
 - 5 × 6 = 30 ; 30 + [5] = 35 ; Write $\underline{35}$
@@ -231,17 +281,18 @@ find multiplying fractions
 - {1/2} × {1/4} = {1/8}
 - 3 × {1/4} = {3/4} ; {1/2} × 5 = 2{1/2} ; {3/4} + 2{1/2} = 3{1/4} ; {1/8} + {1/4} = {3/8} ; Write $\underline{\frac{3}{8}}$, carry $\boxed{3}$
 - 3 × 5 = 15 ; 15 + [3] = 18 ; Write $\underline{18}$
+why Each part of one number is multiplied by each part of the other: $(a + \frac{b}{c})(d + \frac{e}{f})$.
 tip This is easiest when step 2 gives whole numbers. In the first example, 5 divides 5, and 3 divides 6.
 
 # percent_of_number
-> Turn the percent into a fraction, or multiply and cancel zeros. Pick what fits the numbers.
-inside Fractions, canceling zeros
+> Find the part, the whole or the percent. Often a fraction is the quickest way.
+inside Finding the part, whole or percent
 find percentage, percentages
-## Basics
+## Out of 100
 = $p\% = \frac{p}{100}$
 picture hundred : 35 of 100 squares are 35%
 learn Percent means “out of 100”
-say Cut anything into 100 equal parts. 35% is 35 of those parts. So a percent is a fraction with 100 on the bottom.
+say Cut anything into 100 equal parts. 35% is 35 of those parts. So a percent is a fraction with the denominator 100.
 show 35% = {35/100} = .35
 learn “Of” means times
 say Half of 60 is {1/2} × 60. In the same way, 35% of 60 is {35/100} × 60. So every percent problem is a multiplication problem.
@@ -262,7 +313,7 @@ check .75*48
 - 48 ÷ 4 = 12
 3. Multiply by the numerator.
 - 12 × 3 = 36
-table Memorize these : : 50% > {1/2} ; 25% > {1/4} ; 20% > {1/5} ; 33{1/3}% > {1/3} ; 16{2/3}% > {1/6} ; 12{1/2}% > {1/8}
+table Memorize these : 50% > {1/2} ; 25% > {1/4} ; 20% > {1/5} ; 33{1/3}% > {1/3} ; 16{2/3}% > {1/6} ; 12{1/2}% > {1/8}
 + The numerator is 1 : 25% of 84 ==> 21
 check .25*84
 - 25% = {1/4}
@@ -278,7 +329,7 @@ check 1.5*26
 - 150% = {3/2}
 - 26 ÷ 2 = 13
 - 13 × 3 = 39
-+ The number is the odd one: swap them first : 36% of 83{1/3} ==> 30
++ The number is the harder one: swap it with the percent : 36% of 83{1/3} ==> 30
 check 30
 - It is the same as 83{1/3}% of 36, and 83{1/3}% = {5/6}
 - 36 ÷ 6 = 6
@@ -333,6 +384,7 @@ check 30/1.25
 - 125% = {5/4}
 - 30 ÷ 5 = 6
 - 6 × 4 = 24
+why 5 eighths of the number are 45. So 1 eighth is 9, and all 8 eighths are 72.
 ## Find the percent
 find what percent, is what percent of
 = $\text{percent} = \frac{\text{part}}{\text{whole}} \times 100$
@@ -404,11 +456,26 @@ check 21
 - 121 − 100 = 21
 # repeating_decimals
 > Put 9s under the digits that repeat.
-inside All repeat, some repeat
+inside To and from fractions
 find recurring decimals, bar over digits, decimal to fraction
-## All repeat
+## Which decimals repeat
+learn What is a repeating decimal?
+say Some decimals never end, but the same digits come again and again. The bar goes over the digits that repeat.
+show {.~57} = .575757… ; {.8~1} = .81111…
+learn Fraction to decimal: divide
+say For {5/11}, divide 5 by 11. The remainders are 6, 5, 6, 5, … When a remainder comes back, the digits start to repeat.
+show {5/11} = 5 ÷ 11 = {.~45}
+learn Which fractions repeat?
+say Put the fraction in lowest terms. If 2 and 5 are the only primes in the denominator, the decimal ends. If any other prime is in it, the decimal repeats.
+show {3/20} = .15 ; {1/6} = {.1~6}
+learn Decimal to fraction: use x
+say Call the decimal $x$. Two digits repeat, so $100x$ has the same digits after the point. Subtract, and they cancel. That is why the 9s work.
+show $x = .5757\ldots$ ; $100x = 57.5757\ldots$ ; $100x - x = 57$ ; $99x = 57$ ; $x = \frac{57}{99}$
+table Memorize these : {1/3} > {.~3} ; {2/3} > {.~6} ; {1/6} > {.1~6} ; {5/6} > {.8~3} ; {1/9} > {.~1} ; {1/11} > {.~09}
+## All digits repeat
 = $.\overline{ab} = \frac{ab}{99}$
-when The line is over every digit
+@ $ab$ = the digits $a$ and $b$ side by side, not $a \times b$
+when The bar is over every digit
 ? {.~57} ==> {19/33}
 1. Write the repeating digits as the numerator.
 - 57
@@ -420,7 +487,7 @@ when The line is over every digit
 - 6
 - {6/9}
 - 6 ÷ 3 = 2 ; 9 ÷ 3 = 3
-+ A 0 in front counts too : {.~08} ==> {8/99}
++ A zero in front counts too : {.~08} ==> {8/99}
 - 08
 - {8/99}
 - {8/99} is in simplest form
@@ -428,12 +495,11 @@ when The line is over every digit
 - 259
 - {259/999}
 - 259 ÷ 37 = 7 ; 999 ÷ 37 = 27
-tip Add the digits. If you get a multiple of 9, divide by 9. If you get a multiple of 3, divide by 3.
-why 100 times the number is 57.5757…, and the number itself is .5757…
-why Subtract, and 99 times the number is 57.
-## Some repeat
+tip To simplify, add the digits of the numerator. If you get a multiple of 9, divide both numbers by 9. If you get a multiple of 3, divide both by 3. For 999, try 37 too, because 999 = 27 × 37.
+## Some digits repeat
 = $.a\overline{b} = \frac{ab - a}{90}$
-when A digit before the line does not repeat
+@ $ab$ = the digits $a$ and $b$ side by side, not $a \times b$
+when One or more digits before the bar do not repeat
 ? {.8~1} ==> {73/90}
 1. Write all the digits. Subtract the ones that don’t repeat. This is the numerator.
 - 81 − 8 = 73
@@ -453,14 +519,13 @@ when A digit before the line does not repeat
 - 416 − 41 = 375
 - {375/900}
 - 375 ÷ 75 = 5 ; 900 ÷ 75 = 12
-why 100 times the number is 81.111…, and 10 times the number is 8.111…
-why Subtract, and 90 times the number is 73.
-## First digits
-find round, decimal places, stop after four decimal places
+why $100x = 81.111\ldots$ and $10x = 8.111\ldots$ Subtract: $90x = 73$.
+## First four digits
+find first digits, round, decimal places, stop after four decimal places
 when They ask for only the first digits of a decimal
 ? Write {23/45} as a decimal. Stop after four decimal places, and don’t round. ==> .5111
 check .5111
-1. Make the bottom 9, 90, 99, 990 or 999.
+1. Make the denominator 9, 90, 99, 990 or 999.
 - {23/45} = {46/90}
 2. Divide by the 9s.
 - {46/9} = 5{1/9} = 5.111…
@@ -478,17 +543,40 @@ check .6296
 - .6296
 
 # ratios_rates
-> A ratio such as 3:5 counts equal parts. Find out how big one part is.
-inside Sharing, joining two ratios
+> A ratio such as 3:5 compares two amounts in equal parts.
+inside Parts, sharing, unit rates
 find ratio
-## Basics
+## What a ratio is
 picture ratio : 40 cards in the ratio 3:5
 learn A ratio counts equal parts
-say 3:5 means 3 parts for one, and 5 parts for the other. It doesn’t say how many cards there are, only how the two compare. 3:5, 6:10 and 30:50 are all the same ratio.
+say 3:5 means 3 parts for one, and 5 parts for the other. It doesn’t say how many cards there are, only how the two compare. Simplify a ratio like a fraction: 6:10 is 3:5, and so is 30:50.
 learn Find one part
 say There are 8 parts in all. If they are 40 cards, one part is 5 cards. Now you can find everything else.
 show 40 ÷ 8 = 5 ; 3 × 5 = 15 ; 5 × 5 = 25
-## Sharing
+learn Part to part, or part to whole
+say If red to blue is 3:5, red is {3/5} of blue. But red is only {3/8} of all the cards, because 3 + 5 = 8.
+## One amount is known
+find equivalent ratios, missing number
+= $\text{one part} = \text{amount} \div \text{its parts}$
+? The ratio of cats to dogs is 3:5. There are 12 cats. How many dogs are there? ==> 20
+check 12/3*5
+1. Let $x$ be one part. The cats are 3 parts.
+- $3x = 12$
+2. Divide to find $x$.
+- $x = 12 \div 3 = 4$
+3. Multiply by the number of parts they ask for.
+- $5x = 5 \times 4 = 20$
++ They ask for all : The ratio of cats to dogs is 4:3. There are 24 cats. How many animals are there in all? ==> 42
+check 24/4*7
+- $4x = 24$
+- $x = 24 \div 4 = 6$
+- $4x + 3x = 7x = 7 \times 6 = 42$
++ The second amount is known : Paint mixes blue and white in the ratio 2:7. You use 21 cups of white. How many cups of blue do you need? ==> 6
+check 21/7*2
+- $7x = 21$
+- $x = 21 \div 7 = 3$
+- $2x = 2 \times 3 = 6$
+## Splitting a total
 find split in a ratio, proportion
 = $\text{one part} = \text{total} \div \text{all parts}$
 ? Ana and Ben share 40 cards in the ratio 3:5. How many does Ben get? ==> 25
@@ -510,7 +598,7 @@ check 90/9*7
 - $x = 90 \div 9 = 10$
 - $7x = 7 \times 10 = 70$
 tip The order matters. The first number of the ratio belongs to the first name.
-## Two ratios
+## Combining ratios
 = $\frac{a}{b} \times \frac{b}{c} = \frac{a}{c}$
 ? Red to blue is 4:7, and blue to green is 5:3. What is red to green, as a fraction? ==> {20/21}
 check 4/7*5/3
@@ -526,42 +614,113 @@ check 6/7*14/9
 check 5/8*8/3
 - $\frac{5}{8} \times \frac{8}{3}$
 - The 8s cancel, so {5/3}
+## Unit rates
+find unit price, best buy, cost of one, miles per gallon
+= $\text{unit rate} = \text{amount} \div \text{number of units}$
+learn A rate compares two different units
+say 120 miles in 3 hours is a rate. A **unit rate** is for just one: 40 miles in 1 hour. “Per” means “for each one”.
+show 120 ÷ 3 = 40 miles per hour
+? 12 ounces of juice cost 3 dollars. How much do 20 ounces cost? ==> 5
+check 3/12*20
+1. Divide to find the rate for one.
+- 3 ÷ 12 = .25 dollars per ounce
+2. Multiply by the number you need.
+- 20 × .25 = 5
++ Miles per gallon : A car goes 150 miles on 6 gallons. How many miles does it go on 10 gallons? ==> 250
+check 150/6*10
+- 150 ÷ 6 = 25 miles per gallon
+- 10 × 25 = 250
++ Pages and minutes : A printer prints 90 pages in 5 minutes. How many pages does it print in 8 minutes? ==> 144
+check 90/5*8
+- 90 ÷ 5 = 18 pages per minute
+- 8 × 18 = 144
+tip For the best buy, find the price of one ounce of each. The lowest unit price wins.
 
 # two_speeds
-> How much closer do they get in one hour? Add or subtract the speeds.
-inside Meeting, driving apart, same way
-find rate, speed, miles per hour, distance rate time, travel, trains
-= $\text{time} = \text{distance} \div \text{both speeds}$
+> Distance is rate times time. For two cars, add or subtract the rates.
+inside Distance, meeting, catching up
+find rate, speed, miles per hour, distance rate time, travel, trains, meeting and catching up
+## Rate, time & distance
+find distance formula, d = rt
+= $d = r \times t$
+@ $d$ = distance, $r$ = rate (the speed), $t$ = time
+learn Rate, time and distance
+say 40 miles per hour means 40 miles in each hour. So 3 hours make 3 × 40 miles. Memorize the formula. If you know two of the three, divide to find the third.
+show $r = \frac{d}{t}$ ; $t = \frac{d}{r}$
+? A car goes 60 miles per hour. How many miles does it go in 2 hours and 15 minutes? ==> 135
+check 60*2.25
+1. Write the time in hours. An hour has 60 minutes.
+- {15/60} = {1/4}, so $t = 2\frac{1}{4}$
+2. Put what you know into $d = rt$, and solve.
+- $d = 60 \times 2\frac{1}{4} = 120 + 15 = 135$
++ Find the rate : A train goes 150 miles in 2 hours and 30 minutes. How fast does it go, in miles per hour? ==> 60
+check 150/2.5
+- {30/60} = {1/2}, so $t = 2\frac{1}{2} = \frac{5}{2}$
+- $r = 150 \div \frac{5}{2} = 150 \times \frac{2}{5} = 60$
++ Find the time : How many minutes does a bike need for 4 miles at 12 miles per hour? ==> 20
+check 4/12*60
+- $t = \frac{4}{12} = \frac{1}{3}$ of an hour
+- 60 ÷ 3 = 20 minutes
+## Meeting
+find toward each other, opposite directions
+= $t = \frac{d}{r_1 + r_2}$
+@ $d$ = the miles between them, $r_1$ and $r_2$ = the two rates
 ? Two cars are 340 miles apart and drive toward each other at 40 and 45 miles per hour. After how many hours do they meet? ==> 4
 check 340/85
-1. Let $t$ be the hours. Add what both cars drive, because that is how much closer they get.
+1. Add the two distances, because together they cover all the miles. Here $t$ is the hours.
 - $40t + 45t = 340$ ; $85t = 340$
-2. Divide to find $t$.
+2. Divide.
 - $t = 340 \div 85 = 4$
 + Opposite directions: add too : Two cars leave the same place in opposite directions at 60 and 50 miles per hour. After how many hours are they 330 miles apart? ==> 3
 check 330/110
 - $60t + 50t = 330$ ; $110t = 330$
 - $t = 330 \div 110 = 3$
-+ The same direction: subtract : Two cars leave the same place in the same direction at 65 and 50 miles per hour. After how many hours are they 90 miles apart? ==> 6
++ Find a rate : Two trains are 360 miles apart and go toward each other. They meet after 3 hours. One goes 70 miles per hour. How fast does the other go? ==> 50
+check 360/3-70
+- $70 \times 3 + 3r = 360$ ; $3r = 360 - 210 = 150$
+- $r = 150 \div 3 = 50$
+why In one hour one car goes 40 miles and the other 45. So they get 85 miles closer.
+## Catching up
+find same direction, head start, chase
+= $t = \frac{d}{r_1 - r_2}$
+@ $d$ = the miles between them, $r_1$ = the faster rate
+? A truck leaves town at 45 miles per hour. A car leaves 2 hours later and follows it at 60 miles per hour. After how many hours of driving does the car catch the truck? ==> 6
+check 45*2/15
+1. Find how many miles are between them.
+- The truck is 45 × 2 = 90 miles ahead
+2. Let $t$ be the hours. Subtract the two distances.
+- $60t - 45t = 90$ ; $15t = 90$
+3. Divide to find $t$.
+- $t = 90 \div 15 = 6$
++ The same start : Two cars leave the same place in the same direction at 65 and 50 miles per hour. After how many hours are they 90 miles apart? ==> 6
 check 90/15
+- They must get 90 miles apart
 - $65t - 50t = 90$ ; $15t = 90$
 - $t = 90 \div 15 = 6$
++ The head start is in minutes : Mia walks at 4 miles per hour. Leo starts 30 minutes later on a bike, at 12 miles per hour. After how many minutes of riding does Leo catch up? ==> 15
+check 4*.5/8*60
+- 30 minutes are {1/2} hour, so Mia is 4 × {1/2} = 2 miles ahead
+- $12t - 4t = 2$ ; $8t = 2$
+- $t = \frac{2}{8} = \frac{1}{4}$ of an hour, or 15 minutes
+why In one hour the car goes 60 miles, but the truck goes 45. So the car gets only 15 miles closer.
 
 # working_together
-> Add what each one does in one hour.
-inside Hoses, painters, machines
-## Basics
-= {1/20} + {1/30} = {1/12}
-learn Together, rates add up
-say One hose fills a tank in 20 hours, so it fills {1/20} of it each hour. Another needs 30 hours, so it fills {1/30} each hour. Add what they do in **one hour**.
+> Work problems: add what each one does in one hour.
+inside Two or more workers, crews
+## Work rates
+find work rate, working together
+= $\frac{1}{a} + \frac{1}{b} = \frac{1}{t}$
+@ $a$ and $b$ = the hours each one needs alone, $t$ = the hours together
+learn Work rates add up
+say A **work rate** is the part of the job done in one hour. One hose fills a tank in 20 hours, so it fills {1/20} of it each hour. Another needs 30 hours, so it fills {1/30} each hour. Add what they do in **one hour**.
 show {1/20} + {1/30} = {5/60} = {1/12}
 say Each hour they fill {1/12} of the tank, so together they need 12 hours.
-## Both together
+## Two workers
 find work problems, pipes, hoses
 = $\text{together} = \frac{a \times b}{a + b}$
 ? One hose fills a tank in 20 hours, and another in 30 hours. How many hours do both need together? ==> 12
 check 1/(1/20+1/30)
-1. Divide both by what they share, to make them small.
+1. Divide both by a number that divides both, to make them small.
 - 20 ÷ 10 = 2 ; 30 ÷ 10 = 3
 2. Put the product over the sum.
 - {2 × 3/2 + 3} = {6/5}
@@ -572,14 +731,31 @@ check 1/(1/8+1/24)
 - 8 ÷ 8 = 1 ; 24 ÷ 8 = 3
 - {1 × 3/1 + 3} = {3/4}
 - 8 × {3/4} = 6
-+ They share a smaller number : One printer needs 15 hours for a job, and another needs 10 hours. How many hours do both need together? ==> 6
++ Divide both by 5 : One printer needs 15 hours for a job, and another needs 10 hours. How many hours do both need together? ==> 6
 check 1/(1/15+1/10)
 - 15 ÷ 5 = 3 ; 10 ÷ 5 = 2
 - {3 × 2/3 + 2} = {6/5}
 - 5 × {6/5} = 6
 why In one hour the first does $\frac{1}{a}$ of the job and the second does $\frac{1}{b}$. Add those, and turn the fraction over.
-## More workers
-find work problems, inverse proportion
+## Three workers & drains
+find leak, three pipes
+= $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = \frac{1}{t}$
+? Three painters need 6, 8 and 12 hours for a job. How many hours do all three need together? ==> {8/3}
+check 1/(1/6+1/8+1/12)
+1. Add the work rates. Subtract the rate of a drain, or of someone you take away.
+- {1/6} + {1/8} + {1/12} = {4/24} + {3/24} + {2/24} = {9/24}
+2. Simplify, and turn the fraction over.
+- {9/24} = {3/8}, so $t = \frac{8}{3}$
++ A drain is open : A hose fills a pool in 4 hours, and a drain empties it in 6 hours. Both are open. How many hours does the pool need to fill? ==> 12
+check 1/(1/4-1/6)
+- {1/4} − {1/6} = {3/12} − {2/12} = {1/12}
+- $t = 12$
++ Find one worker : Two pumps fill a tank in 6 hours together. One needs 10 hours alone. How many hours does the other need alone? ==> 15
+check 1/(1/6-1/10)
+- {1/6} − {1/10} = {5/30} − {3/30} = {2/30}
+- {2/30} = {1/15}, so it needs 15 hours
+## Workers & days
+find work problems, inverse proportion, changing the team
 = $\text{workers} \times \text{days} = \text{the whole job}$
 ? 6 workers build a wall in 10 days. At the same speed, how many days do 4 workers need? ==> 15
 check 6*10/4
@@ -595,25 +771,40 @@ check 5*12/10
 check 8*9/6
 - $6x = 8 \times 9 = 72$
 - $x = 72 \div 6 = 12$
++ The job grows too: count worker-days for one : 3 painters paint 4 houses in 8 days. At the same speed, how many days do 6 painters need for 10 houses? ==> 10
+check 3*8/4*10/6
+- One house takes 3 × 8 ÷ 4 = 6 worker-days, the days one worker needs alone, so $6x = 10 \times 6 = 60$
+- $x = 60 \div 6 = 10$
+why Twice as many workers need half as many days. This is called **inverse proportion**.
 
 # proportions
-> Two fractions are the same number, and one part is missing.
-inside Prices, maps, trades
+> A proportion says that two fractions are equal. Find the number that is missing.
+inside Cross multiply, prices, maps
 find proportion, cross multiply
+## What a proportion is
+learn What is a proportion?
+say A **proportion** says that two fractions, or ratios, are equal. If 3 pens cost 2 dollars, 12 pens cost 8 dollars. Both numbers are multiplied by 4.
+show $\frac{2}{3} = \frac{8}{12}$
+learn Cross multiply
+say Multiply each numerator by the other denominator. In a proportion, both products are the same.
+show 2 × 12 = 24 ; 3 × 8 = 24
+learn Why does it work?
+say Multiply both sides of $\frac{a}{b} = \frac{c}{d}$ by $b$ and by $d$. The denominators cancel.
+show $a \times d = b \times c$
+learn Keep the units in the same place
+say If dollars are on top on one side, they are on top on the other side too.
+show $\frac{2\text{ dollars}}{3\text{ pens}} = \frac{x\text{ dollars}}{12\text{ pens}}$
 ## Cross multiply
-= $\frac{a}{b} = \frac{c}{d}$ means a × d = b × c
-learn What is cross multiplying?
-say A **proportion** says that two fractions are the same number. Multiply both sides by both bottoms, and the bottoms cancel.
-show $\frac{2}{3} = \frac{8}{12}$ ; 2 × 12 = 3 × 8 = 24
+= If $\frac{a}{b} = \frac{c}{d}$, then $ad = bc$
 ? $\frac{x}{12} = \frac{35}{20}$. What is $x$? ==> 21
 check 12*35/20
 1. Put the fraction you know in lowest terms.
 - {35/20} = {7/4}
-2. Cross multiply: multiply each top by the other bottom.
+2. Cross multiply: multiply each numerator by the other denominator.
 - $4x = 12 \times 7$
 3. Divide by the number that is multiplied by $x$. Cancel before you multiply.
 - $x = \frac{12 \times 7}{4} = 3 \times 7 = 21$
-+ $x$ is on the bottom : $\frac{14}{21} = \frac{20}{x}$. What is $x$? ==> 30
++ $x$ is in the denominator : $\frac{14}{21} = \frac{20}{x}$. What is $x$? ==> 30
 check 21*20/14
 - {14/21} = {2/3}
 - $2x = 3 \times 20$
@@ -628,7 +819,7 @@ check 8/2*15
 - {15/2}, and $\frac{x}{8} = \frac{15}{2}$
 - $2x = 8 \times 15$
 - $x = \frac{8 \times 15}{2} = 4 \times 15 = 60$
-## Trading twice
+## Trades in a row
 find trade, exchange, made-up units, conversion chain
 when One thing trades for a second, and that one for a third
 ? 4 shells trade for 6 beads, and 3 beads trade for 5 rings. How many rings do you get for 8 shells? ==> 20
@@ -637,7 +828,7 @@ check 8*6/4*5/3
 - 8 shells: 8 ÷ 4 × 6 = 12 beads
 2. Trade the second time.
 - 12 beads: 12 ÷ 3 × 5 = 20 rings
-+ One for some: just multiply : One coin trades for 6 stamps, and one stamp for 4 marbles. How many marbles do you get for 5 coins? ==> 120
++ You trade one at a time: just multiply : One coin trades for 6 stamps, and one stamp for 4 marbles. How many marbles do you get for 5 coins? ==> 120
 check 120
 - 5 × 6 = 30 stamps
 - 30 × 4 = 120 marbles
@@ -647,33 +838,38 @@ check 192
 - 64 × {18/6} = 192 bells
 
 # multiply_divide_fractions
-> Multiply the tops and the bottoms. To divide, turn the second fraction over first.
+> Multiply the numerators and the denominators. To divide, multiply by the reciprocal.
 inside Cancel, reciprocals, mixed numbers
 find multiplying fractions, dividing fractions, reciprocal, mixed numbers, cancel
-## Basics
-= {2/3} × {4/5} = {8/15}
-learn A part of a part
+## How it works
+learn Multiplying: a part of a part
 say {2/3} × {4/5} means {2/3} of {4/5}. Cut a square into 3 rows and 5 columns: 15 pieces. 2 rows of 4 pieces are 8 of the 15.
 box 2 , 1 by 4 , 1 > 8 , 2 ; 4 , 1
-learn Dividing asks how many fit
+show {2/3} × {4/5} = {2 × 4/3 × 5} = {8/15}
+learn Cancel before you multiply
+say Divide a numerator and a denominator by the same number. The value stays the same, and the numbers get smaller. Here, divide 2 and 8 by 2.
+show {2/3} × {5/8} = {1/3} × {5/4} = {5/12}
+learn Dividing: how many fit?
 say How many halves fit into 3? Two in each whole, so 6. Dividing by {1/2} is multiplying by 2.
 show 3 ÷ {1/2} = 3 × 2 = 6
 ## Multiply
+= $\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$
 ? {4/9} × {3/8} ==> {1/6}
-1. Cancel first: divide a top and a bottom by the same number.
+1. Cancel first: divide a numerator and a denominator by the same number.
 - 4 and 8 by 4 ; 3 and 9 by 3
 2. Multiply what is left.
 - {1/3} × {1/2} = {1/6}
-+ A whole number: divide by the bottom first : 24 × {5/6} ==> 20
++ A whole number: divide by the denominator first : 24 × {5/6} ==> 20
 - 24 ÷ 6 = 4
 - 4 × 5 = 20
 + Mixed numbers become fractions first : 2{1/4} × {2/3} ==> {3/2}
 - {9/4} × {2/3} ; 9 and 3 by 3, 2 and 4 by 2
 - {3/2} × 1 = {3/2}
 ## Divide
-find reciprocal, multiplicative inverse
+find reciprocal, complex fraction, fraction over a fraction
+= $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$
 ? {5/6} ÷ {10/21} ==> {7/4}
-1. Turn the second fraction over, and multiply.
+1. Multiply by the **reciprocal** of the second fraction. That is the fraction turned over.
 - {5/6} × {21/10}
 2. Cancel.
 - 5 and 10 by 5 ; 21 and 6 by 3
@@ -687,7 +883,12 @@ find reciprocal, multiplicative inverse
 - {5/2} × {4/3}
 - 4 and 2 by 2
 - {5/1} × {2/3} = {10/3}
-why A number times its reciprocal is 1: {10/21} × {21/10} = 1. So dividing by one is multiplying by the other.
++ A fraction over a fraction: the long line means divide : $\frac{2/3}{4/9}$ ==> {3/2}
+check (2/3)/(4/9)
+- {2/3} × {9/4}
+- 2 and 4 by 2 ; 9 and 3 by 3
+- {1/1} × {3/2} = {3/2}
+why A number times its reciprocal is 1: {10/21} × {21/10} = 1. So dividing by one is the same as multiplying by the other.
 ## Reciprocals
 find multiplicative inverse
 = {a/b} becomes {b/a}
@@ -708,15 +909,16 @@ check 1/1.6
 
 # whats_left
 > Look at the part that is left, not the part that is gone.
-inside A part is gone, 24 are left
+inside A part is gone, some are left
 find remaining, left over, fraction of the rest, how many at first, find the whole
-## Basics
+## Find the rest
 = $\text{left} = \text{whole} \times (1 - \text{part gone})$
-learn The rest is a part, too
+learn Find the fraction that is left
 say If {3/8} of the cards are gone, {5/8} are left. The question gives you what is left, or asks for it. So change the part first.
 show 1 − {3/8} = {5/8}
-learn One small box at a time
-say Think of 8 equal boxes. 5 of them hold what is left. Find one box, and you can find them all.
+learn Find one part, then all of them
+say Say that 25 cards are left, and they are {5/8} of all cards. Then 5 equal parts are 25 cards, so one part is 5 cards. All 8 parts are 40 cards.
+show 25 ÷ 5 = 5 ; 5 × 8 = 40
 ## How many are left?
 ? Maya has 40 stickers and gives away {3/8} of them. How many are left? ==> 25
 check 40*5/8
@@ -727,7 +929,7 @@ check 40*5/8
 + Percents work the same : Leo has 60 cards and sells 45% of them. How many are left? ==> 33
 check 60*.55
 - 100% − 45% = 55%
-- 60 ÷ 20 = 3 is 5% ; 11 × 3 = 33
+- 5% is 60 ÷ 20 = 3 ; 55% is 11 × 3 = 33
 + Another part : A tank holds 72 gallons, and {5/9} of it is used. How many gallons are left? ==> 32
 check 72*4/9
 - 1 − {5/9} = {4/9}
@@ -770,22 +972,22 @@ check 45
 tip The second part is a part of the rest. So never add {1/3} and {1/4}.
 
 # look_alike_fractions
-> One fraction is almost the other with its top and bottom doubled or tripled. Then the top of the answer is a sum.
+> One fraction is almost the other with its numerator and denominator doubled or tripled. Then the numerator of the answer is a sum.
 find subtracting fractions, almost equal fractions
 = $\frac{a}{b} - \frac{ka + 1}{kb - 1}$
-| top : $a + b$
-| bottom : multiply both bottoms
-when The second top and bottom are the first ones times 2, 3 or 4, but one is 1 more and the other 1 less
+| numerator : $a + b$
+| denominator : $b \times (kb - 1)$
+when The second numerator and denominator are the first ones times 2, 3 or 4, but one is 1 more and the other 1 less
 ? {5/9} − {11/17} ==> −{14/153}
 1. Compare the two. One number is 1 more, and the other 1 less.
 - 11 = 2 × 5 + 1 ; 17 = 2 × 9 − 1
-2. Add the top and the bottom of the simple fraction.
+2. Add the numerator and the denominator of the simple fraction. This is the numerator.
 - 5 + 9 = 14
-3. Multiply the two bottoms.
+3. Multiply the two denominators. This is the denominator.
 - 9 × 17 = 153
-4. Which one is larger? The one whose top got 1 more.
+4. Which one is larger? The one whose numerator got 1 more.
 - {11/17} is larger, so the answer is negative
-+ The top got 1 less: that one is smaller : {3/8} − {8/25} ==> {11/200}
++ The numerator got 1 less: that one is smaller : {3/8} − {8/25} ==> {11/200}
 - 8 = 3 × 3 − 1 ; 25 = 3 × 8 + 1
 - 3 + 8 = 11
 - 8 × 25 = 200
@@ -795,13 +997,13 @@ when The second top and bottom are the first ones times 2, 3 or 4, but one is 1 
 - 3 + 7 = 10
 - 7 × 27 = 189
 - {13/27} is larger, so the answer is negative
-why Multiply across: $a(kb - 1) - b(ka + 1)$. The $kab$ cancels, and $-(a + b)$ is left.
+why Cross multiply for the numerator: $a(kb - 1) - b(ka + 1)$. The $kab$ cancels, and $-(a + b)$ is left.
 
 # fractions_close_to_1
 > The fraction is almost 1, so the answer is almost the other number. Take away the little that is missing.
 find fraction near 1, whole number times fraction
 = $a \times \frac{b - d}{b} = a - \frac{a \times d}{b}$
-when The top and the bottom are close: {17/19} or {23/21}
+when The numerator and the denominator are close: {17/19} or {23/21}
 ? 14 × {17/19} ==> 12{10/19}
 1. See how far the fraction is from 1.
 - 1 − {17/19} = {2/19}
@@ -817,4 +1019,4 @@ when The top and the bottom are close: {17/19} or {23/21}
 - 1 − {18/19} = {1/19}
 - 15 × {1/19} = {15/19}
 - 15 − {15/19} = 14{4/19}
-tip Is the other number equal to the bottom’s neighbor, as in 18 × {17/19}? It works just the same.
+why $\frac{b - d}{b} = 1 - \frac{d}{b}$. Multiply both parts by $a$.

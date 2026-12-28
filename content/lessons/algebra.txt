@@ -49,6 +49,11 @@ find brackets, exponents first
 - 5^2 = 25
 - 3 × 25 = 75
 - 75 − 8 = 67
++ A fraction bar works like parentheses : $\frac{10 + 4 \times 5}{9 - 3}$ ==> 5
+- Numerator: 10 + 4 × 5 = 30 ; Denominator: 9 − 3 = 6
+- 30 ÷ 6 = 5
+- None here
+tip $-5^2$ is −25, because only the 5 is squared. $(-5)^2$ is 25.
 ## Negative numbers
 find negatives, integers, subtracting a negative, signed numbers
 = a − (−b) = a + b
@@ -57,7 +62,7 @@ find negatives, integers, subtracting a negative, signed numbers
 ? 14 − (−4) × 11 ==> 58
 1. Do × and ÷ first. The same signs give +, and different signs give −.
 - (−4) × 11 = −44
-2. Do + and −. Subtracting a negative is adding.
+2. Do + and −. Subtracting a negative is adding, and adding a negative is subtracting.
 - 14 − (−44) = 14 + 44 = 58
 + The answer is negative : −6 + 4 × (−3) ==> −18
 - 4 × (−3) = −12
@@ -71,16 +76,16 @@ find negatives, integers, subtracting a negative, signed numbers
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
-inside Equations, roots, words
+inside Equations, roots, word problems
 find algebra, equations, solve for x, unknown, variables
-## Basics
+## Undo each step
 = $3x + 7 = 31$
 picture equation : Both bars are the same length
-learn An equation is a balance
-say The = sign says that both sides are the same number. Here, three of some number and 7 more make 31.
+learn Do the same to both sides
+say This is an **equation**. The = sign says that both sides are the same number. Here, three of some number and 7 more make 31.
 say You can do anything to one side, as long as you do the same to the other side.
-learn Undo what was done
-say $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, just as you take off your shoes before your socks.
+learn Undo it backwards
+say + and − undo each other, and so do × and ÷. Here $x$ was multiplied by 3, and then 7 was added. Undo the last thing first, just as you take off your shoes before your socks.
 show 31 − 7 = 24 ; 24 ÷ 3 = 8
 ## Equations
 ? $3x + 7 = 31$. What is $x$? ==> 8
@@ -106,12 +111,17 @@ check 42/6+4
 - Only one $x$
 - $x - 4 = 42 \div 6 = 7$, because the × is outside the parentheses
 - $x = 7 + 4 = 11$
++ $x$ is subtracted: add it to both sides : $20 - 3x = 8$. What is $x$? ==> 4
+check (20-8)/3
+- $20 = 8 + 3x$
+- $3x = 20 - 8 = 12$
+- $x = 12 \div 3 = 4$
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
-## Under a root
+## Square root equations
 find square root equation, radical equation
 ? $\sqrt{x + 5} = 7$. What is $x$? ==> 44
 check 49-5
-1. Square both sides. The root is gone.
+1. Get the root alone. Then square both sides, and the root is gone.
 - $x + 5 = 7^2 = 49$
 2. Solve what is left.
 - $x = 49 - 5 = 44$
@@ -119,12 +129,19 @@ check 49-5
 check (16+38)/3
 - $3x - 38 = 4^2 = 16$
 - $3x = 54$ ; $x = 54 \div 3 = 18$
-+ A number was subtracted : $\sqrt{x - 9} = 6$. What is $x$? ==> 45
++ Something is added to the root: subtract it first : $\sqrt{x - 9} + 2 = 8$. What is $x$? ==> 45
 check 36+9
-- $x - 9 = 6^2 = 36$
+- $\sqrt{x - 9} = 6$ ; $x - 9 = 6^2 = 36$
 - $x = 36 + 9 = 45$
+tip A square root is never negative. So $\sqrt{x} = -3$ has no solution.
 ## Like terms
 find combine like terms, simplify, distribute, coefficient
+learn What are like terms?
+say $5x + 3x + 7$ has three **terms**. $5x$ and $3x$ are **like terms**, because they have the same letter with the same exponent. Add their **coefficients**, the numbers in front: 5 of something and 3 more make 8. The 7 has no $x$, so it stays apart.
+show $5x + 3x + 7 = 8x + 7$
+learn The distributive property
+say A number in front of parentheses multiplies everything inside.
+show $4(2x - 9) = 8x - 36$
 ? $4(2x - 9) + 3x = kx - 36$. What is $k$? ==> 11
 check 4*2+3
 1. Multiply out the parentheses.
@@ -139,7 +156,7 @@ check 7
 check 4
 - $5x + 10 - x$
 - $5x - 1x = 4x$
-## From words
+## Word problems
 find word problems, translate, sum, difference, product, quotient, less than, more than
 ? 12 less than three times a number is 18. What is the number? ==> 10
 check (18+12)/3
@@ -147,7 +164,7 @@ check (18+12)/3
 - $3x - 12 = 18$
 2. Solve it.
 - $3x = 30$, so $x = 10$
-table Words to know : sum > + ; difference > − ; product > × ; quotient > ÷ ; 5 less than $x$ > $x - 5$ ; twice $x$ > $2x$
+table Memorize these words : sum > + ; difference > − ; product > × ; quotient > ÷ ; 5 less than $x$ > $x - 5$ ; twice $x$ > $2x$
 + Times the sum: use parentheses : 4 times the sum of a number and 16 is 80. What is the number? ==> 4
 check 80/4-16
 - $4(x + 16) = 80$
@@ -159,21 +176,40 @@ check 51/3
 tip “12 less than” turns the order around: the 12 comes after the minus.
 
 # inequalities
-> Solve it like an equation. The answer is not one number, but all numbers on one side of it.
-inside Largest number, between two numbers
+> An **inequality** has a sign such as < or > in place of =. Solve it like an equation, but many numbers can make it true.
+inside Number line, largest number
 find inequality
-## Basics
+## Signs & number line
 = $x + 2 > 5$ means $x > 3$
-learn Which side is bigger?
+| less than : $<$
+| greater than : $>$
+learn What the signs mean
 say The sign opens to the bigger side. $x > 3$ means that $x$ can be 4, 5, 10 or 3.5, but not 3.
-say $\ge$ and $\le$ allow the number itself too: $x \ge 3$ can be 3.
-learn One trap: negative numbers
-say You can add, subtract, multiply and divide on both sides, as in an equation. But if you multiply or divide by a negative number, turn the sign around.
+say $\ge$ is “greater than or equal to” and $\le$ is “less than or equal to”. They allow the number itself too: $x \ge 3$ can be 3.
+learn On a number line
+say Put a dot on the number, and draw an arrow over all numbers that are allowed. A filled dot means that the number itself is allowed. An empty dot means that it is not.
+learn Turn the sign around for negatives
+say You can add, subtract, multiply and divide on both sides, as in an equation. But if you multiply or divide by a negative number, turn the sign around. Below zero, the order is the other way: 3 is more than 2, but −3 is less than −2.
 show $2 < 3$, but $-2 > -3$
+## Solve
+find solving inequalities, flip the sign
+? Solve $4x + 7 < 31$ ==> $x < 6$
+check "x < "+(31-7)/4
+1. Undo the + or −, as in an equation.
+- $4x < 31 - 7$ ; $4x < 24$
+2. Undo the × or ÷. If you divide or multiply by a negative number, turn the sign around.
+- $x < 24 \div 4$ ; $x < 6$
++ Divide by a negative: turn the sign around : Solve $5 - 3x < 20$ ==> $x > -5$
+check "x > "+(20-5)/-3
+- $-3x < 20 - 5$ ; $-3x < 15$
+- $x > 15 \div (-3)$ ; $x > -5$
++ Only the result is negative: the sign stays : Solve $2x + 9 \ge 1$ ==> $x \ge -4$
+check "x ge "+(1-9)/2
+- $2x \ge 1 - 9$ ; $2x \ge -8$
+- $x \ge -8 \div 2$ ; $x \ge -4$
+tip Check it with an easy number. For $x > -5$, try 0: 5 − 3 × 0 = 5, and 5 is less than 20.
 ## Largest or smallest
-find inequality, greater than, less than
-= < less than, > greater than
-= $\le$ and $\ge$ allow equal too
+find greater than, less than, largest whole number, smallest whole number
 ? The largest whole number $x$ with $3x + 5 < 26$ ==> 6
 check range(0,99).filter(x=>3*x+5<26).at(-1)
 1. Solve it like an equation.
@@ -191,6 +227,8 @@ check range(0,99).find(x=>5*x+2>49)
 ## Between two numbers
 find compound inequality, how many integers
 when $x$ is in the middle, with a sign on each side
+learn What are integers?
+say **Integers** are 0, 1, 2, 3 and so on, and −1, −2, −3 and so on.
 ? How many integers $x$ make $-3 < 2x + 1 \le 9$ true? ==> 6
 check range(-50,50).filter(x=>-3<2*x+1&&2*x+1<=9).length
 1. Undo the + or − on both ends.
@@ -213,16 +251,15 @@ check range(-50,50).filter(x=>5<4*x-3&&4*x-3<29).length
 - $2 < x < 8$
 - From 3 to 7
 - 7 − 3 + 1 = 5
-tip Integers are 0, 1, 2, 3 and so on, and −1, −2, −3 and so on.
 
 # age_problems
-> Call the youngest age $x$, and turn the story into an equation.
+> Call the number you don’t know $x$, and turn the story into an equation.
 inside Now, years ago, in some years
 find age problem, word problems
 when A story compares ages now, years ago or years from now
 ? Mia is 3 times as old as Leo. In 6 years, she will be 2 times as old. How old is Leo now? ==> 6
 check 6
-1. Call one of the ages $x$, and write the others with it.
+1. Call one of the unknown numbers $x$, and write the ages with it.
 - Leo is $x$ and Mia is $3x$. In 6 years: $x + 6$ and $3x + 6$
 2. Turn the story into an equation.
 - $3x + 6 = 2(x + 6)$
@@ -238,14 +275,19 @@ check 18
 - Ben is $x$ and Ana is $x + 5$
 - $x + x + 5 = 31$
 - $2x = 26$ ; 26 ÷ 2 = 13 ; 13 + 5 = 18
++ They ask when: $x$ is the number of years : A mother is 38 and her son is 8. In how many years will she be 3 times as old as he is? ==> 7
+check 38+7===3*(8+7)?7:0
+- In $x$ years: $38 + x$ and $8 + x$
+- $38 + x = 3(8 + x)$
+- $38 + x = 24 + 3x$ ; $2x = 14$ ; 14 ÷ 2 = 7
 tip The difference between two ages never changes, because everyone gets a year older each year.
 
 # consecutive_numbers
-> Numbers in a row are 1 apart, so one letter is enough for all of them.
+> **Consecutive** numbers follow each other, like 7, 8 and 9. They are 1 apart, so one letter is enough for all of them.
 inside Sums and products of a row
 find consecutive integers, consecutive numbers, numbers in a row, word problems
-when Tests say **consecutive** numbers. That means numbers in a row
-? Three whole numbers in a row add up to 72. What is the largest? ==> 25
+when Tests say “consecutive integers”. Integers are the whole numbers and their negatives
+? Three consecutive integers add up to 72. What is the largest? ==> 25
 check 25
 1. Call one of them $x$, and write the others with it. With an odd count, the middle one is best.
 - $x - 1$, $x$ and $x + 1$
@@ -253,53 +295,86 @@ check 25
 - $3x = 72$
 3. Solve it, and answer what they ask.
 - 72 ÷ 3 = 24 ; 24 + 1 = 25
-+ Odd or even numbers in a row are 2 apart : Four odd numbers in a row add up to 104. What is the smallest? ==> 23
+table Memorize how to write them : consecutive > $x$, $x + 1$, $x + 2$ ; consecutive even > $x$, $x + 2$, $x + 4$ ; consecutive odd > $x$, $x + 2$, $x + 4$
++ Odd or even numbers are 2 apart : Four consecutive odd numbers add up to 104. What is the smallest? ==> 23
 check 23
 - $x$, $x + 2$, $x + 4$ and $x + 6$
 - $4x + 12 = 104$
 - 104 − 12 = 92 ; 92 ÷ 4 = 23
-+ You know the product: try numbers near its square root : Two whole numbers in a row multiply to 156. What is the larger one? ==> 13
++ You know the product: try numbers near its square root : Two consecutive whole numbers multiply to 156. What is the larger one? ==> 13
 check 12*13===156?13:0
 - $x$ and $x + 1$
 - $x(x + 1) = 156$
 - 12^2 = 144 is just below 156 ; 12 × 13 = 156, so it is 13
-tip An odd count of numbers in a row adds up to the middle one × how many there are. So 3 in a row always make a multiple of 3.
+tip With an odd count, the sum is the middle number × how many there are. So divide to get the middle: 72 ÷ 3 = 24.
 
 # two_equations
-> Two equations and two letters. Put the equations together so that one letter goes away.
-inside Systems, coins and tickets
-find systems of equations, simultaneous equations
-## Basics
+> Two equations with the same two letters are a **system of equations**. Put them together so that one letter goes away.
+inside Elimination, substitution, coins
+find systems of equations, simultaneous equations, two equations at once
+## How systems work
 = $x + y = 10$
 = $x - y = 4$
-learn One equation is not enough
+learn Why you need two equations
 say Many pairs make $x + y = 10$: 9 and 1, 8 and 2, 7 and 3. The second equation picks one of them, because only 7 and 3 are 4 apart.
 learn Why you can add equations
 say The two sides of an equation are the same number. So when you add an equation, you add the same amount to both sides.
 show $(x + y) + (x - y) = 10 + 4$ ; $2x = 14$
-say $+y$ and $-y$ cancel, and only $x$ is left. That is the whole idea: **make one letter go away**.
+say $+y$ and $-y$ cancel, and only $x$ is left. That is the whole idea: make one letter go away. It is called **elimination**.
 learn Then find the other letter
 say Now you know that $x$ is 7. Put 7 in place of $x$ in either equation.
 show $7 + y = 10$, so $y = 3$
 learn Stories are equations too
 say A jar has 20 coins, all quarters and dimes, worth 320 cents. One equation counts the coins, and the other counts the cents.
 show $q + d = 20$ ; $25q + 10d = 320$
-## Add or subtract
-when One letter has the same number in front of it in both equations, with the same or the opposite sign
+## Elimination
+find add or subtract equations, elimination method, multiply equations
 ? If $3x - 2y = 5$ and $4x + 2y = 30$, what is $x$? ==> 5
 check 35/7
-1. If the numbers in front of $y$ have opposite signs, add. If the signs are the same, subtract.
+1. One letter needs the same number in front in both equations. If it isn’t the same yet, multiply a whole equation.
+- $-2y$ and $+2y$ are ready
+2. If those two have opposite signs, add the equations. If the signs are the same, subtract.
 - $(3x - 2y) + (4x + 2y) = 5 + 30$ ; $7x = 35$
-2. Divide by the number in front of $x$.
+3. Divide by the number in front of the letter that is left.
 - $x = 35 \div 7 = 5$
 + The same sign, so subtract : If $6x + 5y = 39$ and $2x + 5y = 23$, what is $x$? ==> 4
 check 16/4
+- $5y$ and $5y$ are ready
 - $(6x + 5y) - (2x + 5y) = 39 - 23$ ; $4x = 16$
 - $x = 16 \div 4 = 4$
 + They ask for $y$: lose $x$ : If $x + y = 25$ and $x - y = 7$, what is $y$? ==> 9
 check (25-7)/2
+- $x$ and $x$ are ready
 - $(x + y) - (x - y) = 25 - 7$ ; $2y = 18$
 - $y = 18 \div 2 = 9$
++ The numbers are different: multiply first : If $2x + 3y = 19$ and $5x - y = 5$, what is $x$? ==> 2
+check (19+3*5)/(2+3*5)
+- Multiply the second equation by 3: $15x - 3y = 15$
+- $(2x + 3y) + (15x - 3y) = 19 + 15$ ; $17x = 34$
+- $x = 34 \div 17 = 2$
+tip Sometimes both equations need it. For $2y$ and $3y$, multiply so that both become $6y$.
+## Substitution
+find substitution method, intersection of two lines, where two lines cross
+when One letter stands alone, or almost alone
+? If $y = 2x + 1$ and $3x + y = 16$, what is $x$? ==> 3
+check (16-1)/(3+2)
+1. Get one letter alone in one of the equations.
+- $y = 2x + 1$ is ready
+2. Put that in place of the letter in the other equation.
+- $3x + (2x + 1) = 16$
+3. Solve it. Now there is only one letter.
+- $5x = 15$ ; $x = 15 \div 5 = 3$
++ Get a letter alone first : If $x + 4y = 14$ and $3x - 2y = 14$, what is $y$? ==> 2
+check (3*14-14)/(12+2)
+- $x = 14 - 4y$
+- $3(14 - 4y) - 2y = 14$
+- $42 - 14y = 14$ ; $14y = 28$ ; $y = 28 \div 14 = 2$
++ Two lines cross: both equations are true there : The lines $y = 3x - 4$ and $y = x + 6$ cross at one point. What is its $x$-coordinate? ==> 5
+check (6+4)/(3-1)
+- $y$ is alone in both
+- $3x - 4 = x + 6$
+- $2x = 10$ ; $x = 10 \div 2 = 5$
+tip Parallel lines never cross, so their two equations have no solution.
 ## Find $x + y$
 when They ask for $x + y$, so you never need $x$ or $y$ alone
 ? If $2x + 5y = 31$ and $4x + y = 17$, what is $x + y$? ==> 8
@@ -369,12 +444,14 @@ find sum of squares
 find a squared plus b squared
 = $a^2 + b^2 = (a + b)^2 - 2ab$
 = $a^2 + b^2 = (a - b)^2 + 2ab$
+= $(a - b)^2 = (a + b)^2 - 4ab$
 = $a^2 - b^2 = (a + b)(a - b)$
+when They give you the sum or the difference of two numbers. Memorize these formulas
 ? If $a + b = 12$ and $ab = 35$, what is $a^2 + b^2$? ==> 74
 check 144-70
-1. Square the sum.
+1. Square the sum or the difference that you know.
 - 12^2 = 144
-2. Take away twice the product.
+2. From a sum, subtract twice the product. To a difference, add it.
 - 2 × 35 = 70 ; 144 − 70 = 74
 + You know the difference: add instead : If $a - b = 4$ and $ab = 45$, what is $a^2 + b^2$? ==> 106
 check 16+90
@@ -384,6 +461,11 @@ check 16+90
 check 48/12
 - 48 is the sum times the difference
 - 48 ÷ 12 = 4
++ From the sum to the difference: subtract 4 products : Two numbers have the sum 13 and the product 36. What is their positive difference? ==> 5
+check Math.sqrt(169-144)
+- 13^2 = 169
+- 4 × 36 = 144 ; 169 − 144 = 25 = 5^2
+why $(a + b)^2 = a^2 + 2ab + b^2$. So the square of the sum has $2ab$ too much. $(a - b)^2 = a^2 - 2ab + b^2$ has $2ab$ too little.
 ## $x + \frac{1}{x}$
 find reciprocal sum, x squared plus 1 over x squared
 = $x^2 + \frac{1}{x^2} = \left(x + \frac{1}{x}\right)^2 - 2$
@@ -393,9 +475,9 @@ when You know $x + \frac{1}{x}$. You never need $x$ itself
 check 23
 1. Square the number you know.
 - 5^2 = 25
-2. Squaring makes a middle part: 2 × $x$ × $\frac{1}{x}$ = 2. Take it away.
+2. Squaring makes a middle part: 2 × $x$ × $\frac{1}{x}$ = 2. Subtract it.
 - 25 − 2 = 23
-+ With a minus: add 2 : $x - \frac{1}{x} = 4$. What is $x^2 + \frac{1}{x^2}$? ==> 18
++ You know the difference: add 2 : $x - \frac{1}{x} = 4$. What is $x^2 + \frac{1}{x^2}$? ==> 18
 check 18
 - 4^2 = 16
 - 16 + 2 = 18
@@ -409,18 +491,18 @@ why It is the rule $a^2 + b^2 = (a + b)^2 - 2ab$ with $b = \frac{1}{x}$. Then $a
 # add_all_equations
 > Add all the equations at once, instead of solving for one letter at a time.
 inside Three letters, each in two equations
-find three equations, three unknowns, systems of three
+find three equations, three unknowns, systems of three, add all the equations
 when Each equation leaves out one of the letters
 ? $x + y = 11$, $y + z = 15$ and $x + z = 12$. What is $x + y + z$? ==> 19
 check 19
-1. Add all the equations.
-- 11 + 15 + 12 = 38
-2. Each letter is in there twice. Take half.
-- 38 ÷ 2 = 19
-+ One letter: take away the pair without it : $x + y = 9$, $y + z = 14$ and $x + z = 11$. What is $z$? ==> 8
+1. Add all the equations. Each letter is in there twice.
+- $2x + 2y + 2z = 11 + 15 + 12 = 38$
+2. Take half.
+- $x + y + z = 38 \div 2 = 19$
++ One letter: subtract the pair without it : $x + y = 9$, $y + z = 14$ and $x + z = 11$. What is $z$? ==> 8
 check 17-9
-- 9 + 14 + 11 = 34
-- 34 ÷ 2 = 17 ; 17 − 9 = 8
+- $2x + 2y + 2z = 9 + 14 + 11 = 34$
+- $x + y + z = 34 \div 2 = 17$ ; $z = 17 - 9 = 8$
 + Products: multiply them all, then take the root : $a$, $b$ and $c$ are positive. $ab = 6$, $bc = 15$ and $ac = 10$. What is $abc$? ==> 30
 check 30
 - 6 × 15 × 10 = 900. Each letter is in there twice, so that is $abc \times abc$
@@ -428,33 +510,35 @@ check 30
 
 # slope_midpoint_distance
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
-inside Lines on a graph
+inside Points and lines on a graph
 find coordinate plane, coordinates, graphs, points on a graph
-## Basics
-= $\text{slope} = \frac{\text{up}}{\text{across}}$
-picture slope : Up 4 and across 2, so the slope is 2
+## Points & lines
+find quadrants, origin, x-axis, y-axis, undefined slope
+= $\text{slope} = \frac{\text{rise}}{\text{run}}$
+picture slope : The rise is 4 and the run is 2, so the slope is 2
+learn The coordinate plane
+say The **$x$-axis** goes across, and the **$y$-axis** goes up. They cross at the **origin**, $(0, 0)$. For the point $(3, 5)$, start there and go 3 right and 5 up. Negative numbers go left and down.
+say The axes make four **quadrants**. The first is at the top right. Count them **counterclockwise**, the opposite way from a clock’s hands.
 learn Slope is how steep a line is
-say Walk along the line from left to right. The slope says how far you go up for each step across.
+say Go from one point of the line to another. The **rise** is how far you go up, and the **run** is how far you go right. Any two points on a line give the same slope.
 show {4/2} = 2
-say Downhill is a negative slope, and a flat line has slope 0.
-learn It is the same all along the line
-say A straight line never gets steeper. So any two points on it give the same slope, and you can pick easy ones.
-learn Distance is a hidden right triangle
-say Across and up are the two legs. The straight way from point to point is the hypotenuse. With 3 across and 4 up, it is 5.
-show 3^2 + 4^2 = 25 = 5^2
+say Uphill is a positive slope, and downhill a negative one. A flat line has slope 0. A line straight up has no slope: its run is 0, and you can’t divide by 0. We say that its slope is **undefined**.
 learn The midpoint is an average
 say Halfway between 2 and 8 is their average. Do that for the $x$ numbers, and again for the $y$ numbers.
 show {2 + 8/2} = 5
+learn Distance is a hidden right triangle
+say Across and up are the two legs. The straight way from point to point is the hypotenuse. With 3 across and 4 up, it is 5.
+show 3^2 + 4^2 = 25 = 5^2
 ## Slope
 find rise over run, steepness
-= $\text{slope} = \frac{\text{up}}{\text{across}} = \frac{y_2 - y_1}{x_2 - x_1}$
+= $\text{slope} = \frac{\text{rise}}{\text{run}} = \frac{y_2 - y_1}{x_2 - x_1}$
 ? What is the slope of the line through $(1, 2)$ and $(4, 11)$? ==> 3
 check (11-2)/(4-1)
-1. Subtract the $y$ numbers, the second number of each point.
+1. Find the rise: subtract the $y$ numbers, the second number of each point.
 - 11 − 2 = 9
-2. Subtract the $x$ numbers in the same order.
+2. Find the run: subtract the $x$ numbers in the same order.
 - 4 − 1 = 3
-3. Divide up by across.
+3. Divide the rise by the run.
 - 9 ÷ 3 = 3
 + The answer is a fraction : What is the slope of the line through $(2, 1)$ and $(8, 5)$? ==> {2/3}
 check 4/6
@@ -466,8 +550,38 @@ check (-8-7)/(2+3)
 - −8 − 7 = −15
 - 2 − (−3) = 5
 - −15 ÷ 5 = −3
-## Lines
-find y = mx + b, slope intercept form, y-intercept, x-intercept, linear equations, parallel, perpendicular
+## Slope-intercept form
+find y = mx + b, y-intercept, linear equations, equation of a line, parallel, perpendicular
+= $y = mx + b$
+| slope : $m$
+| $y$-intercept : $b$
+learn What do m and b mean?
+say The line crosses the $y$-axis at $b$. That is its **$y$-intercept**. From there, it goes up $m$ for each step to the right.
+show $y = 3x + 5$
+say This line starts at 5 and goes up 3 with each step.
+learn Parallel and perpendicular lines
+say **Parallel** lines never meet, so they have the same slope. **Perpendicular** lines make a right angle. Flip the slope and change its sign: 3 turns into $-\frac{1}{3}$. A quarter turn makes the rise into the run, and the run into the rise.
+? What is the slope of the line $2y = 6x + 10$? ==> 3
+check 6/2
+1. Get $y$ alone.
+- $y = 3x + 5$
+2. Read what you need: $m$ is the slope, and $b$ the $y$-intercept.
+- $m = 3$
++ The $y$-intercept : What is the $y$-intercept of the line $8x - 2y = 12$? ==> −6
+check 12/-2
+- $-2y = -8x + 12$ ; $y = 4x - 6$
+- $b = -6$
++ Perpendicular: flip it and change the sign : What is the slope of a line perpendicular to $y = \frac{2}{5}x + 1$? ==> −{5/2}
+check -5/2
+- $y$ is alone already
+- $m = \frac{2}{5}$, so flip it and change the sign: −{5/2}
++ The line through two points : The line through $(2, 7)$ and $(5, 16)$ is $y = mx + b$. What is $b$? ==> 1
+check 7-(16-7)/(5-2)*2
+- $m = \frac{16 - 7}{5 - 2} = 3$, so $y = 3x + b$
+- Put in $(2, 7)$: $7 = 3 \times 2 + b$, so $b = 1$
+tip Tests can ask for the line itself. Here that is $y = 3x + 1$.
+## Standard form
+find ax + by = c, x-intercept, y-intercept, linear equations, parallel, perpendicular
 = $ax + by = c$
 | slope : $-\frac{a}{b}$
 | $x$-intercept : $\frac{c}{a}$
@@ -490,8 +604,8 @@ check 4/3
 check 30/5
 - $a = 5$, $b = -6$, $c = 30$
 - $\frac{c}{a} = \frac{30}{5} = 6$
-tip Parallel lines have the same slope.
-why On the $x$-axis $y$ is 0, so only $ax = c$ is left.
+why Get $y$ alone, and you have the slope: $y = -\frac{a}{b}x + \frac{c}{b}$.
+why On the $x$-axis $y$ is 0, so only $ax = c$ is left. On the $y$-axis $x$ is 0, so only $by = c$ is left.
 ## Midpoint
 = $\text{midpoint} = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$
 ? The midpoint of $(1, 3)$ and $(7, 9)$ is $(h, k)$. What is $h$? ==> 4
@@ -510,7 +624,7 @@ check 6+(6-2)
 - 6 + 4 = 10
 ## Distance
 find distance formula, distance between points
-= $\text{distance} = \sqrt{\text{across}^2 + \text{up}^2}$
+= $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
 ? What is the distance between $(1, 2)$ and $(7, 10)$? ==> 10
 check Math.hypot(6,8)
 1. Find how far it is across, and how far up.
@@ -529,46 +643,76 @@ tip The direction doesn’t matter for distance, so drop any minus sign.
 table Memorize these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
 
 # point_moves
-> Move a point: slide it, flip it in a mirror, or turn it. Only signs and places change.
+> A **transformation** moves a point: you slide it, flip it over a line, or turn it. Only simple changes to $x$ and $y$ are needed.
 inside Translation, reflection, rotation
-find translation, rotation, reflection, transformations
-? $(3, -5)$ is reflected in the $x$-axis, and then moved 4 to the left. It lands on $(h, k)$. What is $h + k$? ==> 4
+find translation, rotation, reflection, transformations, slides, turns, mirrors
+## Three transformations
+learn Three ways to move
+say A **translation** is a slide. A **reflection** is a flip over a line, as in a mirror. A **rotation** is a turn around a point. In all three, a shape keeps its size.
+learn Translation: add or subtract
+say Right adds to $x$, and left subtracts. Up adds to $y$, and down subtracts. Move $(3, 5)$ by 4 to the left and 2 up, and it lands on $(-1, 7)$.
+show 3 − 4 = −1 ; 5 + 2 = 7
+learn Reflection: the other side of the mirror
+say The new point is just as far from the line, but on the other side. The $x$-axis lies flat, so up turns into down: only $y$ changes its sign. Over the $y$-axis, only $x$ changes its sign.
+learn Rotation: a turn
+say **Clockwise** is the way a clock’s hands turn, and **counterclockwise** is the other way. A turn of 90° is a quarter turn: across turns into up, so $x$ and $y$ trade places. A turn of 180° is half a turn, straight to the other side. Both signs change.
+## Translation & reflection
+find translation, slide, reflection, mirror, flip
+? $(3, -5)$ is reflected over the $x$-axis, and then moved 4 to the left. It lands on $(h, k)$. What is $h + k$? ==> 4
 check -1+5
 1. Do the first move.
-- $(3, 5)$: the $x$-axis is the mirror, so only $y$ changes its sign
-2. Do the next move with the new point.
+- Only $y$ changes its sign: $(3, 5)$
+2. If there is another move, do it with the new point.
 - 3 − 4 = −1, so $(-1, 5)$
 3. Answer the question.
 - −1 + 5 = 4
-table Where a move puts the point : Mirror in the $x$-axis > $(x, -y)$ ; Mirror in the $y$-axis > $(-x, y)$ ; Mirror in the line $y = x$ > $(y, x)$ ; Turn 90° left around $(0, 0)$ > $(-y, x)$ ; Turn 90° right around $(0, 0)$ > $(y, -x)$ ; Turn 180° around $(0, 0)$ > $(-x, -y)$
-+ A turn to the left: swap the numbers, then change the sign of the new first one : $(4, 1)$ is turned 90° counterclockwise around $(0, 0)$. It lands on $(h, k)$. What is $h$? ==> −1
-check -1
-- $(-1, 4)$
+table Memorize the reflections : over the $x$-axis > $(x, -y)$ ; over the $y$-axis > $(-x, y)$ ; over the line $y = x$ > $(y, x)$
++ Over the line $y = x$: swap the numbers : $(4, -2)$ is reflected over the line $y = x$. It lands on $(h, k)$. What is $h$? ==> −2
+check -2
+- $(-2, 4)$
 - There is no second move
-- $h = -1$
-+ Another mirror line: go the same distance to the other side : $(2, 7)$ is reflected in the line $x = 5$. It lands on $(h, k)$. What is $h$? ==> 8
-check 8
+- $h = -2$
++ Another line: go the same distance to the other side : $(2, 7)$ is reflected over the line $x = 5$. It lands on $(h, k)$. What is $h$? ==> 8
+check 5+(5-2)
 - 5 − 2 = 3 to the line, and 3 more: 5 + 3 = 8
 - There is no second move
 - $h = 8$
-tip A slide is a **translation**, a mirror is a **reflection**, and a turn is a **rotation**. Counterclockwise means to the left, and clockwise to the right.
+## Rotation
+find rotation, turn, clockwise, counterclockwise
+when A point is turned around the origin, $(0, 0)$
+? $(4, 1)$ is turned 90° counterclockwise around $(0, 0)$. It lands on $(h, k)$. What is $h$? ==> −1
+check -1
+1. Find the rule for the turn in the table.
+- $(x, y)$ goes to $(-y, x)$
+2. Put the numbers in.
+- $(-1, 4)$, so $h = -1$
+table Memorize the rotations : 90° counterclockwise > $(-y, x)$ ; 90° clockwise > $(y, -x)$ ; 180° > $(-x, -y)$
++ Clockwise : $(-3, 5)$ is turned 90° clockwise around $(0, 0)$. It lands on $(h, k)$. What is $k$? ==> 3
+check 3
+- $(x, y)$ goes to $(y, -x)$
+- $(5, 3)$, so $k = 3$
++ Half a turn: change both signs : $(6, -2)$ is turned 180° around $(0, 0)$. It lands on $(h, k)$. What is $h + k$? ==> −4
+check -6+2
+- $(x, y)$ goes to $(-x, -y)$
+- $(-6, 2)$ ; −6 + 2 = −4
+tip Not sure about the signs? Make a sketch. A turn of 270° one way is the same as 90° the other way.
 
 # quadratic_roots
 > An equation with $x^2$ in it can have two solutions. They are called its roots.
-inside Factoring, quadratic formula, vertex
+inside Factoring, quadratic formula
 find quadratic equations, parabola, roots of a quadratic, quadratics
-## Basics
+## Roots & vertex
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
 learn What is a root?
 say A quadratic has an $x^2$ in it. A **root** is a number that you can put in place of $x$ to get 0. Try 2:
 show 2^2 − 6 × 2 + 8 = 0
 say 4 works too. A quadratic never has more than two roots.
-learn Factoring shows them
+learn Factor to find the roots
 say When two factors multiply to 0, one of them must be 0.
 show $x^2 - 6x + 8 = (x - 2)(x - 4)$ ; $x = 2$ or $x = 4$
-learn The middle of the graph
-say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots.
+learn The vertex is halfway between
+say The graph looks the same on both sides. Its lowest point, the **vertex**, is halfway between the roots. If $x^2$ has a minus in front, the graph is upside down, and the vertex is its highest point.
 show {2 + 4/2} = 3
 ## Solve by factoring
 find solving quadratics, zero product
@@ -590,12 +734,39 @@ check 7
 - Leave the square alone
 - 16 = 4^2, so $x - 3 = 4$ or $x - 3 = -4$
 - $x = 7$ or $x = -1$, so the larger is 7
+## Completing the square
+find complete the square, perfect square
+= $x^2 + bx + \left(\frac{b}{2}\right)^2 = \left(x + \frac{b}{2}\right)^2$
+when The equation doesn’t factor, and the number in front of $x$ is even
+? The larger solution of $x^2 - 6x + 4 = 0$ is $3 + \sqrt{n}$. What is $n$? ==> 5
+check 9-4
+1. Move the plain number to the other side. If $x^2$ has a number in front, divide everything by it.
+- $x^2 - 6x = -4$
+2. Take half of the number in front of $x$, and square it. Add that to both sides.
+- Half of 6 is 3, and 3^2 = 9 ; $x^2 - 6x + 9 = -4 + 9$
+3. Now the left side is a perfect square.
+- $(x - 3)^2 = 5$
+4. Take the square root, with + and with −, and solve.
+- $x - 3 = \pm\sqrt{5}$, so $x = 3 \pm \sqrt{5}$
++ The solutions are whole numbers : What is the larger solution of $x^2 + 8x = 20$? ==> 2
+check 4+16===20?2:0
+- It is there already
+- Half of 8 is 4, and 4^2 = 16 ; $x^2 + 8x + 16 = 20 + 16$
+- $(x + 4)^2 = 36$
+- $x + 4 = \pm 6$, so $x = 2$ or $x = -10$
++ A number in front of $x^2$: divide first : What is the larger solution of $2x^2 - 8x - 10 = 0$? ==> 5
+check 50-40-10===0?5:0
+- $x^2 - 4x - 5 = 0$ ; $x^2 - 4x = 5$
+- Half of 4 is 2, and 2^2 = 4 ; $x^2 - 4x + 4 = 5 + 4$
+- $(x - 2)^2 = 9$
+- $x - 2 = \pm 3$, so $x = 5$ or $x = -1$
+why $(x - 3)^2 = x^2 - 6x + 9$. The middle number is twice the 3, and the last number is its square. So half of the middle, squared, is the piece that is missing.
 ## Quadratic formula
 find solve any quadratic, plus or minus
 = $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
 @ $a$, $b$, $c$ = the numbers in $ax^2 + bx + c = 0$
 @ $\pm$ = once with + and once with −, for the two roots
-when You can't find the factors quickly. The formula works for every quadratic, so memorize it
+when You can’t find the factors quickly. The formula works for every quadratic, so memorize it
 ? What is the larger solution of $2x^2 - 5x - 3 = 0$? ==> 3
 check (5+Math.sqrt(25+24))/4
 1. Get 0 on one side. Then find $a$, $b$ and $c$, with their signs.
@@ -626,7 +797,7 @@ find number of solutions, how many roots
 | 0 : only 1 root
 | less than 0 : no real roots
 learn What does it tell you?
-say The discriminant is the part under the root in the quadratic formula. It tells you how many roots there are before you solve anything.
+say The discriminant is the part under the root in the quadratic formula. It tells you how many roots there are before you solve anything. No real number has a negative square, so below 0 there are no real roots.
 ? What is the discriminant of $2x^2 - 5x + 3$? ==> 1
 check 25-24
 1. Find $a$, $b$ and $c$, with their signs.
@@ -652,7 +823,7 @@ find axis of symmetry, minimum, maximum
 | h : $-\frac{b}{2a}$
 ? The vertex of $y = 2x^2 - 12x + 5$ is $(h, k)$. What is $k$? ==> −13
 check 2*9-36+5
-1. Find $h$. It is the middle of the graph, halfway between the roots.
+1. Find $h$ with the formula. It is the middle of the graph.
 - $a = 2$ and $b = -12$, so 12 ÷ 4 = 3
 2. Put it in place of $x$ to get $k$.
 - 2 × 3^2 = 18 ; 12 × 3 = 36 ; 18 − 36 + 5 = −13
@@ -660,7 +831,7 @@ check 2*9-36+5
 check 16-32+26
 - $a = 1$ and $b = 8$, so −8 ÷ 2 = −4
 - (−4)^2 = 16 ; 8 × (−4) = −32 ; 16 − 32 + 26 = 10
-+ A square in parentheses: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
++ Vertex form, $y = a(x - h)^2 + k$: just read it : The vertex of $y = 5(x + 8)^2 - 11$ is $(h, k)$. What is $h$? ==> −8
 check -8
 - $x + 8 = 0$ when $x = -8$
 - $k$ is the number at the end, −11
@@ -670,21 +841,30 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 > The sum and the product of the roots are right there in the equation.
 inside Sum and product of the roots
 find Vieta, Vieta’s formulas, Viete
-## Basics
-= $x^2 - 6x + 8 = 0$
-learn The sum and the product are in the equation
-say The roots of this equation are 2 and 4. The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front.
+## Roots & coefficients
+= $x^2 - (r + s)x + rs = 0$
+@ $r$ and $s$ = the two roots
+learn What is a root?
+say A **root** is a number you can put in place of $x$ to make the equation true. The roots of $x^2 - 6x + 8 = 0$ are 2 and 4:
+show 2^2 − 6 × 2 + 8 = 0 ; 4^2 − 6 × 4 + 8 = 0
+learn Read off the sum and the product
+say The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front.
 learn Why it works
 say The roots are 2 and 4, so the equation is $(x - 2)(x - 4) = 0$. Multiply it out:
 show $x^2 - 4x - 2x + 8$ ; $= x^2 - 6x + 8$
 say The two roots are added in the middle, and multiplied at the end.
+learn From the roots to the equation
+say It works backwards, too. For the roots 3 and −5, the sum is −2 and the product is −15.
+show $x^2 - (-2)x + (-15) = 0$ ; $x^2 + 2x - 15 = 0$
 learn Who was Vieta?
-say François Viète was a French mathematician, about 400 years ago. In Latin he is called Vieta. With his formulas you can answer many questions without ever finding the roots.
+say François Viète was a French mathematician, about 400 years ago. In Latin he is called Vieta.
 ## Sum & product
-find Vieta, Vieta’s formulas, Viete, sum of the roots, product of the roots
+find Vieta, Vieta’s formulas, Viete, sum of the roots, product of the roots, sum of the reciprocals of the roots
 = $ax^2 + bx + c = 0$
 | sum : $-\frac{b}{a}$
 | product : $\frac{c}{a}$
+learn Memorize both
+say They are **Vieta’s formulas**. With them you can answer many questions without ever finding the roots.
 ? What is the sum of the roots of $2x^2 - 10x + 7 = 0$? ==> 5
 check 10/2
 1. Find $a$, $b$ and $c$, with their signs.
@@ -697,9 +877,10 @@ check -6/3
 - $\frac{c}{a} = \frac{-6}{3} = -2$
 + Sum of the reciprocals: sum ÷ product : What is the sum of the reciprocals of the roots of $x^2 - 5x + 6 = 0$? ==> {5/6}
 check 1/2+1/3
-- $a = 1$, $b = -5$, $c = 6$
-- The sum is 5 and the product is 6, so {5/6}
-why $(x - r)(x - s) = x^2 - (r + s)x + rs$. The sum and the product of the roots are right there. These are **Vieta’s formulas**.
+- $a = 1$, $b = -5$, $c = 6$, so the sum is 5 and the product is 6
+- $\frac{1}{r} + \frac{1}{s} = \frac{r + s}{rs} = \frac{5}{6}$
+why Divide the equation by $a$, so that $x^2$ has no number in front: $x^2 + \frac{b}{a}x + \frac{c}{a} = 0$.
+why Now $\frac{b}{a}$ is the sum with a minus in front, and $\frac{c}{a}$ is the product.
 ## The other root
 = $\text{other root} = \text{sum} - \text{root}$
 ? One root of $x^2 - 12x + 32 = 0$ is 4. What is the other? ==> 8
@@ -720,8 +901,8 @@ check -11+3
 - $b = 11$, so the sum is −11
 - −11 − (−3) = −8
 - −3 × (−8) = 24
-## Both roots together
-find sum of the squares of the roots, sum of the reciprocals of the roots
+## $r^2 + s^2$ and $r - s$
+find sum of the squares of the roots, difference of the roots, both roots
 = $r^2 + s^2 = (r + s)^2 - 2rs$
 = $(r - s)^2 = (r + s)^2 - 4rs$
 @ $r$ and $s$ = the two roots
@@ -744,6 +925,7 @@ check 11
 - $r + s = 6$ and $rs = 4$
 - $(r + 1)(s + 1) = rs + (r + s) + 1$
 - 4 + 6 + 1 = 11
+why $(r + s)^2 = r^2 + 2rs + s^2$. Subtract $2rs$, and $r^2 + s^2$ is left. Subtract $2rs$ once more, and it is $r^2 - 2rs + s^2$, which is $(r - s)^2$.
 ## Cubics
 find cubic equation, three roots, sum of three roots
 = $ax^3 + bx^2 + cx + d = 0$
@@ -765,43 +947,43 @@ check 4
 check 11
 - $a = 1$, $b = -6$, $c = 11$, $d = -6$
 - $\frac{c}{a} = 11$
+why Multiply out $(x - p)(x - q)(x - r)$. The three roots are added in front of $x^2$, their pairs in front of $x$, and all three are multiplied at the end.
 tip The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are 1, 2 and 3. Check it: 1 × 2 + 1 × 3 + 2 × 3 = 11
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
-inside Perfect squares, remainders
+inside FOIL, special products, remainders
 find polynomials, binomials, FOIL with letters
-## Basics
+## What a polynomial is
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
 | right to left : factor
 learn What is a polynomial?
 say $x$ stands for a number you don’t know. A **polynomial** adds up powers of $x$, each with a number in front.
-say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15.
+say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15. With two terms, such as $x + 3$, it is a **binomial**.
 learn Expanding: from factors to terms
 say Think of a rectangle with sides $x + 3$ and $x + 5$. Cut it into four pieces. The area of each piece is its two sides multiplied.
 box $x$ , 3 by $x$ , 5 > $x^2$ , $5x$ ; $3x$ , 15
 show $x^2 + 5x + 3x + 15$ ; $= x^2 + 8x + 15$
 say $5x$ and $3x$ are the same kind of term, so they go together: 5 of something and 3 more make 8.
-learn You already know this
-say Put 10 in place of $x$, and it is 13 × 15. The pieces are 100, 50, 30 and 15.
-show 13 × 15 = 100 + 80 + 15 = 195
 learn Factoring: from terms to factors
 say Now you know the area, and look for the sides. In the box, the last number is 3 × 5, and the middle number is 3 + 5.
 say So look for two numbers that **multiply to the last number** and **add to the middle one**.
 show 3 × 5 = 15 ; 3 + 5 = 8
-learn What is it good for?
+learn Why factor?
 say Two numbers can only multiply to 0 if one of them is 0. So the factors show you which $x$ makes it all 0.
 show $(x + 3)(x + 5) = 0$ ; $x = -3$ or $x = -5$
 say Those are its **roots**. The page Quadratic Equations is about them.
 ## Expand
-find multiplying binomials, FOIL
+find multiplying binomials, FOIL, distribute
 = $(a + b)(c + d) = ac + ad + bc + bd$
+learn What does FOIL mean?
+say **F**irst, **O**uter, **I**nner, **L**ast. Those are the four pairs of terms to multiply. Then add the outer and the inner one.
 ? Expand $(2x + 3)(x - 5)$ ==> $2x^2 - 7x - 15$
 check expand(2,3,1,-5)
 1. Multiply the first terms.
 - $2x \times x = 2x^2$
-2. Multiply the two outer terms and the two inner terms. Add them.
+2. Multiply the outer terms and the inner terms. Add them.
 - $2x \times (-5) = -10x$ ; $3 \times x = 3x$ ; $-10x + 3x = -7x$
 3. Multiply the last terms.
 - 3 × (−5) = −15
@@ -815,10 +997,18 @@ check expand(1,7,1,-4)==='x^2 + 3x - 28'?3:0
 - $x^2$ is there already
 - $-4x + 7x = 3x$, so $k = 3$
 - −28 is there already
++ Three terms: every term times every term : Expand $(x + 2)(x^2 + 3x + 1)$ ==> $x^3 + 5x^2 + 7x + 2$
+check 12*131===1000+500+70+2?'x^3 + 5x^2 + 7x + 2':''
+- $x \times x^2 = x^3$
+- $3x^2 + 2x^2 = 5x^2$ ; $x + 6x = 7x$
+- 2 × 1 = 2
 tip The sign belongs to the number after it. In $x - 5$, the second term is −5.
 ## Factor
-find factoring trinomials
+find factoring trinomials, common factor, factor by grouping
 = $x^2 + (m + n)x + mn = (x + m)(x + n)$
+learn Common factor first
+say Does one number or letter divide every term? Then take it out before you do anything else.
+show $3x^2 + 15x + 18 = 3(x^2 + 5x + 6)$ ; $x^2 + 5x = x(x + 5)$
 ? Factor $x^2 - 5x - 14$ ==> $(x + 2)(x - 7)$
 check expand(1,2,1,-7)==='x^2 - 5x - 14'?'(x + 2)(x - 7)':''
 1. Find pairs that multiply to the last number.
@@ -833,17 +1023,44 @@ check expand(1,-4,1,-5)==='x^2 - 9x + 20'?'x - 5':''
 - −1 × (−20), −2 × (−10), −4 × (−5)
 - −4 − 5 = −9
 - $(x - 4)(x - 5)$
-+ No middle term: it is 0, a difference of squares : Factor $x^2 - 49$ ==> $(x + 7)(x - 7)$
-check expand(1,7,1,-7)==='x^2 - 49'?'(x + 7)(x - 7)':''
-- 7 × (−7) = −49
-- 7 − 7 = 0
-- $(x + 7)(x - 7)$
++ A common factor: take it out first : Factor $3x^2 + 15x + 18$ ==> $3(x + 2)(x + 3)$
+check expand(3,6,1,3)==='3x^2 + 15x + 18'?'3(x + 2)(x + 3)':''
+- $3(x^2 + 5x + 6)$ ; 1 × 6, 2 × 3
+- 2 + 3 = 5
+- $3(x + 2)(x + 3)$
 + A number in front: multiply it by the last number first : Factor $2x^2 + 7x - 15$ ==> $(x + 5)(2x - 3)$
 check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 - 2 × (−15) = −30 ; 10 × (−3) = −30
 - 10 − 3 = 7
 - Split the middle: $2x^2 + 10x - 3x - 15$ ; Take out what each half shares: $2x(x + 5) - 3(x + 5)$ ; $x + 5$ is in both: $(x + 5)(2x - 3)$
 tip Expand your answer to check it. You should get back what you started with.
+## Special products
+find difference of squares, difference of cubes, sum of cubes, square of a binomial
+= $(a + b)^2 = a^2 + 2ab + b^2$
+= $(a - b)^2 = a^2 - 2ab + b^2$
+= $a^2 - b^2 = (a + b)(a - b)$
+= $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
+= $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
+learn Memorize these five
+say Use them in both directions. $a$ and $b$ can be any terms, such as $3x$ and 5.
+learn Why the middle goes away
+say In $(a + b)(a - b)$, the outer and the inner products cancel.
+show $a^2 - ab + ab - b^2 = a^2 - b^2$
+say Careful: $a^2 + b^2$ can’t be factored like this.
+? Factor $9x^2 - 25$ ==> $(3x + 5)(3x - 5)$
+check expand(3,5,3,-5)==='9x^2 - 25'?'(3x + 5)(3x - 5)':''
+1. Find $a$ and $b$.
+- $9x^2 = (3x)^2$ and 25 = 5^2, so $a = 3x$ and $b = 5$
+2. Put them in the formula.
+- $(3x + 5)(3x - 5)$
++ A difference of cubes : Factor $x^3 - 8$ ==> $(x - 2)(x^2 + 2x + 4)$
+check 1000-8===8*124?'(x - 2)(x^2 + 2x + 4)':''
+- 8 = 2^3, so $a = x$ and $b = 2$
+- $(x - 2)(x^2 + 2x + 4)$
++ Square a binomial : Expand $(2x - 5)^2$ ==> $4x^2 - 20x + 25$
+check expand(2,-5,2,-5)
+- $a = 2x$ and $b = 5$
+- $(2x)^2 = 4x^2$ ; $2 \times 2x \times 5 = 20x$ ; 5^2 = 25
 ## Perfect squares
 find completing the square
 = $(x + n)^2 = x^2 + 2nx + n^2$
@@ -852,6 +1069,7 @@ say Then the box is a square, and two of its pieces are equal.
 box $x$ , 7 by $x$ , 7 > $x^2$ , $7x$ ; $7x$ , 49
 show $(x + 7)^2 = x^2 + 14x + 49$
 say So the middle number is 2 × 7, and the last number is 7^2. $(x + 7)^2$ is not $x^2 + 49$: that forgets two pieces.
+say Finding the last number of a square is called **completing the square**.
 ? $x^2 + 14x + k$ is a perfect square. What is $k$? ==> 49
 check 7*7
 1. Take half of the middle number.
@@ -866,13 +1084,13 @@ check expand(2,-5,2,-5)==='4x^2 - 20x + 25'?25:0
 check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 - 3 × (−4) = −12
 - 2 × (−12) = −24
-## Remainder
-find remainder theorem, polynomial division
+## Remainder theorem
+find factor theorem, remainder, polynomial division
 = $\text{divide by } x - r \text{: put in } r$
 learn It works like whole numbers
 say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
 show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
-say Put 3 in place of $x$. The first factor is 0, so everything goes away except the remainder, 17. You never have to divide.
+say Put 3 in place of $x$. The first factor is 0, so everything goes away except the remainder, 17. You never have to divide. This is the **remainder theorem**.
 ? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
 check 9+18-10
 1. Find the number that makes the divisor 0.
@@ -891,7 +1109,7 @@ check 32-12+1
 - $x - 4 = 0$ when $x = 4$
 - 2 × 4^2 = 32 ; 3 × 4 = 12
 - 32 − 12 + 1 = 21
-tip Remainder 0 means that it is a factor. So when a test gives you choices for a factor, you can try each one this way.
+tip Remainder 0 means that it is a factor. This is the **factor theorem**. When a test gives you choices for a factor, you can try each one this way.
 
 # simons_factoring_trick
 > Add one number to both sides, and an equation with $xy$ turns into two factors.
@@ -922,21 +1140,49 @@ check 18
 - $xy = 2x + 2y$, so $xy - 2x - 2y + 4 = 4$
 - $(x - 2)(y - 2) = 4$
 - 2 × 2 makes the square, so take 1 × 4 = 4. The sides are 3 and 6 ; 3 × 6 = 18
-tip Many people know this as **Simon’s Favorite Factoring Trick**.
++ Two unit fractions: multiply by the denominators first : $x$ and $y$ are different positive whole numbers, and $\frac{1}{x} + \frac{1}{y} = \frac{1}{5}$. What is $x + y$? ==> 36
+check Math.abs(1/6+1/30-1/5)<1e-9?36:0
+- Times $5xy$: $5y + 5x = xy$ ; $xy - 5x - 5y + 25 = 25$
+- $(x - 5)(y - 5) = 25$
+- 5 × 5 makes them equal, so take 1 × 25 = 25. They are 6 and 30 ; 6 + 30 = 36
+tip The full name is **Simon’s Favorite Factoring Trick**, or SFFT.
 
 # binomial_theorem
 > Multiply out a power such as $(x + y)^5$, or find only the term you need.
 inside One term, sum of coefficients
 find binomial expansion, expanding a power, powers of a sum, Pascal
-## Basics
+## The pattern
 = $(x + y)^n = \dbinom{n}{0} x^n + \dbinom{n}{1} x^{n - 1}y + \dots + \dbinom{n}{n} y^n$
-learn Look at the pattern
+learn What is a binomial?
+say A **binomial** has two terms, such as $x + y$. The binomial theorem multiplies out a power of it.
 show $(x + y)^2 = x^2 + 2xy + y^2$ ; $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$ ; $(x + y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$
-say In each term, the power of $x$ goes down by 1 and the power of $y$ goes up by 1.
-say The number in front of the letters is the **coefficient**. The coefficients are a row of Pascal’s triangle: 1, 4, 6, 4, 1.
+learn The pattern
+say From term to term, the power of $x$ goes down by 1 and the power of $y$ goes up by 1.
+say The number in front of the letters is the **coefficient**. The coefficients are a row of Pascal’s triangle. Memorize these rows:
+show $n = 2$: 1, 2, 1 ; $n = 3$: 1, 3, 3, 1 ; $n = 4$: 1, 4, 6, 4, 1 ; $n = 5$: 1, 5, 10, 10, 5, 1
 learn Where does the 6 come from?
-say $(x + y)^4$ is four parentheses multiplied. Each one gives an $x$ or a $y$. For $x^2y^2$, choose which 2 of the 4 give the $y$.
+say $(x + y)^4$ is four parentheses multiplied. Each one gives an $x$ or a $y$. For $x^2y^2$, choose which 2 of the 4 give the $y$. Say “4 choose 2”.
 show $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+## Expand
+find multiply out, whole expansion
+? Expand $(x + 2)^3$ ==> $x^3 + 6x^2 + 12x + 8$
+check 12**3===1000+600+120+8?'x^3 + 6x^2 + 12x + 8':''
+1. Write the row of Pascal’s triangle for the power.
+- 1, 3, 3, 1
+2. Write the powers. The first part goes down, and the second goes up.
+- $x^3$, $x^2 \times 2$, $x \times 2^2$, $2^3$
+3. Multiply each one by its number in the row.
+- 3 × 2 = 6 ; 3 × 2^2 = 12 ; 2^3 = 8
++ With a minus: the signs take turns : Expand $(x - 1)^4$ ==> $x^4 - 4x^3 + 6x^2 - 4x + 1$
+check 9**4===10000-4000+600-40+1?'x^4 - 4x^3 + 6x^2 - 4x + 1':''
+- 1, 4, 6, 4, 1
+- Every power of −1 is 1 or −1, so only the signs change
+- $x^4 - 4x^3 + 6x^2 - 4x + 1$
++ A number in front gets the power, too : Expand $(3x + 1)^3$ ==> $27x^3 + 27x^2 + 9x + 1$
+check 31**3===27000+2700+90+1?'27x^3 + 27x^2 + 9x + 1':''
+- 1, 3, 3, 1
+- $(3x)^3 = 27x^3$, $(3x)^2 = 9x^2$, $3x$, 1
+- 3 × 9 = 27 ; 3 × 3 = 9
 ## One term
 find coefficient, coefficient of a term
 = $\text{one term of } (a + b)^n = \dbinom{n}{k}\, a^{n - k}\, b^k$
@@ -1003,86 +1249,22 @@ check 6*(-3)**2
 - 6 × (−3)^2 = 6 × 9 = 54
 
 # absolute_value
-> The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
+> The bars in $|x|$ ask how far a number is from 0. A distance is never negative.
 inside Equations, inequalities
 find absolute value bars
-## Basics
+## Distance from 0
 = $|x|$ is the distance from $x$ to 0
 = $|x - 3|$ is the distance from $x$ to 3
 learn A distance is never negative
-say From 0, the numbers 5 and −5 are both 5 steps away. So both have the absolute value 5.
-show $|5| = 5$ ; $|-5| = 5$
-learn Two numbers are equally far away
+say From 0, the numbers 5 and −5 are both 5 steps away. So both have the **absolute value** 5. The bars take away a minus sign, and change nothing else.
+show $|5| = 5$ ; $|-5| = 5$ ; $|0| = 0$
+learn Why there are two solutions
 say If $|x - 3| = 5$, then $x$ is 5 steps from 3. You can walk to the right or to the left, so there are **two solutions**.
 show 3 + 5 = 8 ; 3 − 5 = −2
 learn The number in the middle is the center
-say The solutions 8 and −2 lie on both sides of 3, equally far away. Their sum is always twice the center, so you often don't need them.
+say The solutions 8 and −2 lie on both sides of 3, equally far away. Their sum is always twice the center.
 show 8 + (−2) = 6 ; 2 × 3 = 6
-## Equations
-= $|x - c| = d$
-| larger : $c + d$
-| smaller : $c - d$
-@ $c$ : the center, which makes the bars 0
-@ $d$ : the distance
-? What is the larger solution of $|x - 7| = 12$? ==> 19
-check 7+12
-1. Find the center: which $x$ makes the inside 0?
-- $x - 7 = 0$, so $x = 7$
-2. Go the distance: to the right for the larger, to the left for the smaller.
-- 7 + 12 = 19
-+ A plus inside: the center is negative : What is the smaller solution of $|x + 4| = 9$? ==> −13
-check -4-9
-- $x + 4 = 0$, so $x = -4$
-- −4 − 9 = −13
-+ A number in front of $x$: divide the distance too : What is the larger solution of $|3x - 6| = 15$? ==> 7
-check 6/3+15/3
-- $3x - 6 = 0$, so $x = 2$
-- 15 ÷ 3 = 5 ; 2 + 5 = 7
-tip If the right side is negative, there is no solution, because a distance is never negative.
-## Center and sum
-= $\text{sum of the solutions} = 2 \times \text{center}$
-when they ask for the sum: you don't need the solutions
-? What is the sum of the solutions of $|2x - 10| = 6$? ==> 10
-check (10+6)/2+(10-6)/2
-1. Find the center.
-- $2x - 10 = 0$, so $x = 5$
-2. Double it. The 6 doesn't matter, because one solution is as much above the center as the other is below.
-- 2 × 5 = 10
-+ The center is negative : What is the sum of the solutions of $|x + 8| = 5$? ==> −16
-check -8+5-8-5
-- $x + 8 = 0$, so $x = -8$
-- 2 × (−8) = −16
-+ The distance: half of the way between them : The solutions of $|x - c| = d$ are −3 and 17. What is $d$? ==> 10
-check (17+3)/2
-- $d$ is half of the distance from −3 to 17
-- 17 − (−3) = 20 ; 20 ÷ 2 = 10
-+ Backwards: the center is halfway between : The solutions of $|x - c| = d$ are 3 and 17. What is $c$? ==> 10
-check (3+17)/2
-- $c$ is halfway from 3 to 17
-- 3 + 17 = 20 ; 20 ÷ 2 = 10
-## How many integers
-= $|x - c| \le d$ means: at most $d$ steps from $c$
-| how many : $2 \times d + 1$
-| their sum : $\text{how many} \times c$
-? How many integers $x$ make $|x - 4| \le 6$ true? ==> 13
-check range(-50,50).filter(x=>Math.abs(x-4)<=6).length
-1. See how many steps you may go. With < the last step isn't allowed, so go one less.
-- $\le$ allows all 6 steps
-2. Count both sides of the center, and the center itself.
-- 2 × 6 + 1 = 13
-+ With < one step less : How many integers $x$ make $|x - 9| < 5$ true? ==> 9
-check range(-50,50).filter(x=>Math.abs(x-9)<5).length
-- 5 − 1 = 4
-- 2 × 4 + 1 = 9
-+ A number in front of $x$: divide first : How many integers $x$ make $|2x - 8| < 15$ true? ==> 15
-check range(-50,50).filter(x=>Math.abs(2*x-8)<15).length
-- 15 ÷ 2 = 7{1/2}, so 7 whole steps
-- 2 × 7 + 1 = 15
-+ Their sum: the average is the center : What is the sum of all integers $x$ that make $|x - 6| \le 3$ true? ==> 42
-check total(range(-50,50).filter(x=>Math.abs(x-6)<=3))
-- $\le$ allows all 3 steps
-- 2 × 3 + 1 = 7 ; 7 × 6 = 42
-## Numbers
+## Evaluate
 = $|a - b| = |b - a|$
 ? What is $|3 - 11| + |9 - 4|$? ==> 13
 check Math.abs(3-11)+Math.abs(9-4)
@@ -1099,62 +1281,163 @@ check Math.abs(-3-5)
 - −3 − 5 = −8
 - $|-8| = 8$
 tip Or just take the smaller number from the larger one. The distance is the same in both directions.
+## Equations
+= $|A| = d$
+| one solution : $A = d$
+| the other : $A = -d$
+@ $A$ = everything in the bars, $d$ = the distance
+? What is the larger solution of $|3x - 6| = 15$? ==> 7
+check Math.max(21/3,-9/3)
+1. Write two equations without the bars, one with + and one with −.
+- $3x - 6 = 15$ or $3x - 6 = -15$
+2. Solve both.
+- $3x = 21$, so $x = 7$ ; $3x = -9$, so $x = -3$
+3. Take the one they ask for.
+- 7 is larger than −3
++ A plus inside : What is the smaller solution of $|x + 4| = 9$? ==> −13
+check -4-9
+- $x + 4 = 9$ or $x + 4 = -9$
+- $x = 5$ or $x = -13$
+- −13 is smaller than 5
++ Numbers outside the bars: undo them first : What is the larger solution of $2|x - 1| + 3 = 11$? ==> 5
+check 2*Math.abs(5-1)+3===11?5:0
+- $2|x - 1| = 8$, so $|x - 1| = 4$ ; $x - 1 = 4$ or $x - 1 = -4$
+- $x = 5$ or $x = -3$
+- 5 is larger than −3
+tip If $d$ is negative, there is no solution, because a distance is never negative. If $d$ is 0, there is only one.
+## Sum of the solutions
+find center, halfway, sum of solutions
+= $\text{sum of the solutions} = 2 \times \text{center}$
+when They ask for the sum. You don’t need the solutions
+? What is the sum of the solutions of $|2x - 10| = 6$? ==> 10
+check (10+6)/2+(10-6)/2
+1. Find the center. It makes the inside 0.
+- $2x - 10 = 0$, so $x = 5$
+2. Double it. The 6 doesn’t matter, because one solution is as much above the center as the other is below.
+- 2 × 5 = 10
++ The center is negative : What is the sum of the solutions of $|x + 8| = 5$? ==> −16
+check -8+5-8-5
+- $x + 8 = 0$, so $x = -8$
+- 2 × (−8) = −16
++ The distance: half of the way between them : The solutions of $|x - c| = d$ are −3 and 17. What is $d$? ==> 10
+check (17+3)/2
+- $d$ is half of the distance from −3 to 17
+- 17 − (−3) = 20 ; 20 ÷ 2 = 10
++ Backwards: the center is halfway between : The solutions of $|x - c| = d$ are 3 and 17. What is $c$? ==> 10
+check (3+17)/2
+- $c$ is halfway from 3 to 17
+- 3 + 17 = 20 ; 20 ÷ 2 = 10
+## Inequalities
+= $|A| \le d$ means $-d \le A \le d$
+= $|A| \ge d$ means $A \le -d$ or $A \ge d$
+learn At most: between
+say $|x| \le 3$ says that $x$ is at most 3 steps from 0. So it is **between** −3 and 3.
+show $-3 \le x \le 3$
+learn At least: outside
+say $|x| \ge 3$ says that $x$ is 3 steps or more from 0. So it is on the left of −3 or on the right of 3. Those are two parts.
+show $x \le -3$ or $x \ge 3$
+? How many integers $x$ make $|x - 4| \le 6$ true? ==> 13
+check range(-50,50).filter(x=>Math.abs(x-4)<=6).length
+1. Write it without the bars.
+- $-6 \le x - 4 \le 6$
+2. Solve for $x$. Do the same to every part.
+- $-2 \le x \le 10$
+3. Count the integers: last − first + 1.
+- 10 − (−2) + 1 = 13
++ With < the ends don’t count : How many integers $x$ make $|2x - 8| < 15$ true? ==> 15
+check range(-50,50).filter(x=>Math.abs(2*x-8)<15).length
+- $-15 < 2x - 8 < 15$
+- $-7 < 2x < 23$, so $-3.5 < x < 11.5$
+- From −3 to 11: 11 − (−3) + 1 = 15
++ Their sum: how many × the center : What is the sum of all integers $x$ that make $|x - 6| \le 3$ true? ==> 42
+check total(range(-50,50).filter(x=>Math.abs(x-6)<=3))
+- $-3 \le x - 6 \le 3$
+- $3 \le x \le 9$
+- 9 − 3 + 1 = 7 ; 7 × 6 = 42
++ At least: two parts : What is the smallest positive integer $x$ that makes $|x - 4| \ge 6$ true? ==> 10
+check range(1,50).find(x=>Math.abs(x-4)>=6)
+- $x - 4 \le -6$ or $x - 4 \ge 6$
+- $x \le -2$ or $x \ge 10$
+- Only the second part has positive numbers. The first is 10
+tip Quicker for $|x - 4| \le 6$: 6 numbers on each side of the center, and the center itself. That is 2 × 6 + 1 = 13.
 
 # functions
-> A function is a rule: put a number in, and get one out.
-inside Putting in, domain, range
+> A function is a rule: put a number in, and get exactly one out.
+inside Composite, inverse, domain, range
 find function, f(x), function notation
-## Putting in
-= $f(3)$ means: put 3 in place of $x$
-= $f^{-1}(10)$ means: which $x$ gives 10?
-learn A function is a rule
-say $f(x) = 2x + 1$ is a rule with the name $f$. It says: double the number, and add 1. The $x$ only shows where the number goes.
+## What a function is
+= $f(x) = 2x + 1$
+learn What is a function?
+say A **function** is a rule that gives exactly one number for each number you put in. This one says: double the number, and add 1.
+learn How to read it
+say $f(x)$ is read “f of x”. $f$ is only the name of the rule, so nothing is multiplied here. The $x$ shows where the number goes.
 show $f(5) = 2 \times 5 + 1 = 11$
+learn Is it a function?
+say The points (1, 4), (2, 4) and (3, 7) belong to a function, because each $x$ has only one $y$. It is fine that 4 comes twice as a $y$.
+say With (1, 9) added, it is not a function. Then $x = 1$ would give both 4 and 9.
+learn The vertical line test
+say On a graph, imagine a line straight up and down. If it can meet the graph twice, one $x$ has two $y$s, so it is not a function. A circle is not a function.
+## Evaluate
+= $f(3)$ means: put 3 in place of $x$
 ? $f(x) = 2x^2 - 5x + 1$. What is $f(4)$? ==> 13
 check 2*16-5*4+1
-1. See what goes in place of $x$.
+1. See what $x$ is.
 - $x = 4$
-2. Work it out.
+2. Put it in place of every $x$, and work it out.
 - 2 × 4^2 = 32 ; 5 × 4 = 20 ; 32 − 20 + 1 = 13
 + A perfect square: big numbers get easy : $f(x) = x^2 + 6x + 9$. What is $f(47)$? ==> 2500
 check 47*47+6*47+9
 - $x^2 + 6x + 9 = (x + 3)^2$, and $x = 47$
 - (47 + 3)^2 = 50^2 = 2500
-+ $f^{-1}$ goes backwards, so solve : $f(x) = 3x - 5$. What is $f^{-1}(10)$? ==> 5
-check (10+5)/3
-- $3x - 5 = 10$
-- $3x = 10 + 5 = 15$ ; $x = 15 \div 3 = 5$
-+ Two functions: start inside : $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $f(g(4))$? ==> 33
-check 2*(16-3)+7
-- $g(4) = 4^2 - 3 = 13$, so $x = 13$
-- 2 × 13 + 7 = 33
++ More than $x$ in the parentheses: find $x$ first : $f(2x + 1) = x^2 + 3$. What is $f(7)$? ==> 12
+check ((7-1)/2)**2+3
+- $2x + 1 = 7$, so $x = 3$
+- 3^2 + 3 = 12
 tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
-## Made-up signs
-find made-up operations, new operation, star, operation defined
-learn A sign can be a rule, too
-say The question makes up a sign and tells you what it does. It works like a function with two numbers.
-? $a \ \& \ b = 4a - 6b$. What is $8 \ \& \ 4$? ==> 8
-check 32-24
-1. See which number is $a$, and which is $b$.
-- $a = 8$ and $b = 4$
-2. Put them into the rule.
-- 4 × 8 − 6 × 4 = 32 − 24 = 8
-+ With squares : $a \ \& \ b = a^2 + ab$. What is $5 \ \& \ 3$? ==> 40
-check 25+15
-- $a = 5$ and $b = 3$
-- 5^2 + 5 × 3 = 25 + 15 = 40
-+ Turned around, it can be different : $a \ \& \ b = 4a - 6b$. What is $4 \ \& \ 8$? ==> −32
-check 16-48
-- $a = 4$ and $b = 8$
-- 4 × 4 − 6 × 8 = 16 − 48 = −32
+## Composite functions
+find composition, f(g(x)), function of a function
+= $f(g(x))$ means: first $g$, then $f$
+? $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $f(g(4))$? ==> 33
+check 2*(16-3)+7
+1. Start inside the parentheses.
+- $g(4) = 4^2 - 3 = 13$
+2. Put that number into the outer function.
+- $f(13) = 2 \times 13 + 7 = 33$
++ The other order gives another answer : $f(x) = 2x + 7$ and $g(x) = x^2 - 3$. What is $g(f(4))$? ==> 222
+check 15*15-3
+- $f(4) = 2 \times 4 + 7 = 15$
+- $g(15) = 15^2 - 3 = 222$
++ The same function twice : $f(x) = 3x - 4$. What is $f(f(3))$? ==> 11
+check 3*(3*3-4)-4
+- $f(3) = 3 \times 3 - 4 = 5$
+- $f(5) = 3 \times 5 - 4 = 11$
+## Inverse functions
+find inverse of a function, f^-1
+= $f^{-1}(10)$ means: which $x$ gives 10?
+learn The inverse goes backwards
+say If $f$ turns 5 into 10, its **inverse** $f^{-1}$ turns 10 back into 5. The −1 is part of the name here, not an exponent.
+? $f(x) = 3x - 5$. What is $f^{-1}(10)$? ==> 5
+check (10+5)/3
+1. Set the rule equal to the number.
+- $3x - 5 = 10$
+2. Solve for $x$.
+- $3x = 10 + 5 = 15$ ; $x = 15 \div 3 = 5$
++ With a fraction : $f(x) = \frac{x + 2}{4}$. What is $f^{-1}(3)$? ==> 10
+check 3*4-2
+- $\frac{x + 2}{4} = 3$
+- $x + 2 = 3 \times 4 = 12$ ; $x = 12 - 2 = 10$
++ They ask for the rule: swap $x$ and $y$, then solve for $y$ : $f(x) = 3x - 5$. What is $f^{-1}(x)$? ==> $\frac{x + 5}{3}$
+check 'dfrac{x + 5}{3}'
+- $y = 3x - 5$, so swap: $x = 3y - 5$
+- $3y = x + 5$ ; $y = \frac{x + 5}{3}$
 ## Domain & range
 find domain, range, input, output, undefined
 | domain : all numbers that may go in
 | range : all numbers that can come out
 learn What may go in?
-say Two things are not allowed: 0 at the bottom of a fraction, and a negative number under a square root. Every other $x$ is in the domain.
+say Two things are not allowed: 0 in a denominator, and a negative number under a square root. Every other $x$ is in the **domain**.
 learn What can come out?
-say A square is never negative. So $x^2 + 3$ is 3 or more, and $3 - x^2$ is 3 or less.
+say A square is never negative. So $x^2 + 3$ is 3 or more, and $3 - x^2$ is 3 or less. That is the **range**.
 ? Which $x$ is not in the domain of $f(x) = \frac{1}{4x - 32}$? ==> 8
 check 32/4
 1. Find what is not allowed.
@@ -1172,79 +1455,160 @@ check 9
 + The domain is a list: put in each number : The domain of $f(x) = 5x + 7$ is only −1, 2 and 6. What is the largest number in its range? ==> 37
 check 37
 - Only −1, 2 and 6 may go in
-- 5 × 6 + 7 = 37 is the largest
+- 5 × (−1) + 7 = 2 ; 5 × 2 + 7 = 17 ; 5 × 6 + 7 = 37
+## New operations
+find made-up operations, new operation, star, operation defined
+learn A sign can be a rule, too
+say The question makes up a sign and tells you what it does. It works like a function with two numbers.
+? $a \ \& \ b = 4a - 6b$. What is $8 \ \& \ 4$? ==> 8
+check 32-24
+1. See which number is $a$, and which is $b$.
+- $a = 8$ and $b = 4$
+2. Put them into the rule.
+- 4 × 8 − 6 × 4 = 32 − 24 = 8
++ With squares : $a \ \& \ b = a^2 + ab$. What is $5 \ \& \ 3$? ==> 40
+check 25+15
+- $a = 5$ and $b = 3$
+- 5^2 + 5 × 3 = 25 + 15 = 40
++ Turned around, it can be different : $a \ \& \ b = 4a - 6b$. What is $4 \ \& \ 8$? ==> −32
+check 16-48
+- $a = 4$ and $b = 8$
+- 4 × 4 − 6 × 8 = 16 − 48 = −32
++ Twice: start in the parentheses : $a \ \& \ b = 4a - 6b$. What is $(5 \ \& \ 2) \ \& \ 1$? ==> 26
+check 4*(20-12)-6
+- $5 \ \& \ 2$ is 4 × 5 − 6 × 2 = 8, so now $a = 8$ and $b = 1$
+- 4 × 8 − 6 × 1 = 26
 
 # fractions_with_x
-> Factor the top and the bottom. What they share cancels, as in any other fraction.
-inside Cancel, add, find what is not allowed
-find rational expressions, algebraic fractions, simplify, undefined, excluded values
-## Basics
+> Factor the numerator and the denominator. What they share cancels, as in any other fraction.
+inside Simplify, add, multiply, solve
+find rational expressions, algebraic fractions, simplify, undefined, excluded values, fractions with x
+## What can cancel
 = $\frac{x^2 + 5x + 6}{x + 2} = x + 3$
-learn It is a fraction like any other
+learn What is a rational expression?
+say It is a fraction with a polynomial in the numerator and in the denominator. It works like any other fraction.
 say 12 over 4 is 3, because 12 is 4 × 3, and the 4s cancel. With letters it is the same.
 show {4 × 3/4} = 3 ; $\frac{(x + 2)(x + 3)}{x + 2} = x + 3$
 learn Only factors cancel
-say The top must be a product first. You can’t cross out the $x$ in $x + 3$ over $x$, because there it is added, not multiplied.
-learn The bottom can’t be 0
-say Nothing can be divided by 0. So $x$ may not be a number that makes the bottom 0.
-## Cancel
+say The numerator must be a product first. You can’t cross out the $x$ in $x + 3$ over $x$, because there it is added, not multiplied.
+learn The denominator can’t be 0
+say Nothing can be divided by 0. So $x$ may not be a number that makes the denominator 0.
+## Excluded values
+find undefined, excluded value
+= $\text{denominator} \ne 0$
+? For which $x$ is $\frac{x + 1}{3x - 12}$ undefined? ==> 4
+check 12/3
+1. Set the denominator equal to 0.
+- $3x - 12 = 0$
+2. Solve for $x$.
+- $3x = 12$, so $x = 4$
++ With a plus : For which $x$ is $\frac{4}{x + 11}$ undefined? ==> −11
+check -11
+- $x + 11 = 0$
+- $x = -11$
++ With $x^2$: factor, and there can be two : For which positive $x$ is $\frac{x}{x^2 - 2x - 15}$ undefined? ==> 5
+check 25-10-15===0?5:0
+- $x^2 - 2x - 15 = (x + 3)(x - 5) = 0$
+- $x = -3$ or $x = 5$, and 5 is positive
+tip “Undefined” means that the fraction has no value.
+## Simplify
+find cancel, reduce
+= $\frac{ac}{bc} = \frac{a}{b}$
 ? $\frac{x^2 + 7x + 10}{x + 5} = x + k$. What is $k$? ==> 2
 check 2
-1. Factor the top.
+1. Factor the numerator and the denominator.
 - 2 + 5 = 7 and 2 × 5 = 10 ; $(x + 2)(x + 5)$
-2. Cancel what the top and the bottom share.
-- $x + 2$, so $k = 2$
+2. Cancel the factors they share.
+- $x + 5$ cancels. $x + 2$ is left, so $k = 2$
 + A difference of squares : $\frac{x^2 - 49}{x - 7} = x + k$. What is $k$? ==> 7
 check 7
 - $x^2 - 49 = (x + 7)(x - 7)$
-- $x + 7$, so $k = 7$
+- $x + 7$ is left, so $k = 7$
 + A common factor : $\frac{6x + 18}{x + 3} = k$. What is $k$? ==> 6
 check 6
 - $6x + 18 = 6(x + 3)$
 - $k = 6$
-## Add
++ Turned around: that is −1 : $\frac{x - 5}{5 - x} = k$. What is $k$? ==> −1
+check (9-5)/(5-9)
+- $5 - x = -1(x - 5)$
+- $x - 5$ cancels, so $k = -1$
+tip A value that was excluded at the start stays excluded, even when its factor cancels.
+## Add & subtract
+find common denominator
+= $\frac{a}{c} + \frac{b}{c} = \frac{a + b}{c}$
 ? $\frac{4}{x} + \frac{5}{3x} = \frac{k}{3x}$. What is $k$? ==> 17
 check 4*3+5
-1. Make the bottoms equal.
-- $\frac{4}{x} = \frac{12}{3x}$
-2. Add the tops.
+1. Find a common denominator. Multiply the numerator and the denominator by the same thing.
+- $\frac{4}{x} = \frac{4 \times 3}{x \times 3} = \frac{12}{3x}$
+2. Add or subtract the numerators. The denominator stays.
 - 12 + 5 = 17
-+ Only one bottom has $x$ : $\frac{2}{3} + \frac{1}{x} = \frac{2x + k}{3x}$. What is $k$? ==> 3
-check 3
-- $\frac{2}{3} = \frac{2x}{3x}$ ; $\frac{1}{x} = \frac{3}{3x}$
-- $2x + 3$, so $k = 3$
 + Subtract : $\frac{7}{2x} - \frac{1}{x} = \frac{k}{2x}$. What is $k$? ==> 5
 check 5
 - $\frac{1}{x} = \frac{2}{2x}$
 - 7 − 2 = 5
-## Not allowed
-find undefined, excluded value
-? For which $x$ does $\frac{9}{x - 6}$ have no value? ==> 6
-check 6
-1. Make the bottom 0.
-- $x - 6 = 0$
++ Only one denominator has $x$ : $\frac{2}{3} + \frac{1}{x} = \frac{2x + k}{3x}$. What is $k$? ==> 3
+check 3
+- $\frac{2}{3} = \frac{2x}{3x}$ ; $\frac{1}{x} = \frac{3}{3x}$
+- $2x + 3$, so $k = 3$
++ Nothing in common: multiply the denominators : $\frac{1}{x} + \frac{1}{x + 2} = \frac{kx + 2}{x(x + 2)}$. What is $k$? ==> 2
+check Math.abs(1/3+1/5-(2*3+2)/15)<1e-9?2:0
+- $\frac{1}{x} = \frac{x + 2}{x(x + 2)}$ ; $\frac{1}{x + 2} = \frac{x}{x(x + 2)}$
+- $x + 2 + x = 2x + 2$, so $k = 2$
+## Multiply & divide
+= $\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$
+= $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$
+? $\frac{x^2 - 9}{4} \times \frac{8}{x + 3} = k(x - 3)$. What is $k$? ==> 2
+check (25-9)/4*8/(5+3)/(5-3)
+1. Dividing? Flip the second fraction, and multiply.
+- It is × already
+2. Factor everything.
+- $x^2 - 9 = (x + 3)(x - 3)$ ; 8 = 4 × 2
+3. Cancel, then multiply what is left.
+- $x + 3$ and 4 cancel. $2(x - 3)$ is left, so $k = 2$
++ Divide : $\frac{x + 2}{6} \div \frac{x + 2}{30} = k$. What is $k$? ==> 5
+check (7/6)/(7/30)
+- $\frac{x + 2}{6} \times \frac{30}{x + 2}$
+- 30 = 6 × 5
+- $x + 2$ and 6 cancel, so $k = 5$
++ Powers of $x$ : $\frac{6x^2}{5} \times \frac{10}{3x} = kx$. What is $k$? ==> 4
+check 6*4/5*10/6/2
+- It is × already
+- $6x^2 = 3x \times 2x$ ; 10 = 5 × 2
+- $3x$ and 5 cancel. $2x \times 2 = 4x$, so $k = 4$
+## Equations
+find rational equations, cross multiply, extraneous solution
+= $\frac{a}{b} = \frac{c}{d}$
+| cross multiply : $ad = bc$
+? $\frac{6}{x} + \frac{1}{2} = 2$. What is $x$? ==> 4
+check 6/4+1/2===2?4:0
+1. Multiply every term by a common denominator. The fractions are gone.
+- Times $2x$: $12 + x = 4x$
 2. Solve for $x$.
-- $x = 6$
-+ With a plus : For which $x$ does $\frac{4}{x + 11}$ have no value? ==> −11
-check -11
-- $x + 11 = 0$
-- $x = -11$
-+ A number in front of $x$ : For which $x$ does $\frac{x + 1}{3x - 12}$ have no value? ==> 4
-check 4
-- $3x - 12 = 0$
-- $3x = 12$, so $x = 4$
+- $12 = 3x$, so $x = 4$
+3. Check that no denominator is 0.
+- $x = 4$ is fine
++ One fraction on each side: cross multiply : $\frac{3}{x - 2} = \frac{5}{x + 4}$. What is $x$? ==> 11
+check Math.abs(3/9-5/15)<1e-9?11:0
+- $3(x + 4) = 5(x - 2)$
+- $3x + 12 = 5x - 10$ ; $22 = 2x$, so $x = 11$
+- 11 − 2 = 9 and 11 + 4 = 15 are fine
++ The only solution is excluded : How many solutions does $\frac{x}{x - 3} = \frac{3}{x - 3}$ have? ==> 0
+check 0
+- Times $x - 3$: $x = 3$
+- $x = 3$ is the only one that could work
+- 3 − 3 = 0, so it is not allowed
 
 # matrices
 > A matrix is a box of numbers in rows and columns. You can add it, multiply it and find its determinant.
 inside Add, multiply, determinant
 find matrix, determinant, rows and columns
-## Basics
+## Rows & columns
 = $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$
 learn Rows, then columns
 say Rows go across, and columns go down. Row 1, column 2 is the number at the top right: 5.
-learn The size
+learn Size of a matrix
 say A matrix with 2 rows and 3 columns is a 2 × 3 matrix. Rows always come first.
-learn Why people use them
+learn What matrices are for
 say A shop can write its sales in one: a row for each day, and a column for each thing it sells. Adding two weeks is then adding two matrices.
 ## Add & subtract
 = $\begin{pmatrix} a & b \\ c & d \end{pmatrix} + \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} a + e & b + f \\ c + g & d + h \end{pmatrix}$
@@ -1295,9 +1659,11 @@ check 2*4+7*6
 check 2*1+7*2
 - Row 2: 2 and 7 ; Column 2: 1 and 2
 - 2 × 1 + 7 × 2 = 16
-tip It only works when a row of $A$ is as long as a column of $B$. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix.
+tip It only works when a row of $A$ is as long as a column of $B$. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix. The order matters: $BA$ is usually not the same as $AB$.
 ## Determinant
 = $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \to ad - bc$
+learn What is a determinant?
+say It is one number that belongs to a matrix with as many rows as columns. For a 2 × 2 matrix, multiply along the two diagonals, and subtract. Memorize the formula.
 ? What is the determinant of $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$? ==> 11
 check 3*7-5*2
 1. Multiply down, from the top left.
@@ -1319,19 +1685,23 @@ check 2*5-6*4
 
 # equation_of_a_circle
 > Every point of a circle is equally far from its center. The equation says just that.
-inside Center and radius from the equation
+inside Center, radius, completing the square
 find circle, center, radius, coordinate plane
-## Basics
-= $(x - a)^2 + (y - b)^2 = r^2$
-@ $(a, b)$ = the center, $r$ = the radius
+## The equation
+= $(x - h)^2 + (y - k)^2 = r^2$
+@ $(h, k)$ = the center, $r$ = the radius
 picture circleequation : The center is (3, 2), and the radius is 5
 learn It is the Pythagorean theorem
-say Go from the center to a point of the circle: first across, then up. Those are the legs of a right triangle. The radius is its hypotenuse.
+say Go from the center to any point $(x, y)$ of the circle: first across, then up. Those are the legs of a right triangle, $x - h$ and $y - k$ long. The radius is its hypotenuse.
 show 3^2 + 4^2 = 5^2
 learn Around the origin
 say If the center is (0, 0), nothing is subtracted.
 show $x^2 + y^2 = 25$
+learn Memorize the equation
+say Look out for two things: the signs of the center are turned around, and the number on the right is the radius **squared**.
 ## Center
+= $(x - h)^2 + (y - k)^2 = r^2$
+| center : $(h, k)$
 ? What is the center of $(x - 4)^2 + (y + 7)^2 = 36$? ==> (4, −7)
 check '(4, −7)'
 1. Turn the sign around for $x$.
@@ -1348,6 +1718,8 @@ check '(0, −3)'
 - $y + 3$ gives −3
 why At the center both parentheses are 0. $x - 4$ is 0 when $x$ is 4.
 ## Radius
+find area, circumference, diameter
+= $r = \sqrt{\text{number on the right}}$
 ? How long is the radius of $(x - 4)^2 + (y + 7)^2 = 36$? ==> 6
 check Math.sqrt(36)
 1. The number on the right is the radius squared.
@@ -1361,29 +1733,75 @@ check 50
 + The circumference : The circumference of $x^2 + (y - 1)^2 = 81$ is $k$π. What is $k$? ==> 18
 check 2*Math.sqrt(81)
 - $r^2 = 81$, so $r = 9$
-- 2 × 9 = 18
+- The circumference is $2\pi r$, and 2 × 9 = 18
+## Write the equation
+find equation from center and radius, through a point, endpoints of a diameter
+= $(x - h)^2 + (y - k)^2 = r^2$
+? What is the equation of the circle with center $(2, -5)$ and radius 3? ==> $(x - 2)^2 + (y + 5)^2 = 9$
+check String.raw`(x - 2)^2 + (y + 5)^2 = 9`
+1. Subtract the center from $x$ and $y$. Subtracting a negative number is adding.
+- $(x - 2)^2 + (y + 5)^2$
+2. Square the radius.
+- 3^2 = 9
++ Through a point: that gives the radius : A circle has its center at (0, 0) and goes through (6, 8). What is its equation? ==> $x^2 + y^2 = 100$
+check String.raw`x^2 + y^2 = 100`
+- $x^2 + y^2$
+- 6^2 + 8^2 = 36 + 64 = 100
++ The ends of a diameter: the center is halfway : The ends of a diameter are (1, 2) and (7, 10). What is the equation? ==> $(x - 4)^2 + (y - 6)^2 = 25$
+check String.raw`(x - 4)^2 + (y - 6)^2 = 25`
+- {1 + 7/2} = 4 and {2 + 10/2} = 6 ; $(x - 4)^2 + (y - 6)^2$
+- From (4, 6) to (7, 10): 3^2 + 4^2 = 25
+## Completing the square
+find completing the square, general form, standard form
+when The equation has no parentheses, such as $x^2 + y^2 - 6x + 4y - 12 = 0$
+? What is the radius of $x^2 + y^2 - 6x + 4y - 12 = 0$? ==> 5
+check Math.sqrt(12+9+4)
+1. Put the $x$ terms together, the $y$ terms together, and the plain number on the right.
+- $x^2 - 6x + y^2 + 4y = 12$
+2. Take half of the number in front of $x$, and square it. Do the same for $y$. Add both to each side.
+- Half of −6 is −3: (−3)^2 = 9 ; Half of 4 is 2: 2^2 = 4 ; 12 + 9 + 4 = 25
+3. Write the squares, and read off what you need.
+- $(x - 3)^2 + (y + 2)^2 = 25$, so $r = 5$
++ The center : What is the center of $x^2 + y^2 + 8x - 10y + 5 = 0$? ==> (−4, 5)
+check '(−4, 5)'
+- $x^2 + 8x + y^2 - 10y = -5$
+- 4^2 = 16 ; (−5)^2 = 25 ; −5 + 16 + 25 = 36
+- $(x + 4)^2 + (y - 5)^2 = 36$, so (−4, 5)
++ Only one of them needs it : The area of $x^2 + y^2 - 2x - 8 = 0$ is $k$π. What is $k$? ==> 9
+check 8+1
+- $x^2 - 2x + y^2 = 8$
+- (−1)^2 = 1 ; 8 + 1 = 9
+- $(x - 1)^2 + y^2 = 9$, and the area is $\pi r^2$, so $k = 9$
 
 # exponential_growth
 > Something that doubles, or grows by 20% every year, is multiplied by the same number again and again.
 inside Doubling, half-life, growth factor
 find exponential growth, exponential decay, half-life, doubling, growth rate, growth factor, decay factor
-## Basics
+## Growth & decay
 = $y = a \times b^x$
 @ $a$ = the start, $b$ = the factor, $x$ = how many times
-learn Add or multiply?
-say 5 dollars more every week is adding: 5, 10, 15, 20. Twice as many every week is multiplying: 5, 10, 20, 40. Multiplying again and again is exponential growth.
+learn What is exponential growth?
+say 5 dollars more every week is adding: 5, 10, 15, 20. Twice as many every week is multiplying: 5, 10, 20, 40. Multiplying again and again is **exponential growth**.
 show 5 × 2 × 2 × 2 = 5 × 2^3 = 40
-learn Growing or shrinking
-say A factor above 1 makes it grow. A factor between 0 and 1 makes it shrink, which is called decay.
-## Doubling & halving
-find half-life, doubling time
+learn Growth or decay
+say A factor above 1 makes it grow. A factor between 0 and 1 makes it shrink, which is called **decay**.
+learn Where does it start?
+say At the start, $x$ is 0. Any number to the power 0 is 1, so $a$ is left.
+show 5 × 2^0 = 5 × 1 = 5
+## Doubling & half-life
+find halving, doubling time
+= $y = a \times 2^n$
+= $y = a \div 2^n$
+@ $n$ = how often it doubles, or how many half-lives pass
+learn What is a half-life?
+say The **half-life** is the time until half is gone. After one more half-life, half of the rest is gone too. So a quarter is left, not nothing.
 ? 30 bacteria double every 4 hours. How many are there after 12 hours? ==> 240
 check 30*2**3
 1. Find how often it happens.
 - 12 ÷ 4 = 3
-2. Multiply by 2 that many times.
+2. Multiply by 2 that many times. For a half-life, divide.
 - 30 × 2^3 = 30 × 8 = 240
-+ Half is gone every time: divide : Half of a substance is gone every 5 days. There are 96 grams. How many are left after 20 days? ==> 6
++ Half-life: divide : The half-life of a substance is 5 days. There are 96 grams. How many are left after 20 days? ==> 6
 check 96/2**4
 - 20 ÷ 5 = 4
 - 96 ÷ 2^4 = 96 ÷ 16 = 6
@@ -1391,23 +1809,30 @@ check 96/2**4
 check 70*4
 - 12 ÷ 6 = 2
 - 70 × 2^2 = 70 × 4 = 280
-## Percent every year
+## Percent growth
+find compound interest, percent decay
+= $y = a(1 + r)^x$
+= $y = a(1 - r)^x$
+@ $r$ = the rate as a decimal: + when it grows, − when it shrinks
 ? A town has 500 people and grows by 20% every year. How many people live there after 2 years? ==> 720
 check 500*1.2**2
 1. Turn the percent into a factor.
 - 100% + 20% = 120%, so × 1.2
 2. Multiply once for each year.
 - 500 × 1.2 = 600 ; 600 × 1.2 = 720
-+ It shrinks : 1000 fish become 10% fewer every year. How many are there after 2 years? ==> 810
++ It shrinks : A lake has 1000 fish. Their number shrinks by 10% every year. How many are there after 2 years? ==> 810
 check 1000*.9**2
 - 100% − 10% = 90%, so × .9
 - 1000 × .9 = 900 ; 900 × .9 = 810
-+ Half as much again : A club has 40 members and grows by 50% every year. How many members does it have after 2 years? ==> 90
-check 40*1.5**2
-- 100% + 50% = 150%, so × 1.5
-- 40 × 1.5 = 60 ; 60 × 1.5 = 90
++ Compound interest: money that grows by a percent : You put 200 dollars in a bank that adds 10% every year. How many dollars are there after 2 years? ==> 242
+check 242
+- 100% + 10% = 110%, so × 1.1
+- 200 × 1.1 = 220 ; 220 × 1.1 = 242
+why The second 20% is 20% of 600, not of 500. So two years of 20% make more than 40%.
 ## Factor & rate
 find growth factor, growth rate, decay rate
+= $\text{growth rate} = \text{factor} - 1$
+= $\text{decay rate} = 1 - \text{factor}$
 ? What is the growth rate of $y = 40(1.07)^x$, in percent? ==> 7%
 check '7%'
 1. The factor is the number with the exponent $x$.
@@ -1422,4 +1847,4 @@ check '15%'
 check '150%'
 - 2.5
 - 2.5 − 1 = 1.5, so 150%
-tip The other number is the start. In $y = 40(1.07)^x$ it is 40, because any number to the power 0 is 1.
+tip The other number is the start. In $y = 40(1.07)^x$ it is 40.

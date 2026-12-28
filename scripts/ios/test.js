@@ -959,9 +959,9 @@ const main = async () => {
 
   await check("tricks that explain an idea", async () => {
     await phone.tap("Concepts");
-    for (const [drawer, trick] of [
-      ["Geometry", "Right Triangles"],
-      ["Counting", "Combinations & Permutations"],
+    for (const [drawer, trick, label] of [
+      ["Geometry", "Right Triangles", "Pythagorean theorem"],
+      ["Counting", "Combinations & Permutations", "Does order matter?"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `, "i"));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
@@ -969,7 +969,7 @@ const main = async () => {
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
       await phone.find("Quiz");
-      await phone.find("Basics");
+      await phone.find(label);
       await sleep(1000);
       phone.shot(trick);
       await phone.scroll();
