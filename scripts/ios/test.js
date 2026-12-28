@@ -11,7 +11,6 @@
 // "a parent signs up" to "grade 4 student", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
-const path = require("node:path");
 const backend = require("./backend");
 const contest = require("./contest");
 const { Phone, sleep } = require("./phone");
