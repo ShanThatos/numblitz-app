@@ -117,6 +117,15 @@ export class Pdf {
     this.pages[this.current].push(command);
   }
 
+  /** Everything that `drawIt` draws gets this much larger or smaller, and so do its places. */
+  scaled(scale: number, drawIt: () => void) {
+    this.write(
+      `q ${nums(scale, 0, 0, scale, 0, PAGE.height * (1 - scale))} cm`,
+    );
+    drawIt();
+    this.write("Q");
+  }
+
   private glyph(glyph: Glyph) {
     const key = glyph.char + glyph.path;
     const known = this.found.get(key);

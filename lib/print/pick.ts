@@ -4,7 +4,7 @@ import { MOST_QUIZ_PROBLEMS, QuizTopic } from "~/api/prints";
 
 /** Of a topic that was just picked, if there is room for so many. */
 const FIRST_COUNT = 10;
-const STEP = 5;
+export const STEP = 5;
 
 export const totalOf = (topics: QuizTopic[]) =>
   topics.reduce((sum, { count }) => sum + count, 0);
