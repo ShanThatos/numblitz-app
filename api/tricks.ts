@@ -24,6 +24,8 @@ export interface TrickSummary {
 export interface Trick extends TrickSummary {
   /** By the name of the kind of problem, with "*" for all others. */
   typing: Record<string, Typing | undefined>;
+  /** Whether its quiz has a clock. Only where being fast is the point. */
+  timed: boolean;
   lesson: Lesson;
 }
 
@@ -93,7 +95,7 @@ export const trickQuery = (name: string) =>
       (
         await supabase
           .from("tricks_view")
-          .select(`${SUMMARY}, typing, lesson`)
+          .select(`${SUMMARY}, typing, timed, lesson`)
           .eq("name", name)
           .maybeSingle()
           .retry(false)

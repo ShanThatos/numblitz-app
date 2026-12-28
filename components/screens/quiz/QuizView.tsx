@@ -135,6 +135,8 @@ interface QuizViewProps {
   typing: Record<string, Typing | undefined>;
   /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
+  /** Checks each answer before the next problem. */
+  isPractice?: boolean;
   onFinish: (result: QuizResult) => void;
   onLeave: () => void;
 }
@@ -144,6 +146,7 @@ export default function QuizView({
   problems,
   typing,
   endsAt,
+  isPractice = false,
   onFinish,
   onLeave,
 }: QuizViewProps) {
@@ -159,7 +162,7 @@ export default function QuizView({
         rightToLeft: problems.map(
           (problem) => typingOf(problem) === "right-to-left",
         ),
-        checksEach: endsAt === undefined,
+        checksEach: isPractice,
       },
       Date.now(),
     ),
@@ -240,7 +243,7 @@ export default function QuizView({
       contentContainerClassName="grow items-center justify-center px-4 py-3"
       contentContainerStyle={{ gap: 20 * scale }}
     >
-      {/* Quick, because the clock is running. As wide as the page: a box that
+      {/* Quick, because a clock may be running. As wide as the page: a box that
           fits its words can be rounded down, and then they go on below it,
           under the answer. */}
       <Appear key={index} from="right" duration={160} style={{ width: "100%" }}>
@@ -283,7 +286,7 @@ export default function QuizView({
         onSelect={choose}
       />
       <Button look="deep" onPress={enter}>
-        {state.choice || endsAt === undefined ? "Enter" : "Skip"}
+        {state.choice || isPractice ? "Enter" : "Skip"}
       </Button>
     </View>
   ) : (
@@ -322,15 +325,17 @@ export default function QuizView({
           {index + 1} of {problems.length}
         </Text>
         <View className="w-24 items-end pr-2.5">
-          {endsAt === undefined ? (
+          {isPractice ? (
             <Text className="text-[15px] text-ink font-medium">Practice</Text>
           ) : (
-            <TimeLeft
-              endsAt={endsAt}
-              onTimeUp={() => {
-                finish("time");
-              }}
-            />
+            endsAt !== undefined && (
+              <TimeLeft
+                endsAt={endsAt}
+                onTimeUp={() => {
+                  finish("time");
+                }}
+              />
+            )
           )}
         </View>
       </View>

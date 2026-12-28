@@ -22,6 +22,8 @@ const option = (name) =>
 const PART = Number(option("part") ?? 0);
 const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
+/** A quiz without a clock is shorter. */
+const UNTIMED_TOTAL = 10;
 const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
@@ -137,10 +139,10 @@ const openEleven = async () => {
   await phone.waitGone(HOME);
 };
 
-const startQuiz = async () => {
+const startQuiz = async (button = "5-minute quiz", total = TOTAL) => {
   const before = state.quizzes.length;
-  await phone.tap("5-minute quiz");
-  await phone.find(`1 of ${TOTAL}`);
+  await phone.tap(button);
+  await phone.find(`1 of ${total}`);
   await sleep(1500);
   expect(
     state.quizzes.length === before + 1,
@@ -877,7 +879,7 @@ const main = async () => {
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
-      await phone.find("5-minute quiz");
+      await phone.find("Quiz");
       await phone.find("The idea");
       await sleep(1000);
       phone.shot(trick);
@@ -976,7 +978,7 @@ const main = async () => {
     await scrollTo("Absolute Value");
     phone.shot("drawer with absolute value");
     await phone.tapWhenStill("Absolute Value");
-    await phone.find("5-minute quiz");
+    await phone.find("Quiz");
     for (let i = 0; i < 4; i++) {
       await sleep(1000);
       phone.shot(`Absolute Value page ${i + 1}`);
@@ -985,14 +987,17 @@ const main = async () => {
     for (let i = 0; i < 5; i++) await phone.scroll(-0.6);
     // On the iPad this one was once wider than its box, and the answer covered
     // its second line.
-    const [first, ...rest] = await backend.getProblems("absolute_value", TOTAL);
+    const [first, ...rest] = await backend.getProblems(
+      "absolute_value",
+      UNTIMED_TOTAL,
+    );
     state.nextProblems = [
       { ...first, question: "What is $|3 - 9| - |1 - 24|$?" },
       ...rest,
     ];
-    await startQuiz();
+    await startQuiz("Quiz", UNTIMED_TOTAL);
     for (let number = 1; number <= 6; number++) {
-      await phone.find(`${number} of ${TOTAL}`);
+      await phone.find(`${number} of ${UNTIMED_TOTAL}`);
       await sleep(700);
       phone.shot(`Absolute Value question ${number}`);
       await phone.tap(/^(Enter|Skip)$/);
