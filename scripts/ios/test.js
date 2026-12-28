@@ -877,7 +877,7 @@ const main = async () => {
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
-      await phone.find("5-minute quiz");
+      await phone.find("Quiz");
       await phone.find("The idea");
       await sleep(1000);
       phone.shot(trick);
@@ -976,7 +976,7 @@ const main = async () => {
     await scrollTo("Absolute Value");
     phone.shot("drawer with absolute value");
     await phone.tapWhenStill("Absolute Value");
-    await phone.find("5-minute quiz");
+    await phone.find("Quiz");
     for (let i = 0; i < 4; i++) {
       await sleep(1000);
       phone.shot(`Absolute Value page ${i + 1}`);

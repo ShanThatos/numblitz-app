@@ -41,10 +41,10 @@ export default function TrickRoute() {
     );
   }
 
-  const startQuiz = (clock: "on" | "off") => {
+  const startQuiz = (clock?: "off") => {
     router.push({
       pathname: "/practice/[category]/[model]/quiz",
-      params: { category, model, clock },
+      params: { category, model, ...(clock && { clock }) },
     });
   };
 
@@ -58,7 +58,7 @@ export default function TrickRoute() {
         startQuiz("off");
       }}
       onQuiz={() => {
-        startQuiz("on");
+        startQuiz();
       }}
       onRefresh={() => {
         void refetch();

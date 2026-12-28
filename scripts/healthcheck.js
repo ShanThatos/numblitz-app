@@ -30,6 +30,8 @@ const FORMATS = [
 ];
 const GROUPS = 5;
 const QUIZ_LENGTH = 20;
+/** A quiz without a clock is shorter. */
+const UNTIMED_QUIZ_LENGTH = 10;
 const TIMEOUT = 30_000;
 const TABS = {
   mental: "Mental math",
@@ -208,6 +210,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
     `${isPhone ? "phone quiz" : "quiz"} ${trick.name}`,
     `/practice/${trick.category_name}/${trick.name}`,
     async (page) => {
+      const length = trick.timed ? QUIZ_LENGTH : UNTIMED_QUIZ_LENGTH;
       const responses = [];
       page.on("response", (response) => {
         if (
@@ -218,8 +221,17 @@ const takeQuiz = (context, trick, isPhone = false) =>
         }
       });
       await page.getByRole("heading", { name: trick.title }).first().waitFor();
-      await page.getByRole("button", { name: "5-minute quiz" }).click();
-      await page.getByText(`1 of ${QUIZ_LENGTH}`).waitFor();
+      await page
+        .getByRole("button", {
+          name: trick.timed ? "5-minute quiz" : "Quiz",
+          exact: true,
+        })
+        .click();
+      await page.getByText(`1 of ${length}`).waitFor();
+      expect(
+        (await page.getByRole("timer").count()) === (trick.timed ? 1 : 0),
+        trick.timed ? "the clock is missing" : "it has a clock",
+      );
       // Lets a second request start, which would change the questions.
       await page.waitForTimeout(5000);
       expect(
@@ -227,10 +239,10 @@ const takeQuiz = (context, trick, isPhone = false) =>
         `the quiz asked for problems ${responses.length} times`,
       );
       const { problems } = await responses[0].json();
-      validateProblems(problems, QUIZ_LENGTH);
+      validateProblems(problems, length);
 
       for (const [index, problem] of problems.entries()) {
-        await page.getByText(`${index + 1} of ${QUIZ_LENGTH}`).waitFor();
+        await page.getByText(`${index + 1} of ${length}`).waitFor();
         await expectQuestion(page, problem, index + 1);
         const typing = trick.typing[problem.name] ?? trick.typing["*"];
         await typeAnswer(page, problem, typing === "right-to-left", isPhone);
@@ -250,7 +262,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
 
         .first()
         .waitFor();
-      return `${QUIZ_LENGTH} questions answered, scored 100%`;
+      return `${length} questions answered, scored 100%`;
     },
   );
 
@@ -343,7 +355,7 @@ const main = async () => {
   let firstInDrawer;
   await check("trick list", async () => {
     const [visible, families, all] = await Promise.all([
-      table("tricks_view?select=name,category_name,title,family,typing"),
+      table("tricks_view?select=name,category_name,title,family,typing,timed"),
       table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
