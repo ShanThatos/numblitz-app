@@ -55,8 +55,8 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
       ))}
       <Paragraph>
         {isForMembers
-          ? "All topics and their quizzes are free for everyone."
-          : "All topics, their quizzes and the weekly competitions are free for everyone."}
+          ? "Every explanation is free for everyone."
+          : "Every explanation and the weekly competitions are free for everyone."}
       </Paragraph>
     </View>
   );
