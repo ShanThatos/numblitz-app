@@ -62,11 +62,13 @@ const Conversation = ({
   const newest = [chat?.id, chat?.messages.length, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
+  const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
   const isOpen = useRef(false);
   useEffect(() => {
     isOpen.current = true;
     return () => {
       isOpen.current = false;
+      clearTimeout(settling.current);
     };
   }, []);
 
@@ -146,10 +148,8 @@ const Conversation = ({
         className="flex-1"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={isIos ? "on-drag" : "none"}
-        onLayout={() => {
-          // The box below changes its height when a message is sent, and the end moves with it.
-          if (Date.now() - shownAt.current < 1500)
-            scroller.current?.scrollToEnd({ animated: true });
+        onScrollBeginDrag={() => {
+          clearTimeout(settling.current);
         }}
         onContentSizeChange={() => {
           // A photo or drawing may come a little later and push the end down.
@@ -158,6 +158,12 @@ const Conversation = ({
           if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
           scroller.current?.scrollToEnd({ animated: true });
+          // Once more when nothing moves. The first can go too far, because the box below and the
+          // words that wait for an answer are still about to change their height.
+          clearTimeout(settling.current);
+          settling.current = setTimeout(() => {
+            scroller.current?.scrollToEnd({ animated: true });
+          }, 600);
         }}
       >
         <View className={`${COLUMN} gap-6 py-6`}>

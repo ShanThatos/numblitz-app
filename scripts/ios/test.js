@@ -982,6 +982,10 @@ const main = async () => {
     await phone.find(tutor.RECTANGLE.about);
     await sleep(1500);
     phone.shot("tutor answers a photo");
+    // All of it fits, so nothing has to be scrolled away.
+    const { y: photoTop } = await phone.find("Your photo");
+    const title = await phone.find("Math tutor");
+    expect(photoTop > title.y + title.height, "the photo is scrolled away");
     await phone.saveTree("tutor answers a photo");
     const { large, small } = sentPhoto();
     console.log(`      sent ${JSON.stringify(sentPhoto())}`);
@@ -1199,6 +1203,8 @@ const main = async () => {
     // goes back by itself.
     await phone.launch();
     await fetched();
+    // It can take a moment until it closes.
+    for (let i = 0; i < 20 && phone.isRunning(); i++) await sleep(500);
     if (!phone.isRunning()) await phone.launch();
     await phone.find(FIRST_DRAWER);
     await runs(newest.id);
