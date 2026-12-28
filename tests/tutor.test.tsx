@@ -13,7 +13,7 @@ import { pageHead } from "~/lib/site/pageHead";
 import { byAge } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
-import TutorScreen from "../app/tutor";
+import TutorScreen from "../app/(tabs)/tutor";
 
 import type { TutorChat } from "~/api/tutor";
 
@@ -81,7 +81,6 @@ let mockSession: object | null = { user: { id: "5" } };
 let mockTutor: object = {};
 let mockChats: object = {};
 let mockParams: { chat?: string } = {};
-const mockNavigate = jest.fn();
 const mockPush = jest.fn();
 const mockRedirect = jest.fn();
 const mockSetParams = jest.fn();
@@ -115,7 +114,6 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({
     replace: jest.fn(),
     push: mockPush,
-    navigate: mockNavigate,
     setParams: mockSetParams,
   }),
   useLocalSearchParams: () => mockParams,
@@ -180,7 +178,7 @@ test("shows the conversation with its drawing and page", async () => {
   screen.getByLabelText("A red side");
 });
 
-test("shows a photo that was kept, and past chats and pages in the drawer", async () => {
+test("shows a photo that was kept, and past chats in the drawer", async () => {
   jest.spyOn(Image, "getSize").mockImplementation((_uri, done) => {
     done(3, 4);
     return Promise.resolve() as never;
@@ -195,16 +193,13 @@ test("shows a photo that was kept, and past chats and pages in the drawer", asyn
   mockChats = {
     data: [{ id: "2", title: "Older one", updated_at: "2026-01-01T00:00:00Z" }],
   };
-  await fireEvent.press(screen.getByLabelText("Menu"));
+  await fireEvent.press(screen.getByLabelText("Past chats"));
   expect(screen.queryByText(/delete/i)).toBeNull();
   await fireEvent.press(screen.getByText("Older one"));
   expect(mockSetParams).toHaveBeenLastCalledWith({ chat: "2" });
   await waitFor(() => {
     expect(screen.queryByText("Older one")).toBeNull();
   });
-  await fireEvent.press(screen.getByLabelText("Menu"));
-  await fireEvent.press(screen.getByText("Compete"));
-  expect(mockNavigate).toHaveBeenCalledWith("/tournament");
 });
 
 test("on a laptop, past problems stand beside the conversation", async () => {
@@ -219,7 +214,6 @@ test("on a laptop, past problems stand beside the conversation", async () => {
   await render(<TutorScreen />);
   screen.getByText("is it $53");
   screen.getByText("Today");
-  expect(screen.getByText("Learn")).toBeTruthy();
   await fireEvent.press(screen.getByText("Older one"));
   expect(mockSetParams).toHaveBeenLastCalledWith({ chat: "2" });
   await fireEvent.press(screen.getByText("New chat"));
