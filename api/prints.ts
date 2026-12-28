@@ -10,55 +10,114 @@ import {
   TournamentRefusal,
 } from "./tournaments";
 
-export interface PrintSummary {
+interface Made {
   id: string;
-  subject: Subject;
-  level: Tournament["level"];
   created_at: string;
+  /** How many questions it has. */
+  length?: number;
 }
 
-/** A test on paper. It is saved, so that it can be printed again. */
-export interface PrintedTest extends PrintSummary {
+export interface TestSummary extends Made {
+  subject: Subject;
+  level: Tournament["level"];
+}
+
+export interface QuizTopic {
+  /** The trick's. */
+  name: string;
+  count: number;
+}
+
+/** A quiz with problems of the topics that someone picked, for any grade. */
+export interface QuizSummary extends Made {
+  subject: "worksheet";
+  level: null;
+  topics: QuizTopic[];
+  shuffled: boolean;
+}
+
+export type PrintSummary = TestSummary | QuizSummary;
+
+/** On paper. It is saved, so that it can be printed again. */
+export interface PrintedTest extends TestSummary {
   questions: TestReview["questions"];
   /** For each question, how to work it out, or null where only the answer helps. */
   solutions?: (Solution[] | null)[];
 }
 
+/** It comes with the explanations of its topics instead of solutions (the owner's wish). */
+export interface PrintedQuiz extends QuizSummary {
+  questions: TestReview["questions"];
+}
+
+/** On the server too. */
+export const MOST_QUIZ_PROBLEMS = 50;
+
 /** Short enough to tell tests apart, and on all of their pages. */
-export const testCode = ({ id }: Pick<PrintedTest, "id">) =>
+export const testCode = ({ id }: Pick<PrintSummary, "id">) =>
   id.slice(0, 5).toUpperCase();
 
-/** The tests that this account made, newest first, and how many more it can make this month. */
+/** What this account printed, newest first. */
 export const usePrints = () => {
   const user = useUser();
   return useQuery({
     queryKey: ["prints", user?.id],
-    queryFn: () =>
-      ask<{
-        tests: PrintSummary[];
-        left: number;
+    queryFn: async () => {
+      const { tests, worksheets, locked } = await ask<{
+        tests: TestSummary[];
+        worksheets: QuizSummary[];
         /** Whether only members can make new ones, and this isn't one. */
-        locked?: boolean;
-      }>("/prints"),
+        locked: boolean;
+      }>("/prints");
+      const prints = [...tests, ...worksheets].sort(
+        (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+      );
+      return { prints, locked };
+    },
     enabled: !!user,
     retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 };
 
+export type NewPrint =
+  | (Pick<TestSummary, "subject" | "level"> & { short: boolean })
+  | Pick<QuizSummary, "topics" | "shuffled">;
+
 export const useMakePrint = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (test: Pick<PrintSummary, "subject" | "level">) =>
-      ask<PrintedTest>("/prints", { ...test, figures: FIGURES }),
+    mutationFn: (print: NewPrint) =>
+      ask<PrintedTest | PrintedQuiz>("/prints", {
+        ...print,
+        figures: FIGURES,
+      }),
+    onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
+  });
+};
+
+/** For good, with its files. */
+export const useDeletePrint = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => ask("/prints/delete", { id }),
     onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
   });
 };
 
 export const getPrint = (id: string) =>
-  ask<PrintedTest>(`/prints?id=${id}&figures=${FIGURES.toString()}`);
+  ask<PrintedTest | PrintedQuiz>(
+    `/prints?id=${id}&figures=${FIGURES.toString()}`,
+  );
 
-/** The test, the key with the solutions, and both together. */
-export type PrintFile = "test" | "key" | "all";
+/**
+ * The test or quiz, the answers (with the solutions of a test), the explanations of a quiz's topics,
+ * and all together.
+ */
+export type PrintFile = "test" | "key" | "lessons" | "all";
+export const TEST_FILES = ["test", "key", "all"] as const;
+export const QUIZ_FILES = ["lessons", "test", "key", "all"] as const;
+export const filesOf = ({ subject }: Pick<PrintSummary, "subject">) =>
+  subject === "worksheet" ? QUIZ_FILES : TEST_FILES;
 
 /** The PDF as it was stored, zipped, or null if it must be drawn again. */
 export const getPrintFile = async (id: string, file: PrintFile) =>
@@ -66,5 +125,7 @@ export const getPrintFile = async (id: string, file: PrintFile) =>
   null;
 
 /** Files that are stored already stay as they are. */
-export const savePrintFiles = (id: string, files: Record<PrintFile, string>) =>
-  ask("/prints/files", { id, files });
+export const savePrintFiles = (
+  id: string,
+  files: Partial<Record<PrintFile, string>>,
+) => ask("/prints/files", { id, files });

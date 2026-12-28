@@ -24,7 +24,7 @@ const WHITE = "currentColor";
 const BROWN = "#9C503E";
 const LAYERS = [DEEP, WHITE, "#D8735A", "#FBDDD6", BROWN];
 
-const Label = ({
+export const Label = ({
   x,
   y,
   size = 16,
@@ -49,7 +49,7 @@ const Label = ({
   </SvgText>
 );
 
-const Picture = ({
+export const Picture = ({
   width,
   height,
   label,
@@ -74,7 +74,7 @@ const Picture = ({
   </View>
 );
 
-const Caption = ({ children }: { children: string }) => (
+export const Caption = ({ children }: { children: string }) => (
   <Maths size={16} weight={600} color={INK} align="center">
     {children}
   </Maths>
@@ -142,7 +142,7 @@ const Grid = ({
   </View>
 );
 
-const NeighborSums = () => {
+export const NeighborSums = () => {
   const size = 54;
   const gap = 10;
   const step = size + gap;
@@ -200,7 +200,7 @@ const NeighborSums = () => {
 };
 
 /** Adding or subtracting in columns, with the carries on top. */
-const Columns = ({
+export const Columns = ({
   carries,
   rows,
   answer,
@@ -492,6 +492,33 @@ const DotShape = () => {
   );
 };
 
+export const PLACES = [
+  ["36s", "1", "36"],
+  ["6s", "2", "12"],
+  ["1s", "5", "5"],
+];
+export const PLACES_CAPTION = "36 + 12 + 5 = 53";
+
+/** What each digit of 125 in base 6 is worth. */
+export const PlaceValues = () => (
+  <View className="gap-3">
+    <View className="flex-row justify-center gap-3">
+      {PLACES.map(([place, digit, value]) => (
+        <View key={place} className="items-center gap-1.5">
+          <Maths size={16} weight={500} color={INK}>
+            {place}
+          </Maths>
+          <Square size={72}>{digit}</Square>
+          <Square size={50} width={72} isDark>
+            {value}
+          </Square>
+        </View>
+      ))}
+    </View>
+    <Caption>{PLACES_CAPTION}</Caption>
+  </View>
+);
+
 /** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
   eleven: <NeighborSums />,
@@ -600,28 +627,7 @@ export const PICTURES: Record<string, ReactNode> = {
       </Label>
     </Picture>
   ),
-  places: (
-    <View className="gap-3">
-      <View className="flex-row justify-center gap-3">
-        {[
-          ["36s", "1", "36"],
-          ["6s", "2", "12"],
-          ["1s", "5", "5"],
-        ].map(([place, digit, value]) => (
-          <View key={place} className="items-center gap-1.5">
-            <Maths size={16} weight={500} color={INK}>
-              {place}
-            </Maths>
-            <Square size={72}>{digit}</Square>
-            <Square size={50} width={72} isDark>
-              {value}
-            </Square>
-          </View>
-        ))}
-      </View>
-      <Caption>36 + 12 + 5 = 53</Caption>
-    </View>
-  ),
+  places: <PlaceValues />,
   addcol: (
     <Columns
       carries={["", "1", ""]}

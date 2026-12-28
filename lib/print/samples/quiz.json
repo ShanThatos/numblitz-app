@@ -1,0 +1,632 @@
+{
+  "quiz": {
+    "id": "5a3c7",
+    "subject": "worksheet",
+    "level": null,
+    "created_at": "2026-12-28T14:00:00Z",
+    "topics": [
+      { "name": "squaring_ending_in_5", "count": 8 },
+      { "name": "multiplying_by_11", "count": 6 },
+      { "name": "working_together", "count": 6 }
+    ],
+    "shuffled": false,
+    "questions": [
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$155^2$",
+        "choices": null,
+        "answer": "$24025$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$85^2$",
+        "choices": null,
+        "answer": "$7225$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$295^2$",
+        "choices": null,
+        "answer": "$87025$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$95^2$",
+        "choices": null,
+        "answer": "$9025$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$135^2$",
+        "choices": null,
+        "answer": "$18225$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$115^2$",
+        "choices": null,
+        "answer": "$13225$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$145^2$",
+        "choices": null,
+        "answer": "$21025$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "squaring_ending_in_5",
+        "question": "$45^2$",
+        "choices": null,
+        "answer": "$2025$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$111 \\times 348$",
+        "choices": null,
+        "answer": "$38628$",
+        "format": "number",
+        "units": "",
+        "rtl": true,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$11 \\times 287$",
+        "choices": null,
+        "answer": "$3157$",
+        "format": "number",
+        "units": "",
+        "rtl": true,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$849 \\times 111$",
+        "choices": null,
+        "answer": "$94239$",
+        "format": "number",
+        "units": "",
+        "rtl": true,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$11 \\times 1306$",
+        "choices": null,
+        "answer": "$14366$",
+        "format": "number",
+        "units": "",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$769 \\times 111$",
+        "choices": null,
+        "answer": "$85359$",
+        "format": "number",
+        "units": "",
+        "rtl": true,
+        "any_form": false
+      },
+      {
+        "name": "multiplying_by_11",
+        "question": "$11 \\times 764$",
+        "choices": null,
+        "answer": "$8404$",
+        "format": "number",
+        "units": "",
+        "rtl": true,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "$4$ workers build a wall in $5$ days. At the same speed, how many days do $2$ workers need?",
+        "choices": null,
+        "answer": "$10$",
+        "format": "number",
+        "units": "days",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "One printer can print the flyers in $15$ hours, and another in $10$ hours. How many hours do both need together?",
+        "choices": null,
+        "answer": "$6$",
+        "format": "number",
+        "units": "hours",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "One hose can fill a tank in $24$ hours, and another in $12$ hours. How many hours do both need together?",
+        "choices": null,
+        "answer": "$8$",
+        "format": "number",
+        "units": "hours",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "One printer can print the flyers in $12$ hours, and another in $24$ hours. How many hours do both need together?",
+        "choices": null,
+        "answer": "$8$",
+        "format": "number",
+        "units": "hours",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "One hose can fill a tank in $21$ hours, and another in $42$ hours. How many hours do both need together?",
+        "choices": null,
+        "answer": "$14$",
+        "format": "number",
+        "units": "hours",
+        "rtl": false,
+        "any_form": false
+      },
+      {
+        "name": "working_together",
+        "question": "One printer can print the flyers in $20$ hours, and another in $60$ hours. How many hours do both need together?",
+        "choices": null,
+        "answer": "$15$",
+        "format": "number",
+        "units": "hours",
+        "rtl": false,
+        "any_form": false
+      }
+    ]
+  },
+  "topics": [
+    {
+      "name": "multiplying_by_11",
+      "category_name": "multiplying",
+      "title": "Multiplying by 11",
+      "lesson": {
+        "find": ["times 11"],
+        "idea": "Write the last digit, add each pair of neighbors, then write the first digit.",
+        "sections": [
+          {
+            "why": [
+              "11 is $10 + 1$, so the number is added to itself, one place over: $4320 + 432 = 4752$"
+            ],
+            "label": "By $11$",
+            "parts": [
+              ["first", "$a$"],
+              ["add", "$a + b$"],
+              ["add", "$b + c$"],
+              ["last", "$c$"]
+            ],
+            "steps": [
+              {
+                "do": "Write the last digit.",
+                "math": ["Write $\\underline{2}$"],
+                "soFar": "___[2]"
+              },
+              {
+                "do": "Add the last two digits. Write the ones digit and carry the rest.",
+                "math": ["$3 + 2 = 5$", "Write $\\underline{5}$"],
+                "soFar": "__[5]2"
+              },
+              {
+                "do": "Move left and add the next two digits, plus any carry. Repeat until you reach the first digit.",
+                "math": ["$4 + 3 = 7$", "Write $\\underline{7}$"],
+                "soFar": "_[7]52"
+              },
+              {
+                "do": "Write the first digit, plus any carry.",
+                "math": ["Write $\\underline{4}$"],
+                "soFar": "[4]752"
+              }
+            ],
+            "answer": "$4752$",
+            "formula": ["$abc \\times 11$"],
+            "picture": "eleven",
+            "problem": "$432 × 11$",
+            "examples": [
+              {
+                "when": "A 2-digit number with a carry",
+                "steps": [
+                  { "math": ["Write $\\underline{8}$"], "soFar": "__[8]" },
+                  {
+                    "math": [
+                      "$7 + 8 = 15$",
+                      "Write $\\underline{5}$, carry $\\boxed{1}$"
+                    ],
+                    "soFar": "_[5]8"
+                  },
+                  { "math": ["No more pairs"] },
+                  {
+                    "math": ["$7 + \\boxed{1} = 8$", "Write $\\underline{8}$"],
+                    "soFar": "[8]58"
+                  }
+                ],
+                "answer": "$858$",
+                "problem": "$11 × 78$"
+              },
+              {
+                "when": "Four digits, carry at the end",
+                "steps": [
+                  { "math": ["Write $\\underline{5}$"], "soFar": "____[5]" },
+                  {
+                    "math": ["$2 + 5 = 7$", "Write $\\underline{7}$"],
+                    "soFar": "___[7]5"
+                  },
+                  {
+                    "math": [
+                      "$4 + 2 = 6$",
+                      "Write $\\underline{6}$",
+                      "$8 + 4 = 12$",
+                      "Write $\\underline{2}$, carry $\\boxed{1}$"
+                    ],
+                    "soFar": "_[26]75"
+                  },
+                  {
+                    "math": ["$8 + \\boxed{1} = 9$", "Write $\\underline{9}$"],
+                    "soFar": "[9]2675"
+                  }
+                ],
+                "answer": "$92675$",
+                "problem": "$8425 × 11$"
+              },
+              {
+                "when": "Carry again and again",
+                "steps": [
+                  { "math": ["Write $\\underline{8}$"], "soFar": "____[8]" },
+                  {
+                    "math": [
+                      "$9 + 8 = 17$",
+                      "Write $\\underline{7}$, carry $\\boxed{1}$"
+                    ],
+                    "soFar": "___[7]8"
+                  },
+                  {
+                    "math": [
+                      "$3 + 9 + \\boxed{1} = 13$",
+                      "Write $\\underline{3}$, carry $\\boxed{1}$",
+                      "$2 + 3 + \\boxed{1} = 6$",
+                      "Write $\\underline{6}$"
+                    ],
+                    "soFar": "_[63]78"
+                  },
+                  { "math": ["Write $\\underline{2}$"], "soFar": "[2]6378" }
+                ],
+                "answer": "$26378$",
+                "problem": "$2398 × 11$"
+              }
+            ],
+            "rightToLeft": true
+          },
+          {
+            "why": [
+              "111 is $100 + 10 + 1$, so three shifted copies are added: $23400 + 2340 + 234 = 25974$"
+            ],
+            "find": ["times 111"],
+            "label": "By $111$",
+            "parts": [
+              ["first", "$a$"],
+              ["add", "$a + b$"],
+              ["add all", "$a + b + c$"],
+              ["add", "$b + c$"],
+              ["last", "$c$"]
+            ],
+            "steps": [
+              {
+                "do": "Write the last digit.",
+                "math": ["Write $\\underline{4}$"],
+                "soFar": "____[4]"
+              },
+              {
+                "do": "Add the last two digits. Write the ones digit and carry the rest.",
+                "math": ["$3 + 4 = 7$", "Write $\\underline{7}$"],
+                "soFar": "___[7]4"
+              },
+              {
+                "do": "Add all three digits, plus any carry.",
+                "math": ["$2 + 3 + 4 = 9$", "Write $\\underline{9}$"],
+                "soFar": "__[9]74"
+              },
+              {
+                "do": "Add the first two digits, plus any carry.",
+                "math": ["$2 + 3 = 5$", "Write $\\underline{5}$"],
+                "soFar": "_[5]974"
+              },
+              {
+                "do": "Write the first digit, plus any carry.",
+                "math": ["Write $\\underline{2}$"],
+                "soFar": "[2]5974"
+              }
+            ],
+            "answer": "$25974$",
+            "formula": ["$abc \\times 111$"],
+            "problem": "$234 × 111$",
+            "examples": [
+              {
+                "when": "Carry in every step",
+                "steps": [
+                  { "math": ["Write $\\underline{7}$"], "soFar": "____[7]" },
+                  {
+                    "math": [
+                      "$8 + 7 = 15$",
+                      "Write $\\underline{5}$, carry $\\boxed{1}$"
+                    ],
+                    "soFar": "___[5]7"
+                  },
+                  {
+                    "math": [
+                      "$6 + 8 + 7 + \\boxed{1} = 22$",
+                      "Write $\\underline{2}$, carry $\\boxed{2}$"
+                    ],
+                    "soFar": "__[2]57"
+                  },
+                  {
+                    "math": [
+                      "$6 + 8 + \\boxed{2} = 16$",
+                      "Write $\\underline{6}$, carry $\\boxed{1}$"
+                    ],
+                    "soFar": "_[6]257"
+                  },
+                  {
+                    "math": ["$6 + \\boxed{1} = 7$", "Write $\\underline{7}$"],
+                    "soFar": "[7]6257"
+                  }
+                ],
+                "answer": "$76257$",
+                "problem": "$687 × 111$"
+              },
+              {
+                "when": "A 2-digit number: think of 45 as 045",
+                "steps": [
+                  { "math": ["Write $\\underline{5}$"], "soFar": "___[5]" },
+                  {
+                    "math": ["$4 + 5 = 9$", "Write $\\underline{9}$"],
+                    "soFar": "__[9]5"
+                  },
+                  {
+                    "math": ["$0 + 4 + 5 = 9$", "Write $\\underline{9}$"],
+                    "soFar": "_[9]95"
+                  },
+                  {
+                    "math": ["$0 + 4 = 4$", "Write $\\underline{4}$"],
+                    "soFar": "[4]995"
+                  },
+                  { "math": ["Nothing left to write"] }
+                ],
+                "answer": "$4995$",
+                "problem": "$111 × 45$"
+              }
+            ],
+            "rightToLeft": true
+          }
+        ]
+      },
+      "tab": "mental"
+    },
+    {
+      "name": "squaring_ending_in_5",
+      "category_name": "strategies",
+      "title": "Squaring Numbers Ending in 5",
+      "lesson": {
+        "find": ["squaring"],
+        "idea": "The answer always ends in 25.",
+        "sections": [
+          {
+            "why": [
+              "$(10a + 5)^2$",
+              "$= 100a^2 + 100a + 25$",
+              "$= 100a(a + 1) + 25$"
+            ],
+            "parts": [
+              ["Left", "$a \\times (a + 1)$"],
+              ["Right", "$25$"]
+            ],
+            "steps": [
+              {
+                "do": "Write 25.",
+                "math": ["Write $\\underline{25}$"],
+                "soFar": "__[25]"
+              },
+              {
+                "do": "Ignore the 5. Multiply what is left by the next number. Write it down.",
+                "math": ["$6 × (6 + 1) = 42$", "Write $\\underline{42}$"],
+                "soFar": "[42]25"
+              }
+            ],
+            "answer": "$4225$",
+            "formula": ["$a5^2$"],
+            "problem": "$65^{2}$",
+            "examples": [
+              {
+                "when": "A small number",
+                "steps": [
+                  { "math": ["Write $\\underline{25}$"], "soFar": "_[25]" },
+                  {
+                    "math": ["$1 × (1 + 1) = 2$", "Write $\\underline{2}$"],
+                    "soFar": "[2]25"
+                  }
+                ],
+                "answer": "$225$",
+                "problem": "$15^{2}$"
+              },
+              {
+                "when": "Three digits: 20 is left",
+                "steps": [
+                  { "math": ["Write $\\underline{25}$"], "soFar": "___[25]" },
+                  {
+                    "math": [
+                      "$20 × (20 + 1) = 420$",
+                      "Write $\\underline{420}$"
+                    ],
+                    "soFar": "[420]25"
+                  }
+                ],
+                "answer": "$42025$",
+                "problem": "$205^{2}$"
+              }
+            ],
+            "rightToLeft": true
+          }
+        ]
+      },
+      "tab": "mental"
+    },
+    {
+      "name": "working_together",
+      "category_name": "misc",
+      "title": "Working Together",
+      "lesson": {
+        "idea": "Add what each one does in one hour.",
+        "inside": "Hoses, painters, machines",
+        "sections": [
+          {
+            "why": [
+              "**Together, rates add up**",
+              "One hose fills a tank in 20 hours, so it fills $\\frac{1}{20}$ of it each hour. Another needs 30 hours, so it fills $\\frac{1}{30}$ each hour. Add what they do in **one hour**.",
+              "$\\frac{1}{20} + \\frac{1}{30} = \\frac{5}{60} = \\frac{1}{12}$",
+              "Each hour they fill $\\frac{1}{12}$ of the tank, so together they need 12 hours."
+            ],
+            "label": "The idea",
+            "learn": [
+              {
+                "math": [
+                  "$\\frac{1}{20} + \\frac{1}{30} = \\frac{5}{60} = \\frac{1}{12}$"
+                ],
+                "text": [
+                  "One hose fills a tank in 20 hours, so it fills $\\frac{1}{20}$ of it each hour. Another needs 30 hours, so it fills $\\frac{1}{30}$ each hour. Add what they do in **one hour**."
+                ],
+                "after": [
+                  "Each hour they fill $\\frac{1}{12}$ of the tank, so together they need 12 hours."
+                ],
+                "title": "Together, rates add up"
+              }
+            ],
+            "steps": [],
+            "formula": ["$\\dfrac{1}{20} + \\dfrac{1}{30} = \\dfrac{1}{12}$"]
+          },
+          {
+            "why": [
+              "In one hour the first does $\\frac{1}{a}$ of the job and the second does $\\frac{1}{b}$. Add those, and turn the fraction over."
+            ],
+            "find": ["work problems", "pipes", "hoses"],
+            "label": "Both together",
+            "steps": [
+              {
+                "do": "Divide both by what they share, to make them small.",
+                "math": ["$20 ÷ 10 = 2$", "$30 ÷ 10 = 3$"]
+              },
+              {
+                "do": "Put the product over the sum.",
+                "math": ["$\\dfrac{2 × 3}{2 + 3} = \\frac{6}{5}$"]
+              },
+              {
+                "do": "Multiply by what you divided by.",
+                "math": ["$10 × \\frac{6}{5} = 12$"]
+              }
+            ],
+            "answer": "$12$",
+            "formula": ["$\\text{together} = \\dfrac{a \\times b}{a + b}$"],
+            "problem": "One hose fills a tank in $20$ hours, and another in $30$ hours. How many hours do both need together?",
+            "examples": [
+              {
+                "when": "One is three times the other",
+                "steps": [
+                  { "math": ["$8 ÷ 8 = 1$", "$24 ÷ 8 = 3$"] },
+                  { "math": ["$\\dfrac{1 × 3}{1 + 3} = \\frac{3}{4}$"] },
+                  { "math": ["$8 × \\frac{3}{4} = 6$"] }
+                ],
+                "answer": "$6$",
+                "problem": "One pump fills a pool in $8$ hours, and another in $24$ hours. How many hours do both need together?"
+              },
+              {
+                "when": "They share a smaller number",
+                "steps": [
+                  { "math": ["$15 ÷ 5 = 3$", "$10 ÷ 5 = 2$"] },
+                  { "math": ["$\\dfrac{3 × 2}{3 + 2} = \\frac{6}{5}$"] },
+                  { "math": ["$5 × \\frac{6}{5} = 6$"] }
+                ],
+                "answer": "$6$",
+                "problem": "One printer needs $15$ hours for a job, and another needs $10$ hours. How many hours do both need together?"
+              }
+            ]
+          },
+          {
+            "find": ["work problems", "inverse proportion"],
+            "label": "More workers",
+            "steps": [
+              {
+                "do": "Let $x$ be the days. Workers $×$ days is the same both times, because the job is the same.",
+                "math": ["$4x = 6 \\times 10 = 60$"]
+              },
+              {
+                "do": "Divide by the new number of workers.",
+                "math": ["$x = 60 \\div 4 = 15$"]
+              }
+            ],
+            "answer": "$15$",
+            "formula": [
+              "$\\text{workers} \\times \\text{days} = \\text{the whole job}$"
+            ],
+            "problem": "$6$ workers build a wall in $10$ days. At the same speed, how many days do $4$ workers need?",
+            "examples": [
+              {
+                "when": "More workers need fewer days",
+                "steps": [
+                  { "math": ["$10x = 5 \\times 12 = 60$"] },
+                  { "math": ["$x = 60 \\div 10 = 6$"] }
+                ],
+                "answer": "$6$",
+                "problem": "$5$ painters paint a bridge in $12$ days. At the same speed, how many days do $10$ painters need?"
+              },
+              {
+                "when": "Machines, the same way",
+                "steps": [
+                  { "math": ["$6x = 8 \\times 9 = 72$"] },
+                  { "math": ["$x = 72 \\div 6 = 12$"] }
+                ],
+                "answer": "$12$",
+                "problem": "$8$ machines pack the boxes in $9$ days. At the same speed, how many days do $6$ machines need?"
+              }
+            ]
+          }
+        ]
+      },
+      "tab": "problems"
+    }
+  ]
+}
