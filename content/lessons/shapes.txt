@@ -1072,7 +1072,7 @@ learn Two centers make circles
 say The incenter is the center of the circle that fits **inside**. The circumcenter is the center of the circle that goes **around**, through all three corners.
 table Which lines meet where : medians > centroid ; altitudes > orthocenter ; angle bisectors > incenter ; perpendicular bisectors > circumcenter
 ## Medians: centroid
-find median, centroid, balance point
+find median of a triangle, centroid, balance point
 picture centroid : The three medians meet at the centroid
 = $\text{corner to centroid} = \frac{2}{3} \text{ of the median}$
 @ A median goes from a corner to the middle of the other side
@@ -1092,7 +1092,7 @@ check `(${(1+4+7)/3}, ${(2+9+1)/3})`
 - (2 + 9 + 1) ÷ 3 = 4
 tip The centroid is the balance point. A cardboard triangle rests on a pencil there.
 ## Altitudes: orthocenter
-find altitude, height, orthocenter
+find altitude of a triangle, height of a triangle, orthocenter
 picture orthocenter : The three altitudes meet at the orthocenter
 learn An altitude is a height
 say It goes from a corner to the opposite side, and meets it at a right angle. “Ortho” means right, as in right angle.
