@@ -848,6 +848,84 @@ check 18
 - 2 × 2 makes the square, so take 1 × 4 = 4. The sides are 3 and 6 ; 3 × 6 = 18
 tip Many people know this as **Simon’s Favorite Factoring Trick**.
 
+# binomial_theorem
+> Multiply out a power such as $(x + y)^5$, or find only the term you need.
+inside One term, sum of coefficients
+find binomial expansion, expanding a power, powers of a sum, Pascal
+## The idea
+= $(x + y)^n = \dbinom{n}{0} x^n + \dbinom{n}{1} x^{n - 1}y + \dots + \dbinom{n}{n} y^n$
+learn Look at the pattern
+show $(x + y)^2 = x^2 + 2xy + y^2$ ; $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$ ; $(x + y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$
+say In each term, the power of $x$ goes down by 1 and the power of $y$ goes up by 1.
+say The number in front of the letters is the **coefficient**. The coefficients are a row of Pascal’s triangle: 1, 4, 6, 4, 1.
+learn Where does the 6 come from?
+say $(x + y)^4$ is four parentheses multiplied. Each one gives an $x$ or a $y$. For $x^2y^2$, choose which 2 of the 4 give the $y$.
+show $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+## One term
+find coefficient, coefficient of a term
+= $\text{one term of } (a + b)^n = \dbinom{n}{k}\, a^{n - k}\, b^k$
+@ $k$ = how many of the parentheses give $b$
+when They ask for one coefficient. You don’t need to multiply everything out
+? What is the coefficient of $x^2$ when $(x + 3)^4$ is multiplied out? ==> 54
+check 6*3**2
+1. Write the term. For $x^2$, 2 of the 4 parentheses give $x$ and the other 2 give 3.
+- $\dbinom{4}{2} \times x^2 \times 3^2$
+2. Count the ways to choose.
+- $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+3. Multiply the numbers.
+- 6 × 3^2 = 6 × 9 = 54
++ Two letters: the powers tell you $k$ : What is the coefficient of $x^3y^2$ when $(x + y)^5$ is multiplied out? ==> 10
+check 10
+- $\dbinom{5}{2} \times x^3 \times y^2$
+- $\dbinom{5}{2} = \dfrac{5 \times 4}{2 \times 1} = 10$
+- There are no other numbers, so it stays 10
++ Numbers in front, and a minus: they get the power too : What is the coefficient of $x^2$ when $(2x - 5)^3$ is multiplied out? ==> −60
+check 3*2**2*-5
+- $\dbinom{3}{1} \times (2x)^2 \times (-5)$
+- $\dbinom{3}{1} = 3$
+- 3 × 2^2 × (−5) = 3 × 4 × (−5) = −60
+tip With a minus, the signs take turns: an odd power of the second part is negative, and an even power is positive.
+## Sum of coefficients
+find sum of the coefficients, number of terms
+= $\text{sum for } (ax + by)^n = (a + b)^n$
+when They ask for all the coefficients together
+? What is the sum of all coefficients when $(2x + y)^5$ is multiplied out? ==> 243
+check (2+1)**5
+1. Put 1 in place of each letter. Every power of 1 is 1, so only the coefficients are left, added up.
+- 2 + 1 = 3
+2. Take the power.
+- 3^5 = 243
++ With a minus: subtract : What is the sum of all coefficients when $(3x - y)^6$ is multiplied out? ==> 64
+check (3-1)**6
+- 3 − 1 = 2
+- 2^6 = 64
++ Only one letter: the other number stays as it is : What is the sum of all coefficients when $(2x + 3)^3$ is multiplied out? ==> 125
+check (2+3)**3
+- 2 + 3 = 5
+- 5^3 = 125
+tip $(x + y)^n$ has $n + 1$ terms, because the power of $y$ can be any number from 0 to $n$.
+## Constant term
+find constant term, term without x
+when They ask for the **constant term**: the one without $x$
+? What is the constant term when $\left(x + \frac{2}{x}\right)^4$ is multiplied out? ==> 24
+check 6*2**2
+1. Let $k$ parentheses give $\frac{2}{x}$. The others give $x$. The $x$ cancels when both powers are equal.
+- $4 - k = k$, so $k = 2$
+2. Count the ways to choose.
+- $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+3. Multiply by the numbers.
+- 6 × 2^2 = 6 × 4 = 24
++ With $x^2$: each one counts twice : What is the constant term when $\left(x^2 + \frac{1}{x}\right)^6$ is multiplied out? ==> 15
+check 15
+- $2(6 - k) = k$, so $k = 4$
+- $\dbinom{6}{4} = \dbinom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$
+- 15 × 1^4 = 15
++ With a minus: it belongs to the number : What is the constant term when $\left(x - \frac{3}{x}\right)^4$ is multiplied out? ==> 54
+check 6*(-3)**2
+- $4 - k = k$, so $k = 2$
+- $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
+- 6 × (−3)^2 = 6 × 9 = 54
+
 # absolute_value
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
 inside Equations, inequalities
