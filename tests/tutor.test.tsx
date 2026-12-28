@@ -90,6 +90,7 @@ jest.mock("~/api/tutor", () => ({
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
+  largePhoto: () => undefined,
   useTutorPhoto: (id?: string) => ({
     data: id && { type: "image/jpeg", data: "QUJD" },
   }),

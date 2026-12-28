@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTutorPhoto } from "~/api/tutor";
+import { largePhoto, useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
@@ -121,7 +121,7 @@ export interface Carried {
 /** Sends something that was typed before, with its photo. */
 export const CarryButton = ({
   asked: { text, photo: id },
-  photo,
+  photo: sent,
   children,
   onPress,
 }: {
@@ -131,6 +131,7 @@ export const CarryButton = ({
   children: string;
   onPress: (carried: Carried) => void;
 }) => {
+  const photo = sent ?? largePhoto(id);
   const { data, isLoading } = useTutorPhoto(photo ? undefined : id);
   return (
     <Button
