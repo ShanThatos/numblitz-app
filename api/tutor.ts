@@ -1,4 +1,5 @@
 import {
+  QueryClient,
   useIsMutating,
   useMutation,
   useQuery,
@@ -121,25 +122,20 @@ export const useTutorChats = () => {
   });
 };
 
-const NOTE = "tutor-note";
+/** Emails the parent who gave permission a code to delete all that the tutor has, and gives their address. */
+export const sendClearCode = () =>
+  askTutor<{ id: string; email: string }>("/clear/code", {});
 
-/** What the tutor wrote down about the student. Null for an account where it keeps no note. */
-export const useTutorNote = () => {
-  const { session } = useSession();
-  return useQuery({
-    queryKey: [NOTE, session?.user.id],
-    queryFn: () => askTutor<{ note: string | null }>("/note"),
-    enabled: !!session,
-    retry: isWorthRepeating,
-  });
+export const enterClearCode = async (id: string, code: string) => {
+  await askTutor("/clear/enter", { id, code });
+  return null;
 };
 
-export const useClearTutorNote = () => {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: () => askTutor("/note/clear", {}),
-    onSuccess: () => client.invalidateQueries({ queryKey: [NOTE] }),
-  });
+/** After everything was deleted. */
+export const forgetTutor = (client: QueryClient) => {
+  client.removeQueries({ queryKey: ["tutor-photo"] });
+  void client.resetQueries({ queryKey: ["tutor-chats"] });
+  void client.resetQueries({ queryKey: ["tutor"] });
 };
 
 const photoKey = (user: string | undefined, id: string | undefined) => [
@@ -265,7 +261,6 @@ export const useSay = (onStart: (chat: string) => void) => {
     onSettled: () => {
       // Nobody has to wait for the names.
       void client.invalidateQueries({ queryKey: names });
-      void client.invalidateQueries({ queryKey: [NOTE] });
     },
   });
   return {

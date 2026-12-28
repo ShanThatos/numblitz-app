@@ -14,7 +14,7 @@ export function ChatDrawer({
   onClose,
   onNew,
   onChoose,
-  onNote,
+  onClear,
   ...names
 }: ChatNamesProps & { open: boolean; onClose: () => void }) {
   // Asks for them before it is opened, so that they are usually there.
@@ -51,9 +51,9 @@ export function ChatDrawer({
               onClose();
               onChoose(id);
             }}
-            onNote={() => {
+            onClear={() => {
               onClose();
-              onNote();
+              onClear();
             }}
           />
         </ScrollView>
