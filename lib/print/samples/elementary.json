@@ -835,11 +835,11 @@
       {
         "steps": [
           {
-            "do": "386 is 14 less than 400. Take away 400.",
+            "do": "386 is 14 less than 400. Subtract 400.",
             "math": ["$654 - 400 = 254$"]
           },
           {
-            "do": "That took away 14 too much, so add 14 back.",
+            "do": "That subtracts 14 too much, so add 14 back.",
             "math": ["$254 + 14 = 268$"]
           }
         ]
@@ -879,9 +879,9 @@
     [
       {
         "steps": [
-          { "do": "Take away 60 times 9.", "math": ["$615 - 540 = 75$"] },
+          { "do": "Subtract 60 times 9.", "math": ["$615 - 540 = 75$"] },
           {
-            "do": "Then take away 8 times 9. What is left is less than 9.",
+            "do": "Then subtract 8 times 9. What is left is less than 9.",
             "math": ["$75 - 72 = 3$"]
           }
         ]
@@ -1026,7 +1026,7 @@
             "soFar": "[93]___"
           },
           {
-            "do": "Nothing is left over, so the last 3 digits are 000.",
+            "do": "There is no remainder, so the last 3 digits are 000.",
             "math": ["Write $\\underline{000}$"],
             "soFar": "93[000]"
           }
@@ -1066,7 +1066,7 @@
             "math": ["$90 + 1 = 91$"]
           },
           {
-            "do": "February has only 28, so take away 2.",
+            "do": "February has only 28, so subtract 2.",
             "math": ["$91 - 2 = 89$"]
           }
         ]
@@ -1120,7 +1120,7 @@
             "math": ["$2 \\times 7 = 14$"]
           },
           {
-            "do": "Add the 6 pieces from the fraction. The bottom stays 7.",
+            "do": "Add the 6 pieces from the fraction. The denominator stays 7.",
             "math": ["$14 + 6 = 20$, so $2\\frac{6}{7} = \\frac{20}{7}$"]
           }
         ]
@@ -1135,24 +1135,27 @@
             "math": [
               "$6 \\times 9 = 54$",
               "Write $\\underline{4}$, carry $\\boxed{5}$"
-            ]
+            ],
+            "soFar": "___[4]"
           },
           {
-            "do": "**Cross:** multiply the two outside digits, then the two inside digits, and add. Add the carry.",
+            "do": "**Cross:** multiply the two outside digits, then the two inside digits. Add both products and the carry.",
             "math": [
-              "$3 \\times 9 = 27$ and $6 \\times 3 = 18$",
-              "$27 + 18 = 45$",
-              "$45 + \\boxed{5} = 50$",
+              "$3 \\times 9 = 27$",
+              "$6 \\times 3 = 18$",
+              "$27 + 18 + \\boxed{5} = 50$",
               "Write $\\underline{0}$, carry $\\boxed{5}$"
-            ]
+            ],
+            "soFar": "__[0]4"
           },
           {
             "do": "**Tens:** multiply the tens digits, and add the carry.",
             "math": [
               "$3 \\times 3 = 9$",
               "$9 + \\boxed{5} = 14$",
-              "Write $\\underline{14}$. That makes $1404$"
-            ]
+              "Write $\\underline{14}$"
+            ],
+            "soFar": "[14]04"
           }
         ]
       }
@@ -1218,7 +1221,7 @@
             "soFar": "__[12]"
           },
           {
-            "do": "96 is 4 below 100, so take 4 away from 97. Write that in front.",
+            "do": "96 is 4 below 100, so subtract 4 from 97. Write that in front.",
             "math": ["$97 - 4 = 93$", "Write $\\underline{93}$"],
             "soFar": "[93]12"
           }
@@ -1230,13 +1233,10 @@
         "name": "Multiplying by 75",
         "steps": [
           {
-            "do": "Four 75s make 300. So divide 118 by 4 to see how many 300s there are.",
-            "math": ["$118 \\div 4 = 29\\text{ R}2$", "$29 \\times 300 = 8700$"]
+            "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 118, divide by 4, then multiply by 3.",
+            "math": ["$118 \\div 4 = 29.5$", "$29.5 \\times 3 = 88.5$"]
           },
-          {
-            "do": "The remainder is 2, so two more 75s are left. Add them.",
-            "math": ["$2 \\times 75 = 150$", "$8700 + 150 = 8850$"]
-          }
+          { "do": "Multiply by 100.", "math": ["$88.5 \\times 100 = 8850$"] }
         ]
       }
     ],
@@ -1302,7 +1302,11 @@
         "name": "Difference of Squares",
         "steps": [
           {
-            "do": "The number halfway between them is 36. Both are 2 away from it.",
+            "do": "Find the number halfway between them: add them, and take half.",
+            "math": ["$34 + 38 = 72$", "$72 \\div 2 = 36$"]
+          },
+          {
+            "do": "Find how far each number is from 36.",
             "math": ["$38 - 36 = 2$ and $36 - 34 = 2$"]
           },
           {
@@ -1317,12 +1321,15 @@
         "name": "Comparing Fractions",
         "steps": [
           {
-            "do": "Change the fraction to a decimal.",
-            "math": ["$\\frac{2}{9} = .\\overline{2} = .222\\dots$"]
+            "do": "Cross multiply: each numerator times the other denominator.",
+            "math": [
+              "$\\frac{21}{100}$: $21 \\times 9 = 189$",
+              "$\\frac{2}{9}$: $2 \\times 100 = 200$"
+            ]
           },
           {
-            "do": "Compare digit by digit, from the left.",
-            "math": ["$.\\overline{2} > .21$, so $\\frac{2}{9}$ is larger"]
+            "do": "Each product belongs to the fraction whose numerator you used. So the larger product shows the larger fraction.",
+            "math": ["$200 > 189$, so $\\frac{2}{9}$ is larger"]
           }
         ]
       }
@@ -1490,7 +1497,7 @@
             "soFar": "___[154]"
           },
           {
-            "do": "986 is 14 below 1000, so take 14 away from 989. Write that in front.",
+            "do": "986 is 14 below 1000, so subtract 14 from 989. Write that in front.",
             "math": ["$989 - 14 = 975$", "Write $\\underline{975}$"],
             "soFar": "[975]154"
           }
@@ -1536,7 +1543,10 @@
             "do": "Use the rule $a^2 - b^2 = (a + b)(a - b)$. Add the two numbers.",
             "math": ["$95 + 5 = 100$"]
           },
-          { "do": "Subtract them.", "math": ["$95 - 5 = 90$"] },
+          {
+            "do": "Subtract them, in the same order.",
+            "math": ["$95 - 5 = 90$"]
+          },
           {
             "do": "Multiply the two results.",
             "math": ["$100 \\times 90 = 9000$"]
@@ -1565,11 +1575,11 @@
         "name": "Adding & Subtracting Fractions",
         "steps": [
           {
-            "do": "3 goes into 9, so use 9 as the bottom.",
+            "do": "3 goes into 9, so use 9 as the denominator.",
             "math": ["$\\frac{4}{3} = \\frac{12}{9}$"]
           },
           {
-            "do": "Add the tops.",
+            "do": "Add the numerators.",
             "math": ["$\\frac{12}{9} + \\frac{7}{9} = \\frac{19}{9}$"]
           },
           {
@@ -1612,11 +1622,11 @@
         "name": "Probability",
         "steps": [
           {
-            "do": "There are four jacks in the deck, one in each suit.",
+            "do": "There are 4 jacks in the deck, one in each suit.",
             "math": ["$4$ cards"]
           },
           {
-            "do": "Put 4 over all 52 cards, and simplify.",
+            "do": "Put them over all 52 cards, and simplify.",
             "math": ["$\\frac{4}{52} = \\frac{1}{13}$"]
           }
         ]

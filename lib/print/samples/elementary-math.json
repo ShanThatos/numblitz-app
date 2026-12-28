@@ -1055,11 +1055,11 @@
       {
         "steps": [
           {
-            "do": "For fifteenths, the bottom must be 15. See what you multiply 5 by to get 15.",
+            "do": "For fifteenths, the denominator must be 15. See what you multiply 5 by to get 15.",
             "math": ["$15 \\div 5 = 3$"]
           },
           {
-            "do": "Do the same to the top. Then the fraction keeps its value.",
+            "do": "Do the same to the numerator. Then the fraction keeps its value.",
             "math": ["$1 \\times 3 = 3$, so $\\frac{1}{5} = \\frac{3}{15}$"]
           }
         ]
