@@ -303,6 +303,9 @@ export function TutorScreen() {
     onChoose: (id: string) => {
       if (id !== shown) show(id);
     },
+    onNote: () => {
+      router.push("/tutor/note");
+    },
   };
   const conversation = (
     <Conversation

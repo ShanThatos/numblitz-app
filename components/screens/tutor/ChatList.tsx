@@ -4,7 +4,6 @@ import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { byAge } from "~/lib/tutorChats";
 import { cn } from "~/lib/utils";
-import { Link } from "expo-router";
 import { Pressable, ScrollView, View } from "react-native";
 import { NamesPlaceholder } from "./ChatPlaceholder";
 import { NOTE_TITLE } from "./TutorNote";
@@ -14,10 +13,12 @@ export interface ChatNamesProps {
   shown: string | null;
   onNew: () => void;
   onChoose: (id: string) => void;
+  /** Opens what the tutor wrote down about the student. */
+  onNote: () => void;
 }
 
 /** A button for a new one, and all conversations, the newest first. */
-export function ChatNames({ shown, onNew, onChoose }: ChatNamesProps) {
+export function ChatNames({ shown, onNew, onChoose, onNote }: ChatNamesProps) {
   const { data, error } = useTutorChats();
   const { data: about } = useTutorNote();
   return (
@@ -29,11 +30,13 @@ export function ChatNames({ shown, onNew, onChoose }: ChatNamesProps) {
       </View>
       {typeof about?.note === "string" && (
         <View className="px-2">
-          <Link href="/tutor/note" asChild>
-            <Pressable className="min-h-11 justify-center rounded-xl px-3 active:opacity-70 web:transition web:duration-150 web:hover:bg-page">
-              <Text className="font-semibold">{NOTE_TITLE}</Text>
-            </Pressable>
-          </Link>
+          <Pressable
+            role="link"
+            className="min-h-11 justify-center rounded-xl px-3 active:opacity-70 web:transition web:duration-150 web:hover:bg-page"
+            onPress={onNote}
+          >
+            <Text className="font-semibold">{NOTE_TITLE}</Text>
+          </Pressable>
         </View>
       )}
       {!data && !error && <NamesPlaceholder />}

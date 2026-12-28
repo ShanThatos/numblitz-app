@@ -223,7 +223,12 @@ test("shows what the tutor wrote down only where it keeps a note, and clears it"
   mockNote = "Knows factoring.";
   await render(<TutorScreen />);
   await fireEvent.press(screen.getByLabelText("Past chats"));
-  screen.getByText("What the tutor remembers");
+  await fireEvent.press(screen.getByText("What the tutor remembers"));
+  expect(mockPush).toHaveBeenLastCalledWith("/tutor/note");
+  // The drawer would cover the page.
+  await waitFor(() => {
+    expect(screen.queryByText("What the tutor remembers")).toBeNull();
+  });
   await screen.unmount();
 
   await render(<TutorNoteScreen />);
