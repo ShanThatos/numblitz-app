@@ -1,4 +1,5 @@
 import { PrintedTest, testCode } from "~/api/prints";
+import { toCurves } from "~/lib/print/outlines";
 import { withEquals } from "~/lib/print/page";
 import { Pdf } from "~/lib/print/pdf";
 import { blankLabels, keyAnswer, numberOf } from "~/lib/print/question";
@@ -358,4 +359,15 @@ test.each([
     char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"),
   );
   expect(file).toContain(`<FEFF${codes.join("")}>`);
+});
+
+test("never writes an outline that some viewers would draw wrong", () => {
+  const pdf = new Pdf("Logo");
+  pdf.addPage();
+  const at = { x: 0, y: 0, scale: 1 };
+  expect(() => {
+    pdf.path("M0 0H10V10Z", at, { fill: 0 });
+  }).toThrow("toCurves");
+  pdf.path(toCurves("M0 0H10V10Z"), at, { fill: 0 });
+  expect(pdf.toString()).toContain("0 0 m 10 0 l 10 10 l h f*");
 });
