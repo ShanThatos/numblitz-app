@@ -33,7 +33,7 @@ export function SectionPage({
   return (
     <ScrollView
       className="flex-1 bg-page"
-      contentContainerClassName="min-h-full"
+      contentContainerClassName="grow"
       style={{ marginTop: insets.top }}
       refreshControl={
         onRefresh && <RefreshControl refreshing={false} onRefresh={onRefresh} />

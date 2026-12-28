@@ -1,0 +1,22 @@
+name: Update iPhone app from a branch
+
+# Started by hand only. Sends the branch that it runs on to installed iPhone
+# apps, while update-app.yml sends only main. Use it when main got other app
+# code after the whole `iOS app` workflow passed: the branch must have exactly
+# the app code that was tested. Undo with undo-app-update.yml.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  update:
+    name: Update iPhone app
+    runs_on: linux-medium
+    environment: production
+    env:
+      REF_NAME: ${{ github.ref_name }}
+      SEND_BRANCH: "yes"
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Send the update
+        run: node scripts/ios/update.js send

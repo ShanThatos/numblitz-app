@@ -1,6 +1,7 @@
-import { ComponentRef, ReactNode, useRef, useState } from "react";
+import { ComponentRef, ReactNode, useEffect, useRef, useState } from "react";
 import { messageFor } from "~/api/tournaments";
 import { TutorChat, useSay, useTutor } from "~/api/tutor";
+import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
@@ -8,10 +9,12 @@ import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft, History } from "lucide-react-native";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ChatList } from "./ChatList";
 import { Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
 
@@ -31,7 +34,7 @@ const Conversation = ({
   onNew: () => void;
   onSaid: () => void;
 }) => {
-  useStatusBar("coral");
+  const wide = useWideScreen();
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
   const router = useRouter();
@@ -41,11 +44,19 @@ const Conversation = ({
   // Scrolls only to what is new.
   const newest = [chat?.id, chat?.messages.length, say.status].join();
   const shown = useRef("");
+  const isOpen = useRef(false);
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+    };
+  }, []);
 
   const send = async (text: string, photo: ChosenPhoto | null) => {
     try {
       await say.mutateAsync({ chat: chat?.id ?? null, text, photo });
-      onSaid();
+      // Someone may have gone to another problem before the answer came.
+      if (isOpen.current) onSaid();
       return true;
     } catch {
       return false;
@@ -57,47 +68,49 @@ const Conversation = ({
       className="flex-1 bg-page"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <View className="bg-coral" style={{ paddingTop: insets.top }}>
-        <View
-          className={`${COLUMN} min-h-[60px] flex-row items-center gap-1 py-2`}
-        >
-          <IconButton
-            icon={ChevronLeft}
-            label="Back"
-            color="#121014"
-            className="-ml-2"
-            onPress={goBack}
-          />
-          <Text
-            role="heading"
-            aria-level={1}
-            className="flex-1 text-[22px] leading-7 text-ink font-bold"
+      {!wide && (
+        <View className="bg-coral" style={{ paddingTop: insets.top }}>
+          <View
+            className={`${COLUMN} min-h-[60px] flex-row items-center gap-1 py-2`}
           >
-            Math tutor
-          </Text>
-          <IconButton
-            icon={History}
-            label="Past problems"
-            color="#121014"
-            onPress={() => {
-              router.push("/tutor/past");
-            }}
-          />
-          {!!chat && (
-            <Button
-              small
-              look="tile"
-              disabled={say.isPending}
-              onPress={() => {
-                say.reset();
-                onNew();
-              }}
+            <IconButton
+              icon={ChevronLeft}
+              label="Back"
+              color="#121014"
+              className="-ml-2"
+              onPress={goBack}
+            />
+            <Text
+              role="heading"
+              aria-level={1}
+              className="flex-1 text-[22px] leading-7 text-ink font-bold"
             >
-              New problem
-            </Button>
-          )}
+              Math tutor
+            </Text>
+            <IconButton
+              icon={History}
+              label="Past problems"
+              color="#121014"
+              onPress={() => {
+                router.push("/tutor/past");
+              }}
+            />
+            {!!chat && (
+              <Button
+                small
+                look="tile"
+                disabled={say.isPending}
+                onPress={() => {
+                  say.reset();
+                  onNew();
+                }}
+              >
+                New problem
+              </Button>
+            )}
+          </View>
         </View>
-      </View>
+      )}
       <ScrollView
         ref={scroller}
         className="flex-1"
@@ -174,21 +187,50 @@ const Conversation = ({
 export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   const { chat } = useLocalSearchParams<{ chat?: string }>();
   const router = useRouter();
+  const wide = useWideScreen();
+  useStatusBar("coral");
   const [isNew, setIsNew] = useState(false);
+  // A new number starts the conversation's part of the page afresh.
+  const [visit, setVisit] = useState(0);
   const { data, error } = useTutor(chat);
+  // Until the server has answered this account, nothing says what this page is.
+  const [isKnown, setIsKnown] = useState(false);
+  if (data && !isKnown) setIsKnown(true);
   if (error) return nothing;
-  if (!data) return <View className="flex-1 bg-page" />;
-  return (
+
+  const show = (id: string | undefined) => {
+    setIsNew(!id);
+    setVisit((count) => count + 1);
+    router.setParams({ chat: id });
+  };
+  const startNew = () => {
+    show(undefined);
+  };
+  const conversation = data ? (
     <Conversation
+      key={visit}
       chat={isNew ? null : data.chat}
       isReady={data.is_ready}
-      onNew={() => {
-        setIsNew(true);
-        router.setParams({ chat: undefined });
-      }}
+      onNew={startNew}
       onSaid={() => {
         setIsNew(false);
       }}
     />
+  ) : (
+    <View className="flex-1 bg-page" />
+  );
+  if (!wide || !isKnown) return conversation;
+  return (
+    <View className="flex-1 bg-page">
+      <SectionBar />
+      <View className="flex-1 flex-row">
+        <ChatList
+          shown={isNew ? null : (chat ?? data?.chat?.id ?? null)}
+          onNew={startNew}
+          onChoose={show}
+        />
+        {conversation}
+      </View>
+    </View>
   );
 }

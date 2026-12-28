@@ -1,7 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
 import { pageHead } from "~/lib/site/pageHead";
+import { byAge } from "~/lib/tutorChats";
+import { DateTime } from "luxon";
 import { Image } from "react-native";
 import TutorScreen from "../app/tutor";
 import PastProblemsScreen from "../app/tutor/past";
@@ -60,6 +63,7 @@ let mockSession: object | null = {};
 let mockTutor: object = {};
 let mockChats: object = {};
 const mockPush = jest.fn();
+const mockSetParams = jest.fn();
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
 jest.mock("~/api/tutor", () => ({
   useTutor: () => mockTutor,
@@ -70,12 +74,17 @@ jest.mock("~/api/tutor", () => ({
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
+let mockSections: string[] = [];
+jest.mock("~/api/sections", () => ({ useMySections: () => mockSections }));
+let mockWide = false;
+jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
 jest.mock("expo-router", () => ({
+  usePathname: () => "/tutor",
   Link: ({ children }: { children: unknown }) => children,
   useRouter: () => ({
     replace: jest.fn(),
     push: mockPush,
-    setParams: jest.fn(),
+    setParams: mockSetParams,
   }),
   useLocalSearchParams: () => ({}),
 }));
@@ -138,6 +147,60 @@ test("shows a photo that was kept, and lists past problems", async () => {
   await render(<PastProblemsScreen />);
   screen.getByText(CHAT.title);
   expect(screen.queryByText(/delete/i)).toBeNull();
+});
+
+test("on a laptop, past problems stand beside the conversation", async () => {
+  mockWide = true;
+  mockTutor = { data: { is_ready: true, chat: CHAT } };
+  mockChats = {
+    data: [
+      { id: "1", title: CHAT.title, updated_at: new Date().toISOString() },
+      { id: "2", title: "Older one", updated_at: "2026-01-01T00:00:00Z" },
+    ],
+  };
+  await render(<TutorScreen />);
+  screen.getByText("is it $53");
+  screen.getByText("Today");
+  expect(screen.getByText("Learn")).toBeTruthy();
+  await fireEvent.press(screen.getByText("Older one"));
+  expect(mockSetParams).toHaveBeenLastCalledWith({ chat: "2" });
+  await fireEvent.press(screen.getByText("New problem"));
+  screen.getByText("What are you working on?");
+  screen.getByText(CHAT.title);
+  await screen.unmount();
+  // While the server hasn't answered, and for everyone else.
+  mockTutor = {};
+  await render(<TutorScreen />);
+  expect(screen.queryByText("New problem")).toBeNull();
+  await screen.unmount();
+  mockWide = false;
+});
+
+test("only accounts that have the tutor see its link", async () => {
+  await render(<SectionBar />);
+  screen.getByText("Progress");
+  expect(screen.queryByText("Tutor")).toBeNull();
+  await screen.unmount();
+  mockSections = ["tutor"];
+  await render(<SectionBar />);
+  screen.getByText("Tutor");
+  mockSections = [];
+});
+
+test("sorts conversations by when they were used", () => {
+  const now = DateTime.fromISO("2026-12-28T09:00:00");
+  const at = (time: string) => ({ updated_at: `2026-12-${time}` });
+  expect(
+    byAge(
+      [
+        at("28T00:00:00"),
+        at("27T23:59:00"),
+        at("22T10:00:00"),
+        at("01T10:00:00"),
+      ],
+      now,
+    ).map(({ name }) => name),
+  ).toEqual(["Today", "Yesterday", "Last 7 days", "Older"]);
 });
 
 test("lines up equations by their equals signs", () => {
