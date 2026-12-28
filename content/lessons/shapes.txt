@@ -987,7 +987,7 @@ learn A word to remember
 say SOH CAH TOA: **S**ine is **O**pposite over **H**ypotenuse, **C**osine is **A**djacent over **H**ypotenuse, and **T**angent is **O**pposite over **A**djacent.
 ## sin, cos & tan
 find SOH CAH TOA
-? In a right triangle, the side opposite angle $A$ is 5, the side next to it is 12, and the hypotenuse is 13. What is $\cos A$? ==> {12/13}
+? In a right triangle, the side opposite angle $A$ is 5, the leg next to it is 12, and the hypotenuse is 13. What is $\cos A$? ==> {12/13}
 check 12/13
 1. Pick the two sides.
 - Cosine: adjacent over hypotenuse

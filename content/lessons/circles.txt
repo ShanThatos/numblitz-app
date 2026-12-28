@@ -241,7 +241,7 @@ check 6
 - 6 × 6 = 36, so $x = 6$
 ## Two secants
 = $\text{near} \times \text{whole} = \text{near} \times \text{whole}$
-? Two secants start at a point outside a circle. One reaches the circle after 4 and its far side after 15. The other reaches the circle after 5. After how much does it reach the far side? ==> 12
+? Two secants start at a point outside a circle. One reaches the circle after 4 and its far side after 15. The other reaches the circle after 5. How long is it all the way to the far side? ==> 12
 check 4*15/5
 1. Multiply near by whole on the line you know.
 - 4 × 15 = 60
@@ -251,7 +251,7 @@ check 4*15/5
 check 6*10/5-5
 - 6 × (6 + 4) = 60
 - 60 ÷ 5 = 12 ; 12 − 5 = 7
-+ Another pair : One secant reaches the circle after 3 and its far side after 16. The other reaches the circle after 4. After how much does it reach the far side? ==> 12
++ Another pair : One secant reaches the circle after 3 and its far side after 16. The other reaches the circle after 4. How long is it all the way to the far side? ==> 12
 check 48/4
 - 3 × 16 = 48
 - 48 ÷ 4 = 12
@@ -267,7 +267,7 @@ check Math.sqrt(4*9)
 check 10
 - 5 × (5 + 15) = 100
 - 10 × 10 = 100, so it is 10
-+ From the tangent : The tangent is 10, and the secant reaches the circle after 5. After how much does it reach the far side? ==> 20
++ From the tangent : The tangent is 10, and the secant reaches the circle after 5. How long is it all the way to the far side? ==> 20
 check 100/5
 - $5x = 10^2 = 100$
 - 100 ÷ 5 = 20
