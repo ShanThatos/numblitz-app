@@ -142,7 +142,7 @@ tip Is the percent already easy? Then round only the number, to the closest one 
 > Some numbers are almost exactly 100, 10000 or 1000000 divided by a small number, so multiplying by them is quick to estimate.
 find estimate, estimation, approximate, 142857, 1429, 14286, 14.2857, 3333, 33.333, 1667, 16.667, 1111, 11.111, 12.5
 ## Basics
-table Exactly, or almost : 142857 > 1000000 ÷ 7 ; 1429 > 10000 ÷ 7 ; 14.2857 > 100 ÷ 7 ; 3333 > 10000 ÷ 3 ; 1667 > 10000 ÷ 6 ; 12.5 > 100 ÷ 8 ; 1111 > 10000 ÷ 9
+table What to divide by : 142857 > 7 ; 1429 > 7 ; 3333 > 3 ; 1667 > 6 ; 12.5 > 8 ; 1111 > 9
 ? 142857 × 63 ==> ≈ 9000000
 1. Which small number is hidden in the long one? Divide by it. If it doesn't go in evenly, take a number close by.
 - 142857 ≈ 1000000 ÷ 7 ; 63 ÷ 7 = 9
@@ -177,7 +177,7 @@ table Parts of 1000000 : 285714 > {2/7} ; 428571 > {3/7} ; 571428 > {4/7} ; 7142
 - 12 × 5 = 60
 - 4 digits, so 4 zeros ; 60 × 10000 = 600000
 tip The multiples of 142857 all have its digits in the same order, only starting at another one: 285714, 428571, 571428, 714285, 857142.
-why 3 × 142857 = 428571, so it is almost exactly {3/7} of a million. In the same way, 6667 is {2/3} of 10000.
+why 3 × 142857 = 428571, so it is almost exactly {3/7} of a million. In the same way, 6667 is almost {2/3} of 10000.
 
 # estimating_powers
 > Round to a number whose square you know, or round some of the factors up and some down.
