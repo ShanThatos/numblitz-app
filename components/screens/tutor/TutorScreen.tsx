@@ -15,7 +15,7 @@ import { ChevronLeft, History } from "lucide-react-native";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ChatList } from "./ChatList";
-import { Said, TutorSaid } from "./Message";
+import { Carried, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
 
 import type { ChosenPhoto } from "~/lib/photo";
@@ -25,13 +25,16 @@ const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 const Conversation = ({
   chat,
   isReady,
+  takeCarried,
   onNew,
   onSaid,
 }: {
   /** Null for a new one. */
   chat: TutorChat | null;
   isReady: boolean;
-  onNew: () => void;
+  /** What a new one starts with. */
+  takeCarried: () => Carried | null;
+  onNew: (carried?: Carried) => void;
   onSaid: () => void;
 }) => {
   const wide = useWideScreen();
@@ -44,6 +47,7 @@ const Conversation = ({
   // Scrolls only to what is new.
   const newest = [chat?.id, chat?.messages.length, say.status].join();
   const shown = useRef("");
+  const shownAt = useRef(0);
   const isOpen = useRef(false);
   useEffect(() => {
     isOpen.current = true;
@@ -89,7 +93,7 @@ const Conversation = ({
             </Text>
             <IconButton
               icon={History}
-              label="Past problems"
+              label="Past chats"
               color="#121014"
               onPress={() => {
                 router.push("/tutor/past");
@@ -105,7 +109,7 @@ const Conversation = ({
                   onNew();
                 }}
               >
-                New problem
+                New chat
               </Button>
             )}
           </View>
@@ -116,7 +120,10 @@ const Conversation = ({
         className="flex-1"
         {...FORMS}
         onContentSizeChange={() => {
-          if (shown.current === newest) return;
+          // A photo or drawing may come a little later and push the end down.
+          if (shown.current === newest && Date.now() - shownAt.current > 1500)
+            return;
+          if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
           scroller.current?.scrollToEnd({ animated: true });
         }}
@@ -143,7 +150,16 @@ const Conversation = ({
                 photoId={message.photo}
               />
             ) : (
-              <TutorSaid key={index} message={message} />
+              <TutorSaid
+                key={index}
+                message={message}
+                photo={
+                  index === chat.messages.length - 1
+                    ? say.variables?.photo
+                    : undefined
+                }
+                onNewChat={onNew}
+              />
             ),
           )}
           {waiting && (
@@ -172,6 +188,7 @@ const Conversation = ({
           <SayBox
             placeholder={chat ? "Your answer or question" : "Type a problem"}
             disabled={say.isPending || !isReady}
+            takeCarried={takeCarried}
             onSay={send}
           />
           <Text className="text-center text-[13px] leading-[18px] text-soft">
@@ -192,25 +209,34 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   const [isNew, setIsNew] = useState(false);
   // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
+  // The conversation's part is made anew when the window gets narrow, and must not send it again.
+  const carried = useRef<Carried | null>(null);
+  const takeCarried = () => {
+    const taken = carried.current;
+    carried.current = null;
+    return taken;
+  };
   const { data, error } = useTutor(chat);
   // Until the server has answered this account, nothing says what this page is.
   const [isKnown, setIsKnown] = useState(false);
   if (data && !isKnown) setIsKnown(true);
   if (error) return nothing;
 
-  const show = (id: string | undefined) => {
+  const show = (id: string | undefined, first: Carried | null = null) => {
+    carried.current = first;
     setIsNew(!id);
     setVisit((count) => count + 1);
     router.setParams({ chat: id });
   };
-  const startNew = () => {
-    show(undefined);
+  const startNew = (first?: Carried) => {
+    show(undefined, first);
   };
   const conversation = data ? (
     <Conversation
       key={visit}
       chat={isNew ? null : data.chat}
       isReady={data.is_ready}
+      takeCarried={takeCarried}
       onNew={startNew}
       onSaid={() => {
         setIsNew(false);
@@ -226,7 +252,9 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
       <View className="flex-1 flex-row">
         <ChatList
           shown={isNew ? null : (chat ?? data?.chat?.id ?? null)}
-          onNew={startNew}
+          onNew={() => {
+            startNew();
+          }}
           onChoose={show}
         />
         {conversation}

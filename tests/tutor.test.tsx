@@ -138,7 +138,7 @@ test("shows a photo that was kept, and lists past problems", async () => {
   await render(<TutorScreen />);
   screen.getByLabelText("Your photo");
   expect(screen.queryByText("Photo")).toBeNull();
-  await fireEvent.press(screen.getByLabelText("Past problems"));
+  await fireEvent.press(screen.getByLabelText("Past chats"));
   expect(mockPush).toHaveBeenCalledWith("/tutor/past");
   await screen.unmount();
   mockChats = {
@@ -164,14 +164,14 @@ test("on a laptop, past problems stand beside the conversation", async () => {
   expect(screen.getByText("Learn")).toBeTruthy();
   await fireEvent.press(screen.getByText("Older one"));
   expect(mockSetParams).toHaveBeenLastCalledWith({ chat: "2" });
-  await fireEvent.press(screen.getByText("New problem"));
+  await fireEvent.press(screen.getByText("New chat"));
   screen.getByText("What are you working on?");
   screen.getByText(CHAT.title);
   await screen.unmount();
   // While the server hasn't answered, and for everyone else.
   mockTutor = {};
   await render(<TutorScreen />);
-  expect(screen.queryByText("New problem")).toBeNull();
+  expect(screen.queryByText("New chat")).toBeNull();
   await screen.unmount();
   mockWide = false;
 });
@@ -211,10 +211,10 @@ test("lines up equations by their equals signs", () => {
   expect(widthBefore("$x \\left(2\\right) \\le 3$")).toBeGreaterThan(1);
 });
 
-test("sends what was typed, and starts a new problem", async () => {
+test("sends what was typed, and starts a new chat", async () => {
   mockTutor = { data: { is_ready: true, chat: CHAT } };
   await render(<TutorScreen />);
-  await fireEvent.press(screen.getByText("New problem"));
+  await fireEvent.press(screen.getByText("New chat"));
   screen.getByText("What are you working on?");
   await fireEvent.changeText(
     screen.getByLabelText("Your message"),
@@ -225,6 +225,26 @@ test("sends what was typed, and starts a new problem", async () => {
     chat: null,
     text: "48 x 52",
     photo: null,
+  });
+});
+
+test("something new starts its own chat, with its words and photo", async () => {
+  const told: TutorChat["messages"][number] = {
+    who: "tutor",
+    text: "That’s something new, so it needs its own chat.",
+    new_chat: { text: "What is 13 x 13?", has_photo: true, photo: "2" },
+  };
+  const chat = { ...CHAT, messages: [...CHAT.messages, told] };
+  mockTutor = { data: { is_ready: true, chat } };
+  await render(<TutorScreen />);
+  mockSay.mockClear();
+  await fireEvent.press(screen.getByText("Start a new chat"));
+  const small = { type: "image/jpeg", data: "QUJD" };
+  expect(mockSay).toHaveBeenCalledTimes(1);
+  expect(mockSay).toHaveBeenCalledWith({
+    chat: null,
+    text: "What is 13 x 13?",
+    photo: { ...small, small },
   });
 });
 

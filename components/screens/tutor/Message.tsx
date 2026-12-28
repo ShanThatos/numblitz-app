@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
+import { Button } from "~/components/ui/Button";
 import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
@@ -14,7 +15,7 @@ import { Equations } from "./Equations";
 import { Sketch } from "./Sketch";
 
 import type { TutorMessage } from "~/api/tutor";
-import type { Photo } from "~/lib/photo";
+import type { ChosenPhoto, Photo } from "~/lib/photo";
 
 const isEquation = (line: string) => /^\$[^$]+\$$/.test(line);
 
@@ -96,10 +97,49 @@ export const Said = ({
   );
 };
 
+/** What a new conversation starts with. */
+export interface Carried {
+  text: string;
+  photo: ChosenPhoto | null;
+}
+
+const NewChatButton = ({
+  asked: { text, photo: id },
+  photo,
+  onPress,
+}: {
+  asked: NonNullable<TutorMessage["new_chat"]>;
+  photo: ChosenPhoto | null;
+  onPress: (carried: Carried) => void;
+}) => {
+  const { data, isLoading } = useTutorPhoto(photo ? undefined : id);
+  return (
+    <Button
+      small
+      className="self-start"
+      loading={isLoading}
+      onPress={() => {
+        // After a while only the small copy is left.
+        onPress({
+          text,
+          photo: photo ?? (data ? { ...data, small: data } : null),
+        });
+      }}
+    >
+      Start a new chat
+    </Button>
+  );
+};
+
 export function TutorSaid({
-  message: { text, figure, drawing, page },
+  message: { text, figure, drawing, page, new_chat: asked },
+  photo = null,
+  onNewChat,
 }: {
   message: TutorMessage;
+  /** The one that was just sent, as large as it was. */
+  photo?: ChosenPhoto | null;
+  onNewChat: (carried: Carried) => void;
 }) {
   const colors = useColors();
   return (
@@ -122,6 +162,9 @@ export function TutorSaid({
               <ChevronRight size={20} color={colors.fg} />
             </Pressable>
           </Link>
+        )}
+        {asked && (
+          <NewChatButton asked={asked} photo={photo} onPress={onNewChat} />
         )}
       </View>
     </Appear>
