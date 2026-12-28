@@ -32,8 +32,10 @@ interface QuizResultsProps {
   /** In seconds. */
   time: number;
   timeRanOut: boolean;
-  /** Practice has no clock, so its score is not kept. */
+  /** Its score is not kept. */
   isPractice: boolean;
+  /** On other pages nothing says how long it took. */
+  timed: boolean;
   /** Whether the account has it already. */
   isSaved: boolean;
   onSaved: () => void;
@@ -63,6 +65,7 @@ export default function QuizResults({
   time,
   timeRanOut,
   isPractice,
+  timed,
   isSaved,
   onSaved,
   onRedo,
@@ -101,6 +104,7 @@ export default function QuizResults({
       problems,
       answers,
       times,
+      timed,
     },
   };
   const latestScore = useRef(scoreToSave);
@@ -190,8 +194,8 @@ export default function QuizResults({
       trick={trick.name}
       problems={problems}
       answers={answers}
-      times={times}
-      time={time}
+      times={timed ? times : undefined}
+      time={timed ? time : undefined}
       timeRanOut={timeRanOut}
       note={
         isPractice

@@ -96,7 +96,9 @@ export default function TrickScreen({
           </Appear>
         </View>
       }
-      footer={<Footer onPractice={onPractice} onQuiz={onQuiz} />}
+      footer={
+        <Footer timed={trick.timed} onPractice={onPractice} onQuiz={onQuiz} />
+      }
     >
       {/* A new key puts covered charts and open rows back as they were. */}
       <Appear key={current}>
@@ -107,26 +109,30 @@ export default function TrickScreen({
 }
 
 const Footer = ({
+  timed,
   onPractice,
   onQuiz,
-}: Pick<TrickScreenProps, "onPractice" | "onQuiz">) => {
+}: Pick<TrickScreenProps, "onPractice" | "onQuiz"> & { timed: boolean }) => {
   // On a laptop the buttons stand on coral.
   const wide = useWideScreen();
+  const main = wide ? "deep" : "strong";
+  const other = wide ? "tile" : "outline";
   return (
     <View className="flex-row gap-2.5">
       <Button
-        look={wide ? "tile" : "outline"}
+        // Without a clock, learning comes first.
+        look={timed ? other : main}
         className="flex-[1.35] px-2"
         onPress={onPractice}
       >
         Practice
       </Button>
       <Button
-        look={wide ? "deep" : "strong"}
+        look={timed ? main : other}
         className="flex-1 px-2"
         onPress={onQuiz}
       >
-        5-minute quiz
+        {timed ? "5-minute quiz" : "Quiz"}
       </Button>
     </View>
   );

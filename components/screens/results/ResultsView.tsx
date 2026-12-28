@@ -50,8 +50,8 @@ interface ResultsViewProps {
   problems: MathProblem[];
   answers: string[];
   times?: number[];
-  /** All of it, in seconds. */
-  time: number;
+  /** All of it, in seconds. Without it, nothing is said about time. */
+  time?: number;
   timeRanOut?: boolean;
   /** Under the score, such as how it compares with earlier ones. */
   note: string;
@@ -80,7 +80,10 @@ export default function ResultsView({
     skipped && `${skipped.toString()} skipped`,
   ].filter(Boolean);
 
-  const average = Math.max(1, Math.round(time / Math.max(answers.length, 1)));
+  const average = Math.max(
+    1,
+    Math.round((time ?? 0) / Math.max(answers.length, 1)),
+  );
 
   return (
     <SplitPage
@@ -124,21 +127,23 @@ export default function ResultsView({
     >
       <View className="gap-5">
         {notice}
-        <View className="gap-2.5">
-          <View className="flex-row items-baseline justify-between">
-            <Text role="heading" aria-level={2} className="text-xl font-bold">
-              {timeRanOut ? "Time ran out" : `${clock(time)} total`}
-            </Text>
-            <Text className="text-[15px] text-soft">
-              {timeRanOut
-                ? `${answers.length.toString()} of ${problems.length.toString()} reached`
-                : answers.length > 0
-                  ? `about ${average.toString()} ${average === 1 ? "second" : "seconds"} each`
-                  : ""}
-            </Text>
+        {time !== undefined && (
+          <View className="gap-2.5">
+            <View className="flex-row items-baseline justify-between">
+              <Text role="heading" aria-level={2} className="text-xl font-bold">
+                {timeRanOut ? "Time ran out" : `${clock(time)} total`}
+              </Text>
+              <Text className="text-[15px] text-soft">
+                {timeRanOut
+                  ? `${answers.length.toString()} of ${problems.length.toString()} reached`
+                  : answers.length > 0
+                    ? `about ${average.toString()} ${average === 1 ? "second" : "seconds"} each`
+                    : ""}
+              </Text>
+            </View>
+            {!!times?.length && <TimeChart marks={marks} times={times} />}
           </View>
-          {!!times?.length && <TimeChart marks={marks} times={times} />}
-        </View>
+        )}
         <Review
           trick={trick}
           problems={problems}

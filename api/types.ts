@@ -30,4 +30,6 @@ export interface PracticeQuizScoreResult {
   answers: string[];
   /** Seconds for each answer. Older scores don't have it. */
   times?: number[];
+  /** False if the quiz had no clock. Before 2026-12-28 all had one. */
+  timed?: boolean;
 }

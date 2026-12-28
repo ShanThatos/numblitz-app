@@ -160,9 +160,25 @@ test("hands over the answers so far when time runs out", async () => {
   );
 });
 
+test("a quiz without a clock shows none and checks nothing", async () => {
+  const onFinish = await open([makeProblem()], { endsAt: undefined });
+  expect(screen.queryByRole("timer")).toBeNull();
+  expect(screen.queryByText("Practice")).toBeNull();
+  await act(() => {
+    jest.advanceTimersByTime(600_000);
+  });
+  expect(onFinish).not.toHaveBeenCalled();
+  await type("5");
+  await enter();
+  expect(onFinish).toHaveBeenCalledWith(
+    expect.objectContaining({ answers: ["$5$"], reason: "end" }),
+  );
+});
+
 test("practice checks each answer and has no clock", async () => {
   const onFinish = await open([makeProblem(), makeProblem()], {
     endsAt: undefined,
+    isPractice: true,
   });
   screen.getByText("Practice");
   await type("5");
@@ -181,7 +197,7 @@ test("practice checks each answer and has no clock", async () => {
 test("money has its sign in front, and needs its cents", async () => {
   const onFinish = await open(
     [makeProblem({ format: "money", answer: "$24.00$" })],
-    { endsAt: undefined },
+    { endsAt: undefined, isPractice: true },
   );
   screen.getByText("$");
   await type("24");

@@ -10,6 +10,8 @@ export interface Quiz {
   number: number;
   problems: MathProblem[];
   isPractice: boolean;
+  /** Whether this page's quizzes have a clock. Practice never does. */
+  timed: boolean;
   startedAt: number;
   /** Before this quiz, so that the results can compare. */
   oldBest?: number;

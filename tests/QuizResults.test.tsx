@@ -41,6 +41,7 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       time={90}
       timeRanOut={false}
       isPractice={false}
+      timed
       isSaved={false}
       onSaved={jest.fn()}
       onRedo={jest.fn()}
@@ -80,6 +81,14 @@ test("scores unanswered problems as skipped", async () => {
   screen.getByText("about 30 seconds each");
 });
 
+test("a quiz without a clock says nothing of time, and its score counts", async () => {
+  await render(resultsPage(["$5$", "$5$", "$5$", "$5$"], { timed: false }));
+  await settle();
+  screen.getByText("100%");
+  expect(screen.queryByText(/total|second/)).toBeNull();
+  expect(await getDeviceScores()).toEqual({ 7: 100 });
+});
+
 test("doesn't save results again when their page is loaded again", async () => {
   mockSession(signedIn);
   const insert = mockInsert(() => Promise.resolve());
@@ -116,6 +125,7 @@ test("saves the result by itself for a signed-in user, only once", async () => {
       problems,
       answers,
       times: [30, 30, 30, 30],
+      timed: true,
     },
   });
 });
