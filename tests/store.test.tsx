@@ -1,4 +1,8 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
 import {
   act,
   fireEvent,
@@ -8,7 +12,10 @@ import {
 } from "@testing-library/react-native";
 import { useLatePurchases } from "~/api/store";
 import { TournamentRefusal } from "~/api/tournaments";
-import { BuyInApp } from "~/components/screens/membership/BuyInApp";
+import {
+  BuyInApp,
+  ManageInApp,
+} from "~/components/screens/membership/BuyInApp";
 import { AppState } from "react-native";
 
 const ACCOUNT = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
@@ -19,6 +26,7 @@ const mockStore = {
   ),
   buy: jest.fn(),
   restore: jest.fn(),
+  manage: jest.fn(() => Promise.resolve()),
   finish: jest.fn(() => Promise.resolve()),
   getUnfinished: jest.fn(() => Promise.resolve(["7"])),
   addListener: (_: string, listener: typeof mockListener) => {
@@ -155,4 +163,22 @@ test("purchases from while the app was closed or hidden are taken in", async () 
   await waitFor(() => {
     expect(mockStore.finish).toHaveBeenCalledWith("9");
   });
+});
+
+test("sees that it was canceled, though Apple tells our server later", async () => {
+  jest.useFakeTimers();
+  const ask = jest.fn(() => Promise.resolve("Renews"));
+  const Page = () => {
+    useQuery({ queryKey: ["membership"], queryFn: ask });
+    return <ManageInApp />;
+  };
+  await show(<Page />);
+  await fireEvent.press(screen.getByText("Change or cancel"));
+  await act(() => jest.advanceTimersByTimeAsync(100));
+  const before = ask.mock.calls.length;
+  await act(() => jest.advanceTimersByTimeAsync(3_000));
+  expect(ask.mock.calls.length).toBe(before + 1);
+  await act(() => jest.advanceTimersByTimeAsync(10_000));
+  expect(ask.mock.calls.length).toBe(before + 2);
+  jest.useRealTimers();
 });

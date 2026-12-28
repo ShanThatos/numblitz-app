@@ -86,6 +86,9 @@ export const BuyInApp = () => {
   );
 };
 
+/** Our server hears from Apple a few seconds after someone cancels. */
+const LOOK_AGAIN_MS = [0, 3_000, 10_000];
+
 export const ManageInApp = () => {
   const client = useQueryClient();
   return (
@@ -94,8 +97,12 @@ export const ManageInApp = () => {
       onPress={() => {
         store
           ?.manage()
-          // Apple tells our server what changed there.
-          .then(() => client.invalidateQueries({ queryKey: ["membership"] }))
+          .then(() => {
+            for (const wait of LOOK_AGAIN_MS)
+              setTimeout(() => {
+                void client.invalidateQueries({ queryKey: ["membership"] });
+              }, wait);
+          })
           .catch(console.warn);
       }}
     >
