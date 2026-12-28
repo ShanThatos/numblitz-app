@@ -1,4 +1,3 @@
-import { useMembership } from "~/api/membership";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
@@ -108,22 +107,20 @@ const ExampleChat = () => (
   </View>
 );
 
-/** The only way in while nobody can pay is a code. Later the same button leads to the price. */
 const GetMembership = () => {
   const router = useRouter();
   const { session } = useSession();
-  const { data: membership } = useMembership();
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        The tutor comes with a NumBlitz membership.
+        The tutor comes with a NumBlitz membership, $10 a month. Cancel anytime.
       </Text>
       <Button
         onPress={() => {
           router.push("/membership");
         }}
       >
-        {membership?.is_on ? "See the membership" : "Enter a membership code"}
+        See the membership
       </Button>
       {!session && (
         <Button
