@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { useUser } from "~/components/contexts/session";
+import { useSession } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
 
-/** The names of the sections that this account has and others don't. Nearly always none. */
+/** The names of the sections that aren't there for everyone, such as the tutor before it opens. */
 export const useMySections = () => {
-  const user = useUser()?.id;
+  const { session, loading } = useSession();
+  const user = session?.user.id;
   const { data } = useQuery({
     queryKey: ["my-sections", user],
     queryFn: async () => {
@@ -14,7 +15,7 @@ export const useMySections = () => {
       return data;
     },
     // Not in the iPhone app, which Apple reviews with all that it has.
-    enabled: !!user && Platform.OS === "web",
+    enabled: !loading && Platform.OS === "web",
     staleTime: Infinity,
   });
   return data ?? [];

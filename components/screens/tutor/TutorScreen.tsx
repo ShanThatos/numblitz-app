@@ -14,9 +14,11 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft, History } from "lucide-react-native";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AskParent } from "./AskParent";
 import { ChatList } from "./ChatList";
 import { Carried, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
+import { TutorIntro } from "./TutorIntro";
 
 import type { ChosenPhoto } from "~/lib/photo";
 
@@ -192,7 +194,8 @@ const Conversation = ({
             onSay={send}
           />
           <Text className="text-center text-[13px] leading-[18px] text-soft">
-            This is an AI and can be wrong. Leave out students’ names.
+            This is an AI and can be wrong. Leave out names and photos of
+            people.
           </Text>
         </View>
       </View>
@@ -200,7 +203,7 @@ const Conversation = ({
   );
 };
 
-/** `nothing` is for everyone who doesn't have the tutor: the page of an address that doesn't exist. */
+/** `nothing` is for as long as there is no tutor for them: the page of an address that doesn't exist. */
 export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   const { chat } = useLocalSearchParams<{ chat?: string }>();
   const router = useRouter();
@@ -221,6 +224,9 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   const [isKnown, setIsKnown] = useState(false);
   if (data && !isKnown) setIsKnown(true);
   if (error) return nothing;
+  if (data?.access === "member") return <TutorIntro />;
+  if (data?.access === "permission")
+    return <AskParent parentEmail={data.parent_email} name={data.name} />;
 
   const show = (id: string | undefined, first: Carried | null = null) => {
     carried.current = first;

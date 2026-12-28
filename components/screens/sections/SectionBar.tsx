@@ -24,7 +24,7 @@ const SECTIONS = [
   { href: "/tournament", name: "Compete", icon: Trophy },
   { href: "/progress", name: "Progress", icon: ChartNoAxesColumn },
 ] as const;
-/** The server names the accounts that have it. */
+/** The server says whether it is open. */
 const TUTOR = { href: "/tutor", name: "Tutor", icon: MessageCircle } as const;
 
 /** Moves between the sections: at the bottom of a phone, at the top of a laptop. */
