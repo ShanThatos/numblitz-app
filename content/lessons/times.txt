@@ -447,26 +447,6 @@ table How many make 100 : 33{1/3} > 3 ; 16{2/3} > 6 ; 12{1/2} > 8 ; 8{1/3} > 12 
 - 72 ÷ 8 = 9
 - 9 × 300 = 2700
 why 3 × 33{1/3} = 100, so three times as much of one number and a third of the other give the same answer.
-## Make 111
-find times 37
-= a × 37 = {a/3} × 111
-when One number is 37, and 3 divides the other
-? 24 × 37 ==> 888
-1. Triple the 37.
-- 37 × 3 = 111
-2. Divide the other number by 3.
-- 24 ÷ 3 = 8
-3. Multiply by 111. For one digit, write it three times.
-- 8 × 111 = 888
-+ Two digits: add three copies, each one place over : 37 × 54 ==> 1998
-- 37 × 3 = 111
-- 54 ÷ 3 = 18
-- 18 × 111 = 1800 + 180 + 18 = 1998
-+ 74 makes 222, which is 2 × 111 : 74 × 36 ==> 2664
-- 74 × 3 = 222
-- 36 ÷ 3 = 12 ; 12 × 2 = 24
-- 24 × 111 = 2400 + 240 + 24 = 2664
-tip It helps with dividing too: 111 ÷ 37 = 3, so 444 ÷ 37 = 4 × 3 = 12
 
 # multiplying_same_tens_units_sum_to_10
 > Multiply the tens digit by the number after it, then multiply the ones digits.
@@ -708,3 +688,148 @@ tip Are both numbers 10 apart, as in 35 × 45? Then square the 40 between them a
 why $(10a + 5)(10b + 5)$
 why $= 100ab + 50a + 50b + 25$
 why $= 100(ab + \frac{a + b}{2}) + 25$
+
+# multiplying_by_37
+> 3 × 37 = 111. So divide the other number by 3, and multiply by 111.
+find times 37, times 74, 111, 27, 10101
+## By 37
+= a × 37 = {a/3} × 111
+when One number is 37, and 3 divides the other
+? 24 × 37 ==> 888
+1. Triple the 37.
+- 37 × 3 = 111
+2. Divide the other number by 3.
+- 24 ÷ 3 = 8
+3. Multiply by 111. For one digit, write it three times.
+- 8 × 111 = 888
++ Two digits: add three copies, each one place over : 37 × 54 ==> 1998
+- 37 × 3 = 111
+- 54 ÷ 3 = 18
+- 18 × 111 = 1800 + 180 + 18 = 1998
++ 74 makes 222, which is 2 × 111 : 74 × 36 ==> 2664
+- 74 × 3 = 222
+- 36 ÷ 3 = 12 ; 12 × 2 = 24
+- 24 × 111 = 2400 + 240 + 24 = 2664
+tip It helps with dividing too: 111 ÷ 37 = 3, so 444 ÷ 37 = 4 × 3 = 12
+## Over 37 or 27
+find 27 × 37, 999
+= 27 × 37 = 999
+when A fraction has 37 or 27 at the bottom
+? Write {5/37} as a decimal. ==> {.~135}
+check 5/37
+1. Multiply the top and the bottom to make 999.
+- 37 × 27 = 999 ; 5 × 27 = 135
+2. Over 999, three digits repeat.
+- {135/999} = {.~135}
++ Over 27 : Write {2/27} as a decimal. ==> {.~074}
+check 2/27
+- 27 × 37 = 999 ; 2 × 37 = 74
+- {74/999} = {.~074}
++ Two digits : Write {14/37} as a decimal. ==> {.~378}
+check 14/37
+- 37 × 27 = 999 ; 14 × 27 = 378
+- {378/999} = {.~378}
+## 10101
+= 3 × 7 × 13 × 37 = 10101
+when 37 is multiplied by numbers such as 3, 7, 13, 21, 39 or 91
+? 91 × 111 ==> 10101
+1. Look for 3, 7, 13 and 37 in the numbers.
+- 91 = 7 × 13 ; 111 = 3 × 37
+2. All four make 10101.
+- 91 × 111 = 10101
++ Twice as much : 74 × 273 ==> 20202
+- 74 = 2 × 37 ; 273 = 3 × 7 × 13
+- 2 × 10101 = 20202
++ Three times as much : 39 × 777 ==> 30303
+- 39 = 3 × 13 ; 777 = 3 × 7 × 37
+- 3 × 10101 = 30303
+tip 10101 copies any 2-digit number: 10101 × 24 = 242424
+
+# digit_by_digit
+> Multiply the easy number by one digit at a time, from right to left. Write one digit, and carry the rest.
+find times 12, times 13, times 14, times 15, long number, times table
+= 8453 × 15
+when One number is long, and its digits are small
+when You know the times table of the other number, such as 12, 13, 15 or 21
+rtl
+? 8453 × 15 ==> 126795
+1. Multiply the last digit. Write the ones digit, and carry the rest.
+- 3 × 15 = 45 ; w 5 4
+2. Multiply the next digit, and add what you carried.
+- 5 × 15 + [4] = 79 ; w 9 7
+3. Do the same with each digit.
+- 4 × 15 + [7] = 67 ; w 7 6
+4. At the first digit, write all of it.
+- 8 × 15 + [6] = 126 ; w 126
++ Times 12 : 4032 × 12 ==> 48384
+- 2 × 12 = 24 ; w 4 2
+- 3 × 12 + [2] = 38 ; w 8 3
+- 0 × 12 + [3] = 3 ; w 3
+- 4 × 12 = 48 ; w 48
++ Times 21 : 2314 × 21 ==> 48594
+- 4 × 21 = 84 ; w 4 8
+- 1 × 21 + [8] = 29 ; w 9 2
+- 3 × 21 + [2] = 65 ; w 5 6
+- 2 × 21 + [6] = 48 ; w 48
+why It is how you multiply on paper, but 15 stays in one piece. So there is only one row, and nothing to add up at the end.
+tip The carry can have two digits. It stays small when the digits are small.
+
+# dividing_by_11
+> Write the last digit first. Then each new digit is a digit of the number minus the one you just wrote.
+find divide by 11, divide by 101, divide by 111, divided by 11
+## By 11
+= $n \div 11$
+| last : the last digit of $n$
+| next : digit − the one before
+when It divides evenly
+rtl
+? 4587 ÷ 11 ==> 417
+1. Copy the last digit.
+- w 7
+2. Take the next digit, and subtract what you just wrote.
+- 8 − 7 = 1 ; w 1
+3. Do the same again. Stop when the answer is full.
+- 5 − 1 = 4 ; w 4
++ Too small: borrow 10 : 7469 ÷ 11 ==> 679
+- w 9
+- 16 − 9 = 7 ; w 7
+- 4 − 1 is 3 after the borrow ; 13 − 7 = 6 ; w 6
++ A 2-digit answer : 858 ÷ 11 ==> 78
+- w 8
+- 15 − 8 = 7 ; w 7
+- Full: 7 + 1 = 8 is the front
+why It is multiplying by 11 backwards. There you add neighbors, so here you subtract them.
+tip How long is the answer? 4587 ÷ 11 is a little less than 4587 ÷ 10, so it has 3 digits.
+## By 101
+= $n \div 101$
+rtl
+? 35754 ÷ 101 ==> 354
+1. Copy the last two digits.
+- w 54
+2. Take the next digit, and subtract what you wrote two places before.
+- 7 − 4 = 3 ; w 3
++ Too small: borrow 10 : 87567 ÷ 101 ==> 867
+- w 67
+- 15 − 7 = 8 ; w 8
++ Another one : 64236 ÷ 101 ==> 636
+- w 36
+- 2 − 6 is too small: 12 − 6 = 6 ; w 6
+why 101 is 100 + 1. The number is added to itself two places over, so the last two digits don’t change.
+## By 111
+= $n \div 111$
+rtl
+? 25974 ÷ 111 ==> 234
+1. Copy the last digit.
+- w 4
+2. Take the next digit, and subtract what you just wrote.
+- 7 − 4 = 3 ; w 3
+3. Take the next digit, and subtract the last two digits you wrote.
+- 9 − 3 − 4 = 2 ; w 2
++ Too small: borrow 10 : 85581 ÷ 111 ==> 771
+- w 1
+- 8 − 1 = 7 ; w 7
+- 15 − 7 − 1 = 7 ; w 7
++ A 2-digit answer : 5994 ÷ 111 ==> 54
+- w 4
+- 9 − 4 = 5 ; w 5
+- Full: the answer has 2 digits

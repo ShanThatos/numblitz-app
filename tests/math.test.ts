@@ -145,6 +145,17 @@ test("n choose k is read and written the way people say it", () => {
   expect(toPlainText("$\\binom{8}{3}$")).toBe("8 choose 3");
 });
 
+test("a matrix is drawn, read and written by its rows", () => {
+  const line = "$A = \\begin{pmatrix} 3 & -5 \\\\ 2 & 7 \\end{pmatrix}$";
+  expect(parseMathText(line)?.speech).toBe(
+    "A = the matrix with row 1: 3, −5; row 2: 2, 7",
+  );
+  expect(toPlainText(line)).toBe("A = [3, −5; 2, 7]");
+  // Rows of different lengths are a mistake.
+  const uneven = "$\\begin{pmatrix} 3 & 5 \\\\ 2 \\end{pmatrix}$";
+  expect(parseMathText(uneven)).toBeNull();
+});
+
 test("orders are read and written apart from choices", () => {
   expect(parseMathText("${}_8P_3 = 336$")?.speech).toContain("8 permute 3 =");
   expect(toPlainText("${}_8P_3$")).toBe("8P3");

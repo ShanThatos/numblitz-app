@@ -324,6 +324,38 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       );
       return overlay(...fenced("(", ")", stack, style));
     }
+    case "matrix": {
+      const rows = node.rows.map((row) => row.map((c) => rowBox(c, style)));
+      const widths = rows[0].map((_, i) =>
+        Math.max(...rows.map((row) => row[i].width)),
+      );
+      const [gap, side] = [0.8, 0.12];
+      const width =
+        widths.reduce((sum, w) => sum + w, 0) + gap * (widths.length - 1);
+      // Rows of numbers are 1.15 apart, and more where something is taller.
+      const heights = rows.map((row) =>
+        Math.max(0.7, ...row.map(({ height }) => height)),
+      );
+      const depths = rows.map((row) =>
+        Math.max(0.05, ...row.map(({ depth }) => depth)),
+      );
+      const total =
+        heights.reduce((sum, height, i) => sum + height + depths[i], 0) +
+        0.4 * (rows.length - 1);
+      let top = axis + total / 2;
+      const cells: Box[] = [];
+      for (const [i, row] of rows.entries()) {
+        let left = side;
+        for (const [j, cell] of row.entries()) {
+          const middle = left + (widths[j] - cell.width) / 2;
+          cells.push(place(cell, middle, top - heights[i]));
+          left += widths[j] + gap;
+        }
+        top -= heights[i] + depths[i] + 0.4;
+      }
+      const table = overlay(width + 2 * side, ...cells);
+      return overlay(...fenced("(", ")", table, style));
+    }
     case "script": {
       const mark = node.sup?.[0];
       if (mark?.type === "symbol" && mark.char === "∘") {

@@ -1,0 +1,274 @@
+# parts_of_a_circle
+> The words for lines, arcs and pieces of a circle.
+inside Chord, secant, tangent, arc
+find circle, radius, diameter, chord, secant, tangent, arc, sector, segment, semicircle, central angle, inscribed angle
+## The idea
+picture circlewords : A chord, a secant and a tangent
+learn From the center
+say A **radius** goes from the center to the circle. A **diameter** goes all the way across, through the center. It is two radii long.
+learn Lines through a circle
+say A **chord** joins two points of the circle, and stops there. A **secant** is the same line, but it goes on past the circle at both ends. A **tangent** touches the circle at only one point.
+say The diameter is the longest chord.
+learn A tangent is square to the radius
+say The radius to the point where a tangent touches always makes a right angle with it.
+## Arcs & pieces
+picture circlepieces : A sector is a slice, and a segment is cut off by a chord
+learn An arc is a part of the circle
+say An **arc** is a part of the circle itself, like a piece of its rim. Half of the circle is a **semicircle**. The whole way around is the **circumference**.
+learn Slices and caps
+say A **sector** is a slice, like pizza: two radii and an arc. A **segment** is the cap between a chord and its arc.
+## Angles
+picture inscribed : 80° is a central angle, and 40° an inscribed angle
+learn The corner gives the name
+say A **central angle** has its corner at the center. Its sides are radii.
+say An **inscribed angle** has its corner on the circle. Its sides are chords.
+## With numbers
+find longest chord, tangent length, right angle
+? The radius of a circle is 9. How long is the longest chord of the circle? ==> 18
+check 18
+1. See which line is meant, and what you know about it.
+- The longest chord is a diameter
+2. Work it out.
+- 2 × 9 = 18
++ From the center to a point outside : A tangent touches a circle at $T$. It starts at $P$, and $PT$ is 12 long. The radius of the circle is 5. How far is $P$ from the center of the circle? ==> 13
+check Math.hypot(12,5)
+- The angle at $T$ is a right angle
+- 5^2 + 12^2 = 169 = 13^2
++ The tangent is missing : A tangent touches a circle at $T$. It starts at $P$, which is 25 from the center of the circle. The radius of the circle is 7. How long is $PT$? ==> 24
+check 24
+- The angle at $T$ is a right angle
+- 25^2 − 7^2 = 576 = 24^2
+
+# arcs_central_angles
+> A whole circle is 360°. An arc has as many degrees as its central angle.
+inside Degrees and lengths of arcs
+find arc, central angle, arc length, minor arc, major arc, degrees in a circle
+## The idea
+= $\text{arc} = \text{central angle}$
+picture centralangle : The angle at the center is 70°, so the arc is 70°
+learn An arc is measured by its angle
+say Draw two radii. The angle between them at the center is the central angle. The arc that it cuts off has the same number of degrees.
+learn Degrees are not length
+say A quarter of a coin and a quarter of a giant wheel are both arcs of 90°. The degrees tell which part of the circle it is. How long the arc is depends on the size of the circle, too.
+show {90/360} = {1/4}
+## Degrees
+find minor arc, major arc
+? The central angle of an arc is 110°. How many degrees is the rest of the circle? ==> 250°
+check '250°'
+1. Turn the central angle into the arc.
+- The arc is 110°
+2. Subtract from the whole circle.
+- 360 − 110 = 250
++ Equal arcs: divide : A circle is cut into 8 equal arcs. How many degrees is each arc? ==> 45°
+check '45°'
+- The whole circle is 360°
+- 360 ÷ 8 = 45
++ From the larger arc : The larger arc between two points is 215°. How many degrees is the smaller one? ==> 145°
+check '145°'
+- The arc is 215°
+- 360 − 215 = 145
+tip The shorter arc between two points is the minor arc. The longer one is the major arc.
+## Arc length
+= $\text{length} = \frac{\text{degrees}}{360} \times \text{circumference}$
+? The circumference of a circle is 40 cm. How long is an arc of 72° on it? ==> 8 cm
+check '8 cm'
+1. Find what part of the circle it is.
+- {72/360} = {1/5}
+2. Take that part of the circumference.
+- 40 × {1/5} = 8
++ From the radius : A circle has a radius of 9 cm. An arc of 80° on it is $k$π cm long. What is $k$? ==> 4
+check 80/360*2*9
+- {80/360} = {2/9}
+- 2 × 9 × {2/9} = 4
++ Backwards : The circumference is 30 cm. How many degrees is an arc that is 5 cm long? ==> 60°
+check '60°'
+- {5/30} = {1/6}
+- 360 × {1/6} = 60
+
+# inscribed_angles
+> An angle with its corner on the circle is half of its arc.
+inside Half the arc, semicircles
+find inscribed angle, Thales, semicircle, cyclic quadrilateral, inscribed quadrilateral
+## The idea
+= $\text{inscribed angle} = \frac{\text{arc}}{2}$
+picture inscribed : Both angles cut off the same arc: 80° at the center, 40° on the circle
+learn Farther away, half as wide
+say From the center, an arc looks as wide as its degrees. From a point on the other side of the circle, the same arc looks half as wide.
+learn The corner may move
+say Slide the corner along the circle. As long as it cuts off the same arc, the angle stays the same.
+learn Half a circle makes 90°
+say If the arc is half the circle, 180°, the angle is 90°. So a triangle with a diameter as one side always has a right angle.
+show 180 ÷ 2 = 90
+## Angle & arc
+? An inscribed angle cuts off an arc of 84°. How many degrees is the angle? ==> 42°
+check '42°'
+1. Is the corner on the circle? Take half of the arc.
+- 84 ÷ 2 = 42
++ From the angle to the arc : An inscribed angle is 35°. How many degrees is its arc? ==> 70°
+check '70°'
+- 2 × 35 = 70
++ From the central angle : A central angle of 130° and an inscribed angle cut off the same arc. How many degrees is the inscribed angle? ==> 65°
+check '65°'
+- The arc is 130° ; 130 ÷ 2 = 65
+## On a diameter
+find semicircle, Thales
+? $AB$ is a diameter, and $C$ is on the circle. Angle $A$ is 34°. How many degrees is angle $B$? ==> 56°
+check '56°'
+1. The angle across from the diameter is a right angle.
+- Angle $C$ is 180 ÷ 2 = 90
+2. The other two add up to 90°.
+- 90 − 34 = 56
++ The other angle : $AB$ is a diameter, and $C$ is on the circle. Angle $B$ is 51°. How many degrees is angle $A$? ==> 39°
+check '39°'
+- Angle $C$ is 180 ÷ 2 = 90
+- 90 − 51 = 39
++ With sides: use the Pythagorean theorem : $AB$ is a diameter, and $C$ is on the circle. $AC$ is 6, and $BC$ is 8. How long is $AB$? ==> 10
+check 10
+- Angle $C$ is 180 ÷ 2 = 90
+- 6^2 + 8^2 = 100 = 10^2
+## Four corners
+find cyclic quadrilateral
+? All corners of $ABCD$ are on a circle. Angle $A$ is 105°. How many degrees is angle $C$? ==> 75°
+check '75°'
+1. Opposite angles add up to 180°.
+- 180 − 105 = 75
++ Another corner : Angle $B$ is 88°. How many degrees is angle $D$? ==> 92°
+check '92°'
+- 180 − 88 = 92
++ A rectangle fits : Angle $A$ is 90°. How many degrees is angle $C$? ==> 90°
+check '90°'
+- 180 − 90 = 90
+why The arcs of the two angles make the whole circle, 360°. Each angle is half of its arc, so together they are 360 ÷ 2 = 180.
+
+# circle_line_angles
+> Two lines cut two arcs out of a circle. Where the lines meet tells you to add or to subtract.
+inside Turning arcs into angles
+find secant, tangent, chord, two secants, intersecting chords, secant angle, tangent chord angle
+## The idea
+= $\text{inside} = \frac{\text{arc} + \text{arc}}{2}$
+= $\text{on the circle} = \frac{\text{arc}}{2}$
+= $\text{outside} = \frac{\text{arc} - \text{arc}}{2}$
+picture lineangles : The two arcs between the lines count
+learn Two lines, two arcs
+say When two lines go through a circle, look at the two arcs that lie between them. The angle is always half of something.
+learn Inside more, outside less
+say At the center, the two arcs are the same as the angle, so half of their sum is the angle. Move the meeting point toward one arc, and that arc gets smaller while the other grows.
+say On the circle, one arc shrinks to 0. Half of the other is left: an inscribed angle. Outside, the smaller arc counts against it.
+show {60 + 0/2} = 30
+## Inside the circle
+find intersecting chords
+= $\text{angle} = \frac{a + b}{2}$
+when Two chords cross inside the circle
+? Two chords cross inside a circle. The arcs that their angle faces are 80° and 50°. How many degrees is the angle? ==> 65°
+check '65°'
+1. Add the two arcs.
+- 80 + 50 = 130
+2. Take half.
+- 130 ÷ 2 = 65
++ Another pair : Two chords cross inside a circle. The arcs that their angle faces are 36° and 74°. How many degrees is the angle? ==> 55°
+check '55°'
+- 36 + 74 = 110
+- 110 ÷ 2 = 55
++ Backwards: double the angle : Two chords cross at an angle of 70°. One arc is 45°. How many degrees is the other? ==> 95°
+check '95°'
+- $x + 45 = 2 \times 70 = 140$
+- 140 − 45 = 95
+## Outside the circle
+find two secants, two tangents
+= $\text{angle} = \frac{a - b}{2}$
+@ $a$ = the larger arc, $b$ = the smaller arc
+when The lines meet outside: two secants, two tangents, or one of each
+? Two secants meet outside a circle. The arcs between them are 110° and 40°. How many degrees is the angle? ==> 35°
+check '35°'
+1. Subtract the smaller arc from the larger one.
+- 110 − 40 = 70
+2. Take half.
+- 70 ÷ 2 = 35
++ Two tangents: the arcs make 360° : Two tangents meet outside a circle. The smaller arc is 130°. How many degrees is the angle? ==> 50°
+check '50°'
+- 360 − 130 = 230 ; 230 − 130 = 100
+- 100 ÷ 2 = 50
++ Backwards: double the angle : Two secants meet at an angle of 25°. The smaller arc is 30°. How many degrees is the larger one? ==> 80°
+check '80°'
+- $a - 30 = 2 \times 25 = 50$
+- 50 + 30 = 80
+tip For two tangents, the angle is always 180° minus the smaller arc: 180 − 130 = 50.
+## On the circle
+find tangent and chord
+= $\text{angle} = \frac{\text{arc}}{2}$
+when A tangent and a chord meet at a point of the circle
+? A tangent and a chord meet on a circle. The arc between them is 124°. How many degrees is the angle? ==> 62°
+check '62°'
+1. Take half of the arc between them.
+- 124 ÷ 2 = 62
++ Backwards : A tangent and a chord meet at an angle of 48°. How many degrees is the arc between them? ==> 96°
+check '96°'
+- 2 × 48 = 96
++ The other side : A tangent and a chord meet on a circle. One of the arcs is 200°. How many degrees is the angle on the other side? ==> 80°
+check '80°'
+- 360 − 200 = 160 ; 160 ÷ 2 = 80
+
+# circle_line_lengths
+> Two lines from one point: on each, multiply the two ways to the circle. The products are equal.
+inside Parts of chords, secants, tangents
+find power of a point, secant, tangent, chord, intersecting chords, tangent secant
+## The idea
+= $\text{near} \times \text{far} = \text{near} \times \text{far}$
+picture linelengths : 3 × 8 = 4 × 6
+learn Start at the point where they meet
+say From that point, each line reaches the circle twice: once near, and once far. Multiply the two distances. Every line through the point gives the same product.
+show 3 × 8 = 4 × 6
+learn Outside, far means the whole way
+say If the point is outside, the far distance goes all the way to the second crossing. It includes the near part.
+learn A tangent touches only once
+say Near and far are the same for a tangent. So its product is its length squared.
+## Chords
+find intersecting chords
+= $a \times b = c \times d$
+? Two chords cross inside a circle. One is cut into 4 and 9. One part of the other is 6. How long is its other part? ==> 6
+check 4*9/6
+1. Write that the products are equal.
+- $6x = 4 \times 9 = 36$
+2. Divide.
+- 36 ÷ 6 = 6
++ Another pair : One chord is cut into 5 and 12. One part of the other is 4. How long is its other part? ==> 15
+check 5*12/4
+- $4x = 5 \times 12 = 60$
+- 60 ÷ 4 = 15
++ A diameter cuts a chord in half : A diameter crosses a chord at a right angle. It is cut into 2 and 18. How long is each half of the chord? ==> 6
+check 6
+- $x \times x = 2 \times 18 = 36$
+- 6 × 6 = 36, so $x = 6$
+## Two secants
+= $\text{near} \times \text{whole} = \text{near} \times \text{whole}$
+? Two secants start at a point outside a circle. One reaches the circle after 4 and its far side after 15. The other reaches the circle after 5. How long is it all the way to the far side? ==> 12
+check 4*15/5
+1. Multiply near by whole on the line you know.
+- 4 × 15 = 60
+2. Divide by the near part of the other line.
+- 60 ÷ 5 = 12
++ Only the part inside is given : On one line, 6 is outside and 4 inside. On the other, 5 is outside. How long is the part inside? ==> 7
+check 6*10/5-5
+- 6 × (6 + 4) = 60
+- 60 ÷ 5 = 12 ; 12 − 5 = 7
++ Another pair : One secant reaches the circle after 3 and its far side after 16. The other reaches the circle after 4. How long is it all the way to the far side? ==> 12
+check 48/4
+- 3 × 16 = 48
+- 48 ÷ 4 = 12
+## Tangent & secant
+= $\text{tangent}^2 = \text{near} \times \text{whole}$
+? A tangent and a secant start at the same point. The secant reaches the circle after 4 and its far side after 9. How long is the tangent? ==> 6
+check Math.sqrt(4*9)
+1. Multiply near by whole.
+- 4 × 9 = 36
+2. Take the square root.
+- 6 × 6 = 36, so it is 6
++ The part inside is given : A tangent and a secant start at the same point. On the secant, 5 is outside and 15 inside. How long is the tangent? ==> 10
+check 10
+- 5 × (5 + 15) = 100
+- 10 × 10 = 100, so it is 10
++ From the tangent : The tangent is 10, and the secant reaches the circle after 5. How long is it all the way to the far side? ==> 20
+check 100/5
+- $5x = 10^2 = 100$
+- 100 ÷ 5 = 20
+tip Two tangents from the same point are equally long.
