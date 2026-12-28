@@ -1,4 +1,10 @@
-import { Box, layoutTex, MathFont, MathWeight } from "~/lib/latex/layout";
+import {
+  Box,
+  layoutTex,
+  LEXEND,
+  MathFont,
+  MathWeight,
+} from "~/lib/latex/layout";
 import { parseMathText } from "~/lib/math";
 import GLYPHS from "./glyphs.json";
 import { Pdf } from "./pdf";
@@ -15,6 +21,9 @@ export const SERIF: MathFont = {
   axis: 0.332,
   rules: { 400: 0.05, 500: 0.05, 600: 0.07, 700: 0.07 },
 };
+
+/** The font of the website, for explanations and our name. */
+export const SANS = LEXEND;
 
 /** Text, in its own weight if it has one. */
 export type Item = string | { text: string; weight: MathWeight };
@@ -52,16 +61,21 @@ const ABOVE = 0.78;
 const BELOW = 0.24;
 const BETWEEN_LINES = 0.2;
 
-const textBox = (text: string, weight: MathWeight) => {
-  const [box] = layoutTex([{ type: "text", text }], weight, Infinity, SERIF);
-  // The font has no outline for it, and a test must not lack a character.
-  if (box.shapes.length < text.replaceAll(" ", "").length)
-    throw new Error(`can't print "${text}"`);
-  return box;
+const textBox = (text: string, weight: MathWeight, font: MathFont): Box => {
+  const [box] = layoutTex([{ type: "text", text }], weight, Infinity, font);
+  if (box.shapes.length >= text.replaceAll(" ", "").length) return box;
+  // The font for paper has more letters, such as ç.
+  if (font !== SERIF) return textBox(text, weight, SERIF);
+  // A test must not lack a character.
+  throw new Error(`can't print "${text}"`);
 };
 
-const atomsOf = (source: string, weight: MathWeight): Atom[] => {
-  const line = parseMathText(source, weight, SERIF);
+const atomsOf = (
+  source: string,
+  weight: MathWeight,
+  font: MathFont,
+): Atom[] => {
+  const line = parseMathText(source, weight, font);
   if (!line) throw new Error(`can't print "${source}"`);
   return line.words.flatMap((word) => {
     const isUnit = word[0].type === "text" && UNIT.test(word[0].text);
@@ -70,7 +84,7 @@ const atomsOf = (source: string, weight: MathWeight): Atom[] => {
         piece.type === "tex"
           ? piece.boxes.map((box, i) => ({ box, isNext: i > 0 }))
           : {
-              box: textBox(piece.text, piece.bold ? 700 : weight),
+              box: textBox(piece.text, piece.bold ? 700 : weight, font),
               isNext: false,
             },
       )
@@ -91,12 +105,14 @@ export const typeset = (
     size,
     weight = 400,
     gap = 2,
+    font = SERIF,
   }: {
     width: number;
     size: number;
     weight?: MathWeight;
     /** How many more spaces there are between items than between words. */
     gap?: number;
+    font?: MathFont;
   },
 ): Block => {
   const lines: Line[] = [];
@@ -142,8 +158,8 @@ export const typeset = (
     for (const item of items) {
       const atoms =
         typeof item === "string"
-          ? atomsOf(item, weight)
-          : atomsOf(item.text, item.weight);
+          ? atomsOf(item, weight, font)
+          : atomsOf(item.text, item.weight, font);
       if (boxes.length) {
         end += SPACE * gap * size;
         if (end + SPACE * size + widthOf(atoms) > width) finishLine();

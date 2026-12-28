@@ -1,7 +1,12 @@
+import { useState } from "react";
 import { useMembership } from "~/api/membership";
 import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
-import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
+import {
+  CustomQuiz,
+  QuizChoice,
+  SampleQuiz,
+} from "~/components/screens/print/CustomQuiz";
 import { FullTests } from "~/components/screens/print/FullTests";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
@@ -12,6 +17,7 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { Platform, View } from "react-native";
@@ -49,6 +55,7 @@ const ForMembers = () => {
 const Prints = ({ kind }: { kind: Kind }) => {
   const { session, loading } = useSession();
   const { data, isError, refetch } = usePrints();
+  const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
   if (loading || (session && !data))
     return <Loading failed={isError} onRetry={() => void refetch()} />;
   const isLocked = data?.locked ?? true;
@@ -59,7 +66,7 @@ const Prints = ({ kind }: { kind: Kind }) => {
       ) : isLocked ? (
         <SampleQuiz />
       ) : (
-        <CustomQuiz />
+        <CustomQuiz choice={quiz} onChange={setQuiz} />
       )}
       {isLocked && <ForMembers />}
       {!!data?.prints.length && <PastPrints prints={data.prints} />}
@@ -72,6 +79,7 @@ export default function TeachersScreen() {
   const { session } = useSession();
   const router = useRouter();
   const goBack = useGoBack("/tests");
+  const wide = useWideScreen();
   // In the address, so that a link can open either.
   const { kind: asked } = useLocalSearchParams<{ kind?: string }>();
   const kind: Kind = asked === "quiz" ? "quiz" : "tests";
@@ -113,7 +121,8 @@ export default function TeachersScreen() {
           </Link>{" "}
           every week.
         </Text>
-        {!session && <PrivacyLink />}
+        {/* On a phone the footer has it. */}
+        {!session && wide && <PrivacyLink />}
       </View>
     </SectionPage>
   );

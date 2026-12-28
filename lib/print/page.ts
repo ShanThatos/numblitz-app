@@ -6,7 +6,7 @@ import { DateTime } from "luxon";
 import { toQR } from "toqr";
 import { toCurves } from "./outlines";
 import { PAGE, Pdf } from "./pdf";
-import { draw, typeset } from "./typeset";
+import { draw, SANS, SERIF, typeset } from "./typeset";
 
 export const MARGIN = 38;
 export const WIDTH = PAGE.width - 2 * MARGIN;
@@ -41,9 +41,10 @@ const drawLogo = (pdf: Pdf, x: number, y: number, size: number) => {
 };
 
 /** Our logo and name. `x` is where they end, and `y` their top. */
-const drawBrand = (pdf: Pdf, x: number, y: number) => {
-  const name = typeset("NumBlitz", { size: 16, width: 200, weight: 700 });
-  draw(pdf, name, x, y, "right");
+export const drawBrand = (pdf: Pdf, x: number, y: number) => {
+  const style = { size: 14.5, width: 200, weight: 700, font: SANS } as const;
+  const name = typeset("NumBlitz", style);
+  draw(pdf, name, x, y + 1, "right");
   drawLogo(pdf, x - name.width - 21, y - 0.5, 16);
 };
 
@@ -74,10 +75,12 @@ export const drawCode = (
 export const footer = (
   pdf: Pdf,
   { subject, level, ...print }: Printed,
-  { part = "", page = 0, pages = 0 } = {},
+  { part = "", page = 0, pages = 0, font = SERIF } = {},
 ) => {
   const y = PAGE.height - 28;
-  const style = { size: SMALL, width: WIDTH };
+  const isSerif = font === SERIF;
+  // Letters of the website's font are larger.
+  const style = { size: isSerif ? SMALL : 7.5, width: WIDTH, font };
   const kind = level
     ? `${LEVELS[level]}${subject === "math" ? " math" : ""} test`
     : "Quiz";
@@ -91,8 +94,8 @@ export const footer = (
     const text = place[0].toUpperCase() + place.slice(1);
     draw(pdf, typeset(text, style), PAGE.width / 2, y, "center");
   }
-  const site = typeset(SITE, { ...style, size: 10, weight: 700 });
-  draw(pdf, site, PAGE.width - MARGIN, y - 1.5, "right");
+  const site = typeset(SITE, { ...style, size: 9, weight: 600, font: SANS });
+  draw(pdf, site, PAGE.width - MARGIN, y - 0.5, "right");
   drawLogo(pdf, PAGE.width - MARGIN - site.width - 13, y - 1, 10);
 };
 
