@@ -23,6 +23,12 @@ jest.mock("~/lib/clients", () => ({
   },
 }));
 jest.mock("~/components/contexts/session", () => ({ useUser: jest.fn() }));
+let mockEmail: string | null = null;
+jest.mock("~/api/profile", () => ({
+  useDeletionEmail: () => ({ data: mockEmail }),
+}));
+const mockPush = jest.fn();
+jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock("expo-apple-authentication", () => ({ signInAsync: jest.fn() }));
 const mockSignIn = jest.mocked(AppleAuthentication.signInAsync);
 
@@ -100,4 +106,15 @@ test("deletes nothing when Apple's question is canceled, until asked again", asy
   await pressDelete();
   expect(mockSignIn).toHaveBeenCalledTimes(1);
   expect(mockCalls).toEqual(["delete_user"]);
+});
+
+test("leads to the page for the code where a parent gave an email", async () => {
+  mockEmail = "parent@x.test";
+  useAccountFrom("google");
+  await render(<DeleteAccount onDeleted={onDeleted} />);
+  await fireEvent.press(screen.getByText("Delete account"));
+  expect(mockPush).toHaveBeenCalledWith("/profile/delete");
+  expect(screen.queryByText("Delete your account?")).toBeNull();
+  expect(mockCalls).toEqual([]);
+  mockEmail = null;
 });

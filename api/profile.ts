@@ -51,6 +51,24 @@ export const useParentEmail = () => {
   });
 };
 
+/** Where the code to delete the account goes. Null for an account that takes none. */
+export const useDeletionEmail = () => {
+  const id = useUser()?.id ?? "";
+  return useQueryFocusRefetch({
+    queryKey: ["parent-email", id, "deletion"],
+    queryFn: async () =>
+      (await supabase.rpc("my_deletion_email").throwOnError()).data,
+    enabled: !!id,
+  });
+};
+
+export const sendDeleteCode = () =>
+  askTutor<{ id: string; email: string }>("/delete/code", {});
+
+/** Deletes nothing yet, but lets `deleteAccount` do it for some minutes. */
+export const enterDeleteCode = (id: string, code: string) =>
+  askTutor("/delete/enter", { id, code });
+
 /** Emails a code to the parent's current address, and gives that address. */
 export const sendParentCode = (email: string) =>
   askTutor<{ id: string; email: string }>("/parent/code", { email });

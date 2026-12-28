@@ -422,6 +422,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      my_deletion_email: {
+        Args: Record<PropertyKey, never>;
+        Returns: string | null;
+      };
       my_parent_email: {
         Args: Record<PropertyKey, never>;
         Returns: string | null;

@@ -322,6 +322,15 @@ const handle = async (request, body) => {
     return { json: state.isNewAccount };
   }
 
+  // The one who deletes the account hasn't signed up for competitions, so no parent has to agree.
+  if (
+    signedIn &&
+    ["my_parent_email", "my_deletion_email"].some(
+      (name) => pathname === `/rest/v1/rpc/${name}`,
+    )
+  )
+    return { json: null };
+
   if (pathname === "/rest/v1/rpc/delete_user" && signedIn) {
     state.accountsDeleted++;
     reset();
