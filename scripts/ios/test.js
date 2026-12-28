@@ -960,7 +960,7 @@ const main = async () => {
   await check("tricks that explain an idea", async () => {
     await phone.tap("Concepts");
     for (const [drawer, trick, label] of [
-      ["Geometry", "Right Triangles", "Pythagorean theorem"],
+      ["Geometry", "Pythagorean Theorem", "What the theorem says"],
       ["Counting", "Combinations & Permutations", "Does order matter?"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `, "i"));

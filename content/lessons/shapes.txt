@@ -1,25 +1,22 @@
 # area_perimeter_volume
 > Know the formula, find the missing side, then put it in.
-inside Circles, triangles, cylinders
-find geometry, shapes
-## What each one measures
+inside Rectangles, triangles, circles
+find geometry, shapes, area, perimeter
+## What area & perimeter measure
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
 learn Area counts squares
 say **Area** is how many squares cover a shape. 3 rows of 5 squares are 15 squares, so multiply length × width. The unit is squared, such as square feet.
 learn Perimeter goes around
-say **Perimeter** is the distance once around the edge. Add all the sides.
+say **Perimeter** is the distance once around the edge. Add all the sides. The unit is a plain length, such as feet.
 show 3 + 5 + 3 + 5 = 16
 learn Other shapes come from rectangles
 say A triangle is half of a rectangle with the same base and height, so divide by 2.
 show {3 × 5/2} = 7.5
 say For a parallelogram, cut a triangle off one end and move it to the other end. That makes a rectangle.
-learn Volume counts cubes
-say **Volume** is how many cubes fill a shape. Count the cubes in the bottom layer, and multiply by the number of layers. So any prism, such as a box, and any cylinder has the volume base area × height.
-show 3 × 5 × 2 = 30
-say A cone or a pyramid comes to a point. It has a third of that volume.
-learn Surface area covers the outside
-say **Surface area** is the area of all the faces together, as if you wrapped the shape in paper.
+learn Shapes made of several parts
+say Cut the shape into rectangles and triangles, and add their areas. Or draw the whole rectangle around it, and subtract the piece that is missing.
+show 6 × 5 − 2 × 3 = 24
 ## Rectangles & squares
 find square, rectangle, area of a rectangle, area of a square
 = $\text{area} = \text{length} \times \text{width}$
@@ -80,38 +77,6 @@ check (8+15)/2
 - 23 ÷ 2 = 11.5
 tip The height always makes a right angle with the base. A trapezoid’s bases are its two parallel sides, and a rhombus has four equal sides.
 why Two copies of a trapezoid, one upside down, make a parallelogram. In the first example it is 8 + 14 long and 5 high, so half of it is one trapezoid.
-## Cubes & boxes
-find surface area, cube, rectangular prism, volume of a box, surface area of a box
-= $\text{box volume} = l \times w \times h$
-= $\text{box surface} = 2(lw + lh + wh)$
-= $\text{cube volume} = e^3$
-= $\text{cube surface} = 6e^2$
-@ $l$ = length, $w$ = width, $h$ = height, $e$ = edge
-? A cube has surface area 54. What is its volume? ==> 27
-check Math.sqrt(54/6)**3
-1. Use what you know to find the edges.
-- 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
-2. Put the edges in the formula you need.
-- 3 × 3 × 3 = 27
-table Memorize these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
-+ From volume to surface : A cube has volume 125. What is its surface area? ==> 150
-check 6*25
-- 5 × 5 × 5 = 125, so the edge is 5
-- 6 × 5^2 = 150
-+ A box: start with the easy pair : A box is 5 by 8 by 3. What is its volume? ==> 120
-check 5*8*3
-- 5, 8 and 3
-- 5 × 8 = 40 ; 40 × 3 = 120
-+ A box has 3 pairs of equal faces : A box is 5 by 8 by 3. What is its surface area? ==> 158
-check 2*(40+24+15)
-- 5, 8 and 3
-- 5 × 8 + 8 × 3 + 5 × 3 = 79 ; 79 × 2 = 158
-+ Only the areas of the three faces : The faces of a box have areas 15, 24 and 40. What is its volume? ==> 120
-check Math.sqrt(15*24*40)
-- 15 × 24 = 360 ; 360 ÷ 40 = 9 ; 3 × 3 = 9, so one edge is 3
-- 40 × 3 = 120
-tip Only the four walls: go around the bottom, then times the height. For 5 by 8 by 3 that is 2 × (5 + 8) × 3 = 78.
-why Two faces of a box share an edge. Multiply their areas, and that edge is in there twice. Divide by the third face, and the other two edges cancel.
 ## Circles
 find circumference, radius, diameter, pi, area of a circle, ring, semicircle
 = $\text{area} = \pi r^2$
@@ -147,6 +112,57 @@ check 16
 check 9
 - $\frac{d^2}{2} = 18$, so $d^2 = 36$ and $d = 6$ ; 6 ÷ 2 = 3
 - $\pi \times 3^2 = 9\pi$
+
+# surface_area_volume
+> Find the edges or the radius first, then put them in the formula.
+inside Boxes, cylinders, cones, spheres
+find volume, surface area, solids, 3D shapes, geometry
+## What volume & surface area measure
+= $\text{volume of a prism} = \text{base area} \times \text{height}$
+learn Volume counts cubes
+say **Volume** is how many cubes fill a solid. Count the cubes in the bottom layer, and multiply by the number of layers. For example, 2 layers with 3 rows of 5 cubes each:
+show 3 × 5 × 2 = 30
+say The unit is cubed, such as cubic feet.
+learn Every solid with equal layers works like that
+say In a **prism**, such as a box, every layer is the same as the bottom. A **cylinder** has circles for layers. So the volume of both is base area × height.
+learn Solids that come to a point
+say A **cone** or a **pyramid** has a third of the volume of the prism or cylinder with the same base and height.
+show {1/3} × 15 × 2 = 10
+learn Surface area covers the outside
+say **Surface area** is the area of all the faces together, as if you wrapped the solid in paper. It is an area, so its unit is squared.
+show 2 × (3 × 5 + 3 × 2 + 5 × 2) = 62
+## Cubes & boxes
+find surface area, cube, rectangular prism, volume of a box, surface area of a box
+= $\text{box volume} = l \times w \times h$
+= $\text{box surface} = 2(lw + lh + wh)$
+= $\text{cube volume} = e^3$
+= $\text{cube surface} = 6e^2$
+@ $l$ = length, $w$ = width, $h$ = height, $e$ = edge
+? A cube has surface area 54. What is its volume? ==> 27
+check Math.sqrt(54/6)**3
+1. Use what you know to find the edges.
+- 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
+2. Put the edges in the formula you need.
+- 3 × 3 × 3 = 27
+table Memorize these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
++ From volume to surface : A cube has volume 125. What is its surface area? ==> 150
+check 6*25
+- 5 × 5 × 5 = 125, so the edge is 5
+- 6 × 5^2 = 150
++ A box: start with the easy pair : A box is 5 by 8 by 3. What is its volume? ==> 120
+check 5*8*3
+- 5, 8 and 3
+- 5 × 8 = 40 ; 40 × 3 = 120
++ A box has 3 pairs of equal faces : A box is 5 by 8 by 3. What is its surface area? ==> 158
+check 2*(40+24+15)
+- 5, 8 and 3
+- 5 × 8 + 8 × 3 + 5 × 3 = 79 ; 79 × 2 = 158
++ Only the areas of the three faces : The faces of a box have areas 15, 24 and 40. What is its volume? ==> 120
+check Math.sqrt(15*24*40)
+- 15 × 24 = 360 ; 360 ÷ 40 = 9 ; 3 × 3 = 9, so one edge is 3
+- 40 × 3 = 120
+tip Only the four walls: go around the bottom, then times the height. For 5 by 8 by 3 that is 2 × (5 + 8) × 3 = 78.
+why Two faces of a box share an edge. Multiply their areas, and that edge is in there twice. Divide by the third face, and the other two edges cancel.
 ## Cylinders, cones & spheres
 find volume of a cylinder, sphere, cone, pyramid, prism, lateral area
 = $\text{cylinder} = \pi r^2h$
@@ -339,9 +355,9 @@ check (7*25+12*10)/100
 
 # right_triangles
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
-inside Pythagorean theorem, 45-45-90
-find Pythagorean theorem, Pythagorean triples, hypotenuse, legs, special right triangles
-## Pythagorean theorem
+inside Missing sides, 3-4-5, boxes
+find right triangles, Pythagorean triples, hypotenuse, legs
+## What the theorem says
 = a^2 + b^2 = c^2
 picture triple : 9 + 16 = 25
 learn The Pythagorean theorem
@@ -356,9 +372,6 @@ show 13^2 − 5^2 = 169 − 25 = 144 = 12^2
 say The answer can be a root: legs of 2 and 3 make a hypotenuse of $\sqrt{13}$.
 learn Is it a right triangle?
 say Square all three sides. If the two smaller squares add up to the largest, it is a right triangle. If they add up to more, all angles are less than 90°, so it is **acute**. If they add up to less, one angle is more than 90°, so it is **obtuse**.
-learn Special right triangles
-say All 45-45-90 triangles have the same shape, and so do all 30-60-90 triangles. So one side is enough to find the other two.
-table Memorize the sides : 45-45-90 > $x$, $x$, $x\sqrt{2}$ ; 30-60-90 > $x$, $x\sqrt{3}$, $2x$
 ## Pythagorean triples
 find 3 4 5 triangle, 5 12 13, isosceles triangle, rhombus, ladder
 = a^2 + b^2 = c^2
@@ -396,7 +409,71 @@ check (6+8-10)/2
 - 3-4-5, so it is 5
 - 5 × 2 = 10 ; {6 + 8 − 10/2} = 2
 why The circle inside touches each leg $r$ away from the right angle. The rest of both legs together is as long as the hypotenuse, so $a + b - 2r = c$.
+## Diagonal of a box
+find space diagonal, inner diagonal, diagonal of a cube
+= a^2 + b^2 + c^2 = d^2
+@ $a$, $b$, $c$ = the edges, $d$ = the diagonal from one corner to the farthest corner
+? A box is 2 by 3 by 6. How long is its inner diagonal? ==> 7
+check Math.hypot(2,3,6)
+1. Square the three edges and add.
+- 2^2 + 3^2 + 6^2 = 4 + 9 + 36 = 49
+2. Take the square root.
+- 7 × 7 = 49, so it is 7
++ Bigger numbers: divide first, and multiply back : A box is 8 by 8 by 4. How long is its inner diagonal? ==> 12
+check Math.hypot(8,8,4)
+- Divide by 4: 2^2 + 2^2 + 1^2 = 9
+- 3 × 3 = 9 ; 3 × 4 = 12
++ Two equal edges : A box is 4 by 4 by 7. How long is its inner diagonal? ==> 9
+check Math.hypot(4,4,7)
+- 4^2 + 4^2 + 7^2 = 16 + 16 + 49 = 81
+- 9 × 9 = 81, so it is 9
+tip A cube with edge $e$ has the inner diagonal $e\sqrt{3}$.
+why The diagonal of the bottom and the edge that stands up are the legs of a right triangle. The square of the bottom’s diagonal is already $a^2 + b^2$.
+## Sides 1 apart
+= $\text{long leg} + \text{hypotenuse} = \text{short leg}^2$
+when The two longer sides are whole numbers that are 1 apart
+? The short leg is 9, and the other sides are 1 apart. What is the hypotenuse? ==> 41
+check (81+1)/2
+1. Square the short leg. The other two sides add to it.
+- 9^2 = 81
+2. Split it into two numbers that are 1 apart.
+- 81 = 40 + 41
+3. The bigger one is the hypotenuse.
+- 41
++ The longer leg : The short leg is 11, and the other sides are 1 apart. What is the longer leg? ==> 60
+check (121-1)/2
+- 11^2 = 121
+- 121 = 60 + 61
+- The smaller one: 60
++ A bigger square : The short leg is 25, and the other sides are 1 apart. What is the hypotenuse? ==> 313
+check (625+1)/2
+- 25^2 = 625
+- 625 = 312 + 313
+- 313
+why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
+
+# special_right_triangles
+> In these triangles, one side is enough to find the other two.
+inside 45-45-90, 30-60-90, equilateral
+find right triangles, special triangles
+## Why one side is enough
+= $x, \; x, \; x\sqrt{2}$
+= $x, \; x\sqrt{3}, \; 2x$
+learn The words
+say A right triangle has one angle of 90°. The side across from it is the **hypotenuse**, the longest side. The other two are the **legs**.
+learn Two triangles worth memorizing
+say Triangles with the same angles have the same shape. So in every 45-45-90 triangle the hypotenuse is the same number times a leg, and the sides of a 30-60-90 triangle always go together in the same way, too.
+table Memorize the sides : 45-45-90 > $x$, $x$, $x\sqrt{2}$ ; 30-60-90 > $x$, $x\sqrt{3}$, $2x$
+learn 45-45-90 is half of a square
+say Cut a square from corner to corner. Both legs are $x$, and the Pythagorean theorem gives the hypotenuse.
+show $x^2 + x^2 = 2x^2$ ; $\sqrt{2x^2} = x\sqrt{2}$
+learn 30-60-90 is half of an equilateral triangle
+say Cut a triangle with three sides of $2x$ down the middle. The short leg is half of a side, so $x$. The other leg comes from the Pythagorean theorem.
+show $(2x)^2 - x^2 = 3x^2$ ; $\sqrt{3x^2} = x\sqrt{3}$
+learn Which side is which?
+say The shortest side is across from the smallest angle. In a 30-60-90 triangle the short leg is across from 30°, the long leg across from 60°, and the hypotenuse across from 90°.
 ## 45-45-90
+find isosceles right triangle, diagonal of a square
 = $\text{hypotenuse} = \text{leg} \times \sqrt{2}$
 when The angles are 45°, 45° and 90°, or both legs are the same
 ? The legs are 7. The hypotenuse is $k\sqrt{2}$. What is $k$? ==> 7
@@ -413,6 +490,10 @@ check 9
 check 5
 - $10 = k\sqrt{2} \times \sqrt{2} = k \times 2$
 - 10 ÷ 2 = 5
++ The diagonal of a square : A square has sides of 6. Its diagonal is $k\sqrt{2}$. What is $k$? ==> 6
+check 6
+- The sides are the legs, so the diagonal is $6 \times \sqrt{2}$
+- $6\sqrt{2} = k\sqrt{2}$, so $k = 6$
 why It is half of a square, cut from corner to corner. The legs are the same, so $c^2 = 2 \times \text{leg}^2$.
 ## 30-60-90
 = $\text{hypotenuse} = 2 \times \text{short leg}$
@@ -463,48 +544,6 @@ check 6*4
 - 4 ÷ 2 = 2 ; 2 × 2 = 4 ; 6 × 4 = 24
 tip From the height there is a shortcut: height × height ÷ 3. Here that is 144 ÷ 3 = 48.
 why The height cuts it into two 30-60-90 triangles. So the height is half of a side times $\sqrt{3}$, and the area is half of a side times that height.
-## Diagonal of a box
-find space diagonal, inner diagonal, diagonal of a cube
-= a^2 + b^2 + c^2 = d^2
-@ $a$, $b$, $c$ = the edges, $d$ = the diagonal from one corner to the farthest corner
-? A box is 2 by 3 by 6. How long is its inner diagonal? ==> 7
-check Math.hypot(2,3,6)
-1. Square the three edges and add.
-- 2^2 + 3^2 + 6^2 = 4 + 9 + 36 = 49
-2. Take the square root.
-- 7 × 7 = 49, so it is 7
-+ Bigger numbers: divide first, and multiply back : A box is 8 by 8 by 4. How long is its inner diagonal? ==> 12
-check Math.hypot(8,8,4)
-- Divide by 4: 2^2 + 2^2 + 1^2 = 9
-- 3 × 3 = 9 ; 3 × 4 = 12
-+ Two equal edges : A box is 4 by 4 by 7. How long is its inner diagonal? ==> 9
-check Math.hypot(4,4,7)
-- 4^2 + 4^2 + 7^2 = 16 + 16 + 49 = 81
-- 9 × 9 = 81, so it is 9
-tip A cube with edge $e$ has the inner diagonal $e\sqrt{3}$.
-why The diagonal of the bottom and the edge that stands up are the legs of a right triangle. The square of the bottom’s diagonal is already $a^2 + b^2$.
-## Sides 1 apart
-= $\text{long leg} + \text{hypotenuse} = \text{short leg}^2$
-when The two longer sides are whole numbers that are 1 apart
-? The short leg is 9, and the other sides are 1 apart. What is the hypotenuse? ==> 41
-check (81+1)/2
-1. Square the short leg. The other two sides add to it.
-- 9^2 = 81
-2. Split it into two numbers that are 1 apart.
-- 81 = 40 + 41
-3. The bigger one is the hypotenuse.
-- 41
-+ The longer leg : The short leg is 11, and the other sides are 1 apart. What is the longer leg? ==> 60
-check (121-1)/2
-- 11^2 = 121
-- 121 = 60 + 61
-- The smaller one: 60
-+ A bigger square : The short leg is 25, and the other sides are 1 apart. What is the hypotenuse? ==> 313
-check (625+1)/2
-- 25^2 = 625
-- 625 = 312 + 313
-- 313
-why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
