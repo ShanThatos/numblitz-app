@@ -80,7 +80,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/teachers": {
     title: "Printable Number Sense and General Math Tests | NumBlitz",
     description:
-      "Free sample competition math tests to print: number sense and general math, each for elementary and middle school. All have an answer key and solutions.",
+      "Competition math to print: number sense and general math tests with an answer key and solutions, and custom quizzes on the topics you pick. Free samples.",
     isListed: true,
   },
 };

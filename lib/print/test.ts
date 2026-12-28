@@ -1,8 +1,8 @@
 import { PrintedTest, testCode } from "~/api/prints";
-import { estimateRange } from "~/lib/answers";
 import { layoutFigure } from "~/lib/figure/layout";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Solution } from "~/lib/trickPage";
+import { drawAnswers } from "./answers";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
 import {
   BOTTOM,
@@ -17,74 +17,52 @@ import {
   withEquals,
 } from "./page";
 import { Pdf } from "./pdf";
+import {
+  BLANK,
+  blankLabels,
+  drawBlank,
+  keyAnswer,
+  NAMES_FORM,
+  numberOf,
+  Question,
+  questionLines,
+} from "./question";
 import { Block, draw, Item, SERIF, typeset } from "./typeset";
-
-type Question = PrintedTest["questions"][number];
 
 const COLUMN_GAP = 22;
 /** The columns on both sides of a sheet. */
 const SHEET = 4;
 const COLUMN = (WIDTH - COLUMN_GAP) / 2;
 
-/** For a test with so many long questions that it needs more than one sheet. */
-const SMALLER_TEXTS = [11, 10.5, 10];
+/** How a test with many long questions still fits on one sheet. */
+interface Fit {
+  /** Of the text. */
+  size: number;
+  /** How much wider each column is, because the margins are narrower. */
+  wider: number;
+  /** Room to write on the blank, and above a question. */
+  writing: number;
+  rowTop: number;
+}
+/**
+ * First the room between the questions shrinks (`arrange`), then the margins, and then the text. A
+ * number sense test never has more than two pages (the owner's wish, December 28, 2026).
+ */
+const FITS: Fit[] = [
+  { size: TEXT, wider: 0, writing: 17, rowTop: 5 },
+  { size: TEXT, wider: 0, writing: 15, rowTop: 3 },
+  { size: TEXT, wider: 14, writing: 15, rowTop: 3 },
+  ...Array.from({ length: 15 }, (_, i) => ({
+    size: 11 - i / 2,
+    wider: 14,
+    writing: Math.max(8, 14 - i / 2),
+    rowTop: 2,
+  })),
+];
 const NUMBER = 21;
-const BLANK = 72;
 const BLANK_GAP = 8;
-/** Room to write on the blank. */
-const WRITING = 17;
-/** So that rows look equally far apart, whether they have one line or more. */
-const ROW_TOP = 5;
 const LEAST_GAP = 3;
 const MOST_GAP = 18;
-
-const LETTERS = "ABCDEFG";
-const FORMS: Partial<Record<Question["format"], string>> = {
-  decimal: "(decimal)",
-  fraction: "(fraction)",
-  mixed: "(mixed number)",
-  multiplechoice: "(letter)",
-};
-/** Signs such as %, ° and °C. */
-const SIGN = /^(%|°[CF]?)$/;
-/** Units in brackets say how to write the answer, except for a base. */
-const NAMES_FORM = /^\((?!base)/;
-
-/**
- * What stands at the blank: what the answer counts and how to write it. On
- * paper only one way to write an answer is right, so that a key can have it.
- */
-export const blankLabels = ({ format, units }: Question) => {
-  // Signs such as % follow the blank. Words go below it.
-  const isSign = SIGN.test(units);
-  // "(improper fraction)" already says how to write it.
-  const form = NAMES_FORM.test(units) ? "" : (FORMS[format] ?? "");
-  return {
-    before: format === "money" ? "$" : "",
-    after: isSign ? units : "",
-    below: [...new Set([isSign ? "" : units, form])].filter(Boolean),
-  };
-};
-
-/** Contests put a star at each estimate. */
-export const numberOf = ({ exact }: Question, i: number) =>
-  `${exact === undefined ? "" : "*"}${(i + 1).toString()}.`;
-
-const questionLines = ({ question, choices }: Question) => [
-  [withEquals(question)],
-  ...(choices
-    ? [choices.map((choice, i) => `**(${LETTERS[i]})** ${choice}`)]
-    : []),
-];
-
-/** The answer as the key shows it. */
-export const keyAnswer = ({ answer, format, exact }: Question) => {
-  if (exact !== undefined) {
-    const [low, high] = estimateRange(exact);
-    return `${low.toString()} to ${high.toString()}`;
-  }
-  return format === "money" ? `\\$${answer}` : answer;
-};
 
 interface Row {
   number: Block;
@@ -98,16 +76,20 @@ interface Row {
   height: number;
 }
 
-const readRow = (question: Question, i: number, size: number): Row => {
+const readRow = (
+  question: Question,
+  i: number,
+  { size, wider, writing, rowTop }: Fit,
+): Row => {
   const text = typeset(questionLines(question), {
     size,
-    width: COLUMN - NUMBER - BLANK - BLANK_GAP,
+    width: COLUMN + wider - NUMBER - BLANK - BLANK_GAP,
   });
   const labels = blankLabels(question);
   const below = labels.below.length
-    ? typeset([labels.below], { size: SMALL, width: BLANK })
+    ? typeset([labels.below], { size: Math.min(SMALL, size), width: BLANK })
     : null;
-  const textTop = Math.max(ROW_TOP, WRITING - text.baseline);
+  const textTop = Math.max(rowTop, writing - text.baseline);
   const baseline = textTop + text.baseline;
   return {
     number: typeset(numberOf(question, i), {
@@ -144,16 +126,33 @@ const fill = (rows: Row[], columns: number[], gap: number) => {
   return counts;
 };
 
-/** Uses as few pages as possible, and then as much room between rows as fits. */
-const arrange = (rows: Row[], top: number, nextTop: number) => {
-  const columns: number[] = [];
-  for (;;) {
-    const height = BOTTOM - (columns.length ? nextTop : top);
-    columns.push(height, height);
-    if (!fill(rows, columns, LEAST_GAP)) continue;
+/** As few pages as possible, and then as much room between rows as fits. Null if it takes over two. */
+const arrange = (rows: Row[], top: number) => {
+  for (let pages = 1; 2 * pages <= SHEET; pages++) {
+    const columns = Array.from(
+      { length: 2 * pages },
+      (_, i) => BOTTOM - (i < 2 ? top : NEXT_TOP),
+    );
+    let counts = fill(rows, columns, LEAST_GAP);
+    if (!counts) continue;
     let gap = LEAST_GAP;
-    while (gap < MOST_GAP && fill(rows, columns, gap + 0.25)) gap += 0.25;
-    return { counts: fill(rows, columns, gap) ?? [], gap };
+    while (gap < MOST_GAP) {
+      const roomier = fill(rows, columns, gap + 0.25);
+      if (!roomier) break;
+      counts = roomier;
+      gap += 0.25;
+    }
+    return { counts, gap };
+  }
+  return null;
+};
+
+/** The first layout with at most two pages. */
+export const fitOnSheet = (questions: Question[], top: number) => {
+  for (const fit of FITS) {
+    const rows = questions.map((question, i) => readRow(question, i, fit));
+    const columns = arrange(rows, top);
+    if (columns) return { fit, rows, ...columns };
   }
 };
 
@@ -169,22 +168,14 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
   const count = test.questions.length.toString();
   const top = testTop(pdf, test, {
     title: "Number sense test",
-    note: `${LEVELS[test.level]}, ${count} problems, 10 minutes`,
+    note: `${LEVELS[test.level]}, ${count} problems, ${(test.questions.length / 8).toString()} minutes`,
     directions: DIRECTIONS,
   });
-  const arrangeWith = (size: number) => {
-    const rows = test.questions.map((question, i) =>
-      readRow(question, i, size),
-    );
-    return { rows, ...arrange(rows, top, NEXT_TOP) };
-  };
-  const usual = arrangeWith(TEXT);
-  let best = usual;
-  for (const size of SMALLER_TEXTS)
-    if (best.counts.length > SHEET) best = arrangeWith(size);
-  // Small print that doesn't save a sheet helps nobody.
-  if (best.counts.length > SHEET) best = usual;
-  const { rows, counts, gap } = best;
+  const best = fitOnSheet(test.questions, top);
+  // Better none than one that nobody can copy onto one sheet.
+  if (!best) throw new Error("this test doesn't fit on two pages");
+  const { fit, rows, counts, gap } = best;
+  const width = COLUMN + fit.wider;
   const pages = counts.length / 2;
   let next = 0;
   counts.forEach((count, column) => {
@@ -192,7 +183,7 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
     const isLeft = column % 2 === 0;
     if (isLeft && page) pdf.addPage();
     if (isLeft) footer(pdf, test, { page: page + 1, pages });
-    const x = MARGIN + (isLeft ? 0 : COLUMN + COLUMN_GAP);
+    const x = MARGIN + (isLeft ? -fit.wider : COLUMN + COLUMN_GAP);
     let y = page ? NEXT_TOP : top;
     for (const row of rows.slice(next, next + count)) {
       const { number, text, below, labels, textTop, baseline } = row;
@@ -206,28 +197,7 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
       );
       draw(pdf, text, x + NUMBER, y + textTop);
 
-      let start = x + COLUMN - BLANK;
-      let end = x + COLUMN;
-      const sign = labels.before || labels.after;
-      if (sign) {
-        const block = typeset(sign.replace("$", "\\$"), {
-          size: TEXT,
-          width: BLANK,
-        });
-        const signY = y + baseline - block.baseline;
-        if (labels.before) {
-          draw(pdf, block, start, signY);
-          start += block.width + 2;
-        } else {
-          draw(pdf, block, end, signY, "right");
-          end -= block.width + 2;
-        }
-      }
-      pdf.line(start, y + baseline + 1, end - start);
-      if (below) {
-        const middle = x + COLUMN - BLANK / 2;
-        draw(pdf, below, middle, y + baseline + 4, "center");
-      }
+      drawBlank(pdf, labels, below, x + width, y + baseline);
       y += row.height + gap;
     }
     next += count;
@@ -239,40 +209,11 @@ const GRADING = [
   "An answer is right only as it is written here. An estimate can be any whole number in its range.",
 ];
 
-/** One page with every answer. */
 const drawKey = (pdf: Pdf, test: PrintedTest) => {
-  pdf.addPage();
-  heading(pdf, test, "Answer key", `${LEVELS[test.level]} number sense test`);
-  let top = 82;
-  for (const text of GRADING) {
-    const block = typeset(text, { size: 9, width: WIDTH });
-    draw(pdf, block, MARGIN, top);
-    top += block.height + 4;
-  }
-  top += 12;
-
-  const columns = 4;
-  const perColumn = Math.ceil(test.questions.length / columns);
-  const width = WIDTH / columns;
-  const height = (BOTTOM - top) / perColumn;
-  test.questions.forEach((question, i) => {
-    const x = MARGIN + Math.floor(i / perColumn) * width;
-    const row = i % perColumn;
-    const middle = top + (row + 0.5) * height;
-    const number = typeset(numberOf(question, i), { size: 10.5, width });
-    const answer = typeset(keyAnswer(question), {
-      size: 12,
-      width: width - 30,
-      weight: 600,
-    });
-    const baseline = middle + 4;
-    draw(pdf, number, x + 19, baseline - number.baseline, "right");
-    draw(pdf, answer, x + 25, baseline - answer.lines[0].baseline);
-    // Helps the eye to stay in its row.
-    if (row % 5 === 4 && row < perColumn - 1)
-      pdf.line(x, top + (row + 1) * height, width - 12, 0.4);
+  drawAnswers(pdf, test, {
+    note: `${LEVELS[test.level]} number sense test`,
+    grading: GRADING,
   });
-  footer(pdf, test, { part: "answer key" });
 };
 
 const SOLUTION_TEXT = 10;

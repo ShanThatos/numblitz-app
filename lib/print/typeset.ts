@@ -168,11 +168,12 @@ export const draw = (
   y: number,
   /** Lines end at `x`, or have their middle there. */
   align: "left" | "center" | "right" = "left",
+  gray = 0,
 ) => {
   const part = { left: 0, center: 0.5, right: 1 }[align];
   for (const line of block.lines) {
     const start = x - line.width * part;
     for (const { box, x: offset } of line.boxes)
-      pdf.box(box, start + offset, y + line.baseline, block.size);
+      pdf.box(box, start + offset, y + line.baseline, block.size, gray);
   }
 };

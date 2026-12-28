@@ -156,9 +156,9 @@ export default function PrivacyScreen() {
               "Why: to help you.",
             ],
             [
-              "You print a new test while signed in",
-              "Its questions, answers and PDF files, whether it is for elementary or middle school, and when you made it.",
-              "Why: so that you can print it again, and to limit how many are made each month.",
+              "You print a new test or quiz while signed in",
+              "Its questions, answers and PDF files, which topics or school level you picked, and when you made it.",
+              "Why: so that you can print it again, and to stop misuse.",
             ],
           ]}
         />
@@ -355,8 +355,8 @@ export default function PrivacyScreen() {
               "Kept so that it stays off. Deleted with the account, or when the parent asks us to turn it on again.",
             ],
             [
-              "Tests made to print",
-              "Kept with their PDF files, so that you can print them again. Deleted with the account.",
+              "Tests and quizzes made to print",
+              "Kept with their PDF files, so that you can print them again. Deleted when you delete them on the page for printing, or with the account.",
             ],
             [
               "Free memberships",

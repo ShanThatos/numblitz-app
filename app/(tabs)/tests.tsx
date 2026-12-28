@@ -115,13 +115,18 @@ export default function TestsScreen() {
             {/* The app can't save the files. */}
             {Platform.OS === "web" && (
               <View className="gap-2.5">
-                <Heading>Print tests</Heading>
+                <Heading>Print tests and quizzes</Heading>
                 <LinkRows
                   rows={[
                     {
                       title: "Number sense and general math",
-                      note: "PDFs with an answer key and solutions",
+                      note: "With answers and solutions",
                       href: "/teachers",
+                    },
+                    {
+                      title: "Custom quizzes",
+                      note: "Pick the topics",
+                      href: "/teachers?kind=quiz",
                     },
                   ]}
                 />
