@@ -81,7 +81,7 @@ export const usePrints = () => {
 };
 
 export type NewPrint =
-  | (Pick<TestSummary, "subject" | "level"> & { short: boolean })
+  | Pick<TestSummary, "subject" | "level">
   | Pick<QuizSummary, "topics" | "shuffled">;
 
 export const useMakePrint = () => {
