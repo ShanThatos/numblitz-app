@@ -284,7 +284,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Delete it",
-              "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
+              "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it. If you gave us your email address, “Delete account” takes a code that we send there, on our website and in newer versions of the app.",
               "To delete only what the tutor has, with all its chats, photos and note, use “Clear tutor data” below the past chats on our website, which takes a code that we email to you, or the link in our second email about it.",
             ],
             [

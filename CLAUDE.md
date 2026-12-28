@@ -81,6 +81,7 @@ The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never pu
 - The words must say that signing up is for parents and teachers to do for a student (the owner's wish), without more steps.
 - Before a competition test starts, `ConfirmStudent` shows the name and grade.
 - The account page shows the parent's email, where a parent gave one (the owner's wish, December 28, 2026). `/profile/parent` changes it with a code from the current address and one from the new address, for competitions and the tutor together.
+- Where a parent gave an email, deleting the account takes a code from it (the owner's wish, December 28, 2026): `/profile/delete`. Without one, `DeleteAccount` only asks twice. The database function `delete_user` checks it, except for iPhone apps, until most have the page: the migration `ask_parent_to_delete_account` says how to end that.
 
 ## Starting points
 
