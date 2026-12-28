@@ -58,6 +58,14 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   equiv: symbol("≡", "rel"),
   ne: symbol("≠", "rel"),
   neq: symbol("≠", "rel"),
+  // Sets
+  "{": symbol("{", "open"),
+  "}": symbol("}", "close"),
+  cup: symbol("∪", "bin"),
+  cap: symbol("∩", "bin"),
+  emptyset: symbol("∅", "ord"),
+  in: symbol("∈", "rel"),
+  subset: symbol("⊂", "rel"),
   "%": symbol("%", "ord"),
   $: symbol("$", "ord"),
   "&": symbol("&", "ord"),
@@ -305,6 +313,11 @@ const SPOKEN: Record<string, string | undefined> = {
   θ: "theta",
   "≡": "is congruent to",
   "≠": "is not equal to",
+  "∪": "union",
+  "∩": "intersection",
+  "∅": "the empty set",
+  "∈": "is in",
+  "⊂": "is a subset of",
 };
 
 /** What a screen reader says. */

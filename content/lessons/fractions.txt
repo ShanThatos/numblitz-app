@@ -66,6 +66,84 @@ check .175
 - Divide both by 25: {7/40}
 why Multiplying the numerator and the denominator by the same number keeps the value: {7/20} = {35/100}.
 
+# simplifying_fractions
+> Divide the numerator and the denominator by the same number, until only 1 divides both.
+inside Lowest terms, equivalent fractions
+find simplest form, reduce fractions, reducing, equal fractions
+## Equivalent fractions
+find missing numerator, missing denominator, scale up
+= $\frac{a}{b} = \frac{a \times n}{b \times n}$ and $\frac{a}{b} = \frac{a \div n}{b \div n}$
+learn Numerator and denominator
+say The bottom number is the **denominator**. It says how many equal pieces make a whole. The top number is the **numerator**. It says how many of those pieces you have.
+learn Same amount, more pieces
+say Cut a pizza into 4 pieces and take 3. Now cut each piece in half. You have 6 of 8 pieces, and it is still the same amount of pizza.
+show {3/4} = {3 × 2/4 × 2} = {6/8}
+say Fractions that show the same amount are **equivalent**. To find one, multiply or divide the numerator and the denominator by the same number. It can be any number except 0.
+learn Adding doesn’t work
+say If you add the same number to both, the amount changes. Add 1 to both numbers of {1/2} and you get {2/3}, which is more.
+? Write {3/8} with the denominator 40. What is the numerator? ==> 15
+check 3/8*40
+1. See what the old denominator was multiplied by.
+- 40 ÷ 8 = 5
+2. Multiply the numerator by the same number.
+- 3 × 5 = 15
++ Smaller numbers: divide : Write {24/36} with the denominator 9. What is the numerator? ==> 6
+check 24/36*9
+- 36 ÷ 9 = 4, so divide by 4
+- 24 ÷ 4 = 6
++ The numerator is given : Write {5/6} with the numerator 35. What is the denominator? ==> 42
+check 35*6/5
+- 35 ÷ 5 = 7
+- 6 × 7 = 42
+## Simplify step by step
+find lowest terms, simplest form, reduce
+learn What does lowest terms mean?
+say A fraction is in **lowest terms**, or **simplest form**, when no whole number except 1 divides both of its numbers. {3/5} is in lowest terms. {6/10} is not, because 2 divides both.
+? Write {36/60} in lowest terms. ==> {3/5}
+check 36/60
+1. Find a number that divides both. Try 10, 5, 3 and 2.
+- 3 divides 36 and 60
+2. Divide the numerator and the denominator by it.
+- {36/60} = {12/20}
+3. Repeat, until only 1 divides both.
+- {12/20} = {6/10} ; {6/10} = {3/5}
++ Both end in 0: cancel a zero from each : Write {150/400} in lowest terms. ==> {3/8}
+check 150/400
+- 10 divides both
+- {150/400} = {15/40}
+- 5 divides both, and {15/40} = {3/8}
++ An improper fraction stays improper : Write {42/18} in lowest terms. ==> {7/3}
+check 42/18
+- 2 divides both
+- {42/18} = {21/9}
+- 3 divides both, and {21/9} = {7/3}
+table What divides a number : 2 > the last digit is even ; 3 > the digits add up to a multiple of 3 ; 5 > the last digit is 0 or 5 ; 9 > the digits add up to a multiple of 9 ; 10 > the last digit is 0
+tip Memorize three numbers that look prime but are not: 51 = 3 × 17, 57 = 3 × 19 and 91 = 7 × 13.
+## Divide by the GCD
+find greatest common divisor, GCF, one step
+= $\frac{a}{b} = \frac{a \div \text{GCD}(a, b)}{b \div \text{GCD}(a, b)}$
+@ GCD = the greatest common divisor, the largest number that divides both
+when The numbers are large, or you don’t see what divides both
+? Write {84/126} in lowest terms. ==> {2/3}
+check 84/126
+1. Subtract the smaller number from the larger one. Every number that divides both also divides this difference.
+- 126 − 84 = 42
+2. Find the largest number that divides the difference and the smaller number. That is the GCD.
+- 42 divides 84, so the GCD is 42
+3. Divide the numerator and the denominator by the GCD.
+- 84 ÷ 42 = 2 ; 126 ÷ 42 = 3
++ A prime that hides : Write {51/68} in lowest terms. ==> {3/4}
+check 51/68
+- 68 − 51 = 17
+- 17 divides 51, so the GCD is 17
+- 51 ÷ 17 = 3 ; 68 ÷ 17 = 4
++ Only a part of the difference : Write {35/63} in lowest terms. ==> {5/9}
+check 35/63
+- 63 − 35 = 28
+- 28 doesn’t divide 35, but 7 divides both. The GCD is 7
+- 35 ÷ 7 = 5 ; 63 ÷ 7 = 9
+why Dividing by the GCD does all the steps at once: {84/126} = {42/63} = {14/21} = {2/3}, and 2 × 3 × 7 = 42.
+
 # adding_subtracting_fractions
 > Fractions need the same denominator, the bottom number, before you add or subtract.
 inside LCM, cross multiply, mixed numbers
@@ -427,6 +505,11 @@ check (50-40)/50
 - 50 − 40 = 10
 - {10/50} = {1/5}
 - {1/5} × 100 = 20
++ Percent less: compare with the number after “than” : 15 is what percent less than 20? ==> 25%
+check (20-15)/20
+- 20 − 15 = 5
+- {5/20} = {1/4}
+- {1/4} × 100 = 25
 + More than double : A town grows from 80 to 200 people. By what percent does it grow? ==> 150%
 check (200-80)/80
 - 200 − 80 = 120
