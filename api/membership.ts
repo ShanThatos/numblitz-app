@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
+import { store } from "~/modules/store";
+import { Platform } from "react-native";
 import { askMembership, TournamentRefusal } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -10,12 +12,16 @@ export interface Membership {
   is_owner: boolean;
   prints_locked: boolean;
   can_pay: boolean;
+  /** Whether the iPhone app may sell it. */
+  can_buy: boolean;
   /** Only test cards work, and no money moves. */
   is_test: boolean;
   /** When free access ends. Null without free access. */
   free_until: string | null;
   /** Null for those who don't pay. */
   payment: {
+    /** Whoever takes the money is also the only one who can stop it. */
+    by: "stripe" | "apple";
     /** The last payment didn't go through. */
     failed: boolean;
     paid_until: string | null;
@@ -39,6 +45,12 @@ export const useMembership = ({ cameBack = false } = {}) => {
     // `askMembership` tries again by itself.
     retry: false,
   });
+};
+
+/** Whether we may speak of joining here. An iPhone app may only if it sells the membership itself. */
+export const useMaySell = () => {
+  const { data } = useMembership();
+  return Platform.OS === "web" || (!!store && !!data?.can_buy);
 };
 
 /** Opens a page of Stripe's, where families pay, change the card or cancel. */

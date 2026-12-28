@@ -23,6 +23,10 @@ jest.mock("~/lib/clients", () => ({
   },
 }));
 jest.mock("~/components/contexts/session", () => ({ useUser: jest.fn() }));
+let mockPayment: { by: string; ends_at: string | null } | null = null;
+jest.mock("~/api/membership", () => ({
+  useMembership: () => ({ data: { payment: mockPayment } }),
+}));
 jest.mock("expo-apple-authentication", () => ({ signInAsync: jest.fn() }));
 const mockSignIn = jest.mocked(AppleAuthentication.signInAsync);
 
@@ -100,4 +104,20 @@ test("deletes nothing when Apple's question is canceled, until asked again", asy
   await pressDelete();
   expect(mockSignIn).toHaveBeenCalledTimes(1);
   expect(mockCalls).toEqual(["delete_user"]);
+});
+
+test("someone who pays Apple hears that deleting doesn't stop it", async () => {
+  useAccountFrom("google");
+  for (const [payment, isWarned] of [
+    [{ by: "apple", ends_at: null }, true],
+    [{ by: "apple", ends_at: "2099-02-16T15:00:00Z" }, false],
+    [{ by: "stripe", ends_at: null }, false],
+  ] as const) {
+    mockPayment = payment;
+    const { unmount } = await render(<DeleteAccount onDeleted={onDeleted} />);
+    await fireEvent.press(screen.getByText("Delete account"));
+    expect(!!screen.queryByText(/Apple keeps charging you/)).toBe(isWarned);
+    await unmount();
+  }
+  mockPayment = null;
 });

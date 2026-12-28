@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMembership } from "~/api/membership";
 import { useUser } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
@@ -15,6 +16,8 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   >("closed");
   const user = useUser();
   const asksApple = Platform.OS === "ios" && usesApple(user);
+  const payment = useMembership().data?.payment;
+  const paysApple = payment?.by === "apple" && !payment.ends_at;
   const [wait, setWait] = useState(WAIT_SECONDS);
 
   const isAsking = state === "asking";
@@ -78,6 +81,13 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             : "This deletes your account and all your scores. You can’t undo this."}
         {state === "asking" && asksApple && " Apple will ask you to confirm."}
       </Text>
+      {/* We can't end it, only the buyer can. */}
+      {paysApple && (
+        <Text className="leading-[22px] font-semibold">
+          Apple keeps charging you for the membership until you cancel it. In
+          your iPhone’s settings, tap your name, then Subscriptions.
+        </Text>
+      )}
       <View className="flex-row gap-2.5">
         <Button
           look="outline"

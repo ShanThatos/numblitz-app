@@ -7,6 +7,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TERMS_VERSION } from "~/lib/membership";
+import { store } from "~/modules/store";
 import { DateTime } from "luxon";
 import { Platform, View } from "react-native";
 
@@ -50,22 +51,27 @@ const Terms = () => {
         <ContactDetails hasName={false} />
       </Section>
       <Section title="Membership">
-        It costs $10 a month for one student. We charge your card when you join
-        and every month after that, until you cancel.
+        It is for one student. On our website it costs $10 a month, charged to
+        your card. In the iPhone app Apple charges your Apple Account the price
+        it shows before you buy. You pay when you join and every month after
+        that, until you cancel.
       </Section>
       <Section title="Canceling">
-        Cancel under Account at any time. You keep the membership until the end
-        of the month you paid for, and we don’t charge you again. Deleting the
-        account also ends the membership.
+        Cancel at any time: under Account if you joined on our website, or in
+        your iPhone’s settings, under your name and Subscriptions, if you joined
+        in the app. You keep the membership until the end of the month you paid
+        for, and aren’t charged again. Deleting the account ends payments on our
+        website, but not payments to Apple, so cancel those first.
       </Section>
       <Section title="Refunds">
-        Ask within 14 days of a charge and we’ll give that charge back, for any
-        reason. If we call off all the competitions in a month, we’ll refund
-        that month, and you don’t have to ask.
+        If you paid on our website, ask within 14 days of a charge and we’ll
+        give that charge back, for any reason. If we call off all the
+        competitions in a month, we’ll refund that month, and you don’t have to
+        ask. If you paid Apple, Apple decides: ask at reportaproblem.apple.com.
       </Section>
       <Section title="Price changes">
-        We’ll email you at least 30 days before a new price. You can cancel
-        first.
+        We’ll email you at least 30 days before a new price on our website, and
+        Apple tells you about a new price in the app. You can cancel first.
       </Section>
       <Section title="Fair competition">
         Students work alone, without a calculator or other help. We may remove a
@@ -83,6 +89,10 @@ const Terms = () => {
         </Text>
         <PrivacyLink />
       </Section>
+      <Section title="The iPhone app">
+        For the app itself, Apple’s standard license agreement also applies:
+        apple.com/legal/internet-services/itunes/dev/stdeula
+      </Section>
       <Section title="Law">Texas law applies.</Section>
     </>
   );
@@ -94,7 +104,7 @@ export default function TermsScreen() {
     <PlainPage title="Terms" parent="/membership" isText>
       {!data ? (
         <Loading failed={isError} onRetry={() => void refetch()} />
-      ) : data.is_on && Platform.OS === "web" ? (
+      ) : data.is_on && (Platform.OS === "web" || store) ? (
         <Terms />
       ) : (
         <Text className="leading-6">There are no terms yet.</Text>

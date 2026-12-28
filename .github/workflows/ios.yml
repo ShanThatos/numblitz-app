@@ -9,13 +9,15 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: Run only the checks with these words in their names, such as search|dark, on the iPhone
+        description: Run only the checks with these words in their names, such as search|dark, on the iPhone. The word store buys the membership
         default: ""
   pull_request:
     paths:
       - package-lock.json
       - app.json
       - fingerprint.config.js
+      - modules/**
+      - api/store.ts
       - scripts/ios/**
       - .github/workflows/ios.yml
 
@@ -40,10 +42,13 @@ jobs:
       key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@v7
-      # The same app code gives the same build, so test changes don't rebuild it.
+      # The same app code, built the same way, gives the same build, so test changes don't rebuild it.
       - id: key
         run: |
-          hash="$(git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt' | shasum -a 256 | cut -c1-20)"
+          hash="$({
+            git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt'
+            git ls-files -s .github/workflows/ios.yml
+          } | shasum -a 256 | cut -c1-20)"
           echo "key=ios-app-$hash" >> "$GITHUB_OUTPUT"
       - id: app
         uses: actions/cache@v5
@@ -67,7 +72,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: build/native/NumBlitz.app
-          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**') }}
+          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**', 'modules/**') }}
       # A release build like the one in the App Store, except for its database address.
       - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true'
         name: Build the app
@@ -125,6 +130,7 @@ jobs:
   use:
     name: Use the app on ${{ matrix.device }}, part ${{ matrix.part }}
     needs: [app, driver]
+    if: inputs.only != 'store'
     runs-on: macos-26
     timeout-minutes: 60
     strategy:
@@ -215,5 +221,63 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: pictures ${{ matrix.device }} part ${{ matrix.part }}
+          path: pictures
+          retention-days: 30
+
+  # Apple's pretend store: no money moves, and it needs no Apple account.
+  buy:
+    name: Buy the membership
+    needs: app
+    if: ${{ !inputs.only || inputs.only == 'store' }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            build/NumBlitz.app
+            build/update
+          key: ${{ needs.app.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Build the test and put the real app beside it
+        run: |
+          mkdir -p build/store pictures
+          ruby scripts/ios/store/make-project.rb
+          xcodebuild build-for-testing -project build/store/Store.xcodeproj -scheme StoreTests \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/store/derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            > build.log 2>&1 || { grep -E "error:|error " build.log | head -40; tail -60 build.log; exit 1; }
+          products=build/store/derived/Build/Products/Debug-iphonesimulator
+          rm -r "$products/NumBlitz.app"
+          cp -R build/NumBlitz.app "$products/"
+      - name: Start the simulator
+        run: |
+          xcrun simctl list runtimes
+          # The pretend store fails on 26.3 to 26.5, and the app then asks the real one:
+          # https://developer.apple.com/forums/thread/826971
+          runtime="$(xcrun simctl list runtimes -j | jq -er '[.runtimes[] | select(.platform == "iOS" and .isAvailable and (.version | split(".") | map(tonumber)) < [26, 3])] | last.identifier')"
+          UDID="$(xcrun simctl create store "iPhone 17" "$runtime")"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$UDID" -b > boot.log
+      - name: Buy it
+        timeout-minutes: 15
+        run: |
+          node scripts/ios/store/server.js > pictures/server.log 2>&1 &
+          # Shows where the test stopped, should it hang.
+          while sleep 10; do xcrun simctl io "$UDID" screenshot --type=jpeg "pictures/$(date +%H%M%S).jpg"; done > /dev/null 2>&1 &
+          xcodebuild test-without-building -xctestrun build/store/derived/Build/Products/*.xctestrun \
+            -destination "id=$UDID" -derivedDataPath build/store/run -collect-test-diagnostics never \
+            -resultBundlePath result.xcresult 2>&1 | tee pictures/test.log | grep -E "error|Test Case|passed|failed" | cut -c1-3000
+          exit "${PIPESTATUS[0]}"
+      - if: ${{ !cancelled() }}
+        run: |
+          xcrun xcresulttool export attachments --path result.xcresult --output-path pictures/steps || true
+          xcrun simctl spawn "$UDID" log show --last 15m --style compact \
+            --predicate 'process == "NumBlitz" AND (subsystem == "com.facebook.react.log" OR subsystem BEGINSWITH "com.apple.storekit")' > pictures/app.log || true
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: pictures store
           path: pictures
           retention-days: 30

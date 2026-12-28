@@ -1,4 +1,4 @@
-import { useMembership } from "~/api/membership";
+import { useMaySell, useMembership } from "~/api/membership";
 import { useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
@@ -11,6 +11,7 @@ import { membershipNote } from "~/lib/membership";
 import { ColorMode, useColorMode } from "~/lib/theme";
 import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
+import { store } from "~/modules/store";
 import { useRouter } from "expo-router";
 import { User } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
@@ -63,11 +64,12 @@ const Colors = () => {
   );
 };
 
-/** The iPhone app shows it only to those who have one, because it can't take a code. */
+/** An iPhone app that sells nothing shows it only to those who have one. No app takes a code. */
 const MembershipRow = () => {
   const router = useRouter();
   const wide = useWideScreen();
   const { data } = useMembership();
+  const maySell = useMaySell();
   if (!data) return null;
   const note =
     membershipNote(data) ||
@@ -81,7 +83,7 @@ const MembershipRow = () => {
       </Text>
       <View className={wide ? "flex-row items-center gap-3" : "gap-2.5"}>
         <Text className={cn("text-[17px]", wide && "flex-1")}>{note}</Text>
-        {Platform.OS === "web" && (
+        {(maySell || (store && data.payment)) && (
           <Button
             small
             look="outline"
