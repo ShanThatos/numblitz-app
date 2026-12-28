@@ -1,5 +1,5 @@
 import { useMembership } from "~/api/membership";
-import { useProfile } from "~/api/profile";
+import { useParentEmail, useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { LinkRows } from "~/components/ui/LinkRows";
@@ -104,6 +104,7 @@ const MembershipRow = () => {
 const StudentCard = () => {
   const router = useRouter();
   const { data: profile } = useProfile();
+  const { data: parentEmail } = useParentEmail();
   if (!profile) return null;
   const { full_name: fullName, grade } = profile.data;
   // Older versions of the app could save a blank one.
@@ -146,6 +147,23 @@ const StudentCard = () => {
         >
           {isKnown ? "Edit name and grade" : "Add name and grade"}
         </Button>
+        {parentEmail && (
+          <View className="gap-3.5 border-t border-line pt-3.5">
+            <View>
+              <Text className="text-[15px] text-soft">Parent’s email</Text>
+              <Text className="text-[17px]">{parentEmail}</Text>
+            </View>
+            <Button
+              small
+              look="outline"
+              onPress={() => {
+                router.push("/profile/parent");
+              }}
+            >
+              Change parent’s email
+            </Button>
+          </View>
+        )}
       </View>
     </View>
   );

@@ -278,6 +278,10 @@ export default function PrivacyScreen() {
               "Sign in to see scores and results, or contact us for a copy of everything we have about your child.",
             ],
             [
+              "Change your email",
+              "Use “Change parent’s email” in the account. We email a code to the current address and one to the new address.",
+            ],
+            [
               "Delete it",
               "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
               "To delete only what the tutor has, with all its chats and photos, use “Clear tutor data” below the past chats on our website, which takes a code that we email to you, or the link in our second email about it.",

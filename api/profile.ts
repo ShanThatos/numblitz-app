@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
-import { ask, TournamentStudent } from "./tournaments";
+import { ask, askTutor, TournamentStudent } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 /** Who uses the account. */
@@ -39,3 +39,26 @@ export const useProfile = () => {
 
   return results;
 };
+
+/** The address of the parent who gave permission for competitions or the tutor, or null. */
+export const useParentEmail = () => {
+  const id = useUser()?.id ?? "";
+  return useQueryFocusRefetch({
+    queryKey: ["parent-email", id],
+    queryFn: async () =>
+      (await supabase.rpc("my_parent_email").throwOnError()).data,
+    enabled: !!id,
+  });
+};
+
+/** Emails a code to the parent's current address, and gives that address. */
+export const sendParentCode = (email: string) =>
+  askTutor<{ id: string; email: string }>("/parent/code", { email });
+
+/** Takes that code, and emails another to the new address. */
+export const enterParentCode = (id: string, code: string, email: string) =>
+  askTutor<{ id: string }>("/parent/enter", { id, code, email });
+
+/** Takes the code from the new address, which is then the parent's. */
+export const finishParentChange = (id: string, code: string) =>
+  askTutor("/parent/finish", { id, code });

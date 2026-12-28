@@ -80,6 +80,7 @@ The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never pu
 - One email address is one account, whether people use Google, Apple or a code by email. Supabase joins them. Apple's "Hide My Email" is the exception.
 - The words must say that signing up is for parents and teachers to do for a student (the owner's wish), without more steps.
 - Before a competition test starts, `ConfirmStudent` shows the name and grade.
+- The account page shows the parent's email, where a parent gave one (the owner's wish, December 28, 2026). `/profile/parent` changes it with a code from the current address and one from the new address, for competitions and the tutor together.
 
 ## Starting points
 
