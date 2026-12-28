@@ -25,7 +25,7 @@ const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
 const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
-const FIRST_DRAWER = /^Multiplying (& Dividing )?by X, \d+ of/;
+const FIRST_DRAWER = /^Multiplying, \d+ of/;
 
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
@@ -125,7 +125,6 @@ const tapKeyboard = async (digits) => {
   }
 };
 
-// On a wide iPad it is open from the start, and tapping it again changes nothing.
 // The drawer that has a trick now. Drawers get new names without a release.
 const drawerOf = async (title) => {
   const [[trick], drawers] = await Promise.all([
@@ -140,6 +139,7 @@ const drawerOf = async (title) => {
   return new RegExp(`^${name}, \\d+ of`, "i");
 };
 
+// On a wide iPad it is open from the start, and tapping it again changes nothing.
 const openFirstDrawer = async (trick = ELEVEN) => {
   await phone.tapWhenStill(FIRST_DRAWER);
   await phone.find(trick);
@@ -352,6 +352,11 @@ const main = async () => {
     await phone.waitGone(ELEVEN);
     await sleep(500);
     phone.shot("another drawer");
+    await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
+    await phone.tapWhenStill("Problem solving");
+    await sleep(1000);
+    phone.shot("problem solving");
   });
 
   await check("sections and the school switch", async () => {
@@ -568,7 +573,7 @@ const main = async () => {
   });
 
   await check("still signed in after a restart, with scores", async () => {
-    await phone.find(/^Multiplying (& Dividing )?by X, 1 of/);
+    await phone.find(/^Multiplying, 1 of/);
     await openFirstDrawer(`${ELEVEN}, done`);
     await sleep(500);
     phone.shot("home with a trick done");
@@ -644,7 +649,7 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(/^Multiplying (& Dividing )?by X, 0 of/i);
+    await phone.find(/^Multiplying, 0 of/i);
     phone.shot("after deleting the account");
   });
 
