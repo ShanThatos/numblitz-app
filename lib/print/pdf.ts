@@ -21,14 +21,20 @@ const nums = (...values: number[]) => values.map(num).join(" ");
 const hex = (code: number, digits: number) =>
   code.toString(16).padStart(digits, "0").toUpperCase();
 
+/** How many numbers each command of an outline takes. */
+const TAKES: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
+
 /** An outline, as PDF commands, and the corners of a rectangle around it. */
 const readOutline = (path: string) => {
   const xs: number[] = [];
   const ys: number[] = [];
   let [x, y] = [0, 0];
-  const commands = [...path.matchAll(/([MLQCZ])([^MLQCZ]*)/g)].map(
+  const commands = [...path.matchAll(/([a-z])([^a-z]*)/gi)].map(
     ([, name, text]) => {
       const points = (text.match(/-?[\d.]+/g) ?? []).map(Number);
+      // Some viewers guess what a wrong command means, and others draw nonsense.
+      if (points.length !== TAKES[name])
+        throw new Error(`can't draw ${name}${text}: use toCurves first`);
       xs.push(...points.filter((_, i) => i % 2 === 0));
       ys.push(...points.filter((_, i) => i % 2 === 1));
       const [startX, startY] = [x, y];
