@@ -357,8 +357,8 @@ check 54/36
 
 # percent_change
 > A price that goes up or down changes by a percent of the old price.
-inside Discounts, tax, interest
-find percent increase, percent decrease, markup, price
+inside Up or down, two in a row
+find percent increase, percent decrease, price change
 ## Percent change
 find percent change, percent more, percent less
 = $\text{percent change} = \frac{\text{change}}{\text{old}} \times 100$
@@ -381,29 +381,6 @@ check (200-80)/80
 - {120/80} = {3/2}
 - {3/2} × 100 = 150
 tip From 40 to 50 is 25% up, but from 50 to 40 is only 20% down. The old number is different.
-## Discounts & tax
-find discount, sale, tax, tip, percent off, sale price
-= 25% off means you pay 75%
-= 5% tax means you pay 105%
-? A 60 dollar tent is 25% off. What does it cost? ==> 45
-check 60*.75
-1. Find the percent of the price.
-- 60 × {1/4} = 15
-2. A discount comes off the price. Tax goes on top.
-- 60 − 15 = 45
-+ Tax: start with 1% : A 70 dollar lamp has 6% tax. What is the total? ==> 74.20
-check 70*1.06
-- 1% is .70, and .70 × 6 = 4.20
-- 70 + 4.20 = 74.20
-+ Both: the tax is on the sale price : An 80 dollar bike is 25% off, plus 5% tax. What is the total? ==> 63
-check 80*.75*1.05
-- 25% of 80 is 20, so it costs 60. Then 60 × 5% = 3
-- 60 + 3 = 63
-+ Before the sale: go backwards : At 20% off, a game costs 36 dollars. What did it cost before? ==> 45
-check 36/.8
-- 36 is 80% of the old price, and 80% = {4/5}
-- 36 ÷ 4 × 5 = 45
-tip Cents need two places: 74.20, not 74.2.
 ## Two changes in a row
 = +20% then −20% is × 1.2 × .8
 when Percents follow each other. Never add them, because each one is of a new number
@@ -425,24 +402,6 @@ check 21
 - 1 + .1 = 1.1, for each side
 - 1.1 × 1.1 = 1.21
 - 121 − 100 = 21
-## Simple interest
-find interest, bank, savings
-= $\text{interest} = \text{money} \times \text{rate} \times \text{years}$
-? How much simple interest do 600 dollars earn in 3 years at 4% a year? ==> 72
-check 600*.04*3
-1. Find the interest for one year.
-- 600 × 4% = 24
-2. Multiply by the number of years.
-- 24 × 3 = 72
-+ Months: divide by 12 first : 800 dollars at 5% for 18 months ==> 60
-check 800*.05*1.5
-- 800 × 5% = 40
-- 18 ÷ 12 = 1{1/2} ; 40 × 1{1/2} = 60
-+ Find the rate : 500 dollars earn 90 dollars in 3 years. What is the rate? ==> 6%
-check 90/3/500
-- 90 ÷ 3 = 30
-- 1% of 500 is 5, and 30 ÷ 5 = 6
-
 # repeating_decimals
 > Put 9s under the digits that repeat.
 inside All repeat, some repeat

@@ -7,6 +7,7 @@ import { View } from "react-native";
 import Svg, { Circle, Path, Polygon, Rect } from "react-native-svg";
 import { BROWN, CORAL, DEEP, INK, Label, Picture, WHITE } from "./drawing";
 import { GEOMETRY } from "./geometry";
+import { MONEY } from "./money";
 
 const LAYERS = [DEEP, WHITE, CORAL, "#FBDDD6", BROWN];
 
@@ -500,6 +501,7 @@ const FactorTree = () => {
 
 export const PICTURES: Record<string, ReactNode> = {
   ...GEOMETRY,
+  ...MONEY,
   eleven: <NeighborSums />,
   area: (
     <Picture
