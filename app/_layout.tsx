@@ -12,6 +12,7 @@ import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import { PageFade } from "~/components/ui/motion";
 import usePageHead from "~/hooks/use-page-head";
+import useWideScreen from "~/hooks/use-wide-screen";
 import { queryClient } from "~/lib/clients";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
@@ -26,9 +27,13 @@ export {
 // Keeps the splash screen until the first page can be drawn.
 void SplashScreen.preventAutoHideAsync();
 
+/** On a laptop these have the same bar on top, which stays while the rest changes. */
+const FADE_THEMSELVES = ["(tabs)", "tutor/index"];
+
 function Screens() {
   usePageHead();
   useLatePurchases();
+  const wide = useWideScreen();
   const colors = useColors();
   const hasColorMode = useSavedColorMode();
   const [hasFonts, fontError] = useFonts({
@@ -55,7 +60,11 @@ function Screens() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.page },
         }}
-        screenLayout={({ children }) => <PageFade>{children}</PageFade>}
+        screenLayout={({ children, route }) => (
+          <PageFade when={!wide || !FADE_THEMSELVES.includes(route.name)}>
+            {children}
+          </PageFade>
+        )}
       >
         <Stack.Screen
           name="practice/[category]/[model]/quiz"

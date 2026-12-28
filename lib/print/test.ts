@@ -1,6 +1,7 @@
 import { PrintedTest, testCode } from "~/api/prints";
+import { estimateRange } from "~/lib/answers";
 import { layoutFigure } from "~/lib/figure/layout";
-import { estimateRange, LEVELS, SUBJECTS } from "~/lib/tournament";
+import { LEVELS, SUBJECTS } from "~/lib/tournament";
 import { Solution } from "~/lib/trickPage";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
 import {

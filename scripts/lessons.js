@@ -475,9 +475,16 @@ const HELPERS = {
 const plain = (text) => text.replace(/[$\\]/g, "").replaceAll("\\ ", "");
 
 const checkWorked = (worked) => {
-  const { problem, answer, steps } = worked;
+  const { problem, steps } = worked;
   for (const step of steps) step.math.forEach(checkLine);
   const name = plain(problem);
+  // An estimate, such as ≈ 24000, only has to be as close as contests ask.
+  const isEstimate = worked.answer.includes("≈");
+  const answer = worked.answer.replace(/≈\s*/, "");
+  const isAnswer = (value, given) =>
+    isEstimate
+      ? Math.abs(given - value) <= 0.05 * Math.abs(value)
+      : close(value, given);
   const answerFormula = formulasIn(answer);
   const answerValue =
     answerFormula.length === 1
@@ -492,7 +499,7 @@ const checkWorked = (worked) => {
     const isRight =
       typeof value === "string"
         ? value === plain(answer)
-        : close(value, answerValue ?? NaN);
+        : isAnswer(value, answerValue ?? NaN);
     if (!isRight) {
       complain(`${name}: the check gives ${value}, not ${plain(answer)}`);
     }
@@ -505,7 +512,7 @@ const checkWorked = (worked) => {
         : undefined;
     if (value === undefined || answerValue === undefined) {
       complain(`${name} needs a check`);
-    } else if (!close(value, answerValue)) {
+    } else if (!isAnswer(value, answerValue)) {
       complain(`${name} is ${value}, not ${plain(answer)}`);
     }
   }

@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
-import { useMySections } from "~/api/sections";
+import { useHasTutor } from "~/api/sections";
 import { messageFor, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
@@ -40,7 +40,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
   // Not worth paying for while the competitions are free.
   const { data } = useTournaments();
-  const hasTutor = useMySections().includes("tutor");
+  const hasTutor = useHasTutor();
   const isForMembers = data?.contests.some((x) => x.members_only);
   return (
     <View className="gap-2.5">
