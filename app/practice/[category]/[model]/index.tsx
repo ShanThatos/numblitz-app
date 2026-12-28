@@ -1,6 +1,8 @@
+import { useIsLocked } from "~/api/lock";
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
+import { useSession } from "~/components/contexts/session";
 import { TrickPlaceholder } from "~/components/screens/trick/TrickPlaceholder";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
@@ -29,6 +31,8 @@ export default function TrickRoute() {
   }>();
   const { data: trick, isError, refetch } = useTrick(model);
   const { data: best, refetch: refetchBest } = useBestScores();
+  const { session } = useSession();
+  const isLocked = useIsLocked([trick]);
 
   if (trick === null) return <NotFoundScreen />;
   if (!trick) {
@@ -54,11 +58,22 @@ export default function TrickRoute() {
       trick={trick}
       firstTab={Number(part ?? 1) - 1}
       bestScore={best?.[trick.id]}
+      isLocked={isLocked(trick)}
       onPractice={() => {
         startQuiz("off");
       }}
       onQuiz={() => {
         startQuiz();
+      }}
+      onSignIn={
+        session
+          ? undefined
+          : () => {
+              router.push("/profile");
+            }
+      }
+      onSeeMembership={() => {
+        router.push("/membership");
       }}
       onRefresh={() => {
         void refetch();

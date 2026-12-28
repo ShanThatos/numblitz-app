@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
 import { useHasTutor } from "~/api/sections";
 import { messageFor, useTournaments } from "~/api/tournaments";
+import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
 import { SignUpStudent } from "~/components/screens/membership/SignUpStudent";
@@ -33,11 +34,16 @@ const TermsLink = () => (
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
   const { data } = useTournaments();
+  const { data: topics } = useTricks();
   const hasTutor = useHasTutor();
   const isForMembers = data?.contests.some((x) => x.members_only);
   return (
     <View className="gap-2.5">
       {[
+        // Everyone has them in the iPhone app.
+        ...(Platform.OS === "web" && topics?.some((x) => x.for_members)
+          ? ["Practice and quizzes on every topic, including the harder ones"]
+          : []),
         ...(hasTutor
           ? ["An AI math tutor that guides students to the answer"]
           : []),
