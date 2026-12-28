@@ -20,12 +20,12 @@ export function ChatList({
   return (
     <View
       role="navigation"
-      aria-label="Past problems"
+      aria-label="Past chats"
       className="w-[288px] border-r border-line bg-card"
     >
       <View className="p-4 pb-2">
         <Button small look="outline" onPress={onNew}>
-          New problem
+          New chat
         </Button>
       </View>
       <ScrollView className="flex-1" contentContainerClassName="px-2 pb-4">
@@ -50,10 +50,10 @@ export function ChatList({
                   }}
                 >
                   <Text
-                    numberOfLines={1}
-                    className={isShown ? "font-semibold" : undefined}
+                    numberOfLines={2}
+                    className={cn("py-2 leading-5", isShown && "font-semibold")}
                   >
-                    {title || "Problem"}
+                    {title || "Chat"}
                   </Text>
                 </Pressable>
               );

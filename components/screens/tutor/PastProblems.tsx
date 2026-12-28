@@ -30,21 +30,21 @@ export function PastProblems({ nothing }: { nothing: ReactNode }) {
             aria-level={1}
             className="flex-1 text-[22px] leading-7 text-ink font-bold"
           >
-            Past problems
+            Past chats
           </Text>
         </View>
       }
     >
       {data && !data.length && (
         <Text className="text-[17px] leading-6 text-soft">
-          The problems you work on with the tutor show up here.
+          Your chats with the tutor show up here.
         </Text>
       )}
       {!!data?.length && (
         <LinkRows
           rows={data.map(({ id, title, updated_at: updatedAt }) => ({
             key: id,
-            title: title || "Problem",
+            title: title || "Chat",
             note: DateTime.fromISO(updatedAt).toLocaleString({
               month: "short",
               day: "numeric",

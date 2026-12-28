@@ -30,6 +30,8 @@ export interface TutorMessage {
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
+  /** What to ask in a new conversation, because this one is about something else. */
+  new_chat?: { text: string; has_photo?: boolean; photo?: string };
 }
 
 export interface TutorChat {
