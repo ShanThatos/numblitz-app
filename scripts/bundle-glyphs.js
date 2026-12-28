@@ -32,12 +32,14 @@ const SERIF = {
   italic700: "BoldItalic",
 };
 const CHARACTERS =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+−=<>()[],.:;?!/'’\"“”|%$&-–×÷·…≈≤≥±°π";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+−=<>()[],.:;?!/'’\"“”|%$&-–×÷·…≈≤≥±°π*";
 const LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // Lexend's are narrower than TeX's, so they get some space on both sides.
 const WIDER = "+−=<>×÷≈≤≥±";
 const SPACE = 70;
-const SIGNS = "√⋅⋯→←⇒∘";
+const SIGNS = "√⋅⋯→←⇒∘∠θ≡≠";
+// Fira Math has none, so it is drawn here: the outside, and the hole the other way around.
+const TRIANGLE = [800, 680, 0, "M50 0L400 680L750 0ZM150 62L650 62L400 548Z"];
 // The fonts' names for their larger versions of ( ) and √.
 const FIRA_TALL = [1, 2, 4, 6].map((n) => ({
   "(": `uni0028.size${n}`,
@@ -98,7 +100,7 @@ const outlines = (font, characters, spaceFor = () => 0) =>
   );
 
 const signs = (font, tall) => ({
-  signs: outlines(font, SIGNS),
+  signs: { ...outlines(font, SIGNS), "△": TRIANGLE },
   ...Object.fromEntries(
     tall.map((names, i) => [
       `size${i + 1}`,
@@ -138,7 +140,7 @@ for (const [name, style] of Object.entries(SERIF)) {
   const font = load(path.join(liberation, `LiberationSerif-${style}.ttf`));
   paper[name] = outlines(
     font,
-    name.startsWith("italic") ? LETTERS : `${CHARACTERS}*²³½⅓⅔¼¾`,
+    name.startsWith("italic") ? LETTERS : `${CHARACTERS}²³½⅓⅔¼¾`,
   );
 }
 save("lib/print/glyphs.json", {

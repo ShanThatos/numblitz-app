@@ -16,7 +16,11 @@ interface CodeStepProps {
   /** Gives the name of the account's student. */
   onEntered: (student: string | null) => void;
   onNewCode: (id: string) => void;
-  onChangeEmail: () => void;
+  /** Without it the code can go to no other address. */
+  onChangeEmail?: () => void;
+  /** Sends another code. Without these two it is a code that signs up or signs in. */
+  onSend?: () => Promise<{ id: string }>;
+  onEnter?: (id: string, code: string) => Promise<string | null>;
   children: ReactNode;
 }
 
@@ -28,6 +32,8 @@ export const CodeStep = ({
   onEntered,
   onNewCode,
   onChangeEmail,
+  onSend = () => sendCode(to),
+  onEnter = enterCode,
   children,
 }: CodeStepProps) => {
   const [code, setCode] = useState("");
@@ -64,7 +70,7 @@ export const CodeStep = ({
       return;
     }
     void run("entering", async () => {
-      onEntered(await enterCode(id, code));
+      onEntered(await onEnter(id, code));
     });
   };
 
@@ -102,7 +108,7 @@ export const CodeStep = ({
           loading={busy === "sending"}
           onPress={() =>
             void run("sending", async () => {
-              onNewCode((await sendCode(to)).id);
+              onNewCode((await onSend()).id);
               setResult(
                 "We sent a new code. The old one no longer works here.",
               );
@@ -111,9 +117,11 @@ export const CodeStep = ({
         >
           Send a new code
         </Button>
-        <Button look="outline" onPress={onChangeEmail}>
-          Use a different email
-        </Button>
+        {onChangeEmail && (
+          <Button look="outline" onPress={onChangeEmail}>
+            Use a different email
+          </Button>
+        )}
       </View>
     </>
   );

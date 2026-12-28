@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 27, 2026</Text>
+        <Text className="text-soft">Last updated: December 28, 2026</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -59,6 +59,11 @@ export default function PrivacyScreen() {
         </Paragraph>
         <Paragraph>
           We don’t show ads, sell information or use tracking tools.
+        </Paragraph>
+        <Paragraph>
+          For competitions and the math tutor, we follow COPPA, the US
+          children’s privacy law: we ask a parent first, collect only what they
+          need, and delete it when the parent asks.
         </Paragraph>
       </View>
 
@@ -73,7 +78,7 @@ export default function PrivacyScreen() {
       <Section title="Parents and accounts">
         <Paragraph>
           Before a child can join our competitions, we ask a parent or guardian
-          for permission by email.
+          for permission by email. The math tutor needs a permission of its own.
         </Paragraph>
         <Paragraph>
           Other accounts are for parents and teachers to make for one student,
@@ -136,6 +141,11 @@ export default function PrivacyScreen() {
               "Why: to grade the test, and show progress and what to practice.",
             ],
             [
+              "A member uses the math tutor",
+              "What the student writes, the tutor’s answers, a small copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
+              "Why: to answer, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
+            ],
+            [
               "We give you the membership for free",
               "Your email address and the last day, or the membership code you used.",
               "Why: to open it for you when you sign in.",
@@ -177,8 +187,8 @@ export default function PrivacyScreen() {
           email or answers.
         </Paragraph>
         <Paragraph>
-          NumBlitz has no chat, comments or public profiles, so students can’t
-          post anything about themselves.
+          Nobody else can see chats with the tutor. Students can’t write to each
+          other on NumBlitz, and there are no comments or public profiles.
         </Paragraph>
       </Section>
 
@@ -215,6 +225,7 @@ export default function PrivacyScreen() {
             [
               "Anthropic",
               "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it, and read and answer emails that you send us.",
+              "Claude is also the math tutor. For that, Anthropic receives the messages and photos of each chat, but no name, grade or email from us. It doesn’t train its AI with them. It deletes them within 30 days, but may keep what its safety checks flag for up to 2 years.",
             ],
           ]}
         />
@@ -242,6 +253,22 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
+      <Section title="A parent’s permission for the tutor">
+        <Paragraph>
+          The tutor is an AI, not a person. Before a student can use it, we
+          email a parent or guardian a 6-digit code, with what we save and who
+          receives it. Entering the code says that they are the parent or
+          guardian and agree. The permission for competitions doesn’t cover the
+          tutor, and a child can compete without it.
+        </Paragraph>
+        <Paragraph>
+          A second email a day later has a link to take the permission back.
+          That closes the tutor and deletes its chats and photos. Without the
+          code, the tutor stays closed, and we delete the email address within 2
+          days.
+        </Paragraph>
+      </Section>
+
       <Section title="What parents can do">
         <Rows
           rows={[
@@ -252,6 +279,7 @@ export default function PrivacyScreen() {
             [
               "Delete it",
               "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
+              "To delete only the chats and photos of the tutor, use the link in our second email about it. To delete a single chat, contact us.",
             ],
             [
               "Stop it",
@@ -285,7 +313,7 @@ export default function PrivacyScreen() {
         <Rows
           rows={[
             [
-              "A code we emailed, with the sign-up it was for",
+              "A code we emailed, with the sign-up or permission it was for",
               "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
             ],
             [
@@ -311,6 +339,14 @@ export default function PrivacyScreen() {
             [
               "Practice tests",
               "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. When a new one replaces the oldest, we keep only that one’s date and score, to show progress over time. All are deleted with the account.",
+            ],
+            [
+              "Photos sent to the tutor",
+              "Kept to read the problem again. Deleted after 30 days.",
+            ],
+            [
+              "Chats with the tutor",
+              "Kept so that the student can go back to a problem. Deleted with the account, or when a parent takes back the permission for the tutor.",
             ],
             [
               "Tests made to print",

@@ -330,8 +330,8 @@ const main = async () => {
     await sleep(500);
     phone.shot("a drawer");
     await phone.tap("Concepts");
-    await scrollTo(/^Fractions and percents, 0 of/i);
-    await phone.tap(/^Fractions and percents, 0 of/i);
+    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
+    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
@@ -348,6 +348,11 @@ const main = async () => {
       await phone.find(words);
       await sleep(1000);
       phone.shot(`section ${section}`);
+      if (section !== "Tests") continue;
+      // A short page ends just above the bar, and doesn't hide its last line.
+      const policy = await phone.find("Privacy policy");
+      const bar = await phone.find("Compete");
+      expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
     }
     await phone.tap("Learn");
     await phone.tap("Concepts");
@@ -380,8 +385,8 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.tap("Back");
     await phone.tap("Concepts");
-    await scrollTo(/^Fractions and percents, 0 of/i);
-    await phone.tap(/^Fractions and percents, 0 of/i);
+    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
+    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -865,7 +870,7 @@ const main = async () => {
     await phone.tap("Concepts");
     for (const [drawer, trick] of [
       ["Shapes and Measuring", "Right Triangles"],
-      ["Counting and Averages", "Counting & Probability"],
+      ["Counting and Averages", "Combinations & Permutations"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `, "i"));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
@@ -944,6 +949,12 @@ const main = async () => {
     await phone.scroll();
     await sleep(800);
     phone.shot("elementary general math test further down");
+    for (const [i, { figure }] of contest.ELEMENTARY_MATH_QUESTIONS.entries()) {
+      if (!figure) continue;
+      await goToQuestion(i + 1);
+      await phone.find(figure.about.replaceAll("$", ""));
+      phone.shot(`elementary general math drawing in question ${i + 1}`);
+    }
     await finishTest(total);
     await phone.find("The whole test");
     await sleep(800);
@@ -951,6 +962,11 @@ const main = async () => {
     await phone.scroll();
     await sleep(800);
     phone.shot("elementary general math results further down");
+    for (let i = 0; i < 2; i++) {
+      await phone.scroll();
+      await sleep(800);
+      phone.shot(`elementary general math results with drawings ${i + 1}`);
+    }
   });
   await check("absolute values", async () => {
     await phone.tap("Concepts");

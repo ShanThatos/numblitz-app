@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
-import { choosePhoto, onPastedPhoto, Photo } from "~/lib/photo";
+import { choosePhoto, ChosenPhoto, onPastedPhoto } from "~/lib/photo";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ArrowUp, ImagePlus, X } from "lucide-react-native";
 import { Image, Platform, View } from "react-native";
+
+import type { Carried } from "./Message";
 
 const MOST_HEIGHT = 160;
 const canChoosePhotos = Platform.OS === "web";
@@ -15,20 +17,23 @@ const canChoosePhotos = Platform.OS === "web";
 export function SayBox({
   placeholder,
   disabled,
+  takeCarried,
   onSay,
 }: {
   placeholder: string;
   disabled: boolean;
+  /** Gives, only once, what to send right away. */
+  takeCarried: () => Carried | null;
   /** Gives whether it worked. Otherwise the words stay in the box. */
-  onSay: (text: string, photo: Photo | null) => Promise<boolean>;
+  onSay: (text: string, photo: ChosenPhoto | null) => Promise<boolean>;
 }) {
   const colors = useColors();
   const [text, setText] = useState("");
-  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [photo, setPhoto] = useState<ChosenPhoto | null>(null);
   const [isBroken, setIsBroken] = useState(false);
   const [height, setHeight] = useState(0);
 
-  const take = (chosen: Promise<Photo | null>) => {
+  const take = (chosen: Promise<ChosenPhoto | null>) => {
     setIsBroken(false);
     chosen.then(
       (photo) => {
@@ -42,16 +47,25 @@ export function SayBox({
   useEffect(() => onPastedPhoto(take), []);
 
   const canSend = !disabled && (!!text.trim() || !!photo);
+  const putBack = (sent: Carried) => {
+    setText((typed) => typed || sent.text);
+    setPhoto((chosen) => chosen ?? sent.photo);
+  };
   const send = async () => {
     if (!canSend) return;
     // The page shows them at once, so the box is free again.
     setText("");
     setPhoto(null);
     setHeight(0);
-    if (await onSay(text.trim(), photo)) return;
-    setText((typed) => typed || text);
-    setPhoto((chosen) => chosen ?? photo);
+    if (!(await onSay(text.trim(), photo))) putBack({ text, photo });
   };
+  useEffect(() => {
+    const carried = takeCarried();
+    if (!carried) return;
+    void onSay(carried.text, carried.photo).then((isSent) => {
+      if (!isSent) putBack(carried);
+    });
+  });
 
   return (
     <View className="gap-2">

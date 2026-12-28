@@ -20,7 +20,7 @@
   body {
     width: 1200px;
     height: 630px;
-    padding: 70px 80px;
+    padding: 44px 70px 48px;
     background: #e49d8e;
     color: #121014;
     font: 400 36px/1.35 Lexend;
@@ -33,38 +33,89 @@
     align-items: center;
     gap: 24px;
     font-weight: 700;
-    font-size: 46px;
+    font-size: 44px;
   }
   header img {
-    width: 84px;
-    height: 84px;
+    width: 76px;
+    height: 76px;
   }
   h1 {
-    font-size: 82px;
+    font-size: 76px;
     line-height: 1.08;
     letter-spacing: -2px;
   }
+  p {
+    margin-top: 12px;
+  }
   div {
     display: flex;
-    gap: 20px;
+    gap: 22px;
   }
-  span {
-    padding: 18px 30px;
-    border-radius: 24px;
+  article {
+    flex: 1;
+    height: 190px;
+    padding: 20px 26px;
+    border-radius: 26px;
     background: #fff;
+    display: flex;
+    flex-direction: column;
+    font-size: 27px;
     font-weight: 700;
-    font-size: 38px;
+  }
+  article > :last-child {
+    margin: auto;
+  }
+  b {
+    font-size: 56px;
+    line-height: 1;
     white-space: nowrap;
   }
-  sup {
-    font-size: 0.6em;
-    line-height: 0;
+  svg {
+    height: 114px;
   }
 </style>
 <header><img src="../assets/images/icon-rounded.png" alt="" />NumBlitz</header>
-<h1>Competition math<br />for grades 3 to 8</h1>
-<p>Number sense, mental math and weekly competitions</p>
+<section>
+  <h1>Competition math<br />for grades 3 to 8</h1>
+  <p>Number sense, general math and weekly competitions</p>
+</section>
+<!-- The three tabs of Learn, each with something from it. -->
 <div>
-  <span>32 × 25</span><span>65<sup>2</sup></span
-  ><span>8425 × 11</span><span>43 × 47</span>
+  <article>Mental math<b>32 × 25</b></article>
+  <article>
+    Concepts
+    <svg viewBox="0 0 170 122" font-size="25" text-anchor="middle">
+      <path
+        d="M22 92V14L146 92Z"
+        fill="#fbddd6"
+        stroke="#54261c"
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+      <path d="M22 76h16v16" fill="none" stroke="#54261c" stroke-width="4" />
+      <text x="8" y="62">3</text>
+      <text x="84" y="118">4</text>
+      <text x="100" y="44">5</text>
+    </svg>
+  </article>
+  <article>
+    Problem solving
+    <svg viewBox="-6 -18 162 124">
+      <path
+        d="M0 0H150V100H0ZM0 50H150M50 0V100M100 0V100"
+        fill="none"
+        stroke="#edb9ad"
+        stroke-width="5"
+      />
+      <path
+        d="M0 100H50V50H100V0H150"
+        fill="none"
+        stroke="#54261c"
+        stroke-width="9"
+        stroke-linejoin="round"
+      />
+      <circle cx="0" cy="100" r="6" fill="#54261c" />
+      <circle cx="150" cy="0" r="6" fill="#54261c" />
+    </svg>
+  </article>
 </div>

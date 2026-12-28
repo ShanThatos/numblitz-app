@@ -1,17 +1,21 @@
+import { useEffect, useState } from "react";
+import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
+import { Button } from "~/components/ui/Button";
 import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { Link } from "expo-router";
-import { ChevronRight, Image } from "lucide-react-native";
-import { Pressable, View } from "react-native";
+import { ChevronRight, Image as PhotoIcon } from "lucide-react-native";
+import { Image, Pressable, View } from "react-native";
 import { withBoxes } from "./blanks";
 import { Equations } from "./Equations";
 import { Sketch } from "./Sketch";
 
 import type { TutorMessage } from "~/api/tutor";
+import type { ChosenPhoto, Photo } from "~/lib/photo";
 
 const isEquation = (line: string) => /^\$[^$]+\$$/.test(line);
 
@@ -39,32 +43,103 @@ const Lines = ({ children }: { children: string }) => {
   );
 };
 
+/** As wide as the column on a phone, because small print must stay readable. */
+const SentPhoto = ({ photo: { type, data } }: { photo: Photo }) => {
+  const uri = `data:${type};base64,${data}`;
+  const [shape, setShape] = useState<number | null>(null);
+  useEffect(() => {
+    Image.getSize(uri, (width, height) => {
+      setShape(width / height);
+    });
+  }, [uri]);
+  return (
+    <Image
+      source={{ uri }}
+      aria-label="Your photo"
+      resizeMode="contain"
+      className="w-full max-w-[420px] self-end rounded-[18px]"
+      style={{ aspectRatio: shape ?? 3 / 4 }}
+    />
+  );
+};
+
 /** The words as typed: a lone $ or * is only that. */
 export const Said = ({
   text,
   hasPhoto,
+  photoId,
+  photo,
 }: {
   text: string;
   hasPhoto?: boolean;
+  photoId?: string;
+  photo?: Photo;
 }) => {
   const colors = useColors();
+  const { data } = useTutorPhoto(photoId);
+  const shown = photo ?? data;
+  const isBubble = !!text || (hasPhoto && !shown);
   return (
-    <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
-      {hasPhoto && (
-        <View className="flex-row items-center gap-2">
-          <Image size={18} color={colors.soft} />
-          <Text className="text-soft">Photo</Text>
+    <View className="gap-2">
+      {shown && <SentPhoto photo={shown} />}
+      {isBubble && (
+        <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
+          {hasPhoto && !shown && (
+            <View className="flex-row items-center gap-2">
+              <PhotoIcon size={18} color={colors.soft} />
+              <Text className="text-soft">Photo</Text>
+            </View>
+          )}
+          {!!text && <Text className="text-[17px] leading-6">{text}</Text>}
         </View>
       )}
-      {!!text && <Text className="text-[17px] leading-6">{text}</Text>}
     </View>
   );
 };
 
+/** What a new conversation starts with. */
+export interface Carried {
+  text: string;
+  photo: ChosenPhoto | null;
+}
+
+const NewChatButton = ({
+  asked: { text, photo: id },
+  photo,
+  onPress,
+}: {
+  asked: NonNullable<TutorMessage["new_chat"]>;
+  photo: ChosenPhoto | null;
+  onPress: (carried: Carried) => void;
+}) => {
+  const { data, isLoading } = useTutorPhoto(photo ? undefined : id);
+  return (
+    <Button
+      small
+      className="self-start"
+      loading={isLoading}
+      onPress={() => {
+        // After a while only the small copy is left.
+        onPress({
+          text,
+          photo: photo ?? (data ? { ...data, small: data } : null),
+        });
+      }}
+    >
+      Start a new chat
+    </Button>
+  );
+};
+
 export function TutorSaid({
-  message: { text, figure, drawing, page },
+  message: { text, figure, drawing, page, new_chat: asked },
+  photo = null,
+  onNewChat,
 }: {
   message: TutorMessage;
+  /** The one that was just sent, as large as it was. */
+  photo?: ChosenPhoto | null;
+  onNewChat: (carried: Carried) => void;
 }) {
   const colors = useColors();
   return (
@@ -73,7 +148,7 @@ export function TutorSaid({
         <Lines>{text}</Lines>
         {figure && (
           <View className="items-center rounded-[18px] border border-line bg-card p-4">
-            <FigureView figure={figure} paper="card" />
+            <FigureView figure={figure} paper="card" centered />
           </View>
         )}
         {drawing && <Sketch drawing={drawing} />}
@@ -87,6 +162,9 @@ export function TutorSaid({
               <ChevronRight size={20} color={colors.fg} />
             </Pressable>
           </Link>
+        )}
+        {asked && (
+          <NewChatButton asked={asked} photo={photo} onPress={onNewChat} />
         )}
       </View>
     </Appear>

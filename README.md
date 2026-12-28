@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/images/icon-rounded.png" width="96" alt="NumBlitz icon">
   <h1>NumBlitz</h1>
-  <p>Competition math for grades 3 to 8: learn number sense and mental math tricks, practice them on endless generated problems, and compete every week.</p>
+  <p>Competition math for grades 3 to 8: learn number sense, mental math, concepts and problem solving, practice on endless generated problems, and compete every week.</p>
   <p>
     <a href="https://numblitz.app"><b>Website</b></a> ·
     <a href="https://apps.apple.com/us/app/numblitz/id6737863219"><b>App Store</b></a>
@@ -10,16 +10,16 @@
 
 <table>
   <tr>
-    <td><img src="docs/home.png" alt="Tricks in drawers, each with an example problem and a name"></td>
-    <td><img src="docs/trick.png" alt="Multiplying by 11, shown digit by digit"></td>
-    <td><img src="docs/quiz.png" alt="Quiz question with boxes for a mixed number answer"></td>
-    <td><img src="docs/results.png" alt="Quiz results with a score of 95 percent and the one wrong digit marked"></td>
+    <td><img src="docs/home.png" alt="Learn, with tabs for mental math, concepts and problem solving, and example problems in a drawer"></td>
+    <td><img src="docs/topic.png" alt="Right Triangles, with a square drawn on each side"></td>
+    <td><img src="docs/quiz.png" alt="Quiz question with a clock and keys for the answer"></td>
+    <td><img src="docs/compete.png" alt="The next weekly competition, with its dates and tests"></td>
   </tr>
   <tr align="center">
-    <td>Pick a trick</td>
-    <td>See how it works</td>
+    <td>Pick a topic</td>
+    <td>See the idea</td>
     <td>Beat the clock</td>
-    <td>Learn from mistakes</td>
+    <td>Compete every week</td>
   </tr>
 </table>
 
@@ -27,14 +27,15 @@ NumBlitz is for students in grades 3 to 8 who are getting ready for math competi
 
 ## Features
 
-- **More than 60 tricks**, from multiplying by 11 to adding in other bases. Each one is drawn step by step on a worked example.
-- **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why.
-- **Endless practice.** Every quiz is 20 new problems in 5 minutes, generated to fit the trick. Practice without a clock checks each answer right away.
-- **An answer pad made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
-- **Results that teach**: which digit is off, how long each question took, and a redo of only the missed ones.
-- **Scores and finished tricks** for signed-in users, and a dark mode.
+- **More than 100 topics** in three parts: mental math tricks, concepts such as fractions and probability, and strategies for solving problems. Each has pictures and worked examples.
+- **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why. Typing a topic, such as GCF, works too.
+- **Endless practice.** Every quiz is 20 new problems in 5 minutes, generated to fit the topic. Practice without a clock checks each answer right away.
+- **Weekly competitions**, taken at home and ranked by grade: number sense (80 questions in 10 minutes) and general math (50 questions in 40 minutes, some with drawings).
+- **Solutions for the exact problem**, step by step, after a quiz or a test.
+- **Tests to print**, with answer keys and solutions, drawn as PDFs in the browser.
+- **Keys made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
 
-![Fraction tricks on the website](docs/website.png)
+![Concepts on the website](docs/website.png)
 
 ## How it works
 

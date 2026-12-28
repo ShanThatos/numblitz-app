@@ -1,3 +1,4 @@
+import { useMySections } from "~/api/sections";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { Logo } from "~/components/ui/Logo";
 import { Text } from "~/components/ui/Text";
@@ -9,6 +10,7 @@ import {
   BookOpen,
   ChartNoAxesColumn,
   ClipboardCheck,
+  MessageCircle,
   Trophy,
 } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -22,6 +24,8 @@ const SECTIONS = [
   { href: "/tournament", name: "Compete", icon: Trophy },
   { href: "/progress", name: "Progress", icon: ChartNoAxesColumn },
 ] as const;
+/** The server says whether it is open. */
+const TUTOR = { href: "/tutor", name: "Tutor", icon: MessageCircle } as const;
 
 /** Moves between the sections: at the bottom of a phone, at the top of a laptop. */
 export function SectionBar() {
@@ -29,6 +33,9 @@ export function SectionBar() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
+  const sections = useMySections().includes("tutor")
+    ? [...SECTIONS, TUTOR]
+    : SECTIONS;
 
   if (wide) {
     return (
@@ -44,7 +51,7 @@ export function SectionBar() {
             </Text>
           </View>
           <View role="navigation" className="ml-5 flex-row gap-1.5">
-            {SECTIONS.map(({ href, name }) => {
+            {sections.map(({ href, name }) => {
               const isHere = pathname === href;
               return (
                 <Link key={href} href={href} asChild>
@@ -84,7 +91,7 @@ export function SectionBar() {
       style={{ paddingBottom: Math.max(insets.bottom - 8, 6) }}
     >
       <View className="mx-auto w-full max-w-[640px] flex-row px-1.5 pt-1.5">
-        {SECTIONS.map(({ href, name, icon: Icon }) => {
+        {sections.map(({ href, name, icon: Icon }) => {
           const isHere = pathname === href;
           return (
             <Link key={href} href={href} asChild>
@@ -96,7 +103,8 @@ export function SectionBar() {
               >
                 <View
                   className={cn(
-                    "rounded-[14px] px-5 py-[3px]",
+                    "rounded-[14px] py-[3px]",
+                    sections.length > 4 ? "px-4" : "px-5",
                     isHere && "bg-coral",
                   )}
                 >
