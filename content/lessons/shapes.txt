@@ -2,7 +2,7 @@
 > Know the formula, find the missing side, then put it in.
 inside Circles, triangles, cylinders
 find geometry, shapes
-## The idea
+## Basics
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
 learn Area counts squares
@@ -78,7 +78,7 @@ check Math.sqrt(54/6)**3
 - 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
 2. Put the edges in the formula you need.
 - 3 × 3 × 3 = 27
-table Know these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
+table Memorize these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
 + From volume to surface : A cube has volume 125. What is its surface area? ==> 150
 check 6*25
 - 5 × 5 × 5 = 125, so the edge is 5
@@ -156,7 +156,7 @@ check 90/12
 - 90 ÷ 12 = 7R6
 3. Turn any remainder into a fraction.
 - {6/12} = {1/2}
-table Know these : 1 foot > 12 in ; 1 yard > 3 ft ; 1 mile > 5280 ft ; 1 pound > 16 oz ; 1 ton > 2000 lb ; 1 cup > 8 fl oz ; 1 pint > 2 cups ; 1 quart > 2 pints ; 1 gallon > 4 quarts ; 1 hour > 60 min ; 1 day > 24 hours ; 1 week > 7 days ; 1 year > 12 months ; 1 decade > 10 years ; 1 score > 20 years ; 1 century > 100 years ; 1 dozen > 12 ; 1 gross > 144, or 12 dozen ; 1 gallon > 231 cu in
+table Memorize these : 1 foot > 12 in ; 1 yard > 3 ft ; 1 mile > 5280 ft ; 1 pound > 16 oz ; 1 ton > 2000 lb ; 1 cup > 8 fl oz ; 1 pint > 2 cups ; 1 quart > 2 pints ; 1 gallon > 4 quarts ; 1 hour > 60 min ; 1 day > 24 hours ; 1 week > 7 days ; 1 year > 12 months ; 1 decade > 10 years ; 1 score > 20 years ; 1 century > 100 years ; 1 dozen > 12 ; 1 gross > 144, or 12 dozen ; 1 gallon > 231 cu in
 + To a smaller unit, no remainder : How many ounces are in 9 pounds? ==> 144
 check 9*16
 - 1 pound = 16 ounces
@@ -252,7 +252,7 @@ check 60/15*22
 - 60 ÷ 15 = 4
 3. Multiply.
 - 4 × 22 = 88
-table Know these : 15 mph > 22 ft per second ; 1 square foot > 144 sq in ; 1 square yard > 9 sq ft ; 1 cubic yard > 27 cu ft ; 1 cubic foot > 1728 cu in ; 18 km per hour > 5 m per second ; 1 square meter > 10,000 sq cm
+table Memorize these : 15 mph > 22 ft per second ; 1 square foot > 144 sq in ; 1 square yard > 9 sq ft ; 1 cubic yard > 27 cu ft ; 1 cubic foot > 1728 cu in ; 18 km per hour > 5 m per second ; 1 square meter > 10,000 sq cm
 + Square units: square the number too : How many square feet are in 5 square yards? ==> 45
 check 45
 - 1 square yard = 3 × 3 = 9 square feet
@@ -289,7 +289,7 @@ check (7*25+12*10)/100
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
 inside Pythagorean theorem, 45-45-90
 find Pythagorean theorem, Pythagorean triples, hypotenuse, legs, special right triangles
-## The idea
+## Basics
 = a^2 + b^2 = c^2
 picture triple : 9 + 16 = 25
 learn The Pythagorean theorem
@@ -314,7 +314,7 @@ check Math.hypot(9,12)
 - 3-4-5, so it is 5
 3. Multiply back.
 - 5 × 3 = 15
-table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
+table Memorize these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
 + A leg is missing : The hypotenuse is 26 and one leg is 10. What is the other leg? ==> 24
 check Math.sqrt(26**2-10**2)
 - 10 ÷ 2 = 5 ; 26 ÷ 2 = 13
@@ -429,7 +429,7 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 > Most angle questions come from a few totals: 90°, 180° and 360°.
 inside Triangles, polygons, parallels
 find geometry, angle
-## The idea
+## Basics
 | square corner : 90°
 | straight line : 180°
 | full turn : 360°
@@ -580,7 +580,7 @@ check `${180/12}°`
 check 40/180
 - {40/180}
 - Divide both by 20: {2/9}
-table Know these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
+table Memorize these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$
 
 # triangle_inequality
 > Two sides of a triangle tell you how long the third can be.
@@ -646,7 +646,7 @@ why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minut
 > Similar shapes have the same form but not the same size. One number, the scale factor, takes you from one to the other.
 inside Scale factor, shadows, maps
 find similar triangles, similar figures, scale factor
-## The idea
+## Basics
 = lengths × $k$, areas × $k^2$, volumes × $k^3$
 @ $k$ = the scale factor: how many times as long each side is
 picture scale : Sides 3 times as long, so 3 × 3 = 9 times the area
@@ -795,7 +795,7 @@ check 10
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
 inside Faces, edges, Euler’s formula
 find polyhedron, 3D shapes, faces, edges, vertices
-## The idea
+## Basics
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
 learn A prism has the same top and bottom
 say Think of a box. Its top and bottom have 4 corners each, so it has 8 vertices. There are 4 edges around the top, 4 around the bottom, and 4 that stand up.
@@ -901,7 +901,7 @@ check 8
 > An hour has 60 minutes, not 100. So count to the full hour first.
 inside Minutes between two times
 find elapsed time, time, hours and minutes, 24-hour clock, a.m., p.m.
-## The idea
+## Basics
 = 1 hour = 60 minutes
 learn Times are not decimals
 say 9:45 is 15 minutes before 10:00. So you can’t subtract 9:45 from 12:10 as if it were money.
@@ -972,7 +972,7 @@ tip Before noon nothing changes. 12:30 p.m. stays 12:30, and 12:30 a.m. is 0:30.
 > They are names for fractions: one side of a right triangle over another.
 inside sin, cos, tan, csc, sec, cot
 find trigonometry, trig, sine, cosine, tangent, cosecant, secant, cotangent, SOH CAH TOA
-## The idea
+## Basics
 = $\sin A = \dfrac{\text{opposite}}{\text{hypotenuse}}$
 = $\cos A = \dfrac{\text{adjacent}}{\text{hypotenuse}}$
 = $\tan A = \dfrac{\text{opposite}}{\text{adjacent}}$
@@ -1056,13 +1056,13 @@ check 34*8/17
 check 39
 - $\frac{15}{x} = \frac{5}{13}$
 - 15 ÷ 5 × 13 = 39
-table Know these : $\sin 30^{\circ}$ > {1/2} ; $\cos 60^{\circ}$ > {1/2} ; $\tan 45^{\circ}$ > 1
+table Memorize these : $\sin 30^{\circ}$ > {1/2} ; $\cos 60^{\circ}$ > {1/2} ; $\tan 45^{\circ}$ > 1
 
 # triangle_centers
 > A triangle has four kinds of special lines. Each kind meets at one point with its own name.
 inside Medians, altitudes, circles
 find centroid, incenter, circumcenter, orthocenter, median, altitude, height, angle bisector, perpendicular bisector, inscribed circle, circumscribed circle, incircle, circumcircle
-## The idea
+## Basics
 learn Four kinds of lines
 say Three of them start at a corner. A **median** goes to the middle of the other side. An **altitude** meets the other side at a right angle. An **angle bisector** cuts the angle in half.
 say The fourth kind needs no corner. A **perpendicular bisector** cuts a side in half, at a right angle.

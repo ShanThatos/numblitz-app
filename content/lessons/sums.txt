@@ -199,21 +199,25 @@ check 18/(1+1/3)
 - 18 ÷ {4/3} = 18 × {3/4} = {27/2}
 
 # arithmetic_sequence_nth_term
-> Find any term of a sequence without writing them all. First see how you get from one term to the next.
+> Find any term of a sequence without writing them all. First see what kind it is: do you add the same number, add a growing number, or multiply?
 find sequences, next term, number patterns
-## Same step
+## Arithmetic
 find arithmetic sequence, nth term, common difference
-= $\text{first} + \text{step} \times (n - 1)$
-@ $n$ = which term you want
-picture jumps : The 8th term is 7 steps after the first
+= $a_n = a_1 + (n - 1) \times d$
+@ $a_1$ = the first term, $n$ = which term you want
+@ $d$ = the common difference: what you add each time
+when You add the same number to get each next term
+learn Why $n - 1$?
+say The first term is already there, so you need one step less than $n$. To get to the 8th term, add $d$ only 7 times.
+picture jumps : From the 1st to the 8th term are 7 steps
 ? 8th term of 3, 13, 23, … ==> 73
 given first = 3, $n = 8$
 check 3+10*7
-1. Find the step from one term to the next.
+1. Find the common difference $d$: subtract the first term from the second.
 - 13 − 3 = 10
-2. Take 1 less than $n$. That is how many steps you need.
+2. Find $n - 1$.
 - 8 − 1 = 7
-3. Multiply, and add the first term.
+3. Multiply by $d$, and add the first term.
 - 7 × 10 = 70 ; 3 + 70 = 73
 + A 2-digit $n$ : 12th term of 13, 22, 31, … ==> 112
 given first = 13, $n = 12$
@@ -227,38 +231,41 @@ check 50-4*8
 - 46 − 50 = −4
 - 9 − 1 = 8
 - 8 × (−4) = −32 ; 50 − 32 = 18
-## Growing steps
-find quadratic sequence, second differences
-= $\text{first} + \text{all the steps}$
-when The steps are not the same, but they grow by the same number each time
+## Quadratic
+find quadratic sequence, second differences, growing steps
+= $a_n = a_1 + \text{all the differences}$
+when What you add grows by the same number each time
+learn Look at the differences
+say From 2 to 5 is 3, from 5 to 10 is 5, and from 10 to 17 is 7. The differences 3, 5, 7 are not the same, but they grow by 2 each time. So you can write the next ones.
 ? What is the 7th term of 2, 5, 10, 17, 26, …? ==> 50
 check 50
-1. Write the steps. See how they grow.
+1. Write the differences. See how they grow.
 - 3, 5, 7 and 9, so each is 2 more
-2. Keep going until you have one step less than the term you want.
-- 3, 5, 7, 9, 11, 13: that is 6 steps for the 7th term
+2. Keep going until you have $n - 1$ of them.
+- 3, 5, 7, 9, 11, 13: that is 6 for the 7th term
 3. Add them to the first term. They go up evenly, so take their average × how many.
 - 6 × 8 = 48 ; 2 + 48 = 50
 + Triangular numbers : What is the 8th term of 1, 3, 6, 10, 15, …? ==> 36
 check 36
 - 2, 3, 4 and 5, so each is 1 more
-- 2, 3, 4, 5, 6, 7, 8: that is 7 steps
+- 2, 3, 4, 5, 6, 7, 8: that is 7 for the 8th term
 - 7 × 5 = 35 ; 1 + 35 = 36
-+ Only the next one: one more step : What comes next in 4, 6, 11, 19, 30, …? ==> 44
++ Only the next one: one more difference : What comes next in 4, 6, 11, 19, 30, …? ==> 44
 check 44
 - 2, 5, 8 and 11, so each is 3 more
-- The next step is 14
+- The next difference is 14
 - 30 + 14 = 44
-## Multiply each time
+## Geometric
 find geometric sequence, common ratio
-= $\text{first} \times r^{n - 1}$
-@ $r$ = what you multiply by each time, $n$ = which term you want
-when You multiply by the same number to get each next term. This is a **geometric sequence**
+= $a_n = a_1 \times r^{n - 1}$
+@ $a_1$ = the first term, $n$ = which term you want
+@ $r$ = the common ratio: what you multiply by each time
+when You multiply by the same number to get each next term
 ? What is the 6th term of 3, 6, 12, …? ==> 96
 check 96
-1. Divide the second term by the first.
+1. Find the common ratio $r$: divide the second term by the first.
 - 6 ÷ 3 = 2
-2. Take 1 less than $n$ as the power.
+2. Use $n - 1$ as the exponent.
 - 6 − 1 = 5 ; 2^5 = 32
 3. Multiply by the first term.
 - 3 × 32 = 96
@@ -405,7 +412,7 @@ check range(2,10).reduce((p,n)=>p*(1-1/(n*n)),1)
 > The same thing repeats inside itself forever. Call all of it $x$, and find $x$ again inside.
 inside Infinite roots and fractions
 find infinite roots, nested roots, nested radicals, infinite fractions
-## The idea
+## Basics
 = $x = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$
 learn The part inside is the whole
 say Cover the first 6 and its root sign. What is left goes on forever, just like the whole thing. So it is the same number.

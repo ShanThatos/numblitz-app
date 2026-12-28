@@ -1,8 +1,8 @@
 # fractions_decimals_percents
-> The same amount, written three ways. Learn this table by heart.
+> The same amount, written three ways. Memorize this table.
 inside One amount, three ways
 find fraction to decimal, decimal to fraction, fraction to percent, percent to fraction, decimal to percent, percent to decimal, conversions, eighths, sixths, twelfths, sixteenths
-## Know by heart
+## Memorize
 = {3/8} = .375 = 37{1/2}%
 chart fdp
 ? {3/8} as a percent ==> 37{1/2}%
@@ -49,7 +49,7 @@ check .175
 > Fractions need the same denominator, the bottom number, before you add or subtract.
 inside Fractions, mixed numbers
 find common denominator, unlike denominators
-## The idea
+## Basics
 = {1/2} + {1/3} = {5/6}
 picture sixths
 learn You can only count equal pieces
@@ -234,23 +234,23 @@ find multiplying fractions
 tip This is easiest when step 2 gives whole numbers. In the first example, 5 divides 5, and 3 divides 6.
 
 # percent_of_number
-> Percent means out of 100. Pick the quick way that fits the numbers.
-inside Discounts, tax, simple interest
+> Turn the percent into a fraction, or multiply and cancel zeros. Pick what fits the numbers.
+inside Fractions, canceling zeros
 find percentage, percentages
-## The idea
-= 35% = {35/100} = .35
-picture hundred : 35 of 100 squares
+## Basics
+= $p\% = \frac{p}{100}$
+picture hundred : 35 of 100 squares are 35%
 learn Percent means “out of 100”
 say Cut anything into 100 equal parts. 35% is 35 of those parts. So a percent is a fraction with 100 on the bottom.
+show 35% = {35/100} = .35
 learn “Of” means times
-say Half of 60 is {1/2} × 60. In the same way, 35% of 60 is {35/100} × 60.
+say Half of 60 is {1/2} × 60. In the same way, 35% of 60 is {35/100} × 60. So every percent problem is a multiplication problem.
 show {35/100} × 60 = 21
-learn Percent of what?
-say 10% of 50 is 5, but 10% of 200 is 20. So always ask what the percent is of. When a price changes, it is a percent of the old price.
-learn Three numbers belong together
-say If you know two of them, you can find the third.
+learn Part, percent and whole
+say Every percent problem has these three numbers. If you know two of them, you can find the third.
 show $\text{part} = \text{percent} \times \text{whole}$ ; 20 = 25% × 80
-## As a fraction
+## Use a fraction
+find 83 1/3, 14 2/7
 = $p\%\text{ of }n = \frac{a}{b} \times n$
 @ {a/b} = the percent as a fraction
 picture bar
@@ -262,7 +262,7 @@ check .75*48
 - 48 ÷ 4 = 12
 3. Multiply by the numerator.
 - 12 × 3 = 36
-table Know these : 50% > {1/2} ; 25% > {1/4} ; 20% > {1/5} ; 33{1/3}% > {1/3} ; 16{2/3}% > {1/6} ; 12{1/2}% > {1/8}
+table Memorize these : : 50% > {1/2} ; 25% > {1/4} ; 20% > {1/5} ; 33{1/3}% > {1/3} ; 16{2/3}% > {1/6} ; 12{1/2}% > {1/8}
 + The numerator is 1 : 25% of 84 ==> 21
 check .25*84
 - 25% = {1/4}
@@ -278,69 +278,42 @@ check 1.5*26
 - 150% = {3/2}
 - 26 ÷ 2 = 13
 - 13 × 3 = 39
-## From 10%
-= $10\%\text{ of }n = n \div 10$
-? 35% of 60 ==> 21
-check .35*60
-1. Find 10%: divide by 10.
-- 60 ÷ 10 = 6
-2. Multiply to get the tens of the percent.
-- 30% is 6 × 3 = 18
-3. Find what is left. 5% is half of 10%, and 1% is a tenth of it.
-- 5% is 6 ÷ 2 = 3
-4. Add.
-- 18 + 3 = 21
-+ Nothing left : 40% of 70 ==> 28
-check .4*70
-- 70 ÷ 10 = 7
-- 40% is 7 × 4 = 28
-- Nothing is left
-- 28
-+ 1% instead of 5% : 21% of 300 ==> 63
-check .21*300
-- 300 ÷ 10 = 30
-- 20% is 30 × 2 = 60
-- 1% is 30 ÷ 10 = 3
-- 60 + 3 = 63
-## Swap
-= $a\%\text{ of }b = b\%\text{ of }a$
-when The number after “of” is an easy percent, such as 25, 50 or 75
-? 36% of 25 ==> 9
-check .36*25
-1. Swap the two numbers.
-- 25% of 36
-2. Work out the easier one.
-- 36 ÷ 4 = 9
-+ The number is 50 : 18% of 50 ==> 9
-check .18*50
-- 50% of 18
-- 18 ÷ 2 = 9
-+ The number is 75 : 24% of 75 ==> 18
-check .24*75
-- 75% of 24
-- 24 ÷ 4 = 6 ; 6 × 3 = 18
-why $\frac{a}{100} \times b = \frac{b}{100} \times a$
-## Mixed numbers
-find 83 1/3, 14 2/7
-when One of the numbers has a fraction, such as 83{1/3} or 14{2/7}
-? 36% of 83{1/3} ==> 30
++ The number is the odd one: swap them first : 36% of 83{1/3} ==> 30
 check 30
-1. The odd number is a part of 100. Find which one.
-- 83{1/3} is {5/6} of 100
-2. Take that part of the other number.
-- 36 ÷ 6 × 5 = 30
-+ Sevenths : 14% of 14{2/7} ==> 2
-check 2
-- 14{2/7} is {1/7} of 100
-- 14 ÷ 7 = 2
-+ The percent is the odd one : 9{1/11}% of 66 ==> 6
-check 6
-- 9{1/11} is {1/11} of 100
-- 66 ÷ 11 = 6
-table Parts of 100 : 33{1/3} > {1/3} ; 16{2/3} > {1/6} ; 83{1/3} > {5/6} ; 14{2/7} > {1/7} ; 11{1/9} > {1/9} ; 9{1/11} > {1/11}
-why 36% of 83{1/3} is the same as 83{1/3}% of 36.
-## Backwards
-find percent of what
+- It is the same as 83{1/3}% of 36, and 83{1/3}% = {5/6}
+- 36 ÷ 6 = 6
+- 6 × 5 = 30
+## Cancel zeros
+find 10%, FOIL, swap
+= $p\%\text{ of }n = \frac{p \times n}{100}$
+when The percent is not an easy fraction, or the numbers end in zeros
+? 30% of 650 ==> 195
+check .3*650
+1. Write it as a multiplication over 100.
+- {30 × 650/100}
+2. Cancel the two zeros of the 100 with two zeros on top.
+- One from the 30 and one from the 650: 3 × 65
+3. Multiply. Use any shortcut you know.
+- 3 × 65 = 195
++ Both zeros from one number, then FOIL : 32% of 3900 ==> 1248
+check .32*3900
+- {32 × 3900/100}
+- Both from the 3900: 32 × 39
+- 32 × 39 = 1248
++ Only one zero on top: divide by the 10 that is left : 45% of 80 ==> 36
+check .45*80
+- {45 × 80/100}
+- One from the 80: {45 × 8/10}
+- 45 × 8 = 360 ; 360 ÷ 10 = 36
++ No zeros, but 25, 50 or 75: cancel that : 36% of 25 ==> 9
+check .36*25
+- {36 × 25/100}
+- 25 goes into 100 four times: {36/4}
+- 36 ÷ 4 = 9
+tip You can also build a percent from 10%. For 35% of 60, 10% is 6. So 30% is 18, 5% is 3, and together they are 21.
+why The order doesn’t matter when you multiply, so 36% of 25 is the same as 25% of 36.
+## Find the whole
+find percent of what, backwards
 = $\text{whole} = \text{part} \div \text{percent}$
 ? 45 is 62{1/2}% of what? ==> 72
 check 45/.625
@@ -360,8 +333,56 @@ check 30/1.25
 - 125% = {5/4}
 - 30 ÷ 5 = 6
 - 6 × 4 = 24
+## Find the percent
+find what percent, is what percent of
+= $\text{percent} = \frac{\text{part}}{\text{whole}} \times 100$
+? 27 is what percent of 90? ==> 30%
+check 27/90
+1. Put the part over the whole. The whole comes after “of”.
+- {27/90}
+2. Simplify.
+- {27/90} = {3/10}
+3. Multiply by 100.
+- {3/10} × 100 = 30
++ The whole comes first : What percent of 80 is 28? ==> 35%
+check 28/80
+- {28/80}
+- {28/80} = {7/20}
+- {7/20} × 100 = 35
++ More than 100% : 54 is what percent of 36? ==> 150%
+check 54/36
+- {54/36}
+- {54/36} = {3/2}
+- {3/2} × 100 = 150
+
+# percent_change
+> A price that goes up or down changes by a percent of the old price.
+inside Discounts, tax, interest
+find percent increase, percent decrease, markup, price
+## Percent change
+find percent change, percent more, percent less
+= $\text{percent change} = \frac{\text{change}}{\text{old}} \times 100$
+? A price goes from 40 to 50 dollars. By what percent does it go up? ==> 25%
+check (50-40)/40
+1. Subtract to find the change.
+- 50 − 40 = 10
+2. Put it over the old number, and simplify.
+- {10/40} = {1/4}
+3. Multiply by 100.
+- {1/4} × 100 = 25
++ Going down : A price goes from 50 to 40 dollars. By what percent does it go down? ==> 20%
+check (50-40)/50
+- 50 − 40 = 10
+- {10/50} = {1/5}
+- {1/5} × 100 = 20
++ More than double : A town grows from 80 to 200 people. By what percent does it grow? ==> 150%
+check (200-80)/80
+- 200 − 80 = 120
+- {120/80} = {3/2}
+- {3/2} × 100 = 150
+tip From 40 to 50 is 25% up, but from 50 to 40 is only 20% down. The old number is different.
 ## Discounts & tax
-find discount, sale, tax, tip, percent off, sale price, markup
+find discount, sale, tax, tip, percent off, sale price
 = 25% off means you pay 75%
 = 5% tax means you pay 105%
 ? A 60 dollar tent is 25% off. What does it cost? ==> 45
@@ -383,29 +404,7 @@ check 36/.8
 - 36 is 80% of the old price, and 80% = {4/5}
 - 36 ÷ 4 × 5 = 45
 tip Cents need two places: 74.20, not 74.2.
-## Find the percent
-find percent increase, percent decrease, percent change, percent more, percent less
-= $\frac{\text{change}}{\text{old}} \times 100$
-? A price goes from 40 to 50 dollars. By what percent does it go up? ==> 25%
-check (50-40)/40
-1. Find the part. For a change, subtract.
-- 50 − 40 = 10
-2. Put it over the whole. For a change, that is the old number.
-- {10/40} = {1/4}
-3. Multiply by 100.
-- {1/4} × 100 = 25
-+ Going down : A price goes from 50 to 40 dollars. By what percent does it go down? ==> 20%
-check (50-40)/50
-- 50 − 40 = 10
-- {10/50} = {1/5}
-- {1/5} × 100 = 20
-+ What percent? : 27 is what percent of 90? ==> 30%
-check 27/90
-- The part is 27
-- {27/90} = {3/10}
-- {3/10} × 100 = 30
-tip From 40 to 50 is 25% up, but from 50 to 40 is only 20% down. The old number is different.
-## One after another
+## Two changes in a row
 = +20% then −20% is × 1.2 × .8
 when Percents follow each other. Never add them, because each one is of a new number
 ? A price goes up 20%, and then the new price goes down 20%. What percent of the first price is it now? ==> 96
@@ -523,7 +522,7 @@ check .6296
 > A ratio such as 3:5 counts equal parts. Find out how big one part is.
 inside Sharing, joining two ratios
 find ratio
-## The idea
+## Basics
 picture ratio : 40 cards in the ratio 3:5
 learn A ratio counts equal parts
 say 3:5 means 3 parts for one, and 5 parts for the other. It doesn’t say how many cards there are, only how the two compare. 3:5, 6:10 and 30:50 are all the same ratio.
@@ -592,7 +591,7 @@ check 90/15
 # working_together
 > Add what each one does in one hour.
 inside Hoses, painters, machines
-## The idea
+## Basics
 = {1/20} + {1/30} = {1/12}
 learn Together, rates add up
 say One hose fills a tank in 20 hours, so it fills {1/20} of it each hour. Another needs 30 hours, so it fills {1/30} each hour. Add what they do in **one hour**.
@@ -692,7 +691,7 @@ check 192
 > Multiply the tops and the bottoms. To divide, turn the second fraction over first.
 inside Cancel, reciprocals, mixed numbers
 find multiplying fractions, dividing fractions, reciprocal, mixed numbers, cancel
-## The idea
+## Basics
 = {2/3} × {4/5} = {8/15}
 learn A part of a part
 say {2/3} × {4/5} means {2/3} of {4/5}. Cut a square into 3 rows and 5 columns: 15 pieces. 2 rows of 4 pieces are 8 of the 15.
@@ -752,7 +751,7 @@ check 1/1.6
 > Look at the part that is left, not the part that is gone.
 inside A part is gone, 24 are left
 find remaining, left over, fraction of the rest, how many at first, find the whole
-## The idea
+## Basics
 = $\text{left} = \text{whole} \times (1 - \text{part gone})$
 learn The rest is a part, too
 say If {3/8} of the cards are gone, {5/8} are left. The question gives you what is left, or asks for it. So change the part first.

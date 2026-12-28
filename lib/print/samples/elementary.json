@@ -863,7 +863,7 @@
     [
       {
         "name": "Squares",
-        "steps": [{ "do": "Know this one by heart.", "math": ["$13^2 = 169$"] }]
+        "steps": [{ "do": "Memorize this one.", "math": ["$13^2 = 169$"] }]
       }
     ],
     [
@@ -1051,9 +1051,7 @@
     [
       {
         "name": "Cubes & Higher Powers",
-        "steps": [
-          { "do": "Know this one by heart.", "math": ["$5^{3} = 125$"] }
-        ]
+        "steps": [{ "do": "Memorize this one.", "math": ["$5^{3} = 125$"] }]
       }
     ],
     [
@@ -1203,7 +1201,7 @@
     [
       {
         "name": "Squares",
-        "steps": [{ "do": "Know this one by heart.", "math": ["$10^2 = 100$"] }]
+        "steps": [{ "do": "Memorize this one.", "math": ["$10^2 = 100$"] }]
       }
     ],
     [
@@ -1334,7 +1332,7 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Know this one by heart.",
+            "do": "Memorize this one.",
             "math": ["$\\frac{5}{8} = .625 = 62\\frac{1}{2}\\%$"]
           }
         ]
@@ -1781,7 +1779,7 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Know this one by heart.",
+            "do": "Memorize this one.",
             "math": ["$\\frac{8}{11} = .\\overline{72} = 72\\frac{8}{11}\\%$"]
           }
         ]

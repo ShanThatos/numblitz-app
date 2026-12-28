@@ -969,7 +969,7 @@ const main = async () => {
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
       await phone.find("Quiz");
-      await phone.find("The idea");
+      await phone.find("Basics");
       await sleep(1000);
       phone.shot(trick);
       await phone.scroll();

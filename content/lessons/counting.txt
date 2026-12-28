@@ -1,7 +1,31 @@
 # factorials
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
-inside Dividing, adding, zeros at the end
+inside What they are, dividing, adding
 find exclamation mark
+## Basics
+find 5!, small factorials, what is a factorial
+= $n! = n \times (n - 1) \times \dots \times 2 \times 1$
+learn What is a factorial?
+say The exclamation mark is a math sign. $5!$ is read “5 factorial”. It means: start at 5, and multiply all the whole numbers down to 1.
+show 5! = 5 × 4 × 3 × 2 × 1 = 120
+learn What is it for?
+say It counts orders. 3 people can stand in a line in 3! = 6 ways: 3 choices for the first place, then 2, then 1.
+learn Each one is built from the one before
+say 6! is 6 times 5!, because 5! is already in it. This is the key to all problems with factorials. And 0! is 1.
+show 6! = 6 × 5! = 6 × 120 = 720
+table Memorize the first 7 : 1! > 1 ; 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
+? 5! × 3! ==> 720
+1. Use the factorials you memorized, or build each from the one before.
+- 5! = 5 × 24 = 120 ; 3! = 6
+2. Do what the problem asks.
+- 120 × 6 = 720
++ The same one twice : 4! × 4! ==> 576
+- 4! = 24
+- 24 × 24 = 576
++ Backwards: divide by 2, 3, 4 and so on until you reach 1 : If $n! = 720$, what is $n$? ==> 6
+check 6
+- 720 ÷ 2 = 360 ; 360 ÷ 3 = 120 ; 120 ÷ 4 = 30 ; 30 ÷ 5 = 6 ; 6 ÷ 6 = 1
+- The last number was 6, so $n = 6$
 ## Dividing
 = $\frac{n!}{m!} = n \times (n - 1) \times \dots \times (m + 1)$
 ? 7! ÷ 5! ==> 42
@@ -35,7 +59,7 @@ find exclamation mark
 - 6! = 6 × 5 × 4! = 30 × 4!
 - 30 + 1 = 31
 - 31 × 4! = 31 × 24 = 744
-tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 126$
+tip If you memorized both factorials, just add them: $5! + 3! = 120 + 6 = 126$
 ## Adding & dividing
 ? (7! + 6!) ÷ 5! ==> 48
 1. Divide the first factorial by the one at the end.
@@ -52,23 +76,8 @@ tip If you know both factorials by heart, just add them: $5! + 3! = 120 + 6 = 12
 - 9! ÷ 8! = 9
 - 8! ÷ 8! = 1
 - 9 + 1 = 10
-## Small factorials
-find 5!
-table Know these : 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
-? 5! × 3! ==> 720
-1. Remember the factorials, or build each from the one before.
-- 5! = 5 × 24 = 120 ; 3! = 6
-2. Do what the problem asks.
-- 120 × 6 = 720
-+ The same one twice : 4! × 4! ==> 576
-- 4! = 24
-- 24 × 24 = 576
-+ Backwards: divide by 2, 3, 4 and so on until you reach 1 : If $n! = 720$, what is $n$? ==> 6
-check 6
-- 720 ÷ 2 = 360 ; 360 ÷ 3 = 120 ; 120 ÷ 4 = 30 ; 30 ÷ 5 = 6 ; 6 ÷ 6 = 1
-- The last number was 6, so $n = 6$
-## Zeros at the end
-find trailing zeros
+## Trailing zeros
+find zeros at the end
 when They ask how many zeros are at the end of a factorial
 ? How many zeros are at the end of $60!$? ==> 14
 check 12+2
@@ -93,7 +102,7 @@ check 26+5+1
 > Count without making a list. Ask first: does the order matter?
 inside Choosing, ordering, subsets
 find combinatorics, counting, how many ways
-## The idea
+## Basics
 = 2 × 3 = 6
 learn Multiply the choices
 say You have 2 shirts and 3 pairs of pants. Each shirt goes with each pair of pants, so every box is an outfit.
@@ -203,7 +212,7 @@ why With 4 holes and 5 pigeons, two pigeons must share a hole. So this is called
 > How likely is it? Put the ways that you want over all the ways.
 inside Dice, cards, coins, marbles
 find probability, chance
-## The idea
+## Basics
 = $\frac{\text{ways you want}}{\text{all ways}}$
 learn Probability is a fraction
 say Put the ways that you want over all the ways. Each way must be just as likely as the others. A die has 6 sides, and one of them is a 4:
@@ -295,7 +304,7 @@ check 4/6
 > Count the orders as if everything were different. Then divide by the swaps that change nothing.
 inside Letters, lines, round tables
 find permutations, arrangements, ways to order, seating
-## The idea
+## Basics
 = {3!/2!} = 3
 learn Two letters look the same
 say How many ways can you arrange the letters of BEE? Three different letters would have 3! = 3 × 2 × 1 = 6 orders. But when the two E’s trade places, you can’t tell.
@@ -398,7 +407,7 @@ check 24*20
 # stars_and_bars
 > To share things that are all alike, draw them as stars, and put bars between the people.
 inside Sharing things that are alike
-## The idea
+## Basics
 = $\dbinom{6}{2} = 15$
 picture starsbars : 4 cookies for 3 children: 2, 1 and 1
 learn Draw the cookies as stars
@@ -436,7 +445,7 @@ tip With only 2 people it is easy: the first gets 0, 1, 2 and so on up to $n$. T
 > To count the ways to a corner, add the ways to the corners before it.
 inside Streets, closed corners, 3D paths
 find lattice paths, grid paths, street map, routes
-## The idea
+## Basics
 = 3 + 3 = 6
 learn Add at each corner
 say You start at A and walk only right or up. There is only 1 way to each corner on the bottom and on the left side. You reach any other corner from the left or from below, so add those two numbers.
@@ -483,10 +492,17 @@ check 6
 - 3! = 3 × 2 × 1 = 6
 
 # climbing_stairs
-> To count the ways to a stair, add the ways to the stairs that you can come from.
-inside Steps of 1 or 2, no two heads
-find climbing stairs, steps, Fibonacci, recursion
-when You can take steps of different sizes. Add the ways to each place that is one step before
+> Solve a big problem with the answers to smaller ones. Climbing stairs is the classic example.
+inside Climbing stairs, coin flips
+find climbing stairs, steps, Fibonacci, recursive
+= $W_n = W_{n - 1} + W_{n - 2}$
+@ $W_n$ = the ways to climb $n$ stairs, 1 or 2 at a time
+when Each answer can be built from the answers just before it
+learn What is recursion?
+say A **recursion** is a rule that finds each number from the ones before it. You need the first few numbers and the rule. Then you can go as far as you like.
+learn Why does it work for stairs?
+say Think of your last step onto stair 6. It came from stair 5 or from stair 4, and there is no other way. So add the ways to stair 5 and the ways to stair 4.
+show $W_6 = W_5 + W_4$ ; 13 = 8 + 5
 ? You climb 6 stairs, 1 or 2 at a time. How many ways are there? ==> 13
 check 13
 1. Write the ways for 1 and for 2 stairs.
@@ -501,13 +517,12 @@ check 13
 check range(0,31).filter(x=>!(x&(x>>1))).length
 - 1 flip: 2 results. 2 flips: 3 results, all but HH.
 - The end is T after any result 1 flip shorter, or TH after any 2 flips shorter. So add the last two: 2, 3, 5, 8, 13
-why The last step onto stair 6 came from stair 5 or stair 4. So the ways to 6 are the ways to 5 plus the ways to 4.
 
 # pascals_triangle
 > Each number is the sum of the two above it. The rows are full of choose numbers.
 inside Rows and their sums
 find Pascal
-## The idea
+## Basics
 = 1 + 2 = 3
 learn Add the two numbers above
 say Start with a 1 at the top, and put a 1 at both ends of each row. Every other number is the sum of the two above it.
@@ -535,13 +550,17 @@ check 127
 table The first rows : row 0 > 1 ; row 1 > 1, 1 ; row 2 > 1, 2, 1 ; row 3 > 1, 3, 3, 1 ; row 4 > 1, 4, 6, 4, 1 ; row 5 > 1, 5, 10, 10, 5, 1 ; row 6 > 1, 6, 15, 20, 15, 6, 1
 
 # probability_strategies
-> The opposite of “at least one” is “none at all”. Find that, and subtract it from 1.
-inside Find the opposite first
-find complement, complementary counting, probability of not, at least one
-= $1 - \text{probability of none}$
+> Find what you don’t want, and subtract it from everything.
+inside At least one, find the opposite
+find complement, opposite, probability of not, at least one
+= $P(\text{at least one}) = 1 - P(\text{none})$
+@ $P$ is short for probability
 when The question says “at least one”
-learn The opposite may be easier
-say “At least one 6 in two rolls” can mean a 6 first, a 6 second or both. Its opposite is just one thing to work out: no 6, and again no 6.
+learn What is complementary counting?
+say The **complement** is everything you don’t want. All the ways are the ones you want plus the ones you don’t. So count the ones you don’t want, and take them away. For probabilities, everything together is 1.
+show $\text{want} = \text{all} - \text{don’t want}$
+learn “At least one” has an easy opposite
+say “At least one 6 in two rolls” can mean a 6 first, a 6 second or both. That is a lot to count. The opposite of “at least one” is “none at all”: no 6, and again no 6.
 show {5/6} × {5/6} = {25/36} ; 1 − {25/36} = {11/36}
 ? You flip 4 coins. What is the probability of at least one head? ==> {15/16}
 check 15/16
@@ -612,7 +631,7 @@ check 5
 > When groups overlap, adding them counts some things twice. Take away what you counted twice.
 inside Venn diagrams, two or three groups
 find Venn diagram, sets, union, intersection, inclusion-exclusion
-## The idea
+## Basics
 = 15 + 12 − 5 = 22
 picture venn : 15 play soccer, 12 play piano, and 5 do both
 learn Why take 5 away?
@@ -688,7 +707,7 @@ check range(1,30).filter(n=>n%2&&n%5).length
 > The mean, or average, is what everyone gets when you share evenly.
 inside Mean, a missing number
 find average
-## The idea
+## Basics
 = {3 + 4 + 8/3} = 5
 picture level : 3, 4 and 8 shared evenly
 learn Share it evenly
@@ -823,7 +842,7 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 > Put the numbers in order first. Then you can read off most answers.
 inside Median, range, box plots
 find statistics, data
-## The idea
+## Basics
 | middle : median
 | spread : range, quartiles
 learn The middle one

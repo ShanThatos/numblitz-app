@@ -4,6 +4,8 @@ find perfect squares, square numbers, squaring
 ## Squares
 = a^2 = a × a
 chart squares
+learn Memorize these
+say Memorize the squares up to 25^2 = 625. They are in the table below. Many other tricks start from them.
 ? 21^2 ==> 441
 1. Forgot one? Start from the square before it.
 - 20^2 = 400
@@ -34,7 +36,7 @@ find roots
 tip Is the number larger than 36^2 = 1296? The page Large Square Roots shows how to find its root.
 
 # large_square_roots
-> Some square roots are too large to know by heart. Three clues lead you to the answer.
+> Some square roots are too large to memorize. Three clues lead you to the answer.
 find square roots, roots, perfect squares
 when The question asks for the exact root, not for an estimate
 ? $\sqrt{5776}$ ==> 76
@@ -62,9 +64,11 @@ why Two digits can have squares that end alike, such as 4 and 6. One is below 5 
 # cubes_higher_powers
 > A cube is a number multiplied by itself, and by itself again. A cube root goes back.
 find perfect cubes, powers of 2, powers of 3, powers
-## Cubes
+## Cubes & powers of 2
 = a^3 = a × a × a
 chart cubes
+learn Memorize these
+say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. They are in the table below. They come up often, and cube roots need them too.
 ? 7^3 ==> 343
 1. Forgot one? Square the number first.
 - 7^2 = 49
@@ -120,7 +124,7 @@ why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
 > Work with the exponents, the small numbers. You never need the big answer.
 inside Same base, letters, fractions
 find exponents, powers, laws of exponents
-## The idea
+## Basics
 = 2^5 = 2 × 2 × 2 × 2 × 2
 | the base : 2
 | the exponent : 5
@@ -169,7 +173,7 @@ check Math.log2(4**5*8)
 - $4^5 = (2^2)^5 = 2^{10}$
 3. Now the bases match. Add or subtract the exponents.
 - 10 + 3 = 13
-table Know these : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
+table Memorize these : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
 + Only one power : $27^4 = 3^k$ ==> 12
 check 3*4
 - 27 = 3^3
@@ -339,9 +343,9 @@ tip Without a small number at the bottom, the base is 10: $\text{log}\,1000 = 3$
 
 # simplifying_square_roots
 > A square inside a root can come out. The rest stays inside.
-inside Add, multiply, divide roots
+inside Add, multiply, rationalize
 find radicals, roots
-## The idea
+## Basics
 = $\sqrt{25} = 5$
 learn What is a square root?
 say A square with area 25 has sides of 5. A square root goes from the area back to the side.
@@ -413,23 +417,30 @@ check 7
 - 14 = 7 × 2 ; 21 = 7 × 3
 - $\sqrt{7} \times \sqrt{7} = 7$
 - 2 × 3 = 6 stays inside
-## Divide by a root
-find rationalize the denominator
+## Rationalize
+find rationalizing, rationalize the denominator, divide by a root, conjugate
 = $\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$
+when There is a root in the denominator
+learn What does it mean?
+say To **rationalize** is to cancel out the root in the denominator. The fraction looks different, but it is still the same number.
+learn Multiply by 1
+say Multiply the top and the bottom by the same root. That is the same as multiplying by 1. A root times itself is a whole number, so the root is gone from the bottom.
+show $\frac{1}{\sqrt{2}} = \frac{1 \times \sqrt{2}}{\sqrt{2} \times \sqrt{2}} = \frac{\sqrt{2}}{2}$
 ? Which is equal to $\frac{18}{\sqrt{3}}$? ==> $6\sqrt{3}$
 check String.raw`6sqrt{3}`
 1. Multiply the top and the bottom by the root. The bottom turns into a whole number.
 - $\sqrt{3} \times \sqrt{3} = 3$
 2. Divide the numbers. The root stays on top.
 - 18 ÷ 3 = 6, so $6\sqrt{3}$
-+ A two-digit root : Which is equal to $\frac{70}{\sqrt{10}}$? ==> $7\sqrt{10}$
-check String.raw`7sqrt{10}`
-- $\sqrt{10} \times \sqrt{10} = 10$
-- 70 ÷ 10 = 7, so $7\sqrt{10}$
-+ A small number in front : Which is equal to $\frac{22}{\sqrt{11}}$? ==> $2\sqrt{11}$
-check String.raw`2sqrt{11}`
-- $\sqrt{11} \times \sqrt{11} = 11$
-- 22 ÷ 11 = 2, so $2\sqrt{11}$
++ The numbers don’t divide evenly : $\frac{5}{\sqrt{6}} = \frac{5\sqrt{6}}{k}$. What is $k$? ==> 6
+check 6
+- $\sqrt{6} \times \sqrt{6} = 6$
+- 5 can’t be divided by 6, so $\frac{5\sqrt{6}}{6}$ stays
++ With + or −, multiply by the conjugate : Which is equal to $\frac{22}{5 - \sqrt{3}}$? ==> $5 + \sqrt{3}$
+check String.raw`5 + sqrt{3}`
+- $(5 - \sqrt{3})(5 + \sqrt{3}) = 25 - 3 = 22$
+- 22 ÷ 22 = 1, so $5 + \sqrt{3}$
+why The **conjugate** has the same two parts with the other sign between them. $(a - b)(a + b) = a^2 - b^2$, so both parts are squared and the root is gone.
 
 # squaring_ending_in_5
 > The answer always ends in 25.
@@ -592,7 +603,7 @@ when The bigger number is 2, 3, 7 or 10 times the smaller one
 - 80 ÷ 8 = 10, so $101a^2$
 - 8^2 = 64
 - 101 × 64 = 6464
-tip If you know both squares by heart, just add them: 5^2 + 10^2 = 25 + 100 = 125
+tip If you memorized both squares, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
 ## The 101 pattern
 = $101 \times (a^2 + b^2)$
@@ -621,7 +632,7 @@ why $(10a + b)^2 + (10b - a)^2 = 101a^2 + 101b^2$
 > i is the number whose square is −1. Its powers repeat in groups of 4.
 inside i², i⁴⁷, (3 + 2i)(3 − 2i)
 find imaginary numbers, complex numbers, imaginary unit, conjugate
-## The idea
+## Basics
 = $i^2 = -1$
 learn A new number
 say No number you know has a negative square: 3 × 3 and −3 × −3 are both 9. So people made up a new one, and called it $i$.
