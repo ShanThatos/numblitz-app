@@ -53,6 +53,8 @@ type Tutor =
       is_off?: boolean;
     };
 
+export type TutorAccess = Tutor["access"];
+
 interface OpenTutor {
   access: "open";
   /** Whether the server has a key for its AI model. */

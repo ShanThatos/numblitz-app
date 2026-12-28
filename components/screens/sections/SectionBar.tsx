@@ -17,7 +17,7 @@ import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountButton } from "./AccountButton";
 
-const SECTIONS = [
+export const SECTIONS = [
   { href: "/", name: "Learn", icon: BookOpen },
   { href: "/tests", name: "Tests", icon: ClipboardCheck },
   // Its address is older than the bar, and emails and Google lead there.

@@ -1,5 +1,14 @@
 import { ReactNode, useEffect, useState } from "react";
-import { Platform, StyleProp, View, ViewStyle } from "react-native";
+import {
+  Modal,
+  Platform,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewProps,
+  ViewStyle,
+} from "react-native";
 import { Animated, cubicBezier, useReducedMotion } from "./animated";
 
 import type { CSSAnimationProperties } from "react-native-reanimated";
@@ -22,6 +31,8 @@ const AT_REST = [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
 
 interface AppearProps {
   children: ReactNode;
+  /** False shows it at once, such as what was already there. */
+  when?: boolean;
   /** Where it comes from. "still" only fades in. */
   from?: keyof typeof STARTS;
   /** In milliseconds. */
@@ -33,6 +44,7 @@ interface AppearProps {
 /** Fades in once, when it is first shown. A new `key` shows it again. */
 export function Appear({
   children,
+  when = true,
   from = "below",
   delay = 0,
   duration = 260,
@@ -52,7 +64,7 @@ export function Appear({
     animationFillMode: "backwards",
   };
   return (
-    <Animated.View style={[style, !isStill && animation]}>
+    <Animated.View style={[style, when && !isStill && animation]}>
       {children}
     </Animated.View>
   );
@@ -196,6 +208,19 @@ export function Drawer({
   );
 }
 
+/** Gets paler and back for as long as something takes. */
+export function Pulse({ style, ...props }: ViewProps) {
+  const isStill = useReducedMotion();
+  const pulse: CSSAnimationProperties = {
+    animationName: { from: { opacity: 1 }, to: { opacity: 0.45 } },
+    animationDuration: 800,
+    animationIterationCount: "infinite",
+    animationDirection: "alternate",
+    animationTimingFunction: "ease-in-out",
+  };
+  return <Animated.View {...props} style={[style, !isStill && pulse]} />;
+}
+
 /**
  * Stands in for something that is loading, in its shape. It waits a moment, so
  * that nothing flashes when the answer is quick.
@@ -207,33 +232,101 @@ export function Placeholder({
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
-  const isStill = useReducedMotion();
-  const pulse: CSSAnimationProperties = {
-    animationName: { from: { opacity: 1 }, to: { opacity: 0.45 } },
-    animationDuration: 800,
-    animationIterationCount: "infinite",
-    animationDirection: "alternate",
-    animationTimingFunction: "ease-in-out",
-  };
   return (
     <Appear from="still" delay={150} style={style}>
-      <Animated.View
-        accessible
-        role="progressbar"
-        aria-label="Loading"
-        style={[style, !isStill && pulse]}
-      >
+      <Pulse accessible role="progressbar" aria-label="Loading" style={style}>
         {children}
-      </Animated.View>
+      </Pulse>
     </Appear>
+  );
+}
+
+/** Slides in from the left over the page, and out again, such as a menu. */
+export function SidePanel({
+  open,
+  onClose,
+  closeLabel,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** What a screen reader calls the page beside it, which closes it. */
+  closeLabel: string;
+  children: ReactNode;
+}) {
+  const isStill = useReducedMotion();
+  // There while it can be seen, and in its place a moment later, so that it moves.
+  const [isThere, setIsThere] = useState(open);
+  const [isIn, setIsIn] = useState(false);
+  if (open && !isThere) setIsThere(true);
+  if (!open && isIn) setIsIn(false);
+
+  useEffect(() => {
+    if (!isThere) return;
+    const timer = setTimeout(
+      () => {
+        if (open) setIsIn(true);
+        else setIsThere(false);
+      },
+      open ? 20 : isStill ? 0 : TURN_MS,
+    );
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [isStill, isThere, open]);
+
+  const moves = {
+    transitionDuration: isStill ? 0 : TURN_MS,
+    transitionTimingFunction: EASE_OUT,
+  };
+  return (
+    <Modal transparent visible={isThere} onRequestClose={onClose}>
+      <View className="flex-1">
+        <Animated.View
+          style={{
+            ...StyleSheet.absoluteFill,
+            opacity: isIn ? 1 : 0,
+            transitionProperty: "opacity",
+            ...moves,
+          }}
+        >
+          <Pressable
+            aria-label={closeLabel}
+            className="flex-1 bg-[rgba(18,16,20,0.45)] web:cursor-auto"
+            onPress={onClose}
+          />
+        </Animated.View>
+        <Animated.View
+          style={{
+            width: "82%",
+            maxWidth: 340,
+            height: "100%",
+            transform: [{ translateX: isIn ? 0 : -340 }],
+            transitionProperty: "transform",
+            ...moves,
+          }}
+        >
+          {children}
+        </Animated.View>
+      </View>
+    </Modal>
   );
 }
 
 /**
  * Fades a page of the website in, also when somebody comes back to it. The app
- * has the iPhone's own transitions.
+ * has the iPhone's own transitions. `when` is false for a page that fades only
+ * the part below the coral bar, so that the bar doesn't blink.
  */
-export function PageFade({ children }: { children: ReactNode }) {
+export function PageFade({
+  children,
+  when = true,
+}: {
+  children: ReactNode;
+  when?: boolean;
+}) {
   if (Platform.OS !== "web") return children;
-  return <View className="page-fade flex-1">{children}</View>;
+  return (
+    <View className={when ? "page-fade flex-1" : "flex-1"}>{children}</View>
+  );
 }
