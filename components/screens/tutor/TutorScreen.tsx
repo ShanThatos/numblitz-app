@@ -1,12 +1,12 @@
 import { ComponentRef, useEffect, useRef, useState } from "react";
 import { messageFor, TournamentRefusal } from "~/api/tournaments";
 import { TutorChat, useSay, useTutor } from "~/api/tutor";
-import { SectionBar } from "~/components/screens/sections/SectionBar";
+import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { Appear, PageFade, Pulse } from "~/components/ui/motion";
+import { Appear, Pulse } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKnownAccess from "~/hooks/use-known-access";
 import useStatusBar from "~/hooks/use-status-bar";
@@ -36,7 +36,7 @@ const Conversation = ({
   takeCarried,
   onNew,
   onSaid,
-  onMenu,
+  onPastChats,
 }: {
   /** Null for a new one. */
   chat: TutorChat | null;
@@ -50,7 +50,7 @@ const Conversation = ({
   onNew: (carried?: Carried) => void;
   /** With the id of the conversation. */
   onSaid: (id: string) => void;
-  onMenu: () => void;
+  onPastChats: () => void;
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
@@ -96,10 +96,10 @@ const Conversation = ({
           >
             <IconButton
               icon={Menu}
-              label="Menu"
+              label="Past chats"
               color="#121014"
               className="-ml-2"
-              onPress={onMenu}
+              onPress={onPastChats}
             />
             <Text
               role="heading"
@@ -108,6 +108,9 @@ const Conversation = ({
             >
               Math tutor
             </Text>
+            {!chat && !isLoading && (
+              <AccountButton color="#121014" className="-mr-2.5" />
+            )}
             {!!chat && (
               <Button
                 small
@@ -205,7 +208,7 @@ const Conversation = ({
           )}
         </View>
       </ScrollView>
-      <View style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
+      <View className="pb-3">
         <View className={`${COLUMN} gap-2 pt-2`}>
           <SayBox
             placeholder={
@@ -233,7 +236,7 @@ export function TutorScreen() {
   const router = useRouter();
   const wide = useWideScreen();
   useStatusBar("coral");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isListOpen, setIsListOpen] = useState(false);
   // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
   // The one that began here gets its address with the first answer, and just goes on.
@@ -260,7 +263,6 @@ export function TutorScreen() {
   if (error || access !== "open") {
     return (
       <View className="flex-1 bg-page">
-        {(wide || !!error) && <SectionBar />}
         <Loading failed={!!error} onRetry={() => void refetch()} />
       </View>
     );
@@ -305,8 +307,8 @@ export function TutorScreen() {
         setBegun(id);
         router.setParams({ chat: id });
       }}
-      onMenu={() => {
-        setIsMenuOpen(true);
+      onPastChats={() => {
+        setIsListOpen(true);
       }}
     />
   );
@@ -316,23 +318,18 @@ export function TutorScreen() {
         {conversation}
         <ChatDrawer
           {...names}
-          open={isMenuOpen}
+          open={isListOpen}
           onClose={() => {
-            setIsMenuOpen(false);
+            setIsListOpen(false);
           }}
         />
       </>
     );
   }
   return (
-    <View className="flex-1 bg-page">
-      <SectionBar />
-      <PageFade>
-        <View className="flex-1 flex-row">
-          <ChatList {...names} />
-          {conversation}
-        </View>
-      </PageFade>
+    <View className="flex-1 flex-row bg-page">
+      <ChatList {...names} />
+      {conversation}
     </View>
   );
 }

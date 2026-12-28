@@ -315,18 +315,9 @@ export function SidePanel({
 
 /**
  * Fades a page of the website in, also when somebody comes back to it. The app
- * has the iPhone's own transitions. `when` is false for a page that fades only
- * the part below the coral bar, so that the bar doesn't blink.
+ * has the iPhone's own transitions.
  */
-export function PageFade({
-  children,
-  when = true,
-}: {
-  children: ReactNode;
-  when?: boolean;
-}) {
+export function PageFade({ children }: { children: ReactNode }) {
   if (Platform.OS !== "web") return children;
-  return (
-    <View className={when ? "page-fade flex-1" : "flex-1"}>{children}</View>
-  );
+  return <View className="page-fade flex-1">{children}</View>;
 }

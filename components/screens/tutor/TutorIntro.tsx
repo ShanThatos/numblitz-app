@@ -1,9 +1,7 @@
 import { useMembership } from "~/api/membership";
 import { useSession } from "~/components/contexts/session";
-import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
-import { PageFade } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useRouter } from "expo-router";
@@ -165,7 +163,7 @@ export function TutorIntro() {
       </Text>
     </>
   );
-  const page = (
+  return (
     <SectionPage title="Math tutor">
       {wide ? (
         <View className="flex-row items-start gap-11">
@@ -185,12 +183,5 @@ export function TutorIntro() {
         </View>
       )}
     </SectionPage>
-  );
-  return (
-    <View className="flex-1 bg-page">
-      {wide && <SectionBar />}
-      <PageFade>{page}</PageFade>
-      {!wide && <SectionBar />}
-    </View>
   );
 }
