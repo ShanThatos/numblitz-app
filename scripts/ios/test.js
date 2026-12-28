@@ -370,8 +370,8 @@ const main = async () => {
   });
 
   // Reads the live list, as the app does, and looks for every page where a
-  // learner would. By hand, --only="every topic" opens each of them too, which
-  // takes about 20 minutes.
+  // learner would, which takes 3 minutes. By hand, --only="every topic" does it
+  // for Elementary too and opens each page, in about 30.
   const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const labelOf = (title) => new RegExp(`^${escaped(title)}(, |$)`);
   const TAB_NAMES = [
@@ -404,7 +404,7 @@ const main = async () => {
       await phone.scroll(-0.6);
   };
 
-  for (const level of ["Elementary", "Middle school"]) {
+  for (const level of ["Middle school", ...(ONLY ? ["Elementary"] : [])]) {
     await check(`every topic is in its drawer, ${level}`, async () => {
       // The iPad shows the drawers beside their pages, from the same list.
       if (phone.isTablet()) return;
