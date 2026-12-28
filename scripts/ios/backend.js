@@ -95,6 +95,16 @@ const realJson = async (path, options) => {
   return response.json();
 };
 
+/** The drawers of Learn and their pages, in the order of the app. */
+const learnPages = async () => ({
+  tricks: await realJson(
+    "/rest/v1/tricks_view?select=name,title,family,elementary&order=order",
+  ),
+  families: await realJson(
+    "/rest/v1/trick_families?select=name,display_name,tab&order=order",
+  ),
+});
+
 const fromProblemServer = async (path, options) => {
   const server = await realJson("/rest/v1/rpc/get_numblitz_server", {
     method: "POST",
@@ -441,6 +451,7 @@ module.exports = {
   start,
   state,
   getProblems,
+  learnPages,
   realJson,
   makeUpdate,
   BACK_TO_BUILT_IN,
