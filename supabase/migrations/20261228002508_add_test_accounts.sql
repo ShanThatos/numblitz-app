@@ -19,7 +19,8 @@
 --   mid_test     a member in the middle of a number sense practice test, with 9 minutes left
 --   competition  can take hidden competitions of its own that are open now, in both subjects. At most
 --                5 of these at a time, because the list of competitions reads only the 50 newest
---   tutor        has the tutor, whose messages cost money and count for the day's limit
+--   tutor        a member whose parent said yes to the tutor. Its messages cost money and count for the day's
+--                limit
 --
 -- What keeps families safe:
 --   * The function only makes new accounts, at addresses that reach nobody. It can't sign in to others.
