@@ -1,9 +1,10 @@
 import { PrintSummary, testCode } from "~/api/prints";
-import { SHAPE as LOGO } from "~/components/ui/Logo";
+import { SHAPE } from "~/components/ui/Logo";
 import { parseTex } from "~/lib/latex/parse";
 import { LEVELS } from "~/lib/tournament";
 import { DateTime } from "luxon";
 import { toQR } from "toqr";
+import { toCurves } from "./outlines";
 import { PAGE, Pdf } from "./pdf";
 import { draw, typeset } from "./typeset";
 
@@ -32,6 +33,7 @@ export type Printed = Pick<
 
 const SITE = "numblitz.app";
 const ONLINE = `https://${SITE}`;
+const LOGO = toCurves(SHAPE);
 const LOGO_SIZE = 44;
 
 const drawLogo = (pdf: Pdf, x: number, y: number, size: number) => {
