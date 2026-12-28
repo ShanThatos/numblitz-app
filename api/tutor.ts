@@ -121,6 +121,27 @@ export const useTutorChats = () => {
   });
 };
 
+const NOTE = "tutor-note";
+
+/** What the tutor wrote down about the student. Null for an account where it keeps no note. */
+export const useTutorNote = () => {
+  const { session } = useSession();
+  return useQuery({
+    queryKey: [NOTE, session?.user.id],
+    queryFn: () => askTutor<{ note: string | null }>("/note"),
+    enabled: !!session,
+    retry: isWorthRepeating,
+  });
+};
+
+export const useClearTutorNote = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => askTutor("/note/clear", {}),
+    onSuccess: () => client.invalidateQueries({ queryKey: [NOTE] }),
+  });
+};
+
 const photoKey = (user: string | undefined, id: string | undefined) => [
   "tutor-photo",
   user,
@@ -244,6 +265,7 @@ export const useSay = (onStart: (chat: string) => void) => {
     onSettled: () => {
       // Nobody has to wait for the names.
       void client.invalidateQueries({ queryKey: names });
+      void client.invalidateQueries({ queryKey: [NOTE] });
     },
   });
   return {
