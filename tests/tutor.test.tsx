@@ -14,7 +14,7 @@ import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
 import TutorScreen from "../app/(tabs)/tutor";
-import TutorNoteScreen from "../app/tutor/note";
+import ClearTutorScreen from "../app/tutor/clear";
 
 import type { TutorChat } from "~/api/tutor";
 
@@ -81,8 +81,11 @@ jest.mock("~/api/membership", () => ({
 let mockSession: object | null = { user: { id: "5" } };
 let mockTutor: object = {};
 let mockChats: object = {};
-let mockNote: string | null = null;
-const mockClear = jest.fn();
+const mockClear = jest.fn((_id: string, _code: string) =>
+  Promise.resolve(null),
+);
+const mockForget = jest.fn();
+const mockReplace = jest.fn();
 let mockParams: { chat?: string } = {};
 const mockPush = jest.fn();
 const mockRedirect = jest.fn();
@@ -93,8 +96,11 @@ jest.mock("~/api/tutor", () => ({
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
-  useTutorNote: () => ({ data: { note: mockNote } }),
-  useClearTutorNote: () => ({ mutate: mockClear }),
+  sendClearCode: () => Promise.resolve({ id: "8", email: "p@x.test" }),
+  enterClearCode: (id: string, code: string) => mockClear(id, code),
+  forgetTutor: () => {
+    mockForget();
+  },
   useTutorPhoto: (id?: string) => ({
     data: id && { type: "image/jpeg", data: "QUJD" },
   }),
@@ -123,7 +129,7 @@ jest.mock("expo-router", () => ({
   },
   Link: ({ children }: { children: unknown }) => children,
   useRouter: () => ({
-    replace: jest.fn(),
+    replace: mockReplace,
     push: mockPush,
     setParams: mockSetParams,
   }),
@@ -213,40 +219,37 @@ test("shows a photo that was kept, and past chats in the drawer", async () => {
   });
 });
 
-test("shows what the tutor wrote down only where it keeps a note, and clears it", async () => {
+test("clears everything at once, with a code that a parent gets", async () => {
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
+  mockChats = { data: [] };
   await render(<TutorScreen />);
   await fireEvent.press(screen.getByLabelText("Past chats"));
-  expect(screen.queryByText("What the tutor remembers")).toBeNull();
+  expect(screen.queryByText("Clear tutor data")).toBeNull();
   await screen.unmount();
 
-  mockNote = "Knows factoring.";
+  mockChats = {
+    data: [{ id: "2", title: "Older one", updated_at: "2026-01-01T00:00:00Z" }],
+  };
   await render(<TutorScreen />);
   await fireEvent.press(screen.getByLabelText("Past chats"));
-  await fireEvent.press(screen.getByText("What the tutor remembers"));
-  expect(mockPush).toHaveBeenLastCalledWith("/tutor/note");
+  await fireEvent.press(screen.getByText("Clear tutor data"));
+  expect(mockPush).toHaveBeenLastCalledWith("/tutor/clear");
   // The drawer would cover the page.
   await waitFor(() => {
-    expect(screen.queryByText("What the tutor remembers")).toBeNull();
+    expect(screen.queryByText("Clear tutor data")).toBeNull();
   });
   await screen.unmount();
 
-  await render(<TutorNoteScreen />);
-  screen.getByText("Knows factoring.");
-  await fireEvent.press(screen.getByText("Clear this"));
+  await render(<ClearTutorScreen />);
+  screen.getByText(/You can’t undo this/);
+  await fireEvent.press(screen.getByText("Email the code"));
+  screen.getByText("p@x.test");
   expect(mockClear).not.toHaveBeenCalled();
-  await fireEvent.press(screen.getByText("Yes, clear it"));
-  expect(mockClear).toHaveBeenCalled();
-  await screen.unmount();
-
-  mockNote = "";
-  await render(<TutorNoteScreen />);
-  screen.getByText(/^Nothing yet/);
-  expect(screen.queryByText("Clear this")).toBeNull();
-  await screen.unmount();
-  mockNote = null;
-  await render(<TutorNoteScreen />);
-  expect(mockRedirect).toHaveBeenLastCalledWith("/tutor");
+  await fireEvent.changeText(screen.getByLabelText("Code"), "123 456");
+  await fireEvent.press(screen.getByText("Clear everything"));
+  expect(mockClear).toHaveBeenCalledWith("8", "123456");
+  expect(mockForget).toHaveBeenCalled();
+  expect(mockReplace).toHaveBeenLastCalledWith("/tutor");
 });
 
 test("on a laptop, past problems stand beside the conversation", async () => {

@@ -280,7 +280,7 @@ export default function PrivacyScreen() {
             [
               "Delete it",
               "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
-              "To delete only the chats and photos of the tutor, use the link in our second email about it. To delete a single chat, contact us.",
+              "To delete only what the tutor has, with all its chats and photos, use “Clear tutor data” below the past chats on our website, which takes a code that we email to you, or the link in our second email about it.",
             ],
             [
               "Stop it",
@@ -348,7 +348,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Chats with the tutor",
-              "Kept so that the student can go back to a problem. Deleted with the account, or when a parent takes back the permission for the tutor.",
+              "Kept so that the student can go back to a problem. Deleted with the account, when a parent clears the tutor’s data, or when a parent takes back the permission for the tutor.",
             ],
             [
               "A note that a parent had the tutor turned off",
