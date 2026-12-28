@@ -65,12 +65,12 @@ const isWorthRepeating = (count: number, error: Error) =>
  * The conversation with this id, or the latest. An error while there is no
  * tutor for this account.
  */
-export const useTutor = (chat?: string) => {
+export const useTutor = (chat?: string, { enabled = true } = {}) => {
   const { session, loading } = useSession();
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
     queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
-    enabled: !loading,
+    enabled: enabled && !loading,
     // The conversation on the screen is always the newest.
     staleTime: Infinity,
     retry: isWorthRepeating,
@@ -133,24 +133,80 @@ export const useStopTutor = (token: string) => {
   });
 };
 
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** The server never works longer than this on an answer. */
+const MOST_MS = 150_000;
+
+interface Order {
+  chat: string | null;
+  text: string;
+  photo: ChosenPhoto | null;
+}
+
+/**
+ * The conversation with the answer to a message whose connection broke, as when an iPhone puts the app
+ * to sleep. The server goes on without us and saves the answer, so sending it again would ask twice.
+ * Undefined if it never got the message.
+ */
+const findAnswer = async (
+  order: Order,
+  /** From before the message. */
+  known: TutorChat | null | undefined,
+  sentAt: number,
+) => {
+  const brokeAfter = Date.now() - sentAt;
+  // Without internet it breaks at once, and then nothing is on its way.
+  const end = sentAt + (brokeAfter > 5000 ? MOST_MS : brokeAfter + 6000);
+  for (;;) {
+    const isLast = Date.now() >= end;
+    const now = await askTutor<Tutor>(
+      order.chat ? `?chat=${order.chat}` : "",
+    ).catch(() => null);
+    const chat = now?.access === "open" ? now.chat : null;
+    const isNew = order.chat
+      ? (chat?.messages.length ?? 0) > (known?.messages.length ?? Infinity)
+      : !!chat && chat.id !== known?.id;
+    const said = chat?.messages.findLast((x) => x.who === "student");
+    if (
+      chat &&
+      isNew &&
+      said?.text === order.text &&
+      !!said.has_photo === !!order.photo
+    )
+      return chat;
+    if (isLast) return undefined;
+    await wait(3000);
+  }
+};
+
 /** Without a chat it starts a new one. */
 export const useSay = () => {
   const user = useUser()?.id;
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({
-      photo,
-      ...order
-    }: {
-      chat: string | null;
-      text: string;
-      photo: ChosenPhoto | null;
-    }) =>
-      askTutor<TutorChat>("/say", {
-        ...order,
-        photo: photo && { type: photo.type, data: photo.data },
-        small: photo?.small,
-      }),
+    mutationFn: async (order: Order) => {
+      const { photo, ...rest } = order;
+      const before = client.getQueryData<Tutor>([
+        "tutor",
+        user,
+        order.chat ?? "latest",
+      ]);
+      const known = before?.access === "open" ? before.chat : undefined;
+      const sentAt = Date.now();
+      try {
+        return await askTutor<TutorChat>("/say", {
+          ...rest,
+          photo: photo && { type: photo.type, data: photo.data },
+          small: photo?.small,
+        });
+      } catch (error) {
+        if (error instanceof TournamentRefusal) throw error;
+        const answered = await findAnswer(order, known, sentAt);
+        if (!answered) throw error;
+        return answered;
+      }
+    },
     onSuccess: (chat, { photo }) => {
       const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
       if (kept && photo) client.setQueryData(photoKey(user, kept), photo.small);

@@ -73,6 +73,14 @@
           ]
         }
       ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "NumBlitz uses the camera so you can take a photo of a math problem and send it to the math tutor.",
+          "photosPermission": "NumBlitz uses the photo of a math problem that you choose, to send it to the math tutor.",
+          "microphonePermission": false
+        }
+      ],
       "expo-secure-store",
       "expo-apple-authentication"
     ],

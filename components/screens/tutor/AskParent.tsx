@@ -92,6 +92,10 @@ export function AskParent({
           </>
         )}
       </Text>
+      <Text className="leading-6 text-soft">
+        Messages and photos go to Anthropic, the company that makes the AI. We
+        don’t send it a name or email.
+      </Text>
       {!parentEmail && (
         <TextField
           label="Parent’s email"

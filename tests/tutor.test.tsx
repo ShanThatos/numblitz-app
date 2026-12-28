@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { TournamentRefusal } from "~/api/tournaments";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
@@ -88,7 +89,10 @@ jest.mock("~/api/tutor", () => ({
   enterTutorCode: (id: string, code: string) => mockEnterCode(id, code),
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
-jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
+jest.mock("~/api/tournaments", () => ({
+  messageFor: () => "",
+  TournamentRefusal: class extends Error {},
+}));
 let mockSections: string[] = [];
 jest.mock("~/api/sections", () => ({ useMySections: () => mockSections }));
 let mockWide = false;
@@ -118,20 +122,37 @@ beforeAll(() => {
   jest.replaceProperty(Platform, "OS", "web");
 });
 
-test("the iPhone app has no tutor", async () => {
+test("the iPhone app has the tutor, and nothing about getting a membership", async () => {
   const web = jest.replaceProperty(Platform, "OS", "ios");
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
   await render(<TutorScreen />);
-  screen.getByText(NOWHERE);
+  screen.getByText("is it $53");
+  screen.getByLabelText("Add a photo");
+  await screen.unmount();
+  mockTutor = { data: { access: "member" } };
+  for (mockMembership of [{ is_on: true }, { is_on: false }]) {
+    await render(<TutorScreen />);
+    screen.getByLabelText("An example chat with the tutor");
+    expect(screen.queryByText(/code|see the membership|\$\d/i)).toBeNull();
+    await screen.unmount();
+  }
   web.replaceValue("web");
 });
 
+test("without internet it offers to try again", async () => {
+  const refetch = jest.fn();
+  mockTutor = { error: new Error("Network request failed"), refetch };
+  await render(<TutorScreen />);
+  await fireEvent.press(screen.getByText("Try again"));
+  expect(refetch).toHaveBeenCalled();
+});
+
 test("nobody finds the tutor before it opens", async () => {
-  mockTutor = { error: new Error("Not Found") };
+  mockTutor = { error: new TournamentRefusal("Not Found", 404) };
   await render(<TutorScreen />);
   screen.getByText(NOWHERE);
   await screen.unmount();
-  mockChats = { error: new Error("Not Found") };
+  mockChats = { error: new TournamentRefusal("Not Found", 404) };
   await render(<PastProblemsScreen />);
   expect(mockRedirect).toHaveBeenCalledWith("/tutor");
 });

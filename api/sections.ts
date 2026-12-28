@@ -2,6 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useSession } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
+import { useTutor } from "./tutor";
+
+const isWeb = Platform.OS === "web";
 
 /** The names of the sections that aren't there for everyone, such as the tutor before it opens. */
 export const useMySections = () => {
@@ -14,9 +17,11 @@ export const useMySections = () => {
       if (error) throw error;
       return data;
     },
-    // Not in the iPhone app, which Apple reviews with all that it has.
-    enabled: !loading && Platform.OS === "web",
+    enabled: !loading && isWeb,
     staleTime: Infinity,
   });
-  return data ?? [];
+  // The iPhone app can't say how to become a member, so it shows only members what is for them.
+  const { data: tutor } = useTutor(undefined, { enabled: !isWeb && !!user });
+  if (isWeb) return data ?? [];
+  return user && tutor && tutor.access !== "member" ? ["tutor"] : [];
 };

@@ -2,9 +2,8 @@ import type { ChosenPhoto, Photo } from "./photo";
 
 export type { ChosenPhoto, Photo };
 
-/** Enough to read small print, and quick to send. */
+/** The same as in photo.ts, which has native parts. */
 const MOST_PIXELS = 1600;
-/** Still readable, and about a tenth of the size. */
 const SMALL_PIXELS = 1000;
 
 /** Makes it smaller. It also leaves out where and when the photo was taken. */

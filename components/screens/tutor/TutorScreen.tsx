@@ -1,13 +1,14 @@
 import { ComponentRef, ReactNode, useEffect, useRef, useState } from "react";
-import { messageFor } from "~/api/tournaments";
+import { messageFor, TournamentRefusal } from "~/api/tournaments";
 import { TutorChat, useSay, useTutor } from "~/api/tutor";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
-import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
+import { Loading } from "~/components/ui/Loading";
 import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
+import useKeyboardOpen from "~/hooks/use-keyboard-open";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -22,11 +23,13 @@ import { TutorIntro } from "./TutorIntro";
 
 import type { ChosenPhoto } from "~/lib/photo";
 
+const isIos = Platform.OS === "ios";
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 
 const Conversation = ({
   chat,
   isReady,
+  top = 0,
   takeCarried,
   onNew,
   onSaid,
@@ -34,6 +37,8 @@ const Conversation = ({
   /** Null for a new one. */
   chat: TutorChat | null;
   isReady: boolean;
+  /** How far it begins below the top of the screen. */
+  top?: number;
   /** What a new one starts with. */
   takeCarried: () => Carried | null;
   onNew: (carried?: Carried) => void;
@@ -41,6 +46,7 @@ const Conversation = ({
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
+  const isKeyboardOpen = useKeyboardOpen();
   const goBack = useGoBack("/");
   const router = useRouter();
   const say = useSay();
@@ -58,6 +64,17 @@ const Conversation = ({
     };
   }, []);
 
+  // The keyboard takes half of the screen, and the newest words would be under it.
+  useEffect(() => {
+    if (!isKeyboardOpen) return;
+    const timer = setTimeout(() => {
+      scroller.current?.scrollToEnd({ animated: true });
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [isKeyboardOpen]);
+
   const send = async (text: string, photo: ChosenPhoto | null) => {
     try {
       await say.mutateAsync({ chat: chat?.id ?? null, text, photo });
@@ -72,7 +89,8 @@ const Conversation = ({
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-page"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={isIos ? "padding" : undefined}
+      keyboardVerticalOffset={top}
     >
       {!wide && (
         <View className="bg-coral" style={{ paddingTop: insets.top }}>
@@ -120,7 +138,8 @@ const Conversation = ({
       <ScrollView
         ref={scroller}
         className="flex-1"
-        {...FORMS}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode={isIos ? "on-drag" : "none"}
         onContentSizeChange={() => {
           // A photo or drawing may come a little later and push the end down.
           if (shown.current === newest && Date.now() - shownAt.current > 1500)
@@ -185,7 +204,11 @@ const Conversation = ({
           )}
         </View>
       </ScrollView>
-      <View style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
+      <View
+        style={{
+          paddingBottom: isKeyboardOpen ? 8 : Math.max(insets.bottom, 12),
+        }}
+      >
         <View className={`${COLUMN} gap-2 pt-2`}>
           <SayBox
             placeholder={chat ? "Your answer or question" : "Type a problem"}
@@ -208,6 +231,7 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   const { chat } = useLocalSearchParams<{ chat?: string }>();
   const router = useRouter();
   const wide = useWideScreen();
+  const [barHeight, setBarHeight] = useState(0);
   useStatusBar("coral");
   const [isNew, setIsNew] = useState(false);
   // A new number starts the conversation's part of the page afresh.
@@ -219,11 +243,17 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
     carried.current = null;
     return taken;
   };
-  const { data, error } = useTutor(chat);
+  const { data, error, refetch } = useTutor(chat);
   // Until the server has answered this account, nothing says what this page is.
   const [isKnown, setIsKnown] = useState(false);
   if (data && !isKnown) setIsKnown(true);
-  if (error) return nothing;
+  if (error instanceof TournamentRefusal) return nothing;
+  if (error && !data)
+    return (
+      <View className="flex-1 bg-page">
+        <Loading failed onRetry={() => void refetch()} />
+      </View>
+    );
   if (data?.access === "member") return <TutorIntro />;
   if (data?.access === "permission")
     return <AskParent parentEmail={data.parent_email} name={data.name} />;
@@ -242,6 +272,7 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
       key={visit}
       chat={isNew ? null : data.chat}
       isReady={data.is_ready}
+      top={wide ? barHeight : 0}
       takeCarried={takeCarried}
       onNew={startNew}
       onSaid={() => {
@@ -254,7 +285,13 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   if (!wide || !isKnown) return conversation;
   return (
     <View className="flex-1 bg-page">
-      <SectionBar />
+      <View
+        onLayout={({ nativeEvent: { layout } }) => {
+          setBarHeight(layout.height);
+        }}
+      >
+        <SectionBar />
+      </View>
       <View className="flex-1 flex-row">
         <ChatList
           shown={isNew ? null : (chat ?? data?.chat?.id ?? null)}

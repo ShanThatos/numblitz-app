@@ -9,6 +9,7 @@ const http = require("node:http");
 const path = require("node:path");
 
 const contest = require("./contest");
+const tutor = require("./tutor");
 
 const env = require("../../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
@@ -17,6 +18,7 @@ const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
 const CONTEST = "/functions/v1/contest";
+const TUTOR = "/functions/v1/tutor";
 const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
 const USER = {
@@ -356,6 +358,21 @@ const handle = async (request, body) => {
     }
   }
 
+  if (pathname.startsWith(TUTOR)) {
+    if (request.headers["x-numblitz-app"] !== "ios")
+      return { status: 400, json: { detail: "the app didn't say what it is" } };
+    const answer = await tutor.handle(
+      `${method} ${pathname.slice(TUTOR.length)}`,
+      {
+        params: searchParams,
+        body: body ? JSON.parse(body) : undefined,
+        signedIn,
+        isMember: contest.state.member,
+      },
+    );
+    if (answer) return answer;
+  }
+
   const table = pathname.replace("/rest/v1/", "");
   const rows = signedIn ? accountRows(table, searchParams) : null;
   if (rows && method === "GET") {
@@ -418,7 +435,12 @@ const start = () =>
       request.on("end", () => {
         handle(request, Buffer.concat(chunks).toString())
           .catch((error) => ({ status: 502, json: { message: error.message } }))
-          .then(({ status = 200, headers = {}, json, text }) => {
+          .then(({ status = 200, headers = {}, json, text, lost }) => {
+            if (lost) {
+              console.log(`    [app] lost ${request.url.split("?")[0]}`);
+              response.destroy();
+              return;
+            }
             console.log(
               `    [app] ${status} ${request.method} ${request.url.split("?")[0]}`,
             );

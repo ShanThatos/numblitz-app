@@ -11,9 +11,11 @@
 // "a parent signs up" to "grade 4 student", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
+const path = require("node:path");
 const backend = require("./backend");
 const contest = require("./contest");
-const { Phone, sleep } = require("./phone");
+const { Phone, simctl, sleep } = require("./phone");
+const tutor = require("./tutor");
 
 const [udid, outDir] = process.argv.slice(2);
 const TIME_LIMIT = process.argv.includes("--time-limit");
@@ -711,6 +713,7 @@ const main = async () => {
       `${name}, ${grade}, ${email}` === "Maya Test, 6, parent@example.com",
       `signed up ${name}, ${grade}, ${email}`,
     );
+    await phone.waitGone("Tutor");
   });
 
   await check("number sense competition", async () => {
@@ -928,6 +931,128 @@ const main = async () => {
     await sleep(500);
     phone.shot("account of a member");
     await phone.waitGone("See more");
+  });
+
+  await check("math tutor of a member", async () => {
+    const sentPhoto = () => tutor.state.sentPhoto;
+    // The box has more than one line, so it is of another type than the others.
+    const write = async (text) => {
+      let box;
+      await phone.waitUntil("the box to write in", (elements) => {
+        box = elements.find(({ type }) => type === "TextView");
+        return box;
+      });
+      await phone.tapElement(box);
+      await phone.waitUntil("the keyboard", (elements) =>
+        elements.some(({ type }) => type === "Key"),
+      );
+      await sleep(800);
+      await phone.type(text);
+    };
+    const isAboveKeyboard = async (wanted) => {
+      const elements = await phone.elements();
+      const keys = elements.filter(({ type }) => type === "Key");
+      const found = phone.pick(elements, wanted);
+      expect(
+        found && found.y + found.height <= Math.min(...keys.map(({ y }) => y)),
+        `the keyboard covers ${wanted}`,
+      );
+    };
+
+    simctl("addmedia", udid, path.join(__dirname, "problem.jpg"));
+    await phone.tap("Tutor");
+    await phone.find("A parent’s permission");
+    await phone.find(/Anthropic/);
+    await sleep(800);
+    phone.shot("tutor asks a parent");
+    await expectNothingToBuy();
+    await phone.tap("Email the code");
+    await phone.fillBox("Code", tutor.CODE);
+    await phone.tap("Yes, Maya can use the tutor");
+    await phone.find("What are you working on?");
+    await sleep(800);
+    phone.shot("tutor without a chat");
+    await phone.saveTree("tutor without a chat");
+
+    await phone.tap("Add a photo");
+    await phone.find("Take a photo");
+    await sleep(800);
+    phone.shot("tutor asks where the photo is");
+    await phone.tap("Choose a photo");
+    // iOS names each photo by its date, which is in `problem.jpg`.
+    await sleep(3000);
+    phone.shot("choosing a photo");
+    await phone.saveTree("choosing a photo");
+    await phone.tapWhenStill(/^Photo, .*December 0?1\b/);
+    await phone.find("Remove the photo");
+    await sleep(800);
+    phone.shot("tutor with a photo to send");
+    await phone.tap("Send");
+    await until("the photo", sentPhoto);
+    await phone.find(tutor.RECTANGLE.about);
+    await sleep(1500);
+    phone.shot("tutor answers a photo");
+    await phone.saveTree("tutor answers a photo");
+    const { large, small } = sentPhoto();
+    console.log(`      sent ${JSON.stringify(sentPhoto())}`);
+    // The file itself lies on its side.
+    expect(
+      large.width === 1600 && large.height === 1200,
+      "the photo isn't upright, or has another size",
+    );
+    expect(
+      small.width === 1000 && small.height === 750,
+      "the small copy isn't upright, or has another size",
+    );
+    expect(
+      !large.isPrivate && !small.isPrivate,
+      "the photo says where it was taken",
+    );
+
+    await write("8 of them");
+    await sleep(800);
+    phone.shot("tutor with the keyboard");
+    await isAboveKeyboard("Send");
+    await isAboveKeyboard(/How many .* go all the way around/);
+    await phone.tap("Send");
+    await phone.find("Area, Perimeter & Volume");
+    await sleep(1500);
+    phone.shot("tutor with equations");
+
+    // The answer never arrives, but the server has it.
+    tutor.state.loseNextAnswer = true;
+    await write("6");
+    await phone.tap("Send");
+    await phone.find(/how long is the rectangle/);
+    expect(
+      tutor.state.chats[0].messages.length === 6,
+      "the app sent a message twice",
+    );
+
+    await write("is 91 prime");
+    await phone.tap("Send");
+    await phone.find("Start a new chat");
+    await sleep(1000);
+    phone.shot("tutor asks for a new chat");
+    await phone.tap("Start a new chat");
+    await until("the new chat", () => tutor.state.chats.length === 2);
+    await phone.waitGone("Start a new chat");
+    await phone.find(tutor.RECTANGLE.about);
+
+    // On a wide iPad they stand beside the chat.
+    if (await hasNow("Past chats")) await phone.tap("Past chats");
+    await phone.find("Area of a rectangle");
+    await sleep(800);
+    phone.shot("past chats");
+    await phone.tap("Area of a rectangle");
+    await phone.find("Start a new chat");
+    await sleep(800);
+    phone.shot("an older chat");
+    await expectNothingToBuy();
+    for (let i = 0; i < 4; i++) await phone.scroll(-0.6);
+    await phone.find("Your photo");
+    await sleep(800);
+    phone.shot("an older chat with its photo");
   });
 
   // The app draws bars, cube roots and blanks itself, on every kind of page.

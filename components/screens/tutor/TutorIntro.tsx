@@ -6,7 +6,7 @@ import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useRouter } from "expo-router";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import { Said, TutorSaid } from "./Message";
 
 import type { TutorMessage } from "~/api/tutor";
@@ -119,13 +119,16 @@ const GetMembership = () => {
       <Text className="text-lg leading-7">
         The tutor comes with a NumBlitz membership.
       </Text>
-      <Button
-        onPress={() => {
-          router.push("/membership");
-        }}
-      >
-        {membership?.is_on ? "See the membership" : "Enter a membership code"}
-      </Button>
+      {/* The iPhone app can't say how to get one, or take a code. */}
+      {Platform.OS === "web" && (
+        <Button
+          onPress={() => {
+            router.push("/membership");
+          }}
+        >
+          {membership?.is_on ? "See the membership" : "Enter a membership code"}
+        </Button>
+      )}
       {!session && (
         <Button
           look="outline"
