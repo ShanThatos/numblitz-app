@@ -126,6 +126,20 @@ const tapKeyboard = async (digits) => {
 };
 
 // On a wide iPad it is open from the start, and tapping it again changes nothing.
+// The drawer that has a trick now. Drawers get new names without a release.
+const drawerOf = async (title) => {
+  const [[trick], drawers] = await Promise.all([
+    backend.realJson(
+      `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
+    ),
+    backend.realJson("/rest/v1/trick_families?select=name,display_name"),
+  ]);
+  const drawer = drawers.find(({ name }) => name === trick?.family);
+  if (!drawer) throw new Error(`no drawer has ${title}`);
+  const name = drawer.display_name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${name}, \\d+ of`, "i");
+};
+
 const openFirstDrawer = async (trick = ELEVEN) => {
   await phone.tapWhenStill(FIRST_DRAWER);
   await phone.find(trick);
@@ -331,8 +345,9 @@ const main = async () => {
     await sleep(500);
     phone.shot("a drawer");
     await phone.tapWhenStill("Concepts");
-    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
-    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
+    const fractions = await drawerOf("Percent of a Number");
+    await scrollTo(fractions);
+    await phone.tap(fractions);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
@@ -357,7 +372,7 @@ const main = async () => {
     }
     await phone.tap("Learn");
     await phone.tapWhenStill("Concepts");
-    const drawer = /^Algebra and graphs, 0 of/i;
+    const drawer = await drawerOf("Absolute Value");
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
     await phone.waitUntil("fewer tricks after the switch", (elements) => {
@@ -386,8 +401,9 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.tap("Back");
     await phone.tapWhenStill("Concepts");
-    await scrollTo(/^Fractions, ratios and percents, 0 of/i);
-    await phone.tap(/^Fractions, ratios and percents, 0 of/i);
+    const fractions = await drawerOf("Fractions, Decimals & Percents");
+    await scrollTo(fractions);
+    await phone.tap(fractions);
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -870,12 +886,10 @@ const main = async () => {
 
   await check("tricks that explain an idea", async () => {
     await phone.tapWhenStill("Concepts");
-    for (const [drawer, trick] of [
-      ["Shapes and Measuring", "Right Triangles"],
-      ["Counting and Averages", "Combinations & Permutations"],
-    ]) {
-      await scrollTo(new RegExp(`^${drawer}, `, "i"));
-      await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
+    for (const trick of ["Right Triangles", "Combinations & Permutations"]) {
+      const drawer = await drawerOf(trick);
+      await scrollTo(drawer);
+      await phone.tapWhenStill(drawer);
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
@@ -1100,8 +1114,9 @@ const main = async () => {
   });
   await check("absolute values", async () => {
     await phone.tapWhenStill("Concepts");
-    await scrollTo(/^Algebra and Graphs, /i);
-    await phone.tapWhenStill(/^Algebra and Graphs, /i);
+    const algebra = await drawerOf("Absolute Value");
+    await scrollTo(algebra);
+    await phone.tapWhenStill(algebra);
     await sleep(1500);
     await scrollTo("Absolute Value");
     phone.shot("drawer with absolute value");
@@ -1203,8 +1218,8 @@ const main = async () => {
     // goes back by itself.
     await phone.launch();
     await fetched();
-    // It can take a moment until it closes.
-    for (let i = 0; i < 20 && phone.isRunning(); i++) await sleep(500);
+    // A busy Mac kept the closed app on the screen for 46 seconds.
+    for (let i = 0; i < 150 && phone.isRunning(); i++) await sleep(500);
     if (!phone.isRunning()) await phone.launch();
     await phone.find(FIRST_DRAWER);
     await runs(newest.id);
