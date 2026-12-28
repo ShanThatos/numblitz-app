@@ -14,6 +14,7 @@ import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
 import TutorScreen from "../app/(tabs)/tutor";
+import TutorNoteScreen from "../app/tutor/note";
 
 import type { TutorChat } from "~/api/tutor";
 
@@ -80,6 +81,8 @@ jest.mock("~/api/membership", () => ({
 let mockSession: object | null = { user: { id: "5" } };
 let mockTutor: object = {};
 let mockChats: object = {};
+let mockNote: string | null = null;
+const mockClear = jest.fn();
 let mockParams: { chat?: string } = {};
 const mockPush = jest.fn();
 const mockRedirect = jest.fn();
@@ -90,6 +93,8 @@ jest.mock("~/api/tutor", () => ({
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
+  useTutorNote: () => ({ data: { note: mockNote } }),
+  useClearTutorNote: () => ({ mutate: mockClear }),
   useTutorPhoto: (id?: string) => ({
     data: id && { type: "image/jpeg", data: "QUJD" },
   }),
@@ -206,6 +211,37 @@ test("shows a photo that was kept, and past chats in the drawer", async () => {
   await waitFor(() => {
     expect(screen.queryByText("Older one")).toBeNull();
   });
+});
+
+test("shows what the tutor wrote down only where it keeps a note, and clears it", async () => {
+  mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
+  await render(<TutorScreen />);
+  await fireEvent.press(screen.getByLabelText("Past chats"));
+  expect(screen.queryByText("What the tutor remembers")).toBeNull();
+  await screen.unmount();
+
+  mockNote = "Knows factoring.";
+  await render(<TutorScreen />);
+  await fireEvent.press(screen.getByLabelText("Past chats"));
+  screen.getByText("What the tutor remembers");
+  await screen.unmount();
+
+  await render(<TutorNoteScreen />);
+  screen.getByText("Knows factoring.");
+  await fireEvent.press(screen.getByText("Clear this"));
+  expect(mockClear).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByText("Yes, clear it"));
+  expect(mockClear).toHaveBeenCalled();
+  await screen.unmount();
+
+  mockNote = "";
+  await render(<TutorNoteScreen />);
+  screen.getByText(/^Nothing yet/);
+  expect(screen.queryByText("Clear this")).toBeNull();
+  await screen.unmount();
+  mockNote = null;
+  await render(<TutorNoteScreen />);
+  expect(mockRedirect).toHaveBeenLastCalledWith("/tutor");
 });
 
 test("on a laptop, past problems stand beside the conversation", async () => {
