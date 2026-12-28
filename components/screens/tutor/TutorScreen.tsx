@@ -13,7 +13,13 @@ import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft, History } from "lucide-react-native";
-import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AskParent } from "./AskParent";
 import { ChatList } from "./ChatList";
@@ -61,6 +67,17 @@ const Conversation = ({
     isOpen.current = true;
     return () => {
       isOpen.current = false;
+    };
+  }, []);
+
+  // The keyboard takes half of the screen, and the newest words would be under it. While it still
+  // moves, iOS works out the end with the old height.
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidShow", () => {
+      scroller.current?.scrollToEnd({ animated: true });
+    });
+    return () => {
+      subscription.remove();
     };
   }, []);
 
@@ -130,8 +147,9 @@ const Conversation = ({
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={isIos ? "on-drag" : "none"}
         onLayout={() => {
-          // The keyboard takes half of the screen, and the newest words would be under it.
-          if (isKeyboardOpen) scroller.current?.scrollToEnd({ animated: true });
+          // The box below changes its height when a message is sent, and the end moves with it.
+          if (Date.now() - shownAt.current < 1500)
+            scroller.current?.scrollToEnd({ animated: true });
         }}
         onContentSizeChange={() => {
           // A photo or drawing may come a little later and push the end down.

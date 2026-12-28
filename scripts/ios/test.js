@@ -330,7 +330,7 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
-    await phone.tap("Concepts");
+    await phone.tapWhenStill("Concepts");
     await scrollTo(/^Fractions, ratios and percents, 0 of/i);
     await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await scrollTo("Percent of a Number");
@@ -356,7 +356,7 @@ const main = async () => {
       expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
     }
     await phone.tap("Learn");
-    await phone.tap("Concepts");
+    await phone.tapWhenStill("Concepts");
     const drawer = /^Algebra and graphs, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
@@ -385,7 +385,7 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
-    await phone.tap("Concepts");
+    await phone.tapWhenStill("Concepts");
     await scrollTo(/^Fractions, ratios and percents, 0 of/i);
     await phone.tap(/^Fractions, ratios and percents, 0 of/i);
     await sleep(1500);
@@ -869,7 +869,7 @@ const main = async () => {
   });
 
   await check("tricks that explain an idea", async () => {
-    await phone.tap("Concepts");
+    await phone.tapWhenStill("Concepts");
     for (const [drawer, trick] of [
       ["Shapes and Measuring", "Right Triangles"],
       ["Counting and Averages", "Combinations & Permutations"],
@@ -1095,7 +1095,7 @@ const main = async () => {
     }
   });
   await check("absolute values", async () => {
-    await phone.tap("Concepts");
+    await phone.tapWhenStill("Concepts");
     await scrollTo(/^Algebra and Graphs, /i);
     await phone.tapWhenStill(/^Algebra and Graphs, /i);
     await sleep(1500);
