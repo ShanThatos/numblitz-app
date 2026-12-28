@@ -11,6 +11,10 @@ on:
       only:
         description: Run only the checks with these words in their names, such as search|dark, on the iPhone. The word store buys the membership
         default: ""
+      tablet:
+        description: Run those checks on the iPad instead
+        type: boolean
+        default: false
       price:
         description: The price in the pretend store, such as 12.99 for the picture that Apple's review asks for. The usual 12.98 tells it from the real store
         default: "12.98"
@@ -143,7 +147,8 @@ jobs:
         # iPad has not found a bug yet that the iPhone missed, so a pull request
         # uses only the iPhone.
         include:
-          ${{ fromJSON(inputs.only && '[{"device":"iPhone 17","part":0}]' || github.event_name == 'pull_request' && '[
+          ${{ fromJSON(inputs.only && inputs.tablet && '[{"device":"iPad (A16)","part":0}]'
+          || inputs.only && '[{"device":"iPhone 17","part":0}]' || github.event_name == 'pull_request' && '[
           {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2}
           ]' || '[
           {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2},
@@ -171,6 +176,14 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
+      # For the tutor's test. Now, because this often hangs once the simulator is busy.
+      - if: matrix.part != 1
+        name: Put a photo on the device
+        run: |
+          for try in 1 2 3; do
+            perl -e 'alarm 60; exec @ARGV' xcrun simctl addmedia "$UDID" scripts/ios/problem.jpg && exit
+          done
+          exit 1
       # Started by itself, the tool needs no Xcode beside it, which is slow. That
       # works only on the iPhone: on an iPad it never answers ("Failed to
       # background test runner"), so there Xcode starts it.

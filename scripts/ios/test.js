@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const backend = require("./backend");
 const contest = require("./contest");
-const { Phone, simctl, sleep } = require("./phone");
+const { Phone, sleep } = require("./phone");
 const tutor = require("./tutor");
 
 const [udid, outDir] = process.argv.slice(2);
@@ -38,17 +38,6 @@ let part = 1;
 
 const expect = (condition, message) => {
   if (!condition) throw new Error(message);
-};
-
-// `simctl addmedia` sometimes hangs, and works when it is asked again.
-const addPhoto = (file, tries = 3) => {
-  try {
-    simctl({ timeout: 40_000 }, "addmedia", udid, file);
-  } catch (error) {
-    if (error.code !== "ETIMEDOUT" || tries === 1) throw error;
-    console.log("      adding the photo took too long, once more");
-    addPhoto(file, tries - 1);
-  }
 };
 
 const until = async (what, condition, timeout = 60_000) => {
@@ -962,7 +951,6 @@ const main = async () => {
     };
     const bottomOf = (element) => element.y + element.height;
 
-    addPhoto(path.join(__dirname, "problem.jpg"));
     await phone.tap("Tutor");
     await phone.find("A parent’s permission");
     await phone.find(/Anthropic/);
@@ -982,7 +970,7 @@ const main = async () => {
     await sleep(800);
     phone.shot("tutor asks where the photo is");
     await phone.tap("Choose a photo");
-    // iOS names each photo by its date, which is in `problem.jpg`.
+    // `ios.yml` put `problem.jpg` there. iOS names each photo by the date in its file.
     await sleep(3000);
     phone.shot("choosing a photo");
     await phone.saveTree("choosing a photo");
