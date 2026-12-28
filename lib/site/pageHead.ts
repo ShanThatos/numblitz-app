@@ -15,16 +15,16 @@ export interface PageHead {
 const HOME: PageHead = {
   title: "NumBlitz | Competition Math, Number Sense & Mental Math",
   description:
-    "Competition math for grades 3 to 8: number sense and mental math tricks explained step by step, unlimited free practice, and virtual competitions every week.",
+    "Competition math for grades 3 to 8: mental math tricks, concepts and problem solving, explained step by step. Unlimited free practice, and weekly competitions.",
   path: "/",
   isListed: true,
 };
 
 const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/search": {
-    title: "Find a Trick for Any Math Problem | NumBlitz",
+    title: "Find How to Solve a Math Problem | NumBlitz",
     description:
-      "Type a problem, such as 32 × 25 or 15% of 80, and see the mental math tricks that solve it fast.",
+      "Type a problem, such as 32 × 25, or a topic, such as GCF, and see how to solve it step by step.",
     isListed: true,
   },
   "/privacy": {
@@ -41,7 +41,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/tournament": {
     title: "Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
     description:
-      "Online competitions in number sense and general math for elementary and middle school students: dates, grades and how to sign up.",
+      "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and sign up.",
     isListed: true,
   },
   // Unlisted until people can pay. For now it is for those who got a code.

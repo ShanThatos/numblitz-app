@@ -51,7 +51,7 @@ export default function Root({
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={siteUrl(path)} />
-        <meta property="og:image" content={siteUrl("/preview.png?v=3")} />
+        <meta property="og:image" content={siteUrl("/preview.png?v=4")} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
