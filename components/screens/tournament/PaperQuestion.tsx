@@ -162,7 +162,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
           <View className="min-h-[34px] justify-center">{question}</View>
           {problem.figure && (
             <View className="items-center pb-3 pt-2">
-              <FigureView figure={problem.figure} />
+              <FigureView figure={problem.figure} centered />
             </View>
           )}
           <PaperChoices {...props} />

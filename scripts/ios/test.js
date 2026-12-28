@@ -949,6 +949,12 @@ const main = async () => {
     await phone.scroll();
     await sleep(800);
     phone.shot("elementary general math test further down");
+    for (const [i, { figure }] of contest.ELEMENTARY_MATH_QUESTIONS.entries()) {
+      if (!figure) continue;
+      await goToQuestion(i + 1);
+      await phone.find(figure.about.replaceAll("$", ""));
+      phone.shot(`elementary general math drawing in question ${i + 1}`);
+    }
     await finishTest(total);
     await phone.find("The whole test");
     await sleep(800);
@@ -956,6 +962,11 @@ const main = async () => {
     await phone.scroll();
     await sleep(800);
     phone.shot("elementary general math results further down");
+    for (let i = 0; i < 2; i++) {
+      await phone.scroll();
+      await sleep(800);
+      phone.shot(`elementary general math results with drawings ${i + 1}`);
+    }
   });
   await check("absolute values", async () => {
     await phone.tap("Concepts");
