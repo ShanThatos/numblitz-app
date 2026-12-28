@@ -157,6 +157,11 @@ export default function PrivacyScreen() {
               "Why: to help you.",
             ],
             [
+              "You send feedback",
+              "What you write, the page you were on, the date, and whether you use the website or the iPhone app. We don’t save who sent it, and our server takes out email addresses and phone numbers. Please leave out names.",
+              "Why: to fix problems and make NumBlitz better.",
+            ],
+            [
               "You print a new test or quiz while signed in",
               "Its questions, answers and PDF files, which topics or school level you picked, and when you made it.",
               "Why: so that you can print it again, and to stop misuse.",
@@ -375,6 +380,7 @@ export default function PrivacyScreen() {
               "Emails you send us, and our answers",
               "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
+            ["Feedback", "Kept to act on it. Deleted after 90 days."],
             [
               "Copies of emails we sent",
               "Kept to find out why an email didn’t arrive. Deleted by Resend after 30 days.",

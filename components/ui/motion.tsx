@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { cn } from "~/lib/utils";
 import {
   Modal,
   Platform,
@@ -10,6 +11,7 @@ import {
   ViewProps,
   ViewStyle,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Animated, cubicBezier, useReducedMotion } from "./animated";
 
 import type { CSSAnimationProperties } from "react-native-reanimated";
@@ -373,6 +375,53 @@ export function Sheet({
             overflow: "hidden",
             opacity: isIn ? 1 : 0,
             transform: [{ translateY: isIn ? 0 : 60 }],
+            transitionProperty: ["opacity", "transform"],
+            ...moves,
+          }}
+        >
+          {children}
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
+/** A small window over the page, as tall as what is in it. */
+export function Popup({
+  open,
+  onClose,
+  closeLabel,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** What a screen reader calls the page behind it, which closes it. */
+  closeLabel: string;
+  children: ReactNode;
+}) {
+  const { isThere, isIn, moves } = useOverPage(open);
+  const wide = useWideScreen();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal transparent visible={isThere} onRequestClose={onClose}>
+      <View
+        className={cn("flex-1 items-center px-4", wide && "justify-center")}
+        // On a phone it stands high enough for the keyboard below it.
+        style={wide ? undefined : { paddingTop: insets.top + 24 }}
+      >
+        <Backdrop
+          isIn={isIn}
+          moves={moves}
+          label={closeLabel}
+          onPress={onClose}
+        />
+        <Animated.View
+          style={{
+            width: "100%",
+            maxWidth: 440,
+            maxHeight: "92%",
+            opacity: isIn ? 1 : 0,
+            transform: [{ translateY: isIn ? 0 : 24 }],
             transitionProperty: ["opacity", "transform"],
             ...moves,
           }}

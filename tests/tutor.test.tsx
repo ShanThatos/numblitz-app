@@ -71,6 +71,7 @@ const mockEnterCode = jest.fn((_id: string, _code: string) =>
   Promise.resolve(null),
 );
 const mockInvalidate = jest.fn();
+jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
