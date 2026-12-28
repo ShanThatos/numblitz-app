@@ -1,15 +1,18 @@
-import { ComponentProps, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FamilyWithTricks, useFamilies } from "~/api/families";
 import { useSuggestion } from "~/api/suggestion";
 import { LearnTab } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
-import { ConceptRows } from "~/components/screens/home/ConceptRow";
 import { Family } from "~/components/screens/home/Family";
-import { LEARN_TABS, LearnTabs } from "~/components/screens/home/LearnTabs";
+import {
+  LEARN_TABS,
+  LearnTabs,
+  TAB_NAMES,
+} from "~/components/screens/home/LearnTabs";
 import { LevelSwitch } from "~/components/screens/home/LevelSwitch";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
-import { TrickTiles } from "~/components/screens/home/TrickTile";
+import { Topics, Twin } from "~/components/screens/home/Topics";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { BandPage } from "~/components/ui/BandPage";
 import { Loading } from "~/components/ui/Loading";
@@ -20,7 +23,13 @@ import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { loadPageData } from "~/lib/site/pageData";
-import { ScrollView, useWindowDimensions, View } from "react-native";
+import {
+  ScrollView,
+  ScrollViewInstance,
+  useWindowDimensions,
+  View,
+  ViewInstance,
+} from "react-native";
 
 import type { GenerateMetadataFunction } from "expo-router/server";
 
@@ -30,27 +39,18 @@ export const generateMetadata: GenerateMetadataFunction = async () => {
   return null;
 };
 
-/** Tricks are tiles with an example, and concepts are rows that say what is inside. */
-const Pages = ({
-  family: { tab, tricks },
-  large,
-  best,
-  columns,
-}: Omit<ComponentProps<typeof TrickTiles>, "tricks"> & {
-  family: FamilyWithTricks;
-}) =>
-  tab === "mental" ? (
-    <TrickTiles {...{ tricks, large, best, columns }} />
-  ) : (
-    <ConceptRows {...{ large, best }} concepts={tricks} />
-  );
-
 export default function HomeScreen() {
   useStatusBar("coral");
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
   const { families: all, best, failed, refresh } = useFamilies();
-  const [open, setOpen] = useState<string>();
+  // On a phone several can be open, so that nothing moves away when another one opens.
+  // A laptop shows the last one of the tab.
+  const [open, setOpen] = useState<string[]>([]);
+  const [goTo, setGoTo] = useState<{ name: string }>();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const top = useRef<ViewInstance>(null);
+  const drawers = useRef(new Map<string, ViewInstance>());
   const [picked, setPicked] = useState<LearnTab>("mental");
   // Until they are known, all three: one that came later would move the others under a finger.
   const tabs = LEARN_TABS.filter(
@@ -63,10 +63,57 @@ export default function HomeScreen() {
     best,
   );
 
+  // Another subject can be anywhere on the page. A laptop has no such drawers.
+  useEffect(() => {
+    if (!goTo) return;
+    const timer = setTimeout(() => {
+      top.current?.measureInWindow((_x, start) => {
+        drawers.current.get(goTo.name)?.measureInWindow((_left, y) => {
+          scroll.current?.scrollTo({ y: y - start, animated: false });
+        });
+      });
+    }, 50);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [goTo]);
+
+  /** The same subject on the other tab, if both have it. */
+  const twinOf = ({ tab, title }: FamilyWithTricks): Twin | undefined => {
+    if (tab === "mental") return;
+    const twin = all?.find(
+      (family) =>
+        family.title === title && ![tab, "mental"].includes(family.tab),
+    );
+    return (
+      twin && {
+        label: `${title} in ${TAB_NAMES[twin.tab]}`,
+        count: twin.tricks.length,
+        onPress: () => {
+          setPicked(twin.tab);
+          setOpen((open) => [
+            ...open.filter(
+              (name) =>
+                all?.find((family) => family.name === name)?.tab !== twin.tab,
+            ),
+            twin.name,
+          ]);
+          setGoTo({ name: twin.name });
+        },
+      }
+    );
+  };
+
   if (wide) {
     // A laptop always shows one drawer.
     const selected =
-      families?.find(({ name }) => name === open) ?? families?.[0];
+      families?.find(
+        ({ name }) =>
+          name ===
+          open.findLast((key) =>
+            families.some((family) => family.name === key),
+          ),
+      ) ?? families?.[0];
     return (
       <View className="flex-1 bg-page">
         <View className="bg-coral">
@@ -92,12 +139,16 @@ export default function HomeScreen() {
                     family={family}
                     selected={family === selected}
                     onPress={() => {
-                      setOpen(family.name);
+                      setOpen([
+                        ...open.filter((name) => name !== family.name),
+                        family.name,
+                      ]);
                     }}
                   />
                 ))}
               </ScrollView>
               <ScrollView
+                key={selected.name}
                 className="flex-1"
                 contentContainerClassName="pb-8 pt-7"
               >
@@ -109,12 +160,12 @@ export default function HomeScreen() {
                   >
                     {selected.title}
                   </Text>
-                  <Appear key={selected.name}>
-                    <Pages
+                  <Appear>
+                    <Topics
                       large
                       family={selected}
                       best={best}
-                      columns={width >= 1150 ? 3 : 2}
+                      twin={twinOf(selected)}
                     />
                   </Appear>
                 </View>
@@ -136,8 +187,9 @@ export default function HomeScreen() {
     <BandPage
       isSection
       onRefresh={() => void refresh()}
+      scroll={scroll}
       panel={
-        <View>
+        <View ref={top}>
           <View className="flex-row items-center gap-2">
             {width >= 360 && <Logo size={30} />}
             <Text
@@ -165,22 +217,26 @@ export default function HomeScreen() {
         <View className="gap-1.5">
           {suggestion && <SuggestionCard suggestion={suggestion} />}
           {families.map((family) => {
-            const isOpen = family.name === open;
+            const isOpen = open.includes(family.name);
             return (
               <Family
                 key={family.name}
+                ref={(view: ViewInstance | null) => {
+                  if (view) drawers.current.set(family.name, view);
+                  else drawers.current.delete(family.name);
+                }}
                 isDrawer
                 family={family}
                 selected={isOpen}
                 onPress={() => {
-                  setOpen(isOpen ? undefined : family.name);
+                  setOpen(
+                    isOpen
+                      ? open.filter((name) => name !== family.name)
+                      : [...open, family.name],
+                  );
                 }}
               >
-                <Pages
-                  family={family}
-                  best={best}
-                  columns={width >= 560 ? 3 : 2}
-                />
+                <Topics family={family} best={best} twin={twinOf(family)} />
               </Family>
             );
           })}

@@ -16,6 +16,7 @@ import useWideScreen from "~/hooks/use-wide-screen";
 import { useLevel } from "~/lib/level";
 import { hasMostTopics, roomIn, totalOf } from "~/lib/print/pick";
 import { useColors } from "~/lib/theme";
+import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
@@ -31,15 +32,17 @@ interface Picking {
   onToggle: (name: string) => void;
 }
 
-/** Topics with a box to check. */
+/** Topics with a box to check. Under a heading their names are shorter. */
 const TopicRows = ({
   tricks,
   picked,
   onToggle,
-}: Picking & { tricks: TrickSummary[] }) => {
+  isGrouped,
+}: Picking & { tricks: TrickSummary[]; isGrouped?: boolean }) => {
   const colors = useColors();
   const isFull = hasMostTopics(picked) || roomIn(picked) <= 0;
-  return tricks.map(({ name, title }) => {
+  return tricks.map((trick) => {
+    const { name, title } = trick;
     const isPicked = picked.some((topic) => topic.name === name);
     const isOff = isFull && !isPicked;
     return (
@@ -67,10 +70,60 @@ const TopicRows = ({
             <Check size={16} strokeWidth={3.5} color={colors.onstrong} />
           )}
         </View>
-        <Text className="flex-1 text-[17px] leading-6">{title}</Text>
+        <Text className="flex-1 text-[17px] leading-6">
+          {isGrouped ? labelOf(trick) : title}
+        </Text>
       </Pressable>
     );
   });
+};
+
+/** Topics that are only a number, as on Learn. */
+const NumberKeys = ({
+  tricks,
+  picked,
+  onToggle,
+}: Picking & { tricks: TrickSummary[] }) => {
+  const isFull = hasMostTopics(picked) || roomIn(picked) <= 0;
+  return (
+    <View className="flex-row flex-wrap px-3 pb-3">
+      {tricks.map((trick) => {
+        const isPicked = picked.some(({ name }) => name === trick.name);
+        const isOff = isFull && !isPicked;
+        const label = labelOf(trick);
+        return (
+          <View
+            key={trick.name}
+            className={cn("p-1", label.length > 4 ? "w-1/2" : "w-1/4")}
+          >
+            <Pressable
+              role="checkbox"
+              aria-checked={isPicked}
+              aria-label={trick.title}
+              disabled={isOff}
+              onPress={() => {
+                onToggle(trick.name);
+              }}
+              className={cn(
+                "h-[50px] items-center justify-center rounded-[14px] border-[1.5px] active:opacity-70",
+                isPicked ? "border-strong bg-strong" : "border-line bg-page",
+                isOff && "opacity-50",
+              )}
+            >
+              <Text
+                className={cn(
+                  "text-[19px] leading-6 font-bold",
+                  isPicked && "text-onstrong",
+                )}
+              >
+                {label}
+              </Text>
+            </Pressable>
+          </View>
+        );
+      })}
+    </View>
+  );
 };
 
 /** The topics of one tab of Learn, in the same drawers. */
@@ -82,7 +135,7 @@ const Drawers = ({
   const [open, setOpen] = useState<string>();
   return (
     <View className="overflow-hidden rounded-[18px] border border-line bg-card">
-      {families.map(({ name, title, tricks }, i) => {
+      {families.map(({ name, title, about, tricks }, i) => {
         const isOpen = open === name;
         const count = tricks.filter((trick) =>
           picking.picked.some((topic) => topic.name === trick.name),
@@ -92,12 +145,24 @@ const Drawers = ({
             <Pressable
               role="button"
               aria-expanded={isOpen}
+              aria-label={
+                count ? `${title}, ${count.toString()} picked` : title
+              }
               className="min-h-[54px] flex-row items-center gap-2 py-2 pl-4 pr-3.5 active:opacity-70"
               onPress={() => {
                 setOpen(isOpen ? undefined : name);
               }}
             >
-              <Text className="flex-1 text-[17px] font-semibold">{title}</Text>
+              <View className="flex-1">
+                <Text className="text-[17px] leading-6 font-semibold">
+                  {title}
+                </Text>
+                {!isOpen && (
+                  <Text className="text-sm leading-[18px] text-soft">
+                    {about}
+                  </Text>
+                )}
+              </View>
               {count > 0 && (
                 <Text className="text-[15px] text-soft">
                   {`${count.toString()} picked`}
@@ -108,7 +173,24 @@ const Drawers = ({
               </Turn>
             </Pressable>
             <Drawer open={isOpen}>
-              <TopicRows {...picking} tricks={tricks} />
+              {groupTopics(tricks).map(({ section, topics }) => (
+                <View key={section}>
+                  {section && (
+                    <Text
+                      role="heading"
+                      aria-level={3}
+                      className="border-t border-line px-4 pb-2 pt-3 text-[15px] leading-5 text-soft font-semibold"
+                    >
+                      {section}
+                    </Text>
+                  )}
+                  {areNumbers(topics) ? (
+                    <NumberKeys {...picking} tricks={topics} />
+                  ) : (
+                    <TopicRows {...picking} isGrouped tricks={topics} />
+                  )}
+                </View>
+              ))}
             </Drawer>
           </View>
         );

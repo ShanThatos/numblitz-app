@@ -1,8 +1,13 @@
-import { ReactNode } from "react";
+import { ReactNode, Ref } from "react";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
-import { RefreshControl, ScrollView, View } from "react-native";
+import {
+  RefreshControl,
+  ScrollView,
+  ScrollViewInstance,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SmallPrint } from "./SmallPrint";
 
@@ -13,6 +18,8 @@ export interface BandPageProps {
   /** Buttons that always stay in view. */
   footer?: ReactNode;
   onRefresh?: () => void;
+  /** To scroll the page. */
+  scroll?: Ref<ScrollViewInstance>;
   /** One of the sections, which end with the small print. */
   isSection?: boolean;
   /** How wide the column can get on a large screen. */
@@ -31,6 +38,7 @@ export function BandPage({
   children,
   footer,
   onRefresh,
+  scroll,
   isSection,
   width = "max-w-[640px]",
 }: BandPageProps) {
@@ -50,6 +58,7 @@ export function BandPage({
       {/* Keeps the page from sliding under the phone's clock. */}
       <View className="bg-coral" style={{ height: insets.top }} />
       <ScrollView
+        ref={scroll}
         className="flex-1"
         contentContainerClassName="grow"
         refreshControl={refreshControl}
