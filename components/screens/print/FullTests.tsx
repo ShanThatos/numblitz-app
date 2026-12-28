@@ -55,7 +55,6 @@ export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
       const test = await make.mutateAsync({
         subject,
         level,
-        short: false,
       });
       const { test: pdf } = await makeFiles(test.id);
       if (pdf) savePdf("test", test, pdf);

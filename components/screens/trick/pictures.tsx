@@ -668,48 +668,6 @@ export const PICTURES: Record<string, ReactNode> = {
       ])}
     </Picture>
   ),
-  cancel: (
-    <Picture
-      width={330}
-      height={172}
-      label="9 becomes 3, 10 becomes 5, and the 6 is gone"
-    >
-      <Label x={58} y={58} size={38}>
-        9
-      </Label>
-      <Label x={98} y={58} size={26}>
-        ×
-      </Label>
-      <Label x={150} y={58} size={38}>
-        10
-      </Label>
-      <Label x={203} y={58} size={26}>
-        ×
-      </Label>
-      <Label x={256} y={58} size={38}>
-        19
-      </Label>
-      <Rect x={24} y={76} width={282} height={4} rx={2} fill={DEEP} />
-      <Label x={165} y={122} size={38}>
-        6
-      </Label>
-      <Path
-        d="M40 62L78 26M124 62L178 26M146 126L184 90"
-        stroke={BROWN}
-        strokeWidth={5}
-        strokeLinecap="round"
-      />
-      <Label x={84} y={24} size={22}>
-        3
-      </Label>
-      <Label x={186} y={24} size={22}>
-        5
-      </Label>
-      <Label x={165} y={164} size={18}>
-        leaves 3 × 5 × 19
-      </Label>
-    </Picture>
-  ),
   jumps: (
     <Picture width={344} height={96} label="Seven steps of ten from 3 to 73">
       <Path d="M10 62H334" stroke={INK} strokeWidth={3} />
