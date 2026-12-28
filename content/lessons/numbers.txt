@@ -67,29 +67,48 @@ check 490+16
 - 490 + 16 = 506
 
 # prime_numbers
-> A prime number is only divisible by 1 and itself. Learn these 25 by heart.
-inside The primes to know by heart
+> A prime number has exactly two divisors: 1 and itself.
+inside Primes to 100, testing for primes
 find primes, composite numbers
+## Primes to 100
+learn What is a prime number?
+say 7 is prime, because only 1 and 7 divide it. 6 is not, because 2 and 3 divide it too. A number like 6 is called **composite**.
+learn Memorize these 25
+say 1 is not prime, because it has only one divisor. 2 is the only even prime, because 2 divides every other even number.
 chart primes
-? Is 91 prime? ==> No
-check [2,3,5,7].some(p=>91%p===0)?'No':'Yes'
-1. Forgot one? Test 2 and 5: look at the last digit.
-- It ends in 1, so 2 and 5 don’t divide it
-2. Test 3: add the digits.
-- 9 + 1 = 10 ; 3 does not divide 10
-3. Test 7: divide. For numbers up to 120, you are done after 7.
-- 91 ÷ 7 = 13, so it is not prime
+## Is it prime?
+find test for primes, primality, square root
+= Test only the primes up to $\sqrt{n}$
+@ $n$ = the number you test
+learn Why stop at the square root?
+say Divisors come in pairs. In every pair of 36, one number is 6 or less, and 6 is $\sqrt{36}$. So if nothing up to the square root divides a number, nothing larger does.
+show 36 = 2 × 18 ; 36 = 3 × 12 ; 36 = 4 × 9 ; 36 = 6 × 6
+learn Why only primes?
+say If 6 divides a number, 2 and 3 divide it too. So after testing 2 and 3, you don’t need 4, 6, 8 or 9.
+? Is 221 prime? ==> No
+check range(2,220).some(p=>221%p===0)?'No':'Yes'
+1. Find the square root, roughly. That is where you stop.
+- 14^2 = 196 ; 15^2 = 225, so stop at 14
+2. List the primes up to there.
+- 2, 3, 5, 7, 11, 13
+3. Test them one by one. If one divides the number, it is not prime. If none does, it is prime.
+- 2, 3, 5, 7 and 11 don’t divide 221 ; 221 ÷ 13 = 17, so it is not prime
 + It is prime : Is 97 prime? ==> Yes
-check [2,3,5,7].some(p=>97%p===0)?'No':'Yes'
-- It ends in 7, so 2 and 5 don’t divide it
-- 9 + 7 = 16 ; 3 does not divide 16
-- 97 ÷ 7 = 13R6, so it is prime
-+ 3 divides it: stop early : Is 57 prime? ==> No
-check [2,3,5,7].some(p=>57%p===0)?'No':'Yes'
-- It ends in 7, so 2 and 5 don’t divide it
-- 5 + 7 = 12 ; 3 divides 12, so it is not prime
-- No need to test 7
-tip 1 is not prime. 2 is the only even prime.
+check range(2,96).some(p=>97%p===0)?'No':'Yes'
+- 9^2 = 81 ; 10^2 = 100, so stop at 9
+- 2, 3, 5, 7
+- 97 is odd, 9 + 7 = 16, and it doesn’t end in 0 or 5 ; 97 ÷ 7 = 13R6, so it is prime
++ One divides it: stop early : Is 171 prime? ==> No
+check range(2,170).some(p=>171%p===0)?'No':'Yes'
+- 13^2 = 169 ; 14^2 = 196, so stop at 13
+- 2, 3, 5, 7, 11, 13
+- 1 + 7 + 1 = 9, so 3 divides it, and it is not prime
++ It looks prime, but isn’t : Is 91 prime? ==> No
+check range(2,90).some(p=>91%p===0)?'No':'Yes'
+- 9^2 = 81 ; 10^2 = 100, so stop at 9
+- 2, 3, 5, 7
+- 91 ÷ 7 = 13, so it is not prime
+tip Use the divisibility rules for 2, 3, 5 and 11. For 7 and 13, divide.
 
 # divisibility_rules
 > See if one number divides another, and often find the remainder, without dividing.
@@ -123,21 +142,55 @@ tip For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 
 
 # divisors
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
-inside Prime factors, how many divisors
+inside Prime factorization, counting divisors
 find factors, factors of a number
-## The idea
-= 12 = 2^2 × 3
+## Basics
+= 12 = 2^2 × 3^1
 learn What is a divisor?
-say A divisor divides a number with nothing left over. You can put 12 chairs in equal rows of 1, 2, 3, 4, 6 or 12. So 12 has 6 divisors. Factor is another word for divisor.
-learn Every number is made of primes
-say Break 12 down until only primes are left. However you start, you end with two 2s and one 3.
-show 12 = 2 × 6 = 2 × 2 × 3 ; 12 = 3 × 4 = 3 × 2 × 2
-learn Build the divisors from the primes
+say A divisor divides a number with nothing left over. The divisors of 12 are 1, 2, 3, 4, 6 and 12. Factor is another word for divisor.
+learn Prime factorization
+say Every whole number above 1 is a product of primes, in only one way. Writing it like that is called **prime factorization**. The next tab shows how to find it.
+show 12 = 2 × 2 × 3 = 2^2 × 3
+learn The primes make all the divisors
 say A divisor of 12 uses no 2, one 2 or two 2s. That is 1, 2 or 4. And it uses the 3, or not.
 box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
-show 2 × 3 = 6
-say Every divisor is in the box once. So you can count divisors without listing them: just multiply the choices.
-## How many
+show 3 × 2 = 6
+say Every divisor is in the box once: 3 choices for the 2s, times 2 choices for the 3. So you can count divisors without listing them.
+## Prime factorization
+find prime factors, factor tree
+picture factortree : 72 = 2 × 2 × 2 × 3 × 3
+learn Two ways to find it
+say With a **factor tree**, split the number into any two factors, and keep splitting until only primes are left. Or divide by the smallest prime again and again, as in the steps below. Both ways end with the same primes.
+? Prime factorization of 72 ==> 2^3 × 3^2
+check 8*9
+1. Divide by 2 as long as you can.
+- 72 ÷ 2 = 36 ; 36 ÷ 2 = 18 ; 18 ÷ 2 = 9
+2. Go on with 3, then 5, 7 and so on, until you reach 1.
+- 9 ÷ 3 = 3 ; 3 ÷ 3 = 1
+3. Write every prime you divided by. Count them for the exponents.
+- 72 = 2 × 2 × 2 × 3 × 3 = 2^3 × 3^2
++ It is odd: start with 3 : Prime factorization of 315 ==> 3^2 × 5 × 7
+check 315
+- 315 is odd, so no 2
+- 315 ÷ 3 = 105 ; 105 ÷ 3 = 35 ; 35 ÷ 5 = 7 ; 7 ÷ 7 = 1
+- 315 = 3^2 × 5 × 7
++ The largest prime factor : What is the largest prime factor of 78? ==> 13
+check 13
+- 78 ÷ 2 = 39
+- 39 ÷ 3 = 13 ; 13 ÷ 13 = 1
+- 78 = 2 × 3 × 13, and the largest is 13
++ Different ones: count each once : What is the sum of the different prime factors of 60? ==> 10
+check 2+3+5
+- 60 ÷ 2 = 30 ; 30 ÷ 2 = 15
+- 15 ÷ 3 = 5 ; 5 ÷ 5 = 1
+- 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
++ They ask for the exponents : $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
+check 3+2
+- 72 ÷ 2 ÷ 2 ÷ 2 = 9
+- 9 ÷ 3 ÷ 3 = 1
+- 72 = 2^3 × 3^2 ; 3 + 2 = 5
+tip Does a large number seem to have no more small factors? Once the prime you try is above its square root, the number is prime.
+## Number of divisors
 find number of divisors, number of factors
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
@@ -184,7 +237,7 @@ check total(divisors(30))
 - 3 × 4 × 6 = 72
 tip For powers of 2, the sum is 1 less than the next power: 1 + 2 + 4 + 8 = 15
 why Multiply out (1 + 2 + 4) × (1 + 7), and you get every divisor of 28 once.
-## Some divisors
+## Odd, even & square
 find odd divisors, even divisors, divisors that are squares
 when They ask only for square, odd or other special divisors
 ? How many divisors of 3600 are perfect squares? ==> 12
@@ -250,32 +303,12 @@ check range(1,26).filter(d=>gcd(d,27)===1).length
 - 27 × {2/3} = 18
 - No other primes
 why Relatively prime numbers share no factor except 1. For 36, the even numbers are out, which leaves half. Then the multiples of 3 are out, which leaves {2/3} of those.
-## Prime factors
-find prime factorization, factor tree
-? $72 = 2^a \times 3^b$. What is $a + b$? ==> 5
-check 3+2
-1. Divide by the smallest prime as long as you can.
-- 72 ÷ 2 ÷ 2 ÷ 2 = 9
-2. Go on with the next prime, until you reach 1.
-- 9 ÷ 3 ÷ 3 = 1
-3. Write the primes, and answer what they ask.
-- 72 = 2^3 × 3^2 ; 3 + 2 = 5
-+ The largest prime factor : What is the largest prime factor of 78? ==> 13
-check 13
-- 78 ÷ 2 = 39
-- 39 ÷ 3 ÷ 13 = 1
-- 78 = 2 × 3 × 13, and the largest is 13
-+ Different ones: count each once : What is the sum of the different prime factors of 60? ==> 10
-check 2+3+5
-- 60 ÷ 2 ÷ 2 = 15
-- 15 ÷ 3 ÷ 5 = 1
-- 60 = 2^2 × 3 × 5 ; 2 + 3 + 5 = 10
 
 # greatest_common_divisor
 > The largest number that divides both numbers. It is also called the greatest common factor (GCF).
 inside GCD, also called GCF
 find GCD, GCF, greatest common factor, highest common factor, HCF
-## The idea
+## Basics
 = $\text{GCD}(45, 20) = 5$
 learn What does it ask?
 say You have 45 red beads and 20 blue ones. You want bags that are all the same, with nothing left over. What is the most bags you can make? It is 5, the largest number that divides both.
@@ -339,7 +372,7 @@ check gcd(gcd(18,30),42)
 > The smallest number that is a multiple of both numbers.
 inside LCM, same remainder
 find LCM, lowest common multiple, common multiples, LCD, least common denominator
-## The idea
+## Basics
 learn When do they meet?
 say One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
 show 4, 8, 12 ; 6, 12
@@ -439,9 +472,39 @@ tip Is a number 1 less than a multiple? Use −1. For 20 ÷ 7, −1 is easier th
 why 17 is 14 + 3, and 7 divides the 14 evenly.
 why Whatever you multiply the 14 by, it leaves nothing.
 why So only the 3 counts.
-## Powers
+## Last digit
+find units digit, ones digit, last digit of a power, rule of 4
+= $43 \div 4 = 10\text{ R}3 \to 7^{43}\text{ ends like }7^3$
+when They ask for the last digit or the units digit of a power
+learn The rule of 4
+say The last digits of powers repeat, and the pattern always fits into 4. Here are the powers of 7:
+show 7^1 = 7 ; 7^2 = 49 ; 7^3 = 343 ; 7^4 = 2401 ; 7^5 = 16807
+say The last digits are 7, 9, 3, 1, and then 7 again. So groups of 4 change nothing. Only the remainder of the exponent counts.
+? Units digit of $7^{43}$ ==> 3
+check Number(7n**43n%10n)
+1. Divide the exponent by 4, and take the remainder.
+- 43 ÷ 4 = 10R3
+2. Use the remainder as the new exponent. If it is 0, use 4.
+- 7^3 = 343
+3. Keep the last digit.
+- 3
+table Last digits, in order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
++ No remainder: use 4 : Units digit of $2^{40}$ ==> 6
+check Number(2n**40n%10n)
+- 40 ÷ 4 = 10R0
+- 2^4 = 16
+- 6
++ A bigger base: only its last digit matters : Units digit of $18^{21}$ ==> 8
+check Number(18n**21n%10n)
+- 21 ÷ 4 = 5R1
+- 8^1 = 8
+- 8
+tip Numbers that end in 0, 1, 5 or 6 always keep that last digit. The rule of 4 also works for the remainder when you divide by 5 or 10.
+## Powers, any divisor
 find remainder of a power
 = The remainders of the powers repeat.
+learn The rule of 4, for any number
+say For last digits, you divide the exponent by 4, because they repeat after 4. When you divide by another number, the remainders repeat too, but maybe after 2 or 6. So first find how many repeat.
 ? Remainder of 7^11 ÷ 12 ==> 7
 check Number(7n**11n%12n)
 1. Find the remainders of the first few powers, until they repeat.
@@ -460,30 +523,7 @@ check Number(5n**12n%13n)
 - 5 ; 5 × 5 = 25 leaves 12 ; 12 × 5 = 60 leaves 8 ; 8 × 5 = 40 leaves 1
 - 5, 12, 8, 1 repeats after 4
 - 12 ÷ 4 = 3, so it is the last one: 1
-tip Once a power leaves 1, the list starts again. The last digit of a power is its remainder by 10, so it repeats in the same way.
-## Last digit
-find units digit, ones digit, last digit of a power
-when They ask for the last digit or the units digit
-? Units digit of $7^{43}$ ==> 3
-check Number(7n**43n%10n)
-1. Divide the exponent by 4. Only the remainder matters.
-- 43 ÷ 4 = 10R3
-2. Use the remainder as the exponent.
-- 7^3 = 343
-3. Keep the last digit.
-- 3
-table Last digits, in order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
-+ No remainder: use 4 : Units digit of $2^{40}$ ==> 6
-check Number(2n**40n%10n)
-- 40 ÷ 4 = 10R0
-- 2^4 = 16
-- 6
-+ A bigger base: only its last digit matters : Units digit of $18^{21}$ ==> 8
-check Number(18n**21n%10n)
-- 21 ÷ 4 = 5R1
-- 8^1 = 8
-- 8
-tip Numbers that end in 0, 1, 5 or 6 always keep that last digit.
+tip Once a power leaves 1, the list starts again. If you divide by 5 or 10, skip the list: it always fits into 4.
 ## Days of the week
 find calendar, weekday, what day will it be, clock arithmetic, modular arithmetic
 = $\text{days} \div 7$: only the remainder counts
@@ -531,7 +571,7 @@ tip This is called the **Chicken McNugget Theorem**, because nuggets came in box
 > Each place is worth 10 times as much as the place to its right.
 inside Digits, places, nearest hundred
 find place value, rounding, round to the nearest, expanded form, tenths, hundredths, thousandths
-## The idea
+## Basics
 = 4735 = 4000 + 700 + 30 + 5
 learn Where a digit stands decides its worth
 say The 7 in 4735 stands for 700, and the 7 in 47 only for 7. The digit is the same, but its place is not.
@@ -591,7 +631,7 @@ check 375
 > Leave the points out, work with whole numbers, and put the point back.
 inside .4 × .07, 4.5 ÷ .09
 find decimals, multiplying decimals, dividing decimals, decimal point
-## The idea
+## Basics
 learn A decimal is a fraction
 say .4 is 4 tenths, and .07 is 7 hundredths. Multiply them as fractions: the tops give 28, and the bottoms give thousandths.
 show {4/10} × {7/100} = {28/1000} = .028
@@ -642,7 +682,7 @@ tip Dividing by a number less than 1 makes it larger.
 > Subtract the first from the last, and add 1. Otherwise the first one isn’t counted.
 inside How many from 17 to 64?
 find how many numbers, how many multiples, even numbers, odd numbers, fence posts, inclusive
-## The idea
+## Basics
 = $\text{last} - \text{first} + 1$
 learn Count the first one, too
 say How many numbers are there from 3 to 7? They are 3, 4, 5, 6 and 7. That is 5 numbers, but 7 − 3 is only 4.
@@ -707,7 +747,7 @@ tip Around a circle there is no first and last, so there are as many posts as ga
 > A palindrome reads the same forward and backward, such as 474 or 2662.
 inside The next one, how many there are
 find palindrome, mirror
-## The idea
+## Basics
 = 1234321
 learn Half of it decides the rest
 say Write the front half, and the back half is its mirror image. So to find palindromes, you only think about the front.

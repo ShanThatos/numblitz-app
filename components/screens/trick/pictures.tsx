@@ -454,6 +454,50 @@ export const PlaceValues = () => (
 );
 
 /** By the name in a section's `picture`. */
+/** Splits 72 until only primes are left, which are dark. */
+const FactorTree = () => {
+  const nodes: [value: number, x: number, y: number, parent?: number][] = [
+    [72, 150, 22],
+    [8, 90, 76, 0],
+    [9, 210, 76, 0],
+    [2, 50, 130, 1],
+    [4, 120, 130, 1],
+    [3, 185, 130, 2],
+    [3, 245, 130, 2],
+    [2, 95, 184, 4],
+    [2, 145, 184, 4],
+  ];
+  const isPrime = (value: number) => value < 4;
+  return (
+    <Picture
+      width={300}
+      height={206}
+      label="72 splits into 8 and 9. 8 splits into 2 and 4, and 4 into 2 and 2. 9 splits into 3 and 3."
+    >
+      {nodes.map(([, x, y, parent], i) => {
+        if (parent === undefined) return null;
+        const [, fromX, fromY] = nodes[parent];
+        return (
+          <Path
+            key={i}
+            d={`M${fromX.toString()} ${fromY.toString()}L${x.toString()} ${y.toString()}`}
+            stroke={INK}
+            strokeWidth={3}
+          />
+        );
+      })}
+      {nodes.map(([value, x, y], i) => (
+        <Fragment key={i}>
+          <Circle cx={x} cy={y} r={20} fill={isPrime(value) ? DEEP : WHITE} />
+          <Label x={x} y={y + 6} color={isPrime(value) ? "#fff" : INK}>
+            {value}
+          </Label>
+        </Fragment>
+      ))}
+    </Picture>
+  );
+};
+
 export const PICTURES: Record<string, ReactNode> = {
   ...GEOMETRY,
   eleven: <NeighborSums />,
@@ -994,6 +1038,7 @@ export const PICTURES: Record<string, ReactNode> = {
   ),
   starsbars: <StarsAndBars />,
   gridpaths: <GridPaths />,
+  factortree: <FactorTree />,
   pick: <DotShape />,
   venn: (
     <Picture

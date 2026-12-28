@@ -20,13 +20,13 @@ const entries = topicEntries(
     primes: { find: null, tabs: [] },
     gcd: {
       find: ["GCD", "GCF", "greatest common factor"],
-      tabs: [tab("The idea"), tab("Quick way", "Euclidean algorithm")],
+      tabs: [tab("Basics"), tab("Quick way", "Euclidean algorithm")],
     },
-    averages: { find: null, tabs: [tab("The idea"), tab("Mean")] },
+    averages: { find: null, tabs: [tab("Basics"), tab("Mean")] },
     percent: {
       find: null,
       tabs: [
-        tab("The idea"),
+        tab("Basics"),
         tab("Discounts & tax", "sale price"),
         tab("Simple interest", "bank"),
       ],

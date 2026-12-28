@@ -45,6 +45,11 @@ write LaTeX between dollar signs. `**bold**` works in words.
 
 A trick is one quick way to an answer: its page is a formula, steps and
 examples. A concept, such as factoring, is something to understand: its page
-starts with a tab named "The idea", made of `learn` lines, and the other tabs
-use that idea. Name the tabs after what you do, not after how a test asks it,
-and show the test's way of asking as one of the examples.
+starts with a tab named "Basics", made of `learn` lines, and the other tabs use
+it. Say there what each new word means, before using it.
+
+Labels are the names that a student would search for: "Permutations", not "In
+order", and "Prime factorization", not "Made of primes". The same goes for the
+titles of `learn` lines. Say "memorize", never "know by heart". The website
+shows the formula again above the steps, so nothing needs to repeat it. A page
+with more than about 6 tabs has too many: join some, or split the page.

@@ -2,27 +2,22 @@
 > Not always left to right. Some operations go first.
 inside PEMDAS, negative numbers
 find PEMDAS, GEMDAS, parentheses
-## The idea
-= 2 + 3 × 4 = 14
-learn One answer for everyone
-say 2 + 3 × 4 could be 20 or 14. It depends on what you do first. So everybody agreed on one order, and the answer is 14.
-learn Why × goes before +
-say × is a short way to write a long +. Write it out, and it is clear what belongs together.
-show 2 + 3 × 4 ; = 2 + 4 + 4 + 4 ; = 14
-say A power is a short way to write a long ×. So powers go even before ×.
-learn Parentheses change the order
-say When you want the + first, put it in parentheses.
-show (2 + 3) × 4 = 5 × 4 = 20
-learn Partners go from left to right
-say + and − are partners, and so are × and ÷. No partner is stronger, so take them in the order you read them.
+## PEMDAS
+| P : ( )
+| E : 5^2
+| MD : × ÷
+| AS : + −
+learn What does PEMDAS stand for?
+say **P**arentheses, **E**xponents, **M**ultiplication and **D**ivision, **A**ddition and **S**ubtraction. That is the order in which you work. Many people remember it as “Please Excuse My Dear Aunt Sally.”
+table The order : 1st > Parentheses ; 2nd > Exponents ; 3rd > Multiply & divide, from left to right ; 4th > Add & subtract, from left to right
+learn M and D go together, and so do A and S
+say PEMDAS has six letters, but only four steps. Multiplication does not come before division. Do whichever comes first from left to right. The same is true for addition and subtraction.
 show 10 − 4 + 3 = 6 + 3 = 9
-## The order
-| 1st : parentheses
-| 2nd : powers
-| 3rd : × ÷
-| 4th : + −
+learn Why multiply before you add?
+say Multiplying is a short way to write a long addition. Write it out, and you see that only the 4s belong together. If you added first, you would get 20, which is wrong.
+show 2 + 3 × 4 ; = 2 + 4 + 4 + 4 ; = 14
 ? 6 + 81 ÷ 9 × 3 ==> 33
-1. Do the parentheses first, then the powers.
+1. Do the parentheses first, then the exponents.
 - None here
 2. Do × and ÷ together, from left to right.
 - 81 ÷ 9 = 9 ; 9 × 3 = 27
@@ -37,10 +32,10 @@ show 10 − 4 + 3 = 6 + 3 = 9
 - 56 ÷ 7 = 8 ; 4 × 9 = 36
 - 8 + 36 = 44
 tip × does not come before ÷. In 81 ÷ 9 × 3, the ÷ is first because it is on the left.
-## Parentheses & powers
+## Parentheses & exponents
 find brackets, exponents first
 ? 5 + (12 − 9)^2 × 4 ==> 41
-1. Do the parentheses first, then the powers.
+1. Do the parentheses first, then the exponents.
 - 12 − 9 = 3 ; 3^2 = 9
 2. Do × and ÷ together, from left to right.
 - 9 × 4 = 36
@@ -78,7 +73,7 @@ find negatives, integers, subtracting a negative, signed numbers
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
 inside Equations, roots, words
 find algebra, equations, solve for x, unknown, variables
-## The idea
+## Basics
 = $3x + 7 = 31$
 picture equation : Both bars are the same length
 learn An equation is a balance
@@ -167,7 +162,7 @@ tip “12 less than” turns the order around: the 12 comes after the minus.
 > Solve it like an equation. The answer is not one number, but all numbers on one side of it.
 inside Largest number, between two numbers
 find inequality
-## The idea
+## Basics
 = $x + 2 > 5$ means $x > 3$
 learn Which side is bigger?
 say The sign opens to the bigger side. $x > 3$ means that $x$ can be 4, 5, 10 or 3.5, but not 3.
@@ -274,7 +269,7 @@ tip An odd count of numbers in a row adds up to the middle one × how many there
 > Two equations and two letters. Put the equations together so that one letter goes away.
 inside Systems, coins and tickets
 find systems of equations, simultaneous equations
-## The idea
+## Basics
 = $x + y = 10$
 = $x - y = 4$
 learn One equation is not enough
@@ -435,7 +430,7 @@ check 30
 > A point $(x, y)$ is $x$ steps across and $y$ steps up. Two points give you a slope, a midpoint and a distance.
 inside Lines on a graph
 find coordinate plane, coordinates, graphs, points on a graph
-## The idea
+## Basics
 = $\text{slope} = \frac{\text{up}}{\text{across}}$
 picture slope : Up 4 and across 2, so the slope is 2
 learn Slope is how steep a line is
@@ -531,7 +526,7 @@ check Math.hypot(16,12)
 - 6 − (−10) = 16 ; 9 − (−3) = 12
 - $\sqrt{256 + 144} = \sqrt{400} = 20$
 tip The direction doesn’t matter for distance, so drop any minus sign.
-table Know these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
+table Memorize these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625
 
 # point_moves
 > Move a point: slide it, flip it in a mirror, or turn it. Only signs and places change.
@@ -560,9 +555,9 @@ tip A slide is a **translation**, a mirror is a **reflection**, and a turn is a 
 
 # quadratic_roots
 > An equation with $x^2$ in it can have two solutions. They are called its roots.
-inside Solving, discriminant, vertex
+inside Factoring, quadratic formula, vertex
 find quadratic equations, parabola, roots of a quadratic, quadratics
-## The idea
+## Basics
 = $x^2 - 6x + 8 = 0$
 picture parabola : The graph is at 0 when $x$ is 2 and when $x$ is 4
 learn What is a root?
@@ -595,12 +590,43 @@ check 7
 - Leave the square alone
 - 16 = 4^2, so $x - 3 = 4$ or $x - 3 = -4$
 - $x = 7$ or $x = -1$, so the larger is 7
+## Quadratic formula
+find solve any quadratic, plus or minus
+= $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
+@ $a$, $b$, $c$ = the numbers in $ax^2 + bx + c = 0$
+@ $\pm$ = once with + and once with −, for the two roots
+when You can't find the factors quickly. The formula works for every quadratic, so memorize it
+? What is the larger solution of $2x^2 - 5x - 3 = 0$? ==> 3
+check (5+Math.sqrt(25+24))/4
+1. Get 0 on one side. Then find $a$, $b$ and $c$, with their signs.
+- $a = 2$, $b = -5$, $c = -3$
+2. Work out what is under the root, $b^2 - 4ac$.
+- (−5)^2 − 4 × 2 × (−3) = 25 + 24 = 49
+3. Put it all in the formula.
+- $x = \frac{5 \pm \sqrt{49}}{4} = \frac{5 \pm 7}{4}$
+4. Take + for the larger solution, and − for the smaller.
+- {12/4} = 3 ; {−2/4} = −{1/2}
++ The roots can be fractions : What is the larger solution of $3x^2 + 7x - 6 = 0$? ==> {2/3}
+check (-7+Math.sqrt(49+72))/6
+- $a = 3$, $b = 7$, $c = -6$
+- 7^2 − 4 × 3 × (−6) = 49 + 72 = 121
+- $x = \frac{-7 \pm \sqrt{121}}{6} = \frac{-7 \pm 11}{6}$
+- With +: {4/6} = {2/3}
++ The square root stays : The larger solution of $x^2 - 4x + 1 = 0$ is $2 + \sqrt{n}$. What is $n$? ==> 3
+check (Math.sqrt(12)/2)**2
+- $a = 1$, $b = -4$, $c = 1$
+- 16 − 4 = 12
+- $x = \frac{4 \pm \sqrt{12}}{2} = \frac{4 \pm 2\sqrt{3}}{2}$
+- $x = 2 \pm \sqrt{3}$
+why Start with $ax^2 + bx + c = 0$ and complete the square: $(x + \frac{b}{2a})^2 = \frac{b^2 - 4ac}{4a^2}$. Take the square root of both sides and subtract $\frac{b}{2a}$.
 ## Discriminant
-find quadratic formula, number of solutions
+find number of solutions, how many roots
 = $b^2 - 4ac$
 | more than 0 : 2 roots
 | 0 : only 1 root
 | less than 0 : no real roots
+learn What does it tell you?
+say The discriminant is the part under the root in the quadratic formula. It tells you how many roots there are before you solve anything.
 ? What is the discriminant of $2x^2 - 5x + 3$? ==> 1
 check 25-24
 1. Find $a$, $b$ and $c$, with their signs.
@@ -644,7 +670,7 @@ tip The line $x = h$ cuts the graph in half. It is called the axis of symmetry.
 > The sum and the product of the roots are right there in the equation.
 inside Sum and product of the roots
 find Vieta, Vieta’s formulas, Viete
-## The idea
+## Basics
 = $x^2 - 6x + 8 = 0$
 learn The sum and the product are in the equation
 say The roots of this equation are 2 and 4. The 6 is 2 + 4, the **sum** of the roots, with a minus in front. The 8 is 2 × 4, their **product**. This always works when $x^2$ has no number in front.
@@ -745,7 +771,7 @@ tip The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are 1, 2 and 3. Check it: 1 × 2 + 1
 > Multiply two factors with FOIL, or go back and find them.
 inside Perfect squares, remainders
 find polynomials, binomials, FOIL with letters
-## The idea
+## Basics
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
 | left to right : expand
 | right to left : factor
@@ -902,7 +928,7 @@ tip Many people know this as **Simon’s Favorite Factoring Trick**.
 > Multiply out a power such as $(x + y)^5$, or find only the term you need.
 inside One term, sum of coefficients
 find binomial expansion, expanding a power, powers of a sum, Pascal
-## The idea
+## Basics
 = $(x + y)^n = \dbinom{n}{0} x^n + \dbinom{n}{1} x^{n - 1}y + \dots + \dbinom{n}{n} y^n$
 learn Look at the pattern
 show $(x + y)^2 = x^2 + 2xy + y^2$ ; $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$ ; $(x + y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$
@@ -980,7 +1006,7 @@ check 6*(-3)**2
 > The bars in $|x|$ ask how far a number is from 0. That turns an equation with bars into a step to the left and a step to the right.
 inside Equations, inequalities
 find absolute value bars
-## The idea
+## Basics
 = $|x|$ is the distance from $x$ to 0
 = $|x - 3|$ is the distance from $x$ to 3
 learn A distance is never negative
@@ -1152,7 +1178,7 @@ check 37
 > Factor the top and the bottom. What they share cancels, as in any other fraction.
 inside Cancel, add, find what is not allowed
 find rational expressions, algebraic fractions, simplify, undefined, excluded values
-## The idea
+## Basics
 = $\frac{x^2 + 5x + 6}{x + 2} = x + 3$
 learn It is a fraction like any other
 say 12 over 4 is 3, because 12 is 4 × 3, and the 4s cancel. With letters it is the same.
@@ -1212,7 +1238,7 @@ check 4
 > A matrix is a box of numbers in rows and columns. You can add it, multiply it and find its determinant.
 inside Add, multiply, determinant
 find matrix, determinant, rows and columns
-## The idea
+## Basics
 = $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$
 learn Rows, then columns
 say Rows go across, and columns go down. Row 1, column 2 is the number at the top right: 5.
@@ -1221,6 +1247,13 @@ say A matrix with 2 rows and 3 columns is a 2 × 3 matrix. Rows always come firs
 learn Why people use them
 say A shop can write its sales in one: a row for each day, and a column for each thing it sells. Adding two weeks is then adding two matrices.
 ## Add & subtract
+= $\begin{pmatrix} a & b \\ c & d \end{pmatrix} + \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} a + e & b + f \\ c + g & d + h \end{pmatrix}$
+learn Add the numbers in the same place
+say Put the two matrices on top of each other. The top left goes with the top left, the top right with the top right, and so on.
+show $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix} + \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$ ; $= \begin{pmatrix} 3 + 4 & 5 + 1 \\ 2 + 6 & 7 + 2 \end{pmatrix} = \begin{pmatrix} 7 & 6 \\ 8 & 9 \end{pmatrix}$
+learn Subtract in the same way
+show $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix} - \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$ ; $= \begin{pmatrix} 3 - 4 & 5 - 1 \\ 2 - 6 & 7 - 2 \end{pmatrix} = \begin{pmatrix} -1 & 4 \\ -4 & 5 \end{pmatrix}$
+say Both must have the same size, or some numbers would have no partner.
 ? $A = \begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$. Which number is in row 2, column 1 of $A + B$? ==> 8
 check 2+6
 1. Find that place in both.
@@ -1235,6 +1268,34 @@ check 5-1
 check 3*7
 - 7
 - 3 × 7 = 21
+## Multiply
+= $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \times \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{pmatrix}$
+learn A row times a column
+say Don’t multiply the numbers in the same place. Take a **row** of the first matrix and a **column** of the second. Multiply the first numbers, multiply the second numbers, and add.
+show $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix} \times \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$
+learn Row 1 fills the top
+say Row 1 is 3 and 5. Use it with column 1, then with column 2.
+show 3 × 4 + 5 × 6 = 42 ; 3 × 1 + 5 × 2 = 13
+learn Row 2 fills the bottom
+say Row 2 is 2 and 7. Use it with the same two columns.
+show 2 × 4 + 7 × 6 = 50 ; 2 × 1 + 7 × 2 = 16
+learn Put them together
+show $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix} \times \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix} = \begin{pmatrix} 42 & 13 \\ 50 & 16 \end{pmatrix}$
+? $A = \begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$. Which number is in row 1, column 2 of $AB$? ==> 13
+check 3*1+5*2
+1. Take the row from $A$, and the column from $B$.
+- Row 1: 3 and 5 ; Column 2: 1 and 2
+2. Multiply in pairs, and add.
+- 3 × 1 + 5 × 2 = 13
++ Another place : Which number is in row 2, column 1 of $AB$? ==> 50
+check 2*4+7*6
+- Row 2: 2 and 7 ; Column 1: 4 and 6
+- 2 × 4 + 7 × 6 = 50
++ The last place : Which number is in row 2, column 2 of $AB$? ==> 16
+check 2*1+7*2
+- Row 2: 2 and 7 ; Column 2: 1 and 2
+- 2 × 1 + 7 × 2 = 16
+tip It only works when a row of $A$ is as long as a column of $B$. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix.
 ## Determinant
 = $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \to ad - bc$
 ? What is the determinant of $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$? ==> 11
@@ -1255,28 +1316,12 @@ check 2*5-6*4
 - 2 × 5 = 10
 - 4 × 6 = 24
 - 10 − 24 = −14
-## Multiply
-? $A = \begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$. Which number is in row 1, column 2 of $AB$? ==> 13
-check 3*1+5*2
-1. Take the row from $A$, and the column from $B$.
-- Row 1: 3 and 5 ; Column 2: 1 and 2
-2. Multiply in pairs, and add.
-- 3 × 1 + 5 × 2 = 13
-+ Another place : Which number is in row 2, column 1 of $AB$? ==> 50
-check 2*4+7*6
-- Row 2: 2 and 7 ; Column 1: 4 and 6
-- 2 × 4 + 7 × 6 = 50
-+ The last place : Which number is in row 2, column 2 of $AB$? ==> 16
-check 2*1+7*2
-- Row 2: 2 and 7 ; Column 2: 1 and 2
-- 2 × 1 + 7 × 2 = 16
-tip It only works when a row of $A$ is as long as a column of $B$. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix.
 
 # equation_of_a_circle
 > Every point of a circle is equally far from its center. The equation says just that.
 inside Center and radius from the equation
 find circle, center, radius, coordinate plane
-## The idea
+## Basics
 = $(x - a)^2 + (y - b)^2 = r^2$
 @ $(a, b)$ = the center, $r$ = the radius
 picture circleequation : The center is (3, 2), and the radius is 5
@@ -1322,7 +1367,7 @@ check 2*Math.sqrt(81)
 > Something that doubles, or grows by 20% every year, is multiplied by the same number again and again.
 inside Doubling, half-life, growth factor
 find exponential growth, exponential decay, half-life, doubling, growth rate, growth factor, decay factor
-## The idea
+## Basics
 = $y = a \times b^x$
 @ $a$ = the start, $b$ = the factor, $x$ = how many times
 learn Add or multiply?

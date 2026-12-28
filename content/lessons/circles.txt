@@ -2,7 +2,7 @@
 > The words for lines, arcs and pieces of a circle.
 inside Chord, secant, tangent, arc
 find circle, radius, diameter, chord, secant, tangent, arc, sector, segment, semicircle, central angle, inscribed angle
-## The idea
+## Basics
 picture circlewords : A chord, a secant and a tangent
 learn From the center
 say A **radius** goes from the center to the circle. A **diameter** goes all the way across, through the center. It is two radii long.
@@ -43,7 +43,7 @@ check 24
 > A whole circle is 360°. An arc has as many degrees as its central angle.
 inside Degrees and lengths of arcs
 find arc, central angle, arc length, minor arc, major arc, degrees in a circle
-## The idea
+## Basics
 = $\text{arc} = \text{central angle}$
 picture centralangle : The angle at the center is 70°, so the arc is 70°
 learn An arc is measured by its angle
@@ -89,7 +89,7 @@ check '60°'
 > An angle with its corner on the circle is half of its arc.
 inside Half the arc, semicircles
 find inscribed angle, Thales, semicircle, cyclic quadrilateral, inscribed quadrilateral
-## The idea
+## Basics
 = $\text{inscribed angle} = \frac{\text{arc}}{2}$
 picture inscribed : Both angles cut off the same arc: 80° at the center, 40° on the circle
 learn Farther away, half as wide
@@ -144,7 +144,7 @@ why The arcs of the two angles make the whole circle, 360°. Each angle is half 
 > Two lines cut two arcs out of a circle. Where the lines meet tells you to add or to subtract.
 inside Turning arcs into angles
 find secant, tangent, chord, two secants, intersecting chords, secant angle, tangent chord angle
-## The idea
+## Basics
 = $\text{inside} = \frac{\text{arc} + \text{arc}}{2}$
 = $\text{on the circle} = \frac{\text{arc}}{2}$
 = $\text{outside} = \frac{\text{arc} - \text{arc}}{2}$
@@ -209,14 +209,14 @@ check '80°'
 - 360 − 200 = 160 ; 160 ÷ 2 = 80
 
 # circle_line_lengths
-> Two lines from one point: on each, multiply the two ways to the circle. The products are equal.
+> Draw lines from one point through a circle. On each line, near × far gives the same product.
 inside Parts of chords, secants, tangents
-find power of a point, secant, tangent, chord, intersecting chords, tangent secant
-## The idea
+find power of the point, two lines and a circle, secant, tangent, chord, intersecting chords, tangent secant
+## Basics
 = $\text{near} \times \text{far} = \text{near} \times \text{far}$
 picture linelengths : 3 × 8 = 4 × 6
 learn Start at the point where they meet
-say From that point, each line reaches the circle twice: once near, and once far. Multiply the two distances. Every line through the point gives the same product.
+say From that point, each line reaches the circle twice: once near, and once far. Multiply the two distances. Every line through the point gives the same product. That product is called the **power of the point**.
 show 3 × 8 = 4 × 6
 learn Outside, far means the whole way
 say If the point is outside, the far distance goes all the way to the second crossing. It includes the near part.
