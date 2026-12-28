@@ -48,6 +48,8 @@ create table private.review_notes (
 );
 revoke all on private.review_notes from public, anon, authenticated, service_role;
 
+-- Meant to be open to everyone: the workflow has only the app's public key. Without the random id of a note
+-- it gives nothing, and there is a note only in the minutes of a submission.
 create function public.take_review_note(note_id uuid)
 returns table (note text, account text, password text)
 language sql security definer set search_path = ''
