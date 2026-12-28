@@ -121,6 +121,7 @@ export const HomeText = ({
         <h2>
           {TAB_NAMES[family.tab]}: {family.display_name}
         </h2>
+        <p>{family.about}</p>
         <ul>
           {tricks
             .filter((trick) => trick.family === family.name)

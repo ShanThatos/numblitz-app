@@ -1,6 +1,6 @@
 # Explanations
 
-One text file for each drawer. `node scripts/lessons.js` checks the arithmetic
+One text file for each group of tricks. `node scripts/lessons.js` checks the arithmetic
 in every line and turns them into the JSON that the app reads from
 `trick_pages.lesson` in the database. **Changing a file here changes nothing in
 the app until its JSON is in the database:** write a migration with

@@ -200,19 +200,25 @@ export type Database = {
       };
       trick_families: {
         Row: {
+          about: string;
           display_name: string;
+          elementary_about: string | null;
           name: string;
           order: number;
           tab: string;
         };
         Insert: {
+          about: string;
           display_name: string;
+          elementary_about?: string | null;
           name: string;
           order: number;
           tab: string;
         };
         Update: {
+          about?: string;
           display_name?: string;
+          elementary_about?: string | null;
           name?: string;
           order?: number;
           tab?: string;
@@ -227,6 +233,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          section: string | null;
+          short: string | null;
           timed: boolean;
           title: string;
           typing: Json;
@@ -238,6 +246,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          section?: string | null;
+          short?: string | null;
           timed?: boolean;
           title: string;
           typing?: Json;
@@ -249,6 +259,8 @@ export type Database = {
           order?: number;
           lesson?: Json | null;
           page?: Json;
+          section?: string | null;
+          short?: string | null;
           timed?: boolean;
           title?: string;
           typing?: Json;
@@ -373,6 +385,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          section: string | null;
+          short: string | null;
           timed: boolean;
           title: string;
           topics: Json;
