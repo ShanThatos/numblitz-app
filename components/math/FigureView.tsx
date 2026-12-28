@@ -3,6 +3,7 @@ import { Figure, FigureColor } from "~/lib/figure";
 import { Drawing, layoutFigure } from "~/lib/figure/layout";
 import { toPath } from "~/lib/latex/layout";
 import { Colors, useColors } from "~/lib/theme";
+import { cn } from "~/lib/utils";
 import { useColorScheme } from "nativewind";
 import { View } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
@@ -33,8 +34,10 @@ const COLORS: Record<FigureColor, [light: string, dark: string]> = {
 export const FigureView = memo(function FigureView({
   figure,
   paper,
+  centered,
 }: {
   figure: Figure;
+  centered?: boolean;
   /** The color behind it. With it, a line is cut where a letter stands on it. */
   paper?: keyof Colors;
 }) {
@@ -45,68 +48,85 @@ export const FigureView = memo(function FigureView({
   const { width, height, strokes, labels } = drawing;
   const tint = (color: FigureColor) => COLORS[color][isDark ? 1 : 0];
   return (
+    // On iPhones the height would come from the whole width if `maxWidth` limited it, which left large
+    // gaps around narrow drawings. In a row it comes from the width that the drawing gets.
     <View
-      accessible
-      role="img"
-      accessibilityLabel={figure.about.replaceAll("$", "")}
-      className="w-full"
-      style={{ maxWidth: width * SIZE, aspectRatio: width / height }}
+      className={cn(
+        "w-full flex-row items-start",
+        centered && "justify-center",
+      )}
     >
-      <Svg
-        width="100%"
-        height="100%"
-        viewBox={`0 0 ${width.toString()} ${height.toString()}`}
+      <View
+        accessible
+        role="img"
+        accessibilityLabel={figure.about.replaceAll("$", "")}
+        className="shrink"
+        style={{ flexBasis: width * SIZE, aspectRatio: width / height }}
       >
-        {strokes.map(({ path, width: thickness, dash, ink, color }, i) =>
-          thickness ? (
-            <Path
+        <Svg
+          width="100%"
+          height="100%"
+          viewBox={`0 0 ${width.toString()} ${height.toString()}`}
+        >
+          {strokes.map(({ path, width: thickness, dash, ink, color }, i) =>
+            thickness ? (
+              <Path
+                key={i}
+                d={path}
+                fill="none"
+                stroke={
+                  color
+                    ? tint(color)
+                    : ink === "faint"
+                      ? colors.soft
+                      : colors.fg
+                }
+                strokeWidth={thickness}
+                strokeLinejoin="round"
+                strokeOpacity={ink === "faint" ? 0.6 : 1}
+                strokeDasharray={dash ? [dash, dash * 0.8] : undefined}
+              />
+            ) : (
+              <Path
+                key={i}
+                d={path}
+                fill={
+                  color
+                    ? tint(color)
+                    : ink === "shade"
+                      ? colors.coral
+                      : colors.fg
+                }
+                // Light letters on it must stay readable.
+                fillOpacity={
+                  ink !== "shade" ? 1 : color ? 0.35 : isDark ? 0.5 : 1
+                }
+                fillRule="evenodd"
+              />
+            ),
+          )}
+          {labels.map(({ box, x, y, color }, i) => (
+            <G
               key={i}
-              d={path}
-              fill="none"
-              stroke={
-                color ? tint(color) : ink === "faint" ? colors.soft : colors.fg
-              }
-              strokeWidth={thickness}
-              strokeLinejoin="round"
-              strokeOpacity={ink === "faint" ? 0.6 : 1}
-              strokeDasharray={dash ? [dash, dash * 0.8] : undefined}
-            />
-          ) : (
-            <Path
-              key={i}
-              d={path}
-              fill={
-                color ? tint(color) : ink === "shade" ? colors.coral : colors.fg
-              }
-              // Light letters on it must stay readable.
-              fillOpacity={
-                ink !== "shade" ? 1 : color ? 0.35 : isDark ? 0.5 : 1
-              }
-              fillRule="evenodd"
-            />
-          ),
-        )}
-        {labels.map(({ box, x, y, color }, i) => (
-          <G
-            key={i}
-            transform={`translate(${x.toString()} ${(y - box.height).toString()}) scale(0.001)`}
-          >
-            {paper && (
+              transform={`translate(${x.toString()} ${(y - box.height).toString()}) scale(0.001)`}
+            >
+              {paper && (
+                <Path
+                  d={toPath(box.shapes, box.height)}
+                  stroke={colors[paper]}
+                  strokeWidth={260}
+                  strokeLinejoin="round"
+                  strokeOpacity={0.85}
+                />
+              )}
               <Path
                 d={toPath(box.shapes, box.height)}
-                stroke={colors[paper]}
-                strokeWidth={260}
-                strokeLinejoin="round"
-                strokeOpacity={0.85}
+                fill={color ? tint(color) : colors.fg}
               />
-            )}
-            <Path
-              d={toPath(box.shapes, box.height)}
-              fill={color ? tint(color) : colors.fg}
-            />
-          </G>
-        ))}
-      </Svg>
+            </G>
+          ))}
+        </Svg>
+      </View>
     </View>
   );
 });

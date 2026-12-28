@@ -108,7 +108,7 @@ export function TutorSaid({
         <Lines>{text}</Lines>
         {figure && (
           <View className="items-center rounded-[18px] border border-line bg-card p-4">
-            <FigureView figure={figure} paper="card" />
+            <FigureView figure={figure} paper="card" centered />
           </View>
         )}
         {drawing && <Sketch drawing={drawing} />}
