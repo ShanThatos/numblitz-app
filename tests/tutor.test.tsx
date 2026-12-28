@@ -68,9 +68,11 @@ const mockInvalidate = jest.fn();
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
+let mockMaySell = true;
 let mockMembership = { is_on: false };
 jest.mock("~/api/membership", () => ({
   useMembership: () => ({ data: mockMembership }),
+  useMaySell: () => mockMaySell,
 }));
 let mockSession: object | null = {};
 let mockTutor: object = {};
@@ -130,12 +132,14 @@ test("the iPhone app has the tutor, and nothing about getting a membership", asy
   screen.getByLabelText("Add a photo");
   await screen.unmount();
   mockTutor = { data: { access: "member" } };
+  mockMaySell = false;
   for (mockMembership of [{ is_on: true }, { is_on: false }]) {
     await render(<TutorScreen />);
     screen.getByLabelText("An example chat with the tutor");
     expect(screen.queryByText(/code|see the membership|\$\d/i)).toBeNull();
     await screen.unmount();
   }
+  mockMaySell = true;
   web.replaceValue("web");
 });
 

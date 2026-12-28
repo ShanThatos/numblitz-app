@@ -384,7 +384,7 @@ const handle = async (request, body) => {
   }
 
   if (pathname.startsWith(TUTOR)) {
-    if (request.headers["x-numblitz-app"] !== "ios")
+    if (request.headers["x-numblitz-app"] !== "ios-store")
       return { status: 400, json: { detail: "the app didn't say what it is" } };
     const answer = await tutor.handle(
       `${method} ${pathname.slice(TUTOR.length)}`,

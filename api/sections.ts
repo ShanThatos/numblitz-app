@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useSession } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
+import { useMaySell } from "./membership";
 import { useTutor } from "./tutor";
 
 const isWeb = Platform.OS === "web";
@@ -20,8 +21,10 @@ export const useMySections = () => {
     enabled: !loading && isWeb,
     staleTime: Infinity,
   });
-  // The iPhone app can't say how to become a member, so it shows only members what is for them.
+  // An iPhone app that can't sell the membership shows only members what is for them.
   const { data: tutor } = useTutor(undefined, { enabled: !isWeb && !!user });
+  const maySell = useMaySell();
   if (isWeb) return data ?? [];
-  return user && tutor && tutor.access !== "member" ? ["tutor"] : [];
+  const isShown = tutor && (tutor.access !== "member" || maySell);
+  return user && isShown ? ["tutor"] : [];
 };

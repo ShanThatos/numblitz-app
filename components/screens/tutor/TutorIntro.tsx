@@ -1,4 +1,4 @@
-import { useMembership } from "~/api/membership";
+import { useMaySell, useMembership } from "~/api/membership";
 import { useSession } from "~/components/contexts/session";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
@@ -114,19 +114,22 @@ const GetMembership = () => {
   const router = useRouter();
   const { session } = useSession();
   const { data: membership } = useMembership();
+  const maySell = useMaySell();
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
         The tutor comes with a NumBlitz membership.
       </Text>
-      {/* The iPhone app can't say how to get one, or take a code. */}
-      {Platform.OS === "web" && (
+      {/* An iPhone app that can't sell it can't say how to get one either. */}
+      {maySell && (
         <Button
           onPress={() => {
             router.push("/membership");
           }}
         >
-          {membership?.is_on ? "See the membership" : "Enter a membership code"}
+          {membership?.is_on || Platform.OS !== "web"
+            ? "See the membership"
+            : "Enter a membership code"}
         </Button>
       )}
       {!session && (
