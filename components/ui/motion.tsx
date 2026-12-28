@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
+import useWideScreen from "~/hooks/use-wide-screen";
 import {
   Modal,
   Platform,
@@ -241,21 +242,9 @@ export function Placeholder({
   );
 }
 
-/** Slides in from the left over the page, and out again, such as a menu. */
-export function SidePanel({
-  open,
-  onClose,
-  closeLabel,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  /** What a screen reader calls the page beside it, which closes it. */
-  closeLabel: string;
-  children: ReactNode;
-}) {
+/** Something over the page: there while it can be seen, and in its place a moment later, so that it moves. */
+const useOverPage = (open: boolean) => {
   const isStill = useReducedMotion();
-  // There while it can be seen, and in its place a moment later, so that it moves.
   const [isThere, setIsThere] = useState(open);
   const [isIn, setIsIn] = useState(false);
   if (open && !isThere) setIsThere(true);
@@ -279,23 +268,60 @@ export function SidePanel({
     transitionDuration: isStill ? 0 : TURN_MS,
     transitionTimingFunction: EASE_OUT,
   };
+  return { isThere, isIn, moves };
+};
+
+/** The page behind it, darker. A press closes what is over it. */
+const Backdrop = ({
+  isIn,
+  moves,
+  label,
+  onPress,
+}: {
+  isIn: boolean;
+  moves: ReturnType<typeof useOverPage>["moves"];
+  label: string;
+  onPress: () => void;
+}) => (
+  <Animated.View
+    style={{
+      ...StyleSheet.absoluteFill,
+      opacity: isIn ? 1 : 0,
+      transitionProperty: "opacity",
+      ...moves,
+    }}
+  >
+    <Pressable
+      aria-label={label}
+      className="flex-1 bg-[rgba(18,16,20,0.45)] web:cursor-auto"
+      onPress={onPress}
+    />
+  </Animated.View>
+);
+
+/** Slides in from the left over the page, and out again, such as a menu. */
+export function SidePanel({
+  open,
+  onClose,
+  closeLabel,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** What a screen reader calls the page beside it, which closes it. */
+  closeLabel: string;
+  children: ReactNode;
+}) {
+  const { isThere, isIn, moves } = useOverPage(open);
   return (
     <Modal transparent visible={isThere} onRequestClose={onClose}>
       <View className="flex-1">
-        <Animated.View
-          style={{
-            ...StyleSheet.absoluteFill,
-            opacity: isIn ? 1 : 0,
-            transitionProperty: "opacity",
-            ...moves,
-          }}
-        >
-          <Pressable
-            aria-label={closeLabel}
-            className="flex-1 bg-[rgba(18,16,20,0.45)] web:cursor-auto"
-            onPress={onClose}
-          />
-        </Animated.View>
+        <Backdrop
+          isIn={isIn}
+          moves={moves}
+          label={closeLabel}
+          onPress={onClose}
+        />
         <Animated.View
           style={{
             width: "82%",
@@ -303,6 +329,51 @@ export function SidePanel({
             height: "100%",
             transform: [{ translateX: isIn ? 0 : -340 }],
             transitionProperty: "transform",
+            ...moves,
+          }}
+        >
+          {children}
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
+/** Comes up over the page to pick something: all of a phone, and a window on a laptop. */
+export function Sheet({
+  open,
+  onClose,
+  closeLabel,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** What a screen reader calls the page behind it, which closes it. */
+  closeLabel: string;
+  children: ReactNode;
+}) {
+  const { isThere, isIn, moves } = useOverPage(open);
+  const wide = useWideScreen();
+  return (
+    <Modal transparent visible={isThere} onRequestClose={onClose}>
+      <View className={wide ? "flex-1 items-center justify-center" : "flex-1"}>
+        <Backdrop
+          isIn={isIn}
+          moves={moves}
+          label={closeLabel}
+          onPress={onClose}
+        />
+        <Animated.View
+          style={{
+            width: "100%",
+            height: wide ? "86%" : "100%",
+            maxWidth: wide ? 600 : undefined,
+            maxHeight: wide ? 820 : undefined,
+            borderRadius: wide ? 22 : 0,
+            overflow: "hidden",
+            opacity: isIn ? 1 : 0,
+            transform: [{ translateY: isIn ? 0 : 60 }],
+            transitionProperty: ["opacity", "transform"],
             ...moves,
           }}
         >

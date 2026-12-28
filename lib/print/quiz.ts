@@ -10,7 +10,6 @@ import {
   NEXT_TOP,
   SMALL,
   testTop,
-  TEXT,
   WIDTH,
 } from "./page";
 import { Pdf } from "./pdf";
@@ -25,9 +24,9 @@ import {
 import { topicsLine } from "./topicsLine";
 import { Block, draw, SERIF, typeset } from "./typeset";
 
-// A quiz on topics that someone picked. Tricks to do in the head and problems to work out on paper
-// share one layout: two columns, where a trick's problem has its blank beside it, and other problems
-// have room for the work and the blank below that.
+// A quiz on topics that someone picked. Problems to do in the head stand in two columns, like on
+// number sense tests, and each topic is a block across the page with even rows. With any problem to
+// work out on paper, all of them stand one below another, with room for the work.
 
 /** What the paper says about a topic. */
 export type PaperTopic = Pick<
@@ -37,25 +36,19 @@ export type PaperTopic = Pick<
   tab: LearnTab;
 };
 
-const COLUMN_GAP = 26;
-const COLUMN = (WIDTH - COLUMN_GAP) / 2;
-const NUMBER = 23;
-const BLANK_GAP = 8;
-/** Room to write on the blank. */
-const WRITING = 17;
-const FIGURE_TEXT = 9;
-/** Above and below a drawing. */
-const AROUND = 6;
-/** Room for the work, which grows as far as the page allows. */
-const LEAST_WORK = 34;
-const MOST_WORK = 130;
-const LEAST_GAP = 9;
-const MOST_GAP = 22;
-/** Below a topic's name, and above it unless it starts a column. */
-const BELOW_NAME = 9;
-const ABOVE_NAME = 10;
-/** A trick's problem with more lines beside its blank gets the whole width. */
-const MOST_LINES = 3;
+const SIZE = 12.5;
+const NUMBER = 27;
+/** Between a problem and its blank. */
+const BLANK_GAP = 14;
+const COLUMN_GAP = 30;
+const HALF = (WIDTH - COLUMN_GAP) / 2;
+const FIGURE_TEXT = 10;
+const ABOVE_FIGURE = 8;
+/** Around a topic's name. Above it only if it doesn't start a page. */
+const ABOVE_NAME = 16;
+const BELOW_NAME = 3;
+/** A problem with more lines than this in half the width needs the whole width. */
+const MOST_LINES = 2;
 
 interface Row {
   /** The name of its topic, above the first problem of it. */
@@ -65,7 +58,7 @@ interface Row {
   figure: Drawing | null;
   labels: ReturnType<typeof blankLabels>;
   below: Block | null;
-  /** Whether the blank is below the problem, with room for the work. */
+  /** Whether it is worked out on paper, not in the head. */
   hasWork: boolean;
 }
 
@@ -74,115 +67,166 @@ const readRow = (
   i: number,
   tab: LearnTab,
   title: string | null,
+  width: number,
 ): Row => {
-  const typesetIn = (width: number) =>
-    typeset(questionLines(question), { size: TEXT, width });
-  const beside = typesetIn(COLUMN - NUMBER - BLANK - BLANK_GAP);
-  const hasWork =
-    tab !== "mental" || !!question.figure || beside.lines.length > MOST_LINES;
   const labels = blankLabels(question);
   return {
     name:
       title === null
         ? null
-        : typeset(title, { size: 13, width: COLUMN, weight: 700 }),
+        : typeset(title, { size: 14, width: WIDTH, weight: 700 }),
     number: typeset(numberOf(question, i), {
-      size: TEXT,
+      size: SIZE,
       width: NUMBER + 10,
       weight: 600,
     }),
-    text: hasWork ? typesetIn(COLUMN - NUMBER) : beside,
+    text: typeset(questionLines(question), {
+      size: SIZE,
+      width: width - NUMBER - BLANK - BLANK_GAP,
+    }),
     figure: question.figure ? layoutFigure(question.figure, 400, SERIF) : null,
     labels,
     below: labels.below.length
-      ? typeset([labels.below], { size: SMALL, width: BLANK })
+      ? typeset([labels.below], { size: SMALL, width: BLANK + BLANK_GAP })
       : null,
-    hasWork,
+    hasWork: tab !== "mental" || !!question.figure,
   };
 };
 
-/** Where the parts of a row are, from its top. */
-const placeRow = (
-  { name, text, figure, below, hasWork }: Row,
-  work: number,
-  isFirst: boolean,
-) => {
-  const nameTop = name && !isFirst ? ABOVE_NAME : 0;
-  const top = name ? nameTop + name.height + BELOW_NAME : 0;
-  const textTop = hasWork ? top : top + Math.max(0, WRITING - text.baseline);
-  const figureTop = textTop + text.height + AROUND;
-  const end = figure
-    ? figureTop + figure.height * FIGURE_TEXT + AROUND
-    : textTop + text.height;
-  const blank = hasWork ? end + work : textTop + text.baseline;
-  const height = Math.max(end, blank + 4 + (below?.height ?? 0));
-  return { nameTop, textTop, figureTop, blank, height };
-};
-
+/** What grows as far as the page allows. */
 interface Room {
+  /** From the top of a row to its first baseline, for writing on the blank. */
+  writing: number;
   work: number;
+  /** Below a problem, above the line that ends it. */
   gap: number;
 }
 
-/** How many rows each column gets. */
-const fill = (
-  rows: Row[],
-  heightOf: (column: number) => number,
-  room: Room,
-) => {
-  const counts = [0];
-  let used = 0;
-  for (const row of rows) {
-    const column = counts.length - 1;
-    const { height } = placeRow(row, room.work, !counts[column]);
-    if (counts[column] && used + height > heightOf(column)) {
-      counts.push(1);
-      used = placeRow(row, room.work, true).height + room.gap;
-    } else {
-      counts[column]++;
-      used += height + room.gap;
-    }
-  }
-  return counts;
+type Range = Record<keyof Room, [least: number, most: number]>;
+const LIST: Range = { writing: [21, 21], work: [44, 120], gap: [7, 17] };
+const GRID: Range = { writing: [18, 21], work: [0, 0], gap: [2.5, 20] };
+
+/** Where the parts of a problem are, from the top of its row. */
+const placeRow = ({ text, figure, below, hasWork }: Row, room: Room) => {
+  const blank = Math.max(room.writing, text.lines[0].baseline);
+  const textTop = blank - text.lines[0].baseline;
+  const textEnd = Math.max(
+    textTop + text.height,
+    blank + 4 + (below?.height ?? 0),
+  );
+  const figureTop = textTop + text.height + ABOVE_FIGURE;
+  // Beside a drawing there is room for the work too.
+  const end = Math.max(
+    textEnd + (hasWork ? room.work : 0),
+    figure ? figureTop + figure.height * FIGURE_TEXT : 0,
+  );
+  return { textTop, figureTop, blank, height: end + room.gap };
 };
 
-/** As few pages as possible, with the room that is left for the work. */
-const arrange = (rows: Row[], top: number) => {
-  const pagesOf = (counts: number[]) => Math.ceil(counts.length / 2);
-  const heightOf = (column: number) => BOTTOM - (column < 2 ? top : NEXT_TOP);
-  const roomAt = (part: number): Room => ({
-    work: LEAST_WORK + (MOST_WORK - LEAST_WORK) * part,
-    gap: LEAST_GAP + (MOST_GAP - LEAST_GAP) * part,
-  });
-  const least = pagesOf(fill(rows, heightOf, roomAt(0)));
-  let part = 0;
-  const step = 0.01;
-  while (
-    part + step <= 1 &&
-    pagesOf(fill(rows, heightOf, roomAt(part + step))) <= least
-  )
-    part += step;
-  const room = roomAt(part);
-  const counts = fill(rows, heightOf, room);
+/** A row and where it goes. */
+interface Spot {
+  row: Row;
+  page: number;
+  x: number;
+  /** Where the name starts, if it has one. */
+  nameY: number;
+  y: number;
+  height: number;
+  /** A line sets it apart from the next one below it. */
+  hasLine: boolean;
+}
 
-  // The last page gets two columns of about the same height, not one long one.
-  const lastPage = 2 * (least - 1);
-  const before = counts.slice(0, lastPage);
-  const rest = rows.slice(before.reduce((sum, count) => sum + count, 0));
-  const columnHeight = (some: Row[]) =>
-    some.reduce(
-      (sum, row, i) => sum + placeRow(row, room.work, !i).height + room.gap,
-      0,
-    );
-  const splits = rest.map((_, i) => ({
-    left: i + 1,
-    height: Math.max(
-      columnHeight(rest.slice(0, i + 1)),
-      columnHeight(rest.slice(i + 1)),
-    ),
-  }));
-  const { left } = splits.reduce((a, b) => (b.height < a.height ? b : a));
-  return { counts: [...before, left, rest.length - left], room };
+type Plan = (rows: Row[], top: number, room: Room) => Spot[];
+
+const nameSpace = (name: Block | null, isFirst: boolean) =>
+  name ? (isFirst ? 0 : ABOVE_NAME) + name.height + BELOW_NAME : 0;
+
+/** One below another. */
+const planList: Plan = (rows, top, room) => {
+  const spots: Spot[] = [];
+  let page = 0;
+  let y = top;
+  let isFirst = true;
+  rows.forEach((row, i) => {
+    const { height } = placeRow(row, room);
+    if (!isFirst && y + nameSpace(row.name, false) + height > BOTTOM) {
+      spots[i - 1].hasLine = false;
+      page++;
+      y = NEXT_TOP;
+      isFirst = true;
+    }
+    const nameY = y + (isFirst ? 0 : ABOVE_NAME);
+    y += nameSpace(row.name, isFirst);
+    const hasLine = i < rows.length - 1 && !rows[i + 1].name;
+    spots.push({ row, page, x: MARGIN, nameY, y, height, hasLine });
+    y += height;
+    isFirst = false;
+  });
+  return spots;
+};
+
+/** Each topic in two columns of even rows, the left one first. */
+const planGrid: Plan = (rows, top, room) => {
+  const spots: Spot[] = [];
+  let page = 0;
+  let y = top;
+  let isFirst = true;
+  const starts = rows.flatMap(({ name }, i) => (name || !i ? [i] : []));
+  starts.forEach((start, block) => {
+    let left = rows.slice(start, starts.at(block + 1));
+    const height = Math.max(...left.map((row) => placeRow(row, room).height));
+    while (left.length) {
+      const space = nameSpace(left[0].name, isFirst);
+      const needed = Math.ceil(left.length / 2);
+      const fitting = Math.floor((BOTTOM - y - space) / height);
+      // Never one lonely row at the end of a page, if there are more.
+      if (!isFirst && fitting < Math.min(2, needed)) {
+        page++;
+        y = NEXT_TOP;
+        isFirst = true;
+        continue;
+      }
+      const lines = Math.max(1, Math.min(needed, fitting));
+      const nameY = y + (isFirst ? 0 : ABOVE_NAME);
+      y += space;
+      left.slice(0, 2 * lines).forEach((row, i) => {
+        spots.push({
+          row,
+          page,
+          x: MARGIN + (i < lines ? 0 : HALF + COLUMN_GAP),
+          nameY,
+          y: y + (i % lines) * height,
+          height,
+          hasLine: i % lines < lines - 1,
+        });
+      });
+      left = left.slice(2 * lines);
+      y += lines * height;
+      isFirst = false;
+    }
+  });
+  return spots;
+};
+
+const pagesOf = (spots: Spot[]) => (spots.at(-1)?.page ?? 0) + 1;
+
+/** As few pages as possible, with the room that is left there. */
+const arrange = (plan: Plan, range: Range, rows: Row[], top: number) => {
+  const roomAt = (part: number): Room => {
+    const at = ([least, most]: [number, number]) =>
+      least + (most - least) * part;
+    return {
+      writing: at(range.writing),
+      work: at(range.work),
+      gap: at(range.gap),
+    };
+  };
+  const steps = 100;
+  const least = pagesOf(plan(rows, top, roomAt(0)));
+  let step = steps;
+  while (step && pagesOf(plan(rows, top, roomAt(step / steps))) > least) step--;
+  const room = roomAt(step / steps);
+  return { spots: plan(rows, top, room), room };
 };
 
 const directionsFor = (questions: Question[]) => {
@@ -226,39 +270,42 @@ const drawProblems = (pdf: Pdf, quiz: Quiz, topics: Topics) => {
       ["Score", 82],
     ],
   });
-  const rows = questions.map((question, i) => {
-    const topic = topics.get(question.name);
-    const isNew = questions[i - 1]?.name !== question.name;
-    const title = !single && !shuffled && isNew ? topic?.title : undefined;
-    return readRow(question, i, topic?.tab ?? "mental", title ?? null);
-  });
-  const { counts, room } = arrange(rows, top);
-  const pages = counts.length / 2;
-  let next = 0;
-  counts.forEach((count, column) => {
-    const page = Math.floor(column / 2);
-    const isLeft = column % 2 === 0;
-    if (isLeft && page) pdf.addPage();
-    if (isLeft) footer(pdf, quiz, { page: page + 1, pages });
-    const x = MARGIN + (isLeft ? 0 : COLUMN + COLUMN_GAP);
-    let y = page ? NEXT_TOP : top;
-    rows.slice(next, next + count).forEach((row, i) => {
+  const read = (width: number) =>
+    questions.map((question, i) => {
+      const topic = topics.get(question.name);
+      const isNew = questions[i - 1]?.name !== question.name;
+      const title = !single && !shuffled && isNew ? topic?.title : undefined;
+      const tab = topic?.tab ?? "mental";
+      return readRow(question, i, tab, title ?? null, width);
+    });
+  const halves = read(HALF);
+  const isGrid = halves.every(
+    ({ hasWork, text }) => !hasWork && text.lines.length <= MOST_LINES,
+  );
+  const { spots, room } = isGrid
+    ? arrange(planGrid, GRID, halves, top)
+    : arrange(planList, LIST, read(WIDTH), top);
+  const width = isGrid ? HALF : WIDTH;
+  const pages = pagesOf(spots);
+  for (let page = 0; page < pages; page++) {
+    if (page) pdf.addPage();
+    footer(pdf, quiz, { page: page + 1, pages });
+    for (const { row, x, y, nameY, height, hasLine } of spots.filter(
+      (spot) => spot.page === page,
+    )) {
       const { name, number, text, figure, labels, below } = row;
-      const place = placeRow(row, room.work, !i);
-      if (name) {
-        draw(pdf, name, x, y + place.nameTop);
-        pdf.line(x, y + place.nameTop + name.height + 1.5, COLUMN, 0.5);
-      }
-      const first = y + place.textTop + text.lines[0].baseline;
-      draw(pdf, number, x + NUMBER - 5, first - number.baseline, "right");
+      const place = placeRow(row, room);
+      const baseline = y + place.blank;
+      if (name) draw(pdf, name, MARGIN, nameY);
+      const numberTop = baseline - number.baseline;
+      draw(pdf, number, x + NUMBER - 6, numberTop, "right");
       draw(pdf, text, x + NUMBER, y + place.textTop);
       if (figure)
         pdf.drawing(figure, x + NUMBER, y + place.figureTop, FIGURE_TEXT);
-      drawBlank(pdf, labels, below, x + COLUMN, y + place.blank);
-      y += place.height + room.gap;
-    });
-    next += count;
-  });
+      drawBlank(pdf, labels, below, x + width, baseline);
+      if (hasLine) pdf.shade(x, y + height, width, 0.5, 0.75);
+    }
+  }
 };
 
 const drawKey = (pdf: Pdf, quiz: Quiz, topics: Topics) => {

@@ -14,7 +14,7 @@ import { fromNotation } from "~/lib/math";
 import { Circle, Path, Polygon, Rect } from "react-native-svg";
 import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
-import { draw, typeset } from "./typeset";
+import { draw, SANS, typeset } from "./typeset";
 
 // The pictures of the explanations, on paper. They are drawn from the same elements as on the screen,
 // in grays, so a new picture made of SVG shapes needs nothing here. Only the few that are made of boxes
@@ -32,7 +32,7 @@ export interface PaperPicture {
 type Piece = (pdf: Pdf, x: number, y: number, scale: number) => void;
 
 const OUTLINE = 0.45;
-/** On the screen they stand on coral. White shapes get an outline here. */
+/** On the screen they stand on coral. White and pale shapes get an outline here. */
 const GRAYS: Partial<Record<string, number>> = {
   "#121014": 0,
   "#54261c": 0.3,
@@ -71,7 +71,9 @@ const paintOf = ({
     }),
     ...(strokeDasharray && { dash: strokeDasharray.split(" ").map(Number) }),
   };
-  return paint.fill === 1 && paint.stroke === undefined
+  return paint.fill !== undefined &&
+    paint.fill > 0.85 &&
+    paint.stroke === undefined
     ? { ...paint, stroke: OUTLINE, width: 1.2 }
     : paint;
 };
@@ -96,6 +98,7 @@ const text =
       size: size * scale,
       width: 999,
       weight: 700,
+      font: SANS,
     });
     draw(
       pdf,

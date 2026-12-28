@@ -19,11 +19,12 @@ import {
   trickPath,
   WorkedProblem,
 } from "~/lib/trickPage";
+import { rectPath } from "./outlines";
 import {
   BOTTOM,
+  drawBrand,
   drawCode,
   footer,
-  heading,
   MARGIN,
   NEXT_TOP,
   Printed,
@@ -31,30 +32,42 @@ import {
 } from "./page";
 import { Pdf } from "./pdf";
 import { paperPicture } from "./pictures";
-import { Block, draw, typeset } from "./typeset";
+import { Block, draw, Item, SANS, typeset } from "./typeset";
 
 import type { Trick } from "~/api/tricks";
 
-// The explanations of topics, as on their pages, in two columns. Everything is made of pieces, which
-// never break in two, and which flow from column to column.
+// The explanations of topics, made for paper: each topic starts a page and is read straight down, across
+// the whole width. A part has its formula, one example worked out step by step with the words beside the
+// math, and below that a row of shorter examples. A topic is drawn as large as its pages allow.
 
+const TEXT = 10;
+const PALE = 0.94;
+/** Words that matter less. */
+const SOFT = 0.35;
+const HAIR = 0.8;
 const COLUMN_GAP = 26;
-const COLUMN = (WIDTH - COLUMN_GAP) / 2;
-const TEXT = 10.5;
-const PALE = 0.93;
-const LINE = 0.4;
-/** Where columns end, with some room above the footer. */
-const LAST = BOTTOM - 8;
-const PAGE = LAST - NEXT_TOP;
 
 interface Piece {
   height: number;
-  /** Room below it, unless its column ends there. */
+  /** Room below it, unless its page ends there. */
   gap: number;
-  /** Whether the next piece must be in the same column. */
+  /** Whether the next piece must be on the same page. */
   keep?: boolean;
   draw: (pdf: Pdf, x: number, y: number) => void;
 }
+
+interface TextStyle {
+  size?: number;
+  weight?: 400 | 500 | 600 | 700;
+  align?: "left" | "center";
+  gray?: number;
+}
+
+const write = (
+  text: string | Item[][],
+  width: number,
+  { size = TEXT, weight = 400 }: TextStyle = {},
+) => typeset(text, { size, width, weight, font: SANS });
 
 const piece = (
   height: number,
@@ -64,99 +77,150 @@ const piece = (
 
 const textPiece = (
   text: string,
+  width: number,
   {
-    size = TEXT,
-    weight = 400,
+    gap,
+    keep,
     align = "left",
-    ...rest
-  }: {
-    size?: number;
-    weight?: 400 | 600 | 700;
-    align?: "left" | "center";
-    gap?: number;
-    keep?: boolean;
-  } = {},
+    gray = 0,
+    ...style
+  }: TextStyle & { gap?: number; keep?: boolean } = {},
 ) => {
-  const block = typeset(text, { size, width: COLUMN, weight });
+  const block = write(text, width, style);
   return piece(
     block.height,
     (pdf, x, y) => {
-      draw(pdf, block, align === "center" ? x + COLUMN / 2 : x, y, align);
+      const left = align === "center" ? x + width / 2 : x;
+      draw(pdf, block, left, y, align, gray);
     },
-    rest,
+    { gap, keep },
   );
 };
 
 /** Small headings, such as "Tip". */
-const title = (text: string) =>
-  textPiece(text, { size: 11.5, weight: 700, gap: 4, keep: true });
+const title = (text: string, width: number) =>
+  textPiece(text, width, { size: 10.5, weight: 600, gap: 4, keep: true });
 
-/** Pieces, one below another, that stay together, with room around them. */
-const stack = (pieces: Piece[], { inset = 0, gap = 8 } = {}) => {
-  const height = pieces.reduce(
+const heightOf = (pieces: Piece[]) =>
+  pieces.reduce(
     (sum, x, i) => sum + x.height + (i < pieces.length - 1 ? x.gap : 0),
-    2 * inset,
+    0,
   );
-  return piece(
-    height,
+
+/** Pieces, one below another, that stay together. */
+const stack = (pieces: Piece[], options: { gap?: number } = {}) =>
+  piece(
+    heightOf(pieces),
     (pdf, x, y) => {
-      let top = y + inset;
+      let top = y;
       for (const part of pieces) {
         part.draw(pdf, x, top);
         top += part.height + part.gap;
       }
     },
+    options,
+  );
+
+/** Side by side, from the same height or around the same middle. */
+const beside = (
+  parts: { piece: Piece; x: number }[],
+  { gap = 8, isMiddle = false } = {},
+) => {
+  const height = Math.max(...parts.map((part) => part.piece.height));
+  return piece(
+    height,
+    (pdf, x, y) => {
+      for (const { piece: part, x: left } of parts)
+        part.draw(
+          pdf,
+          x + left,
+          y + (isMiddle ? (height - part.height) / 2 : 0),
+        );
+    },
     { gap },
   );
 };
 
-const onPale = (inner: Piece): Piece => ({
-  ...inner,
-  draw: (pdf, x, y) => {
-    pdf.shade(x, y, COLUMN, inner.height, PALE);
-    inner.draw(pdf, x, y);
-  },
-});
+const columnWidth = (width: number, columns: number) =>
+  (width - COLUMN_GAP * (columns - 1)) / columns;
 
-/** The largest size, up to `most`, at which a formula stays on one line. */
-const fitting = (text: string, width: number, most: number, least = 8) => {
+/** Rows of things that start at the same height. */
+const grid = <T>(
+  items: T[],
+  columns: number,
+  width: number,
+  make: (item: T, width: number) => Piece,
+  gap = 14,
+) => {
+  const own = columnWidth(width, columns);
+  return Array.from({ length: Math.ceil(items.length / columns) }, (_, i) =>
+    beside(
+      items.slice(i * columns, (i + 1) * columns).map((item, j) => ({
+        piece: make(item, own),
+        x: j * (own + COLUMN_GAP),
+      })),
+      { gap },
+    ),
+  );
+};
+
+const onPale = (inner: Piece, width: number, inset: number, gap = 12) =>
+  piece(
+    inner.height + 2 * inset,
+    (pdf, x, y) => {
+      const outline = rectPath(0, 0, width, inner.height + 2 * inset, 7);
+      pdf.path(outline, { x, y, scale: 1 }, { fill: PALE });
+      inner.draw(pdf, x, y + inset);
+    },
+    { gap },
+  );
+
+/** The largest size, up to `most`, at which text stays on one line. */
+const fitting = (text: string, width: number, most: number, least = 7) => {
   let size = most;
-  while (size > least && typeset(text, { size, width: 9999 }).width > width)
-    size -= 0.5;
+  while (size > least && write(text, 9999, { size }).width > width) size -= 0.5;
   return size;
 };
 
-const centered = (text: string, most: number, gap = 5) =>
-  textPiece(text, {
-    size: fitting(text, COLUMN - 16, most, 10),
+const centered = (
+  text: string,
+  width: number,
+  most: number,
+  style: TextStyle & { gap?: number } = {},
+) =>
+  textPiece(text, width, {
+    size: fitting(text, width - 16, most, 9.5),
     align: "center",
-    gap,
+    gap: 6,
+    ...style,
   });
 
 /** Cells beside each other, each with its middle in its share of the width. */
 const cells = (
   texts: string[],
+  width: number,
   {
     size = TEXT,
     weights = [],
     shares = texts.map(() => 1),
     height = 0,
     gap = 0,
+    gray = 0,
   }: {
     size?: number;
-    weights?: (400 | 700)[];
+    weights?: (400 | 600)[];
     shares?: number[];
     height?: number;
     gap?: number;
+    gray?: number;
   } = {},
 ) => {
   const all = shares.reduce((sum, share) => sum + share, 0);
-  const widths = shares.map((share) => (COLUMN * share) / all);
+  const widths = shares.map((share) => (width * share) / all);
   const blocks = texts.map((text, i) =>
     text
-      ? typeset(text, {
+      ? write(text, widths[i] - 4, {
           size: fitting(text, widths[i] - 6, size),
-          width: widths[i] - 4,
           weight: weights[i] ?? 400,
         })
       : null,
@@ -167,14 +231,8 @@ const cells = (
     (pdf, x, y) => {
       let left = x;
       blocks.forEach((block, i) => {
-        if (block)
-          draw(
-            pdf,
-            block,
-            left + widths[i] / 2,
-            y + (tallest - block.height) / 2,
-            "center",
-          );
+        const top = y + (tallest - (block?.height ?? 0)) / 2;
+        if (block) draw(pdf, block, left + widths[i] / 2, top, "center", gray);
         left += widths[i];
       });
     },
@@ -183,216 +241,264 @@ const cells = (
 };
 
 /** Rows with a thin line between them. */
-const rows = (list: Piece[]): Piece[] =>
+const rows = (list: Piece[], width: number): Piece[] =>
   list.map((row, i) =>
     piece(
       row.height,
       (pdf, x, y) => {
         row.draw(pdf, x, y);
-        if (i < list.length - 1) pdf.line(x, y + row.height, COLUMN, LINE);
+        if (i < list.length - 1) pdf.shade(x, y + row.height, width, 0.5, HAIR);
       },
-      { gap: i < list.length - 1 ? 0 : 10, keep: !i || i === list.length - 2 },
+      { gap: i < list.length - 1 ? 0 : 14, keep: !i || i === list.length - 2 },
     ),
   );
 
-const grid = (list: [string, string][], columns: number) =>
-  Array.from({ length: Math.ceil(list.length / columns) }, (_, i) => {
-    const row = list.slice(i * columns, (i + 1) * columns);
-    const filled = Array.from({ length: columns }, (_, j) => row.at(j));
-    return cells(
-      filled.map((x) =>
-        x ? `${fromNotation(x[0])} = **${fromNotation(x[1])}**` : "",
-      ),
-      { size: 10, height: 15 },
-    );
-  });
+const equations = (list: [string, string][], columns: number, width: number) =>
+  rows(
+    Array.from({ length: Math.ceil(list.length / columns) }, (_, i) => {
+      const row = list.slice(i * columns, (i + 1) * columns);
+      const filled = Array.from({ length: columns }, (_, j) => row.at(j));
+      return cells(
+        filled.map((x) =>
+          x ? `${fromNotation(x[0])} = **${fromNotation(x[1])}**` : "",
+        ),
+        width,
+        { height: 18 },
+      );
+    }),
+    width,
+  );
 
-const CHARTS: Partial<Record<string, () => Piece[]>> = {
-  squares: () => rows(grid(SQUARES, 3)),
-  cubes: () => [
-    title("Cubes"),
-    ...rows(grid(CUBES, 3)),
-    title("Powers of 2"),
-    ...rows(grid(POWERS_OF_2, 3)),
+const titled = (name: string, inner: Piece[], width: number) =>
+  stack([title(name, width), ...inner]);
+
+const CHARTS: Partial<Record<string, (width: number) => Piece[]>> = {
+  squares: (width) => equations(SQUARES, 4, width),
+  cubes: (width) => [
+    title("Cubes", width),
+    ...equations(CUBES, 4, width),
+    title("Powers of 2", width),
+    ...equations(POWERS_OF_2, 4, width),
   ],
-  primes: () =>
+  primes: (width) =>
     rows(
       PRIMES.map(({ ten, primes }) =>
-        cells([ten, ...[0, 1, 2, 3].map((i) => primes.at(i) ?? "")], {
+        cells([ten, ...[0, 1, 2, 3].map((i) => primes.at(i) ?? "")], width, {
           size: 11,
-          weights: [400, 700, 700, 700, 700],
+          weights: [400, 600, 600, 600, 600],
+          height: 20,
         }),
       ),
+      width,
     ),
-  roman: () => [
-    ...rows(grid(ROMAN, 4)),
-    title("Fours and nines"),
-    ...rows(grid(FOURS_AND_NINES, 3)),
+  roman: (width) => [
+    ...equations(ROMAN, 4, width),
+    title("Fours and nines", width),
+    ...equations(FOURS_AND_NINES, 3, width),
   ],
-  div: () => {
+  div: (width) => {
     const list = DIVISIBILITY.map(([divisor, rule, remainder]) => {
-      const number = typeset(divisor.toString(), {
-        size: 12,
-        width: 20,
-        weight: 700,
-      });
-      const block = typeset(remainder ? `${rule} *` : rule, {
-        size: 10,
-        width: COLUMN - 28,
-      });
-      return piece(block.height + 6, (pdf, x, y) => {
-        const baseline = y + 3 + block.lines[0].baseline;
-        draw(pdf, number, x + 10, baseline - number.baseline, "center");
-        draw(pdf, block, x + 26, y + 3);
+      const number = write(divisor.toString(), 24, { size: 12, weight: 700 });
+      const block = write(remainder ? `${rule} *` : rule, width - 34);
+      return piece(block.height + 8, (pdf, x, y) => {
+        const baseline = y + 4 + block.lines[0].baseline;
+        draw(pdf, number, x + 12, baseline - number.baseline, "center");
+        draw(pdf, block, x + 34, y + 4);
       });
     });
     return [
-      ...rows(list),
-      textPiece("* This rule also finds the remainder.", { size: 9.5 }),
+      ...rows(list, width),
+      textPiece("* This rule also finds the remainder.", width, {
+        size: 9,
+        gray: SOFT,
+      }),
     ];
   },
-  count: () => [
-    textPiece("Here are the same numbers in three bases.", { keep: true }),
+  count: (width) => [
+    textPiece("Here are the same numbers in three bases.", width, {
+      keep: true,
+    }),
     ...rows(
       COUNTING.map((row, i) =>
-        cells(row, i ? { size: 11 } : { weights: [700, 700, 700] }),
-      ),
-    ),
-  ],
-  fdp: () =>
-    DECIMAL_FAMILIES.flatMap(({ name, fractions }) => [
-      title(name),
-      ...rows(
-        fractions.map(([top, bottom]) =>
-          cells(
-            [
-              `{${top.toString()}/${bottom.toString()}}`,
-              decimalOf(top, bottom),
-              percentOf(top, bottom),
-            ].map((x) => fromNotation(x)),
-            { weights: [700, 400, 400], size: 11 },
-          ),
+        cells(
+          row,
+          width,
+          i ? { size: 10.5 } : { weights: [600, 600, 600], height: 18 },
         ),
       ),
-    ]),
+      width,
+    ),
+  ],
+  fdp: (width) =>
+    grid(DECIMAL_FAMILIES, 2, width, ({ name, fractions }, own) =>
+      titled(
+        name,
+        rows(
+          fractions.map(([top, bottom]) =>
+            cells(
+              [
+                `{${top.toString()}/${bottom.toString()}}`,
+                decimalOf(top, bottom),
+                percentOf(top, bottom),
+              ].map((x) => fromNotation(x)),
+              own,
+              { weights: [600, 400, 400], size: 10.5 },
+            ),
+          ),
+          own,
+        ),
+        own,
+      ),
+    ),
 };
 
 /** One below each digit that turns into another. */
-const arrows = (count: number) =>
+const arrows = (count: number, width: number) =>
   piece(
     13,
     (pdf, x, y) => {
       for (let i = 0; i < count; i++)
         pdf.path(
           "M0 0L0 11M-3.5 7.5L0 11L3.5 7.5",
-          { x: x + ((i + 0.5) * COLUMN) / count, y, scale: 1 },
+          { x: x + ((i + 0.5) * width) / count, y, scale: 1 },
           { stroke: 0, width: 1 },
         );
     },
     { gap: 1 },
   );
 
-/** What the trick looks like at a glance. */
-const lead = (section: LessonSection): Piece[] => {
-  const { formula, parts, letters, groups, picture, caption, rightToLeft } =
-    section;
-  const inside: Piece[] = [
-    ...(formula ?? []).map((line) => centered(line, 15)),
+const MOST_FORMULA = 330;
+
+/** What the letters, parts and digits of a formula are, below it. */
+const formulaPiece = (section: LessonSection, width: number) => {
+  const { formula, parts, letters, groups, rightToLeft } = section;
+  const narrow = Math.min(width, MOST_FORMULA);
+  // Two stand evenly around the middle of the formula.
+  const shares = parts?.map(([name, math]) =>
+    parts.length === 2 ? 1 : Math.max(mathWidth(name), mathWidth(math), 2),
+  );
+  const inMiddle = (inner: Piece): Piece => ({
+    ...inner,
+    draw: (pdf, x, y) => {
+      inner.draw(pdf, x + (width - narrow) / 2, y);
+    },
+  });
+  const pieces = [
+    ...(formula ?? []).map((line) =>
+      centered(line, width, 17, { weight: 500, gap: 7 }),
+    ),
     ...(parts
       ? [
           cells(
             parts.map(([name]) => name),
-            {
-              size: 9.5,
-              shares: parts.map(([name, math]) =>
-                Math.max(mathWidth(name), mathWidth(math), 2),
-              ),
-              gap: 0,
-            },
+            narrow,
+            { size: 9, shares, gray: SOFT },
           ),
           cells(
             parts.map(([, math]) => math),
-            {
-              size: 11.5,
-              shares: parts.map(([name, math]) =>
-                Math.max(mathWidth(name), mathWidth(math), 2),
-              ),
-              gap: 4,
-            },
+            narrow,
+            { size: 12, shares, gap: 6 },
           ),
+        ].map(inMiddle)
+      : []),
+    ...(groups
+      ? [
+          cells(
+            groups.map(([from]) => from),
+            narrow,
+            { size: 13 },
+          ),
+          arrows(groups.length, narrow),
+          cells(
+            groups.map(([, to]) => to),
+            narrow,
+            { size: 13, weights: groups.map(() => 600 as const), gap: 6 },
+          ),
+        ].map(inMiddle)
+      : []),
+    ...(letters ?? []).map((letter) =>
+      centered(letter, width, 9.5, { gap: 3 }),
+    ),
+    ...(rightToLeft
+      ? [
+          centered("Write the answer from right to left.", width, 9.5, {
+            gray: SOFT,
+          }),
         ]
       : []),
-    ...(letters ?? []).map((letter) => centered(letter, 10, 2)),
   ];
-  const framed = inside.length
-    ? [onPale(stack(inside, { inset: 8, gap: 10 }))]
-    : [];
+  return pieces.length ? stack(pieces) : null;
+};
+
+const TALLEST_PICTURE = 108;
+
+const picturePiece = (
+  { picture, caption }: LessonSection,
+  width: number,
+): Piece | null => {
   const drawing = picture ? paperPicture(picture) : null;
-  const scale = drawing ? Math.min(0.62, COLUMN / drawing.width) : 1;
   const words = [
     ...(drawing?.caption ? [fromNotation(drawing.caption)] : []),
     ...(caption ? [caption] : []),
-  ].map((line) => centered(line, TEXT));
+  ].map((line) =>
+    textPiece(line, width, { size: 9.5, align: "center", gap: 3 }),
+  );
+  const scale = drawing
+    ? Math.min(0.62, width / drawing.width, TALLEST_PICTURE / drawing.height)
+    : 1;
   const pieces = [
-    ...framed,
-    ...(groups
+    ...(drawing
       ? [
-          stack(
-            [
-              cells(
-                groups.map(([from]) => from),
-                { size: 13 },
-              ),
-              arrows(groups.length),
-              cells(
-                groups.map(([, to]) => to),
-                { size: 13, weights: groups.map(() => 700 as const) },
-              ),
-            ],
-            { gap: 10 },
-          ),
+          piece(drawing.height * scale, (pdf, x, y) => {
+            const left = x + (width - drawing.width * scale) / 2;
+            drawing.draw(pdf, left, y, scale);
+          }),
         ]
       : []),
-    ...(drawing || words.length
-      ? [
-          stack(
-            [
-              ...(drawing
-                ? [
-                    piece(drawing.height * scale, (pdf, x, y) => {
-                      const left = x + (COLUMN - drawing.width * scale) / 2;
-                      drawing.draw(pdf, left, y, scale);
-                    }),
-                  ]
-                : []),
-              ...words,
-            ],
-            { gap: 10 },
-          ),
-        ]
-      : []),
-    ...(rightToLeft
-      ? [textPiece("Write the answer from right to left.", { gap: 10 })]
-      : []),
+    ...words,
   ];
-  // It belongs to what comes next, such as the steps.
-  return pieces.map((x) => ({ ...x, keep: true }));
+  return pieces.length ? stack(pieces) : null;
+};
+
+/** What the trick looks like at a glance: the formula, and a picture beside it. */
+const lead = (section: LessonSection, width: number): Piece[] => {
+  const inset = 9;
+  const pictureWidth = section.picture ? width * 0.42 : width;
+  const picture = picturePiece(section, pictureWidth - 2 * inset);
+  if (!picture || !section.picture) {
+    const parts = [formulaPiece(section, width), picture].filter(
+      (x) => x !== null,
+    );
+    return parts.length
+      ? [{ ...onPale(stack(parts), width, inset), keep: true }]
+      : [];
+  }
+  const formula = formulaPiece(section, width - pictureWidth);
+  const inner = formula
+    ? beside(
+        [
+          { piece: formula, x: 0 },
+          { piece: picture, x: width - pictureWidth + inset },
+        ],
+        { isMiddle: true },
+      )
+    : beside([{ piece: picture, x: (width - pictureWidth) / 2 + inset }]);
+  return [{ ...onPale(inner, width, inset), keep: true }];
 };
 
 const CELL = 24;
 
 /** A rectangle cut into pieces, each its row times its column. */
-const areaBox = ({
-  top,
-  left,
-  cells: inner,
-}: NonNullable<LessonIdea["box"]>) => {
-  const style = { size: 11, width: 90 };
-  const sides = left.map((side) => typeset(side, { ...style, weight: 600 }));
-  const tops = top.map((side) => typeset(side, { ...style, weight: 600 }));
-  const blocks = inner.map((row) => row.map((cell) => typeset(cell, style)));
-  const start = Math.max(...sides.map(({ width }) => width)) + 6;
-  const width = Math.min(
+const areaBox = (
+  { top, left, cells: inner }: NonNullable<LessonIdea["box"]>,
+  width: number,
+) => {
+  const style = { size: 10.5 };
+  const sides = left.map((x) => write(x, 90, { ...style, weight: 600 }));
+  const tops = top.map((x) => write(x, 90, { ...style, weight: 600 }));
+  const blocks = inner.map((row) => row.map((cell) => write(cell, 90, style)));
+  const start = Math.max(...sides.map((side) => side.width)) + 6;
+  const cellWidth = Math.min(
     64,
     Math.max(
       40,
@@ -401,10 +507,10 @@ const areaBox = ({
   );
   const above = 16;
   return piece(above + left.length * CELL, (pdf, x, y) => {
-    const x0 = x + (COLUMN - start - width * top.length) / 2 + start;
+    const x0 = x + (width - start - cellWidth * top.length) / 2 + start;
     const y0 = y + above;
     tops.forEach((block, i) => {
-      draw(pdf, block, x0 + (i + 0.5) * width, y, "center");
+      draw(pdf, block, x0 + (i + 0.5) * cellWidth, y, "center");
     });
     const middleOf = (block: Block, row: number) =>
       y0 + (row + 0.5) * CELL - block.height / 2;
@@ -413,52 +519,42 @@ const areaBox = ({
     });
     blocks.forEach((row, i) => {
       row.forEach((block, j) => {
-        const cellX = x0 + j * width;
-        pdf.frame(cellX, y0 + i * CELL, width, CELL);
-        draw(pdf, block, cellX + width / 2, middleOf(block, i), "center");
+        const cellX = x0 + j * cellWidth;
+        pdf.frame(cellX, y0 + i * CELL, cellWidth, CELL);
+        draw(pdf, block, cellX + cellWidth / 2, middleOf(block, i), "center");
       });
     });
   });
 };
 
-/** With more room below the last piece than between them. */
-const endWith = (pieces: Piece[], gap: number) =>
-  pieces.map((x, i) => (i < pieces.length - 1 ? x : { ...x, gap }));
+const idea = (
+  { title: name, text, box, math, after }: LessonIdea,
+  width: number,
+) =>
+  stack([
+    title(name, width),
+    ...text.map((line) => textPiece(line, width, { gap: 6 })),
+    ...(box ? [areaBox(box, width)] : []),
+    ...(math
+      ? [
+          onPale(
+            stack(math.map((line) => centered(line, width, 12))),
+            width,
+            7,
+            6,
+          ),
+        ]
+      : []),
+    ...(after ?? []).map((line) => textPiece(line, width, { gap: 6 })),
+  ]);
 
-const idea = ({ title: name, text, box, math, after }: LessonIdea) =>
-  endWith(
-    [
-      title(name),
-      ...text.map((line, i) =>
-        textPiece(line, {
-          gap: 5,
-          keep: i === text.length - 1 && Boolean(box ?? math),
-        }),
-      ),
-      ...(box ? [areaBox(box)] : []),
-      ...(math
-        ? [
-            onPale(
-              stack(
-                math.map((line) => centered(line, 12.5)),
-                { inset: 7 },
-              ),
-            ),
-          ]
-        : []),
-      ...(after ?? []).map((line) => textPiece(line, { gap: 5 })),
-    ],
-    11,
-  );
-
-const INDENT = 17;
 const TILE = 14;
 
 /** The digits of the answer so far. The new ones are dark. */
 const tiles = (soFar: string) => {
   const list = parseSoFar(soFar).map(({ text, isNew }) => {
     const block = text
-      ? typeset(fromNotation(text), { size: 9.5, width: 60, weight: 700 })
+      ? write(fromNotation(text), 60, { size: 9, weight: 600 })
       : null;
     return { block, isNew, width: Math.max(TILE - 1, (block?.width ?? 0) + 5) };
   });
@@ -480,7 +576,7 @@ const tiles = (soFar: string) => {
             pdf,
             block,
             x + own / 2,
-            y + (height - block.height) / 2,
+            y + (height - block.height) / 2 + 0.8,
             "center",
             isNew ? 1 : 0,
           );
@@ -524,304 +620,370 @@ const arcProblem = (problem: string, arcs: [number, number][]) => {
   };
 };
 
-const BETWEEN = 3;
-/** A worked problem up to this height is never cut in two. */
-const WHOLE = 190;
+const BADGE = 15;
+/** Where the words of a step start. */
+const INDENT = 24;
 
-/** A step: its number, its words, and what it does to the problem. */
-const stepPiece = (step: LessonStep, number: number, problem: string) => {
-  const label = typeset(`${number.toString()}.`, {
-    size: TEXT,
-    width: INDENT,
-    weight: 700,
-  });
+const badge = (pdf: Pdf, number: number, x: number, middle: number) => {
+  const outline = rectPath(0, 0, BADGE, BADGE, BADGE / 2);
+  const at = { x, y: middle - BADGE / 2, scale: 1 };
+  pdf.path(outline, at, { fill: 0.2 });
+  const block = write(number.toString(), BADGE, { size: 9, weight: 700 });
+  const top = middle + 3.2 - block.baseline;
+  draw(pdf, block, x + BADGE / 2, top, "center", 1);
+};
+
+/** A step: its number, its words, what to write, and what that does to the answer. */
+const stepPiece = (
+  step: LessonStep,
+  number: number,
+  problem: string,
+  width: number,
+) => {
   const asides = [
     ...(step.arcs ? [arcProblem(problem, step.arcs)] : []),
     ...(step.soFar ? [tiles(step.soFar)] : []),
   ].filter((x) => x !== null);
-  const words = step.do
-    ? typeset(step.do, { size: TEXT, width: COLUMN - INDENT })
-    : null;
-  const asideWidth = Math.max(0, ...asides.map(({ width }) => width + 8));
+  const wordsWidth = (width - INDENT) * 0.5;
+  const mathX = step.do ? INDENT + wordsWidth + 16 : INDENT;
+  const asideWidth = Math.max(0, ...asides.map((x) => x.width + 12));
+  const words = step.do ? write(step.do, wordsWidth) : null;
   const math = step.math.length
-    ? typeset(
+    ? write(
         step.math.map((line) => [line]),
-        { size: TEXT, width: COLUMN - INDENT - asideWidth },
+        width - mathX - asideWidth,
+        { size: 10.5 },
       )
     : null;
-  const top = words ? words.height + BETWEEN : 0;
   const asideHeight = asides.reduce((sum, x) => sum + x.height + 3, -3);
-  const first = words ?? math;
+  // Words and math share their first baseline.
+  const texts = [words, math].filter((x) => x !== null);
+  const first = Math.max(11, ...texts.map((x) => x.lines[0].baseline));
+  const inner = Math.max(
+    BADGE,
+    asideHeight,
+    ...texts.map((x) => first - x.lines[0].baseline + x.height + 1),
+  );
+  const pad = 5;
   return piece(
-    Math.max(top + Math.max(math?.height ?? 0, asideHeight), label.height),
+    inner + 2 * pad,
     (pdf, x, y) => {
-      const baseline = first ? first.lines[0].baseline : label.baseline;
-      draw(pdf, label, x, y + baseline - label.baseline);
-      if (words) draw(pdf, words, x + INDENT, y);
-      if (math) draw(pdf, math, x + INDENT, y + top);
-      let asideTop = y + top;
+      const baseline = y + pad + first;
+      badge(pdf, number, x, baseline - 3.6);
+      if (words)
+        draw(pdf, words, x + INDENT, baseline - words.lines[0].baseline);
+      if (math) draw(pdf, math, x + mathX, baseline - math.lines[0].baseline);
+      let top = y + pad;
       for (const aside of asides) {
-        aside.draw(pdf, x + COLUMN, asideTop);
-        asideTop += aside.height + 3;
+        aside.draw(pdf, x + width, top);
+        top += aside.height + 3;
       }
     },
-    { gap: 6, keep: true },
+    { gap: 0, keep: true },
   );
 };
 
-/** A worked problem: above a line the problem, then the steps, then the answer. */
-const worked = (
-  { problem, given, steps, answer }: WorkedProblem,
-  label: string,
-): Piece[] => {
-  const head = stack(
-    [
-      textPiece(label, { size: 9.5, gap: 2 }),
-      textPiece(problem, { size: 12, weight: 600, gap: 3 }),
-      ...(given ? [textPiece(given, { size: 10 })] : []),
-    ],
-    { gap: 7 },
-  );
-  const result = typeset([["Answer:", { text: answer, weight: 700 }]], {
-    size: 11,
-    width: COLUMN - INDENT,
-    gap: 0,
-  });
-  const lines = steps.map((step, i) => stepPiece(step, i + 1, problem));
-  const isWhole = head.height + heightOf(lines) + result.height < WHOLE;
+const answerItems = (answer: string): Item[][] => [
+  ["Answer:", { text: answer, weight: 700 }],
+];
+
+/** The example that has every step in words. */
+const worked = (example: WorkedProblem, width: number): Piece[] => {
+  const { problem, given, steps, answer } = example;
+  const lines = steps.map((step, i) => stepPiece(step, i + 1, problem, width));
+  const result = write(answerItems(answer), width, { size: 11 });
   return [
-    {
-      ...head,
-      height: head.height + 3,
-      keep: true,
-      draw: (pdf, x, y) => {
-        head.draw(pdf, x, y);
-        pdf.line(x, y + head.height + 2, COLUMN, LINE);
-      },
-    },
-    ...lines.map((line, i) => ({
-      ...line,
-      // A long one can go on in the next column, but not with a lonely first or last step.
-      keep: isWhole || !i || i >= steps.length - 2,
-    })),
+    textPiece("Example", width, { size: 9, gray: SOFT, gap: 3, keep: true }),
+    textPiece(problem, width, { size: 13, weight: 600, gap: 5, keep: true }),
+    ...(given ? [textPiece(given, width, { gap: 5, keep: true })] : []),
+    ...rows(lines, width).map((x) => ({ ...x, gap: 0, keep: true })),
     piece(
-      result.height,
+      result.height + 7,
       (pdf, x, y) => {
-        draw(pdf, result, x + INDENT, y);
+        pdf.shade(x, y, width, 0.5, HAIR);
+        const mathX = INDENT + (width - INDENT) * 0.5 + 16;
+        const left = steps.some((step) => step.do) ? mathX : INDENT;
+        draw(pdf, result, x + left, y + 7);
       },
-      { gap: 14 },
+      { gap: 16 },
     ),
   ];
 };
 
-const bullets = (lines: string[]) =>
-  lines.map((line, i) => {
-    const block = typeset(line, { size: TEXT, width: COLUMN - 11 });
+/** Another problem of the same kind, whose steps are the same. */
+const shortExample = (
+  { when, problem, given, steps, answer }: WorkedProblem & { when: string },
+  width: number,
+) => {
+  const indent = 13;
+  const lines = steps.map((step, i) => {
+    const number = write((i + 1).toString(), indent, {
+      size: 8.5,
+      weight: 600,
+    });
+    const text = [
+      ...(step.do ? [[step.do]] : []),
+      ...step.math.map((x) => [x]),
+    ];
+    const block = write(text, width - indent, { size: 9.5 });
     return piece(
       block.height,
       (pdf, x, y) => {
-        const dot = y + block.lines[0].baseline - 0.24 * TEXT;
-        pdf.shade(x + 1.5, dot - 1.6, 3.2, 3.2, 0);
+        const top = y + block.lines[0].baseline - number.baseline;
+        draw(pdf, number, x, top, "left", 0.45);
+        draw(pdf, block, x + indent, y);
+      },
+      { gap: 4 },
+    );
+  });
+  const result = write(answerItems(answer), width - indent, { size: 9.5 });
+  return stack([
+    textPiece(when, width, { size: 9, gray: SOFT, gap: 2 }),
+    textPiece(problem, width, { size: 10.5, weight: 600, gap: 5 }),
+    ...(given ? [textPiece(given, width, { size: 9.5, gap: 4 })] : []),
+    ...lines,
+    piece(result.height, (pdf, x, y) => {
+      draw(pdf, result, x + indent, y);
+    }),
+  ]);
+};
+
+const bullets = (lines: string[], width: number) =>
+  lines.map((line) => {
+    const block = write(line, width - 11);
+    return piece(
+      block.height,
+      (pdf, x, y) => {
+        const dot = y + block.lines[0].baseline - 0.28 * TEXT;
+        pdf.path(
+          rectPath(0, 0, 3.4, 3.4, 1.7),
+          { x: x + 1, y: dot - 1.7, scale: 1 },
+          { fill: 0 },
+        );
         draw(pdf, block, x + 11, y);
       },
-      // The example after them shows when to use it.
-      { gap: i < lines.length - 1 ? 3 : 10, keep: true },
+      { gap: 3 },
     );
   });
 
-const table = ({
-  title: name,
-  rows: list,
-}: NonNullable<LessonSection["table"]>) => {
-  const widest = Math.max(...list.map(([a, b]) => mathWidth(a) + mathWidth(b)));
-  const columns = widest < 9 ? 2 : 1;
-  const halves =
-    columns === 1
-      ? list.map((row) => [row])
-      : Array.from({ length: Math.ceil(list.length / 2) }, (_, i) =>
-          list.slice(2 * i, 2 * i + 2),
-        );
-  return [
-    title(name),
-    ...rows(
-      halves.map((pairs) => {
-        const width = COLUMN / columns - (columns > 1 ? 8 : 0);
-        const blocks = pairs.map(([when, value]) => ({
-          when: typeset(when, { size: 10, width: width * 0.6 }),
-          value: typeset(value, { size: 10, width: width * 0.62, weight: 600 }),
-        }));
-        const height =
-          Math.max(
-            ...blocks.flatMap(({ when, value }) => [when.height, value.height]),
-          ) + 6;
-        return piece(height, (pdf, x, y) => {
-          blocks.forEach(({ when, value }, i) => {
-            const left = x + (i * COLUMN) / columns + (i ? 8 : 0);
-            draw(pdf, when, left, y + (height - when.height) / 2);
-            draw(
-              pdf,
-              value,
-              left + width,
-              y + (height - value.height) / 2,
-              "right",
-            );
-          });
-        });
-      }),
+const table = (
+  { title: name, rows: list }: NonNullable<LessonSection["table"]>,
+  width: number,
+) => {
+  const size = 9.5;
+  const widthOf = (text: string) => write(text, 9999, { size }).width;
+  const [first, second] = [0, 1].map((i) =>
+    Math.max(...list.map((row) => widthOf(row[i]))),
+  );
+  const widest = first + 14 + second;
+  const columns = [4, 3, 2].find((n) => columnWidth(width, n) > widest) ?? 1;
+  const own = columnWidth(width, columns);
+  // The second part stands close to the first, so that the eye finds it.
+  const middle = Math.min(first, own * 0.6) + 14;
+  // One below another in each column, as on the screen.
+  const height = Math.ceil(list.length / columns);
+  const lines = Array.from({ length: height }, (_, i) =>
+    beside(
+      list
+        .filter((_, j) => j % height === i)
+        .map(([when, value], j) => {
+          const a = write(when, middle - 14, { size });
+          const b = write(value, own - middle, { size, weight: 600 });
+          const tallest = Math.max(a.height, b.height) + 7;
+          return {
+            x: j * (own + COLUMN_GAP),
+            piece: piece(tallest, (pdf, x, y) => {
+              draw(pdf, a, x, y + (tallest - a.height) / 2);
+              draw(pdf, b, x + middle, y + (tallest - b.height) / 2);
+              if (i < height - 1) pdf.shade(x, y + tallest, own, 0.5, HAIR);
+            }),
+          };
+        }),
+      { gap: 0 },
     ),
-  ];
+  );
+  return titled(name, lines, width);
 };
 
-const readSection = (section: LessonSection): Piece[] => {
-  const { label, learn, useWhen, chart, steps, examples } = section;
-  const chartRows = chart ? CHARTS[chart]?.() : undefined;
-  return [
-    ...(label ? [sectionName(label)] : []),
-    ...lead(section),
-    ...(learn ?? []).flatMap(idea),
-    ...(useWhen ? [title("Use it when"), ...bullets(useWhen)] : []),
-    ...(chartRows ?? []),
-    ...(steps.length ? worked(section, "Example") : []),
-    ...(section.table ? table(section.table) : []),
-    ...(section.tip ? [title("Tip"), textPiece(section.tip, { gap: 12 })] : []),
-    ...(examples ?? []).flatMap((example) => worked(example, example.when)),
-    ...(section.why && !(learn && !steps.length)
+const LONG_PROBLEM = 15;
+
+interface Part {
+  main: Piece[];
+  /** Can go on the next page, where the heading says what they belong to. */
+  more: Piece[];
+  heading: (isApart: boolean) => Piece;
+}
+
+const readSection = (section: LessonSection, width: number): Part => {
+  const { label, learn, useWhen, chart, steps, examples, tip, why } = section;
+  const chartRows = chart ? CHARTS[chart]?.(width) : undefined;
+  // With ideas and no steps, it only repeats the ideas.
+  const reasons = why && !(learn && !steps.length) ? why : undefined;
+  const half = (name: string, lines: string[]) => (own: number) =>
+    stack([
+      title(name, own),
+      ...lines.map((line) => textPiece(line, own, { gap: 4 })),
+    ]);
+  const notes = [
+    ...(tip ? [half("Tip", [tip])] : []),
+    ...(reasons ? [half("Why it works", reasons)] : []),
+  ];
+  const isLong = examples?.some(({ problem, steps: own }) =>
+    [problem, ...own.flatMap(({ math }) => math)].some(
+      (text) => mathWidth(text) > LONG_PROBLEM,
+    ),
+  );
+  const columns = examples?.length === 3 && !isLong ? 3 : 2;
+  const main = [
+    ...(label ? [sectionName(label, width)] : []),
+    ...lead(section, width),
+    ...(useWhen
       ? [
-          title("Why it works"),
-          ...section.why.map((line, i, { length }) =>
-            textPiece(line, { gap: i < length - 1 ? 3 : 12 }),
-          ),
+          {
+            ...stack([title("Use it when", width), ...bullets(useWhen, width)]),
+            gap: 14,
+            keep: true,
+          },
         ]
       : []),
+    ...(learn ? grid(learn, learn.length > 1 ? 2 : 1, width, idea, 16) : []),
+    ...(chartRows ?? []),
+    ...(steps.length ? worked(section, width) : []),
+    ...(section.table ? [{ ...table(section.table, width), gap: 16 }] : []),
+    ...(notes.length
+      ? grid(notes, notes.length, width, (make, own) => make(own), 16)
+      : []),
   ];
+  return {
+    main,
+    more: examples ? grid(examples, columns, width, shortExample, 16) : [],
+    heading: (isApart) => ({
+      ...title(
+        isApart && label ? `More examples: ${label}` : "More examples",
+        width,
+      ),
+      gap: 7,
+    }),
+  };
 };
 
 /** A page can say something new that paper can't show yet. The rest is still worth printing. */
-const readSafely = (section: LessonSection) => {
+const readSafely = (section: LessonSection, width: number): Part[] => {
   try {
-    return readSection(section);
+    return [readSection(section, width)];
   } catch (error) {
     console.error(`can't print ${section.label ?? "a section"}`, error);
     return [];
   }
 };
 
-const sectionName = (label: string) => {
-  const block = typeset(label, { size: 13, width: COLUMN - 12, weight: 700 });
-  return piece(
-    block.height + 7,
-    (pdf, x, y) => {
-      pdf.shade(x, y, COLUMN, block.height + 7, 0.25);
-      draw(pdf, block, x + 6, y + 3.5, "left", 1);
-    },
-    { gap: 9, keep: true },
-  );
-};
+const sectionName = (label: string, width: number) =>
+  textPiece(label, width, { size: 14, weight: 700, gap: 7, keep: true });
 
-const heightOf = (pieces: Piece[]) =>
-  pieces.reduce(
-    (sum, x, i) => sum + x.height + (i < pieces.length - 1 ? x.gap : 0),
-    0,
-  );
+const BETWEEN_SECTIONS = 10;
 
-/** Pieces that stay in one column, unless they are too tall for any. */
-const groupsOf = (pieces: Piece[]) => {
-  const groups: Piece[][] = [[]];
-  pieces.forEach((x, i) => {
-    const last = groups[groups.length - 1];
-    const follows = i > 0 && pieces[i - 1].keep;
-    if (last.length && (!follows || heightOf([...last, x]) > PAGE))
-      groups.push([x]);
-    else last.push(x);
-  });
-  return groups;
-};
-
-/** Fills columns of these heights, in order. Null if there are too few. */
-const fill = (groups: Piece[][], heights: number[]) => {
-  const columns: Piece[][] = [[]];
-  for (const group of groups) {
-    const last = columns[columns.length - 1];
-    const isFull =
-      last.length > 0 &&
-      heightOf([...last, ...group]) > heights[columns.length - 1];
-    if (isFull) columns.push([...group]);
-    else last.push(...group);
-  }
-  return columns.length <= heights.length ? columns : null;
-};
-
-/** As few pages as possible, the last with two columns of about the same height. */
-const arrange = (groups: Piece[][], room: number) => {
-  const heights = [room, room];
-  while (!fill(groups, heights)) heights.push(PAGE, PAGE);
-  const last = heights[heights.length - 1];
-  let low = last;
-  while (low > 40) {
-    const lower = [...heights.slice(0, -2), low - 6, low - 6];
-    const columns = fill(groups, lower);
-    // A piece that is taller than its column would stick out.
-    if (!columns || columns.some((x, i) => heightOf(x) > lower[i] + 1)) break;
-    low -= 6;
-  }
-  return fill(groups, [...heights.slice(0, -2), low, low]) ?? [];
-};
-
-const CODE_SIZE = 42;
-/** A topic doesn't start with less room than this on a page. */
-const LEAST_ROOM = 230;
-
-/** Each topic as its page teaches it. A code beside its name opens the page on a phone. */
-export const drawExplanations = (
-  pdf: Pdf,
-  print: Printed,
-  topics: Pick<Trick, "name" | "category_name" | "title" | "lesson">[],
-) => {
-  const first = pdf.count;
-  let y = Infinity;
-  const addPage = () => {
-    pdf.addPage();
-    y = NEXT_TOP;
+/** Where each piece goes. Everything of a part up to its worked example stays on one page if it can. */
+const paginate = (parts: Part[], first: number, others: number) => {
+  const pages: { piece: Piece; y: number }[][] = [[]];
+  let room = first;
+  let y = 0;
+  const isEmpty = () => !pages[pages.length - 1].length;
+  const nextPage = () => {
+    pages.push([]);
+    room = others;
+    y = 0;
   };
-  addPage();
-  heading(pdf, print, "Explanations", "How to solve the problems of the quiz");
-  y = 92;
-  topics.forEach((trick, i) => {
-    const { title: topic, lesson } = trick;
-    const width = WIDTH - CODE_SIZE - 70;
-    const titleBlock = typeset(topic, { size: 17, width, weight: 700 });
-    const ideaBlock = typeset(lesson.idea, { size: 11, width });
-    const head = Math.max(titleBlock.height + 4 + ideaBlock.height, CODE_SIZE);
-    const groups = groupsOf(lesson.sections.flatMap(readSafely));
-    const least = Math.max(LEAST_ROOM, ...groups.slice(0, 1).map(heightOf));
-    if (i && LAST - y - head - 28 < least) addPage();
-    else if (i) {
-      pdf.line(MARGIN, y, WIDTH, 1.2);
-      y += 14;
+  const fits = (pieces: Piece[]) => y + heightOf(pieces) <= room;
+  const place = (pieces: Piece[]) => {
+    for (const one of pieces) {
+      pages[pages.length - 1].push({ piece: one, y });
+      y += one.height + one.gap;
     }
-    draw(pdf, titleBlock, MARGIN, y);
-    draw(pdf, ideaBlock, MARGIN, y + titleBlock.height + 4);
-    const right = MARGIN + WIDTH;
-    drawCode(pdf, trickPath(trick), right, y, CODE_SIZE);
-    y += head + 14;
-
-    const columns = arrange(groups, LAST - y);
-    let end = y;
-    columns.forEach((pieces, column) => {
-      if (column && column % 2 === 0) {
-        addPage();
-        end = y;
+  };
+  for (const { main, more, heading } of parts) {
+    if (!isEmpty()) y += BETWEEN_SECTIONS;
+    if (!fits(main) && !isEmpty() && heightOf(main) <= others) nextPage();
+    if (fits(main)) place(main);
+    else {
+      // Too long for any page, so it breaks between groups that belong together.
+      const groups: Piece[][] = [[]];
+      main.forEach((one, i) => {
+        if (i && !main[i - 1].keep) groups.push([]);
+        groups[groups.length - 1].push(one);
+      });
+      for (const group of groups) {
+        if (!isEmpty() && !fits(group)) nextPage();
+        place(group);
       }
-      const x = MARGIN + (column % 2) * (COLUMN + COLUMN_GAP);
-      let top = y;
-      for (const part of pieces) {
-        part.draw(pdf, x, top);
-        top += part.height + part.gap;
+    }
+    more.forEach((row, i) => {
+      const own = i ? [row] : [heading(false), row];
+      if (fits(own) || isEmpty()) {
+        place(own);
+        return;
       }
-      end = Math.max(end, y + heightOf(pieces));
+      nextPage();
+      place([heading(true), row]);
     });
-    y = end + 18;
+  }
+  return pages;
+};
+
+/** From large print to the smallest that is still easy to read. */
+const SCALES = [1.12, 1.06, 1, 0.96, 0.92];
+const CODE_SIZE = 46;
+/** Where pages end, with some room above the footer. */
+const LAST = BOTTOM - 8;
+/** Where a topic that needs more pages goes on, below its name. */
+const GO_ON = NEXT_TOP + 24;
+
+type Topic = Pick<Trick, "name" | "category_name" | "title" | "lesson">;
+
+const drawTopic = (pdf: Pdf, trick: Topic) => {
+  const { title: topic, lesson } = trick;
+  const right = MARGIN + WIDTH;
+  const headWidth = WIDTH - 130;
+  const name = write(topic, headWidth, { size: 21, weight: 700 });
+  const about = write(lesson.idea, headWidth, { size: 11 });
+  const top = Math.max(NEXT_TOP + name.height + 6 + about.height, 96) + 16;
+
+  const plans = SCALES.map((scale) => ({
+    scale,
+    pages: paginate(
+      lesson.sections.flatMap((section) => readSafely(section, WIDTH / scale)),
+      (LAST - top) / scale,
+      (LAST - GO_ON) / scale,
+    ),
+  }));
+  const least = Math.min(...plans.map(({ pages }) => pages.length));
+  const plan = plans.find(({ pages }) => pages.length === least) ?? plans[0];
+
+  plan.pages.forEach((pieces, page) => {
+    pdf.addPage();
+    if (page) {
+      const again = write(topic, WIDTH, { size: 9.5, weight: 600 });
+      draw(pdf, again, MARGIN, NEXT_TOP - 4, "left", SOFT);
+    } else {
+      draw(pdf, name, MARGIN, NEXT_TOP - 2);
+      draw(pdf, about, MARGIN, NEXT_TOP + name.height + 4);
+      drawBrand(pdf, right, NEXT_TOP - 4);
+      drawCode(pdf, trickPath(trick), right, NEXT_TOP + 18, CODE_SIZE);
+      const online = write([["Practice"], ["it online"]], 60, { size: 8.5 });
+      const left = right - CODE_SIZE - 7;
+      draw(pdf, online, left, NEXT_TOP + 18, "right", SOFT);
+    }
+    const start = page ? GO_ON : top;
+    pdf.scaled(plan.scale, () => {
+      for (const { piece: one, y } of pieces)
+        one.draw(pdf, MARGIN / plan.scale, start / plan.scale + y);
+    });
   });
+};
+
+export const drawExplanations = (pdf: Pdf, print: Printed, topics: Topic[]) => {
+  const first = pdf.count;
+  for (const topic of topics) drawTopic(pdf, topic);
+  if (pdf.count === first) pdf.addPage();
   const pages = pdf.count - first;
   for (let page = 1; page <= pages; page++) {
     pdf.goTo(first + page - 1);

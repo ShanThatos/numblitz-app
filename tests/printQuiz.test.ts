@@ -116,3 +116,27 @@ test("counts by fives, and below five one by one", () => {
   ]);
   expect([2, 5, 7, 10].map((x) => nextCount(x, false))).toEqual([1, 4, 5, 5]);
 });
+
+test("puts mental math in even columns, and other problems below each other", () => {
+  const [mental] = list.filter(({ tab }) => tab === "mental");
+  const [other] = list.filter(({ tab }) => tab !== "mental");
+  const columnsOf = (name: string) => {
+    const questions = Array.from({ length: 6 }, () => ({
+      ...quiz.questions[0],
+      name,
+      question: "$12 × 11$",
+    }));
+    const box = jest.spyOn(Pdf.prototype, "box");
+    printQuiz(
+      { ...quiz, questions, topics: [{ name, count: 6 }], shuffled: false },
+      topics,
+    );
+    const starts = box.mock.calls.filter(
+      ([{ shapes }]) => shapes.map(({ char }) => char).join("") === "12×11=",
+    );
+    box.mockRestore();
+    return new Set(starts.map(([, x]) => Math.round(x))).size;
+  };
+  expect(columnsOf(mental.name)).toBe(2);
+  expect(columnsOf(other.name)).toBe(1);
+});

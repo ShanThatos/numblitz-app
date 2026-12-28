@@ -23,17 +23,9 @@ const SUBJECT_OPTIONS = [
   ["number_sense", SUBJECTS.number_sense],
   ["math", SUBJECTS.math],
 ] as const;
-const LENGTH_OPTIONS = [
-  ["full", "Full length"],
-  ["short", "Half length"],
-] as const;
-
 const SIZES = {
-  number_sense: {
-    full: "80 problems, 10 minutes",
-    short: "40 problems, 5 minutes",
-  },
-  math: { full: "50 problems, 40 minutes", short: "25 problems, 20 minutes" },
+  number_sense: "80 problems, 10 minutes",
+  math: "50 problems, 40 minutes",
 };
 
 const SAMPLES = {
@@ -51,7 +43,6 @@ const SAMPLES = {
 export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
   const [level, setLevel] = useState<Level>("elementary");
   const [subject, setSubject] = useState<Subject>("number_sense");
-  const [length, setLength] = useState<"full" | "short">("full");
   const make = useMakePrint();
   const print = useMutation({
     mutationFn: async () => {
@@ -64,7 +55,7 @@ export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
       const test = await make.mutateAsync({
         subject,
         level,
-        short: length === "short",
+        short: false,
       });
       const { test: pdf } = await makeFiles(test.id);
       if (pdf) savePdf("test", test, pdf);
@@ -87,17 +78,7 @@ export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
         value={subject}
         onChange={setSubject}
       />
-      {!isSample && (
-        <Choice
-          label="Length"
-          options={LENGTH_OPTIONS}
-          value={length}
-          onChange={setLength}
-        />
-      )}
-      <Text className="text-[15px] text-soft">
-        {SIZES[subject][isSample ? "full" : length]}
-      </Text>
+      <Text className="text-[15px] text-soft">{SIZES[subject]}</Text>
       <Button
         loading={print.isPending}
         onPress={() => {

@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import {
-  MOST_QUIZ_PROBLEMS,
-  PrintedQuiz,
-  QuizTopic,
-  useMakePrint,
-} from "~/api/prints";
+import { PrintedQuiz, QuizTopic, useMakePrint } from "~/api/prints";
 import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { Problem } from "~/components/screens/tournament/Problem";
@@ -20,15 +15,17 @@ import {
   nextCount,
   roomIn,
   setCount,
+  STEP,
   toggleTopic,
   totalOf,
 } from "~/lib/print/pick";
 import { useColors } from "~/lib/theme";
-import { Minus, Plus, X } from "lucide-react-native";
-import { View } from "react-native";
+import { cn } from "~/lib/utils";
+import { Minus, Plus, Trash2 } from "lucide-react-native";
+import { Pressable, View } from "react-native";
 import { Choice } from "./Choice";
 import { savePdf } from "./save";
-import { TopicPicker } from "./TopicPicker";
+import { countOf, TopicPicker } from "./TopicPicker";
 
 import type { PaperTopic } from "~/lib/print/quiz";
 
@@ -43,12 +40,14 @@ const Count = ({
   count,
   room,
   onChange,
+  onRemove,
 }: {
   title: string;
   count: number;
   /** How many more fit. */
   room: number;
   onChange: (count: number) => void;
+  onRemove: () => void;
 }) => {
   const colors = useColors();
   // While someone types, the box can be empty or too high.
@@ -59,15 +58,22 @@ const Count = ({
   };
   return (
     <View className="flex-row items-center">
-      <IconButton
-        icon={Minus}
-        label={`Fewer problems of ${title}`}
-        disabled={count <= 1}
-        className={count <= 1 ? "opacity-30" : ""}
-        onPress={() => {
-          step(false);
-        }}
-      />
+      {count <= STEP ? (
+        <IconButton
+          icon={Trash2}
+          label={`Take out ${title}`}
+          color={colors.soft}
+          onPress={onRemove}
+        />
+      ) : (
+        <IconButton
+          icon={Minus}
+          label={`Fewer problems of ${title}`}
+          onPress={() => {
+            step(false);
+          }}
+        />
+      )}
       <TextBox
         aria-label={`Problems of ${title}`}
         inputMode="numeric"
@@ -98,12 +104,26 @@ const Count = ({
   );
 };
 
+export interface QuizChoice {
+  topics: QuizTopic[];
+  order: "topics" | "shuffled";
+}
+
 /** For members: problems of the topics they pick. */
-export const CustomQuiz = () => {
+export const CustomQuiz = ({
+  choice: { topics, order },
+  onChange,
+}: {
+  /** Kept by the page, so that a look at the tests doesn't lose it. */
+  choice: QuizChoice;
+  onChange: (change: (now: QuizChoice) => QuizChoice) => void;
+}) => {
   const colors = useColors();
   const { data: tricks } = useTricks();
-  const [topics, setTopics] = useState<QuizTopic[]>([]);
-  const [order, setOrder] = useState<"topics" | "shuffled">("topics");
+  const setTopics = (change: (now: QuizTopic[]) => QuizTopic[]) => {
+    onChange((now) => ({ ...now, topics: change(now.topics) }));
+  };
+  const [isPicking, setIsPicking] = useState(false);
   const make = useMakePrint();
   const print = useMutation({
     mutationFn: async () => {
@@ -121,72 +141,94 @@ export const CustomQuiz = () => {
   };
   return (
     <View className="gap-3">
-      <Text className="text-lg leading-7">
-        Pick topics. The quiz comes with their explanations and an answer key.
-      </Text>
-      <TopicPicker picked={topics} onToggle={toggle} />
-      <View className="gap-3 pt-3">
-        <View className="flex-row items-baseline justify-between gap-3">
-          <Text role="heading" aria-level={2} className="text-xl font-bold">
-            Your quiz
-          </Text>
-          <Text className="text-[15px] text-soft">
-            {`${totalOf(topics).toString()} of ${MOST_QUIZ_PROBLEMS.toString()} problems`}
-          </Text>
+      {topics.length > 0 ? (
+        <View className="overflow-hidden rounded-[18px] border border-line bg-card">
+          {topics.map(({ name, count }) => {
+            const title =
+              tricks?.find((trick) => trick.name === name)?.title ?? name;
+            return (
+              <View
+                key={name}
+                className="flex-row items-center gap-2 border-b border-line py-2 pl-4 pr-1"
+              >
+                <Text className="flex-1 text-[17px] leading-6">{title}</Text>
+                <Count
+                  title={title}
+                  count={count}
+                  room={room}
+                  onChange={(next) => {
+                    setTopics((now) => setCount(now, name, next));
+                  }}
+                  onRemove={() => {
+                    toggle(name);
+                  }}
+                />
+              </View>
+            );
+          })}
+          <Pressable
+            role="button"
+            className="min-h-[52px] flex-row items-center gap-2 px-4 active:opacity-70 web:-outline-offset-2"
+            onPress={() => {
+              setIsPicking(true);
+            }}
+          >
+            <Plus size={20} strokeWidth={2.4} color={colors.fg} />
+            <Text className="flex-1 text-[17px] font-semibold">Add topics</Text>
+            <Text
+              className={cn(
+                "pr-1 text-[15px]",
+                room > 0 ? "text-soft" : "font-semibold",
+              )}
+            >
+              {`${countOf(totalOf(topics))}${room > 0 ? "" : " (the most)"}`}
+            </Text>
+          </Pressable>
         </View>
-        {topics.length > 0 ? (
-          <View className="overflow-hidden rounded-[18px] border border-line bg-card">
-            {topics.map(({ name, count }, i) => {
-              const title =
-                tricks?.find((trick) => trick.name === name)?.title ?? name;
-              return (
-                <View
-                  key={name}
-                  className={`flex-row items-center gap-1 py-1.5 pl-4 pr-1 ${i ? "border-t border-line" : ""}`}
-                >
-                  <Text className="flex-1 text-[17px] leading-6">{title}</Text>
-                  <Count
-                    title={title}
-                    count={count}
-                    room={room}
-                    onChange={(next) => {
-                      setTopics((now) => setCount(now, name, next));
-                    }}
-                  />
-                  <IconButton
-                    icon={X}
-                    label={`Take out ${title}`}
-                    color={colors.soft}
-                    onPress={() => {
-                      toggle(name);
-                    }}
-                  />
-                </View>
-              );
-            })}
-          </View>
-        ) : (
-          <Text className="text-soft">The topics you pick show up here.</Text>
-        )}
-        {topics.length > 1 && (
-          <Choice
-            label="Order"
-            options={ORDERS}
-            value={order}
-            onChange={setOrder}
-          />
-        )}
+      ) : (
+        <>
+          <Text className="text-lg leading-7">
+            Practice the topics you choose. The quiz comes with explanations and
+            an answer key.
+          </Text>
+          <Button
+            onPress={() => {
+              setIsPicking(true);
+            }}
+          >
+            Pick topics
+          </Button>
+        </>
+      )}
+      <TopicPicker
+        open={isPicking}
+        onClose={() => {
+          setIsPicking(false);
+        }}
+        picked={topics}
+        onToggle={toggle}
+      />
+      {topics.length > 1 && (
+        <Choice
+          label="Order"
+          options={ORDERS}
+          value={order}
+          onChange={(next) => {
+            onChange((now) => ({ ...now, order: next }));
+          }}
+        />
+      )}
+      {topics.length > 0 && (
         <Button
           loading={print.isPending}
-          disabled={!topics.length || print.isPending}
           onPress={() => {
             print.mutate();
           }}
         >
           Print a new quiz
         </Button>
-        <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
-      </View>
+      )}
+      <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
     </View>
   );
 };
