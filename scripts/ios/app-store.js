@@ -96,6 +96,15 @@ async function inspect(apple, context) {
       (await app.getEditAppInfoAsync()) ?? (await app.getLiveAppInfoAsync());
     return (await info.getAgeRatingDeclarationAsync()).attributes;
   });
+  await attempt("Membership", async () => {
+    const found = await readMembership(context);
+    return {
+      product: stateOf(found.product),
+      group: found.groupVersions.map(stateOf),
+      versions: found.versions.map(stateOf),
+      picture: stateOf(found.picture) ?? null,
+    };
+  });
   await attempt("Reviews in progress", async () =>
     (await app.getReviewSubmissionsAsync()).map((review) => review.attributes),
   );
@@ -176,7 +185,10 @@ async function send(context, method, path, data) {
   );
   const answer = await response.text();
   if (!response.ok) {
-    throw new Error(`Apple refused ${method} ${path}: ${answer}`);
+    throw Object.assign(
+      new Error(`Apple refused ${method} ${path}: ${answer}`),
+      { status: response.status },
+    );
   }
   return answer ? JSON.parse(answer).data : undefined;
 }
@@ -287,23 +299,53 @@ async function withdrawWaiting(app) {
   throw new Error("Apple hasn't withdrawn the version that was waiting.");
 }
 
-/** Gives what has to be in the submission beside the app version. */
-async function prepareMembership(context) {
+const PICTURE_TYPE = "subscriptionAppStoreReviewScreenshots";
+// The last three are for another try.
+const CAN_BE_SENT = [
+  "PREPARE_FOR_SUBMISSION",
+  "READY_FOR_REVIEW",
+  "REJECTED",
+  "DEVELOPER_REJECTED",
+];
+
+/** The subscription as Apple has it now. */
+async function readMembership(context) {
   const group = `subscriptionGroups/${MEMBERSHIP_GROUP}`;
   const products = await get(context, `${group}/subscriptions`);
   if (products.length !== 1) {
     throw new Error(`Expected one subscription, not ${products.length}.`);
   }
-  const [{ id }] = products;
+  const [product] = products;
+  const path = `subscriptions/${product.id}`;
+  return {
+    product,
+    groupVersions: await get(context, `${group}/versions`),
+    versions: await get(context, `${path}/versions`),
+    picture: await get(context, `${path}/appStoreReviewScreenshot`).catch(
+      (error) => {
+        if (error.status === 404) return null;
+        throw error;
+      },
+    ),
+  };
+}
 
-  // Without a picture it can't be reviewed.
-  const old = await get(
-    context,
-    `subscriptions/${id}/appStoreReviewScreenshot`,
-  ).catch(() => null);
-  if (!old) {
+const stateOf = (thing) =>
+  thing?.attributes.state ?? thing?.attributes.assetDeliveryState?.state;
+
+/** Gives what has to be in the submission beside the app version. */
+async function prepareMembership(context) {
+  const found = await readMembership(context);
+  const { id } = found.product;
+
+  // Without a picture it can't be reviewed. One that isn't complete is from a
+  // try that broke off.
+  if (stateOf(found.picture) !== "COMPLETE") {
     const bytes = fs.readFileSync(MEMBERSHIP_PICTURE);
-    const type = "subscriptionAppStoreReviewScreenshots";
+    const type = PICTURE_TYPE;
+    if (found.picture) {
+      await send(context, "DELETE", `${type}/${found.picture.id}`);
+    }
     const picture = await send(context, "POST", type, {
       type,
       attributes: { fileName: "membership.jpg", fileSize: bytes.length },
@@ -325,8 +367,7 @@ async function prepareMembership(context) {
       sourceFileChecksum: crypto.createHash("md5").update(bytes).digest("hex"),
     });
     for (let tries = 0; ; tries++) {
-      const { attributes } = await get(context, `${type}/${picture.id}`);
-      const { state } = attributes.assetDeliveryState;
+      const state = stateOf(await get(context, `${type}/${picture.id}`));
       if (state === "COMPLETE") break;
       if (state === "FAILED" || tries === 30) {
         throw new Error(`Apple didn't take the picture: ${state}.`);
@@ -336,38 +377,43 @@ async function prepareMembership(context) {
     console.log("Sent the picture of the membership page.");
   }
 
-  const waiting = [];
-  for (const [path, type, relationship] of [
-    [group, "subscriptionGroupVersions", "subscriptionGroupVersion"],
-    [`subscriptions/${id}`, "subscriptionVersions", "subscriptionVersion"],
-  ]) {
-    const versions = await get(context, `${path}/versions`);
-    const ready = versions.filter(
-      ({ attributes }) => attributes.state === "PREPARE_FOR_SUBMISSION",
-    );
+  return [
+    [found.groupVersions, "subscriptionGroupVersion"],
+    [found.versions, "subscriptionVersion"],
+  ].map(([versions, relationship]) => {
+    const ready = versions.filter((x) => CAN_BE_SENT.includes(stateOf(x)));
     if (ready.length !== 1) {
-      const states = versions.map(({ attributes }) => attributes.state);
-      throw new Error(`No ${type} to send, only ${JSON.stringify(states)}.`);
+      throw new Error(
+        `Not one ${relationship} to send: ${JSON.stringify(versions.map(stateOf))}.`,
+      );
     }
-    waiting.push([relationship, { type, id: ready[0].id }]);
-  }
-  return waiting;
+    return [relationship, { type: `${relationship}s`, id: ready[0].id }];
+  });
 }
 
-/** Adds what is missing. Stops before anything is sent if Apple refuses a part. */
+/**
+ * Makes the submission hold exactly these parts, whatever an earlier try left
+ * there. Stops before anything is sent if Apple refuses one.
+ */
 async function fillReview(context, review, parts) {
-  const names = parts.map(([relationship]) => relationship).join();
+  const names = "appStoreVersion,subscriptionGroupVersion,subscriptionVersion";
+  const isOf = (item, [name, { id }]) =>
+    item.relationships?.[name]?.data?.id === id;
   const read = async () => {
     const items = await get(
       context,
       `reviewSubmissions/${review.id}/items?include=${names}&limit=50`,
     );
-    return parts.filter(
-      ([name, { id }]) =>
-        !items.some((item) => item.relationships?.[name]?.data?.id === id),
-    );
+    return {
+      missing: parts.filter((part) => !items.some((item) => isOf(item, part))),
+      extra: items.filter((item) => !parts.some((part) => isOf(item, part))),
+    };
   };
-  for (const [name, data] of await read()) {
+  const before = await read();
+  for (const { id } of before.extra) {
+    await send(context, "DELETE", `reviewSubmissionItems/${id}`);
+  }
+  for (const [name, data] of before.missing) {
     await send(context, "POST", "reviewSubmissionItems", {
       type: "reviewSubmissionItems",
       relationships: {
@@ -378,9 +424,11 @@ async function fillReview(context, review, parts) {
       },
     });
   }
-  const missing = await read();
-  if (missing.length) {
-    throw new Error(`Not in the submission: ${JSON.stringify(missing)}.`);
+  const { missing, extra } = await read();
+  if (missing.length || extra.length) {
+    throw new Error(
+      `The submission isn't right: ${JSON.stringify({ missing, extra })}.`,
+    );
   }
 }
 
@@ -408,6 +456,8 @@ async function submit(
     );
   }
 
+  // First, because the product can have a problem of its own.
+  const membership = SUBMIT_MEMBERSHIP ? await prepareMembership(context) : [];
   await withdrawWaiting(app);
 
   // Apple refuses the filters in the library's own helpers for this.
@@ -485,7 +535,7 @@ async function submit(
     (await app.createReviewSubmissionAsync({ platform: "IOS" }));
   await fillReview(context, review, [
     ["appStoreVersion", { type: "appStoreVersions", id: version.id }],
-    ...(SUBMIT_MEMBERSHIP ? await prepareMembership(context) : []),
+    ...membership,
   ]);
   await review.submitForReviewAsync();
   console.log(`Sent ${versionString} (build ${buildNumber}) to review.`);
