@@ -12,8 +12,11 @@ export interface PageHead {
   isListed: boolean;
 }
 
+// Every title is "Name: what it is | NumBlitz", or only "Name | NumBlitz". The
+// name comes first, because a tab shows little more, and it is the one that the
+// bar, the links and the page itself use. What follows the colon is for searches.
 const HOME: PageHead = {
-  title: "NumBlitz | Competition Math, Number Sense & Mental Math",
+  title: "Learn: Competition Math, Number Sense & Mental Math | NumBlitz",
   description:
     "Competition math for grades 3 to 8: mental math tricks, concepts and problem solving, explained step by step. Unlimited free practice, and weekly competitions.",
   path: "/",
@@ -22,7 +25,7 @@ const HOME: PageHead = {
 
 const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/search": {
-    title: "Find How to Solve a Math Problem | NumBlitz",
+    title: "Search: Find How to Solve a Math Problem | NumBlitz",
     description:
       "Type a problem, such as 32 × 25, or a topic, such as GCF, and see how to solve it step by step.",
     isListed: true,
@@ -39,13 +42,13 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: true,
   },
   "/tournament": {
-    title: "Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
+    title: "Compete: Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
     description:
       "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and sign up.",
     isListed: true,
   },
   "/tutor": {
-    title: "AI Math Tutor for Competition Math, Grades 3 to 8 | NumBlitz",
+    title: "Tutor: AI Help with Competition Math, Grades 3 to 8 | NumBlitz",
     description:
       "Type a competition math problem or add a photo. The AI tutor guides students to the answer with small questions and drawings, and explains the ideas.",
     isListed: true,
@@ -63,7 +66,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   },
   // Both are about whoever uses this device.
   "/tests": {
-    title: "Competition Math Tests | NumBlitz",
+    title: "Tests | NumBlitz",
     description: "Timed practice tests, and tests to print.",
     isListed: false,
   },
@@ -78,12 +81,39 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: false,
   },
   "/teachers": {
-    title: "Printable Number Sense and General Math Tests | NumBlitz",
+    title: "Print Tests and Quizzes: Number Sense & General Math | NumBlitz",
     description:
       "Competition math to print: number sense and general math tests with an answer key and solutions, and custom quizzes on the topics you pick. Free samples.",
     isListed: true,
   },
 };
+
+/** The names of pages inside a section. Search engines may not list them. */
+const INNER_PAGES: Partial<Record<string, string>> = {
+  "/tournament/join": "Sign Up Your Student",
+  "/tournament/sign-in": "Sign In",
+  "/tournament/permission": "Parent’s Permission",
+  "/tournament/mail-stop": "Email Settings",
+  "/tournament/test": "Competition Test",
+  "/tournament/practice": "Number Sense Practice Test",
+  "/tournament/math-practice": "General Math Practice Test",
+  "/tournament/results": "Test Results",
+  "/tournament/review": "Your Test",
+  "/profile/account": "Account",
+  "/profile/email": "Sign In",
+  "/profile/student": "Student",
+  "/profile/parent": "Parent’s Email",
+  "/profile/history": "Quizzes",
+  "/profile/delete": "Delete Account",
+  "/membership/give": "Give a Free Membership",
+  "/tutor/permission": "Parent’s Permission",
+  "/tutor/clear": "Clear Tutor Data",
+};
+
+const innerPageName = (path: string) =>
+  path.startsWith("/profile/history/quiz/")
+    ? "Quiz Results"
+    : (INNER_PAGES[path] ?? "Page Not Found");
 
 /** The addresses that search engines may list, apart from the tricks. */
 export const LISTED_PATHS = [
@@ -105,10 +135,18 @@ export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
   const match = TRICK.exec(path);
   if (match) {
     const isListed = !match[2] && trick !== null;
-    if (!trick) return { ...HOME, path, isListed };
+    if (!trick) {
+      const title = trick === null ? "Page Not Found | NumBlitz" : HOME.title;
+      return { ...HOME, title, path, isListed };
+    }
     const { title, lesson, inside } = trick;
+    const kind = match[2]
+      ? "Quiz"
+      : inside
+        ? "Explained Step by Step"
+        : "Mental Math Trick";
     return {
-      title: `${title}: ${inside ? "Explained Step by Step" : "Mental Math Trick"} | NumBlitz`,
+      title: `${title}: ${kind} | NumBlitz`,
       description: `${toPlainText(lesson.idea)} Learn it step by step with worked examples, then practice with unlimited problems.`,
       path: trickPath(trick),
       isListed,
@@ -122,6 +160,7 @@ export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
     ...(path.startsWith("/tournament/") && PAGES["/tournament"]
       ? PAGES["/tournament"]
       : HOME),
+    title: `${innerPageName(path)} | NumBlitz`,
     path,
     isListed: false,
   };
