@@ -136,13 +136,13 @@ export const TopicPicker = ({
   const { picked } = picking;
   const most = MOST_QUIZ_TOPICS.toString();
   const count = picked.length.toString();
-  // It stays in view, and nothing below it moves.
+  // One line on a phone too, so that nothing moves below it.
   const about = !picked.length
     ? `Up to ${most} for one quiz`
     : hasMostTopics(picked)
-      ? `${count} of ${most} picked. To add another, take one out.`
+      ? `${count} topics, the most for one quiz`
       : roomIn(picked) <= 0
-        ? `${MOST_QUIZ_PROBLEMS.toString()} problems, the most for one quiz. To add a topic, lower a number first.`
+        ? `${MOST_QUIZ_PROBLEMS.toString()} problems, the most for one quiz`
         : `${count} of ${most} picked, ${countOf(totalOf(picked))}`;
   const tabs = LEARN_TABS.filter((key) =>
     families?.some((family) => family.tab === key),
