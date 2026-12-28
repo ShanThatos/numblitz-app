@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
-import { choosePhoto, onPastedPhoto, Photo } from "~/lib/photo";
+import { choosePhoto, ChosenPhoto, onPastedPhoto } from "~/lib/photo";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ArrowUp, ImagePlus, X } from "lucide-react-native";
@@ -20,15 +20,15 @@ export function SayBox({
   placeholder: string;
   disabled: boolean;
   /** Gives whether it worked. Otherwise the words stay in the box. */
-  onSay: (text: string, photo: Photo | null) => Promise<boolean>;
+  onSay: (text: string, photo: ChosenPhoto | null) => Promise<boolean>;
 }) {
   const colors = useColors();
   const [text, setText] = useState("");
-  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [photo, setPhoto] = useState<ChosenPhoto | null>(null);
   const [isBroken, setIsBroken] = useState(false);
   const [height, setHeight] = useState(0);
 
-  const take = (chosen: Promise<Photo | null>) => {
+  const take = (chosen: Promise<ChosenPhoto | null>) => {
     setIsBroken(false);
     chosen.then(
       (photo) => {

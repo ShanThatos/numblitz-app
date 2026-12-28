@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Appear } from "~/components/ui/motion";
@@ -5,13 +7,14 @@ import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { Link } from "expo-router";
-import { ChevronRight, Image } from "lucide-react-native";
-import { Pressable, View } from "react-native";
+import { ChevronRight, Image as PhotoIcon } from "lucide-react-native";
+import { Image, Pressable, View } from "react-native";
 import { withBoxes } from "./blanks";
 import { Equations } from "./Equations";
 import { Sketch } from "./Sketch";
 
 import type { TutorMessage } from "~/api/tutor";
+import type { Photo } from "~/lib/photo";
 
 const isEquation = (line: string) => /^\$[^$]+\$$/.test(line);
 
@@ -39,24 +42,56 @@ const Lines = ({ children }: { children: string }) => {
   );
 };
 
+/** As wide as the column on a phone, because small print must stay readable. */
+const SentPhoto = ({ photo: { type, data } }: { photo: Photo }) => {
+  const uri = `data:${type};base64,${data}`;
+  const [shape, setShape] = useState<number | null>(null);
+  useEffect(() => {
+    Image.getSize(uri, (width, height) => {
+      setShape(width / height);
+    });
+  }, [uri]);
+  return (
+    <Image
+      source={{ uri }}
+      aria-label="Your photo"
+      resizeMode="contain"
+      className="w-full max-w-[420px] self-end rounded-[18px]"
+      style={{ aspectRatio: shape ?? 3 / 4 }}
+    />
+  );
+};
+
 /** The words as typed: a lone $ or * is only that. */
 export const Said = ({
   text,
   hasPhoto,
+  photoId,
+  photo,
 }: {
   text: string;
   hasPhoto?: boolean;
+  photoId?: string;
+  photo?: Photo;
 }) => {
   const colors = useColors();
+  const { data } = useTutorPhoto(photoId);
+  const shown = photo ?? data;
+  const isBubble = !!text || (hasPhoto && !shown);
   return (
-    <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
-      {hasPhoto && (
-        <View className="flex-row items-center gap-2">
-          <Image size={18} color={colors.soft} />
-          <Text className="text-soft">Photo</Text>
+    <View className="gap-2">
+      {shown && <SentPhoto photo={shown} />}
+      {isBubble && (
+        <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
+          {hasPhoto && !shown && (
+            <View className="flex-row items-center gap-2">
+              <PhotoIcon size={18} color={colors.soft} />
+              <Text className="text-soft">Photo</Text>
+            </View>
+          )}
+          {!!text && <Text className="text-[17px] leading-6">{text}</Text>}
         </View>
       )}
-      {!!text && <Text className="text-[17px] leading-6">{text}</Text>}
     </View>
   );
 };

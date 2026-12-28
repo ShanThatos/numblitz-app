@@ -20,7 +20,13 @@ jest.mock("~/lib/print/draw", () => ({
 
 const { getPrint, getPrintFile, savePrintFiles } = jest.mocked(prints);
 const stored: Partial<Record<string, string>> = {};
-const later = () => new Promise((resolve) => setTimeout(resolve, 300));
+/** Files are stored after the page has them, which takes longer on a busy computer. */
+const until = async (isDone: () => boolean) => {
+  for (let i = 0; i < 80 && !isDone(); i++)
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(isDone()).toBe(true);
+};
+const areStored = () => !!(stored.test && stored.key && stored.all);
 
 beforeEach(() => {
   for (const file of Object.keys(stored)) stored[file] = undefined;
@@ -44,7 +50,7 @@ test("zips a PDF and gives back the same one", async () => {
 
 test("draws the files once, and then gives the stored ones", async () => {
   const files = await makeFiles("a");
-  await later();
+  await until(areStored);
   for (const file of ["test", "key", "all"] as const) {
     expect(await getFile("a", file)).toBe(files[file]);
     // The server and the database refuse more.
@@ -55,11 +61,10 @@ test("draws the files once, and then gives the stored ones", async () => {
 
 test("draws and stores a file again when it is missing or broken", async () => {
   const { key } = await makeFiles("a");
-  await later();
+  await until(areStored);
   stored.key = undefined;
   expect(await getFile("a", "key")).toBe(key);
-  await later();
-  expect(stored.key).toBeDefined();
+  await until(areStored);
   stored.all = "H4sIbroken";
   expect(await getFile("a", "all")).toMatch(/^%PDF/);
 });
@@ -68,5 +73,5 @@ test("still gives the file when it can't be stored", async () => {
   jest.spyOn(console, "warn").mockImplementation();
   savePrintFiles.mockRejectedValue(new Error("offline"));
   expect(await getFile("a", "test")).toMatch(/^%PDF/);
-  await later();
+  await until(() => savePrintFiles.mock.calls.length > 0);
 });

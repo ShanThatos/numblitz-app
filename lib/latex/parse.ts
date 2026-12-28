@@ -50,6 +50,12 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   gt: symbol(">", "rel"),
   circ: symbol("∘", "ord"),
   pi: symbol("π", "ord", true),
+  theta: symbol("θ", "ord"),
+  angle: symbol("∠", "ord"),
+  triangle: symbol("△", "ord"),
+  equiv: symbol("≡", "rel"),
+  ne: symbol("≠", "rel"),
+  neq: symbol("≠", "rel"),
   "%": symbol("%", "ord"),
   $: symbol("$", "ord"),
   "&": symbol("&", "ord"),
@@ -81,6 +87,8 @@ const KINDS: Record<string, Kind | undefined> = {
   "≈": "rel",
   "≤": "rel",
   "≥": "rel",
+  "≡": "rel",
+  "≠": "rel",
   "→": "rel",
 };
 
@@ -230,12 +238,27 @@ class Reader {
 }
 
 // 22072 \pmod 9 is written 22072 (mod 9).
-const PMOD = /\\pmod\s*\{?(\d+)\}?/g;
+const PMOD = /\\pmod\s*(?:\{([^{}]*)\}|(\d+))/g;
+// Written upright, with a little space before a number or letter: ln 5, but ln(5).
+const FUNCTIONS = /\\(ln|log|sin|cos|tan)(?![a-zA-Z])\s*(?=(\S?))/g;
+
+const written = (source: string) =>
+  source
+    .replace(
+      PMOD,
+      (_, group: string | undefined, number: string) =>
+        `\\;\\;(\\text{mod }${group ?? number})`,
+    )
+    .replace(
+      FUNCTIONS,
+      (_, name: string, next: string) =>
+        `\\text{${name}}${/[a-zA-Z0-9\\]/.test(next) ? "\\," : ""}`,
+    );
 
 /** The contents of a formula, without its dollar signs. */
 export const parseTex = (source: string): TexNode[] | null => {
   try {
-    return new Reader(source.replace(PMOD, "\\;\\;(\\text{mod }$1)")).list();
+    return new Reader(written(source)).list();
   } catch (error) {
     if (error instanceof Unknown) return null;
     throw error;
@@ -261,6 +284,11 @@ const SPOKEN: Record<string, string | undefined> = {
   "⋯": "…",
   "∘": " degrees",
   "→": "to",
+  "∠": "angle ",
+  "△": "triangle ",
+  θ: "theta",
+  "≡": "is congruent to",
+  "≠": "is not equal to",
 };
 
 /** What a screen reader says. */
