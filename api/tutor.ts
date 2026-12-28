@@ -40,7 +40,19 @@ export interface TutorChat {
   messages: TutorMessage[];
 }
 
-interface Tutor {
+/** What this account may do. `member` is for everyone without the membership. */
+type Tutor =
+  | OpenTutor
+  | { access: "member" }
+  | {
+      access: "permission";
+      /** The address of the parent who signed up the student. */
+      parent_email: string | null;
+      name: string | null;
+    };
+
+interface OpenTutor {
+  access: "open";
   /** Whether the server has a key for its AI model. */
   is_ready: boolean;
   chat: TutorChat | null;
@@ -50,15 +62,15 @@ const isWorthRepeating = (count: number, error: Error) =>
   count < 1 && !(error instanceof TournamentRefusal);
 
 /**
- * The conversation with this id, or the latest. An error for everyone who
- * doesn't have the tutor, as if there were none.
+ * The conversation with this id, or the latest. An error while there is no
+ * tutor for this account.
  */
 export const useTutor = (chat?: string) => {
-  const { session } = useSession();
+  const { session, loading } = useSession();
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
     queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
-    enabled: !!session,
+    enabled: !loading,
     // The conversation on the screen is always the newest.
     staleTime: Infinity,
     retry: isWorthRepeating,
@@ -95,6 +107,32 @@ export const useTutorPhoto = (id: string | undefined) => {
   });
 };
 
+/** Emails a parent the code that says yes to the tutor. */
+export const sendTutorCode = (email: string) =>
+  askTutor<{ id: string }>("/permission/code", { email });
+
+export const enterTutorCode = async (id: string, code: string) => {
+  await askTutor("/permission/enter", { id, code });
+  return null;
+};
+
+/** These two are for the parent, whose email has the token. */
+export const useTutorPermission = (token: string) =>
+  useQuery({
+    queryKey: ["tutor-permission", token],
+    queryFn: () =>
+      askTutor<{ name: string | null }>(`/permission?token=${token}`),
+    retry: isWorthRepeating,
+  });
+
+export const useStopTutor = (token: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => askTutor("/permission/stop", { token }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["tutor"] }),
+  });
+};
+
 /** Without a chat it starts a new one. */
 export const useSay = () => {
   const user = useUser()?.id;
@@ -117,7 +155,11 @@ export const useSay = () => {
       const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
       if (kept && photo) client.setQueryData(photoKey(user, kept), photo.small);
       for (const key of [chat.id, "latest"])
-        client.setQueryData(["tutor", user, key], { is_ready: true, chat });
+        client.setQueryData(["tutor", user, key], {
+          access: "open",
+          is_ready: true,
+          chat,
+        } satisfies OpenTutor);
       void client.invalidateQueries({ queryKey: ["tutor-chats", user] });
     },
   });

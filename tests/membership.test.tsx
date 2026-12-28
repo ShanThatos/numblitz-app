@@ -24,6 +24,7 @@ const PAYMENT = {
 
 const mockOpenStripe = jest.fn(() => Promise.resolve());
 let mockMembership = NOBODY;
+jest.mock("~/api/sections", () => ({ useMySections: () => [] }));
 jest.mock("~/api/membership", () => ({
   openStripe: (...order: unknown[]) => mockOpenStripe(...(order as [])),
   useMembership: () => ({ data: mockMembership, refetch: jest.fn() }),
