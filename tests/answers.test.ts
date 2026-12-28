@@ -91,3 +91,17 @@ test.each([
 ])("an old score keeps %s wrong for %s", (given, expected) => {
   expect(isCorrectAnswer(given, { answer: expected })).toBe(false);
 });
+
+test.each([
+  ["$24000$", true],
+  // 5% below and above 23,994.
+  ["$22795$", true],
+  ["$25193$", true],
+  ["$22794$", false],
+  ["$25194$", false],
+  ["$24000.5$", false],
+  ["", false],
+])("%s as an estimate of 387 × 62", (given, right) => {
+  const problem = { answer: "$23994$", any_form: false, exact: 23994 };
+  expect(isCorrectAnswer(given, problem)).toBe(right);
+});
