@@ -3,7 +3,7 @@ import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
-import { Appear } from "~/components/ui/motion";
+import { Appear, Placeholder } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
@@ -43,22 +43,35 @@ const Lines = ({ children }: { children: string }) => {
   );
 };
 
+const PhotoPlaceholder = () => (
+  <View className="w-full max-w-[420px] self-end">
+    <Placeholder>
+      <View className="rounded-[18px] bg-pale" style={{ aspectRatio: 4 / 3 }} />
+    </Placeholder>
+  </View>
+);
+
+/** Of photos seen before, by their data, so that one keeps its place when it is shown again. */
+const shapes = new Map<string, number>();
+
 /** As wide as the column on a phone, because small print must stay readable. */
 const SentPhoto = ({ photo: { type, data } }: { photo: Photo }) => {
   const uri = `data:${type};base64,${data}`;
-  const [shape, setShape] = useState<number | null>(null);
+  const [shape, setShape] = useState(shapes.get(data));
   useEffect(() => {
     Image.getSize(uri, (width, height) => {
+      shapes.set(data, width / height);
       setShape(width / height);
     });
-  }, [uri]);
+  }, [data, uri]);
+  if (!shape) return <PhotoPlaceholder />;
   return (
     <Image
       source={{ uri }}
       aria-label="Your photo"
       resizeMode="contain"
       className="w-full max-w-[420px] self-end rounded-[18px]"
-      style={{ aspectRatio: shape ?? 3 / 4 }}
+      style={{ aspectRatio: shape }}
     />
   );
 };
@@ -76,15 +89,17 @@ export const Said = ({
   photo?: Photo;
 }) => {
   const colors = useColors();
-  const { data } = useTutorPhoto(photoId);
+  const { data, isLoading } = useTutorPhoto(photo ? undefined : photoId);
   const shown = photo ?? data;
-  const isBubble = !!text || (hasPhoto && !shown);
+  const isMissing = hasPhoto && !shown && !isLoading;
+  const isBubble = !!text || isMissing;
   return (
     <View className="gap-2">
       {shown && <SentPhoto photo={shown} />}
+      {!shown && isLoading && <PhotoPlaceholder />}
       {isBubble && (
         <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
-          {hasPhoto && !shown && (
+          {isMissing && (
             <View className="flex-row items-center gap-2">
               <PhotoIcon size={18} color={colors.soft} />
               <Text className="text-soft">Photo</Text>
@@ -134,16 +149,19 @@ const NewChatButton = ({
 export function TutorSaid({
   message: { text, figure, drawing, page, new_chat: asked },
   photo = null,
+  isNew = false,
   onNewChat,
 }: {
   message: TutorMessage;
   /** The one that was just sent, as large as it was. */
   photo?: ChosenPhoto | null;
+  /** Whether it just came. */
+  isNew?: boolean;
   onNewChat: (carried: Carried) => void;
 }) {
   const colors = useColors();
   return (
-    <Appear>
+    <Appear when={isNew}>
       <View className="mr-4 gap-3">
         <Lines>{text}</Lines>
         {figure && (
