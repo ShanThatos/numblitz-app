@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
 import { Typing } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
+import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
@@ -195,14 +196,33 @@ export default function QuizView({
     onLetter: isChoice ? choose : undefined,
   });
 
-  const { width, space, sideways, hasKeyboard, keyHeight } = useQuizSpace();
+  const { width, space, sideways, hasKeyboard, ...quizSpace } = useQuizSpace();
+  // Drawings need room on small phones. The keys stay the same for the whole quiz.
+  const keyHeight =
+    !sideways && space < 740 && problems.some(({ figure }) => figure)
+      ? Math.min(quizSpace.keyHeight, 48)
+      : quizSpace.keyHeight;
   const questionHeight = hasKeyboard
     ? space - 180
     : sideways
       ? space - 60
       : space - 90 - keyHeight * 4 - 36;
   const questionWidth = (sideways ? width / 2 : Math.min(width, 1000)) - 32;
-  const scale = clamp(questionHeight / 330, 0.68, hasKeyboard ? 1.7 : 1.15);
+  const { figure } = problem;
+  const usualScale = clamp(
+    questionHeight / 330,
+    0.68,
+    hasKeyboard ? 1.7 : 1.15,
+  );
+  const isTight = !!figure && questionHeight < 400;
+  const scale = isTight ? 0.72 : usualScale;
+  // The answer box must stay in sight below the drawing.
+  const lines = Math.ceil(
+    (problem.question.length * 26 * scale * 0.56) / questionWidth,
+  );
+  const figureHeight = isTight
+    ? clamp(questionHeight - lines * 31 * scale - 74 * scale - 52, 100, 220)
+    : Math.max(150, questionHeight * 0.55);
 
   const answer = checking ? (
     <Appear
@@ -258,6 +278,23 @@ export default function QuizView({
         >
           {problem.question}
         </ProblemText>
+        {figure && (
+          <View
+            className={cn(
+              "mt-3 self-center rounded-[18px] bg-tile px-4",
+              isTight ? "py-2" : "py-3",
+            )}
+            style={{ width: "100%", maxWidth: 420 * Math.max(1, scale) }}
+          >
+            <FigureView
+              figure={figure}
+              centered
+              onTile
+              size={17 * Math.max(1, scale)}
+              maxHeight={figureHeight}
+            />
+          </View>
+        )}
         {problem.exact !== undefined && (
           <Text className="pt-2 text-center text-[17px] text-ink font-medium">
             Estimate: within 5% is right

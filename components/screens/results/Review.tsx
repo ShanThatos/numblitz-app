@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { useSolutions } from "~/api/steps";
 import { MathProblem } from "~/api/types";
+import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
@@ -120,6 +121,11 @@ const Mistake = ({
           </ProblemText>
         </View>
       </View>
+      {problem.figure && (
+        <View className="pb-2">
+          <FigureView figure={problem.figure} centered />
+        </View>
+      )}
       <Line label="You">
         {mark === "skipped" ? (
           <Text className="text-lg font-medium">No answer</Text>
@@ -254,6 +260,11 @@ export function Review({
                 <MarkNumber number={i + 1} mark="right" />
                 <View className="flex-1">
                   <ProblemText size={18}>{problems[i].question}</ProblemText>
+                  {problems[i].figure && (
+                    <View className="py-2">
+                      <FigureView figure={problems[i].figure} size={13} />
+                    </View>
+                  )}
                 </View>
                 <ProblemText size={18} weight={700}>
                   {written(problems[i], problems[i].answer)}

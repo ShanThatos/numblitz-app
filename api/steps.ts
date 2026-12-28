@@ -13,11 +13,12 @@ export const useSolutions = (
   problems: MathProblem[],
 ) => {
   const mathgenFetchJson = useMathgenFetchJson();
-  const solved = problems.map(({ question, units, answer, choices }) => ({
+  const solved = problems.map(({ question, units, answer, choices, made }) => ({
     question,
     units,
     answer,
     choices,
+    made,
   }));
   const { data } = useQuery({
     queryKey: ["steps", trick, solved],

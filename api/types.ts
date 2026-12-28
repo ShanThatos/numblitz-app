@@ -17,8 +17,13 @@ export interface MathProblem {
   any_form?: boolean;
   /** The exact answer of an estimate, where any whole number within 5% is right. */
   exact?: number;
-  /** Only some questions of a test have a drawing. */
+  /** Only some questions have a drawing. */
   figure?: Figure;
+  /**
+   * Which numbers a problem with a drawing was made with. Only the server reads
+   * it, to solve the problem, because its text doesn't have them.
+   */
+  made?: unknown;
 }
 
 export interface PracticeQuizScoreResult {
