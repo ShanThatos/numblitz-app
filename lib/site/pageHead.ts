@@ -44,6 +44,12 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and sign up.",
     isListed: true,
   },
+  "/tutor": {
+    title: "AI Math Tutor for Competition Math, Grades 3 to 8 | NumBlitz",
+    description:
+      "Type a competition math problem or add a photo. The AI tutor guides students to the answer with small questions and drawings, and explains the ideas.",
+    isListed: true,
+  },
   // Unlisted until people can pay. For now it is for those who got a code.
   "/membership": {
     title: "Membership | NumBlitz",

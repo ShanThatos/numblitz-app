@@ -86,7 +86,7 @@ const EXAMPLE: TutorMessage[] = [
   { who: "student", text: "18, so the area is 6 × 18 = 108" },
   {
     who: "tutor",
-    text: "Right, $108$. One letter for what you don’t know, and the rest was algebra.",
+    text: "Right, **108**. One letter for what you don’t know, and the rest was algebra.",
   },
 ];
 

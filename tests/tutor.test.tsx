@@ -134,10 +134,12 @@ test("nobody finds the tutor before it opens", async () => {
   mockChats = { error: new Error("Not Found") };
   await render(<PastProblemsScreen />);
   expect(mockRedirect).toHaveBeenCalledWith("/tutor");
+});
+
+test("search engines list only what the tutor is, nobody's chats", () => {
+  expect(pageHead("/tutor").isListed).toBe(true);
   expect(pageHead("/tutor/past").isListed).toBe(false);
-  expect(pageHead("/tutor/past").title).not.toMatch(/tutor/i);
-  expect(pageHead("/tutor").isListed).toBe(false);
-  expect(pageHead("/tutor").title).not.toMatch(/tutor/i);
+  expect(pageHead("/tutor/permission").isListed).toBe(false);
 });
 
 test("shows the conversation with its drawing and page", async () => {
