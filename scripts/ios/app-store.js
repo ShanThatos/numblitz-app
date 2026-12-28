@@ -94,37 +94,43 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- Virtual math competitions every week, for grades 3 to 8. A parent signs up their student with an email address.
-- Missed a problem? See how to work out that exact problem, step by step.
-- New tricks, from averages and angles to ratios and square roots.
-- NumBlitz now remembers the tricks you finished without an account, and offers the next one.
-- Numbers and fractions that are easier to read, and smoother loading.`;
+const WHATS_NEW = `- Learn has three parts now: mental math, concepts and problem solving, with more than 100 topics.
+- Compete in general math too, not only number sense. Both are for grades 3 to 8, every week.
+- General math questions can have drawings, such as triangles, clocks and graphs.
+- After a test, go over every question and see how to solve it.
+- A new look, and an easier keypad.`;
 
 // Apple changes the name, subtitle, description and keywords only with a new version.
 const NAME = "NumBlitz: Competition Math";
 const SUBTITLE = "Number sense & mental math";
 // Words of the name and subtitle count already. Names of contests aren't allowed.
 const KEYWORDS =
-  "contest,tricks,practice,quiz,elementary,middle school,fast,multiplication,fractions,squares,test";
-const DESCRIPTION = `Competition math for grades 3 to 8. NumBlitz helps students get ready for number sense and math contests, and get faster at mental math.
+  "contest,tricks,practice,quiz,elementary,middle school,fractions,algebra,geometry,word problems,test";
+const DESCRIPTION = `Competition math for grades 3 to 8. NumBlitz helps students get ready for number sense and general math contests, one idea at a time.
 
-LEARN THE TRICKS
-More than 60 number sense and mental math tricks, from multiplying by 11 to fractions, algebra and geometry. Each one is explained step by step with worked examples.
+LEARN STEP BY STEP
+More than 100 topics, each with worked examples:
+- Mental math: multiply by 11, square numbers ending in 5, add long sums in seconds
+- Concepts: fractions, percents, algebra, geometry, probability and more
+- Problem solving: strategies for counting, word problems, geometry and equations
 
 PRACTICE WITHOUT LIMITS
-Every quiz has new problems. Race the clock, or practice without one. Miss a problem, and see how to work out that exact one.
+Every quiz has new problems. Race the clock, or practice without one. Miss a problem, and see how to solve that exact one.
+
+FIND HELP FAST
+Type a problem or a topic, and see how to solve it.
 
 COMPETE EVERY WEEK
-Take virtual competitions at home: number sense and general math, for grades 3 to 8. See your score right away, and your rank after the competition ends. A parent signs up their student with an email address.
+Take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution. A parent signs up their student with an email address.
 
 SEE YOUR PROGRESS
-Know which tricks are done and which come next.
+Know which topics are done and which come next.
 
-No ads. Tricks and quizzes need no account.`;
+No ads. Topics and quizzes need no account.`;
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
-  "Competition math for grades 3 to 8: learn number sense and mental math tricks, practice with endless new problems, and compete from home every week.";
+  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, practice with endless new problems, and compete from home every week.";
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.

@@ -1,4 +1,5 @@
 import { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
+import { TAB_NAMES } from "~/components/screens/home/LearnTabs";
 import { COMPANY, COMPANY_SITE } from "~/lib/company";
 import { fromNotation, toPlainText } from "~/lib/math";
 import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
@@ -96,7 +97,9 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
       <Section key={i} section={section} />
     ))}
     <p>
-      <a href="/">All mental math tricks and concepts</a>
+      <a href="/">
+        All mental math tricks, concepts and problem solving strategies
+      </a>
     </p>
   </main>
 );
@@ -115,7 +118,9 @@ export const HomeText = ({
     <p>{description}</p>
     {families.map((family) => (
       <section key={family.name}>
-        <h2>{family.display_name}</h2>
+        <h2>
+          {TAB_NAMES[family.tab]}: {family.display_name}
+        </h2>
         <ul>
           {tricks
             .filter((trick) => trick.family === family.name)
@@ -129,7 +134,7 @@ export const HomeText = ({
       </section>
     ))}
     <p>
-      <a href="/search">Find a trick for a problem</a>,{" "}
+      <a href="/search">Find how to solve a problem</a>,{" "}
       <a href="/tournament">
         Weekly competitions in number sense and general math
       </a>
