@@ -52,7 +52,7 @@ export default function ClearTutorScreen() {
           onEntered={() => {
             forget();
             forgetTutor(client);
-            router.replace("/tutor");
+            router.dismissTo("/tutor");
           }}
           onNewCode={(id) => {
             setSent({ ...sent, id });

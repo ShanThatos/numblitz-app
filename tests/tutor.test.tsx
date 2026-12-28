@@ -85,7 +85,7 @@ const mockClear = jest.fn((_id: string, _code: string) =>
   Promise.resolve(null),
 );
 const mockForget = jest.fn();
-const mockReplace = jest.fn();
+const mockDismissTo = jest.fn();
 let mockParams: { chat?: string } = {};
 const mockPush = jest.fn();
 const mockRedirect = jest.fn();
@@ -129,7 +129,8 @@ jest.mock("expo-router", () => ({
   },
   Link: ({ children }: { children: unknown }) => children,
   useRouter: () => ({
-    replace: mockReplace,
+    replace: jest.fn(),
+    dismissTo: mockDismissTo,
     push: mockPush,
     setParams: mockSetParams,
   }),
@@ -249,7 +250,7 @@ test("clears everything at once, with a code that a parent gets", async () => {
   await fireEvent.press(screen.getByText("Clear everything"));
   expect(mockClear).toHaveBeenCalledWith("8", "123456");
   expect(mockForget).toHaveBeenCalled();
-  expect(mockReplace).toHaveBeenLastCalledWith("/tutor");
+  expect(mockDismissTo).toHaveBeenLastCalledWith("/tutor");
 });
 
 test("on a laptop, past problems stand beside the conversation", async () => {
