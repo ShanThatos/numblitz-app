@@ -368,6 +368,7 @@ const arrows = (count: number, width: number) =>
   );
 
 const MOST_FORMULA = 330;
+const RIGHT_TO_LEFT = "Write the answer from right to left.";
 
 /** What the letters, parts and digits of a formula are, below it. */
 const formulaPiece = (section: LessonSection, width: number) => {
@@ -421,7 +422,7 @@ const formulaPiece = (section: LessonSection, width: number) => {
     ),
     ...(rightToLeft
       ? [
-          centered("Write the answer from right to left.", width, 9.5, {
+          centered(RIGHT_TO_LEFT, width, 9.5, {
             gray: SOFT,
           }),
         ]
@@ -463,6 +464,10 @@ const picturePiece = (
 /** What the trick looks like at a glance: the formula, and a picture beside it. */
 const lead = (section: LessonSection, width: number): Piece[] => {
   const inset = 9;
+  if (section.rightToLeft && !section.formula && !section.picture)
+    return [
+      textPiece(RIGHT_TO_LEFT, width, { gray: SOFT, gap: 10, keep: true }),
+    ];
   const pictureWidth = section.picture ? width * 0.42 : width;
   const picture = picturePiece(section, pictureWidth - 2 * inset);
   if (!picture || !section.picture) {
@@ -771,15 +776,15 @@ const table = (
   width: number,
 ) => {
   const size = 9.5;
-  const widthOf = (text: string) => write(text, 9999, { size }).width;
-  const [first, second] = [0, 1].map((i) =>
-    Math.max(...list.map((row) => widthOf(row[i]))),
+  const [first, second] = ([400, 600] as const).map((weight, i) =>
+    Math.max(...list.map((row) => write(row[i], 9999, { size, weight }).width)),
   );
   const widest = first + 14 + second;
   const columns = [4, 3, 2].find((n) => columnWidth(width, n) > widest) ?? 1;
   const own = columnWidth(width, columns);
+  const fits = own > widest;
   // The second part stands close to the first, so that the eye finds it.
-  const middle = Math.min(first, own * 0.6) + 14;
+  const middle = (fits ? first : Math.min(first, own * 0.6)) + 14;
   // One below another in each column, as on the screen.
   const height = Math.ceil(list.length / columns);
   const lines = Array.from({ length: height }, (_, i) =>
@@ -787,7 +792,7 @@ const table = (
       list
         .filter((_, j) => j % height === i)
         .map(([when, value], j) => {
-          const a = write(when, middle - 14, { size });
+          const a = write(when, middle - 13, { size });
           const b = write(value, own - middle, { size, weight: 600 });
           const tallest = Math.max(a.height, b.height) + 7;
           return {
