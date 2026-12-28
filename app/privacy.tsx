@@ -262,6 +262,12 @@ export default function PrivacyScreen() {
           code, the tutor stays closed, and we delete the email address within 2
           days.
         </Paragraph>
+        <Paragraph>
+          If you don’t want your student to use the tutor at all, email us from
+          the account’s address or the one you gave us as the parent. We turn it
+          off for that account, which also deletes its chats and photos. Then no
+          code can open it until you ask us to turn it on again.
+        </Paragraph>
       </Section>
 
       <Section title="What parents can do">
@@ -279,6 +285,7 @@ export default function PrivacyScreen() {
             [
               "Stop it",
               "To stop only our emails about competitions, use the link in any of them.",
+              "To turn off the tutor for your student, email us.",
               "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores in an account. Tricks and quizzes still work without an account.",
             ],
           ]}
@@ -342,6 +349,10 @@ export default function PrivacyScreen() {
             [
               "Chats with the tutor",
               "Kept so that the student can go back to a problem. Deleted with the account, or when a parent takes back the permission for the tutor.",
+            ],
+            [
+              "A note that a parent had the tutor turned off",
+              "Kept so that it stays off. Deleted with the account, or when the parent asks us to turn it on again.",
             ],
             [
               "Tests made to print",
