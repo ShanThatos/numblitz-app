@@ -88,6 +88,9 @@ jest.mock("~/api/tutor", () => ({
   enterTutorCode: (id: string, code: string) => mockEnterCode(id, code),
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
+jest.mock("~/api/contact", () => ({
+  useContact: () => ({ data: { email: "help@x.test" } }),
+}));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
 let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
@@ -233,6 +236,21 @@ test("asks the parent who signed up the student", async () => {
   await fireEvent.press(screen.getByText("Yes, Maya can use the tutor"));
   expect(mockEnterCode).toHaveBeenLastCalledWith("7", "123456");
   expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ["tutor"] });
+});
+
+test("offers no code once a parent had the tutor turned off", async () => {
+  mockTutor = {
+    data: {
+      access: "permission",
+      parent_email: null,
+      name: null,
+      is_off: true,
+    },
+  };
+  await render(<TutorScreen />);
+  screen.getByText("The tutor is off");
+  screen.getByText("help@x.test");
+  expect(screen.queryByText("Email the code")).toBeNull();
 });
 
 test("asks for a parent's address where we have none", async () => {

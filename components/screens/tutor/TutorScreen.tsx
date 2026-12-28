@@ -18,6 +18,7 @@ import { AskParent } from "./AskParent";
 import { ChatList } from "./ChatList";
 import { Carried, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
+import { TurnedOff } from "./TurnedOff";
 import { TutorIntro } from "./TutorIntro";
 
 import type { ChosenPhoto } from "~/lib/photo";
@@ -226,7 +227,11 @@ export function TutorScreen({ nothing }: { nothing: ReactNode }) {
   if (error) return nothing;
   if (data?.access === "member") return <TutorIntro />;
   if (data?.access === "permission")
-    return <AskParent parentEmail={data.parent_email} name={data.name} />;
+    return data.is_off ? (
+      <TurnedOff />
+    ) : (
+      <AskParent parentEmail={data.parent_email} name={data.name} />
+    );
 
   const show = (id: string | undefined, first: Carried | null = null) => {
     carried.current = first;
