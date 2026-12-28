@@ -344,7 +344,7 @@ const main = async () => {
     for (const [section, words] of [
       ["Tests", /^Weekly competitions, Timed/],
       ["Compete", "Compete"],
-      ["Progress", "Topics done"],
+      ["Progress", /^of \d+ topics$/],
     ]) {
       await phone.tap(section);
       await phone.find(words);
@@ -915,7 +915,7 @@ const main = async () => {
     await phone.find("Maya’s progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("Topics done");
+    await scrollTo("Missed lately");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);
