@@ -26,7 +26,7 @@ const TOTAL = 20;
 const UNTIMED_TOTAL = 10;
 const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
-const FIRST_DRAWER = /^Multiplying by X, \d+ of/;
+const FIRST_DRAWER = /^Multiplying & Dividing by X, \d+ of/;
 
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
@@ -358,7 +358,7 @@ const main = async () => {
     }
     await phone.tap("Learn");
     await phone.tap("Concepts");
-    const drawer = /^Algebra and graphs, 0 of/i;
+    const drawer = /^Algebra, 0 of/i;
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
     await phone.waitUntil("fewer tricks after the switch", (elements) => {
@@ -553,7 +553,7 @@ const main = async () => {
   });
 
   await check("still signed in after a restart, with scores", async () => {
-    await phone.find(/^Multiplying by X, 1 of/);
+    await phone.find(/^Multiplying & Dividing by X, 1 of/);
     await openFirstDrawer(`${ELEVEN}, done`);
     await sleep(500);
     phone.shot("home with a trick done");
@@ -629,7 +629,7 @@ const main = async () => {
     await phone.tap("Delete");
     await phone.find(HOME);
     expect(state.accountsDeleted === 1, "the account was not deleted");
-    await phone.find(/^Multiplying by X, 0 of/i);
+    await phone.find(/^Multiplying & Dividing by X, 0 of/i);
     phone.shot("after deleting the account");
   });
 
@@ -972,8 +972,8 @@ const main = async () => {
   });
   await check("absolute values", async () => {
     await phone.tap("Concepts");
-    await scrollTo(/^Algebra and Graphs, /i);
-    await phone.tapWhenStill(/^Algebra and Graphs, /i);
+    await scrollTo(/^Algebra, /i);
+    await phone.tapWhenStill(/^Algebra, /i);
     await sleep(1500);
     await scrollTo("Absolute Value");
     phone.shot("drawer with absolute value");

@@ -1,10 +1,9 @@
 import { Children, Fragment, isValidElement, ReactNode } from "react";
+import { Label, Picture } from "~/components/screens/trick/drawing";
 import {
   Caption,
   Columns,
-  Label,
   NeighborSums,
-  Picture,
   PICTURES,
   PLACES,
   PLACES_CAPTION,
@@ -56,17 +55,15 @@ interface ShapeProps {
   strokeDasharray?: string;
 }
 
-const paintOf = ({
-  fill = "#121014",
-  stroke,
-  strokeWidth = 1,
-  strokeDasharray,
-}: ShapeProps): Paint => {
+const paintOf = (
+  { fill = "#121014", stroke, strokeWidth = 1, strokeDasharray }: ShapeProps,
+  isOnGray = false,
+): Paint => {
   const paint: Paint = {
     ...(fill !== "none" && { fill: grayOf(fill) }),
     ...(stroke && {
-      // A white line can't be seen on paper.
-      stroke: Math.min(0.62, grayOf(stroke)),
+      // A white line can't be seen on paper, except on a gray circle.
+      stroke: Math.min(isOnGray ? 1 : 0.62, grayOf(stroke)),
       width: strokeWidth,
     }),
     ...(strokeDasharray && { dash: strokeDasharray.split(" ").map(Number) }),
@@ -77,12 +74,14 @@ const paintOf = ({
 };
 
 const shape =
-  (path: string, props: ShapeProps): Piece =>
+  (path: string, props: ShapeProps, isOnGray = false): Piece =>
   (pdf, x, y, scale) => {
-    pdf.path(path, { x, y, scale }, paintOf(props));
+    pdf.path(path, { x, y, scale }, paintOf(props, isOnGray));
   };
 
-/** Its middle is at `at`, and its baseline at `baseline`. */
+const ALIGN = { start: "left", middle: "center", end: "right" } as const;
+
+/** Its middle is at `at`, or the end that `anchor` names, and its baseline at `baseline`. */
 const text =
   (
     words: string,
@@ -90,6 +89,7 @@ const text =
     baseline: number,
     size: number,
     gray = 0,
+    anchor: keyof typeof ALIGN = "middle",
   ): Piece =>
   (pdf, x, y, scale) => {
     const block = typeset(words, {
@@ -102,23 +102,23 @@ const text =
       block,
       x + at * scale,
       y + baseline * scale - block.baseline,
-      "center",
+      ALIGN[anchor],
       gray,
     );
   };
 
 type Props<T extends (props: never) => unknown> = Parameters<T>[0];
 
-const readPieces = (node: ReactNode): Piece[] =>
+const readPieces = (node: ReactNode, isOnGray = false): Piece[] =>
   Children.toArray(node).flatMap((child): Piece[] => {
     if (!isValidElement(child)) return [];
     const { type, props } = child;
     if (type === Fragment)
-      return readPieces((props as { children?: ReactNode }).children);
+      return readPieces((props as { children?: ReactNode }).children, isOnGray);
     if (type === Label) {
       const label = props as Props<typeof Label>;
-      const { x, y, size = 16, color = "#121014", children } = label;
-      return [text(String(children), x, y, size, grayOf(color))];
+      const { x, y, size = 16, color = "#121014", anchor, children } = label;
+      return [text(String(children), x, y, size, grayOf(color), anchor)];
     }
     const numbers = props as Record<string, number>;
     if (type === Rect) {
@@ -133,15 +133,42 @@ const readPieces = (node: ReactNode): Piece[] =>
         ),
       ];
     if (type === Path)
-      return [shape(toCurves((props as { d: string }).d), props as ShapeProps)];
+      return [
+        shape(
+          toCurves((props as { d: string }).d),
+          props as ShapeProps,
+          isOnGray,
+        ),
+      ];
     if (type === Polygon) {
       const { points } = props as { points: string };
       const corners = points.split(" ").map((point) => point.replace(",", " "));
       return [shape(`M${corners.join("L")}Z`, props as ShapeProps)];
     }
     if (typeof type === "function")
-      return readPieces((type as (props: unknown) => ReactNode)(props));
+      return readPieces(
+        (type as (props: unknown) => ReactNode)(props),
+        isOnGray,
+      );
     throw new Error("a picture has a part that paper doesn't know");
+  });
+
+/** Whether its lines run across a filled circle. */
+const hasGrayCircle = (node: ReactNode): boolean =>
+  Children.toArray(node).some((child) => {
+    if (!isValidElement(child)) return false;
+    const { type, props } = child;
+    if (type === Circle) {
+      const { fill, r } = props as { fill?: string; r: number };
+      return r > 20 && !!fill && fill !== "none" && grayOf(fill) === 0.68;
+    }
+    return (
+      typeof type === "function" &&
+      type !== Label &&
+      !(type.prototype as { isReactComponent?: unknown } | undefined)
+        ?.isReactComponent &&
+      hasGrayCircle((type as (props: unknown) => ReactNode)(props))
+    );
   });
 
 const box = (
@@ -263,7 +290,12 @@ const findParts = (node: ReactNode): Partial<PaperPicture> =>
     const { type, props } = child;
     if (type === Picture) {
       const { width, height, children } = props as Props<typeof Picture>;
-      return { ...found, width, height, draw: all(readPieces(children)) };
+      return {
+        ...found,
+        width,
+        height,
+        draw: all(readPieces(children, hasGrayCircle(children))),
+      };
     }
     if (type === Caption)
       return { ...found, caption: (props as Props<typeof Caption>).children };

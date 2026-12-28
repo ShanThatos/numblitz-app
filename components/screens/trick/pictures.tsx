@@ -2,77 +2,13 @@
 /* eslint-disable @typescript-eslint/no-deprecated */
 import { Fragment, ReactNode } from "react";
 import { Maths } from "~/components/math/Maths";
-import { fontFamily } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
-import palettes from "~/lib/theme.json";
 import { cn } from "~/lib/utils";
 import { View } from "react-native";
-import Svg, {
-  Circle,
-  Path,
-  Polygon,
-  Rect,
-  Text as SvgText,
-} from "react-native-svg";
+import Svg, { Circle, Path, Polygon, Rect } from "react-native-svg";
+import { BROWN, CORAL, DEEP, INK, Label, Picture, WHITE } from "./drawing";
+import { GEOMETRY } from "./geometry";
 
-// Pictures stand on coral, in light and in dark.
-const INK = "#121014";
-/** Of filled shapes. It is the same in both modes. */
-const DEEP = palettes.light.deep;
-/** Inside a drawing: white, but softer in dark mode. `Picture` sets it. */
-const WHITE = "currentColor";
-const BROWN = "#9C503E";
-const LAYERS = [DEEP, WHITE, "#D8735A", "#FBDDD6", BROWN];
-
-export const Label = ({
-  x,
-  y,
-  size = 16,
-  color = INK,
-  children,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  children: string | number;
-}) => (
-  <SvgText
-    x={x}
-    y={y}
-    fontSize={size}
-    fontFamily={fontFamily(700)}
-    fill={color}
-    textAnchor="middle"
-  >
-    {children}
-  </SvgText>
-);
-
-export const Picture = ({
-  width,
-  height,
-  label,
-  children,
-}: {
-  width: number;
-  height: number;
-  /** What a screen reader says. */
-  label: string;
-  children: ReactNode;
-}) => (
-  <View role="img" aria-label={label} className="self-center">
-    <Svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width.toString()} ${height.toString()}`}
-      style={{ maxWidth: "100%" }}
-      color={useColors().tile}
-    >
-      {children}
-    </Svg>
-  </View>
-);
+const LAYERS = [DEEP, WHITE, CORAL, "#FBDDD6", BROWN];
 
 export const Caption = ({ children }: { children: string }) => (
   <Maths size={16} weight={600} color={INK} align="center">
@@ -482,9 +418,7 @@ const DotShape = () => {
             cx={x * size + 16}
             cy={(4 - y) * size + 16}
             r={border.has(name) || inside.has(name) ? 7 : 3.5}
-            fill={
-              border.has(name) ? DEEP : inside.has(name) ? "#D8735A" : BROWN
-            }
+            fill={border.has(name) ? DEEP : inside.has(name) ? CORAL : BROWN}
           />
         );
       })}
@@ -521,6 +455,7 @@ export const PlaceValues = () => (
 
 /** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
+  ...GEOMETRY,
   eleven: <NeighborSums />,
   area: (
     <Picture
@@ -898,7 +833,7 @@ export const PICTURES: Record<string, ReactNode> = {
         <Path
           key={i}
           d={`M${(30 + i * 30).toString()} 8V188M30 ${(8 + i * 30).toString()}H210`}
-          stroke="#D8735A"
+          stroke={CORAL}
           strokeWidth={1.5}
         />
       ))}
@@ -1052,7 +987,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <Path d="M78 98V170H6V98Z" fill={WHITE} />
       <Path d="M78 170H174V266H78Z" fill={WHITE} />
       <Path d="M78 98L174 170L246 74L150 2Z" fill={DEEP} />
-      <Path d="M78 98V170H174Z" fill="#D8735A" stroke={INK} strokeWidth={3} />
+      <Path d="M78 98V170H174Z" fill={CORAL} stroke={INK} strokeWidth={3} />
       <Label x={42} y={141} size={22}>
         9
       </Label>
@@ -1073,17 +1008,11 @@ export const PICTURES: Record<string, ReactNode> = {
       {/* 50°, 60° and 70°, in a triangle and then side by side. */}
       <Path d="M12 100H142L89.0 8.2Z" fill={WHITE} />
       <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill={DEEP} />
-      <Path
-        d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z"
-        fill="#D8735A"
-      />
+      <Path d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z" fill={CORAL} />
       <Path d="M89.0 8.2L69.7 31.2A30 30 0 0 0 104.0 34.2Z" fill={BROWN} />
       <Path d="M250.0 100.0L312.0 100.0A62 62 0 0 0 289.9 52.5Z" fill={DEEP} />
       <Path d="M250.0 100.0L289.9 52.5A62 62 0 0 0 219.0 46.3Z" fill={BROWN} />
-      <Path
-        d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z"
-        fill="#D8735A"
-      />
+      <Path d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z" fill={CORAL} />
       <Path d="M172 101.5H328" stroke={INK} strokeWidth={3} />
     </Picture>
   ),
@@ -1118,7 +1047,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <Circle cx={190} cy={102} r={70} fill="#FBDDD6" />
       <Path
         d="M150 44.6a70 70 0 0 1 0 114.8a70 70 0 0 1 0-114.8z"
-        fill="#D8735A"
+        fill={CORAL}
       />
       <Circle
         cx={110}

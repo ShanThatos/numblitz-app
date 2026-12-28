@@ -230,3 +230,45 @@ check 18
 - 111_2 = 7 ; 23_4 = 11
 - 7 + 11 = 18
 - 18
+
+# multiply_divide_bases
+> Multiply and divide as usual, but carry when you reach the base, not 10.
+inside 23₅ × 4₅, 132₅ ÷ 3₅
+find multiplying in other bases, dividing in other bases
+## Multiply
+? 23_5 × 4_5 ==> 202_5
+check '202_{5}'
+rtl
+1. Multiply the last digit. Take out groups of 5, and write the rest.
+- 3 × 4 = 12 = 2 × 5 + 2 ; s 2
+2. Multiply the next digit, and add what you carried.
+- 2 × 4 + 2 = 10 = 2 × 5 + 0 ; s 20
++ Base 8 : 35_8 × 6_8 ==> 256_8
+check '256_{8}'
+- 5 × 6 = 30 = 3 × 8 + 6 ; s 6
+- 3 × 6 + 3 = 21 = 2 × 8 + 5 ; s 25
++ Base 4 : 32_4 × 3_4 ==> 222_4
+check '222_{4}'
+- 2 × 3 = 6 = 1 × 4 + 2 ; s 2
+- 3 × 3 + 1 = 10 = 2 × 4 + 2 ; s 22
+tip Two digits by two digits works like FOIL. Only the carrying changes.
+## Divide
+? 132_5 ÷ 3_5 ==> 24_5
+check '24_{5}'
+1. Start from the left. If the digit is too small, take the next one too.
+- 13_5 is 1 × 5 + 3 = 8 ; $8 \div 3 = 2\text{ R}2$
+2. The remainder is worth 5 times as much in the next place. Add the next digit.
+- 2 × 5 + 2 = 12
+3. Divide again.
+- 12 ÷ 3 = 4 ; The digits are 2 and 4
++ Base 7 : 246_7 ÷ 4_7 ==> 45_7
+check '45_{7}'
+- 24_7 is 2 × 7 + 4 = 18 ; $18 \div 4 = 4\text{ R}2$
+- 2 × 7 + 6 = 20
+- 20 ÷ 4 = 5 ; The digits are 4 and 5
++ Base 6 : 213_6 ÷ 3_6 ==> 43_6
+check '43_{6}'
+- 21_6 is 2 × 6 + 1 = 13 ; $13 \div 3 = 4\text{ R}1$
+- 1 × 6 + 3 = 9
+- 9 ÷ 3 = 3 ; The digits are 4 and 3
+tip Check by multiplying back in the same base.

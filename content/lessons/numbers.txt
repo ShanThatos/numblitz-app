@@ -526,3 +526,221 @@ check range(1,99).filter(n=>!range(0,20).some(a=>range(0,13).some(b=>5*a+8*b===n
 - 40 − 5 − 8 = 27
 why With packs of 4, only the remainder after ÷ 4 matters. One, two or three packs of 7 leave 3, 2 or 1. So 21 is the first number you can make that leaves 1. The one before it, 21 − 4 = 17, you can’t.
 tip This is called the **Chicken McNugget Theorem**, because nuggets came in boxes of 9 and 20.
+
+# place_value_rounding
+> Each place is worth 10 times as much as the place to its right.
+inside Digits, places, nearest hundred
+find place value, rounding, round to the nearest, expanded form, tenths, hundredths, thousandths
+## The idea
+= 4735 = 4000 + 700 + 30 + 5
+learn Where a digit stands decides its worth
+say The 7 in 4735 stands for 700, and the 7 in 47 only for 7. The digit is the same, but its place is not.
+learn The places go on after the point
+say One place to the right is always 10 times less. After the ones come tenths, then hundredths, then thousandths.
+show 6.25 = 6 + {2/10} + {5/100}
+table Places : 1000 > thousands ; 100 > hundreds ; 10 > tens ; 1 > ones ; .1 > tenths ; .01 > hundredths ; .001 > thousandths
+## Place value
+find expanded form
+? How much is the 7 worth in 4735? ==> 700
+check 7*100
+1. Find its place.
+- The 7 is in the hundreds place
+2. Multiply the digit by its place.
+- 7 × 100 = 700
++ After the point : How much is the 8 worth in 3.182? ==> .08
+check 8/100
+- The 8 is in the hundredths place
+- 8 × .01 = .08
++ Expanded form: put the parts together : What number is 6000 + 40 + 9? ==> 6049
+check 6049
+- Thousands, tens and ones. There are no hundreds, so a 0 goes there
+- 6000 + 40 + 9 = 6049
+## Rounding
+find round to the nearest
+? Round 8362 to the nearest hundred. ==> 8400
+check Math.round(8362/100)*100
+1. Look at the digit after the place you round to.
+- 8362: after the hundreds comes a 6
+2. From 5 on, round up. Below 5, round down.
+- 6 is more than 5, so 8300 becomes 8400
++ A decimal : Round 4.8537 to the nearest hundredth. ==> 4.85
+check 4.85
+- 4.8537: after the hundredths comes a 3
+- 3 is below 5, so it stays 4.85
++ A 9 rounds up: carry : Round 2.97 to the nearest tenth. ==> 3
+check 3
+- 2.97: after the tenths comes a 7
+- 2.9 becomes 3.0, which is 3
+## Backwards
+? What is the smallest whole number that rounds to 700 when you round to the nearest hundred? ==> 650
+check 650
+1. Take half of the place.
+- 100 ÷ 2 = 50
+2. Go down by that. The middle still rounds up.
+- 700 − 50 = 650
++ The largest: 1 less than the next middle : What is the largest whole number that rounds to 700 when you round to the nearest hundred? ==> 749
+check 749
+- 100 ÷ 2 = 50
+- 700 + 50 = 750 ; 750 − 1 = 749
++ To the nearest ten : What is the smallest whole number that rounds to 380 when you round to the nearest ten? ==> 375
+check 375
+- 10 ÷ 2 = 5
+- 380 − 5 = 375
+
+# multiply_divide_decimals
+> Leave the points out, work with whole numbers, and put the point back.
+inside .4 × .07, 4.5 ÷ .09
+find decimals, multiplying decimals, dividing decimals, decimal point
+## The idea
+learn A decimal is a fraction
+say .4 is 4 tenths, and .07 is 7 hundredths. Multiply them as fractions: the tops give 28, and the bottoms give thousandths.
+show {4/10} × {7/100} = {28/1000} = .028
+learn So count the places
+say Tenths times hundredths are thousandths: 1 place and 2 places make 3 places.
+## Multiply
+? .4 × .07 ==> .028
+check .4*.07
+1. Leave the points out, and multiply.
+- 4 × 7 = 28
+2. Count the digits after both points.
+- 1 + 2 = 3
+3. Give the answer that many places. Fill up with zeros in front.
+- 28 becomes .028
++ It ends in 0 : 1.5 × .6 ==> .9
+check 1.5*.6
+- 15 × 6 = 90
+- 1 + 1 = 2
+- 90 becomes .90, which is .9
++ A whole number has no places : 12 × .03 ==> .36
+check 12*.03
+- 12 × 3 = 36
+- 0 + 2 = 2
+- 36 becomes .36
+## Divide
+? 4.5 ÷ .09 ==> 50
+check 4.5/.09
+1. Move the point of the number you divide by, until it is whole.
+- .09 becomes 9: 2 places
+2. Move the other point just as far.
+- 4.5 becomes 450
+3. Divide.
+- 450 ÷ 9 = 50
++ The answer is a decimal : .56 ÷ .7 ==> .8
+check .56/.7
+- .7 becomes 7: 1 place
+- .56 becomes 5.6
+- 5.6 ÷ 7 = .8
++ Both have one place : 7.2 ÷ .3 ==> 24
+check 7.2/.3
+- .3 becomes 3: 1 place
+- 7.2 becomes 72
+- 72 ÷ 3 = 24
+why It is a fraction, and you multiply its top and bottom by the same number: {4.5/.09} = {450/9}
+tip Dividing by a number less than 1 makes it larger.
+
+# counting_in_a_range
+> Subtract the first from the last, and add 1. Otherwise the first one isn’t counted.
+inside How many from 17 to 64?
+find how many numbers, how many multiples, even numbers, odd numbers, fence posts, inclusive
+## The idea
+= $\text{last} - \text{first} + 1$
+learn Count the first one, too
+say How many numbers are there from 3 to 7? They are 3, 4, 5, 6 and 7. That is 5 numbers, but 7 − 3 is only 4.
+learn Fingers and gaps
+say Subtracting counts the steps between the numbers. There is always one number more than there are steps, like 5 fingers and the 4 gaps between them.
+show 7 − 3 + 1 = 5
+## Whole numbers
+? How many whole numbers are there from 17 to 64, counting both? ==> 48
+check 64-17+1
+1. Subtract the first from the last.
+- 64 − 17 = 47
+2. Add 1 for the first one.
+- 47 + 1 = 48
++ Between: leave out both ends : How many whole numbers are there between 17 and 64? ==> 46
+check 63-18+1
+- From 18 to 63: 63 − 18 = 45
+- 45 + 1 = 46
++ Pages: both are read : Lea reads from page 38 to page 95. How many pages is that? ==> 58
+check 95-38+1
+- 95 − 38 = 57
+- 57 + 1 = 58
+## Multiples
+find how many multiples, even, odd
+= $\frac{\text{last} - \text{first}}{\text{step}} + 1$
+? How many multiples of 7 are there from 20 to 150? ==> 19
+check Math.floor(150/7)-Math.floor(19/7)
+1. Find the first and the last one.
+- 21 and 147
+2. Subtract, and divide by the step.
+- (147 − 21) ÷ 7 = 18
+3. Add 1 for the first one.
+- 18 + 1 = 19
++ Odd numbers: the step is 2 : How many odd numbers are there from 20 to 75? ==> 28
+check 28
+- 21 and 75
+- (75 − 21) ÷ 2 = 27
+- 27 + 1 = 28
++ Even numbers between two : How many even numbers are there from 14 to 90? ==> 39
+check 39
+- 14 and 90
+- (90 − 14) ÷ 2 = 38
+- 38 + 1 = 39
+## Fence posts
+find fence, posts
+? A straight fence is 60 feet long. It has a post every 5 feet, and one at each end. How many posts does it have? ==> 13
+check 60/5+1
+1. Count the gaps.
+- 60 ÷ 5 = 12
+2. Add 1 for the post at the start.
+- 12 + 1 = 13
++ Backwards: count the gaps : 11 trees stand in a row, 4 feet apart. How far is it from the first to the last? ==> 40
+check 40
+- 11 − 1 = 10 gaps
+- 10 × 4 = 40
++ Pieces: one cut less : A board is cut into 9 pieces. How many cuts does that take? ==> 8
+check 8
+- 9 pieces side by side
+- 9 − 1 = 8
+tip Around a circle there is no first and last, so there are as many posts as gaps.
+
+# palindromes
+> A palindrome reads the same forward and backward, such as 474 or 2662.
+inside The next one, how many there are
+find palindrome, mirror
+## The idea
+= 1234321
+learn Half of it decides the rest
+say Write the front half, and the back half is its mirror image. So to find palindromes, you only think about the front.
+show 26 | 62
+learn The middle may stand alone
+say With an odd number of digits, the middle one has no partner. It can be anything.
+## Next palindrome
+? What is the smallest palindrome greater than 4837? ==> 4884
+check 4884
+1. Mirror the front half.
+- 48 gives 4884
+2. Is it large enough?
+- 4884 is more than 4837, so take it
++ Too small: raise the front by 1 : What is the smallest palindrome greater than 7381? ==> 7447
+check 7447
+- 73 gives 7337
+- 7337 is less, so 74 gives 7447
++ The one before: lower the front by 1 : What is the largest palindrome less than 52314? ==> 52225
+check 52225
+- 523 gives 52325
+- 52325 is more, so 522 gives 52225
+## How many?
+? How many five-digit numbers are palindromes? ==> 900
+check 9*10*10
+1. Find how many digits you can choose.
+- The first 3 of 5
+2. Multiply the choices. The first digit can’t be 0.
+- 9 × 10 × 10 = 900
++ Even ones: the last digit is the first, too : How many four-digit palindromes are even? ==> 40
+check 40
+- The first 2 of 4. The first is 2, 4, 6 or 8
+- 4 × 10 = 40
++ Four digits : How many four-digit numbers are palindromes? ==> 90
+check 90
+- The first 2 of 4
+- 9 × 10 = 90

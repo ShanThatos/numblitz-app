@@ -76,7 +76,7 @@ find negatives, integers, subtracting a negative, signed numbers
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
-inside Equations with one letter
+inside Equations, roots, words
 find algebra, equations, solve for x, unknown, variables
 ## The idea
 = $3x + 7 = 31$
@@ -112,6 +112,56 @@ check 42/6+4
 - $x - 4 = 42 \div 6 = 7$, because the × is outside the parentheses
 - $x = 7 + 4 = 11$
 tip Put your answer back in to check it: 3 × 8 + 7 = 31
+## Under a root
+find square root equation, radical equation
+? $\sqrt{x + 5} = 7$. What is $x$? ==> 44
+check 49-5
+1. Square both sides. The root is gone.
+- $x + 5 = 7^2 = 49$
+2. Solve what is left.
+- $x = 49 - 5 = 44$
++ A number in front of $x$ : $\sqrt{3x - 38} = 4$. What is $x$? ==> 18
+check (16+38)/3
+- $3x - 38 = 4^2 = 16$
+- $3x = 54$ ; $x = 54 \div 3 = 18$
++ A number was subtracted : $\sqrt{x - 9} = 6$. What is $x$? ==> 45
+check 36+9
+- $x - 9 = 6^2 = 36$
+- $x = 36 + 9 = 45$
+## Like terms
+find combine like terms, simplify, distribute, coefficient
+? $4(2x - 9) + 3x = kx - 36$. What is $k$? ==> 11
+check 4*2+3
+1. Multiply out the parentheses.
+- $8x - 36 + 3x$
+2. Add the $x$ terms. The plain numbers stay apart.
+- $8x + 3x = 11x$
++ No parentheses : $9x + 4 - 2x = kx + 4$. What is $k$? ==> 7
+check 7
+- Nothing to multiply out
+- $9x - 2x = 7x$
++ An $x$ alone is 1 of them : $5(x + 2) - x = kx + 10$. What is $k$? ==> 4
+check 4
+- $5x + 10 - x$
+- $5x - 1x = 4x$
+## From words
+find word problems, translate, sum, difference, product, quotient, less than, more than
+? 12 less than three times a number is 18. What is the number? ==> 10
+check (18+12)/3
+1. Write it as an equation, with $x$ for the number.
+- $3x - 12 = 18$
+2. Solve it.
+- $3x = 30$, so $x = 10$
+table Words to know : sum > + ; difference > − ; product > × ; quotient > ÷ ; 5 less than $x$ > $x - 5$ ; twice $x$ > $2x$
++ Times the sum: use parentheses : 4 times the sum of a number and 16 is 80. What is the number? ==> 4
+check 80/4-16
+- $4(x + 16) = 80$
+- $x + 16 = 20$, so $x = 4$
++ The number comes twice : A number and twice that number add up to 51. What is the number? ==> 17
+check 51/3
+- $x + 2x = 51$
+- $3x = 51$, so $x = 17$
+tip “12 less than” turns the order around: the 12 comes after the minus.
 
 # inequalities
 > Solve it like an equation. The answer is not one number, but all numbers on one side of it.
@@ -1026,8 +1076,9 @@ tip Or just take the smaller number from the larger one. The distance is the sam
 
 # functions
 > A function is a rule: put a number in, and get one out.
-inside Putting in, going backwards
+inside Putting in, domain, range
 find function, f(x), function notation
+## Putting in
 = $f(3)$ means: put 3 in place of $x$
 = $f^{-1}(10)$ means: which $x$ gives 10?
 learn A function is a rule
@@ -1052,3 +1103,278 @@ check 2*(16-3)+7
 - $g(4) = 4^2 - 3 = 13$, so $x = 13$
 - 2 × 13 + 7 = 33
 tip To spot a perfect square, take half of the middle number and square it. In $x^2 + 6x + 9$, half of 6 is 3, and 3^2 = 9.
+## Made-up signs
+find made-up operations, new operation, star, operation defined
+learn A sign can be a rule, too
+say The question makes up a sign and tells you what it does. It works like a function with two numbers.
+? $a \ \& \ b = 4a - 6b$. What is $8 \ \& \ 4$? ==> 8
+check 32-24
+1. See which number is $a$, and which is $b$.
+- $a = 8$ and $b = 4$
+2. Put them into the rule.
+- 4 × 8 − 6 × 4 = 32 − 24 = 8
++ With squares : $a \ \& \ b = a^2 + ab$. What is $5 \ \& \ 3$? ==> 40
+check 25+15
+- $a = 5$ and $b = 3$
+- 5^2 + 5 × 3 = 25 + 15 = 40
++ Turned around, it can be different : $a \ \& \ b = 4a - 6b$. What is $4 \ \& \ 8$? ==> −32
+check 16-48
+- $a = 4$ and $b = 8$
+- 4 × 4 − 6 × 8 = 16 − 48 = −32
+## Domain & range
+find domain, range, input, output, undefined
+| domain : all numbers that may go in
+| range : all numbers that can come out
+learn What may go in?
+say Two things are not allowed: 0 at the bottom of a fraction, and a negative number under a square root. Every other $x$ is in the domain.
+learn What can come out?
+say A square is never negative. So $x^2 + 3$ is 3 or more, and $3 - x^2$ is 3 or less.
+? Which $x$ is not in the domain of $f(x) = \frac{1}{4x - 32}$? ==> 8
+check 32/4
+1. Find what is not allowed.
+- $4x - 32$ must not be 0
+2. Solve for $x$.
+- $4x = 32$, so $x = 8$
++ Under a root : The domain of $f(x) = \sqrt{x - 6}$ is $x \ge k$. What is $k$? ==> 6
+check 6
+- $x - 6$ must be 0 or more
+- $x \ge 6$
++ The range : The range of $f(x) = x^2 + 9$ is $y \ge k$. What is $k$? ==> 9
+check 9
+- $x^2$ can’t be less than 0
+- 0 + 9 = 9
++ The domain is a list: put in each number : The domain of $f(x) = 5x + 7$ is only −1, 2 and 6. What is the largest number in its range? ==> 37
+check 37
+- Only −1, 2 and 6 may go in
+- 5 × 6 + 7 = 37 is the largest
+
+# fractions_with_x
+> Factor the top and the bottom. What they share cancels, as in any other fraction.
+inside Cancel, add, find what is not allowed
+find rational expressions, algebraic fractions, simplify, undefined, excluded values
+## The idea
+= $\frac{x^2 + 5x + 6}{x + 2} = x + 3$
+learn It is a fraction like any other
+say 12 over 4 is 3, because 12 is 4 × 3, and the 4s cancel. With letters it is the same.
+show {4 × 3/4} = 3 ; $\frac{(x + 2)(x + 3)}{x + 2} = x + 3$
+learn Only factors cancel
+say The top must be a product first. You can’t cross out the $x$ in $x + 3$ over $x$, because there it is added, not multiplied.
+learn The bottom can’t be 0
+say Nothing can be divided by 0. So $x$ may not be a number that makes the bottom 0.
+## Cancel
+? $\frac{x^2 + 7x + 10}{x + 5} = x + k$. What is $k$? ==> 2
+check 2
+1. Factor the top.
+- 2 + 5 = 7 and 2 × 5 = 10 ; $(x + 2)(x + 5)$
+2. Cancel what the top and the bottom share.
+- $x + 2$, so $k = 2$
++ A difference of squares : $\frac{x^2 - 49}{x - 7} = x + k$. What is $k$? ==> 7
+check 7
+- $x^2 - 49 = (x + 7)(x - 7)$
+- $x + 7$, so $k = 7$
++ A common factor : $\frac{6x + 18}{x + 3} = k$. What is $k$? ==> 6
+check 6
+- $6x + 18 = 6(x + 3)$
+- $k = 6$
+## Add
+? $\frac{4}{x} + \frac{5}{3x} = \frac{k}{3x}$. What is $k$? ==> 17
+check 4*3+5
+1. Make the bottoms equal.
+- $\frac{4}{x} = \frac{12}{3x}$
+2. Add the tops.
+- 12 + 5 = 17
++ Only one bottom has $x$ : $\frac{2}{3} + \frac{1}{x} = \frac{2x + k}{3x}$. What is $k$? ==> 3
+check 3
+- $\frac{2}{3} = \frac{2x}{3x}$ ; $\frac{1}{x} = \frac{3}{3x}$
+- $2x + 3$, so $k = 3$
++ Subtract : $\frac{7}{2x} - \frac{1}{x} = \frac{k}{2x}$. What is $k$? ==> 5
+check 5
+- $\frac{1}{x} = \frac{2}{2x}$
+- 7 − 2 = 5
+## Not allowed
+find undefined, excluded value
+? For which $x$ does $\frac{9}{x - 6}$ have no value? ==> 6
+check 6
+1. Make the bottom 0.
+- $x - 6 = 0$
+2. Solve for $x$.
+- $x = 6$
++ With a plus : For which $x$ does $\frac{4}{x + 11}$ have no value? ==> −11
+check -11
+- $x + 11 = 0$
+- $x = -11$
++ A number in front of $x$ : For which $x$ does $\frac{x + 1}{3x - 12}$ have no value? ==> 4
+check 4
+- $3x - 12 = 0$
+- $3x = 12$, so $x = 4$
+
+# matrices
+> A matrix is a box of numbers in rows and columns. You can add it, multiply it and find its determinant.
+inside Add, multiply, determinant
+find matrix, determinant, rows and columns
+## The idea
+= $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$
+learn Rows, then columns
+say Rows go across, and columns go down. Row 1, column 2 is the number at the top right: 5.
+learn The size
+say A matrix with 2 rows and 3 columns is a 2 × 3 matrix. Rows always come first.
+learn Why people use them
+say A shop can write its sales in one: a row for each day, and a column for each thing it sells. Adding two weeks is then adding two matrices.
+## Add & subtract
+? $A = \begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$. Which number is in row 2, column 1 of $A + B$? ==> 8
+check 2+6
+1. Find that place in both.
+- 2 and 6
+2. Add them.
+- 2 + 6 = 8
++ Subtract in the same way : Which number is in row 1, column 2 of $A - B$? ==> 4
+check 5-1
+- 5 and 1
+- 5 − 1 = 4
++ A number times a matrix: multiply every number : Which number is in row 2, column 2 of $3A$? ==> 21
+check 3*7
+- 7
+- 3 × 7 = 21
+## Determinant
+= $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \to ad - bc$
+? What is the determinant of $\begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$? ==> 11
+check 3*7-5*2
+1. Multiply down, from the top left.
+- 3 × 7 = 21
+2. Multiply up, from the bottom left.
+- 2 × 5 = 10
+3. Subtract.
+- 21 − 10 = 11
++ With a negative number : What is the determinant of $\begin{pmatrix} 4 & 3 \\ -2 & 5 \end{pmatrix}$? ==> 26
+check 4*5-3*-2
+- 4 × 5 = 20
+- −2 × 3 = −6
+- 20 − (−6) = 26
++ It can be negative : What is the determinant of $\begin{pmatrix} 2 & 6 \\ 4 & 5 \end{pmatrix}$? ==> −14
+check 2*5-6*4
+- 2 × 5 = 10
+- 4 × 6 = 24
+- 10 − 24 = −14
+## Multiply
+? $A = \begin{pmatrix} 3 & 5 \\ 2 & 7 \end{pmatrix}$ and $B = \begin{pmatrix} 4 & 1 \\ 6 & 2 \end{pmatrix}$. Which number is in row 1, column 2 of $AB$? ==> 13
+check 3*1+5*2
+1. Take the row from $A$, and the column from $B$.
+- Row 1: 3 and 5 ; Column 2: 1 and 2
+2. Multiply in pairs, and add.
+- 3 × 1 + 5 × 2 = 13
++ Another place : Which number is in row 2, column 1 of $AB$? ==> 50
+check 2*4+7*6
+- Row 2: 2 and 7 ; Column 1: 4 and 6
+- 2 × 4 + 7 × 6 = 50
++ The last place : Which number is in row 2, column 2 of $AB$? ==> 16
+check 2*1+7*2
+- Row 2: 2 and 7 ; Column 2: 1 and 2
+- 2 × 1 + 7 × 2 = 16
+tip It only works when a row of $A$ is as long as a column of $B$. A 2 × 3 matrix times a 3 × 4 matrix gives a 2 × 4 matrix.
+
+# equation_of_a_circle
+> Every point of a circle is equally far from its center. The equation says just that.
+inside Center and radius from the equation
+find circle, center, radius, coordinate plane
+## The idea
+= $(x - a)^2 + (y - b)^2 = r^2$
+@ $(a, b)$ = the center, $r$ = the radius
+picture circleequation : The center is (3, 2), and the radius is 5
+learn It is the Pythagorean theorem
+say Go from the center to a point of the circle: first across, then up. Those are the legs of a right triangle. The radius is its hypotenuse.
+show 3^2 + 4^2 = 5^2
+learn Around the origin
+say If the center is (0, 0), nothing is subtracted.
+show $x^2 + y^2 = 25$
+## Center
+? What is the center of $(x - 4)^2 + (y + 7)^2 = 36$? ==> (4, −7)
+check '(4, −7)'
+1. Turn the sign around for $x$.
+- $x - 4$ gives 4
+2. Turn the sign around for $y$.
+- $y + 7$ gives −7
++ Around another point : What is the center of $(x + 2)^2 + (y - 9)^2 = 10$? ==> (−2, 9)
+check '(−2, 9)'
+- $x + 2$ gives −2
+- $y - 9$ gives 9
++ Nothing is added or subtracted : What is the center of $x^2 + (y + 3)^2 = 4$? ==> (0, −3)
+check '(0, −3)'
+- $x^2$ gives 0
+- $y + 3$ gives −3
+why At the center both parentheses are 0. $x - 4$ is 0 when $x$ is 4.
+## Radius
+? How long is the radius of $(x - 4)^2 + (y + 7)^2 = 36$? ==> 6
+check Math.sqrt(36)
+1. The number on the right is the radius squared.
+- $r^2 = 36$
+2. Take the square root.
+- 6 × 6 = 36, so $r = 6$
++ The area needs no root : The area of $x^2 + y^2 = 50$ is $k$π. What is $k$? ==> 50
+check 50
+- $r^2 = 50$
+- The area is $\pi r^2$, so $k = 50$
++ The circumference : The circumference of $x^2 + (y - 1)^2 = 81$ is $k$π. What is $k$? ==> 18
+check 2*Math.sqrt(81)
+- $r^2 = 81$, so $r = 9$
+- 2 × 9 = 18
+
+# exponential_growth
+> Something that doubles, or grows by 20% every year, is multiplied by the same number again and again.
+inside Doubling, half-life, growth factor
+find exponential growth, exponential decay, half-life, doubling, growth rate, growth factor, decay factor
+## The idea
+= $y = a \times b^x$
+@ $a$ = the start, $b$ = the factor, $x$ = how many times
+learn Add or multiply?
+say 5 dollars more every week is adding: 5, 10, 15, 20. Twice as many every week is multiplying: 5, 10, 20, 40. Multiplying again and again is exponential growth.
+show 5 × 2 × 2 × 2 = 5 × 2^3 = 40
+learn Growing or shrinking
+say A factor above 1 makes it grow. A factor between 0 and 1 makes it shrink, which is called decay.
+## Doubling & halving
+find half-life, doubling time
+? 30 bacteria double every 4 hours. How many are there after 12 hours? ==> 240
+check 30*2**3
+1. Find how often it happens.
+- 12 ÷ 4 = 3
+2. Multiply by 2 that many times.
+- 30 × 2^3 = 30 × 8 = 240
++ Half is gone every time: divide : Half of a substance is gone every 5 days. There are 96 grams. How many are left after 20 days? ==> 6
+check 96/2**4
+- 20 ÷ 5 = 4
+- 96 ÷ 2^4 = 96 ÷ 16 = 6
++ Two rounds : A dish has 70 cells. Their number doubles every 6 hours. How many are there after 12 hours? ==> 280
+check 70*4
+- 12 ÷ 6 = 2
+- 70 × 2^2 = 70 × 4 = 280
+## Percent every year
+? A town has 500 people and grows by 20% every year. How many people live there after 2 years? ==> 720
+check 500*1.2**2
+1. Turn the percent into a factor.
+- 100% + 20% = 120%, so × 1.2
+2. Multiply once for each year.
+- 500 × 1.2 = 600 ; 600 × 1.2 = 720
++ It shrinks : 1000 fish become 10% fewer every year. How many are there after 2 years? ==> 810
+check 1000*.9**2
+- 100% − 10% = 90%, so × .9
+- 1000 × .9 = 900 ; 900 × .9 = 810
++ Half as much again : A club has 40 members and grows by 50% every year. How many members does it have after 2 years? ==> 90
+check 40*1.5**2
+- 100% + 50% = 150%, so × 1.5
+- 40 × 1.5 = 60 ; 60 × 1.5 = 90
+## Factor & rate
+find growth factor, growth rate, decay rate
+? What is the growth rate of $y = 40(1.07)^x$, in percent? ==> 7%
+check '7%'
+1. The factor is the number with the exponent $x$.
+- 1.07
+2. The rate is how far it is from 1.
+- 1.07 − 1 = .07, so 7%
++ Decay : What is the decay rate of $y = 9(.85)^x$, in percent? ==> 15%
+check '15%'
+- .85
+- 1 − .85 = .15, so 15%
++ It more than doubles : What is the growth rate of $y = 6(2.5)^x$, in percent? ==> 150%
+check '150%'
+- 2.5
+- 2.5 − 1 = 1.5, so 150%
+tip The other number is the start. In $y = 40(1.07)^x$ it is 40, because any number to the power 0 is 1.

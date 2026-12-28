@@ -340,6 +340,24 @@ check polygonal(5,6)
 - {6 × 5/2} = 15
 - 5 − 2 = 3 ; 15 × 3 = 45
 - 45 + 6 = 51
+## Two together
+find sum of two triangular numbers, triangular numbers in a row
+= $\frac{n(n - 1)}{2} + \frac{n(n + 1)}{2} = n^2$
+when Two triangular numbers in a row are added
+? What is the sum of the 7th and the 8th triangular numbers? ==> 64
+check 28+36
+1. Take the larger of the two positions.
+- 8
+2. Square it.
+- 8^2 = 64
++ Written as numbers : 45 + 55 ==> 100
+- They are the 9th and the 10th
+- 10^2 = 100
++ Backwards : Two triangular numbers in a row add up to 225. What is the larger one? ==> 120
+check 15*16/2
+- 225 = 15^2, so the larger is the 15th
+- {15 × 16/2} = 120
+why Put the two triangles of dots together, and they make a square.
 
 # telescoping_infinite_sums
 > Some long sums and products fold up into almost nothing. Look for what cancels.

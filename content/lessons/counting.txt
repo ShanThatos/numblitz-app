@@ -821,7 +821,7 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 
 # median_quartiles_spread
 > Put the numbers in order first. Then you can read off most answers.
-inside Median, range
+inside Median, range, box plots
 find statistics, data
 ## The idea
 | middle : median
@@ -856,7 +856,7 @@ check 31-9
 - 31 − 9 = 22
 tip Cross out the smallest and the largest again and again. What is left is the middle.
 ## Quartiles
-find IQR, interquartile range, box plot
+find IQR, interquartile range
 = $\text{quartile} = \text{middle of a half}$
 ? What is the interquartile range of 15, 4, 22, 9, 30, 11 and 26? ==> 17
 check 26-9
@@ -902,3 +902,22 @@ check (3+0+5+2)/4
 - 3, 0, 5, 2
 - 3 + 0 + 5 + 2 = 10 ; 10 ÷ 4 = 2.5
 tip The distances below the mean add up to the same as the distances above it. If they don’t, look for a mistake.
+## Box plots & dot plots
+find box plot, box and whisker plot, dot plot, line plot, mode, whiskers
+picture boxplot : The box is the middle half of the numbers
+? A box plot has whiskers that end at 13 and 45. The box goes from 19 to 35, with a line at 26. What is the interquartile range? ==> 16
+check 35-19
+1. See which parts they ask for.
+- The two ends of the box, 19 and 35
+2. Read them off, and work it out.
+- 35 − 19 = 16
++ The range : The same box plot. What is the range? ==> 32
+check 45-13
+- The ends of the whiskers, 13 and 45
+- 45 − 13 = 32
++ A dot plot: each dot is one number : A dot plot has 2 dots above 3, 4 dots above 5 and 1 dot above 8. What is the median of the numbers? ==> 5
+check 5
+- The middle one of 2 + 4 + 1 = 7 numbers is the 4th
+- 3, 3, 5, 5, 5, 5, 8
+table Reading a box plot : ends of the whiskers > smallest, largest ; ends of the box > quartiles ; line in the box > median
+tip The mode is the number that comes most often: the one with the tallest stack of dots.

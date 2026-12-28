@@ -427,7 +427,7 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 
 # angles_polygons
 > Most angle questions come from a few totals: 90°, 180° and 360°.
-inside Triangles, polygons, diagonals
+inside Triangles, polygons, parallels
 find geometry, angle
 ## The idea
 | square corner : 90°
@@ -520,6 +520,27 @@ check 360/24
 - $\frac{360}{n} = 24$
 - 360 ÷ 24 = 15
 why Walk once around any polygon and you turn 360° in all. The interior and exterior angle at a corner make a straight line, 180°.
+## Parallel lines
+find corresponding, alternate interior, alternate exterior, same-side interior, vertical angles, transversal
+picture parallel : Only two sizes: all 1s are equal, and all 2s are equal
+learn Only two sizes
+say A line that crosses two parallel lines makes 8 angles. At both crossings they are the same, so there are only two sizes. Together the two sizes make 180°.
+? Two parallel lines are crossed by a third line. One angle is 65°. How many degrees is its same-side interior angle? ==> 115°
+check '115°'
+1. Are the two angles equal, or do they make 180°?
+- Same-side interior: they make 180°
+2. Work it out.
+- 180 − 65 = 115
++ Equal ones : One angle is 48°. How many degrees is its alternate interior angle? ==> 48°
+check '48°'
+- Alternate interior: they are equal
+- 48°
++ With $x$ : Two corresponding angles are $3x + 10$ and 70 degrees. What is $x$? ==> 20
+check 20
+- Corresponding: they are equal, so $3x + 10 = 70$
+- $3x = 60$, so $x = 20$
+table Which are equal? : corresponding > equal ; alternate interior > equal ; alternate exterior > equal ; vertical > equal ; same-side interior > add to 180°
+tip Forgot the names? In a drawing, one angle looks sharp and the other wide. Two that look alike are equal.
 ## Diagonals
 = $\text{diagonals} = \frac{n \times (n - 3)}{2}$
 @ $n$ = how many sides it has
@@ -875,3 +896,221 @@ check 8
 - 64 = 4^3, so 4 along each edge ; 4 − 2 = 2
 - 2 wide, 2 deep and 2 tall
 - 2^3 = 8
+
+# clock_times
+> An hour has 60 minutes, not 100. So count to the full hour first.
+inside Minutes between two times
+find elapsed time, time, hours and minutes, 24-hour clock, a.m., p.m.
+## The idea
+= 1 hour = 60 minutes
+learn Times are not decimals
+say 9:45 is 15 minutes before 10:00. So you can’t subtract 9:45 from 12:10 as if it were money.
+learn Jump from hour to hour
+say Go from hour to hour, and count the rest at the ends. It is like walking on a number line whose marks are 60 apart.
+show $9{:}45 \to 11{:}45 \to 12{:}00 \to 12{:}10$
+say That is 2 hours, 15 minutes and 10 minutes.
+show 120 + 15 + 10 = 145
+## Minutes between
+find elapsed time, how long
+? How many minutes is it from 9:45 a.m. to 12:10 p.m.? ==> 145
+check (12*60+10)-(9*60+45)
+1. Count the full hours.
+- 9:45 to 11:45 is 2 hours ; 2 × 60 = 120
+2. Count the minutes that are left. Stop at the full hour on the way.
+- 15 + 10 = 25
+3. Add.
+- 120 + 25 = 145
++ Less than an hour : How many minutes is it from 2:35 p.m. to 3:10 p.m.? ==> 35
+check 70-35
+- No full hour
+- 25 + 10 = 35
+- 35
++ Past noon : How many minutes is it from 11:20 a.m. to 1:05 p.m.? ==> 105
+check 785-680
+- 11:20 to 12:20 is 1 hour ; 60
+- 40 + 5 = 45
+- 60 + 45 = 105
+## When does it end?
+find start time, end time
+? A movie starts at 6:45 p.m. and lasts 1 hour and 40 minutes. When does it end? ==> 8:25 p.m.
+check '8:25 p.m.'
+1. Go on the full hours.
+- 6:45 → 7:45
+2. Go to the next full hour.
+- 7:45 → 8:00 is 15 minutes
+3. Go on with the minutes that are left.
+- 40 − 15 = 25 ; 8:00 → 8:25 p.m.
++ When did it start? Go back : A trip took 2 hours and 35 minutes and ended at 10:20 a.m. When did it start? ==> 7:45 a.m.
+check '7:45 a.m.'
+- 10:20 → 8:20
+- 8:20 → 8:00 is 20 minutes
+- 35 − 20 = 15 ; 8:00 → 7:45 a.m.
++ Past midnight : A flight leaves at 10:50 p.m. and takes 2 hours and 25 minutes. When does it land? ==> 1:15 a.m.
+check '1:15 a.m.'
+- 10:50 → 12:50
+- 12:50 → 1:00 is 10 minutes
+- 25 − 10 = 15 ; 1:00 → 1:15 a.m.
+## 24-hour clock
+find military time
+? How is 3:40 p.m. written on a 24-hour clock? ==> 15:40
+check '15:40'
+1. After noon, add 12 to the hours.
+- 3 + 12 = 15
+2. Keep the minutes.
+- 15:40
++ Backwards: subtract 12 : A clock shows 21:15. What time is that? ==> 9:15 p.m.
+check '9:15 p.m.'
+- 21 − 12 = 9
+- 9:15 p.m.
++ Late at night : How is 11:05 p.m. written on a 24-hour clock? ==> 23:05
+check '23:05'
+- 11 + 12 = 23
+- 23:05
+tip Before noon nothing changes. 12:30 p.m. stays 12:30, and 12:30 a.m. is 0:30.
+
+# sine_cosine_tangent
+> They are names for fractions: one side of a right triangle over another.
+inside sin, cos, tan, csc, sec, cot
+find trigonometry, trig, sine, cosine, tangent, cosecant, secant, cotangent, SOH CAH TOA
+## The idea
+= $\sin A = \dfrac{\text{opposite}}{\text{hypotenuse}}$
+= $\cos A = \dfrac{\text{adjacent}}{\text{hypotenuse}}$
+= $\tan A = \dfrac{\text{opposite}}{\text{adjacent}}$
+picture trig : The sides are named from angle A
+learn Name the sides from the angle
+say Stand at angle $A$. The side across from you is the opposite. The side next to you is the adjacent. The hypotenuse is always across from the right angle.
+say At the other sharp angle, opposite and adjacent trade places.
+learn The angle decides the fractions
+say Make the triangle twice as large. Every side doubles, so each fraction stays the same. That is why $\sin A$ depends only on the angle, not on the size.
+show {3/5} = {6/10} = {9/15}
+learn A word to remember
+say SOH CAH TOA: **S**ine is **O**pposite over **H**ypotenuse, **C**osine is **A**djacent over **H**ypotenuse, and **T**angent is **O**pposite over **A**djacent.
+## sin, cos & tan
+find SOH CAH TOA
+? In a right triangle, the side opposite angle $A$ is 5, the side next to it is 12, and the hypotenuse is 13. What is $\cos A$? ==> {12/13}
+check 12/13
+1. Pick the two sides.
+- Cosine: adjacent over hypotenuse
+2. Write the fraction.
+- {12/13}
++ Simplify : Opposite 6, adjacent 8, hypotenuse 10. What is $\tan A$? ==> {3/4}
+check 6/8
+- Tangent: opposite over adjacent
+- {6/8} = {3/4}
++ Sine from the same triangle : Opposite 6, adjacent 8, hypotenuse 10. What is $\sin A$? ==> {3/5}
+check 6/10
+- Sine: opposite over hypotenuse
+- {6/10} = {3/5}
+## csc, sec & cot
+find cosecant, secant, cotangent, reciprocal
+= $\csc A = \dfrac{1}{\sin A}$
+= $\sec A = \dfrac{1}{\cos A}$
+= $\cot A = \dfrac{1}{\tan A}$
+when The question says csc, sec or cot
+? $\sin A = \frac{3}{5}$. What is $\csc A$? ==> {5/3}
+check 5/3
+1. Find its partner.
+- Cosecant goes with sine
+2. Turn the fraction upside down.
+- {5/3}
++ From the sides : Opposite 8, adjacent 15, hypotenuse 17. What is $\sec A$? ==> {17/15}
+check 17/15
+- Secant goes with cosine, {15/17}
+- {17/15}
++ Cotangent : $\tan A = \frac{7}{24}$. What is $\cot A$? ==> {24/7}
+check 24/7
+- Cotangent goes with tangent
+- {24/7}
+tip Each pair has only one “co”: **co**secant goes with sine, and secant goes with **co**sine.
+## One from another
+? Angle $A$ is acute, and $\sin A = \frac{5}{13}$. What is $\cos A$? ==> {12/13}
+check 12/13
+1. Read two sides from the fraction.
+- Opposite 5, hypotenuse 13
+2. Find the third side.
+- 5^2 + x^2 = 13^2, so $x = 12$
+3. Write the fraction they ask for.
+- {12/13}
++ From tangent : $\tan A = \frac{3}{4}$. What is $\sin A$? ==> {3/5}
+check 3/5
+- Opposite 3, adjacent 4
+- 3^2 + 4^2 = 25 = 5^2, so the hypotenuse is 5
+- {3/5}
++ From cosine : $\cos A = \frac{8}{17}$. What is $\tan A$? ==> {15/8}
+check 15/8
+- Adjacent 8, hypotenuse 17
+- 17^2 − 8^2 = 225 = 15^2, so the opposite is 15
+- {15/8}
+## A missing side
+? In a right triangle, $\sin A = \frac{3}{5}$, and the hypotenuse is 20. How long is the side opposite angle $A$? ==> 12
+check 20*3/5
+1. Write the fraction with the side you want.
+- $\frac{x}{20} = \frac{3}{5}$
+2. Multiply.
+- 20 ÷ 5 × 3 = 12
++ With cosine : $\cos A = \frac{8}{17}$, and the hypotenuse is 34. How long is the side next to angle $A$? ==> 16
+check 34*8/17
+- $\frac{x}{34} = \frac{8}{17}$
+- 34 ÷ 17 × 8 = 16
++ The hypotenuse is missing : $\sin A = \frac{5}{13}$, and the side opposite angle $A$ is 15. How long is the hypotenuse? ==> 39
+check 39
+- $\frac{15}{x} = \frac{5}{13}$
+- 15 ÷ 5 × 13 = 39
+table Know these : $\sin 30^{\circ}$ > {1/2} ; $\cos 60^{\circ}$ > {1/2} ; $\tan 45^{\circ}$ > 1
+
+# triangle_centers
+> A triangle has four kinds of special lines. Each kind meets at one point with its own name.
+inside Medians, altitudes, circles
+find centroid, incenter, circumcenter, orthocenter, median, altitude, height, angle bisector, perpendicular bisector, inscribed circle, circumscribed circle, incircle, circumcircle
+## The idea
+learn Four kinds of lines
+say Three of them start at a corner. A **median** goes to the middle of the other side. An **altitude** meets the other side at a right angle. An **angle bisector** cuts the angle in half.
+say The fourth kind needs no corner. A **perpendicular bisector** cuts a side in half, at a right angle.
+learn The three always meet
+say Draw all three lines of one kind, and they cross at the same point. That point is a center of the triangle.
+learn Two centers make circles
+say The incenter is the center of the circle that fits **inside**. The circumcenter is the center of the circle that goes **around**, through all three corners.
+table Which lines meet where : medians > centroid ; altitudes > orthocenter ; angle bisectors > incenter ; perpendicular bisectors > circumcenter
+## Medians: centroid
+find median, centroid, balance point
+picture centroid : The three medians meet at the centroid
+= $\text{corner to centroid} = \frac{2}{3} \text{ of the median}$
+@ A median goes from a corner to the middle of the other side
+? A median of a triangle is 18 long. How far is the centroid from the corner? ==> 12
+check 18*2/3
+1. Cut the median into 3 equal parts.
+- 18 ÷ 3 = 6
+2. From the corner to the centroid are 2 of them. From there to the side is 1.
+- 2 × 6 = 12
++ From the part to the whole : The centroid is 10 from a corner. How long is that median? ==> 15
+check 10*3/2
+- 10 ÷ 2 = 5
+- 3 × 5 = 15
++ With coordinates: average the corners : The corners of a triangle are (1, 2), (4, 9) and (7, 1). Where is its centroid? ==> (4, 4)
+check `(${(1+4+7)/3}, ${(2+9+1)/3})`
+- (1 + 4 + 7) ÷ 3 = 4
+- (2 + 9 + 1) ÷ 3 = 4
+tip The centroid is the balance point. A cardboard triangle rests on a pencil there.
+## Altitudes: orthocenter
+find altitude, height, orthocenter
+picture orthocenter : The three altitudes meet at the orthocenter
+learn An altitude is a height
+say It goes from a corner to the opposite side, and meets it at a right angle. “Ortho” means right, as in right angle.
+learn It can leave the triangle
+say In a triangle with three sharp angles, the orthocenter is inside. In a right triangle it is the corner with the right angle, because the legs are altitudes. With an angle wider than 90°, it is outside.
+## Angle bisectors: incenter
+find angle bisector, incenter, inscribed circle, incircle, inradius
+picture incenter : The circle inside touches all three sides
+learn Equally far from the sides
+say Each point of an angle bisector is equally far from both sides of the angle. So the incenter is equally far from all three sides.
+learn The circle inside
+say That distance is the radius of the circle inside. It touches each side once. In every triangle, the incenter is inside.
+## Perpendicular bisectors: circumcenter
+find perpendicular bisector, circumcenter, circumscribed circle, circumcircle, circumradius
+picture circumcenter : The circle around goes through all three corners
+learn Equally far from the corners
+say Each point of a perpendicular bisector is equally far from both ends of the side. So the circumcenter is equally far from all three corners.
+learn The circle around
+say That distance is the radius of the circle around. In a right triangle, the circumcenter is the middle of the hypotenuse, so the radius is half of the hypotenuse.
+show 26 ÷ 2 = 13
+tip An equilateral triangle has all four centers at the same point.
