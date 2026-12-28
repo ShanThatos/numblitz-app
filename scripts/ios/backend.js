@@ -436,7 +436,12 @@ const handle = async (request, body) => {
   if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
-      headers: { accept: request.headers.accept ?? "*/*" },
+      // The database hides pages from apps that can't show them, by these.
+      headers: Object.fromEntries(
+        ["accept", "x-client-info", "x-numblitz-estimates"]
+          .filter((name) => request.headers[name])
+          .map((name) => [name, request.headers[name]]),
+      ),
     });
     return {
       status: response.status,
