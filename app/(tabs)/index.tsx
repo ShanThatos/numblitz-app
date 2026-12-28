@@ -52,9 +52,9 @@ export default function HomeScreen() {
   const { families: all, best, failed, refresh } = useFamilies();
   const [open, setOpen] = useState<string>();
   const [picked, setPicked] = useState<LearnTab>("mental");
-  // Until they are known, both that always have pages.
-  const tabs = LEARN_TABS.filter((tab) =>
-    all ? all.some((family) => family.tab === tab) : tab !== "problems",
+  // Until they are known, all three: one that came later would move the others under a finger.
+  const tabs = LEARN_TABS.filter(
+    (tab) => !all || all.some((family) => family.tab === tab),
   );
   const tab = tabs.includes(picked) ? picked : "mental";
   const families = all?.filter((family) => family.tab === tab);
