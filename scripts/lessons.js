@@ -87,6 +87,12 @@ const addTiles = (worked, rightToLeft) => {
   if (steps.length && total !== worked.answer.replace(/[$,]|_\{\d+\}/g, "")) {
     complain(`the steps write ${total}, not ${worked.answer}`);
   }
+  const digits = (worked.problem.match(/\d/g) ?? []).length;
+  for (const { arcs = [] } of worked.steps) {
+    if (arcs.flat().some((index) => !(index < digits))) {
+      complain(`an arc goes to a digit that ${worked.problem} does not have`);
+    }
+  }
   let before = "";
   for (const step of steps) {
     const blank = "_".repeat(
