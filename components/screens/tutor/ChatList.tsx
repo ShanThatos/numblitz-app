@@ -55,7 +55,7 @@ export function ChatNames({ shown, onNew, onChoose }: ChatNamesProps) {
                           isShown && "font-semibold",
                         )}
                       >
-                        {title || "Chat"}
+                        {title || "Untitled chat"}
                       </Text>
                     </Pressable>
                   );

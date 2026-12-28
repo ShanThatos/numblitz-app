@@ -1,5 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
+import { isUnnamed } from "~/lib/tutorChats";
 import { askTutor, TournamentRefusal } from "./tournaments";
 
 import type { Figure } from "~/lib/figure";
@@ -32,6 +38,10 @@ export interface TutorMessage {
   page?: { name: string; title: string; category_name: string };
   /** What to ask in a new conversation, because this one is about something else. */
   new_chat?: { text: string; has_photo?: boolean; photo?: string };
+  /** On the last one, while the tutor thinks about it. */
+  waiting?: boolean;
+  /** On the last one, when no answer came. */
+  failed?: boolean;
 }
 
 export interface TutorChat {
@@ -62,6 +72,12 @@ interface OpenTutor {
   chat: TutorChat | null;
 }
 
+const SAY = ["tutor-say"];
+
+/** Whether an answer is on its way, also if someone left the page meanwhile. */
+export const isWaiting = (chat: TutorChat | null | undefined) =>
+  !!chat?.messages.at(-1)?.waiting;
+
 const isWorthRepeating = (count: number, error: Error) =>
   count < 1 && !(error instanceof TournamentRefusal);
 
@@ -71,24 +87,36 @@ const isWorthRepeating = (count: number, error: Error) =>
  */
 export const useTutor = (chat?: string) => {
   const { session, loading } = useSession();
+  // This page gets the answer by itself, unless it was loaded again meanwhile.
+  const isSaying = useIsMutating({ mutationKey: SAY }) > 0;
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
     queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
     enabled: !loading,
     // The conversation on the screen is always the newest.
     staleTime: Infinity,
+    refetchInterval: ({ state: { data } }) =>
+      !isSaying && data?.access === "open" && isWaiting(data.chat) && 3000,
     retry: isWorthRepeating,
   });
 };
+
+interface ChatName {
+  id: string;
+  title: string;
+  updated_at: string;
+}
 
 /** The names of all conversations, the newest first. */
 export const useTutorChats = () => {
   const { session } = useSession();
   return useQuery({
     queryKey: ["tutor-chats", session?.user.id],
-    queryFn: () =>
-      askTutor<{ id: string; title: string; updated_at: string }[]>("/chats"),
+    queryFn: () => askTutor<ChatName[]>("/chats"),
     enabled: !!session,
+    // One gets its name with the tutor's first answer.
+    refetchInterval: ({ state: { data } }) =>
+      !!data?.some((chat) => isUnnamed(chat)) && 5000,
     retry: isWorthRepeating,
   });
 };
@@ -137,34 +165,94 @@ export const useStopTutor = (token: string) => {
   });
 };
 
-/** Without a chat it starts a new one. */
-export const useSay = () => {
+/**
+ * The message is in the conversation at once, and stays there if someone leaves
+ * before the answer comes. If it fails, the conversation is as the server has it.
+ */
+export const useSay = (onStart: (chat: string) => void) => {
   const user = useUser()?.id;
   const client = useQueryClient();
-  return useMutation({
-    mutationFn: ({
-      photo,
-      ...order
-    }: {
-      chat: string | null;
-      text: string;
-      photo: ChosenPhoto | null;
-    }) =>
+  const names = ["tutor-chats", user];
+  const keyOf = (id: string) => ["tutor", user, id];
+  const known = (id: string) => {
+    const tutor = client.getQueryData<Tutor>(keyOf(id));
+    return tutor?.access === "open" ? tutor.chat : null;
+  };
+  const keep = (key: string, chat: TutorChat | null) =>
+    client.setQueryData(keyOf(key), {
+      access: "open",
+      is_ready: true,
+      chat,
+    } satisfies OpenTutor);
+  const say = useMutation({
+    mutationKey: SAY,
+    mutationFn: ({ id, isNew, text, photo }: Saying) =>
       askTutor<TutorChat>("/say", {
-        ...order,
+        ...(isNew ? { id } : { chat: id }),
+        text,
         photo: photo && { type: photo.type, data: photo.data },
         small: photo?.small,
       }),
+    onMutate: ({ id, text, photo }) => {
+      const before = known(id);
+      const messages = before?.messages ?? [];
+      const last = messages.at(-1);
+      const isAgain = last?.failed && last.text === text;
+      const photoId = photo && `${id}-${messages.length.toString()}`;
+      if (photoId) client.setQueryData(photoKey(user, photoId), photo.small);
+      keep(id, {
+        id,
+        title: before?.title ?? "",
+        messages: [
+          ...(isAgain ? messages.slice(0, -1) : messages),
+          {
+            who: "student",
+            text,
+            ...(photoId && { has_photo: true, photo: photoId }),
+            waiting: true,
+          },
+        ],
+      });
+      if (!before)
+        client.setQueryData<ChatName[]>(
+          names,
+          (all) =>
+            all && [
+              { id, title: "", updated_at: new Date().toISOString() },
+              ...all,
+            ],
+        );
+      onStart(id);
+      return before;
+    },
     onSuccess: (chat, { photo }) => {
       const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
       if (kept && photo) client.setQueryData(photoKey(user, kept), photo.small);
-      for (const key of [chat.id, "latest"])
-        client.setQueryData(["tutor", user, key], {
-          access: "open",
-          is_ready: true,
-          chat,
-        } satisfies OpenTutor);
-      void client.invalidateQueries({ queryKey: ["tutor-chats", user] });
+      keep(chat.id, chat);
+      keep("latest", chat);
     },
+    onError: async (_error, { id }, before) => {
+      const saved = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
+      const chat = saved?.access === "open" ? saved.chat : before;
+      // Without a chat, it is as if it never began.
+      keep(id, chat ?? null);
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: names }),
   });
+  return {
+    ...say,
+    /** Whether the conversation has a message that wasn't answered, so that nobody types it again. */
+    isKept: (id: string) => {
+      const last = known(id)?.messages.at(-1);
+      return !!last?.waiting || !!last?.failed;
+    },
+  };
 };
+
+interface Saying {
+  /** The conversation, or what a new one is to be called by. */
+  id: string;
+  isNew: boolean;
+  text: string;
+  photo: ChosenPhoto | null;
+}
