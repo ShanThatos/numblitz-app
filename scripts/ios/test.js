@@ -416,7 +416,7 @@ const main = async () => {
         await phone.tap(name);
         await sleep(500);
         for (const drawer of drawers.filter((x) => x.tab === tab)) {
-          await openDrawer(drawer);
+          const label = await openDrawer(drawer);
           // Also what is further down has a place on the page.
           const all = (await phone.elements()).filter((x) => x.height > 20);
           missing = missing.concat(
@@ -425,6 +425,8 @@ const main = async () => {
               .map((x) => `${drawer.display_name}: ${x}`),
           );
           if (ONLY) phone.shot(`${level} ${drawer.display_name}`);
+          await phone.tapWhenStill(label);
+          await sleep(500);
         }
       }
       await scrollToTop();
