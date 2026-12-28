@@ -1,14 +1,16 @@
-import { useFamilies } from "~/api/families";
+import { ReactNode, useState } from "react";
+import { FamilyWithTricks, useFamilies } from "~/api/families";
 import { MemberProgress, tricksToFix } from "~/api/progress";
 import { usePracticeQuizScores } from "~/api/scores";
 import { TrickSummary } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { DoneBar } from "~/components/screens/home/Family";
+import { LEARN_TABS, TAB_NAMES } from "~/components/screens/home/LearnTabs";
 import { ScoreList } from "~/components/screens/profile/ScoreList";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { BandPage } from "~/components/ui/BandPage";
-import { Fold } from "~/components/ui/Fold";
 import { Notice } from "~/components/ui/Notice";
+import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { scoresOf } from "~/lib/scoreChart";
@@ -18,8 +20,18 @@ import { BigCount } from "./BigCount";
 import { ScoreChart } from "./ScoreChart";
 import { TricksToFix } from "./TricksToFix";
 
-const Scores = ({ progress }: { progress: MemberProgress }) => {
-  const subjects = [
+const Part = ({ title, children }: { title: string; children: ReactNode }) => (
+  <View className="gap-2.5">
+    <Text role="heading" aria-level={2} className="text-xl font-bold">
+      {title}
+    </Text>
+    {children}
+  </View>
+);
+
+/** The subjects that have scores. */
+const subjectsWith = (progress: MemberProgress) =>
+  [
     {
       title: "Number sense",
       scores: scoresOf(progress.tests, progress.practice),
@@ -29,74 +41,90 @@ const Scores = ({ progress }: { progress: MemberProgress }) => {
       scores: scoresOf(progress.math_tests, progress.math_practice),
     },
   ].filter(({ scores }) => scores.length > 0);
+
+/** One subject at a time, so that the page stays short. */
+const Scores = ({ progress }: { progress: MemberProgress }) => {
+  const [picked, setPicked] = useState("Number sense");
+  const subjects = subjectsWith(progress);
   if (!subjects.length) return null;
+  const { title, scores } =
+    subjects.find((subject) => subject.title === picked) ?? subjects[0];
+  const hasTabs = subjects.length > 1;
   return (
-    <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Test scores
-      </Text>
-      {subjects.map((subject) => (
-        <ScoreChart key={subject.title} {...subject} />
-      ))}
-    </View>
+    <Part title="Test scores">
+      {hasTabs && (
+        <Tabs
+          tabs={subjects.map(({ title }) => ({ key: title, label: title }))}
+          active={title}
+          onPress={setPicked}
+        />
+      )}
+      <ScoreChart
+        key={title}
+        title={hasTabs ? undefined : title}
+        scores={scores}
+      />
+    </Part>
   );
 };
 
-const ToFix = ({ tricks }: { tricks: TrickSummary[] }) =>
-  tricks.length ? (
-    <View className="gap-2.5">
-      <Text className="text-[15px] text-soft">
-        You missed these lately. Practice one to take it off the list.
-      </Text>
-      <TricksToFix tricks={tricks} />
-    </View>
-  ) : (
-    <View className="rounded-[18px] bg-pale p-4">
-      <Text className="leading-[22px]">
-        Nothing to work on right now. Topics you miss in a quiz or a test show
-        up here.
-      </Text>
-    </View>
-  );
-
-/** How many tricks of each drawer are done. */
-const TricksDone = () => {
-  const { families } = useFamilies();
-  if (!families) return null;
-  return (
-    <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Topics done
-      </Text>
-      <View className="rounded-[18px] border border-line bg-card px-4 py-1.5">
-        {families.map(({ name, title, tricks, done }) => (
-          <View
-            key={name}
-            className="min-h-10 flex-row items-center gap-3 py-1.5"
-          >
-            <Text className="flex-1 leading-5">{title}</Text>
-            <View className="w-16 web:md:w-24">
-              <DoneBar count={tricks.length} done={done} />
-            </View>
-            <Text className="w-[52px] text-right text-[15px] text-soft">
-              {done} of {tricks.length}
-            </Text>
-          </View>
-        ))}
+const ToFix = ({ tricks }: { tricks: TrickSummary[] }) => (
+  <Part title="Missed lately">
+    {tricks.length ? (
+      <>
+        <Text className="-mt-1.5 text-[15px] text-soft">
+          Practice one to take it off the list.
+        </Text>
+        <TricksToFix tricks={tricks} />
+      </>
+    ) : (
+      <View className="rounded-[18px] bg-pale p-4">
+        <Text className="leading-[22px]">
+          Nothing right now. Topics you miss in a quiz or a test show up here.
+        </Text>
       </View>
-    </View>
-  );
-};
+    )}
+  </Part>
+);
+
+/** How much of each tab of Learn is done. Its drawers say the rest. */
+const TopicsDone = ({ families }: { families: FamilyWithTricks[] }) => (
+  <View className="rounded-[18px] border border-line bg-card px-4 py-2">
+    {LEARN_TABS.map((tab) => {
+      const own = families.filter((family) => family.tab === tab);
+      const { count, done } = countTopics(own);
+      if (!count) return null;
+      return (
+        <View key={tab} className="min-h-10 flex-row items-center gap-3">
+          <Text className="w-[136px] leading-5 font-semibold">
+            {TAB_NAMES[tab]}
+          </Text>
+          <View className="flex-1">
+            <DoneBar count={count} done={done} />
+          </View>
+          <Text className="min-w-[60px] text-right text-[15px] text-soft">
+            {done} of {count}
+          </Text>
+        </View>
+      );
+    })}
+  </View>
+);
 
 const Quizzes = () => {
   const { data: quizzes } = usePracticeQuizScores();
   if (!quizzes?.data.length) return null;
   return (
-    <Fold title="Quizzes" note={`${quizzes.data.length.toString()} taken`}>
-      <ScoreList />
-    </Fold>
+    <Part title="Quizzes">
+      <ScoreList latest={3} />
+    </Part>
   );
 };
+
+const countTopics = (families: FamilyWithTricks[]) => ({
+  count: families.reduce((sum, { tricks }) => sum + tricks.length, 0),
+  done: families.reduce((sum, { done }) => sum + done, 0),
+});
 
 /** What is done, and what a member should practice next. For the student and the parents alike. */
 export function ProgressView({
@@ -115,12 +143,18 @@ export function ProgressView({
   const { session } = useSession();
   const { families = [] } = useFamilies();
   const toFix = progress && tricksToFix(progress, tricks);
-  const done = families.reduce((sum, family) => sum + family.done, 0);
-  const count = families.reduce((sum, { tricks }) => sum + tricks.length, 0);
+  const { count, done } = countTopics(families);
+  const { data: quizzes } = usePracticeQuizScores();
+  // Two columns only where both have something in them.
+  const hasColumns =
+    wide &&
+    !!progress &&
+    (!!quizzes?.data.length || subjectsWith(progress).length > 0);
 
   return (
     <BandPage
       isSection
+      width={hasColumns ? "max-w-[1040px]" : undefined}
       panel={
         <View className="gap-3">
           <View className="min-h-11 flex-row items-center">
@@ -135,51 +169,50 @@ export function ProgressView({
             </Text>
             {!wide && <AccountButton color="#121014" className="-mr-2.5" />}
           </View>
-          {toFix ? (
-            <BigCount
-              count={toFix.length}
-              lines={[toFix.length === 1 ? "topic" : "topics", "to work on"]}
-            />
-          ) : (
-            <BigCount
-              count={done}
-              lines={[`of ${count.toString()} topics`, "done"]}
-            />
-          )}
+          <BigCount
+            count={done}
+            lines={[`of ${count.toString()} topics`, "done"]}
+          />
         </View>
       }
     >
-      <View className="gap-7">
-        {toFix && <ToFix tricks={toFix} />}
-        {!session ? (
-          <Notice
-            text="Sign up to see your progress on any device."
-            action="Sign up"
-            onPress={() => {
-              router.navigate("/profile");
-            }}
-          />
-        ) : onRetry ? (
-          <Notice
-            text="Your test scores didn’t load."
-            action="Try again"
-            onPress={onRetry}
-          />
-        ) : (
-          !progress &&
-          !done && (
+      <View className={hasColumns ? "flex-row items-start gap-8" : "gap-7"}>
+        <View className={hasColumns ? "flex-1 gap-7" : "gap-7"}>
+          {!session ? (
             <Notice
-              text="Pass a topic’s quiz, and it counts here."
-              action="See topics"
+              text="Sign up to see your progress on any device."
+              action="Sign up"
               onPress={() => {
-                router.navigate("/");
+                router.navigate("/profile");
               }}
             />
-          )
+          ) : onRetry ? (
+            <Notice
+              text="Your test scores didn’t load."
+              action="Try again"
+              onPress={onRetry}
+            />
+          ) : (
+            !progress &&
+            !done && (
+              <Notice
+                text="Pass a topic’s quiz, and it counts here."
+                action="See topics"
+                onPress={() => {
+                  router.navigate("/");
+                }}
+              />
+            )
+          )}
+          {families.length > 0 && <TopicsDone families={families} />}
+          {toFix && <ToFix tricks={toFix} />}
+        </View>
+        {session && (
+          <View className={hasColumns ? "flex-1 gap-7" : "gap-7"}>
+            {progress && <Scores progress={progress} />}
+            <Quizzes />
+          </View>
         )}
-        {progress && <Scores progress={progress} />}
-        <TricksDone />
-        {session && <Quizzes />}
       </View>
     </BandPage>
   );

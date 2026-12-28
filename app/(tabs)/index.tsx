@@ -5,7 +5,7 @@ import { LearnTab } from "~/api/tricks";
 import { AppStoreLink } from "~/components/screens/home/AppStoreLink";
 import { ConceptRows } from "~/components/screens/home/ConceptRow";
 import { Family } from "~/components/screens/home/Family";
-import { LearnTabs } from "~/components/screens/home/LearnTabs";
+import { LEARN_TABS, LearnTabs } from "~/components/screens/home/LearnTabs";
 import { LevelSwitch } from "~/components/screens/home/LevelSwitch";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
@@ -45,8 +45,6 @@ const Pages = ({
     <ConceptRows {...{ large, best }} concepts={tricks} />
   );
 
-const TABS: LearnTab[] = ["mental", "concepts", "problems"];
-
 export default function HomeScreen() {
   useStatusBar("coral");
   const wide = useWideScreen();
@@ -55,7 +53,7 @@ export default function HomeScreen() {
   const [open, setOpen] = useState<string>();
   const [picked, setPicked] = useState<LearnTab>("mental");
   // Until they are known, both that always have pages.
-  const tabs = TABS.filter((tab) =>
+  const tabs = LEARN_TABS.filter((tab) =>
     all ? all.some((family) => family.tab === tab) : tab !== "problems",
   );
   const tab = tabs.includes(picked) ? picked : "mental";
