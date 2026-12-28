@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIsLocked } from "~/api/lock";
 import { useGenerateModelProblems } from "~/api/mathgen/generate";
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
@@ -16,7 +17,7 @@ import {
   takeKeptResults,
 } from "~/lib/quiz/keptResults";
 import { trickPath } from "~/lib/trickPage";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
 const PROBLEM_COUNT = 20;
@@ -35,6 +36,8 @@ export default function QuizRoute() {
   const goBack = useGoBack(`/practice/${category}/${model}`);
 
   const { data: trick, isError: trickFailed, refetch } = useTrick(model);
+  const isForMembers = !!trick?.for_members;
+  const isLocked = useIsLocked([trick]);
   const { data: best } = useBestScores();
   const oldBest = trick ? best?.[trick.id] : undefined;
   const latestBest = useRef(oldBest);
@@ -85,15 +88,16 @@ export default function QuizRoute() {
       const { problems } = await generateProblems(
         model,
         isPractice || timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT,
+        isForMembers,
       );
       if (latestRequest.current !== request) return;
-      if (!problems.length) throw new Error("the server sent no problems");
+      if (!problems?.length) throw new Error("the server sent no problems");
       start(problems, isPractice);
     } catch (error) {
       console.error(error);
       if (latestRequest.current === request) setFailed(true);
     }
-  }, [generateProblems, isPractice, model, start, timed]);
+  }, [generateProblems, isForMembers, isPractice, model, start, timed]);
 
   // A clock starts with the problems, so everything else has to be here first.
   const isReady = !!trick;
@@ -115,6 +119,9 @@ export default function QuizRoute() {
   };
 
   if (trick === null) return <NotFoundScreen />;
+  // Its page says how to get in.
+  if (trick && !quiz && isLocked(trick))
+    return <Redirect href={trickPath(trick)} />;
   if (!trick || !quiz) {
     return (
       <View className="flex-1 bg-page">

@@ -203,6 +203,25 @@ const expectQuestion = async (page, { question }, number) => {
   }
 };
 
+// A topic for members explains everything, but has no quiz for a visitor.
+const checkLock = (context, trick) =>
+  checkPage(
+    context,
+    `lock of ${trick.name}`,
+    `/practice/${trick.category_name}/${trick.name}`,
+    async (page) => {
+      await page.getByRole("heading", { name: trick.title }).first().waitFor();
+      await page.getByRole("button", { name: "See the membership" }).waitFor();
+      const quizzes = page.getByRole("button", { name: /quiz$|^Practice$/i });
+      expect((await quizzes.count()) === 0, "a visitor can start a quiz");
+      const status = await page.evaluate(
+        async (url) => (await fetch(url)).status,
+        `${PROBLEM_SERVER}/generate/model/${trick.name}?amount=3`,
+      );
+      expect(status === 402, `the server answered ${status}, not 402`);
+    },
+  );
+
 // Takes a whole quiz, answers everything correctly and expects 100%.
 const takeQuiz = (context, trick, isPhone = false) =>
   checkPage(
@@ -355,7 +374,9 @@ const main = async () => {
   let firstInDrawer;
   await check("trick list", async () => {
     const [visible, families, all] = await Promise.all([
-      table("tricks_view?select=name,category_name,title,family,typing,timed"),
+      table(
+        "tricks_view?select=name,category_name,title,family,typing,timed,for_members",
+      ),
       table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
@@ -577,9 +598,13 @@ const main = async () => {
   const isChoice = (trick) =>
     samples[trick.name]?.every(({ format }) => format === "multiplechoice");
   const day = centralDay();
+  // The others are for members.
+  const open = tricks.filter(
+    (trick) => samples[trick.name] && !trick.for_members,
+  );
   for (const list of [
-    tricks.filter((trick) => samples[trick.name] && !isChoice(trick)),
-    tricks.filter(isChoice),
+    open.filter((trick) => !isChoice(trick)),
+    open.filter(isChoice),
   ]) {
     if (list.length) await takeQuiz(context, list[day % list.length]);
   }
@@ -590,10 +615,10 @@ const main = async () => {
     isMobile: true,
     hasTouch: true,
   });
-  const withProblems = tricks.filter((trick) => samples[trick.name]);
-  if (withProblems.length) {
-    await takeQuiz(phone, withProblems[day % withProblems.length], true);
-  }
+  if (open.length) await takeQuiz(phone, open[day % open.length], true);
+
+  const locked = tricks.filter((trick) => trick.for_members);
+  if (locked.length) await checkLock(context, locked[day % locked.length]);
 
   await browser.close();
 

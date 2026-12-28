@@ -18,6 +18,7 @@ jest.mock("~/api/tricks", () => ({
 }));
 jest.mock("~/api/scores", () => ({ useBestScores: () => ({}) }));
 jest.mock("~/api/nextTrick", () => ({}));
+jest.mock("~/api/lock", () => ({ useIsLocked: () => () => false }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 const mockRpc = jest.fn();
 jest.mock("~/lib/clients", () => ({

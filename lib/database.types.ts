@@ -379,6 +379,7 @@ export type Database = {
           elementary: string | null;
           example: string;
           family: string;
+          for_members: boolean;
           id: number;
           inside: string | null;
           name: string;

@@ -29,6 +29,9 @@ jest.mock("~/api/membership", () => ({
   openStripe: (...order: unknown[]) => mockOpenStripe(...(order as [])),
   useMembership: () => ({ data: mockMembership, refetch: jest.fn() }),
 }));
+jest.mock("~/api/tricks", () => ({
+  useTricks: () => ({ data: [{ for_members: true }] }),
+}));
 let mockStudent: { name: string; grade: number } | null = null;
 const mockRedeem = jest.fn(() => Promise.resolve());
 jest.mock("~/api/tournaments", () => ({
