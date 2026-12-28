@@ -9,7 +9,7 @@ import { isUnnamed } from "~/lib/tutorChats";
 import { askTutor, TournamentRefusal } from "./tournaments";
 
 import type { Figure } from "~/lib/figure";
-import type { ChosenPhoto, Photo } from "~/lib/photo";
+import type { Photo } from "~/lib/photo";
 
 /** The first kind of drawing, which older conversations still have. */
 export interface Drawing {
@@ -31,13 +31,11 @@ export interface TutorMessage {
   who: "student" | "tutor";
   text: string;
   has_photo?: boolean;
-  /** The id of its small copy. Older photos have none. */
+  /** Its id. Older photos have none. */
   photo?: string;
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
-  /** The tutor waits for the student to choose one of several questions. */
-  asks_which?: boolean;
   /** What to ask in a new conversation, because this one is about something else. */
   new_chat?: { text: string; has_photo?: boolean; photo?: string };
   /** On the last one, while the tutor thinks about it. */
@@ -129,7 +127,7 @@ const photoKey = (user: string | undefined, id: string | undefined) => [
   id,
 ];
 
-/** The small copy of a photo in a conversation. */
+/** A photo in a conversation. */
 export const useTutorPhoto = (id: string | undefined) => {
   const user = useUser()?.id;
   return useQuery({
@@ -167,19 +165,6 @@ export const useStopTutor = (token: string) => {
   });
 };
 
-/** Of the photos sent since the page was opened, by the id of their small copy, which is all that the server keeps. */
-const largePhotos = new Map<string, ChosenPhoto>();
-export const largePhoto = (id: string | undefined) =>
-  id ? largePhotos.get(id) : undefined;
-
-/** For a question that the student chooses only now, the server needs its photo once more. */
-const photoAgain = (chat: TutorChat | null | undefined) => {
-  if (!chat?.messages.findLast((x) => x.who === "tutor")?.asks_which)
-    return undefined;
-  const photo = largePhoto(chat.messages.findLast((x) => x.photo)?.photo);
-  return photo && { type: photo.type, data: photo.data };
-};
-
 /**
  * The message is in the conversation at once, and stays there if someone leaves
  * before the answer comes. If it fails, the conversation is as the server has it.
@@ -199,11 +184,10 @@ export const useSay = (onStart: (chat: string) => void) => {
       is_ready: true,
       chat,
     } satisfies OpenTutor);
-  const keepPhoto = (chat: TutorChat, photo: ChosenPhoto | null) => {
+  const keepPhoto = (chat: TutorChat, photo: Photo | null) => {
     const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
     if (!kept || !photo) return;
-    largePhotos.set(kept, photo);
-    client.setQueryData(photoKey(user, kept), photo.small);
+    client.setQueryData(photoKey(user, kept), photo);
   };
   const say = useMutation({
     mutationKey: SAY,
@@ -211,9 +195,7 @@ export const useSay = (onStart: (chat: string) => void) => {
       askTutor<TutorChat>("/say", {
         ...(isNew ? { id } : { chat: id }),
         text,
-        photo: photo && { type: photo.type, data: photo.data },
-        small: photo?.small,
-        again: photo ? undefined : photoAgain(known(id)),
+        photo,
       }),
     onMutate: ({ id, text, photo }) => {
       const before = known(id);
@@ -221,7 +203,7 @@ export const useSay = (onStart: (chat: string) => void) => {
       const last = messages.at(-1);
       const isAgain = last?.failed && last.text === text;
       const photoId = photo && `${id}-${messages.length.toString()}`;
-      if (photoId) client.setQueryData(photoKey(user, photoId), photo.small);
+      if (photoId) client.setQueryData(photoKey(user, photoId), photo);
       keep(id, {
         id,
         title: before?.title ?? "",
@@ -279,5 +261,5 @@ interface Saying {
   id: string;
   isNew: boolean;
   text: string;
-  photo: ChosenPhoto | null;
+  photo: Photo | null;
 }

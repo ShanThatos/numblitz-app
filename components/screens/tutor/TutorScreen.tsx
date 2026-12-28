@@ -25,7 +25,7 @@ import { SayBox } from "./SayBox";
 import { TurnedOff } from "./TurnedOff";
 import { TutorIntro } from "./TutorIntro";
 
-import type { ChosenPhoto } from "~/lib/photo";
+import type { Photo } from "~/lib/photo";
 
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 
@@ -79,7 +79,7 @@ const Conversation = ({
     };
   }, []);
 
-  const send = async (text: string, photo: ChosenPhoto | null) => {
+  const send = async (text: string, photo: Photo | null) => {
     const id = chat?.id ?? newId;
     const isKept = await say
       .mutateAsync({ id, isNew: !chat, text, photo })

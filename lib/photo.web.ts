@@ -1,21 +1,16 @@
-import type { ChosenPhoto, Photo } from "./photo";
+import type { Photo } from "./photo";
 
-export type { ChosenPhoto, Photo };
+export type { Photo };
 
-/** Enough to read small print, and quick to send. */
+/** Enough to read small print, which at 1000 often goes wrong, and quick to send. */
 const MOST_PIXELS = 1600;
-/** Still readable, and about a tenth of the size. */
-const SMALL_PIXELS = 1000;
+const QUALITY = 0.85;
 
 type Picture = ImageBitmap | HTMLImageElement;
 
 /** Makes it smaller. It also leaves out where and when the photo was taken. */
-const drawAnew = (
-  image: Picture,
-  mostPixels: number,
-  quality: number,
-): Photo => {
-  const scale = Math.min(1, mostPixels / Math.max(image.width, image.height));
+const drawAnew = (image: Picture): Photo => {
+  const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.width * scale));
   canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -26,7 +21,7 @@ const drawAnew = (
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   const type = "image/jpeg";
-  return { type, data: canvas.toDataURL(type, quality).split(",")[1] };
+  return { type, data: canvas.toDataURL(type, QUALITY).split(",")[1] };
 };
 
 /** The second way is slower, but opens some pictures that the first can't. */
@@ -46,12 +41,9 @@ const open = async (file: Blob): Promise<Picture> => {
   }
 };
 
-const shrink = async (file: Blob): Promise<ChosenPhoto> => {
+const shrink = async (file: Blob): Promise<Photo> => {
   const image = await open(file);
-  const photo = {
-    ...drawAnew(image, MOST_PIXELS, 0.85),
-    small: drawAnew(image, SMALL_PIXELS, 0.5),
-  };
+  const photo = drawAnew(image);
   if ("close" in image) image.close();
   return photo;
 };
@@ -59,7 +51,7 @@ const shrink = async (file: Blob): Promise<ChosenPhoto> => {
 let chooser: HTMLInputElement | undefined;
 
 export const choosePhoto = () =>
-  new Promise<ChosenPhoto | null>((resolve, reject) => {
+  new Promise<Photo | null>((resolve, reject) => {
     chooser?.remove();
     const input = document.createElement("input");
     chooser = input;
@@ -80,7 +72,7 @@ export const choosePhoto = () =>
     input.click();
   });
 
-export const onPastedPhoto = (take: (photo: Promise<ChosenPhoto>) => void) => {
+export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
   const paste = (event: ClipboardEvent) => {
     const file = [...(event.clipboardData?.files ?? [])].find((x) =>
       x.type.startsWith("image/"),

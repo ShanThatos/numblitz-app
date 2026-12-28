@@ -90,7 +90,6 @@ jest.mock("~/api/tutor", () => ({
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
-  largePhoto: () => undefined,
   useTutorPhoto: (id?: string) => ({
     data: id && { type: "image/jpeg", data: "QUJD" },
   }),
@@ -386,12 +385,11 @@ test("shows a message that still waits for its answer, and one that got none", a
   screen.getByText("The tutor didn’t answer.");
   mockSay.mockClear();
   await fireEvent.press(screen.getByText("Send again"));
-  const small = { type: "image/jpeg", data: "QUJD" };
   expect(mockSay).toHaveBeenCalledWith({
     id: CHAT.id,
     isNew: false,
     text: "48 x 52",
-    photo: { ...small, small },
+    photo: { type: "image/jpeg", data: "QUJD" },
   });
 });
 
@@ -434,13 +432,12 @@ test("something new starts its own chat, with its words and photo", async () => 
   expect(mockSay).not.toHaveBeenCalled();
   mockParams = {};
   await screen.rerender(<TutorScreen />);
-  const small = { type: "image/jpeg", data: "QUJD" };
   expect(mockSay).toHaveBeenCalledTimes(1);
   expect(mockSay).toHaveBeenCalledWith(
     expect.objectContaining({
       isNew: true,
       text: "What is 13 x 13?",
-      photo: { ...small, small },
+      photo: { type: "image/jpeg", data: "QUJD" },
     }),
   );
 });
