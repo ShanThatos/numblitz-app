@@ -52,6 +52,7 @@ export interface PrintedQuiz extends QuizSummary {
 
 /** On the server too. */
 export const MOST_QUIZ_PROBLEMS = 50;
+export const MOST_QUIZ_TOPICS = 5;
 
 /** Short enough to tell tests apart, and on all of their pages. */
 export const testCode = ({ id }: Pick<PrintSummary, "id">) =>

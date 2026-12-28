@@ -1,4 +1,4 @@
-import { MOST_QUIZ_PROBLEMS, QuizTopic } from "~/api/prints";
+import { MOST_QUIZ_PROBLEMS, MOST_QUIZ_TOPICS, QuizTopic } from "~/api/prints";
 
 /** What someone picks for a quiz: how many problems of each topic, in the order they were picked. */
 
@@ -12,12 +12,17 @@ export const totalOf = (topics: QuizTopic[]) =>
 export const roomIn = (topics: QuizTopic[]) =>
   MOST_QUIZ_PROBLEMS - totalOf(topics);
 
+export const hasMostTopics = (topics: QuizTopic[]) =>
+  topics.length >= MOST_QUIZ_TOPICS;
+
 /** Picks a topic, or takes it out again. */
 export const toggleTopic = (topics: QuizTopic[], name: string) => {
   if (topics.some((topic) => topic.name === name))
     return topics.filter((topic) => topic.name !== name);
   const count = Math.min(FIRST_COUNT, roomIn(topics));
-  return count > 0 ? [...topics, { name, count }] : topics;
+  return count > 0 && !hasMostTopics(topics)
+    ? [...topics, { name, count }]
+    : topics;
 };
 
 /** Between 1 and what still fits. */

@@ -13,6 +13,8 @@ import {
 import sample from "~/lib/print/samples/quiz.json";
 import { topicsLine } from "~/lib/print/topicsLine";
 
+import type { QuizTopic } from "~/api/prints";
+
 jest.mock("~/lib/clients", () => ({ supabase: {} }));
 
 const quiz = sample.quiz as unknown as PrintedQuiz;
@@ -108,6 +110,16 @@ test("never picks more than 50 problems", () => {
   expect(setCount(picked, "c", 0).find(({ name }) => name === "c")?.count).toBe(
     1,
   );
+});
+
+test("takes five topics at most", () => {
+  const few = ["a", "b", "c", "d", "e"].reduce<QuizTopic[]>(
+    (now, name) => setCount(toggleTopic(now, name), name, 2),
+    [],
+  );
+  expect(few).toHaveLength(5);
+  expect(toggleTopic(few, "f")).toBe(few);
+  expect(toggleTopic(toggleTopic(few, "a"), "f")).toHaveLength(5);
 });
 
 test("counts by fives, and below five one by one", () => {

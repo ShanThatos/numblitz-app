@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { PrintedQuiz, QuizTopic, useMakePrint } from "~/api/prints";
+import {
+  MOST_QUIZ_TOPICS,
+  PrintedQuiz,
+  QuizTopic,
+  useMakePrint,
+} from "~/api/prints";
 import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { Problem } from "~/components/screens/tournament/Problem";
@@ -12,6 +17,7 @@ import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import { makeFiles } from "~/lib/print/files";
 import {
+  hasMostTopics,
   nextCount,
   roomIn,
   setCount,
@@ -141,6 +147,7 @@ export const CustomQuiz = ({
     },
   });
   const room = roomIn(topics);
+  const isFull = hasMostTopics(topics);
   const toggle = (name: string) => {
     setTopics((now) => toggleTopic(now, name));
   };
@@ -178,8 +185,10 @@ export const CustomQuiz = ({
               setIsPicking(true);
             }}
           >
-            <Plus size={20} strokeWidth={2.4} color={colors.fg} />
-            <Text className="flex-1 text-[17px] font-semibold">Add topics</Text>
+            {!isFull && <Plus size={20} strokeWidth={2.4} color={colors.fg} />}
+            <Text className="flex-1 text-[17px] font-semibold">
+              {isFull ? "Change topics" : "Add topics"}
+            </Text>
             <Text
               className={cn(
                 "pr-1 text-[15px]",
@@ -193,8 +202,7 @@ export const CustomQuiz = ({
       ) : (
         <>
           <Text className="text-lg leading-7">
-            Practice the topics you choose. The quiz comes with explanations and
-            an answer key.
+            {`Practice up to ${MOST_QUIZ_TOPICS.toString()} topics you choose. The quiz comes with explanations and an answer key.`}
           </Text>
           <Button
             onPress={() => {
@@ -255,8 +263,7 @@ export const SampleQuiz = () => {
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        Members pick topics and how many problems of each. The quiz comes with
-        their explanations and an answer key.
+        {`Members pick up to ${MOST_QUIZ_TOPICS.toString()} topics and how many problems of each. The quiz comes with their explanations and an answer key.`}
       </Text>
       <Button
         loading={save.isPending}
