@@ -232,7 +232,9 @@ test("shows how to work out a missed problem, when asked", async () => {
 });
 
 test("opens one section at a time", async () => {
-  const stepsOf = (text: string) => [{ name: "", steps: [{ do: text, math: [] }] }];
+  const stepsOf = (text: string) => [
+    { name: "", steps: [{ do: text, math: [] }] },
+  ];
   mockSteps.mockReturnValue([stepsOf("First way."), stepsOf("Second way.")]);
   await render(resultsPage(["$5$", "$6$", "$7$", "$5$"]));
   await fireEvent.press(screen.getAllByText("Show the steps")[0]);
