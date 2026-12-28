@@ -231,6 +231,19 @@ test("shows how to work out a missed problem, when asked", async () => {
   expect(screen.queryByText("Count on from 2.")).toBeNull();
 });
 
+test("opens one section at a time", async () => {
+  const stepsOf = (text: string) => [{ name: "", steps: [{ do: text, math: [] }] }];
+  mockSteps.mockReturnValue([stepsOf("First way."), stepsOf("Second way.")]);
+  await render(resultsPage(["$5$", "$6$", "$7$", "$5$"]));
+  await fireEvent.press(screen.getAllByText("Show the steps")[0]);
+  screen.getByText("First way.");
+  await fireEvent.press(screen.getByText("Show the steps"));
+  expect(screen.queryByText("First way.")).toBeNull();
+  screen.getByText("Second way.");
+  await fireEvent.press(screen.getByText("2 right answers"));
+  expect(screen.queryByText("Second way.")).toBeNull();
+});
+
 test("the device keeps the score only when signed out", async () => {
   await render(resultsPage(["$5$"]));
   await settle();

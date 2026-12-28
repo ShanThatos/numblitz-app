@@ -44,9 +44,8 @@ export default function HomeScreen() {
   const wide = useWideScreen();
   const { width } = useWindowDimensions();
   const { families: all, best, failed, refresh } = useFamilies();
-  // On a phone several can be open, so that nothing moves away when another one opens.
-  // A laptop shows the last one of the tab.
-  const [open, setOpen] = useState<string[]>([]);
+  // At most one drawer of each tab is open (the owner's wish).
+  const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
   const scroll = useRef<ScrollViewInstance>(null);
   const top = useRef<ViewInstance>(null);
@@ -91,13 +90,7 @@ export default function HomeScreen() {
         count: twin.tricks.length,
         onPress: () => {
           setPicked(twin.tab);
-          setOpen((open) => [
-            ...open.filter(
-              (name) =>
-                all?.find((family) => family.name === name)?.tab !== twin.tab,
-            ),
-            twin.name,
-          ]);
+          setOpen({ ...open, [twin.tab]: twin.name });
           setGoTo({ name: twin.name });
         },
       }
@@ -107,13 +100,7 @@ export default function HomeScreen() {
   if (wide) {
     // A laptop always shows one drawer.
     const selected =
-      families?.find(
-        ({ name }) =>
-          name ===
-          open.findLast((key) =>
-            families.some((family) => family.name === key),
-          ),
-      ) ?? families?.[0];
+      families?.find(({ name }) => name === open[tab]) ?? families?.[0];
     return (
       <View className="flex-1 bg-page">
         <View className="bg-coral">
@@ -139,10 +126,7 @@ export default function HomeScreen() {
                     family={family}
                     selected={family === selected}
                     onPress={() => {
-                      setOpen([
-                        ...open.filter((name) => name !== family.name),
-                        family.name,
-                      ]);
+                      setOpen({ ...open, [tab]: family.name });
                     }}
                   />
                 ))}
@@ -217,7 +201,7 @@ export default function HomeScreen() {
         <View className="gap-1.5">
           {suggestion && <SuggestionCard suggestion={suggestion} />}
           {families.map((family) => {
-            const isOpen = open.includes(family.name);
+            const isOpen = open[tab] === family.name;
             return (
               <Family
                 key={family.name}
@@ -229,11 +213,7 @@ export default function HomeScreen() {
                 family={family}
                 selected={isOpen}
                 onPress={() => {
-                  setOpen(
-                    isOpen
-                      ? open.filter((name) => name !== family.name)
-                      : [...open, family.name],
-                  );
+                  setOpen({ ...open, [tab]: isOpen ? undefined : family.name });
                 }}
               >
                 <Topics family={family} best={best} twin={twinOf(family)} />

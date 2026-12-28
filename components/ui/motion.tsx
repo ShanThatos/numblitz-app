@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
@@ -8,11 +8,13 @@ import {
   StyleProp,
   StyleSheet,
   View,
+  ViewInstance,
   ViewProps,
   ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Animated, cubicBezier, useReducedMotion } from "./animated";
+import { useStayInPlace } from "./PageScroll";
 
 import type { CSSAnimationProperties } from "react-native-reanimated";
 
@@ -144,7 +146,8 @@ export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
 
 /**
  * Slides open and shut. What is inside exists only while it can be seen, so it
- * starts over each time it opens.
+ * starts over each time it opens. In a `PageScroll` its title stays where it was
+ * pressed, also when a drawer above it closes at the same time.
  */
 export function Drawer({
   open,
@@ -159,11 +162,20 @@ export function Drawer({
   // What is open from the start doesn't slide.
   const [slides, setSlides] = useState(false);
   const [height, setHeight] = useState<number>();
+  const view = useRef<ViewInstance>(null);
+  const wasOpenBefore = useRef(open);
+  const stayInPlace = useStayInPlace();
   if (open !== wasOpen) {
     setWasOpen(open);
     setSlides(!isStill);
     if (open) setIsShown(true);
   }
+
+  useLayoutEffect(() => {
+    if (open === wasOpenBefore.current) return;
+    wasOpenBefore.current = open;
+    if (open) return stayInPlace(view.current, TURN_MS + 100);
+  }, [open, stayInPlace]);
 
   useEffect(() => {
     if (open || !isShown) return;
@@ -181,33 +193,37 @@ export function Drawer({
 
   const shownHeight = open ? (height ?? (slides ? 0 : "auto")) : 0;
   return (
-    <Animated.View
-      aria-hidden={!open}
-      style={[
-        { overflow: "hidden", height: shownHeight },
-        slides && {
-          transitionProperty: "height",
-          transitionDuration: TURN_MS,
-          transitionTimingFunction: EASE_OUT,
-        },
-      ]}
-    >
-      {isShown && (
-        <View
-          // On iOS nothing in a drawer of no height has a height itself, unless
-          // it is absolute. So this can always tell how far to open.
-          className={
-            shownHeight === "auto" ? undefined : "absolute left-0 right-0 top-0"
-          }
-          onLayout={({ nativeEvent: { layout } }) => {
-            // A page of the website that isn't on top is hidden, which makes it 0.
-            if (layout.height) setHeight(layout.height);
-          }}
-        >
-          {children}
-        </View>
-      )}
-    </Animated.View>
+    <View ref={view} collapsable={false}>
+      <Animated.View
+        aria-hidden={!open}
+        style={[
+          { overflow: "hidden", height: shownHeight },
+          slides && {
+            transitionProperty: "height",
+            transitionDuration: TURN_MS,
+            transitionTimingFunction: EASE_OUT,
+          },
+        ]}
+      >
+        {isShown && (
+          <View
+            // On iOS nothing in a drawer of no height has a height itself, unless
+            // it is absolute. So this can always tell how far to open.
+            className={
+              shownHeight === "auto"
+                ? undefined
+                : "absolute left-0 right-0 top-0"
+            }
+            onLayout={({ nativeEvent: { layout } }) => {
+              // A page of the website that isn't on top is hidden, which makes it 0.
+              if (layout.height) setHeight(layout.height);
+            }}
+          >
+            {children}
+          </View>
+        )}
+      </Animated.View>
+    </View>
   );
 }
 
