@@ -430,6 +430,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string | null;
       };
+      send_feedback: {
+        Args: { message: string; page: string; app: string };
+        Returns: undefined;
+      };
       take_device_scores: {
         Args: { best: Json };
         Returns: boolean;
