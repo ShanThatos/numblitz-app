@@ -20,22 +20,44 @@ why $(a + 1)^2 = a^2 + a + (a + 1)$
 ## Square roots
 find roots
 = $\sqrt{a^2} = a$
-? $\sqrt{729}$ ==> 27
-1. Find the two tens that it is between.
-- 20^2 = 400 ; 30^2 = 900
-2. Look at the last digit. Which digits have a square that ends like that?
-- It ends in 9: 23 or 27
-3. Compare with the number that ends in 5, in the middle.
-- 25^2 = 625, and 729 is more
+? $\sqrt{289}$ ==> 17
+1. Read the squares backwards. Which number was squared?
+- 17^2 = 289
+2. Forgot it? The last digit leaves only a few numbers. Pick one by its size.
+- It ends in 9: 13 or 17 ; 13^2 = 169 is too small
++ A larger square : $\sqrt{1156}$ ==> 34
+- 34^2 = 1156
+- It ends in 6: 34 or 36 ; 35^2 = 1225, and 1156 is less
++ It ends in 5 : $\sqrt{625}$ ==> 25
+- 25^2 = 625
+- It ends in 5: 15 or 25 ; 15^2 = 225 is too small
+tip Is the number larger than 36^2 = 1296? The page Large Square Roots shows how to find its root.
+
+# large_square_roots
+> Some square roots are too large to know by heart. Three clues lead you to the answer.
+find square roots, roots, perfect squares
+when The question asks for the exact root, not for an estimate
+? $\sqrt{5776}$ ==> 76
+1. Square the tens. Which two is it between?
+- 70^2 = 4900 ; 80^2 = 6400
+2. Square the number in the middle. It ends in 5, so multiply what is before the 5 by the next number, and write 25. Is 5776 less or more?
+- 7 × 8 = 56, so 75^2 = 5625 ; 5776 is more: 75 to 80
+3. Look at the last digit. Only one number between those two fits.
+- It ends in 6: 76
 table The square ends in : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
-+ A root above 50 : $\sqrt{2704}$ ==> 52
++ Less than the middle : $\sqrt{2704}$ ==> 52
 - 50^2 = 2500 ; 60^2 = 3600
-- It ends in 4: 52 or 58
-- 55^2 = 3025, and 2704 is less
-+ It ends in 5: only one digit fits : $\sqrt{4225}$ ==> 65
+- 5 × 6 = 30, so 55^2 = 3025 ; 2704 is less: 50 to 55
+- It ends in 4: 52
++ A root above 100 : $\sqrt{16129}$ ==> 127
+- 120^2 = 14400 ; 130^2 = 16900
+- 12 × 13 = 156, so 125^2 = 15625 ; 16129 is more: 125 to 130
+- It ends in 9: 127
++ It ends in 5: skip the middle : $\sqrt{4225}$ ==> 65
 - 60^2 = 3600 ; 70^2 = 4900
-- It ends in 5: 65
-- Nothing to compare
+- 4225 ends in 5, so its root does too. Skip this step
+- Between 60 and 70, and it ends in 5: 65
+why Two digits can have squares that end alike, such as 4 and 6. One is below 5 and the other above it, so the number in the middle tells them apart.
 
 # cubes_higher_powers
 > A cube is a number multiplied by itself, and by itself again. A cube root goes back.
