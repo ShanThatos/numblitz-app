@@ -9,7 +9,7 @@ import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useQuizSpace from "~/hooks/use-quiz-space";
 import useStatusBar from "~/hooks/use-status-bar";
-import { isCorrectAnswer } from "~/lib/answers";
+import { isCorrectAnswer, rangeText } from "~/lib/answers";
 import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { useColors } from "~/lib/theme";
@@ -82,6 +82,7 @@ const Checked = ({
   answer: string;
 }) => {
   const isRight = isCorrectAnswer(answer, problem);
+  const { exact } = problem;
   const isChoice = problem.format === "multiplechoice";
   const expected = isChoice
     ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
@@ -102,14 +103,21 @@ const Checked = ({
           <Icon size={22} strokeWidth={3} color={INK} />
         </View>
         <Text className="flex-1 text-lg text-ink font-semibold">
-          {isRight ? "Right" : "The answer is"}
+          {exact !== undefined
+            ? `${isRight ? "Right" : "Not close enough"}. It is about`
+            : isRight
+              ? "Right"
+              : "The answer is"}
         </Text>
-        {!isRight && (
+        {(!isRight || exact !== undefined) && (
           <ProblemText size={26} weight={700} color={INK}>
             {expected}
           </ProblemText>
         )}
       </View>
+      {!isRight && exact !== undefined && (
+        <Text className="text-[15px] text-ink">{rangeText(exact)}</Text>
+      )}
     </View>
   );
 };
@@ -250,6 +258,11 @@ export default function QuizView({
         >
           {problem.question}
         </ProblemText>
+        {problem.exact !== undefined && (
+          <Text className="pt-2 text-center text-[17px] text-ink font-medium">
+            Estimate: within 5% is right
+          </Text>
+        )}
       </Appear>
       {answer}
     </ScrollView>

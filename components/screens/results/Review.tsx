@@ -4,6 +4,7 @@ import { MathProblem } from "~/api/types";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
+import { rangeText } from "~/lib/answers";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
@@ -104,8 +105,9 @@ const Mistake = ({
   mark: Mark;
   solutions?: Solution[] | null;
 }) => {
+  const { exact } = problem;
   const digits =
-    mark === "wrong" && !problem.units
+    mark === "wrong" && !problem.units && exact === undefined
       ? wrongDigits(answer, problem.answer)
       : null;
   return (
@@ -139,10 +141,13 @@ const Mistake = ({
           <Digits digits={digits.map(({ expected }) => ({ text: expected }))} />
         ) : (
           <ProblemText size={24} weight={700} align="right">
-            {written(problem, problem.answer)}
+            {`${exact === undefined ? "" : "≈ "}${written(problem, problem.answer)}`}
           </ProblemText>
         )}
       </Line>
+      {exact !== undefined && (
+        <Text className="text-[15px] text-soft">{rangeText(exact)}</Text>
+      )}
       {solutions && (
         <Appear from="still">
           <View className="-mb-2 pt-1">

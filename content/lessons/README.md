@@ -7,6 +7,8 @@ the app until its JSON is in the database:** write a migration with
 `node scripts/lessons.js supabase/migrations/<version>_<name>.sql <trick name>`
 and apply it. No release is needed.
 
+An answer that starts with ≈ is an estimate, and has to be within 5%.
+
 Maths uses a short notation: `{3/5}` is a fraction, `x^2` a power, `14_5` a
 base, `{.~36}` digits that repeat and `[1]` a carried number. For anything else,
 write LaTeX between dollar signs. `**bold**` works in words.

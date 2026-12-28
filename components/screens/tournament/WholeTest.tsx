@@ -9,13 +9,13 @@ import { Solutions } from "~/components/screens/results/WorkedSteps";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
+import { rangeText } from "~/lib/answers";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import {
   askedWithChoices,
   clock,
   duration,
-  estimateRange,
   isMiss,
   questionsOf,
   ReviewedQuestion,
@@ -27,12 +27,6 @@ import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronDown, ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-
-/** Which answers to an estimate are right. */
-const rangeOf = (exact: number) => {
-  const [low, high] = estimateRange(exact);
-  return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
-};
 
 /** The choices as on the test. The right one is green, and a wrong pick red. */
 const Choices = ({ question }: { question: ReviewedQuestion }) => {
@@ -178,7 +172,7 @@ const QuestionRow = memo(function QuestionRow({
       {opens && (
         <Drawer open={isOpen}>
           <View className="gap-4 px-3.5 pb-4 pt-1">
-            {exact !== undefined && <Text>{rangeOf(exact)}</Text>}
+            {exact !== undefined && <Text>{rangeText(exact)}</Text>}
             {problem.choices && <Choices question={question} />}
             {solutions && (
               <Solutions solutions={solutions} problem={problem.question} />

@@ -88,9 +88,10 @@ jest.mock("~/api/tutor", () => ({
   enterTutorCode: (id: string, code: string) => mockEnterCode(id, code),
   useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
 }));
+jest.mock("~/api/contact", () => ({
+  useContact: () => ({ data: { email: "help@x.test" } }),
+}));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "" }));
-let mockSections: string[] = [];
-jest.mock("~/api/sections", () => ({ useMySections: () => mockSections }));
 let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
 jest.mock("expo-router", () => ({
@@ -237,6 +238,21 @@ test("asks the parent who signed up the student", async () => {
   expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ["tutor"] });
 });
 
+test("offers no code once a parent had the tutor turned off", async () => {
+  mockTutor = {
+    data: {
+      access: "permission",
+      parent_email: null,
+      name: null,
+      is_off: true,
+    },
+  };
+  await render(<TutorScreen />);
+  screen.getByText("The tutor is off");
+  screen.getByText("help@x.test");
+  expect(screen.queryByText("Email the code")).toBeNull();
+});
+
 test("asks for a parent's address where we have none", async () => {
   mockTutor = {
     data: { access: "permission", parent_email: null, name: null },
@@ -254,15 +270,17 @@ test("asks for a parent's address where we have none", async () => {
   screen.getByText("Yes, my student can use the tutor");
 });
 
-test("the bar has the tutor once it is open", async () => {
+test("everyone finds the tutor in the bar on the website, and nobody in the iPhone app", async () => {
+  mockSession = null;
+  await render(<SectionBar />);
+  screen.getByText("Tutor");
+  await screen.unmount();
+  mockSession = {};
+  const web = jest.replaceProperty(Platform, "OS", "ios");
   await render(<SectionBar />);
   screen.getByText("Progress");
   expect(screen.queryByText("Tutor")).toBeNull();
-  await screen.unmount();
-  mockSections = ["tutor"];
-  await render(<SectionBar />);
-  screen.getByText("Tutor");
-  mockSections = [];
+  web.replaceValue("web");
 });
 
 test("sorts conversations by when they were used", () => {

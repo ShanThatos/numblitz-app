@@ -58,6 +58,24 @@ const dropAllZeros = (answer: string) => {
   return `${sign ?? ""}${whole} ${dropZeros(top) ?? ""}/${dropZeros(bottom) ?? ""}`;
 };
 
+/** The lowest and highest right answer. The server does the same (estimate.ts). */
+export const estimateRange = (exact: number) => [
+  Math.ceil(exact * 0.95 - 1e-9),
+  Math.floor(exact * 1.05 + 1e-9),
+];
+
+/** Which answers to an estimate are right. */
+export const rangeText = (exact: number) => {
+  const [low, high] = estimateRange(exact);
+  return `Right: ${low.toString()} to ${high.toString()}`;
+};
+
+const isGoodEstimate = (given: string, exact: number) => {
+  const [low, high] = estimateRange(exact);
+  const digits = /^\$(.+)\$$/.exec(given)?.[1] ?? "";
+  return NUMBER.test(digits) && Number(digits) >= low && Number(digits) <= high;
+};
+
 /**
  * Whether an answer counts as right, by the rules of number sense contests:
  * .5 but not 0.5 or .50, 1/2 but not 2/4, and 8.00 for money. A question that
@@ -67,9 +85,10 @@ const dropAllZeros = (answer: string) => {
  */
 export const isCorrectAnswer = (
   given: string,
-  problem: Pick<MathProblem, "answer" | "any_form">,
+  problem: Pick<MathProblem, "answer" | "any_form" | "exact">,
 ) => {
-  const { answer } = problem;
+  const { answer, exact } = problem;
+  if (exact !== undefined) return isGoodEstimate(given, exact);
   if (given === answer) return true;
   // Scores saved before these rules keep the marks they had: extra zeros were fine.
   if (problem.any_form === undefined)
