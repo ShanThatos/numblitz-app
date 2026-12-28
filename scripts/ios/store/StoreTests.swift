@@ -66,6 +66,10 @@ final class StoreTests: XCTestCase {
     expect(text("Join for $12.98 a month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
     text("Restore a purchase").tap()
+    // While a busy Mac still loads the page after signing in, iOS once let go of the button without a press.
+    if !text("Apple found no membership").waitForExistence(timeout: 20), text("Restore a purchase").exists {
+      text("Restore a purchase").tap()
+    }
     expect(text("Apple found no membership"), "nothing to restore")
 
     // Someone else has to approve it, on their own device.
