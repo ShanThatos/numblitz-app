@@ -143,7 +143,8 @@ export default function PrivacyScreen() {
             [
               "A member uses the math tutor",
               "What the student writes, the tutor’s answers, a copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
-              "Why: to answer, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
+              "The tutor also keeps a short note about how the student does in math: what they know, what is hard for them and what helps them learn. It writes the note itself from the chats and reads it in later ones. NumBlitz doesn’t show the note, but parents can ask us for a copy.",
+              "Why: to answer, to teach in a way that fits the student, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
             ],
             [
               "We give you the membership for free",
@@ -220,7 +221,7 @@ export default function PrivacyScreen() {
             [
               "Anthropic",
               "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it, and read and answer emails that you send us.",
-              "Claude is also the math tutor. For that, Anthropic receives the messages and photos of each chat, but no name, grade or email from us. It doesn’t train its AI with them. It deletes them within 30 days, but may keep what its safety checks flag for up to 2 years.",
+              "Claude is also the math tutor. For that, Anthropic receives the messages and photos of each chat and the tutor’s note about the student, but no name, grade or email from us. It doesn’t train its AI with them. It deletes them within 30 days, but may keep what its safety checks flag for up to 2 years.",
             ],
           ]}
         />
@@ -258,15 +259,15 @@ export default function PrivacyScreen() {
         </Paragraph>
         <Paragraph>
           A second email a day later has a link to take the permission back.
-          That closes the tutor and deletes its chats and photos. Without the
-          code, the tutor stays closed, and we delete the email address within 2
-          days.
+          That closes the tutor and deletes its chats, photos and note. Without
+          the code, the tutor stays closed, and we delete the email address
+          within 2 days.
         </Paragraph>
         <Paragraph>
           If you don’t want your student to use the tutor at all, email us from
           the account’s address or the one you gave us as the parent. We turn it
-          off for that account, which also deletes its chats and photos. Then no
-          code can open it until you ask us to turn it on again.
+          off for that account, which also deletes its chats, photos and note.
+          Then no code can open it until you ask us to turn it on again.
         </Paragraph>
       </Section>
 
@@ -275,7 +276,7 @@ export default function PrivacyScreen() {
           rows={[
             [
               "See it",
-              "Sign in to see scores and results, or contact us for a copy of everything we have about your child.",
+              "Sign in to see scores and results, or contact us for a copy of everything we have about your child, with the tutor’s note.",
             ],
             [
               "Change your email",
@@ -284,7 +285,7 @@ export default function PrivacyScreen() {
             [
               "Delete it",
               "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
-              "To delete only what the tutor has, with all its chats and photos, use “Clear tutor data” below the past chats on our website, which takes a code that we email to you, or the link in our second email about it.",
+              "To delete only what the tutor has, with all its chats, photos and note, use “Clear tutor data” below the past chats on our website, which takes a code that we email to you, or the link in our second email about it.",
             ],
             [
               "Stop it",
@@ -353,6 +354,10 @@ export default function PrivacyScreen() {
             [
               "Chats with the tutor",
               "Kept so that the student can go back to a problem. Deleted with the account, when a parent clears the tutor’s data, or when a parent takes back the permission for the tutor.",
+            ],
+            [
+              "The tutor’s note about how the student does in math",
+              "Kept so that the tutor can teach in a way that fits the student. Deleted together with the chats.",
             ],
             [
               "A note that a parent had the tutor turned off",
