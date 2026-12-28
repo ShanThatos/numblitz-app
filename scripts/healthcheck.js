@@ -487,8 +487,8 @@ const main = async () => {
       ).tricks.map(({ name }) => name);
     const found = await search("32x25");
     expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);
-    const none = await search("237 × 64");
-    expect(!none.length, `237 × 64 finds ${none}`);
+    const none = await search("237 × 17");
+    expect(!none.length, `237 × 17 finds ${none}`);
   });
 
   await checkPage(context, "home page", "/", async (page) => {
