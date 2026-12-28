@@ -30,6 +30,8 @@ export interface TutorMessage {
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
+  /** The tutor waits for the student to choose one of several questions. */
+  asks_which?: boolean;
   /** What to ask in a new conversation, because this one is about something else. */
   new_chat?: { text: string; has_photo?: boolean; photo?: string };
 }
@@ -137,6 +139,18 @@ export const useStopTutor = (token: string) => {
   });
 };
 
+/** Of the photos sent since the page was opened, by the id of their small copy, which is all that the server keeps. */
+const largePhotos = new Map<string, ChosenPhoto>();
+export const largePhoto = (id: string | undefined) =>
+  id ? largePhotos.get(id) : undefined;
+
+/** For a question that the student chooses only now, the server needs its photo once more. */
+const photoAgain = (chat: TutorChat | null | undefined) => {
+  if (!chat?.messages.at(-1)?.asks_which) return undefined;
+  const photo = largePhoto(chat.messages.findLast((x) => x.photo)?.photo);
+  return photo && { type: photo.type, data: photo.data };
+};
+
 /** Without a chat it starts a new one. */
 export const useSay = () => {
   const user = useUser()?.id;
@@ -154,10 +168,18 @@ export const useSay = () => {
         ...order,
         photo: photo && { type: photo.type, data: photo.data },
         small: photo?.small,
+        again: photo
+          ? undefined
+          : photoAgain(
+              client.getQueryData<OpenTutor>(["tutor", user, order.chat])?.chat,
+            ),
       }),
     onSuccess: (chat, { photo }) => {
       const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
-      if (kept && photo) client.setQueryData(photoKey(user, kept), photo.small);
+      if (kept && photo) {
+        largePhotos.set(kept, photo);
+        client.setQueryData(photoKey(user, kept), photo.small);
+      }
       for (const key of [chat.id, "latest"])
         client.setQueryData(["tutor", user, key], {
           access: "open",
