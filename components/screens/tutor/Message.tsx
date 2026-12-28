@@ -118,13 +118,17 @@ export interface Carried {
   photo: ChosenPhoto | null;
 }
 
-const NewChatButton = ({
+/** Sends something that was typed before, with its photo. */
+export const CarryButton = ({
   asked: { text, photo: id },
   photo: sent,
+  children,
   onPress,
 }: {
   asked: NonNullable<TutorMessage["new_chat"]>;
+  /** As large as it was, if it was just chosen. */
   photo: ChosenPhoto | null;
+  children: string;
   onPress: (carried: Carried) => void;
 }) => {
   const photo = sent ?? largePhoto(id);
@@ -142,7 +146,7 @@ const NewChatButton = ({
         });
       }}
     >
-      Start a new chat
+      {children}
     </Button>
   );
 };
@@ -183,7 +187,9 @@ export function TutorSaid({
           </Link>
         )}
         {asked && (
-          <NewChatButton asked={asked} photo={photo} onPress={onNewChat} />
+          <CarryButton asked={asked} photo={photo} onPress={onNewChat}>
+            Start a new chat
+          </CarryButton>
         )}
       </View>
     </Appear>

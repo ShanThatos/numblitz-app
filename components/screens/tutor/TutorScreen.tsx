@@ -1,6 +1,6 @@
 import { ComponentRef, useEffect, useRef, useState } from "react";
 import { messageFor, TournamentRefusal } from "~/api/tournaments";
-import { TutorChat, useSay, useTutor } from "~/api/tutor";
+import { isWaiting, TutorChat, useSay, useTutor } from "~/api/tutor";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
@@ -11,6 +11,7 @@ import { Text } from "~/components/ui/Text";
 import useKnownAccess from "~/hooks/use-known-access";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { randomId } from "~/lib/tutorChats";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { Menu } from "lucide-react-native";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
@@ -19,7 +20,7 @@ import { AskParent } from "./AskParent";
 import { ChatDrawer } from "./ChatDrawer";
 import { ChatList } from "./ChatList";
 import { ChatPlaceholder } from "./ChatPlaceholder";
-import { Carried, Said, TutorSaid } from "./Message";
+import { Carried, CarryButton, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
 import { TurnedOff } from "./TurnedOff";
 import { TutorIntro } from "./TutorIntro";
@@ -35,6 +36,7 @@ const Conversation = ({
   canSend,
   takeCarried,
   onNew,
+  onBegin,
   onSaid,
   onPastChats,
 }: {
@@ -48,20 +50,28 @@ const Conversation = ({
   /** What a new one starts with. */
   takeCarried: () => Carried | null;
   onNew: (carried?: Carried) => void;
-  /** With the id of the conversation. */
+  /** With the id of a new conversation, or undefined if it couldn't begin. */
+  onBegin: (id: string | undefined) => void;
+  /** With the id of the conversation, once it has an answer. */
   onSaid: (id: string) => void;
   onPastChats: () => void;
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
-  const say = useSay();
+  // Its name stays the same when it is sent again, so that it never begins twice.
+  const [newId] = useState(randomId);
+  const isOpen = useRef(false);
+  const say = useSay((id) => {
+    if (!chat && isOpen.current) onBegin(id);
+  });
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const waiting = say.isPending ? say.variables : null;
+  const waiting = isWaiting(chat);
+  const last = chat?.messages.at(-1);
+  const failed = last?.failed ? last : null;
   // Scrolls only to what is new.
-  const newest = [chat?.id, chat?.messages.length, say.status].join();
+  const newest = [chat?.id, chat?.messages.length, waiting, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
-  const isOpen = useRef(false);
   useEffect(() => {
     isOpen.current = true;
     return () => {
@@ -70,18 +80,19 @@ const Conversation = ({
   }, []);
 
   const send = async (text: string, photo: ChosenPhoto | null) => {
-    try {
-      const { id } = await say.mutateAsync({
-        chat: chat?.id ?? null,
-        text,
-        photo,
-      });
-      // Someone may have gone to another problem before the answer came.
-      if (isOpen.current) onSaid(id);
-      return true;
-    } catch {
-      return false;
+    const id = chat?.id ?? newId;
+    const isKept = await say
+      .mutateAsync({ id, isNew: !chat, text, photo })
+      .then(
+        () => true,
+        () => say.isKept(id),
+      );
+    // Someone may have gone to another problem before the answer came.
+    if (isOpen.current) {
+      if (isKept) onSaid(id);
+      else if (!chat) onBegin(undefined);
     }
+    return isKept;
   };
 
   return (
@@ -115,9 +126,7 @@ const Conversation = ({
               <Button
                 small
                 look="tile"
-                disabled={say.isPending}
                 onPress={() => {
-                  say.reset();
                   onNew();
                 }}
               >
@@ -143,7 +152,7 @@ const Conversation = ({
       >
         <View className={`${COLUMN} gap-6 py-6`}>
           {isLoading && <ChatPlaceholder />}
-          {!chat && !isLoading && !waiting && (
+          {!chat && !isLoading && (
             <View className="gap-2 py-6">
               <Text className="text-[26px] leading-8 font-bold">
                 What are you working on?
@@ -186,25 +195,29 @@ const Conversation = ({
             </Appear>
           )}
           {waiting && (
-            <>
-              <Said
-                text={waiting.text}
-                hasPhoto={!!waiting.photo}
-                photo={waiting.photo?.small}
-              />
-              <Appear key="waiting" delay={400}>
-                <Pulse>
-                  <Text role="status" className="text-[17px] text-soft">
-                    {chat ? "Thinking…" : "Reading your problem…"}
-                  </Text>
-                </Pulse>
-              </Appear>
-            </>
+            <Appear key="waiting" delay={400}>
+              <Pulse>
+                <Text role="status" className="text-[17px] text-soft">
+                  {chat?.messages.length === 1
+                    ? "Reading your problem…"
+                    : "Thinking…"}
+                </Text>
+              </Pulse>
+            </Appear>
           )}
-          {say.error && (
+          {(!!failed || say.error) && !waiting && (
             <Text role="alert" className="font-semibold">
-              {messageFor(say.error)}
+              {say.error ? messageFor(say.error) : "The tutor didn’t answer."}
             </Text>
+          )}
+          {failed && (
+            <CarryButton
+              asked={failed}
+              photo={say.variables?.photo ?? null}
+              onPress={({ text, photo }) => void send(text, photo)}
+            >
+              Send again
+            </CarryButton>
           )}
         </View>
       </ScrollView>
@@ -214,7 +227,7 @@ const Conversation = ({
             placeholder={
               chat || isLoading ? "Your answer or question" : "Type a problem"
             }
-            disabled={say.isPending || !canSend}
+            disabled={say.isPending || waiting || !canSend}
             takeCarried={takeCarried}
             onSay={send}
           />
@@ -239,15 +252,20 @@ export function TutorScreen() {
   const [isListOpen, setIsListOpen] = useState(false);
   // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
-  // The one that began here gets its address with the first answer, and just goes on.
+  // The one that began here. It gets its address with the first answer, and just goes on.
   const [begun, setBegun] = useState<string>();
   const [before, setBefore] = useState(chat);
+  const startVisit = () => {
+    setVisit(visit + 1);
+    setBegun(undefined);
+  };
+  const shown = chat ?? begun;
   if (chat !== before) {
     setBefore(chat);
-    if (!chat || chat !== begun) setVisit(visit + 1);
+    if (!chat || chat !== begun) startVisit();
   }
   const carried = useRef<Carried | null>(null);
-  const { data, error, refetch } = useTutor(chat);
+  const { data, error, refetch } = useTutor(shown);
   const access = useKnownAccess(data?.access);
   // Such as an address of someone else's chat.
   if (chat && error instanceof TournamentRefusal)
@@ -270,7 +288,7 @@ export function TutorScreen() {
 
   const open = data?.access === "open" ? data : undefined;
   const show = (id: string | undefined) => {
-    if (id === chat) setVisit(visit + 1);
+    if (id === chat) startVisit();
     else router.setParams({ chat: id });
   };
   const startNew = (first?: Carried) => {
@@ -278,18 +296,18 @@ export function TutorScreen() {
     show(undefined);
   };
   const names = {
-    shown: chat ?? null,
+    shown: shown ?? null,
     onNew: () => {
       startNew();
     },
     onChoose: (id: string) => {
-      if (id !== chat) show(id);
+      if (id !== shown) show(id);
     },
   };
   const conversation = (
     <Conversation
       key={visit}
-      chat={chat ? (open?.chat ?? null) : null}
+      chat={shown ? (open?.chat ?? null) : null}
       isLoading={!!chat && !open}
       isReady={open?.is_ready ?? true}
       canSend={!!open?.is_ready}
@@ -302,10 +320,9 @@ export function TutorScreen() {
         return taken;
       }}
       onNew={startNew}
+      onBegin={setBegun}
       onSaid={(id) => {
-        if (id === chat) return;
-        setBegun(id);
-        router.setParams({ chat: id });
+        if (id !== chat) router.setParams({ chat: id });
       }}
       onPastChats={() => {
         setIsListOpen(true);

@@ -10,7 +10,7 @@ import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
 import { pageHead } from "~/lib/site/pageHead";
-import { byAge } from "~/lib/tutorChats";
+import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
 import TutorScreen from "../app/(tabs)/tutor";
@@ -85,7 +85,9 @@ const mockPush = jest.fn();
 const mockRedirect = jest.fn();
 const mockSetParams = jest.fn();
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
+const mockIsKept = jest.fn(() => false);
 jest.mock("~/api/tutor", () => ({
+  isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
   largePhoto: () => undefined,
@@ -94,7 +96,11 @@ jest.mock("~/api/tutor", () => ({
   }),
   sendTutorCode: (email: string) => mockSendCode(email),
   enterTutorCode: (id: string, code: string) => mockEnterCode(id, code),
-  useSay: () => ({ mutateAsync: mockSay, reset: jest.fn(), status: "idle" }),
+  useSay: () => ({
+    mutateAsync: mockSay,
+    isKept: mockIsKept,
+    status: "idle",
+  }),
 }));
 jest.mock("~/api/contact", () => ({
   useContact: () => ({ data: { email: "help@x.test" } }),
@@ -350,12 +356,68 @@ test("sends what was typed, and starts a new chat", async () => {
   );
   await fireEvent.press(screen.getByLabelText("Send"));
   expect(mockSay).toHaveBeenCalledWith({
-    chat: null,
+    id: expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
+    isNew: true,
     text: "48 x 52",
     photo: null,
   });
   // Its address, so that loading the page again shows it again.
-  expect(mockSetParams).toHaveBeenLastCalledWith({ chat: CHAT.id });
+  expect(mockSetParams).toHaveBeenLastCalledWith({
+    chat: expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
+  });
+});
+
+test("shows a message that still waits for its answer, and one that got none", async () => {
+  const sent = { who: "student", text: "48 x 52", photo: "2", has_photo: true };
+  const chat = { ...CHAT, title: "", messages: [{ ...sent, waiting: true }] };
+  mockTutor = { data: { access: "open", is_ready: true, chat } };
+  mockChats = { data: [{ ...chat, updated_at: new Date().toISOString() }] };
+  await render(<TutorScreen />);
+  screen.getByText("48 x 52");
+  screen.getByText("Reading your problem…");
+  expect(screen.queryByText("Send again")).toBeNull();
+  await fireEvent.press(screen.getByLabelText("Past chats"));
+  screen.getByText("Untitled chat");
+  await screen.unmount();
+
+  const failed = { ...chat, messages: [{ ...sent, failed: true }] };
+  mockTutor = { data: { access: "open", is_ready: true, chat: failed } };
+  await render(<TutorScreen />);
+  screen.getByText("The tutor didn’t answer.");
+  mockSay.mockClear();
+  await fireEvent.press(screen.getByText("Send again"));
+  const small = { type: "image/jpeg", data: "QUJD" };
+  expect(mockSay).toHaveBeenCalledWith({
+    id: CHAT.id,
+    isNew: false,
+    text: "48 x 52",
+    photo: { ...small, small },
+  });
+});
+
+test("puts the words back only if the message wasn't kept", async () => {
+  mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
+  await render(<TutorScreen />);
+  const box = screen.getByLabelText("Your message");
+  for (const isKept of [true, false]) {
+    mockSay.mockRejectedValueOnce(new Error("no internet"));
+    mockIsKept.mockReturnValueOnce(isKept);
+    await fireEvent.changeText(box, "99");
+    await fireEvent.press(screen.getByLabelText("Send"));
+    await waitFor(() => {
+      expect(box.props.value).toBe(isKept ? "" : "99");
+    });
+  }
+});
+
+test("asks again for a chat's name only while the tutor may still give one", () => {
+  const minutesAgo = (minutes: number) =>
+    DateTime.now().minus({ minutes }).toISO();
+  expect(isUnnamed({ title: "", updated_at: minutesAgo(1) })).toBe(true);
+  expect(isUnnamed({ title: "", updated_at: minutesAgo(9) })).toBe(false);
+  expect(isUnnamed({ title: "12 × 12", updated_at: minutesAgo(1) })).toBe(
+    false,
+  );
 });
 
 test("something new starts its own chat, with its words and photo", async () => {
@@ -374,11 +436,13 @@ test("something new starts its own chat, with its words and photo", async () => 
   await screen.rerender(<TutorScreen />);
   const small = { type: "image/jpeg", data: "QUJD" };
   expect(mockSay).toHaveBeenCalledTimes(1);
-  expect(mockSay).toHaveBeenCalledWith({
-    chat: null,
-    text: "What is 13 x 13?",
-    photo: { ...small, small },
-  });
+  expect(mockSay).toHaveBeenCalledWith(
+    expect.objectContaining({
+      isNew: true,
+      text: "What is 13 x 13?",
+      photo: { ...small, small },
+    }),
+  );
 });
 
 test.each([

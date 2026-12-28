@@ -34,7 +34,7 @@ it.each([true, false])(
   "sends the large photo again only for a question chosen later (%s)",
   async (asksWhich) => {
     const client = new QueryClient();
-    const { result, unmount } = await renderHook(() => useSay(), {
+    const { result, unmount } = await renderHook(() => useSay(jest.fn()), {
       wrapper: ({ children }: { children: ReactNode }) => (
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),
@@ -44,8 +44,8 @@ it.each([true, false])(
       act(async () => {
         await result.current.mutateAsync(order);
       });
-    await say({ chat: null, text: "", photo: PHOTO });
-    await say({ chat: "1", text: "the second", photo: null });
+    await say({ id: "1", isNew: true, text: "", photo: PHOTO });
+    await say({ id: "1", isNew: false, text: "the second", photo: null });
     const sent = mockAsk.mock.lastCall as [string, { again?: object }];
     expect(sent[1].again).toEqual(asksWhich ? LARGE : undefined);
     await unmount();
