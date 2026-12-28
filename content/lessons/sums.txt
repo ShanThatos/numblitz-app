@@ -24,6 +24,8 @@ check total(range(1,22))
 - {22 × 23/2}
 - 22 ÷ 2 = 11
 - 11 × 23 = 253
+tip These sums are the triangular numbers: 1, 3, 6, 10, 15, …
+why Pair the numbers from both ends: 1 + 50, 2 + 49, 3 + 48, … Each pair makes 51, and there are 25 pairs.
 
 # sum_odds_1_to_n
 > Add the odd numbers from 1 up to any odd number.
@@ -33,7 +35,7 @@ picture odds
 ? 1 + 3 + 5 + … + 51 ==> 676
 given $n = 51$
 check total(range(1,51,2))
-1. Add 1 to the last number, and take half.
+1. Add 1 to the last number, and take half. That is how many odd numbers there are.
 - {51 + 1/2} = 26
 2. Square it.
 - 26^2 = 676
@@ -47,6 +49,7 @@ given $n = 89$
 check total(range(1,89,2))
 - {89 + 1/2} = 45
 - 45^2 = 2025
+tip If they ask for the first 20 odd numbers, you already know how many there are. Just square: 20^2 = 400.
 
 # sum_evens_2_to_n
 > Add the even numbers from 2 up to any even number.
@@ -56,7 +59,7 @@ picture evens
 ? 2 + 4 + 6 + … + 44 ==> 506
 given $n = 44$
 check total(range(2,44,2))
-1. Take half of the last number.
+1. Take half of the last number. That is how many even numbers there are.
 - 44 ÷ 2 = 22
 2. Multiply by the number after it.
 - 22 × 23 = 506
@@ -70,11 +73,11 @@ given $n = 178$
 check total(range(2,178,2))
 - 178 ÷ 2 = 89
 - 89 × 90 = 8010
-tip Know the square? Add the number once more: 22 × 23 = 22^2 + 22 = 484 + 22 = 506
+tip If they ask for the first 20 even numbers, you already know how many there are: 20 × 21 = 420.
 why It is double the Sum of 1 to n: 2 + 4 + 6 = 2 × (1 + 2 + 3)
 
 # sum_arithmetic_sequence
-> Add numbers that go up by the same step each time.
+> Add numbers that go up by the same step each time. Such a sum is called an arithmetic series.
 find arithmetic series, adding a sequence
 = $\text{sum} = \frac{(\text{first} + \text{last}) \times \text{terms}}{2}$
 = $\text{terms} = \frac{\text{last} - \text{first}}{\text{step}} + 1$
@@ -97,6 +100,8 @@ check total(range(3,39,6))
 - 9 − 3 = 6 ; {39 − 3/6} + 1 = 7
 - 3 + 39 = 42
 - {42 × 7/2} = 147
+tip Are all the numbers written out, and is there one in the middle? Multiply it by how many there are: 3 + 9 + 15 + 21 + 27 = 15 × 5 = 75.
+why There is always one more term than there are steps, because the first term comes before the first step. That is the + 1.
 
 # sum_squares_cubes_1_to_n
 > Add the squares, or the cubes, of the numbers from 1 up.
@@ -125,6 +130,7 @@ check total(range(1,10).map(n=>n*n))
 - {10 × 11 × 21/6}
 - 10 ÷ 2 = 5 ; 21 ÷ 3 = 7
 - 5 × 11 × 7 = 385
+tip Memorize this formula. To check that you have it right, try a small sum: 1 + 4 + 9 = 14, and {3 × 4 × 7/6} = 14.
 ## Cubes
 find sum of cubes
 = $1^3 + 2^3 + 3^3 + \dots + n^3$
@@ -147,15 +153,17 @@ given $n = 10$
 check total(range(1,10).map(n=>n**3))
 - {10 × 11/2} = 55
 - 55^2 = 3025
-tip It is the Sum of 1 to n trick, squared.
+tip Easy to memorize: it is the sum of 1 to $n$, squared.
 
 # geometric_sums
-> Each number is the one before it times the same number.
-find geometric series
-## With a last number
+> In a geometric series, you add numbers that are multiplied by the same number each time.
+find geometric series, geometric sums
+## Finite
 find powers of 2, geometric sum, finite geometric series
-= $a + ar + ar^2 + \dots + \text{last} = \frac{\text{last} \times r - a}{r - 1}$
-@ $a$ = the first number, $r$ = what you multiply by each time
+= $a + ar + \dots + \text{last} = \frac{\text{last} \times r - a}{r - 1}$
+= $a + ar + \dots + ar^{n - 1} = \frac{a(r^n - 1)}{r - 1}$
+@ $a$ = the first number, $n$ = how many numbers
+@ $r$ = the common ratio: what you multiply by each time
 when You multiply by the same number each time, and the sum has a last number
 ? 1 + 2 + 4 + 8 + … + 512 ==> 1023
 check 1023
@@ -169,15 +177,21 @@ check 1023
 - $r = 3$ ; 162 × 3 = 486
 - 486 − 2 = 484
 - 484 ÷ 2 = 242
++ You know how many, but not the last : What is the sum of the first 10 numbers of 3, 6, 12, …? ==> 3069
+check 3*(2**10-1)
+- $r = 2$ ; The last is 3 × 2^9, so one step further is 3 × 2^10 = 3072
+- 3072 − 3 = 3069
+- 3069 ÷ 1 = 3069
 + It starts later : 8 + 16 + 32 + 64 + 128 + 256 ==> 504
 - $r = 2$ ; 256 × 2 = 512
 - 512 − 8 = 504
 - 504 ÷ 1 = 504
+tip Memorize this: 1 + 2 + 4 + 8 + … is always 1 less than the next power of 2.
 why Call the sum $S$. In $r \times S$ every number moves up one place. So $rS - S$ loses all but the two ends.
-## Never-ending
+## Infinite
 find geometric series, infinite geometric series
 = $a + ar + ar^2 + \dots = \frac{a}{1 - r}$
-@ $a$ = the first number, $r$ = what you multiply by each time
+@ $a$ = the first number, $r$ = the common ratio
 when It never ends, and $r$ is between −1 and 1
 ? $8 + 4 + 2 + \dots$ ==> 16
 check 8/(1-1/2)
@@ -197,6 +211,7 @@ check 18/(1+1/3)
 - $r$ = −6 ÷ 18 = −{1/3}
 - 1 + {1/3} = {4/3}
 - 18 ÷ {4/3} = 18 × {3/4} = {27/2}
+why Call the sum $S$. Everything after the first number is $r$ times the whole sum, so $S = a + rS$. Then $S - rS = a$, and $S = \frac{a}{1 - r}$.
 
 # arithmetic_sequence_nth_term
 > Find any term of a sequence without writing them all. First see what kind it is: do you add the same number, add a growing number, or multiply?
@@ -207,7 +222,7 @@ find arithmetic sequence, nth term, common difference
 @ $a_1$ = the first term, $n$ = which term you want
 @ $d$ = the common difference: what you add each time
 when You add the same number to get each next term
-learn Why $n - 1$?
+learn Why n − 1?
 say The first term is already there, so you need one step less than $n$. To get to the 8th term, add $d$ only 7 times.
 picture jumps : From the 1st to the 8th term are 7 steps
 ? 8th term of 3, 13, 23, … ==> 73
@@ -233,7 +248,7 @@ check 50-4*8
 - 8 × (−4) = −32 ; 50 − 32 = 18
 ## Quadratic
 find quadratic sequence, second differences, growing steps
-= $a_n = a_1 + \text{all the differences}$
+= $a_n = a_1 + \text{the first } n - 1 \text{ differences}$
 when What you add grows by the same number each time
 learn Look at the differences
 say From 2 to 5 is 3, from 5 to 10 is 5, and from 10 to 17 is 7. The differences 3, 5, 7 are not the same, but they grow by 2 each time. So you can write the next ones.
@@ -281,7 +296,7 @@ check 3
 - 6 ÷ 2 = 3
 
 # polygonal_numbers
-> How many dots make a polygon pattern? The common shapes have short formulas, and one formula works for every shape.
+> A polygonal number counts the dots in a pattern of growing polygons, such as triangles or pentagons. The common shapes have short formulas, and one formula works for every shape.
 find triangular numbers, pentagonal numbers, hexagonal numbers, octagonal numbers
 ## Short formulas
 = $\text{pentagonal} = \frac{n(3n - 1)}{2}$
@@ -298,9 +313,9 @@ check polygonal(5,6)
 - $\dfrac{n(3n - 1)}{2} = \dfrac{6 \times (3 \times 6 - 1)}{2}$
 2. Work out the parentheses.
 - 3 × 6 − 1 = 17
-3. Multiply. If the formula has a 2 on the bottom, take half of the even number first.
+3. Multiply. If the denominator is 2, take half of the even number first.
 - {6 × 17/2} = 3 × 17 = 51
-table Two you may know : triangular > $\dfrac{n(n + 1)}{2}$ ; square > $n^2$
+table Memorize these too : triangular > $\dfrac{n(n + 1)}{2}$ ; square > $n^2$ ; rectangular > $n(n + 1)$
 + Hexagonal: nothing to divide : 7th hexagonal number ==> 91
 given $n = 7$
 check polygonal(6,7)
@@ -334,7 +349,7 @@ check polygonal(9,8)
 - 9 − 2 = 7 ; 28 × 7 = 196
 3. Add $n$.
 - 196 + 8 = 204
-table Sides to know : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8 ; nonagonal > 9 ; decagonal > 10
+table Memorize the sides : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8 ; nonagonal > 9 ; decagonal > 10
 + Ten sides : 5th decagonal number ==> 85
 given $n = 5$, $s = 10$
 check polygonal(10,5)
@@ -347,7 +362,8 @@ check polygonal(5,6)
 - {6 × 5/2} = 15
 - 5 − 2 = 3 ; 15 × 3 = 45
 - 45 + 6 = 51
-## Two together
+why Draw lines from the first corner to the others. They cut the shape into $s - 2$ triangles. Each one has $\frac{n(n - 1)}{2}$ dots, and one line of $n$ dots is left.
+## Two triangular numbers
 find sum of two triangular numbers, triangular numbers in a row
 = $\frac{n(n - 1)}{2} + \frac{n(n + 1)}{2} = n^2$
 when Two triangular numbers in a row are added
@@ -367,42 +383,53 @@ check 15*16/2
 why Put the two triangles of dots together, and they make a square.
 
 # telescoping_infinite_sums
-> Some long sums and products fold up into almost nothing. Look for what cancels.
+> A telescoping sum or product folds up like a telescope: almost everything in the middle cancels, and only the two ends are left.
 inside Long sums that cancel
-find series
-## Telescoping
+find series, telescoping series
+## Sums
+find partial fractions
+= $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
-when Every top is 1, and the bottoms link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
+when All numerators are the same, and the denominators link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
+learn Why the middle cancels
+say Split each fraction into a difference. Then −{1/2} and +{1/2} cancel, and so do −{1/3} and +{1/3}.
+show {1/2} + {1/6} + {1/12} ; = (1 − {1/2}) + ({1/2} − {1/3}) + ({1/3} − {1/4}) ; = 1 − {1/4} = {3/4}
+learn When the steps are larger
+say With steps of 2, each difference is twice as large as the fraction, so take half at the end. The second formula does that for you.
+show 1 − {1/3} = {2/3} = 2 × {1/1 × 3}
 ? {1/2} + {1/6} + {1/12} + {1/20} ==> {4/5}
-1. Split each bottom into two numbers, so that each one starts where the last one stopped.
+1. Split each denominator into two numbers, so that each one starts where the last one stopped.
 - 1 × 2, 2 × 3, 3 × 4, 4 × 5
-2. Count the fractions for the top. Multiply the first and the last number for the bottom.
+2. Count the fractions for the numerator. Multiply the first and the last number for the denominator.
 - {4/1 × 5} = {4/5}
 + The numbers go up by 2 : {1/3} + {1/15} + {1/35} ==> {3/7}
 - 1 × 3, 3 × 5, 5 × 7
 - {3/1 × 7} = {3/7}
-+ It starts later : {1/12} + {1/20} + {1/30} ==> {1/6}
++ The numerators are 5: multiply by 5 : {5/12} + {5/20} + {5/30} ==> {5/6}
 - 3 × 4, 4 × 5, 5 × 6
-- {3/3 × 6} = {1/6}
+- 5 × {3/3 × 6} = 5 × {1/6} = {5/6}
 + With dots: find the last pair : $\frac{1}{2} + \frac{1}{6} + \frac{1}{12} + \dots + \frac{1}{90}$ ==> {9/10}
 check total(range(1,9).map(n=>1/(n*(n+1))))
 - 1 × 2, 2 × 3, 3 × 4, up to 9 × 10
 - 9 fractions, so {9/1 × 10} = {9/10}
-why {1/2 × 3} = {1/2} − {1/3} and {1/3 × 4} = {1/3} − {1/4}. When you add them, the middle fractions cancel.
++ Triangular numbers: write each fraction with the numerator 2 : $1 + \frac{1}{3} + \frac{1}{6} + \frac{1}{10} + \dots + \frac{1}{45}$ ==> {9/5}
+check total(range(1,9).map(n=>2/(n*(n+1))))
+- $\frac{2}{1 \times 2} + \frac{2}{2 \times 3} + \frac{2}{3 \times 4} + \dots + \frac{2}{9 \times 10}$
+- 2 × {9/1 × 10} = {9/5}
 ## Products
 find telescoping product
 = $\frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \dots \times \frac{n - 1}{n} = \frac{1}{n}$
-when Each top cancels the bottom of the fraction beside it
+when Each numerator cancels a denominator beside it
 ? $\left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{4}\right) \dots \left(1 - \frac{1}{20}\right)$ ==> {1/20}
 check range(2,20).reduce((p,n)=>p*(1-1/n),1)
 1. Work out each pair of parentheses.
 - $\frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \dots \times \frac{19}{20}$
 2. Cancel. Look at what is left at both ends.
-- The first top, 1, and the last bottom, 20: {1/20}
+- The first numerator, 1, and the last denominator, 20: {1/20}
 + With plus signs : $\left(1 + \frac{1}{2}\right)\left(1 + \frac{1}{3}\right)\left(1 + \frac{1}{4}\right) \dots \left(1 + \frac{1}{15}\right)$ ==> 8
 check range(2,15).reduce((p,n)=>p*(1+1/n),1)
 - $\frac{3}{2} \times \frac{4}{3} \times \frac{5}{4} \times \dots \times \frac{16}{15}$
-- The last top, 16, and the first bottom, 2: {16/2} = 8
+- The last numerator, 16, and the first denominator, 2: {16/2} = 8
 + Squares: split each one in two : $\left(1 - \frac{1}{4}\right)\left(1 - \frac{1}{9}\right)\left(1 - \frac{1}{16}\right) \dots \left(1 - \frac{1}{100}\right)$ ==> {11/20}
 check range(2,10).reduce((p,n)=>p*(1-1/(n*n)),1)
 - $\frac{1 \times 3}{2 \times 2} \times \frac{2 \times 4}{3 \times 3} \times \dots \times \frac{9 \times 11}{10 \times 10}$
@@ -411,13 +438,13 @@ check range(2,10).reduce((p,n)=>p*(1-1/(n*n)),1)
 # endless_roots
 > The same thing repeats inside itself forever. Call all of it $x$, and find $x$ again inside.
 inside Infinite roots and fractions
-find infinite roots, nested roots, nested radicals, infinite fractions
-## Basics
+find infinite roots, nested roots, nested radicals, infinite fractions, endless roots
+## Why it works
 = $x = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$
-learn The part inside is the whole
+learn The inside equals the whole
 say Cover the first 6 and its root sign. What is left goes on forever, just like the whole thing. So it is the same number.
 show $x = \sqrt{6 + x}$
-learn Now it is an ordinary equation
+learn Solve the equation
 say Square both sides, and look for the number that fits. −2 fits too, but a root is never negative, so take the positive one.
 show $x^2 = 6 + x$ ; 3^2 = 6 + 3
 say So $x$ is 3, and the whole endless root is just 3.
@@ -434,7 +461,7 @@ check 5
 - $x = \sqrt{20 + x}$
 2. Square both sides.
 - $x^2 = 20 + x$
-3. Put the $x$’s together, and take out $x$. Find two numbers that fit, here 1 apart.
+3. Put the $x$’s together, and factor out $x$. Find two numbers that fit, here 1 apart.
 - $x^2 - x = 20$ ; $x(x - 1) = 20$ ; 5 × 4 = 20
 + With a minus: the larger number is $x + 1$ : $\sqrt{42 - \sqrt{42 - \sqrt{42 - \dots}}}$ ==> 6
 check 6
@@ -450,6 +477,7 @@ tip With +, the answer is the larger of the two numbers. With −, it is the sma
 ## Roots with ×
 find infinite root product, infinite product of roots
 = $\sqrt{n\sqrt{n\sqrt{n \dots}}} = n$
+= $\sqrt{a\sqrt{b\sqrt{a\sqrt{b \dots}}}} = \sqrt[3]{a^2 b}$
 ? $\sqrt{7\sqrt{7\sqrt{7 \dots}}}$ ==> 7
 check 7
 1. Call the whole root $x$.
@@ -468,17 +496,17 @@ check 5
 - $x = \sqrt[3]{25x}$
 - $x^3 = 25x$
 - $x^2 = 25$, so $x = 5$
-## Endless fractions
-find continued fractions, infinite fraction, golden ratio
+## Continued fractions
+find endless fraction, infinite fraction, golden ratio
 = $x = a + \frac{b}{x}$ means $x^2 - ax = b$
 when A fraction has the same fraction inside it, forever. This is a **continued fraction**
 ? $2 + \frac{3}{2 + \frac{3}{2 + \dots}}$ ==> 3
 check 3
-1. Call all of it $x$. The bottom is the same thing again.
+1. Call all of it $x$. The denominator is the same thing again.
 - $x = 2 + \frac{3}{x}$
 2. Multiply both sides by $x$.
 - $x^2 = 2x + 3$
-3. Put the $x$’s together, and take out $x$. Find two numbers that fit.
+3. Put the $x$’s together, and factor out $x$. Find two numbers that fit.
 - $x^2 - 2x = 3$ ; $x(x - 2) = 3$ ; 3 × 1 = 3
 + Bigger numbers : $4 + \frac{5}{4 + \frac{5}{4 + \dots}}$ ==> 5
 check 5
@@ -490,12 +518,13 @@ check 3
 - $x = 1 + \frac{6}{x}$
 - $x^2 = x + 6$
 - $x^2 - x = 6$ ; $x(x - 1) = 6$ ; 3 × 2 = 6
-tip With only 1s, $x = 1 + \frac{1}{x}$ is the **golden ratio**, $\frac{1 + \sqrt{5}}{2}$, about 1.618.
+tip No whole numbers fit? Use the quadratic formula. With only 1s, $x = 1 + \frac{1}{x}$ gives the **golden ratio**, $\frac{1 + \sqrt{5}}{2}$, about 1.618.
 
 # fibonacci_sums
-> Add a long sequence in which each number is the sum of the two before it.
+> In a Fibonacci sequence, each number is the sum of the two before it. Add a long one without adding every number.
 find Fibonacci numbers, Lucas numbers
 = Sum = number two places later − second number
+when Each number is the sum of the two before it. Check that first
 ? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228
 1. Go two numbers further.
 - 55 + 89 = 144 ; 89 + 144 = 233
@@ -507,7 +536,7 @@ find Fibonacci numbers, Lucas numbers
 + The Fibonacci numbers : 1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 ==> 54
 - 13 + 21 = 34 ; 21 + 34 = 55
 - 55 − 1 = 54
-tip It works only if each number is the sum of the two before it. Check that first.
+tip Memorize the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.
 why Each number is a difference: in 2, 7, 9, 16, 25, … the 2 is 9 − 7, the 7 is 16 − 9 and the 9 is 25 − 16.
 why Add these, and everything in the middle cancels.
 why The number two places after the end stays, and the second number is taken away.
@@ -515,7 +544,7 @@ why The number two places after the end stays, and the second number is taken aw
 # alternating_sums
 > The signs go +, −, +, −. Take the numbers in pairs.
 find plus and minus, alternating sum
-when The signs go +, −, +, − and the numbers go up evenly
+when The signs go +, −, +, − and the numbers go up or down by the same step
 ? $1 - 2 + 3 - 4 + \dots + 25$ ==> 13
 check total(range(1,25).map(n=>n%2?n:-n))
 1. Pair the numbers from the left. Each pair gives the same answer.
@@ -529,6 +558,10 @@ check total(range(1,20).map(n=>n%2?2*n:-2*n))
 - 2 − 4 = −2 ; 6 − 8 = −2
 - 20 numbers: 10 pairs
 - 10 × (−2) = −20
++ Counting down : 40 − 36 + 32 − 28 + 24 − 20 ==> 12
+- 40 − 36 = 4 ; 32 − 28 = 4
+- 6 numbers: 3 pairs
+- 3 × 4 = 12
 + Bigger steps : $5 - 8 + 11 - 14 + \dots + 29$ ==> 17
 check 5-8+11-14+17-20+23-26+29
 - 5 − 8 = −3 ; 11 − 14 = −3

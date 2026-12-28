@@ -141,7 +141,7 @@ tip Is the percent already easy? Then round only the number, to the closest one 
 # estimating_parts_of_100
 > Some numbers are almost exactly 100, 10000 or 1000000 divided by a small number, so multiplying by them is quick to estimate.
 find estimate, estimation, approximate, 142857, 1429, 14286, 14.2857, 3333, 33.333, 1667, 16.667, 1111, 11.111, 12.5
-## Basics
+## How to estimate
 table What to divide by : 142857 > 7 ; 1429 > 7 ; 3333 > 3 ; 1667 > 6 ; 12.5 > 8 ; 1111 > 9
 ? 142857 × 63 ==> ≈ 9000000
 1. Which small number is hidden in the long one? Divide by it. If it doesn't go in evenly, take a number close by.
@@ -162,9 +162,9 @@ why {1000000/7} = 142857.14…, so 142857 of something is almost a million of th
 find 285714, 428571, 571428, 714285, 857142, 2857, 4286, 5714, 7143, 8571, 6667, 8333
 table Parts of 1000000 : 285714 > {2/7} ; 428571 > {3/7} ; 571428 > {4/7} ; 714285 > {5/7} ; 857142 > {6/7}
 ? 428571 × 56 ==> ≈ 24000000
-1. Which fraction is hidden in the long number? Divide by its bottom.
+1. Which fraction is hidden in the long number? Divide by its denominator.
 - 428571 ≈ {3/7} × 1000000 ; 56 ÷ 7 = 8
-2. Multiply by its top.
+2. Multiply by its numerator.
 - 8 × 3 = 24
 3. Multiply by 10000, 100000 or 1000000. It has one zero for each digit of the long number.
 - 6 digits, so 6 zeros ; 24 × 1000000 = 24000000
@@ -176,8 +176,8 @@ table Parts of 1000000 : 285714 > {2/7} ; 428571 > {3/7} ; 571428 > {4/7} ; 7142
 - 8333 ≈ {5/6} × 10000 ; 72 ÷ 6 = 12
 - 12 × 5 = 60
 - 4 digits, so 4 zeros ; 60 × 10000 = 600000
-tip The multiples of 142857 all have its digits in the same order, only starting at another one: 285714, 428571, 571428, 714285, 857142.
-why 3 × 142857 = 428571, so it is almost exactly {3/7} of a million. In the same way, 6667 is almost {2/3} of 10000.
+tip The numbers in the table all have the digits of 142857 in the same order, only starting at another one.
+why 3 × 142857 = 428571, so it is almost exactly {3/7} of a million. In the same way, 6667 is almost {2/3} of 10000, and 8333 is almost {5/6} of it.
 
 # estimating_powers
 > Round to a number whose square you know, or round some of the factors up and some down.
@@ -289,12 +289,12 @@ check Math.cbrt(280016)
 check Math.cbrt(1995)*Math.sqrt(1995)
 - 13^3 = 2197, so about 13 ; 45^2 = 2025, so about 45
 - 13 × 45 = 585
-why $\sqrt{a} \times \sqrt{a} = a$. If the two numbers are close, any number between them is close too.
+why $\sqrt{a} \times \sqrt{a} = a$. If the two numbers are close, the number halfway between them is almost the answer.
 
 # estimating_units
 > Multiply by how many small units are in a large one, with both numbers rounded.
 find estimate, estimation, approximate, rounding, feet in a mile, minutes in a day, seconds in an hour, hours in a year
-table Worth knowing : 1 mile > 5280 feet ; 1 mile > 1760 yards ; 1 mile > 63360 inches ; 1 pound > 16 ounces ; 1 gallon > 128 fluid ounces ; 1 gallon > 231 cubic inches ; 1 square foot > 144 square inches ; 1 day > 24 hours ; 1 day > 1440 minutes ; 1 hour > 3600 seconds ; 1 year > 8760 hours
+table Memorize these : 1 mile > 5280 feet ; 1 mile > 1760 yards ; 1 mile > 63360 inches ; 1 pound > 16 ounces ; 1 gallon > 128 fluid ounces ; 1 gallon > 231 cubic inches ; 1 square foot > 144 square inches ; 1 day > 24 hours ; 1 day > 1440 minutes ; 1 hour > 3600 seconds ; 1 year > 8760 hours
 ? About how many feet are in 85 miles? ==> ≈ 450000
 check 85*5280
 1. How many small units are in one large one?
@@ -337,18 +337,18 @@ check Math.PI*61**2
 - 3 × 3900 = 11700
 + The radius was rounded up already : What is the area of a circle with a radius of 59? ==> ≈ 10800
 check Math.PI*59**2
-- 59^2 ≈ 60^2 = 3600 ; $\pi \times 3481 \approx 3 \times 3600$
+- 59^2 ≈ 60^2 = 3600 ; $\pi \times 59^2 \approx 3 \times 3600$
 - 3 × 3600 = 10800
 ## Spheres
 = $S = 4\pi r^2$
 = $V = \frac{4}{3}\pi r^3$
 @ r is the radius
-? What is the surface area of a sphere with a radius of 39? ==> ≈ 20000
+? What is the surface area of a sphere with a radius of 39? ==> ≈ 19000
 check 4*Math.PI*39**2
-1. Square the radius. Up to 50, or if it ends in 5, square it exactly. Otherwise use the nearest ten.
-- 39^2 = 1521 ≈ 1600
+1. Square the radius. If it is above 50 and 1 away from a ten, square that ten instead.
+- 39^2 = 1521 ≈ 1520
 2. Multiply by 12.5, about 4 × 3.14. That is 100 ÷ 8, so divide by 8, then write two zeros.
-- 1600 ÷ 8 = 200 ; 200 × 100 = 20000
+- 1520 ÷ 8 = 190 ; 190 × 100 = 19000
 + A larger one : What is the surface area of a sphere with a radius of 79? ==> ≈ 80000
 check 4*Math.PI*79**2
 - 79^2 ≈ 80^2 = 6400
@@ -362,7 +362,7 @@ tip For the cube of a radius such as 59, see the page Estimating Powers.
 ## With √3
 = $d = \sqrt{3} \times e$
 = $S = \sqrt{3} \times e^2$
-@ d is the inner diagonal of a cube, S the surface of a regular tetrahedron, and e an edge
+@ d is the inner diagonal of a cube, S the surface area of a regular tetrahedron, and e an edge
 ? How long is the inner diagonal of a cube with edges of 351? ==> ≈ 630
 check Math.sqrt(3)*351
 1. Round the number that √3 is multiplied by, so that 4 goes into it.
@@ -376,7 +376,7 @@ check Math.sqrt(3)*39**2
 - 39^2 = 1521 ≈ 1520
 - 1520 ÷ 4 × 3 = 1140
 - 1520 + 1140 = 2660
-+ A larger tetrahedron: use the nearest ten : What is the surface area of a regular tetrahedron with edges of 59? ==> ≈ 6300
++ A larger tetrahedron, 1 away from a ten: use that ten : What is the surface area of a regular tetrahedron with edges of 59? ==> ≈ 6300
 check Math.sqrt(3)*59**2
 - 59^2 ≈ 60^2 = 3600
 - 3600 ÷ 4 × 3 = 2700
@@ -422,9 +422,9 @@ check 351**2/2
 - 122500 ÷ 2 = 61250
 
 # estimating_pi_and_e
-> Know a few powers of π and e, and build the others from them.
+> Memorize a few powers of π and e, and build the others from them. Like π, e is a number whose decimals never end: about 2.718.
 find estimate, estimation, approximate, pi, powers of pi, powers of e, Euler's number, natural logarithm base
-table Worth knowing : π > 3.14 ; $\pi^2$ > 9.9 ; $\pi^3$ > 31 ; e > 2.7 ; e^2 > 7.4 ; e^3 > 20 ; e^4 > 55
+table Memorize these : π > 3.14 ; $\pi^2$ > 9.9 ; $\pi^3$ > 31 ; e > 2.7 ; e^2 > 7.4 ; e^3 > 20 ; e^4 > 55
 ? $13\pi \times 2367$ ==> ≈ 96000
 check 13*Math.PI*2367
 1. Replace π and e with the numbers from the table.

@@ -2,7 +2,7 @@
 > The words that people use for earning, saving, borrowing and spending money.
 inside Income, budget, asset, principal
 find financial literacy, personal finance, money words, vocabulary, income, expense, asset, liability, revenue, credit, debit
-## Basics
+## Income & expenses
 find fixed expense, variable expense, needs, wants, budget, income, expense
 learn Money comes in, and money goes out
 say **Income** is money that you earn or receive, such as pay or an allowance. An **expense** is something you spend money on, such as food or rent.
@@ -55,7 +55,7 @@ table Memorize : Asset > You own it ; Liability > You owe it
 > Gross income is everything you earn. Net income is what you keep after taxes.
 inside Wages, commission, taxes
 find income, gross pay, net pay, take-home pay, wage, salary, commission, overtime, time and a half, payroll tax, income tax
-## Basics
+## Gross or net
 = $\text{net} = \text{gross} - \text{taxes}$
 picture paycheck : The whole bar is the gross income
 learn Gross is the whole, net is what is left
@@ -141,7 +141,7 @@ tip Adding 25% to 2700 is wrong, because the 25% was a part of the gross income.
 > Add what comes in, and subtract what goes out.
 inside Accounts, savings goals, net worth
 find budget, balance, check register, checking account, savings goal, net worth, deposit, withdrawal, asset, liability
-## Basics
+## What a budget is
 = $\text{income} - \text{expenses} = \text{savings}$
 picture budget : A budget for 2000 dollars a month
 learn A budget is a plan
@@ -244,7 +244,7 @@ check 4000-1500
 > A discount comes off the price. Tax and tips go on top.
 inside Sale price, total, price before
 find discount, sale, sale price, percent off, tax, sales tax, tip, gratuity, total, original price
-## Basics
+## Add or subtract
 = $\text{discount} = \text{percent} \times \text{price}$
 = $\text{tax or tip} = \text{percent} \times \text{price}$
 learn Down or up?
@@ -335,7 +335,7 @@ tip Adding 20% to 36 is wrong. The 20% was a part of the old price, which was hi
 > Profit is what a business keeps after paying its costs.
 inside Costs, revenue, break even
 find profit, loss, revenue, cost, markup, break even, break-even point, selling price
-## Basics
+## Cost, price & profit
 = $\text{profit} = \text{revenue} - \text{costs}$
 learn Three words to tell apart
 say **Costs** are what a business spends. **Revenue** is all the money that its sales bring in. **Profit** is what is left of the revenue after paying the costs.
@@ -421,7 +421,7 @@ why Each mug sold pays for its own 3 dollars, and 5 dollars more go toward the t
 > Simple interest is a percent of the principal, and it is the same every year.
 inside Interest, rate, time, loans
 find interest, simple interest, principal, interest rate, I = Prt, bank, savings, loan
-## Basics
+## What interest is
 = $I = Prt$
 @ $I$ = interest, $P$ = principal, $r$ = yearly rate as a decimal, $t$ = time in years
 learn What is interest?
@@ -498,7 +498,7 @@ tip A longer loan has smaller payments, but it costs more interest in all.
 > With compound interest, the interest earns interest too.
 inside Yearly, monthly, Rule of 72
 find interest, compound interest, compounded, annually, semiannually, quarterly, monthly, rule of 72, APR, principal
-## Basics
+## Interest on interest
 = $A = P(1 + r)^t$
 @ $A$ = total, $P$ = principal, $r$ = yearly rate as a decimal, $t$ = years
 picture interest : 100 dollars at 50% a year
