@@ -100,8 +100,6 @@ jest.mock("~/api/tournaments", () => ({
   messageFor: () => "",
   TournamentRefusal: class extends Error {},
 }));
-let mockSections: string[] = [];
-jest.mock("~/api/sections", () => ({ useMySections: () => mockSections }));
 let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
 jest.mock("expo-router", () => ({
@@ -288,15 +286,17 @@ test("asks for a parent's address where we have none", async () => {
   screen.getByText("Yes, my student can use the tutor");
 });
 
-test("the bar has the tutor once it is open", async () => {
+test("everyone finds the tutor in the bar on the website, and nobody in the iPhone app", async () => {
+  mockSession = null;
+  await render(<SectionBar />);
+  screen.getByText("Tutor");
+  await screen.unmount();
+  mockSession = { user: { id: "5" } };
+  const web = jest.replaceProperty(Platform, "OS", "ios");
   await render(<SectionBar />);
   screen.getByText("Progress");
   expect(screen.queryByText("Tutor")).toBeNull();
-  await screen.unmount();
-  mockSections = ["tutor"];
-  await render(<SectionBar />);
-  screen.getByText("Tutor");
-  mockSections = [];
+  web.replaceValue("web");
 });
 
 test("sorts conversations by when they were used", () => {
