@@ -139,21 +139,45 @@ check .13*5895
 tip Is the percent already easy? Then round only the number, to the closest one that divides evenly.
 
 # estimating_parts_of_100
-> Some decimals are 100 divided by a small number. Multiplying by one is a short division.
-find estimate, estimation, approximate, 14.2857, 33.333, 16.667, 11.111, 12.5
-table Exactly, or almost : 33.333 > 100 ÷ 3 ; 16.667 > 100 ÷ 6 ; 14.2857 > 100 ÷ 7 ; 12.5 > 100 ÷ 8 ; 11.111 > 100 ÷ 9
-? 14.2857 × 637 ==> ≈ 9100
-1. Which number is hidden in the decimal? Divide by it. If it doesn't go in evenly, take a number close by.
+> Some numbers are almost exactly 100, 10000 or 1000000 divided by a small number, so multiplying by them is quick to estimate.
+find estimate, estimation, approximate, 142857, 1429, 14286, 14.2857, 3333, 33.333, 1667, 16.667, 1111, 11.111, 12.5
+## Basics
+table Exactly, or almost : 142857 > 1000000 ÷ 7 ; 1429 > 10000 ÷ 7 ; 14.2857 > 100 ÷ 7 ; 3333 > 10000 ÷ 3 ; 1667 > 10000 ÷ 6 ; 12.5 > 100 ÷ 8 ; 1111 > 10000 ÷ 9
+? 142857 × 63 ==> ≈ 9000000
+1. Which small number is hidden in the long one? Divide by it. If it doesn't go in evenly, take a number close by.
+- 142857 ≈ 1000000 ÷ 7 ; 63 ÷ 7 = 9
+2. Multiply by 100, 10000 or 1000000. It has one zero for each digit of the long number before its decimal point.
+- 6 digits, so 6 zeros ; 9 × 1000000 = 9000000
++ Four digits, and a number close by : 1429 × 356 ==> ≈ 500000
+- 1429 ≈ 10000 ÷ 7 ; 356 ≈ 350 ; 350 ÷ 7 = 50
+- 4 digits, so 4 zeros ; 50 × 10000 = 500000
++ With a decimal point : 14.2857 × 637 ==> ≈ 9100
 - 14.2857 ≈ 100 ÷ 7 ; 637 ÷ 7 = 91
-2. Multiply by 100.
-- 91 × 100 = 9100
-+ A number close by : 33.333 × 254 ==> ≈ 8500
-- 33.333 ≈ 100 ÷ 3 ; 254 ≈ 255 ; 255 ÷ 3 = 85
-- 85 × 100 = 8500
-+ Rounded further, to divide faster : 11.111 × 279 ==> ≈ 3000
-- 11.111 ≈ 100 ÷ 9 ; 279 ≈ 270 ; 270 ÷ 9 = 30
-- 30 × 100 = 3000
-why {100/7} = 14.2857…, so 14.2857 of something is 100 of them, divided by 7.
+- 2 digits before the point, so 2 zeros ; 91 × 100 = 9100
++ Another small number : 254 × 3333 ==> ≈ 850000
+- 3333 ≈ 10000 ÷ 3 ; 254 ≈ 255 ; 255 ÷ 3 = 85
+- 4 digits, so 4 zeros ; 85 × 10000 = 850000
+why {1000000/7} = 142857.14…, so 142857 of something is almost a million of them, divided by 7.
+## Multiples like 428571
+find 285714, 428571, 571428, 714285, 857142, 2857, 4286, 5714, 7143, 8571, 6667, 8333
+table Parts of 1000000 : 285714 > {2/7} ; 428571 > {3/7} ; 571428 > {4/7} ; 714285 > {5/7} ; 857142 > {6/7}
+? 428571 × 56 ==> ≈ 24000000
+1. Which fraction is hidden in the long number? Divide by its bottom.
+- 428571 ≈ {3/7} × 1000000 ; 56 ÷ 7 = 8
+2. Multiply by its top.
+- 8 × 3 = 24
+3. Multiply by 10000, 100000 or 1000000. It has one zero for each digit of the long number.
+- 6 digits, so 6 zeros ; 24 × 1000000 = 24000000
++ Four digits, and a number close by : 2857 × 41 ==> ≈ 120000
+- 2857 ≈ {2/7} × 10000 ; 41 ≈ 42 ; 42 ÷ 7 = 6
+- 6 × 2 = 12
+- 4 digits, so 4 zeros ; 12 × 10000 = 120000
++ Not only sevenths : 8333 × 72 ==> ≈ 600000
+- 8333 ≈ {5/6} × 10000 ; 72 ÷ 6 = 12
+- 12 × 5 = 60
+- 4 digits, so 4 zeros ; 60 × 10000 = 600000
+tip The multiples of 142857 all have its digits in the same order, only starting at another one: 285714, 428571, 571428, 714285, 857142.
+why 3 × 142857 = 428571, so it is almost exactly {3/7} of a million. In the same way, 6667 is {2/3} of 10000.
 
 # estimating_powers
 > Round to a number whose square you know, or round some of the factors up and some down.
