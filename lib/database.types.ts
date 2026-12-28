@@ -404,6 +404,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      my_sections: {
+        Args: Record<PropertyKey, never>;
+        Returns: string[];
+      };
       take_device_scores: {
         Args: { best: Json };
         Returns: boolean;
