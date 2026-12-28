@@ -13,7 +13,7 @@ const entries = topicEntries(
     { name: "gcd", title: "Greatest Common Divisor" },
     { name: "averages", title: "Averages" },
     { name: "percent", title: "Percent of a Number" },
-    { name: "triangles", title: "Right Triangles" },
+    { name: "triangles", title: "Pythagorean Theorem" },
     { name: "no_topics", title: "Squares" },
   ],
   {

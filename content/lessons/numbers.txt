@@ -350,12 +350,29 @@ check divisors(16).reduce((a,b)=>a*b,1)
 - 16 = 2^4, so 5 divisors
 - 5 ÷ 2 = 2.5 pairs
 - 16 is $4^2$, so $16^{2.5} = 4^5 = 1024$
-## Relatively prime
-find coprime, totient, phi
+
+# relatively_prime
+> Two numbers are relatively prime if no whole number except 1 divides both.
+inside No common factor except 1
+find coprime, mutually prime, totient
+## What relatively prime means
+= $\text{GCD}(8, 9) = 1$
+learn No common factor except 1
+say Two numbers are **relatively prime**, or **coprime**, if their greatest common divisor is 1. 8 and 9 are relatively prime. 8 and 10 are not, because 2 divides both.
+learn The numbers don’t have to be prime
+say 8 is not prime, and neither is 9. But 8 is made of 2s and 9 is made of 3s, so they share nothing. Only the prime factors that both have count.
+show 8 = 2^3 ; 9 = 3^2
+learn How to check two numbers
+say Find the primes of the smaller number, and see if any of them divides the other one. Is 35 relatively prime to 48? The primes of 35 are 5 and 7. Neither divides 48, so yes.
+learn Three facts to memorize
+say 1 is relatively prime to every number. Two numbers in a row, such as 14 and 15, are always relatively prime. And a prime is relatively prime to every number that it doesn’t divide.
+learn Why it matters
+say A fraction is in lowest terms when its numerator and denominator are relatively prime.
+show {8/9}
+## Counting relatively prime numbers
+find totient, phi, Euler
 = $n \times \frac{p - 1}{p} \times \frac{q - 1}{q} \times \cdots$
 @ $p$, $q$ = the primes that divide $n$
-learn What does relatively prime mean?
-say Two numbers are **relatively prime** if they share no factor except 1. For example, 8 and 9 are relatively prime, but 8 and 10 are not, because 2 divides both.
 ? How many numbers less than 36 are relatively prime to 36? ==> 12
 check range(1,35).filter(d=>gcd(d,36)===1).length
 1. Find the primes that divide the number, once each.
@@ -370,12 +387,18 @@ check range(1,49).filter(d=>gcd(d,50)===1).length
 - 50 = 2^1 × 5^2, so 2 and 5
 - 50 × {1/2} = 25
 - 25 × {4/5} = 20
++ A prime number: all smaller numbers count : How many numbers less than 13 are relatively prime to 13? ==> 12
+check range(1,12).filter(d=>gcd(d,13)===1).length
+- 13 is prime, so only 13
+- 13 × {12/13} = 12
+- No other primes
 + Only one prime : How many numbers less than 27 are relatively prime to 27? ==> 18
 check range(1,26).filter(d=>gcd(d,27)===1).length
 - 27 = 3^3, so only 3
 - 27 × {2/3} = 18
 - No other primes
 why For 36, the even numbers are out, which leaves half. Then the multiples of 3 are out, which leaves {2/3} of those.
+why This count has a name: **Euler’s totient function**.
 
 # greatest_common_divisor
 > The greatest common divisor (GCD) is the largest number that divides both numbers. It is also called the greatest common factor (GCF).

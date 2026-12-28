@@ -126,7 +126,7 @@ why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
-inside Same base, letters, fractions
+inside Same base, different bases
 find exponents, powers, laws of exponents
 ## The rules
 = 2^5 = 2 × 2 × 2 × 2 × 2
@@ -243,9 +243,23 @@ check `${12/4}a^${5-2}b^${3-1}`
 - 12 ÷ 4 = 3
 - $a$: 5 − 2 = 3 ; $b$: 3 − 1 = 2
 tip Multiply the numbers, but add the exponents. Mixing those up is a common mistake.
+
+# negative_fractional_exponents
+> A minus in the exponent makes a fraction, and a fraction in the exponent makes a root.
+inside Fractions and roots as powers
+find exponents, powers, zero exponent
 ## Negative exponents
-find negative powers, reciprocal
+find negative powers, reciprocal, zero exponent
 = $a^{-n} = \frac{1}{a^n}$
+= $\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$
+@ $a$, $b$ = any numbers except 0
+learn Zero and negative exponents
+say Each time the exponent goes down by 1, you divide by the base. Just keep going past 1.
+show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$ ; $2^{-2} = \frac{1}{4}$
+say So any number to the power 0 is 1, except 0 itself. And a minus in the exponent means 1 over the power. It never makes the answer negative.
+learn The rules for exponents still work
+say Add the exponents when you multiply: 3 + (−3) = 0, and any power 0 is 1. So $2^{-3}$ must be the number that gives 1 when you multiply it by 8.
+show $2^3 \times 2^{-3} = 2^0 = 1$
 ? $5^{-1} + 5^{-2}$ ==> {6/25}
 check 1/5+1/25
 1. Turn each negative power into a fraction.
@@ -265,7 +279,11 @@ why Each step down divides by $a$: $5^2 = 25$, $5^1 = 5$, $5^0 = 1$, so $5^{-1} 
 find fraction powers, rational exponents, power of one half
 = $a^{\frac{1}{n}} = \sqrt[n]{a}$
 = $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$
-@ $a$ = a positive number
+@ $a$ = any positive number, $n$ = which root, $m$ = which power
+learn One half as an exponent
+say Multiply $9^{\frac{1}{2}}$ by itself, and add the exponents. The number that gives 9 when you square it is the square root of 9.
+show $9^{\frac{1}{2}} \times 9^{\frac{1}{2}} = 9^1$ ; $9^{\frac{1}{2}} = \sqrt{9} = 3$
+say In the same way, the exponent {1/3} is a cube root, and {1/4} is a fourth root.
 ? $8^{\frac{2}{3}}$ ==> 4
 check 4
 1. The denominator of the exponent tells you which root to take: 2 is a square root, 3 is a cube root. Do it first, because it makes the number small.
