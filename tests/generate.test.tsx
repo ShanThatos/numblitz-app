@@ -49,7 +49,7 @@ test.each(["https://api.example.com/v1", "https://api.example.com/v1/"])(
 
     await expect(result.current("mult_11", 20)).resolves.toEqual({ problems });
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.example.com/v1/generate/model/mult_11?amount=20",
+      "https://api.example.com/v1/generate/model/mult_11?amount=20&figures=1",
       { method: "GET" },
     );
   },
