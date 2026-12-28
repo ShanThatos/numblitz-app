@@ -949,15 +949,7 @@ const main = async () => {
       await sleep(800);
       await phone.type(text);
     };
-    const isAboveKeyboard = async (wanted) => {
-      const elements = await phone.elements();
-      const keys = elements.filter(({ type }) => type === "Key");
-      const found = phone.pick(elements, wanted);
-      expect(
-        found && found.y + found.height <= Math.min(...keys.map(({ y }) => y)),
-        `the keyboard covers ${wanted}`,
-      );
-    };
+    const bottomOf = (element) => element.y + element.height;
 
     simctl("addmedia", udid, path.join(__dirname, "problem.jpg"));
     await phone.tap("Tutor");
@@ -1010,10 +1002,19 @@ const main = async () => {
     );
 
     await write("8 of them");
+    await phone.waitUntil("the question above the box and keyboard", (all) => {
+      const question = phone.pick(all, /How many .* go all the way around/);
+      const button = phone.pick(all, "Send");
+      const keys = all.filter(({ type }) => type === "Key");
+      return (
+        question &&
+        button &&
+        bottomOf(question) <= button.y &&
+        bottomOf(button) <= Math.min(...keys.map(({ y }) => y))
+      );
+    });
     await sleep(800);
     phone.shot("tutor with the keyboard");
-    await isAboveKeyboard("Send");
-    await isAboveKeyboard(/How many .* go all the way around/);
     await phone.tap("Send");
     await phone.find("Area, Perimeter & Volume");
     await sleep(1500);
@@ -1041,10 +1042,12 @@ const main = async () => {
 
     // On a wide iPad they stand beside the chat.
     if (await hasNow("Past chats")) await phone.tap("Past chats");
-    await phone.find("Area of a rectangle");
+    // Alone beside the chat, and with its day on a page of its own.
+    const older = /^Area of a rectangle($|, )/;
+    await phone.find(older);
     await sleep(800);
     phone.shot("past chats");
-    await phone.tap("Area of a rectangle");
+    await phone.tap(older);
     await phone.find("Start a new chat");
     await sleep(800);
     phone.shot("an older chat");

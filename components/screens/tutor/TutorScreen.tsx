@@ -64,17 +64,6 @@ const Conversation = ({
     };
   }, []);
 
-  // The keyboard takes half of the screen, and the newest words would be under it.
-  useEffect(() => {
-    if (!isKeyboardOpen) return;
-    const timer = setTimeout(() => {
-      scroller.current?.scrollToEnd({ animated: true });
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [isKeyboardOpen]);
-
   const send = async (text: string, photo: ChosenPhoto | null) => {
     try {
       await say.mutateAsync({ chat: chat?.id ?? null, text, photo });
@@ -140,6 +129,10 @@ const Conversation = ({
         className="flex-1"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={isIos ? "on-drag" : "none"}
+        onLayout={() => {
+          // The keyboard takes half of the screen, and the newest words would be under it.
+          if (isKeyboardOpen) scroller.current?.scrollToEnd({ animated: true });
+        }}
         onContentSizeChange={() => {
           // A photo or drawing may come a little later and push the end down.
           if (shown.current === newest && Date.now() - shownAt.current > 1500)
