@@ -3,8 +3,9 @@
 //   node scripts/ios/update.js send   (by .eas/workflows/update-app.yml)
 //   node scripts/ios/update.js undo   (by .eas/workflows/undo-app-update.yml)
 //
-// Both need a signed-in eas-cli, which Expo's workflows have. Only main is sent.
-// From any other branch, `send` does everything except the last step.
+// Both need a signed-in eas-cli, which Expo's workflows have. update-app.yml sends only main: from any
+// other branch it does everything except the last step. update-app-from-branch.yml sends the branch
+// that it runs on, for a tested commit that main has moved on from.
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -63,7 +64,7 @@ const send = () => {
     `For ${builds.map((build) => `${build.appVersion} (${build.appBuildVersion})`).join(", ")}.`,
   );
 
-  if (process.env.REF_NAME !== "main") {
+  if (process.env.REF_NAME !== "main" && process.env.SEND_BRANCH !== "yes") {
     console.log("Not on main, so nothing was sent.");
     return;
   }
