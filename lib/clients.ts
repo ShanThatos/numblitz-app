@@ -20,7 +20,12 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseKey, {
     persistSession: true,
     detectSessionInUrl: false,
   },
-  global: { fetch: (input, options) => patientFetch(input, options) },
+  global: {
+    fetch: (input, options) => patientFetch(input, options),
+    // Without it, `tricks_view` leaves out the pages about estimating, because
+    // older iPhone apps take only the exact answer.
+    headers: Platform.OS === "web" ? {} : { "x-numblitz-estimates": "yes" },
+  },
 });
 
 export const queryClient = new QueryClient();
