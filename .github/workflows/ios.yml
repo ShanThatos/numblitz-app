@@ -176,12 +176,14 @@ jobs:
           echo "$runtime"
           xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
-      # For the tutor's test. Now, because this often hangs once the simulator is busy.
+      # For the tutor's test. On some simulators this hangs until they start again.
       - if: matrix.part != 1
         name: Put a photo on the device
         run: |
-          for try in 1 2 3; do
+          for try in 1 2 3 4; do
             perl -e 'alarm 60; exec @ARGV' xcrun simctl addmedia "$UDID" scripts/ios/problem.jpg && exit
+            xcrun simctl shutdown "$UDID"
+            xcrun simctl bootstatus "$UDID" -b >> boot.log
           done
           exit 1
       # Started by itself, the tool needs no Xcode beside it, which is slow. That
