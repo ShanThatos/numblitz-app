@@ -21,7 +21,7 @@ export default function TutorPermissionScreen() {
     return (
       <PlainPage title="The tutor is closed" parent="/">
         <Text className="text-lg leading-7">
-          Its chats and photos are deleted. Everything else in the account
+          Its chats, photos and note are deleted. Everything else in the account
           stays.
         </Text>
       </PlainPage>
@@ -52,7 +52,7 @@ export default function TutorPermissionScreen() {
       <Text className="text-lg leading-7">
         You said that {data.name ?? "your student"} can use the math tutor,
         which is an AI. To take that back, close the tutor. This deletes all its
-        chats and photos.
+        chats, its photos and its note about how they do in math.
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
