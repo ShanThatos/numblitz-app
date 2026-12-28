@@ -6,7 +6,7 @@ import { DateTime } from "luxon";
 import { toQR } from "toqr";
 import { toCurves } from "./outlines";
 import { PAGE, Pdf } from "./pdf";
-import { draw, SANS, typeset } from "./typeset";
+import { draw, SANS, SERIF, typeset } from "./typeset";
 
 export const MARGIN = 38;
 export const WIDTH = PAGE.width - 2 * MARGIN;
@@ -75,10 +75,12 @@ export const drawCode = (
 export const footer = (
   pdf: Pdf,
   { subject, level, ...print }: Printed,
-  { part = "", page = 0, pages = 0 } = {},
+  { part = "", page = 0, pages = 0, font = SERIF } = {},
 ) => {
   const y = PAGE.height - 28;
-  const style = { size: SMALL, width: WIDTH };
+  const isSerif = font === SERIF;
+  // Letters of the website's font are larger.
+  const style = { size: isSerif ? SMALL : 7.5, width: WIDTH, font };
   const kind = level
     ? `${LEVELS[level]}${subject === "math" ? " math" : ""} test`
     : "Quiz";

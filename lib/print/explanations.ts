@@ -933,7 +933,7 @@ const paginate = (parts: Part[], first: number, others: number) => {
 const SCALES = [1.12, 1.06, 1, 0.96, 0.92];
 const CODE_SIZE = 46;
 /** Where pages end, with some room above the footer. */
-const LAST = BOTTOM - 8;
+const LAST = BOTTOM - 11;
 /** Where a topic that needs more pages goes on, below its name. */
 const GO_ON = NEXT_TOP + 24;
 
@@ -987,6 +987,6 @@ export const drawExplanations = (pdf: Pdf, print: Printed, topics: Topic[]) => {
   const pages = pdf.count - first;
   for (let page = 1; page <= pages; page++) {
     pdf.goTo(first + page - 1);
-    footer(pdf, print, { part: "explanations", page, pages });
+    footer(pdf, print, { part: "explanations", page, pages, font: SANS });
   }
 };
