@@ -187,7 +187,7 @@
     },
     {
       "rtl": false,
-      "name": "percent_of_number",
+      "name": "discounts_tax_tips",
       "units": "",
       "answer": "$4.00$",
       "format": "money",
@@ -294,7 +294,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "A right triangle has legs of $15$ cm and $8$ cm. How long is its hypotenuse?"
+      "question": "The legs of a right triangle are $15$ cm and $8$ cm. How long is the hypotenuse?"
     },
     {
       "rtl": false,
@@ -345,7 +345,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "An isosceles triangle has a vertex angle of $82$°. How big is each base angle?"
+      "question": "In an isosceles triangle, the vertex angle is $82$°. How big is each base angle?"
     },
     {
       "rtl": false,
@@ -379,7 +379,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "$5625$",
       "format": "number",
@@ -541,7 +541,7 @@
     },
     {
       "rtl": false,
-      "name": "right_triangles",
+      "name": "special_right_triangles",
       "units": "ft",
       "answer": "$34$",
       "format": "number",
@@ -551,7 +551,7 @@
     },
     {
       "rtl": false,
-      "name": "exponent_rules",
+      "name": "remainders",
       "units": "",
       "answer": "$9$",
       "format": "number",
@@ -612,7 +612,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "$7$",
       "format": "number",
@@ -622,7 +622,7 @@
     },
     {
       "rtl": false,
-      "name": "quadratic_roots",
+      "name": "vietas_formulas",
       "units": "",
       "answer": "$-3$",
       "format": "number",
@@ -723,13 +723,13 @@
     },
     {
       "rtl": false,
-      "name": "angles_polygons",
+      "name": "clock_angles",
       "units": "°",
       "answer": "$164$",
       "format": "number",
       "choices": null,
       "any_form": true,
-      "question": "What is the smaller angle between the hands of a clock at 3:52?"
+      "question": "At 3:52, how big is the smaller angle between the hands of a clock?"
     },
     {
       "rtl": false,
@@ -783,7 +783,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "$\\frac{7}{12}$",
       "format": "fraction",
@@ -1036,7 +1036,7 @@
     ],
     [
       {
-        "name": "Percent of a Number",
+        "name": "Discounts, Sales Tax & Tips",
         "steps": [
           {
             "do": "10% is a tenth, so divide by 10.",
@@ -1131,7 +1131,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Combinations & Permutations",
         "steps": [
           {
             "do": "Each of the 7 roads to Pine Hill can be followed by any of the 4 roads after it. So multiply.",
@@ -1142,7 +1142,7 @@
     ],
     [
       {
-        "name": "Right Triangles",
+        "name": "Pythagorean Theorem",
         "steps": [
           {
             "do": "This is the 8-15-17 triangle. It is one to memorize.",
@@ -1264,7 +1264,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "Factor the perfect square: half of 16 is 8, and $8^2 = 64$.",
@@ -1302,7 +1302,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           {
             "do": "The $n$th term is $a + (n - 1)d$. Here $a = 5$ is the first term, $d = 17 - 5 = 12$ is the step, and $n = 6$.",
@@ -1387,7 +1387,7 @@
     ],
     [
       {
-        "name": "Remainders of Powers & Sums",
+        "name": "Remainders",
         "steps": [
           {
             "do": "Find the remainders of the first few powers. Multiply the last remainder by 6, and divide by 14 again.",
@@ -1543,7 +1543,7 @@
     ],
     [
       {
-        "name": "Right Triangles",
+        "name": "Special Right Triangles",
         "steps": [
           {
             "do": "The hypotenuse is a leg times $\\sqrt{2}$. Divide by $\\sqrt{2}$ to find the leg.",
@@ -1558,7 +1558,7 @@
     ],
     [
       {
-        "name": "Exponent Rules",
+        "name": "Remainders",
         "steps": [
           {
             "do": "Only the last digit of 17 matters. The last digits of the powers of 7 repeat in groups of 4.",
@@ -1684,7 +1684,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "$f^{-1}(24)$ is the $x$ that makes $f(x) = 24$.",
@@ -1699,7 +1699,7 @@
     ],
     [
       {
-        "name": "Roots of a Quadratic",
+        "name": "Vieta’s Formulas",
         "steps": [
           {
             "do": "In $ax^3 + bx^2 + cx + d = 0$, the sum of the roots is $-\\frac{b}{a}$. Here $a = 1$ and $b = 3$.",
@@ -1870,7 +1870,7 @@
     ],
     [
       {
-        "name": "Angles & Polygons",
+        "name": "Clock Angles",
         "steps": [
           {
             "do": "There is a formula for clock hands. $h$ is the hour and $m$ is the minutes.",
@@ -1972,7 +1972,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Probability",
         "steps": [
           {
             "do": "For the first one, 7 of the 9 beads are white.",
