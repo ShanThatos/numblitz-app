@@ -78,7 +78,12 @@ const Count = ({
         aria-label={`Problems of ${title}`}
         inputMode="numeric"
         maxLength={2}
-        selectTextOnFocus
+        // Empties when it is tapped, because selecting the old number is unreliable on phones.
+        placeholder={count.toString()}
+        placeholderTextColor={colors.soft}
+        onFocus={() => {
+          setTyped("");
+        }}
         value={typed ?? count.toString()}
         onChangeText={(text) => {
           const digits = text.replace(/\D/g, "");
