@@ -51,7 +51,7 @@ export function BandPage({
       <View className="bg-coral" style={{ height: insets.top }} />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="min-h-full"
+        contentContainerClassName="grow"
         refreshControl={refreshControl}
         {...FORMS}
       >
