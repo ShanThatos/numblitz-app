@@ -369,6 +369,95 @@ const main = async () => {
     await phone.tap("Middle school");
   });
 
+  // Reads the live list, as the app does, and looks for every page where a
+  // learner would, which takes 3 minutes. By hand, --only="every topic" does it
+  // for Elementary too and opens each page, in about 30.
+  const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const labelOf = (title) => new RegExp(`^${escaped(title)}(, |$)`);
+  const TAB_NAMES = [
+    ["mental", "Mental math"],
+    ["concepts", "Concepts"],
+    ["problems", "Problem solving"],
+  ];
+  const drawersOf = async (level) => {
+    const { tricks, families } = await backend.learnPages();
+    return families
+      .map((family) => ({
+        ...family,
+        titles: tricks
+          .filter((x) => x.family === family.name)
+          .filter((x) => level === "Middle school" || x.elementary)
+          .map(({ title }) => title),
+      }))
+      .filter(({ titles }) => titles.length);
+  };
+  const openDrawer = async ({ display_name, titles }) => {
+    const label = `${display_name}, `;
+    const drawer = new RegExp(`^${escaped(label)}\\d+ of ${titles.length} `);
+    await scrollTo(drawer);
+    await phone.tapWhenStill(drawer);
+    await sleep(700);
+    return drawer;
+  };
+  const scrollToTop = async () => {
+    for (let i = 0; i < 8 && !(await hasNow("Mental math")); i++)
+      await phone.scroll(-0.6);
+  };
+
+  for (const level of ["Middle school", ...(ONLY ? ["Elementary"] : [])]) {
+    await check(`every topic is in its drawer, ${level}`, async () => {
+      // The iPad shows the drawers beside their pages, from the same list.
+      if (phone.isTablet()) return;
+      await phone.tap(level);
+      const drawers = await drawersOf(level);
+      let missing = [];
+      for (const [tab, name] of TAB_NAMES) {
+        await scrollToTop();
+        await phone.tap(name);
+        await sleep(500);
+        for (const drawer of drawers.filter((x) => x.tab === tab)) {
+          const label = await openDrawer(drawer);
+          // Also what is further down has a place on the page.
+          const all = (await phone.elements()).filter((x) => x.height > 20);
+          missing = missing.concat(
+            drawer.titles
+              .filter((x) => !all.some((y) => labelOf(x).test(y.label)))
+              .map((x) => `${drawer.display_name}: ${x}`),
+          );
+          if (ONLY) phone.shot(`${level} ${drawer.display_name}`);
+          await phone.tapWhenStill(label);
+          await sleep(500);
+        }
+      }
+      await scrollToTop();
+      await phone.tap("Middle school");
+      expect(!missing.length, `missing: ${missing.join("; ")}`);
+    });
+  }
+
+  if (ONLY) {
+    for (const [tab, name] of TAB_NAMES) {
+      for (const drawer of await drawersOf("Middle school")) {
+        if (drawer.tab !== tab) continue;
+        await check(`every topic opens: ${drawer.display_name}`, async () => {
+          await phone.tap(name);
+          await sleep(500);
+          await openDrawer(drawer);
+          for (const title of drawer.titles) {
+            await scrollTo(labelOf(title));
+            await phone.tapWhenStill(labelOf(title));
+            await phone.find("Practice");
+            await phone.waitGone("Compete");
+            await sleep(700);
+            phone.shot(title);
+            await phone.tap("Back");
+            await phone.find("Compete");
+          }
+        });
+      }
+    }
+  }
+
   state.delay = 8000;
   await check("a slow connection", async () => {
     phone.shot("waiting for tricks");
