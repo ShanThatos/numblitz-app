@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useMembership } from "~/api/membership";
 import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
 import {
@@ -11,6 +10,7 @@ import { FullTests } from "~/components/screens/print/FullTests";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
+import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
@@ -31,23 +31,27 @@ const KINDS: { key: Kind; label: string }[] = [
 /** Below the free samples, which everyone but members gets. */
 const ForMembers = () => {
   const { session } = useSession();
-  const { data: membership } = useMembership();
+  const router = useRouter();
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        {session
-          ? "Printing new ones is for members."
-          : "Printing new ones is for members. Sign in if you are one."}
+        New tests and custom quizzes come with a NumBlitz membership, $10 a
+        month. Cancel anytime.
       </Text>
-      <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">
-          {/* Nobody can pay until the membership is on, but codes work. */}
-          {membership?.is_on
-            ? "About the membership"
-            : "Have a membership code?"}
-        </Text>
-      </Link>
-      {!session && <SignInChoices to="/teachers" />}
+      <Button
+        look="outline"
+        onPress={() => {
+          router.push("/membership");
+        }}
+      >
+        See the membership
+      </Button>
+      {!session && (
+        <>
+          <Text className="text-lg leading-7">Already a member? Sign in:</Text>
+          <SignInChoices to="/teachers" />
+        </>
+      )}
     </View>
   );
 };

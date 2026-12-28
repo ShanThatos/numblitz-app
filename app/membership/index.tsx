@@ -32,21 +32,20 @@ const TermsLink = () => (
 
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
-  // Not worth paying for while the competitions are free.
   const { data } = useTournaments();
   const hasTutor = useHasTutor();
   const isForMembers = data?.contests.some((x) => x.members_only);
   return (
     <View className="gap-2.5">
       {[
-        "A short list of tricks to practice, based on missed problems",
-        "Virtual practice tests with instant solutions",
         ...(hasTutor
           ? ["An AI math tutor that guides students to the answer"]
           : []),
+        "Virtual practice tests with instant solutions",
+        "A short list of topics to practice, based on missed problems",
         ...(isForMembers ? ["Every weekly competition"] : []),
         ...(hasPrints
-          ? ["Tests to print, with answer keys and solutions"]
+          ? ["New tests and custom quizzes to print, with answer keys"]
           : []),
       ].map((text) => (
         <View key={text} className="flex-row gap-3">
@@ -55,7 +54,9 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
         </View>
       ))}
       <Paragraph>
-        All tricks and their quizzes stay free for everyone.
+        {isForMembers
+          ? "Every explanation is free for everyone."
+          : "Every explanation and the weekly competitions are free for everyone."}
       </Paragraph>
     </View>
   );
@@ -129,7 +130,8 @@ const Join = () => {
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         You pay through Stripe, and we never see your card number. Students,
-        please ask a parent.
+        please ask a parent. What you buy here works on this website, on any
+        device, but not in the iPhone app.
       </Text>
     </View>
   );
@@ -219,29 +221,67 @@ const Free = ({ until }: { until: string }) => (
   </View>
 );
 
-/** While nobody can pay, a code from the owner is the only way in. It names no price. */
-const WithCode = ({
-  hasPrints,
-  onChange,
+/**
+ * The last step. The page around it already speaks of the finished subscription
+ * (the owner's wish, December 28, 2026), so turning on paying changes only this.
+ */
+const Subscribe = ({
+  isOn,
+  canPay,
+  onRedeemed,
 }: {
-  hasPrints: boolean;
-  onChange: () => Promise<unknown>;
+  isOn: boolean;
+  canPay: boolean;
+  onRedeemed: () => Promise<unknown>;
 }) => {
   const { session } = useSession();
+  const [isTold, setIsTold] = useState(false);
+  if (!isOn)
+    return (
+      <>
+        {isTold ? (
+          <View
+            role="alert"
+            className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5"
+          >
+            <Text className="text-[19px] leading-7 font-semibold">
+              Subscriptions open soon
+            </Text>
+            <Paragraph>
+              You can’t pay yet. If you have a membership code, use it here.
+            </Paragraph>
+          </View>
+        ) : (
+          <Button
+            onPress={() => {
+              setIsTold(true);
+            }}
+          >
+            Subscribe
+          </Button>
+        )}
+        <AccessCode
+          key={String(isTold)}
+          opensFirst={isTold}
+          onRedeemed={onRedeemed}
+        />
+      </>
+    );
   return (
     <>
-      <Paragraph>With a membership code, a student gets:</Paragraph>
-      <Included hasPrints={hasPrints} />
-      {session ? (
-        <AccessCode opensFirst onRedeemed={onChange} />
-      ) : (
+      {!session ? (
         <>
-          <Paragraph>
-            To use your code, sign in to the student’s account.
-          </Paragraph>
+          <Paragraph>To subscribe, sign in to the student’s account.</Paragraph>
           <SignInChoices to="/membership" />
         </>
+      ) : canPay ? (
+        <Join />
+      ) : (
+        <Paragraph>
+          You can’t subscribe just now. Please try again later.
+        </Paragraph>
       )}
+      {session && <AccessCode onRedeemed={onRedeemed} />}
     </>
   );
 };
@@ -253,7 +293,6 @@ const Content = ({
   membership: Membership;
   onChange: () => Promise<unknown>;
 }) => {
-  const { session } = useSession();
   const {
     payment,
     free_until: freeUntil,
@@ -278,29 +317,21 @@ const Content = ({
   // The iPhone app can't say how to pay, or take a code.
   if (Platform.OS !== "web")
     return <Paragraph>This account doesn’t have a membership.</Paragraph>;
-  if (!membership.is_on)
-    return <WithCode hasPrints={hasPrints} onChange={onChange} />;
   return (
     <>
-      <Text className="text-[33px] leading-10 font-bold">
-        $10 <Text className="text-lg font-medium">a month for one student</Text>
-      </Text>
+      <View className="gap-1">
+        <Text className="text-[33px] leading-10 font-bold">
+          $10{" "}
+          <Text className="text-lg font-medium">a month for one student</Text>
+        </Text>
+        <Paragraph>Cancel anytime.</Paragraph>
+      </View>
       <Included hasPrints={hasPrints} />
-      {!session ? (
-        <>
-          <Paragraph>To join, sign in to the student’s account.</Paragraph>
-          <SignInChoices to="/membership" />
-        </>
-      ) : membership.can_pay ? (
-        <Join />
-      ) : (
-        <Paragraph>You can’t join just now. Please try again later.</Paragraph>
-      )}
-      {session && <AccessCode onRedeemed={onChange} />}
-      <Text className="text-[15px] leading-[21px] text-soft">
-        What you buy here works on this website, on any device, but not in the
-        iPhone app.
-      </Text>
+      <Subscribe
+        isOn={membership.is_on}
+        canPay={membership.can_pay}
+        onRedeemed={onChange}
+      />
     </>
   );
 };

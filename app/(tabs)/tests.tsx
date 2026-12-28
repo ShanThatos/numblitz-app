@@ -102,7 +102,7 @@ export default function TestsScreen() {
                       rows={[
                         {
                           title: "Practice any day",
-                          note: "For members",
+                          note: "For members, $10 a month",
                           href: "/membership",
                         },
                       ]}

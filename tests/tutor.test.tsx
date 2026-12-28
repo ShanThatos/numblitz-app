@@ -75,10 +75,6 @@ jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
-let mockMembership = { is_on: false };
-jest.mock("~/api/membership", () => ({
-  useMembership: () => ({ data: mockMembership }),
-}));
 let mockSession: object | null = { user: { id: "5" } };
 let mockTutor: object = {};
 let mockChats: object = {};
@@ -284,23 +280,20 @@ test("on a laptop, past problems stand beside the conversation", async () => {
   mockWide = false;
 });
 
-test("shows everyone but members what the tutor is, without a price", async () => {
+test("shows everyone but members what the tutor is", async () => {
   mockTutor = { data: { access: "member" } };
   mockSession = null;
   await render(<TutorScreen />);
   screen.getByLabelText("An example chat with the tutor");
   screen.getByLabelText(/^A rectangle/);
-  await fireEvent.press(screen.getByText("Enter a membership code"));
+  screen.getByText(/\$10 a month/);
+  await fireEvent.press(screen.getByText("See the membership"));
   expect(mockPush).toHaveBeenLastCalledWith("/membership");
   screen.getByText("I’m a member. Sign in");
-  expect(screen.queryByText(/\$\d/)).toBeNull();
   await screen.unmount();
   mockSession = { user: { id: "5" } };
-  mockMembership = { is_on: true };
   await render(<TutorScreen />);
-  screen.getByText("See the membership");
   expect(screen.queryByText("I’m a member. Sign in")).toBeNull();
-  mockMembership = { is_on: false };
 });
 
 test("asks the parent who signed up the student", async () => {
