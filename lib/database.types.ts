@@ -227,6 +227,7 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          timed: boolean;
           title: string;
           typing: Json;
         };
@@ -237,6 +238,7 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          timed?: boolean;
           title: string;
           typing?: Json;
         };
@@ -247,6 +249,7 @@ export type Database = {
           order?: number;
           lesson?: Json | null;
           page?: Json;
+          timed?: boolean;
           title?: string;
           typing?: Json;
         };
@@ -370,6 +373,7 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          timed: boolean;
           title: string;
           topics: Json;
           typing: Json;

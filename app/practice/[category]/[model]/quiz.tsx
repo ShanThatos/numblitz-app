@@ -20,6 +20,8 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
 const PROBLEM_COUNT = 20;
+/** Without a clock the problems are longer, so a quiz has fewer. */
+const UNTIMED_QUIZ_COUNT = 10;
 const QUIZ_MS = 5 * 60 * 1000;
 
 export default function QuizRoute() {
@@ -55,17 +57,22 @@ export default function QuizRoute() {
   useEffect(() => forgetResults, []);
   const [failed, setFailed] = useState(false);
 
-  const start = useCallback((problems: MathProblem[], isPractice: boolean) => {
-    setResult(null);
-    setIsSaved(false);
-    setQuiz((previous) => ({
-      number: (previous?.number ?? 0) + 1,
-      problems,
-      isPractice,
-      startedAt: Date.now(),
-      oldBest: latestBest.current,
-    }));
-  }, []);
+  const timed = !!trick?.timed;
+  const start = useCallback(
+    (problems: MathProblem[], isPractice: boolean) => {
+      setResult(null);
+      setIsSaved(false);
+      setQuiz((previous) => ({
+        number: (previous?.number ?? 0) + 1,
+        problems,
+        isPractice,
+        timed,
+        startedAt: Date.now(),
+        oldBest: latestBest.current,
+      }));
+    },
+    [timed],
+  );
 
   // Only the newest request may start a quiz, so that a late answer to an older
   // one cannot replace the problems of a quiz that is under way.
@@ -75,7 +82,10 @@ export default function QuizRoute() {
     const request = Symbol();
     latestRequest.current = request;
     try {
-      const { problems } = await generateProblems(model, PROBLEM_COUNT);
+      const { problems } = await generateProblems(
+        model,
+        isPractice || timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT,
+      );
       if (latestRequest.current !== request) return;
       if (!problems.length) throw new Error("the server sent no problems");
       start(problems, isPractice);
@@ -83,9 +93,9 @@ export default function QuizRoute() {
       console.error(error);
       if (latestRequest.current === request) setFailed(true);
     }
-  }, [generateProblems, isPractice, model, start]);
+  }, [generateProblems, isPractice, model, start, timed]);
 
-  // The clock starts with the problems, so everything else has to be here first.
+  // A clock starts with the problems, so everything else has to be here first.
   const isReady = !!trick;
   const keptModel = useRef(kept ? model : null);
   useEffect(() => {
@@ -122,9 +132,10 @@ export default function QuizRoute() {
     );
   }
 
+  const hasClock = quiz.timed && !quiz.isPractice;
   const elapsed = () => {
     const passed = Date.now() - quiz.startedAt;
-    return (quiz.isPractice ? passed : Math.min(passed, QUIZ_MS)) / 1000;
+    return (hasClock ? Math.min(passed, QUIZ_MS) : passed) / 1000;
   };
 
   if (!result) {
@@ -134,7 +145,8 @@ export default function QuizRoute() {
         title={trick.title}
         problems={quiz.problems}
         typing={trick.typing}
-        endsAt={quiz.isPractice ? undefined : quiz.startedAt + QUIZ_MS}
+        endsAt={hasClock ? quiz.startedAt + QUIZ_MS : undefined}
+        isPractice={quiz.isPractice}
         onFinish={(result) => {
           setResult({ ...result, time: elapsed() });
         }}
@@ -154,6 +166,7 @@ export default function QuizRoute() {
       time={result.time}
       timeRanOut={result.reason === "time"}
       isPractice={quiz.isPractice}
+      timed={quiz.timed}
       isSaved={isSaved}
       onSaved={() => {
         setIsSaved(true);
