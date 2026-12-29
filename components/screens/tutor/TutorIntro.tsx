@@ -113,7 +113,7 @@ const GetMembership = () => {
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        The tutor comes with a NumBlitz membership, $10 a month. Cancel anytime.
+        The tutor comes with a NumBlitz membership.
       </Text>
       <Button
         onPress={() => {
