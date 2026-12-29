@@ -46,7 +46,7 @@ export default function TutorPermissionScreen() {
   }
   return (
     <PlainPage
-      title={`Your permission for ${data.name ?? "the tutor"}`}
+      title={`Your Permission for ${data.name ?? "the Tutor"}`}
       parent="/"
     >
       <Text className="text-lg leading-7">
@@ -69,7 +69,7 @@ export default function TutorPermissionScreen() {
             else setIsSure(true);
           }}
         >
-          {isSure ? "Yes, close it" : "Close the tutor"}
+          {isSure ? "Yes, Close It" : "Close the Tutor"}
         </Button>
         {isSure && (
           <Button
@@ -78,7 +78,7 @@ export default function TutorPermissionScreen() {
               setIsSure(false);
             }}
           >
-            Keep the tutor
+            Keep the Tutor
           </Button>
         )}
       </View>

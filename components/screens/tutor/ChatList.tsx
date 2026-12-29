@@ -20,10 +20,10 @@ export interface ChatNamesProps {
 export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
   const { data, error } = useTutorChats();
   return (
-    <View role="navigation" aria-label="Past chats" className="pb-4">
+    <View role="navigation" aria-label="Past Chats" className="pb-4">
       <View className="p-4 pb-2">
         <Button small look="outline" onPress={onNew}>
-          New chat
+          New Chat
         </Button>
       </View>
       {!data && !error && <NamesPlaceholder />}
@@ -57,7 +57,7 @@ export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
                           isShown && "font-semibold",
                         )}
                       >
-                        {title || "Untitled chat"}
+                        {title || "Untitled Chat"}
                       </Text>
                     </Pressable>
                   );
@@ -70,7 +70,7 @@ export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
                 className="mt-4 min-h-11 justify-center rounded-xl px-3 active:opacity-70 web:transition web:duration-150 web:hover:bg-page"
                 onPress={onClear}
               >
-                <Text className="text-[15px] text-soft">Clear tutor data</Text>
+                <Text className="text-[15px] text-soft">Clear Tutor Data</Text>
               </Pressable>
             )}
           </View>

@@ -56,7 +56,7 @@ export function WorkedSteps({
         onPress={onToggle}
       >
         <Text className="text-[15px] font-semibold">
-          {isOpen ? "Hide the steps" : "Show the steps"}
+          {isOpen ? "Hide the Steps" : "Show the Steps"}
         </Text>
         <Turn on={isOpen}>
           <ChevronDown size={20} color={colors.fg} />

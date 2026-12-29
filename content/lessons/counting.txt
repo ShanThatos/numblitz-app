@@ -2,18 +2,18 @@
 > $n!$ means: multiply all the whole numbers from $n$ down to 1.
 inside Dividing, adding, trailing zeros
 find exclamation mark
-## What a factorial is
+## What a Factorial Is
 find 5!, small factorials, what is a factorial
 = $n! = n \times (n - 1) \times \dots \times 2 \times 1$
-learn What is a factorial?
+learn What Is a Factorial?
 say The exclamation mark is a math sign. $5!$ is read “5 factorial”. It means: start at 5, and multiply all the whole numbers down to 1.
 show 5! = 5 × 4 × 3 × 2 × 1 = 120
-learn What is it for?
+learn What Is It For?
 say It counts orders. 3 people can stand in a line in 3! = 6 ways: 3 choices for the first place, then 2, then 1.
-learn Each one is built from the one before
+learn Each One Is Built from the One Before
 say 6! is 6 times 5!, because 5! is already in it. This is the key to all problems with factorials. And 0! is 1.
 show 6! = 6 × 5! = 6 × 120 = 720
-table Memorize the first 7 : 1! > 1 ; 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
+table Memorize the First 7 : 1! > 1 ; 2! > 2 ; 3! > 6 ; 4! > 24 ; 5! > 120 ; 6! > 720 ; 7! > 5040
 ? 5! × 3! ==> 720
 1. Use the factorials you memorized, or build each from the one before.
 - 5! = 5 × 24 = 120 ; 3! = 6
@@ -62,7 +62,7 @@ check 6
 - 30 + 1 = 31
 - 31 × 4! = 31 × 24 = 744
 tip If you memorized both factorials, just add them: $5! + 3! = 120 + 6 = 126$
-## Adding & dividing
+## Adding & Dividing
 ? (7! + 6!) ÷ 5! ==> 48
 1. Divide the first factorial by the one at the end.
 - 7! ÷ 5! = 7 × 6 = 42
@@ -78,7 +78,7 @@ tip If you memorized both factorials, just add them: $5! + 3! = 120 + 6 = 126$
 - 9! ÷ 8! = 9
 - 8! ÷ 8! = 1
 - 9 + 1 = 10
-## Trailing zeros
+## Trailing Zeros
 find zeros at the end
 when They ask how many zeros are at the end of a factorial
 ? How many zeros are at the end of $60!$? ==> 14
@@ -104,18 +104,18 @@ check 26+5+1
 > Count without making a list. Ask first: does the order matter?
 inside Combinations, permutations
 find combinatorics, counting, how many ways
-## Does order matter?
+## Does Order Matter?
 = 2 × 3 = 6
-learn The counting principle
+learn The Counting Principle
 say You have 2 shirts and 3 pairs of pants. Each shirt goes with each pair of pants, so every box is an outfit.
 box $\text{red}$ , $\text{blue}$ by $\text{jeans}$ , $\text{shorts}$ , $\text{khakis}$ > 1 , 2 , 3 ; 4 , 5 , 6
 show 2 × 3 = 6
 say When you make one choice after another, multiply. This is the **counting principle**.
-learn Does the order matter?
+learn Does the Order Matter?
 say In a race, Ana, Ben, Cal is not the same as Cal, Ben, Ana. But as a team of 3, it is the same team.
 show 3 × 2 × 1 = 6
 say 3 people can stand in 6 orders. So if the order doesn’t matter, you have counted each team 6 times. Divide by 6.
-## Counting principle
+## Counting Principle
 find multiplication principle, fundamental counting principle, outfits, license plates, codes
 = $\text{ways} = a \times b \times c \times \dots$
 @ $a$, $b$, $c$ = how many choices there are each time
@@ -153,7 +153,7 @@ check 8*7*6/6
 - $\dfrac{8!}{3! \times 5!}$ = {8 × 7 × 6/3 × 2 × 1}
 3. Cancel what you can, and multiply.
 - {8 × 7 × 6/6} = 8 × 7 = 56
-table Without the factorials : $\dbinom{n}{0}$ and $\dbinom{n}{n}$ > 1 ; $\dbinom{n}{1}$ > $n$ ; $\dbinom{n}{2}$ > $\dfrac{n \times (n - 1)}{2 \times 1}$ ; $\dbinom{n}{3}$ > $\dfrac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
+table Without the Factorials : $\dbinom{n}{0}$ and $\dbinom{n}{n}$ > 1 ; $\dbinom{n}{1}$ > $n$ ; $\dbinom{n}{2}$ > $\dfrac{n \times (n - 1)}{2 \times 1}$ ; $\dbinom{n}{3}$ > $\dfrac{n \times (n - 1) \times (n - 2)}{3 \times 2 \times 1}$
 + Choose 2: take half : How many ways can you choose 2 of 9 players? ==> 36
 check 9*8/2
 - $\dbinom{9}{2} = \dfrac{9!}{2! \times 7!}$
@@ -200,7 +200,7 @@ find pigeonhole principle, socks in a drawer, at least how many
 @ $c$ = how many colors or other kinds there are
 @ $k$ = how many of the same kind you need. There must be at least $k - 1$ of every kind
 when You must be sure, however unlucky you are
-learn What is the pigeonhole principle?
+learn What Is the Pigeonhole Principle?
 say 5 pigeons fly into 4 holes. Even if they spread out as much as they can, two of them must share a hole. The colors are the holes, and the socks are the pigeons.
 ? A drawer has socks in 4 colors. How many must you take in the dark to be sure of 2 of the same color? ==> 5
 check 5
@@ -222,23 +222,23 @@ tip Are there too few of one kind? Then the worst luck is taking all of those.
 > How likely is it? Put the ways that you want over all the ways.
 inside Dice, cards, coins, marbles, odds
 find probability, chance
-## What probability is
+## What Probability Is
 = $\frac{\text{ways you want}}{\text{all ways}}$
-learn Probability is a fraction
+learn Probability Is a Fraction
 say Put the ways that you want over all the ways. Each way must be just as likely as the others. A die has 6 sides, and one of them is a 4:
 show {1/6}
 say 0 means that it never happens, and 1 means that it always does.
-learn “Not” means subtract from 1
+learn “Not” Means Subtract from 1
 say Something happens or it doesn’t, and together that is 1. So this is the probability of not rolling a 4:
 show 1 − {1/6} = {5/6}
-learn “And” means multiply
+learn “And” Means Multiply
 say Roll a die twice. A 6 comes {1/6} of the time. A second 6 comes {1/6} of those times.
 show {1/6} × {1/6} = {1/36}
-learn “Or” means add
+learn “Or” Means Add
 say A 5 or a 6 on one roll: they can’t both happen, so add.
 show {1/6} + {1/6} = {1/3}
-table Memorize a deck of 52 cards : 4 suits > 13 cards each ; red suits > hearts, diamonds ; black suits > clubs, spades ; each rank, such as kings > 4 cards ; jacks, queens, kings > 12 face cards
-## One event
+table Memorize a Deck of 52 Cards : 4 suits > 13 cards each ; red suits > hearts, diamonds ; black suits > clubs, spades ; each rank, such as kings > 4 cards ; jacks, queens, kings > 12 face cards
+## One Event
 find chance, dice, coins, likely
 = $\text{probability} = \frac{\text{ways you want}}{\text{all ways}}$
 ? You roll two dice. What is the probability that they add to 9? ==> {1/9}
@@ -249,7 +249,7 @@ check total(range(1,6).map(a=>range(1,6).filter(b=>a+b===9).length))/36
 - 3 + 6, 4 + 5, 5 + 4 and 6 + 3, so 4
 3. Put it over all the ways, in lowest terms.
 - {4/36} = {1/9}
-table Memorize the ways for two dice to add to : 2 or 12 > 1 ; 3 or 11 > 2 ; 4 or 10 > 3 ; 5 or 9 > 4 ; 6 or 8 > 5 ; 7 > 6
+table Memorize the Ways for Two Dice to Add To : 2 or 12 > 1 ; 3 or 11 > 2 ; 4 or 10 > 3 ; 5 or 9 > 4 ; 6 or 8 > 5 ; 7 > 6
 + Marbles : A bag has 4 red and 6 blue marbles. What is the probability of taking a red one? ==> {2/5}
 check 4/10
 - 4 + 6 = 10
@@ -268,7 +268,7 @@ check 4/52
 ## Odds
 find odds in favor, odds against, odds of winning
 = $P(\text{win}) = \frac{\text{ways to win}}{\text{ways to win} + \text{to lose}}$
-learn What are odds?
+learn What Are Odds?
 say Odds compare the ways to win with the ways to lose. Odds of 3 to 5 mean 3 ways to win and 5 ways to lose. These are the odds **in favor**. The odds **against** turn it around: 5 to 3.
 ? The odds of winning are 3 to 5. What is the probability of winning? ==> {3/8}
 check 3/8
@@ -288,7 +288,7 @@ check 3/4
 find without replacement, with replacement, independent events, dependent events, drawing marbles
 = $P(\text{first}) \times P(\text{second})$
 @ $P$ is short for probability. For the second, the first has already happened
-learn Does the first change the second?
+learn Does the First Change the Second?
 say Two rolls of a die are **independent**: the first doesn’t change the second. Taking marbles without putting them back is **dependent**: after the first, there are fewer marbles in the bag.
 ? A bag has 3 red and 5 blue marbles. You take 2 and don’t put the first one back. What is the probability that both are blue? ==> {5/14}
 check 5/8*4/7
@@ -311,7 +311,7 @@ check 2*3*5/56
 ## A or B
 find mutually exclusive, add probabilities
 = $P(A) + P(B) - P(\text{both})$
-learn Can both happen?
+learn Can Both Happen?
 say One card can be a king and a heart: the king of hearts. It is in both groups, so take it away once. If they can’t both happen, they are **mutually exclusive**, and you just add.
 ? You draw a card from a deck of 52. What is the probability that it is a king or a heart? ==> {4/13}
 check 16/52
@@ -336,16 +336,16 @@ check 4/6
 > Count the orders as if everything were different. Then divide by the swaps that change nothing.
 inside Letters, lines, round tables
 find permutations, arrangements, ways to order, seating
-## Repeated letters
+## Repeated Letters
 = {3!/2!} = 3
-learn Divide by the repeats
+learn Divide by the Repeats
 say Each order of things is called a **permutation**. How many ways can you arrange the letters of BEE? Three different letters would have 3! = 3 × 2 × 1 = 6 orders. But when the two E’s trade places, you can’t tell.
 show BEE, EBE, EEB
 say So the 6 orders come in pairs that look the same. Divide by 2! = 2.
-learn Other problems work the same way
+learn Other Problems Work the Same Way
 say Walk 3 blocks east and 2 blocks north. Each way is a row of 3 E’s and 2 N’s, such as EENEN.
 say A row of 4 red and 3 blue beads is a word too, with 4 R’s and 3 B’s.
-## Arranging letters
+## Arranging Letters
 find rearranging letters, anagrams, letters of a word, repeated letters, Mississippi
 = $\frac{n!}{a! \times b! \times \dots}$
 @ $n$ = how many letters there are
@@ -373,7 +373,7 @@ check 120/4
 - 5 beads, with 2 red and 2 blue
 - $\dfrac{5!}{2! \times 2!}$
 - {120/4} = 30
-## Together or apart
+## Together or Apart
 find next to each other, not next to each other, sit together
 when Two people must stand side by side, or must not
 ? 5 friends stand in a line. Ana and Ben must stand together. How many ways are there? ==> 48
@@ -395,7 +395,7 @@ check 120-48
 - Together: 4! × 2! = 48
 - 120 − 48 = 72
 tip If one person has a fixed place, such as first in line, only arrange the others.
-## Round table
+## Round Table
 find circular permutations, circle, seating around a table
 = $\text{orders} = (n - 1)!$
 @ $n$ = how many people sit around the table
@@ -415,7 +415,7 @@ check 120-48
 - All ways: 6 − 1 = 5, and 5! = 120
 - Together: 4! × 2! = 48 ; 120 − 48 = 72
 why Each order around the table can be turned in 5 ways, and all of them look the same. So 5! ÷ 5 = 4!.
-## Gap method
+## Gap Method
 find never side by side, gaps, not next to each other, nonadjacent
 when Some things in a row must not be next to each other
 ? How many ways can you put 5 white and 3 black tiles in a row, so that no two black tiles touch? ==> 20
@@ -440,12 +440,12 @@ check 24*20
 # stars_and_bars
 > To share things that are all alike, draw them as stars, and put bars between the people.
 inside Sharing things that are alike
-## How it works
+## How It Works
 = $\dbinom{6}{2} = 15$
 picture starsbars : 4 cookies for 3 children: 2, 1 and 1
-learn Draw the cookies as stars
+learn Draw the Cookies as Stars
 say Give 4 cookies to 3 children. Draw a star for each cookie, and put 2 bars between the children, as in the picture at the top.
-learn Count the rows of stars and bars
+learn Count the Rows of Stars and Bars
 say Each way to share is one such row, and each row is a way to share. So only the places of the bars matter. There are 6 places, and you choose 2 of them. That is written $\binom{6}{2}$ and read “6 choose 2”.
 show $\dbinom{6}{2} = \dfrac{6 \times 5}{2 \times 1} = 15$
 ## Sharing
@@ -478,15 +478,15 @@ tip With only 2 people it is easy: the first gets 0, 1, 2 and so on up to $n$. T
 > To count the ways to a corner, add the ways to the corners before it.
 inside Streets, closed corners, 3D paths
 find lattice paths, grid paths, street map, routes
-## Adding paths
+## Adding Paths
 = 3 + 3 = 6
-learn Add at each corner
+learn Add at Each Corner
 say You start at A and walk only right or up. There is only 1 way to each corner on the bottom and on the left side. You reach any other corner from the left or from below, so add those two numbers.
 picture gridpaths : 10 ways from A to B
-learn Or choose
+learn Or Choose
 say Every way from A to B has 5 steps, and 2 of them go up. Choose which 2. That is written $\binom{5}{2}$ and read “5 choose 2”.
 show $\dbinom{5}{2} = \dfrac{5 \times 4}{2 \times 1} = 10$
-## Count the paths
+## Count the Paths
 find walking blocks, city blocks, shortest paths, taxicab
 = $\text{paths} = \dbinom{a + b}{b}$
 @ $a$ = blocks one way, $b$ = blocks the other way
@@ -505,7 +505,7 @@ check 17
 - All ways: $\dbinom{7}{3} = 35$
 - Through that corner: 3 × 6 = 18 ; 35 − 18 = 17
 tip If some streets are missing, write the number of ways at each corner, and add as you go.
-## 3D paths
+## 3D Paths
 find 3D lattice, cube paths, three directions
 = $\text{paths} = \frac{(a + b + c)!}{a! \times b! \times c!}$
 @ $a$, $b$, $c$ = steps in each of the three directions
@@ -532,9 +532,9 @@ find climbing stairs, steps, Fibonacci, recursive
 = $W_n = W_{n - 1} + W_{n - 2}$
 @ $W_n$ = the ways to climb $n$ stairs, 1 or 2 at a time
 when Each answer can be built from the answers just before it
-learn What is recursion?
+learn What Is Recursion?
 say A **recursion** is a rule that finds each number from the ones before it. You need the first few numbers and the rule. Then you can go as far as you like.
-learn Why does it work for stairs?
+learn Why Does It Work for Stairs?
 say Think of your last step onto stair 6. It came from stair 5 or from stair 4, and there is no other way. So add the ways to stair 5 and the ways to stair 4.
 show $W_6 = W_5 + W_4$ ; 13 = 8 + 5
 ? You climb 6 stairs, 1 or 2 at a time. How many ways are there? ==> 13
@@ -556,13 +556,13 @@ check range(0,31).filter(x=>!(x&(x>>1))).length
 > Each number is the sum of the two above it, and counts combinations.
 inside Rows and their sums
 find Pascal
-## How it is built
+## How It Is Built
 = 1 + 2 = 3
-learn Add the two numbers above
+learn Add the Two Numbers Above
 say Start with a 1 at the top, and put a 1 at both ends of each row. Each number between them is the sum of the two above it.
 show 1 ; 1 $\quad$ 1 ; 1 $\quad$ 2 $\quad$ 1 ; 1 $\quad$ 3 $\quad$ 3 $\quad$ 1 ; 1 $\quad$ 4 $\quad$ 6 $\quad$ 4 $\quad$ 1
 say Count the rows from 0. The 1 at the top is row 0, and the last row here is row 4.
-learn The numbers are combinations
+learn The Numbers Are Combinations
 say Row 4 shows how many ways you can choose 0, 1, 2, 3 or 4 of 4 things. There are 6 ways to choose 2 of 4. That is written $\binom{4}{2}$ and read “4 choose 2”.
 show $\dbinom{4}{2} = \dfrac{4 \times 3}{2 \times 1} = 6$
 say They are also the numbers in $(x + y)^4$, multiplied out. The page Binomial Theorem is about that.
@@ -582,7 +582,7 @@ check 28
 check 127
 - 2^7 − 1 = 127
 why Each number is used twice in the row below: once on its left and once on its right. So the sum doubles.
-table Memorize the first rows : row 0 > 1 ; row 1 > 1, 1 ; row 2 > 1, 2, 1 ; row 3 > 1, 3, 3, 1 ; row 4 > 1, 4, 6, 4, 1 ; row 5 > 1, 5, 10, 10, 5, 1 ; row 6 > 1, 6, 15, 20, 15, 6, 1
+table Memorize the First Rows : row 0 > 1 ; row 1 > 1, 1 ; row 2 > 1, 2, 1 ; row 3 > 1, 3, 3, 1 ; row 4 > 1, 4, 6, 4, 1 ; row 5 > 1, 5, 10, 10, 5, 1 ; row 6 > 1, 6, 15, 20, 15, 6, 1
 
 # probability_strategies
 > Find what you don’t want, and subtract it from everything.
@@ -591,10 +591,10 @@ find complement, opposite, probability of not, at least one
 = $P(\text{at least one}) = 1 - P(\text{none})$
 @ $P$ is short for probability
 when The question says “at least one”
-learn What is complementary counting?
+learn What Is Complementary Counting?
 say The **complement** is everything you don’t want. All the ways are the ones you want plus the ones you don’t. So count the ones you don’t want, and take them away. For probabilities, everything together is 1.
 show $\text{want} = \text{all} - \text{don’t want}$
-learn “At least one” has an easy opposite
+learn “At Least One” Has an Easy Opposite
 say “At least one 6 in two rolls” can mean a 6 first, a 6 second or both. That is a lot to count. The opposite of “at least one” is “none at all”: no 6, and again no 6.
 show {5/6} × {5/6} = {25/36} ; 1 − {25/36} = {11/36}
 ? You flip 4 coins. What is the probability of at least one head? ==> {15/16}
@@ -646,7 +646,7 @@ find expected value, average winnings, fair game
 @ $E$ = the expected value
 @ $a$, $b$ = the values you can get, and $P(a)$, $P(b)$ = their probabilities
 when You want the average of many tries
-learn What is expected value?
+learn What Is Expected Value?
 say The **expected value** is what you get on average for each try. A coin pays 10 points for heads and nothing for tails. In 100 flips you expect 50 heads and 500 points. That is 5 points for each flip, although no single flip ever pays 5.
 show 10 × {1/2} + 0 × {1/2} = 5
 ? A spinner pays 10 points {1/5} of the time, and 2 points otherwise. How many points do you expect for each spin? ==> 3.6
@@ -678,18 +678,18 @@ tip A game is **fair** if you win as much as you pay, on average.
 > When groups overlap, adding them counts some things twice. Take away what you counted twice.
 inside Venn diagrams, groups, multiples
 find Venn diagram, inclusion-exclusion, overlapping groups
-## Venn diagrams
+## Venn Diagrams
 = 15 + 12 − 5 = 22
 picture venn : 15 play soccer, 12 play piano, and 5 do both
-learn Why subtract 5?
+learn Why Subtract 5?
 say 15 + 12 = 27 counts the 5 in the middle twice, once as soccer and once as piano. So take them away once. This is called **inclusion-exclusion**.
 show 15 + 12 − 5 = 22
-learn Fill a Venn diagram from the middle
+learn Fill a Venn Diagram from the Middle
 say Write the 5 first. Then soccer has 15 − 5 = 10 left, and piano has 12 − 5 = 7 left. All parts together:
 show 10 + 5 + 7 = 22
-learn Union and intersection
+learn Union and Intersection
 say The **union** is everyone who is in at least one group: 22. The **intersection** is everyone who is in both: 5. The **complement** of a group is everyone who is not in it.
-## Two groups
+## Two Groups
 = $\text{at least one} = A + B - \text{both}$
 @ $A$, $B$ = how many are in each group
 ? Of 30 students, 15 play soccer, 12 play piano and 5 do both. How many do neither? ==> 8
@@ -706,7 +706,7 @@ check 5
 check 20
 - Only a dog: 18 − 6 = 12 ; Only a cat: 14 − 6 = 8
 - 12 + 8 = 20
-## Three groups
+## Three Groups
 find three circles, three sets, principle of inclusion and exclusion
 = $A + B + C - \text{pairs} + \text{all three}$
 @ pairs = those in two of the groups, even if they are in all three
@@ -762,17 +762,17 @@ check range(1,60).filter(n=>n%2===0||n%3===0||n%5===0).length
 > The mean, or average, is what everyone gets when you share evenly.
 inside Mean, weighted, geometric, harmonic
 find average
-## What an average is
+## What an Average Is
 = {3 + 4 + 8/3} = 5
 picture level : 3, 4 and 8 shared evenly
-learn The mean shares evenly
+learn The Mean Shares Evenly
 say Three friends have 3, 4 and 8 cookies. They put them all together, and share them. Everyone gets 5. That is the **mean**.
 show 3 + 4 + 8 = 15 ; 15 ÷ 3 = 5
-learn The mean is a balance point
+learn The Mean Is a Balance Point
 say 3 and 4 are below 5, by 2 and by 1. 8 is above it, by 3. What is missing below is always the same as what is extra above.
 show 2 + 1 = 3
 say That is why you can work with the small differences, and never add the big numbers.
-learn Other kinds of averages
+learn Other Kinds of Averages
 say The mean keeps the **sum** the same. The geometric mean keeps the **product** the same: 10 is the geometric mean of 4 and 25.
 show 4 × 25 = 10 × 10
 say The harmonic mean is for speeds. It is your average speed when you go somewhere at one speed and come back at another.
@@ -781,10 +781,10 @@ find average, arithmetic mean
 = $\text{mean} = \frac{\text{sum}}{n}$
 = $\text{sum} = n \times \text{mean}$
 @ $n$ = how many numbers there are
-learn On paper: add and divide
+learn On Paper: Add and Divide
 say The mean, the average and the **arithmetic mean** are the same. Add all the numbers, and divide by how many there are.
 show {86 + 91 + 88 + 99/4} = {364/4} = 91
-learn In your head: guess first
+learn In Your Head: Guess First
 say When the numbers are close together, guess the mean, and correct the guess with the small differences. The steps show how.
 ? What is the mean of 86, 91, 88 and 99? ==> 91
 check total([86,91,88,99])/4
@@ -810,14 +810,14 @@ check total([68,71,62,73,66])/5
 - 70 − 2 = 68
 why Any guess works. A close one keeps the numbers small.
 tip If the numbers are evenly spaced, such as 7, 9, 11, the mean is the middle: halfway between the first and the last.
-## A missing number
+## A Missing Number
 find missing score, next score
 = $x = n \times \text{mean} - \text{sum of the others}$
 @ $n$ = how many numbers there are, with $x$
-learn On paper: start with the sum
+learn On Paper: Start with the Sum
 say 4 numbers with a mean of 90 have a sum of 4 × 90 = 360. Take away the ones you know.
 show 84 + 91 + 88 = 263 ; $x$ = 360 − 263 = 97
-learn In your head: use the differences
+learn In Your Head: Use the Differences
 say What is below the mean must be the same as what is above it. The steps show how.
 ? The mean of 84, 91, 88 and $x$ is 90. What is $x$? ==> 97
 check 4*90-84-91-88
@@ -837,13 +837,13 @@ check 4*35-32-38-41
 - −3, +3, +6
 - −3 + 3 + 6 = 6
 - 35 − 6 = 29
-## Weighted average
+## Weighted Average
 = $\text{mean} = \frac{a \times x + b \times y}{a + b}$
 @ $a$, $b$ = how many are in each group, and $x$, $y$ = the means of the groups
-learn On paper: total over how many
+learn On Paper: Total Over How Many
 say When groups have different sizes, the larger one counts more. Find the total of each group, add, and divide by how many there are together.
 show {10 × 80 + 20 × 95/10 + 20} = {2700/30} = 90
-learn In your head: start at the lower mean
+learn In Your Head: Start at the Lower Mean
 say Then go up toward the higher one. If {2/3} of all are in the higher group, go {2/3} of the way. The steps show how.
 why The 20 students have 15 extra each, and 20 × 15 = 300. Shared by all 30, that is 10 more for everyone.
 when You put two groups together, and they are not the same size
@@ -866,7 +866,7 @@ check 165/3
 - {2/3}
 - 15 × {2/3} = 10 ; 45 + 10 = 55
 tip The answer is always closer to the mean of the larger group. Only with groups of the same size is it halfway.
-## Geometric mean
+## Geometric Mean
 find geometric mean, mean proportional
 = $\sqrt{a \times b}$
 @ $a$, $b$ = the two numbers. For three numbers, take the cube root of their product
@@ -885,7 +885,7 @@ check Math.sqrt(225)
 - 5 = 5 × 1 ; 45 = 5 × 9
 - $5 \times \sqrt{1} \times \sqrt{9} = 5 \times 1 \times 3 = 15$
 why Taking the roots first keeps the numbers small: $\sqrt{4 \times 25} = \sqrt{4} \times \sqrt{25}$. A factor that both numbers have is there twice, and $\sqrt{2 \times 2} = 2$.
-## Harmonic mean
+## Harmonic Mean
 find harmonic mean, average speed, round trip
 = $\frac{n}{\text{sum of the reciprocals}}$
 = $\text{for two numbers: } \frac{2 \times a \times b}{a + b}$
@@ -921,7 +921,7 @@ why Put the sum of the reciprocals over one denominator: $\frac{1}{a} + \frac{1}
 > Put the numbers in order first. Then you can read off most answers.
 inside Median, mode, range, box plots
 find statistics, data
-## Middle & spread
+## Middle & Spread
 | typical number : median, mode
 | spread : range, quartiles
 learn Median
@@ -932,14 +932,14 @@ learn Mode
 say The **mode** is the number that comes most often. A list can have two modes, or none if no number repeats.
 show 4, 7, 7, 9
 say The mode is 7.
-learn Range and mean absolute deviation
+learn Range and Mean Absolute Deviation
 say 7, 8, 9 and 1, 8, 15 both have 8 in the middle, but the second group is much more spread out. The **range** shows it: the largest number minus the smallest.
 show 9 − 7 = 2 ; 15 − 1 = 14
 say The **mean absolute deviation** shows it in another way: how far the numbers are from the mean, on average.
 learn Quartiles
 say The median cuts the list in half. The **quartiles** cut each half in half again. The lower one is also called $Q_1$ and the upper one $Q_3$.
 say The **interquartile range**, or IQR, is the distance between them. The middle half of the numbers is there, so one very big or small number hardly matters.
-## Median, mode & range
+## Median, Mode & Range
 find middle number, most often
 | median : the middle number
 | mode : the most frequent number
@@ -991,7 +991,7 @@ check 45-33
 - 28, 33, 36 | 40, 45, 51
 - 33 and 45
 - 45 − 33 = 12
-## Mean absolute deviation
+## Mean Absolute Deviation
 find MAD, spread
 = $\text{MAD} = \frac{\text{sum of the distances}}{n}$
 @ distance = how far a number is from the mean
@@ -1015,7 +1015,7 @@ check (3+0+5+2)/4
 - 3, 0, 5, 2
 - 3 + 0 + 5 + 2 = 10 ; 10 ÷ 4 = 2.5
 tip The distances below the mean add up to the same as the distances above it. If they don’t, look for a mistake.
-## Box plots & dot plots
+## Box Plots & Dot Plots
 find box plot, box and whisker plot, dot plot, line plot, mode, whiskers
 picture boxplot : The box is the middle half of the numbers
 ? A box plot has whiskers that end at 13 and 45. The box goes from 19 to 35, with a line at 26. What is the interquartile range? ==> 16
@@ -1032,25 +1032,25 @@ check 45-13
 check 5
 - The middle one of 2 + 4 + 1 = 7 numbers is the 4th
 - 3, 3, 5, 5, 5, 5, 8
-table Reading a box plot : ends of the whiskers > smallest, largest ; ends of the box > quartiles ; line in the box > median
+table Reading a Box Plot : ends of the whiskers > smallest, largest ; ends of the box > quartiles ; line in the box > median
 tip In a dot plot, the mode is the number with the tallest stack of dots.
 
 # sets
 > A set is a group of different things. Join two sets, find what they share, or count the subsets.
 inside Union, intersection, subsets
 find set theory, elements, set notation, set of numbers
-## What a set is
+## What a Set Is
 find element, empty set, set notation, belongs to
 = $A = \{2, 4, 6, 8\}$
-learn A group of different things
+learn A Group of Different Things
 say A **set** is a group of different things. They are called its **elements**, and they stand between braces. The set $A$ has 4 elements: 2, 4, 6 and 8.
-learn The order doesn’t matter, and nothing counts twice
+learn The Order Doesn’t Matter, and Nothing Counts Twice
 say $\{1, 2, 3\}$ and $\{3, 1, 2\}$ are the same set. The letters of the word **level** make a set with only 3 elements: $\{l, e, v\}$.
-learn The signs
+learn The Signs
 say $4 \in A$ means that 4 is an element of $A$. The **empty set**, $\emptyset$ or $\{ \}$, has no elements. The **universal set**, $U$, has everything that the problem is about.
 learn Subset
 say $B$ is a **subset** of $A$ when every element of $B$ is also in $A$. The sign is $\subset$, as in $\{2, 6\} \subset A$.
-## Union and intersection
+## Union and Intersection
 find A or B, A and B, cup, cap, common elements
 = $A \cup B$ is the **union**: everything in $A$ or in $B$
 = $A \cap B$ is the **intersection**: only what is in both
@@ -1074,7 +1074,7 @@ check 4+9
 - 4 + 9 = 13
 tip The signs look like letters: $\cup$ is the U of union, and $\cap$ looks like the n of “and”.
 tip To count without a list: the union has $A$ plus $B$, minus what is in both. Here 4 + 3 − 2 = 5. The page Venn Diagrams is about that.
-## Complement and difference
+## Complement and Difference
 find not in A, A minus B, universal set, A prime
 = The **complement** of $A$ is everything in $U$ that is not in $A$
 = The **difference** $A - B$ is everything in $A$ that is not in $B$
@@ -1103,7 +1103,7 @@ find sets, power set
 = $\text{subsets} = 2^n$
 = $\text{proper subsets} = 2^n - 1$
 @ $n$ = how many elements the set has
-learn What is a subset?
+learn What Is a Subset?
 say A **set** is a group of different things, called its **elements**. A **subset** has some of them, all of them or none. The set of A and B has 4 subsets: only A, only B, both, and the **empty set**, which has nothing in it.
 say A **proper subset** is any subset but the whole set.
 ? How many subsets does a set with 6 elements have? ==> 64

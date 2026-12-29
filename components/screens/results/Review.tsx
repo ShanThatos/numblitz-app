@@ -220,7 +220,7 @@ export function Review({
       {!!mistakes.length && (
         <View className="gap-2.5">
           <Text role="heading" aria-level={2} className="text-xl font-bold">
-            Problems you missed
+            Problems You Missed
           </Text>
           {shown.map((i, at) => (
             <Appear key={i} delay={(at % SHOWN_AT_FIRST) * 50}>
@@ -246,7 +246,7 @@ export function Review({
               }}
             >
               <Text className="font-semibold">
-                See the other {mistakes.length - shown.length}
+                See the Other {mistakes.length - shown.length}
               </Text>
             </Pressable>
           )}

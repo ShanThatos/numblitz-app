@@ -117,7 +117,7 @@ const Finish = ({
   onAsk,
   onFinish,
 }: {
-  kind: "test" | "quiz";
+  kind: "Test" | "Quiz";
   /** How many questions have no answer. */
   open: number;
   asking: boolean;
@@ -155,7 +155,7 @@ const Finish = ({
               onAsk(false);
             }}
           >
-            Keep working
+            Keep Working
           </Button>
         )}
         <Button
@@ -415,7 +415,7 @@ export function TestPaper({
   );
   const finishing = (
     <Finish
-      kind={isQuiz ? "quiz" : "test"}
+      kind={isQuiz ? "Quiz" : "Test"}
       open={open}
       asking={isAsking}
       onAsk={(asking) => {

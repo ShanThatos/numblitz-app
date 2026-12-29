@@ -250,7 +250,7 @@ check 50-4*8
 find quadratic sequence, second differences, growing steps
 = $a_n = a_1 + \text{the first } n - 1 \text{ differences}$
 when What you add grows by the same number each time
-learn Look at the differences
+learn Look at the Differences
 say From 2 to 5 is 3, from 5 to 10 is 5, and from 10 to 17 is 7. The differences 3, 5, 7 are not the same, but they grow by 2 each time. So you can write the next ones.
 ? What is the 7th term of 2, 5, 10, 17, 26, …? ==> 50
 check 50
@@ -298,7 +298,7 @@ check 3
 # polygonal_numbers
 > A polygonal number counts the dots in a pattern of growing polygons, such as triangles or pentagons. The common shapes have short formulas, and one formula works for every shape.
 find triangular numbers, pentagonal numbers, hexagonal numbers, octagonal numbers
-## Short formulas
+## Short Formulas
 = $\text{pentagonal} = \frac{n(3n - 1)}{2}$
 = $\text{hexagonal} = n(2n - 1)$
 = $\text{heptagonal} = \frac{n(5n - 3)}{2}$
@@ -315,7 +315,7 @@ check polygonal(5,6)
 - 3 × 6 − 1 = 17
 3. Multiply. If the denominator is 2, take half of the even number first.
 - {6 × 17/2} = 3 × 17 = 51
-table Memorize these too : triangular > $\dfrac{n(n + 1)}{2}$ ; square > $n^2$ ; rectangular > $n(n + 1)$
+table Memorize These Too : triangular > $\dfrac{n(n + 1)}{2}$ ; square > $n^2$ ; rectangular > $n(n + 1)$
 + Hexagonal: nothing to divide : 7th hexagonal number ==> 91
 given $n = 7$
 check polygonal(6,7)
@@ -335,7 +335,7 @@ check polygonal(8,12)
 - 3 × 12 − 2 = 34
 - 12 × 34 = 408
 tip Forgot one, or is it another shape? The formula under “Any shape” always works.
-## Any shape
+## Any Shape
 = {n(n − 1)/2} × (s − 2) + n
 @ $n$ = which number in the pattern
 @ $s$ = how many sides the shape has
@@ -349,7 +349,7 @@ check polygonal(9,8)
 - 9 − 2 = 7 ; 28 × 7 = 196
 3. Add $n$.
 - 196 + 8 = 204
-table Memorize the sides : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8 ; nonagonal > 9 ; decagonal > 10
+table Memorize the Sides : triangular > 3 ; square > 4 ; pentagonal > 5 ; hexagonal > 6 ; heptagonal > 7 ; octagonal > 8 ; nonagonal > 9 ; decagonal > 10
 + Ten sides : 5th decagonal number ==> 85
 given $n = 5$, $s = 10$
 check polygonal(10,5)
@@ -363,7 +363,7 @@ check polygonal(5,6)
 - 5 − 2 = 3 ; 15 × 3 = 45
 - 45 + 6 = 51
 why Draw lines from the first corner to the others. They cut the shape into $s - 2$ triangles. Each one has $\frac{n(n - 1)}{2}$ dots, and one line of $n$ dots is left.
-## Two triangular numbers
+## Two Triangular Numbers
 find sum of two triangular numbers, triangular numbers in a row
 = $\frac{n(n - 1)}{2} + \frac{n(n + 1)}{2} = n^2$
 when Two triangular numbers in a row are added
@@ -391,10 +391,10 @@ find partial fractions
 = $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
 when All numerators are the same, and the denominators link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
-learn Why the middle cancels
+learn Why the Middle Cancels
 say Split each fraction into a difference. Then −{1/2} and +{1/2} cancel, and so do −{1/3} and +{1/3}.
 show {1/2} + {1/6} + {1/12} ; = (1 − {1/2}) + ({1/2} − {1/3}) + ({1/3} − {1/4}) ; = 1 − {1/4} = {3/4}
-learn When the steps are larger
+learn When the Steps Are Larger
 say With steps of 2, each difference is twice as large as the fraction, so take half at the end. The second formula does that for you.
 show 1 − {1/3} = {2/3} = 2 × {1/1 × 3}
 ? {1/2} + {1/6} + {1/12} + {1/20} ==> {4/5}
@@ -439,16 +439,16 @@ check range(2,10).reduce((p,n)=>p*(1-1/(n*n)),1)
 > The same thing repeats inside itself forever. Call all of it $x$, and find $x$ again inside.
 inside Infinite roots and fractions
 find infinite roots, nested roots, nested radicals, infinite fractions, endless roots
-## Why it works
+## Why It Works
 = $x = \sqrt{6 + \sqrt{6 + \sqrt{6 + \dots}}}$
-learn The inside equals the whole
+learn The Inside Equals the Whole
 say Cover the first 6 and its root sign. What is left goes on forever, just like the whole thing. So it is the same number.
 show $x = \sqrt{6 + x}$
-learn Solve the equation
+learn Solve the Equation
 say Square both sides, and look for the number that fits. −2 fits too, but a root is never negative, so take the positive one.
 show $x^2 = 6 + x$ ; 3^2 = 6 + 3
 say So $x$ is 3, and the whole endless root is just 3.
-learn It works for fractions too
+learn It Works for Fractions Too
 say Any pattern that starts over inside itself can be found this way.
 show $x = 2 + \frac{3}{2 + \frac{3}{2 + \dots}} = 2 + \frac{3}{x}$
 ## Roots with + or −
@@ -496,7 +496,7 @@ check 5
 - $x = \sqrt[3]{25x}$
 - $x^3 = 25x$
 - $x^2 = 25$, so $x = 5$
-## Continued fractions
+## Continued Fractions
 find endless fraction, infinite fraction, golden ratio
 = $x = a + \frac{b}{x}$ means $x^2 - ax = b$
 when A fraction has the same fraction inside it, forever. This is a **continued fraction**

@@ -303,7 +303,7 @@ const review = async (entry, getSolutions) => {
   const { score, ...rest } = grade(entry);
   const early = {
     contest: entry.contest,
-    title: entry.contest ? "Competition" : "Practice test",
+    title: entry.contest ? "Competition" : "Practice Test",
     results_at: new Date(Date.now() + 5 * HOUR).toISOString(),
     score,
     points: POINTS[entry.subject],

@@ -48,7 +48,7 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
  */
 export default function PrivacyScreen() {
   return (
-    <PlainPage title="Privacy policy" parent="/" isText>
+    <PlainPage title="Privacy Policy" parent="/" isText>
       <View className="gap-3">
         <Text className="text-soft">Last updated: December 29, 2026</Text>
         <Paragraph>
@@ -67,7 +67,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </View>
 
-      <Section title="Who we are">
+      <Section title="Who We Are">
         <Paragraph>
           {COMPANY} runs NumBlitz. Shanth Koka answers all questions about
           privacy.
@@ -75,7 +75,7 @@ export default function PrivacyScreen() {
         <ContactDetails />
       </Section>
 
-      <Section title="Parents and accounts">
+      <Section title="Parents and Accounts">
         <Paragraph>
           Before a child can join our competitions, we ask a parent or guardian
           for permission by email. The math tutor needs a permission of its own.
@@ -91,7 +91,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="What we save, and why">
+      <Section title="What We Save, and Why">
         <Rows
           rows={[
             [
@@ -185,7 +185,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="What others can see">
+      <Section title="What Others Can See">
         <Paragraph>
           After a competition ends, people who are signed in can see the
           results: the child’s first name and last initial, such as “Maya P.”,
@@ -198,7 +198,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="Companies that help us">
+      <Section title="Companies That Help Us">
         <Paragraph>
           They receive only what they need to do this work for us. This is the
           full list.
@@ -240,7 +240,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="A parent’s permission for competitions">
+      <Section title="A Parent’s Permission for Competitions">
         <Paragraph>
           A parent registers a child from the child’s account, with the child’s
           name and grade and the parent’s email. We email the parent a 6-digit
@@ -260,7 +260,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="A parent’s permission for the tutor">
+      <Section title="A Parent’s Permission for the Tutor">
         <Paragraph>
           The tutor is an AI, not a person. Before a student can use it, we
           email a parent or guardian a 6-digit code, with what we save and who
@@ -282,7 +282,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="What parents can do">
+      <Section title="What Parents Can Do">
         <Rows
           rows={[
             [
@@ -313,7 +313,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="Keeping it safe">
+      <Section title="Keeping It Safe">
         <Paragraph>
           Information travels encrypted and is stored encrypted. Each account
           can read only its own scores. Children’s competition names and tests
@@ -323,7 +323,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="How long we keep it">
+      <Section title="How Long We Keep It">
         <Paragraph>
           This is our written retention policy. We keep a child’s information
           only while it is needed for the reason given here, and never forever.

@@ -62,7 +62,7 @@ export default function PastQuizScreen() {
               router.push(trickPath(trick));
             }}
           >
-            See the steps
+            See the Steps
           </Button>
         )
       }

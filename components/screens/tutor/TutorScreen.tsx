@@ -107,7 +107,7 @@ const Conversation = ({
           >
             <IconButton
               icon={Menu}
-              label="Past chats"
+              label="Past Chats"
               color="#121014"
               className="-ml-2"
               onPress={onPastChats}
@@ -117,7 +117,7 @@ const Conversation = ({
               aria-level={1}
               className="flex-1 text-[22px] leading-7 text-ink font-bold"
             >
-              Math tutor
+              Math Tutor
             </Text>
             {!chat && !isLoading && (
               <AccountButton color="#121014" className="-mr-2.5" />
@@ -130,7 +130,7 @@ const Conversation = ({
                   onNew();
                 }}
               >
-                New chat
+                New Chat
               </Button>
             )}
           </View>
@@ -216,7 +216,7 @@ const Conversation = ({
               photo={say.variables?.photo ?? null}
               onPress={({ text, photo }) => void send(text, photo)}
             >
-              Send again
+              Send Again
             </CarryButton>
           )}
         </View>

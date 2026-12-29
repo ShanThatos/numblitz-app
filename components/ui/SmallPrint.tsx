@@ -20,7 +20,7 @@ export const SmallPrint = ({ className }: { className?: string }) => (
     )}
   >
     <Link href="/privacy" className="py-1">
-      <Text className={cn(STYLE, "underline")}>Privacy policy</Text>
+      <Text className={cn(STYLE, "underline")}>Privacy Policy</Text>
     </Link>
     <Feedback className={cn(STYLE, "underline")} />
     <Text className={STYLE}>

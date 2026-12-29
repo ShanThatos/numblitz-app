@@ -47,7 +47,7 @@ const pressDelete = async () => {
 };
 const openAndDelete = async () => {
   await render(<DeleteAccount onDeleted={onDeleted} />);
-  await fireEvent.press(screen.getByText("Delete account"));
+  await fireEvent.press(screen.getByText("Delete Account"));
   await act(() => {
     jest.advanceTimersByTime(5000);
   });
@@ -112,9 +112,9 @@ test("leads to the page for the code where a parent gave an email", async () => 
   mockEmail = "parent@x.test";
   useAccountFrom("google");
   await render(<DeleteAccount onDeleted={onDeleted} />);
-  await fireEvent.press(screen.getByText("Delete account"));
+  await fireEvent.press(screen.getByText("Delete Account"));
   expect(mockPush).toHaveBeenCalledWith("/profile/delete");
-  expect(screen.queryByText("Delete your account?")).toBeNull();
+  expect(screen.queryByText("Delete Your Account?")).toBeNull();
   expect(mockCalls).toEqual([]);
   mockEmail = null;
 });

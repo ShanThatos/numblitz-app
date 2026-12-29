@@ -22,7 +22,7 @@ export default function TakeCustomQuizScreen() {
   const start = useCallback(() => startCustomQuiz(id), [id]);
   return (
     <TestScreen
-      title="Custom quiz"
+      title="Custom Quiz"
       start={start}
       keeper={KEEPER}
       parent={`/custom-quiz?id=${id}`}

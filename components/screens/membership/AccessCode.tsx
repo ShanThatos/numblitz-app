@@ -60,7 +60,7 @@ export const AccessCode = ({
   return (
     <View className="gap-3">
       <TextField
-        label="Membership code"
+        label="Membership Code"
         autoFocus={!opensFirst}
         onChangeText={(text) => {
           setCode(text);
@@ -74,7 +74,7 @@ export const AccessCode = ({
       />
       <Problem>{problem}</Problem>
       <Button look="outline" loading={isSending} onPress={() => void send()}>
-        Use this code
+        Use This Code
       </Button>
     </View>
   );

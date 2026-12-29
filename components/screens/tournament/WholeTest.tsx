@@ -54,7 +54,7 @@ const Choices = ({ question }: { question: ReviewedQuestion }) => {
             </View>
             {(isRight || isPicked) && (
               <Text className="text-[15px] text-soft">
-                {isPicked ? "Your answer" : "Right answer"}
+                {isPicked ? "Your Answer" : "Right Answer"}
               </Text>
             )}
           </View>
@@ -76,7 +76,7 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
       }}
     >
       <Text numberOfLines={1} className="shrink text-[15px] font-semibold">
-        Learn the trick: {trick.title}
+        Learn the Trick: {trick.title}
       </Text>
       <ChevronRight size={18} strokeWidth={2.4} color={colors.fg} />
     </Pressable>
@@ -194,7 +194,7 @@ type Shown = "all" | "missed" | "slowest";
 /** Where the time went, then every question of a test with its answer and solution. */
 export function WholeTest({
   review,
-  title = "The whole test",
+  title = "The Whole Test",
 }: {
   review: QuestionsReview & Partial<Pick<TestReview, "reached" | "time">>;
   title?: string;
@@ -220,7 +220,7 @@ export function WholeTest({
         <View className="gap-2.5">
           <View className="flex-row items-baseline justify-between gap-3">
             <Text role="heading" aria-level={2} className="text-xl font-bold">
-              Your time: {clock(time)}
+              Your Time: {clock(time)}
             </Text>
             <Text className="text-[15px] text-soft">
               about {duration(Math.max(1, Math.round(time / reached)))} each
@@ -245,7 +245,7 @@ export function WholeTest({
               ? [{ key: "missed" as const, label: `Missed ${count("missed")}` }]
               : []),
             ...(lists.slowest.length
-              ? [{ key: "slowest" as const, label: "Took longest" }]
+              ? [{ key: "slowest" as const, label: "Took Longest" }]
               : []),
           ]}
           active={shown}

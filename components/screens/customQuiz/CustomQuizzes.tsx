@@ -28,7 +28,7 @@ export const CustomQuizzes = ({
         rows={[
           {
             key: "new",
-            title: "New custom quiz",
+            title: "New Custom Quiz",
             note: `Pick up to ${MOST_QUIZ_TOPICS.toString()} topics`,
             href: "/custom-quiz/new",
           },
@@ -51,7 +51,7 @@ export const CustomQuizzes = ({
             setIsAll(true);
           }}
         >
-          {`See all ${quizzes.length.toString()}`}
+          {`See All ${quizzes.length.toString()}`}
         </Button>
       )}
     </View>

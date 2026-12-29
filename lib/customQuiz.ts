@@ -12,7 +12,7 @@ export const quizName = (
     topics.flatMap(
       ({ name }) => tricks?.find((trick) => trick.name === name)?.title ?? [],
     ),
-  ) || "Custom quiz";
+  ) || "Custom Quiz";
 
 const percent = (right: number, all: number) =>
   Math.round((right * 100) / Math.max(all, 1));

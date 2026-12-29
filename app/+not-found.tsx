@@ -15,7 +15,7 @@ export default function NotFoundScreen() {
           router.replace("/");
         }}
       >
-        See all tricks
+        See All Tricks
       </Button>
     </View>
   );

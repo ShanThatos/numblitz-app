@@ -46,7 +46,7 @@ export const PastTests = ({
             setIsAll(true);
           }}
         >
-          {`Show all ${tests.length.toString()}`}
+          {`Show All ${tests.length.toString()}`}
         </Button>
       )}
     </View>

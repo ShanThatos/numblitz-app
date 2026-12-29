@@ -53,7 +53,7 @@ export default function CustomQuizResultsScreen() {
                   onPress={goBack}
                 />
                 <Text className="shrink pr-2.5 text-right text-ink font-semibold">
-                  Custom quiz
+                  Custom Quiz
                 </Text>
               </View>
               <View className="flex-row flex-wrap items-end gap-x-3.5 gap-y-1">
@@ -84,7 +84,7 @@ export default function CustomQuizResultsScreen() {
                 router.replace(`/custom-quiz/take?id=${review.quiz}`);
               }}
             >
-              Try new problems
+              Try New Problems
             </Button>
           }
         >
@@ -96,7 +96,7 @@ export default function CustomQuizResultsScreen() {
                   aria-level={2}
                   className="text-xl font-bold"
                 >
-                  By topic
+                  By Topic
                 </Text>
                 <LinkRows
                   rows={topics.map(({ name, right, count, trick }) => ({
@@ -108,7 +108,7 @@ export default function CustomQuizResultsScreen() {
                 />
               </View>
             )}
-            <WholeTest review={review} title="The whole quiz" />
+            <WholeTest review={review} title="The Whole Quiz" />
           </View>
         </SplitPage>
       )}

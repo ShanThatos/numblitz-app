@@ -103,7 +103,7 @@ export function ScoreList({
           <Link href="/profile/history" asChild>
             <Pressable className="min-h-[50px] flex-row items-center gap-3 border-t border-line pl-4 pr-3 active:opacity-70">
               <Text className="flex-1 font-semibold">
-                See all {scores.length} quizzes
+                See All {scores.length} Quizzes
               </Text>
               <ChevronRight size={22} color={colors.soft} />
             </Pressable>
@@ -117,7 +117,7 @@ export function ScoreList({
             setShown(shown + PAGE);
           }}
         >
-          Show more
+          Show More
         </Button>
       )}
     </View>

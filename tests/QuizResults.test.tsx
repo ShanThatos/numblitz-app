@@ -77,7 +77,7 @@ test("scores unanswered problems as skipped", async () => {
   screen.getByText("50%");
   screen.getByText("2 right");
   screen.getByText("1 wrong, 1 skipped");
-  screen.getByText("1:30 total");
+  screen.getByText("1:30 Total");
   screen.getByText("about 30 seconds each");
 });
 
@@ -100,7 +100,7 @@ test("doesn't save results again when their page is loaded again", async () => {
 test("copes with time running out before any answer", async () => {
   await render(resultsPage([], { time: 300, timeRanOut: true }));
   screen.getByText("0%");
-  screen.getByText("Time ran out");
+  screen.getByText("Time Ran Out");
   screen.getByText("0 of 4 reached");
 });
 
@@ -135,7 +135,7 @@ test("saves once the session has loaded", async () => {
   const insert = mockInsert(() => Promise.resolve());
   const view = await render(resultsPage(["$5$"]));
   expect(insert).not.toHaveBeenCalled();
-  expect(screen.queryByText("Sign in")).toBeNull();
+  expect(screen.queryByText("Sign In")).toBeNull();
   mockSession(signedIn);
   await view.rerender(resultsPage(["$5$"]));
   expect(insert).toHaveBeenCalledTimes(1);
@@ -185,7 +185,7 @@ test("lets the user try again when saving fails", async () => {
   await screen.findByText(/wasn’t saved/);
 
   insert.mockReturnValue({ throwOnError: () => Promise.resolve() });
-  await fireEvent.press(screen.getByText("Try again"));
+  await fireEvent.press(screen.getByText("Try Again"));
   await settle();
   expect(insert).toHaveBeenCalledTimes(2);
   expect(screen.queryByText(/wasn’t saved/)).toBeNull();
@@ -195,7 +195,7 @@ test("lets the user try again when saving fails", async () => {
 test("asks a signed-out user to sign in instead of saving", async () => {
   const insert = mockInsert(() => Promise.resolve());
   await render(resultsPage(["$5$"]));
-  await fireEvent.press(screen.getByText("Sign in"));
+  await fireEvent.press(screen.getByText("Sign In"));
   expect(mockPush).toHaveBeenCalledWith("/profile");
   expect(insert).not.toHaveBeenCalled();
 });
@@ -203,7 +203,7 @@ test("asks a signed-out user to sign in instead of saving", async () => {
 test("offers only the missed problems again after a good score", async () => {
   const onRedo = jest.fn();
   await render(resultsPage(["$5$", "$5$", "$5$", "$6$"], { onRedo }));
-  await fireEvent.press(screen.getByText("Redo this one"));
+  await fireEvent.press(screen.getByText("Redo This One"));
   expect(onRedo).toHaveBeenCalledWith([problems[3]]);
 });
 
@@ -224,10 +224,10 @@ test("shows how to work out a missed problem, when asked", async () => {
   ]);
   expect(screen.queryByText("Count on from 2.")).toBeNull();
   // The first miss has no steps, so there is one button.
-  await fireEvent.press(screen.getByText("Show the steps"));
+  await fireEvent.press(screen.getByText("Show the Steps"));
   for (const text of ["Adding", "Count on from 2.", "The regular way"])
     screen.getByText(text);
-  await fireEvent.press(screen.getByText("Hide the steps"));
+  await fireEvent.press(screen.getByText("Hide the Steps"));
   expect(screen.queryByText("Count on from 2.")).toBeNull();
 });
 
@@ -237,9 +237,9 @@ test("opens one section at a time", async () => {
   ];
   mockSteps.mockReturnValue([stepsOf("First way."), stepsOf("Second way.")]);
   await render(resultsPage(["$5$", "$6$", "$7$", "$5$"]));
-  await fireEvent.press(screen.getAllByText("Show the steps")[0]);
+  await fireEvent.press(screen.getAllByText("Show the Steps")[0]);
   screen.getByText("First way.");
-  await fireEvent.press(screen.getByText("Show the steps"));
+  await fireEvent.press(screen.getByText("Show the Steps"));
   expect(screen.queryByText("First way.")).toBeNull();
   screen.getByText("Second way.");
   await fireEvent.press(screen.getByText("2 right answers"));

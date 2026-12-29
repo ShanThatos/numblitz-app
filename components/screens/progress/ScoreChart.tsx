@@ -53,7 +53,7 @@ const Key = ({ isCompetition }: { isCompetition: boolean }) => {
         )}
       </Svg>
       <Text className="text-[15px] text-soft">
-        {isCompetition ? "Competition" : "Practice test"}
+        {isCompetition ? "Competition" : "Practice Test"}
       </Text>
     </View>
   );

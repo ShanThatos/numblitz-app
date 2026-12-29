@@ -2,50 +2,50 @@
 > The words that people use for earning, saving, borrowing and spending money.
 inside Income, budget, asset, principal
 find financial literacy, personal finance, money words, vocabulary, income, expense, asset, liability, revenue, credit, debit
-## Income & expenses
+## Income & Expenses
 find fixed expense, variable expense, needs, wants, budget, income, expense
-learn Money comes in, and money goes out
+learn Money Comes In, and Money Goes Out
 say **Income** is money that you earn or receive, such as pay or an allowance. An **expense** is something you spend money on, such as food or rent.
-learn Fixed or variable
+learn Fixed or Variable
 say A **fixed expense** is the same every month, such as rent. A **variable expense** changes from month to month, such as groceries or electricity.
-learn A budget is a plan
+learn A Budget Is a Plan
 say A **budget** lists your income, and what you want to spend and save. A good budget pays for needs, such as food and a home, before wants, such as games.
 table Memorize : Income > Money comes in ; Expense > Money goes out ; Fixed > Same every month ; Variable > Changes
 ## Earning
 find gross, net, take-home pay, salary, wage, commission, hourly wage
-learn How people are paid
+learn How People Are Paid
 say An **hourly wage** is the pay for one hour of work. A **salary** is a fixed amount for a whole year. A **commission** is a percent of what you sell.
-learn Gross and net
+learn Gross and Net
 say **Gross income** is everything you earn, before taxes. **Net income** is what is left after taxes. It is also called take-home pay.
 show $\text{net income} = \text{gross income} - \text{taxes}$
 table Memorize : Hourly wage > Pay for one hour ; Salary > Pay for one year ; Commission > Percent of your sales ; Gross > Before taxes ; Net > After taxes
 ## Taxes
 find income tax, payroll tax, sales tax, property tax
-learn Four kinds of taxes
+learn Four Kinds of Taxes
 say Taxes are money that people pay to the government, for things such as schools and roads. The name mostly says what is taxed.
 say **Income tax** is on the money you earn. **Payroll tax** is on wages too, and pays for Social Security and Medicare. **Sales tax** is added to the price when you buy something. **Property tax** is on land and houses that you own.
 table Memorize : Income tax > Money you earn ; Payroll tax > Wages, for Social Security ; Sales tax > Things you buy ; Property tax > Land and houses
-## Banks & loans
+## Banks & Loans
 find deposit, withdrawal, balance, principal, interest, interest rate, loan, debit card, credit card, credit report
-learn A bank account
+learn A Bank Account
 say A **deposit** puts money into an account. A **withdrawal** takes money out. The **balance** is how much is in there now.
-learn Principal and interest
+learn Principal and Interest
 say The **principal** is the money that is saved or borrowed at the start. **Interest** is extra money, paid for using it. The bank pays you interest on savings. You pay the bank interest on a **loan**, which is money that you borrow.
 say The **interest rate** is the percent of the principal that is paid as interest each year. **Simple interest** is paid only on the principal. **Compound interest** is also paid on earlier interest.
-learn Debit or credit
+learn Debit or Credit
 say A **debit card** takes money out of your own account right away. A **credit card** borrows the money, and you pay it back later. A **credit report** is the record of how well you pay back what you borrow.
 table Memorize : Deposit > Goes in ; Withdrawal > Comes out ; Principal > Money at the start ; Interest > Extra money ; Interest rate > Percent for each year ; Debit > Your own money ; Credit > Borrowed money
 ## Business
 find revenue, profit, loss, markup, discount, break even
-learn Revenue is not profit
+learn Revenue Is Not Profit
 say **Revenue** is all the money that sales bring in. **Profit** is what is left after paying the costs. If the costs are higher than the revenue, the business has a **loss**. At the **break-even point** there is neither.
 show $\text{profit} = \text{revenue} - \text{costs}$
-learn Markup and discount
+learn Markup and Discount
 say A store sells a lamp for more than it paid. What it adds is the **markup**. In a sale it takes something off the price. That is the **discount**.
 table Memorize : Revenue > Money from sales ; Profit > Revenue minus costs ; Markup > Added to the cost ; Discount > Taken off the price
-## Net worth
+## Net Worth
 find asset, liability, assets, liabilities, debt
-learn What you own and what you owe
+learn What You Own and What You Owe
 say An **asset** is something valuable that you own, such as savings, a car or a house. A **liability** is money that you owe, such as a loan or an unpaid credit card bill.
 say **Net worth** is everything you own minus everything you owe.
 show $\text{net worth} = \text{assets} - \text{liabilities}$
@@ -55,15 +55,15 @@ table Memorize : Asset > You own it ; Liability > You owe it
 > Gross income is everything you earn. Net income is what you keep after taxes.
 inside Wages, commission, taxes
 find income, gross pay, net pay, take-home pay, wage, salary, commission, overtime, time and a half, payroll tax, income tax
-## Gross or net
+## Gross or Net
 = $\text{net} = \text{gross} - \text{taxes}$
 picture paycheck : The whole bar is the gross income
-learn Gross is the whole, net is what is left
+learn Gross Is the Whole, Net Is What Is Left
 say Someone earns 3000 dollars a month. That is the **gross income**. If 600 dollars go to taxes, 2400 dollars are left. That is the **net income**, or take-home pay.
 show 3000 − 600 = 2400
-learn Which taxes?
+learn Which Taxes?
 say **Income tax** and **payroll tax** are taken out before you get your pay. Payroll tax pays for Social Security and Medicare.
-## Wages & overtime
+## Wages & Overtime
 find hourly wage, overtime, time and a half, salary, monthly
 = $\text{gross pay} = \text{hourly wage} \times \text{hours}$
 ? A job pays 16 dollars an hour, and time and a half above 40 hours a week. What is the gross pay for 45 hours? ==> 760
@@ -101,7 +101,7 @@ check 2500*.06
 check 300+4000*.025
 - 4000 × .025 = 100
 - 300 + 100 = 400
-## Taxes taken out
+## Taxes Taken Out
 find net income, tax, percent for taxes
 = $\text{net} = (100\% - \text{tax percent}) \times \text{gross}$
 ? A gross income is 3500 dollars, and 20% goes to taxes. What is the net income? ==> 2800
@@ -118,7 +118,7 @@ check 2600*.85
 check 2900-310-220
 - 310 + 220 = 530
 - 2900 − 530 = 2370
-## Net to gross
+## Net to Gross
 find find the gross income, before taxes
 = $\text{gross} = \text{net} \div (100\% - \text{tax percent})$
 ? After 25% is taken out for taxes, 2700 dollars are left. What is the gross income? ==> 3600
@@ -141,15 +141,15 @@ tip Adding 25% to 2700 is wrong, because the 25% was a part of the gross income.
 > Add what comes in, and subtract what goes out.
 inside Accounts, savings goals, net worth
 find budget, balance, check register, checking account, savings goal, net worth, deposit, withdrawal, asset, liability
-## What a budget is
+## What a Budget Is
 = $\text{income} - \text{expenses} = \text{savings}$
 picture budget : A budget for 2000 dollars a month
-learn A budget is a plan
+learn A Budget Is a Plan
 say A **budget** starts with your net income. Then it says how much goes to rent, food and everything else, and how much you save. The parts must add up to the whole income.
 show 800 + 400 + 400 + 400 = 2000
-learn When it does not add up
+learn When It Does Not Add Up
 say If the expenses are higher than the income, the budget is not balanced. Then you need to earn more or spend less.
-## Bank account
+## Bank Account
 find check register, balance, deposit, withdrawal, checking account
 = $\text{new} = \text{old} + \text{deposits} - \text{withdrawals}$
 ? An account has 240 dollars. After a deposit of 85 dollars and a withdrawal of 130 dollars, what is the balance? ==> 195
@@ -166,7 +166,7 @@ check 500+100-200
 check 90+20-125
 - 90 + 20 = 110
 - 110 − 125 = −15. The account is overdrawn: you owe the bank 15 dollars
-## What is left
+## What Is Left
 find savings, left over, monthly budget
 = $\text{left} = \text{net income} - \text{expenses}$
 ? A net income is 3200 dollars a month. The budget has 1400 dollars for rent, 450 for food and 850 for everything else. How much is left to save? ==> 500
@@ -183,7 +183,7 @@ check 150-75
 check 2500-2600
 - 1300 + 700 + 600 = 2600
 - 2500 − 2600 = −100, so 100 dollars are missing
-## Percent of a budget
+## Percent of a Budget
 find percent of income, percent for rent
 = $\text{percent} = \frac{\text{part}}{\text{net income}} \times 100$
 ? Rent is 900 dollars of a net income of 3000 dollars. What percent is that? ==> 30%
@@ -200,7 +200,7 @@ check 160/3200
 check 2400*.15
 - 15% = .15
 - 2400 × .15 = 360
-## Savings goal
+## Savings Goal
 find saving, how many weeks, goal
 = $\text{weeks} = \frac{\text{price} - \text{what you have}}{\text{savings each week}}$
 ? A bike costs 240 dollars, and you have 60. How many weeks does it take if you save 15 dollars a week? ==> 12
@@ -217,7 +217,7 @@ check 200/25
 check Math.ceil(120/25)
 - 170 − 50 = 120
 - 120 ÷ 25 is more than 4, so 5 weeks
-## Net worth
+## Net Worth
 find asset, liability, assets, liabilities, debt
 = $\text{net worth} = \text{assets} - \text{liabilities}$
 @ assets = what you own, liabilities = what you owe
@@ -244,12 +244,12 @@ check 4000-1500
 > A discount comes off the price. Tax and tips go on top.
 inside Sale price, total, price before
 find discount, sale, sale price, percent off, tax, sales tax, tip, gratuity, total, original price
-## Add or subtract
+## Add or Subtract
 = $\text{discount} = \text{percent} \times \text{price}$
 = $\text{tax or tip} = \text{percent} \times \text{price}$
-learn Down or up?
+learn Down or Up?
 say Each one is a percent of the price. A **discount** makes the price lower, so subtract it. **Sales tax** goes to the government, and a **tip** thanks someone for good service. Both make you pay more, so add them.
-learn One multiplication is enough
+learn One Multiplication Is Enough
 say The whole price is 100%. At 25% off you pay 75% of it. With 6% tax you pay 106% of it.
 show 80 × .75 = 60 ; 50 × 1.06 = 53
 ## Discount
@@ -273,7 +273,7 @@ check 40*.85
 check 45*.6
 - 10% is 45 ÷ 10 = 4.50
 - 60% is 6 times that: 4.50 × 6 = 27
-## Tax & tips
+## Tax & Tips
 find sales tax, tip, gratuity, total
 = $\text{total} = \text{price} + \text{tax or tip}$
 ? A 70 dollar lamp has 6% sales tax. What is the total? ==> 74.20
@@ -291,7 +291,7 @@ check 35*1.2
 - 10% is 3.50, so 20% is 3.50 × 2 = 7
 - 35 + 7 = 42
 tip Cents need two places: 74.20, not 74.2.
-## Discount, then tax
+## Discount, Then Tax
 find discount and tax, final price
 ? An 80 dollar bike is 25% off, plus 5% sales tax. What is the total? ==> 63
 check 80*.75*1.05
@@ -312,7 +312,7 @@ check 200*.7*1.1
 - 140 × .1 = 14
 - 140 + 14 = 154
 why Never add or subtract the two percents. 20% off and 10% tax are not 10% off, because each is a percent of another price.
-## Price before
+## Price Before
 find original price, regular price, old price, before the discount, before tax
 = $\text{old price} = \frac{\text{sale price}}{100\% - \text{percent off}}$
 ? At 20% off, a game costs 36 dollars. What did it cost before? ==> 45
@@ -335,14 +335,14 @@ tip Adding 20% to 36 is wrong. The 20% was a part of the old price, which was hi
 > Profit is what a business keeps after paying its costs.
 inside Costs, revenue, break even
 find profit, loss, revenue, cost, markup, break even, break-even point, selling price
-## Cost, price & profit
+## Cost, Price & Profit
 = $\text{profit} = \text{revenue} - \text{costs}$
-learn Three words to tell apart
+learn Three Words to Tell Apart
 say **Costs** are what a business spends. **Revenue** is all the money that its sales bring in. **Profit** is what is left of the revenue after paying the costs.
-learn When the costs are higher
+learn When the Costs Are Higher
 say Then there is nothing left, and the business has a **loss**.
 show $\text{loss} = \text{costs} - \text{revenue}$
-## Profit & loss
+## Profit & Loss
 find profit, loss, revenue
 = $\text{profit} = \text{revenue} - \text{costs}$
 ? Someone buys 20 plants for 90 dollars in all, and sells each of them for 7 dollars. What is the profit? ==> 50
@@ -379,7 +379,7 @@ check 12*1.25
 check 80*1.6
 - 100% + 60% = 160% = 1.6
 - 80 × 1.6 = 128
-## Percent or cost
+## Percent or Cost
 find find the markup percent, find the cost, before markup
 = $\text{markup percent} = \frac{\text{markup}}{\text{cost}} \times 100$
 = $\text{cost} = \frac{\text{selling price}}{100\% + \text{markup percent}}$
@@ -398,7 +398,7 @@ check 18/1.5
 - 100% + 50% = 150% ; $1.5x = 18$
 - 18 ÷ 1.5 = 12
 tip Put the markup over the cost, not over the selling price.
-## Break even
+## Break Even
 find break even, break-even point, fixed cost
 = $\text{number to sell} = \frac{\text{fixed costs}}{\text{price} - \text{cost of each}}$
 ? Tools to make mugs cost 120 dollars. Each mug costs 3 dollars to make and sells for 8 dollars. How many must be sold to break even? ==> 24
@@ -421,18 +421,18 @@ why Each mug sold pays for its own 3 dollars, and 5 dollars more go toward the t
 > Simple interest is a percent of the principal, and it is the same every year.
 inside Interest, rate, time, loans
 find interest, simple interest, principal, interest rate, I = Prt, bank, savings, loan
-## What interest is
+## What Interest Is
 = $I = Prt$
 @ $I$ = interest, $P$ = principal, $r$ = yearly rate as a decimal, $t$ = time in years
-learn What is interest?
+learn What Is Interest?
 say Interest is money paid for using someone else’s money. A bank pays you interest on your savings. You pay interest when you borrow. The money at the start is the **principal**.
-learn Simple means only on the principal
+learn Simple Means Only on the Principal
 say 500 dollars at 4% simple interest earn 4% of 500 each year. That is 20 dollars in the first year, and 20 dollars again in every other year.
 show 500 × .04 = 20 ; 500 × .04 × 3 = 60
-learn Interest or total?
+learn Interest or Total?
 say The **interest** is only the extra money. The **total** is the principal and the interest together, so read closely which one is asked.
 show $A = P + I = P(1 + rt)$
-## Interest & total
+## Interest & Total
 find total, balance, months
 = $I = Prt$
 = $A = P + I$
@@ -451,7 +451,7 @@ check 700+105
 - 3% = .03, and $t = 5$
 - 700 × .03 × 5 = 105 ; 700 + 105 = 805
 tip In your head: 3 years at 4% are 12%. So 600 dollars earn 12% of 600, which is 6 × 12 = 72.
-## Rate, time or principal
+## Rate, Time or Principal
 find find the rate, find the time, find the principal
 = $r = \frac{I}{Pt}$
 = $t = \frac{I}{Pr}$
@@ -498,17 +498,17 @@ tip A longer loan has smaller payments, but it costs more interest in all.
 > With compound interest, the interest earns interest too.
 inside Yearly, monthly, Rule of 72
 find interest, compound interest, compounded, annually, semiannually, quarterly, monthly, rule of 72, APR, principal
-## Interest on interest
+## Interest on Interest
 = $A = P(1 + r)^t$
 @ $A$ = total, $P$ = principal, $r$ = yearly rate as a decimal, $t$ = years
 picture interest : 100 dollars at 50% a year
-learn Interest on interest
+learn Interest on Interest
 say 100 dollars at 10% earn 10 dollars in the first year. Then there are 110 dollars, and the second year pays 10% of 110. That is 11 dollars, one more than with simple interest. **Compounded** yearly means that interest is added to the account once a year, and then earns interest too.
 show 100 × 1.1 = 110 ; 110 × 1.1 = 121
-learn Why a power?
+learn Why a Power?
 say At 10% a year, each year ends with 110% of what was there before. So you multiply by 1.1 once for every year.
 show 100 × 1.1 × 1.1 × 1.1 = 100 × 1.1^3
-## Compounded yearly
+## Compounded Yearly
 find annually, total, interest earned
 = $A = P(1 + r)^t$
 = $\text{interest} = A - P$
@@ -526,7 +526,7 @@ check 1000*1.1**3
 check 500*1.44-500
 - 1 + .2 = 1.2
 - 500 × 1.2 × 1.2 = 720 ; 720 − 500 = 220
-## More than once a year
+## More than Once a Year
 find semiannually, quarterly, monthly, compounded twice a year, daily
 = $A = P\left(1 + \frac{r}{n}\right)^{nt}$
 @ $n$ = how many times a year interest is added
@@ -554,7 +554,7 @@ check 4*3
 - 4 × 3 = 12
 - So the account grows 12 times
 table Memorize : Annually > Once a year ; Semiannually > 2 times a year ; Quarterly > 4 times a year ; Monthly > 12 times a year
-## Simple or compound?
+## Simple or Compound?
 find compare simple and compound interest, difference
 = $\text{difference after 2 years} = P \times r \times r$
 ? How much more do 600 dollars earn in 2 years at 10% with compound interest than with simple interest? ==> 6

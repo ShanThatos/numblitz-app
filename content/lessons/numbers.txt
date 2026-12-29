@@ -2,18 +2,18 @@
 > Seven letters stand for numbers. Add their values, or subtract a small letter in front of a bigger one.
 inside To and from Roman
 find XIV, Arabic numerals
-## The letters
+## The Letters
 = MCDXXV = 1425
-learn What are Roman numerals?
+learn What Are Roman Numerals?
 say The Romans wrote numbers with letters, such as I for 1, V for 5 and X for 10. Our own numbers, such as 14, are called **Arabic numerals**.
-learn Add or subtract
+learn Add or Subtract
 say Bigger letters come first, and you add them. But a smaller letter in front of a bigger one is subtracted.
 show VI = 5 + 1 = 6 ; IV = 5 − 1 = 4
 say That happens only in the fours and nines. So 99 is XCIX, never IC.
-learn The same pattern for every digit
+learn The Same Pattern for Every Digit
 say These are 1 to 9. The tens work the same way with X, L and C, and the hundreds with C, D and M.
 show I, II, III, IV, V ; VI, VII, VIII, IX
-learn Memorize these letters
+learn Memorize These Letters
 say The other numbers are made from them.
 chart roman
 ## To Roman
@@ -60,7 +60,7 @@ check roman(444)==='CDXLIV'?444:0
 - CD XL IV
 - CD = 400 ; XL = 40 ; IV = 4
 - 400 + 40 + 4 = 444
-## Add, subtract, multiply
+## Add, Subtract, Multiply
 find adding Roman numerals
 when There is a sign between two Roman numerals
 ? XXXIII × XXII ==> 726
@@ -83,19 +83,19 @@ check 490+16
 inside Primes to 100, testing for primes
 find primes, composite numbers
 ## Primes to 100
-learn What is a prime number?
+learn What Is a Prime Number?
 say 7 is prime, because only 1 and 7 divide it. 6 is not, because 2 and 3 divide it too. A number like 6 is called **composite**.
-learn Memorize these 25
+learn Memorize These 25
 say 1 is not prime, because it has only one divisor. 2 is the only even prime, because 2 divides every other even number.
 chart primes
-## Is it prime?
+## Is It Prime?
 find test for primes, primality, square root
 = Test only the primes up to $\sqrt{n}$
 @ $n$ = the number you test
-learn Why stop at the square root?
+learn Why Stop at the Square Root?
 say Divisors come in pairs. In every pair of 36, one number is 6 or less, and 6 is $\sqrt{36}$. So if nothing up to the square root divides a number, nothing larger does.
 show 36 = 2 × 18 ; 36 = 3 × 12 ; 36 = 4 × 9 ; 36 = 6 × 6
-learn Why only primes?
+learn Why Only Primes?
 say If 6 divides a number, 2 and 3 divide it too. So after testing 2 and 3, you don’t need 4, 6, 8 or 9.
 ? Is 221 prime? ==> No
 check range(2,220).some(p=>221%p===0)?'No':'Yes'
@@ -126,21 +126,21 @@ tip Use the divisibility rules for 2, 3, 5 and 11. For 7 and 13, divide.
 > See if one number divides another, and often find the remainder, without dividing.
 inside Rules for 2 to 12, remainders
 find divisible by 2, divisible by 3, divisible by 4, divisible by 5, divisible by 6, divisible by 7, divisible by 8, divisible by 9, divisible by 10, divisible by 11, divisible by 12, divisibility tests
-## The rules
-learn What does divisible mean?
+## The Rules
+learn What Does Divisible Mean?
 say 84 is **divisible** by 7, because 84 ÷ 7 = 12 with nothing left over. You can also say that 7 divides 84.
-learn Why the last digits are enough
+learn Why the Last Digits Are Enough
 say 4 divides 100, so it divides any number of hundreds. Only the last two digits can leave something. 8 divides 1000, so it needs the last three.
 show 23897 = 238 × 100 + 97
-learn Why you add the digits
+learn Why You Add the Digits
 say 10, 100 and 1000 are each 1 more than a multiple of 9. So 700 leaves 7, and every digit leaves itself. The same is true for 3.
 show 700 = 7 × 99 + 7
-learn Why the signs change for 11
+learn Why the Signs Change for 11
 say 1 and 100 are 1 more than a multiple of 11, but 10 and 1000 are 1 less. So, from the right, you add one digit and subtract the next.
-learn Memorize these rules
+learn Memorize These Rules
 say They show if a number is divisible, without dividing the whole number.
 chart div
-## Is it divisible?
+## Is It Divisible?
 ? Does 9 divide 38547? ==> Yes
 check 38547%9===0?'Yes':'No'
 1. Pick the rule for the number you divide by.
@@ -192,7 +192,7 @@ check 35245%6
 - It is odd, so the remainder is 1, 3 or 5 ; 3 + 5 + 2 + 4 + 5 = 19, and 19 ÷ 3 = 6R1
 - Of 1, 3 and 5, only 1 leaves 1 when you divide by 3
 tip The rule for 7 doesn’t give the remainder, so divide by 7. For 9, skip digits that already make 9. In 146538, skip 1 and 8, then 4 and 5. That leaves 6 + 3 = 9, so the remainder is 0.
-## Missing digit
+## Missing Digit
 find find the digit
 ? The number $5n83$ is divisible by 9. Which digit is $n$? ==> 2
 check range(0,9).find(n=>(5083+100*n)%9===0)
@@ -213,22 +213,22 @@ check range(0,9).filter(n=>(7306+10*n)%4===0).pop()
 > Divisors, or factors, divide a number evenly. Break the number into primes first.
 inside Primes, counting divisors
 find factors, factors of a number
-## What a divisor is
+## What a Divisor Is
 = 12 = 2^2 × 3^1
-learn What is a divisor?
+learn What Is a Divisor?
 say A divisor divides a number with nothing left over. The divisors of 12 are 1, 2, 3, 4, 6 and 12. Factor is another word for divisor.
-learn Prime factorization
+learn Prime Factorization
 say Every whole number above 1 is a product of primes, in only one way. Writing it like that is called **prime factorization**. The next tab shows how to find it.
 show 12 = 2 × 2 × 3 = 2^2 × 3
-learn The primes make all the divisors
+learn The Primes Make All the Divisors
 say A divisor of 12 uses no 2, one 2 or two 2s. That is 1, 2 or 4. And it uses the 3, or not.
 box 1 , 3 by 1 , 2 , 4 > 1 , 2 , 4 ; 3 , 6 , 12
 show 3 × 2 = 6
 say Every divisor is in the box once: 3 choices for the 2s, times 2 choices for the 3. So you can count divisors without listing them.
-## Prime factorization
+## Prime Factorization
 find prime factors, factor tree
 picture factortree : 72 = 2 × 2 × 2 × 3 × 3
-learn Two ways to find it
+learn Two Ways to Find It
 say With a **factor tree**, split the number into any two factors, and keep splitting until only primes are left. Or divide by the smallest prime again and again, as in the steps below. Both ways end with the same primes.
 ? Prime factorization of 72 ==> 2^3 × 3^2
 check 8*9
@@ -259,7 +259,7 @@ check 3+2
 - 9 ÷ 3 ÷ 3 = 1
 - 72 = 2^3 × 3^2 ; 3 + 2 = 5
 tip Does a large number seem to have no more small factors? Once the prime you try is above its square root, the number is prime.
-## Number of divisors
+## Number of Divisors
 find number of divisors, number of factors
 = $n = p^a \times q^b \times \cdots$
 = $(a + 1) \times (b + 1) \times \cdots$
@@ -283,7 +283,7 @@ check divisors(72).length
 - 3 + 1 = 4 ; 2 + 1 = 3
 - 4 × 3 = 12
 tip 1 and the number itself count too.
-## Sum of divisors
+## Sum of Divisors
 find sum of factors
 = $n = p^a \times q^b$
 = $(1 + p + \dots + p^a) \times (1 + q + \dots + q^b)$
@@ -308,7 +308,7 @@ check total(divisors(30))
 - 3 × 4 × 6 = 72
 tip For powers of 2, the sum is 1 less than the next power: 1 + 2 + 4 + 8 = 15
 why Multiply out (1 + 2 + 4) × (1 + 7), and you get every divisor of 28 once.
-## Odd, even & square
+## Odd, Even & Square
 find odd divisors, even divisors, divisors that are squares
 when They ask only for square, odd or other special divisors
 ? How many divisors of 3600 are perfect squares? ==> 12
@@ -329,7 +329,7 @@ check divisors(72).filter(n=>n%6===0).length
 - 72 = 2^3 × 3^2
 - 2: 1, 2 or 3 ; 3: 1 or 2
 - 3 × 2 = 6
-## Product of divisors
+## Product of Divisors
 find product of all factors
 = $\text{product} = n^{\text{how many} \div 2}$
 ? What is the product of all divisors of 12? ==> 1728
@@ -355,19 +355,19 @@ check divisors(16).reduce((a,b)=>a*b,1)
 > Add up the divisors of a number, without the number itself, and compare the sum with it.
 inside Proper divisors, 6, 28 and 496
 find perfect number, abundant number, deficient number, sum of factors, aliquot
-## The three kinds
+## The Three Kinds
 find perfect, abundant, deficient, proper factors
 = **Deficient** when the sum is less than the number
 = **Perfect** when the sum is equal to the number
 = **Abundant** when the sum is more than the number
-learn What is a proper divisor?
+learn What Is a Proper Divisor?
 say The **proper divisors** of a number are all of its divisors except the number itself. For 6 they are 1, 2 and 3.
-learn Compare the sum with the number
+learn Compare the Sum with the Number
 say Add up the proper divisors. For 6 you get 6 again, so 6 is perfect. For 8 you get less, so 8 is deficient. For 12 you get more, so 12 is abundant.
 show 1 + 2 + 3 = 6 ; 1 + 2 + 4 = 7 ; 1 + 2 + 3 + 4 + 6 = 16
-learn What to memorize
+learn What to Memorize
 say The first four perfect numbers are 6, 28, 496 and 8128. The smallest abundant number is 12. The smallest odd abundant number is 945.
-## Which kind is it?
+## Which Kind Is It?
 ? Is 20 perfect, abundant or deficient? ==> abundant
 check 'abundant'
 1. List the divisors in pairs, and leave out the number itself.
@@ -386,9 +386,9 @@ check 'perfect'
 - 1 × 28, 2 × 14, 4 × 7 ; 1, 2, 4, 7, 14
 - 1 + 2 + 4 + 7 + 14 = 28
 - 28 = 28, so 28 is perfect
-table Quick ways to tell : A prime > deficient ; A power of 2 > deficient, by only 1 ; A multiple of 6, except 6 > abundant ; A larger multiple of a perfect number > abundant ; An odd number below 945 > deficient
+table Quick Ways to Tell : A prime > deficient ; A power of 2 > deficient, by only 1 ; A multiple of 6, except 6 > abundant ; A larger multiple of a perfect number > abundant ; An odd number below 945 > deficient
 why A multiple of 6, such as 6 × $n$, has the proper divisors $n$, 2 × $n$ and 3 × $n$. They already add up to 6 × $n$, and 1 is a divisor too. So the sum is more.
-## Sum of proper divisors
+## Sum of Proper Divisors
 find sum of the proper divisors, sum of proper factors, prime factorization
 = $\text{sum of all divisors} - \text{the number}$
 when The number has many divisors
@@ -415,7 +415,7 @@ check 1+2+4+8+16+32
 - 127
 - 127 − 64 = 63
 tip The page Divisors & Factors shows why you multiply the sums.
-## Finding perfect numbers
+## Finding Perfect Numbers
 find Euclid, Mersenne prime, 496, 8128
 = $2^{p - 1} \times (2^p - 1)$
 @ $p$ = a prime that makes $2^p - 1$ a prime too
@@ -444,21 +444,21 @@ tip Nobody has ever found an odd perfect number.
 > Two numbers are relatively prime if no whole number except 1 divides both.
 inside No common factor except 1
 find coprime, mutually prime, totient
-## What relatively prime means
+## What Relatively Prime Means
 = $\text{GCD}(8, 9) = 1$
-learn No common factor except 1
+learn No Common Factor Except 1
 say Two numbers are **relatively prime**, or **coprime**, if their greatest common divisor is 1. 8 and 9 are relatively prime. 8 and 10 are not, because 2 divides both.
-learn The numbers don’t have to be prime
+learn The Numbers Don’t Have to Be Prime
 say 8 is not prime, and neither is 9. But 8 is made of 2s and 9 is made of 3s, so they share nothing. Only the prime factors that both have count.
 show 8 = 2^3 ; 9 = 3^2
-learn How to check two numbers
+learn How to Check Two Numbers
 say Find the primes of the smaller number, and see if any of them divides the other one. Is 35 relatively prime to 48? The primes of 35 are 5 and 7. Neither divides 48, so yes.
-learn Three facts to memorize
+learn Three Facts to Memorize
 say 1 is relatively prime to every number. Two numbers in a row, such as 14 and 15, are always relatively prime. And a prime is relatively prime to every number that it doesn’t divide.
-learn Why it matters
+learn Why It Matters
 say A fraction is in lowest terms when its numerator and denominator are relatively prime.
 show {8/9}
-## Counting relatively prime numbers
+## Counting Relatively Prime Numbers
 find totient, phi, Euler
 = $n \times \frac{p - 1}{p} \times \frac{q - 1}{q} \times \cdots$
 @ $p$, $q$ = the primes that divide $n$
@@ -470,7 +470,7 @@ check range(1,35).filter(d=>gcd(d,36)===1).length
 - 36 × {1/2} = 18
 3. Do the same for each other prime.
 - 18 × {2/3} = 12
-table What is left : for 2 > {1/2} ; for 3 > {2/3} ; for 5 > {4/5} ; for 7 > {6/7}
+table What Is Left : for 2 > {1/2} ; for 3 > {2/3} ; for 5 > {4/5} ; for 7 > {6/7}
 + With a 5 : How many numbers less than 50 are relatively prime to 50? ==> 20
 check range(1,49).filter(d=>gcd(d,50)===1).length
 - 50 = 2^1 × 5^2, so 2 and 5
@@ -493,17 +493,17 @@ why This count has a name: **Euler’s totient function**.
 > The greatest common divisor (GCD) is the largest number that divides both numbers. It is also called the greatest common factor (GCF).
 inside GCD, also called GCF
 find GCD, GCF, greatest common factor, highest common factor, HCF
-## What the GCD is
+## What the GCD Is
 = $\text{GCD}(45, 20) = 5$
-learn What is the GCD?
+learn What Is the GCD?
 say You have 45 red beads and 20 blue ones. You want bags that are all the same, with nothing left over. What is the most bags you can make? It is 5, the largest number that divides both.
 show 45 ÷ 5 = 9 ; 20 ÷ 5 = 4
-learn Relatively prime
+learn Relatively Prime
 say If the GCD is 1, the numbers have no common factor except 1. Then they are called **relatively prime**, such as 8 and 9.
-learn Use it to simplify fractions
+learn Use It to Simplify Fractions
 say Divide the numerator and the denominator by their GCD, and the fraction is in lowest terms in one step.
 show {20/45} = {4/9}
-## Euclidean algorithm
+## Euclidean Algorithm
 find quick way
 = $\text{GCD}(a, b) = \text{GCD}(a - b, b)$
 picture chop
@@ -532,7 +532,7 @@ check gcd(100,27)
 - 1, so they are relatively prime
 tip If the smallest number divides all the others, it is the GCD: $\text{GCD}(12, 36) = 12$
 why A number that divides 45 and 20 also divides 45 − 20. So the GCD stays the same while the numbers get smaller.
-## List the divisors
+## List the Divisors
 ? $\text{GCD}(75, 45)$ ==> 15
 check gcd(75,45)
 1. List the **divisors** of each number.
@@ -552,7 +552,7 @@ check gcd(gcd(18,30),42)
 - 1, 2, 3, 6
 - 6
 tip It is faster to list only the divisors of the smallest number. Start with the largest one, and take the first that divides the other numbers too.
-## Prime factorization
+## Prime Factorization
 find GCD from primes, factor tree
 = Take the primes that both share, with the smaller exponent.
 ? $\text{GCD}(72, 120)$ ==> 24
@@ -579,13 +579,13 @@ why A common divisor can use a prime only as often as both numbers have it.
 > The least common multiple (LCM) is the smallest number that is a multiple of both numbers.
 inside LCM, same remainder
 find LCM, lowest common multiple, common multiples, LCD, least common denominator
-## What the LCM is
+## What the LCM Is
 = $\text{LCM}(4, 6) = 12$
-learn What is the LCM?
+learn What Is the LCM?
 say The **multiples** of 4 are 4, 8, 12 and so on: 4 times each whole number. One light blinks every 4 seconds, and another every 6 seconds. When do they blink together? Count by both numbers until they meet.
 show 4, 8, 12 ; 6, 12
 say 12 is the smallest number that both reach, so it is their LCM. You also need it to add fractions, as the common denominator.
-learn Why not just multiply?
+learn Why Not Just Multiply?
 say 24 is a multiple of 4 and of 6 too, but not the smallest. 4 and 6 share a 2, and 4 × 6 counts it twice. So divide by what they share, the GCD.
 show {4 × 6/2} = 12
 learn GCD or LCM?
@@ -616,7 +616,7 @@ check lcm(24,60)
 - 24 ÷ 12 = 2
 - 2 × 60 = 120
 tip For small numbers, count up by the bigger one until the smaller one divides it. For 12 and 8: 12, 24.
-## Prime factorization
+## Prime Factorization
 find LCM from primes, LCM of three numbers
 = Take every prime, with its largest exponent.
 ? $\text{LCM}(24, 90)$ ==> 360
@@ -658,7 +658,7 @@ check 84
 - 28 × 42 is the product
 - {28 × 42/14} = 2 × 42 = 84
 why The GCD has the primes that both share, and the LCM has all the others too. Together they have each prime as often as both numbers do.
-## Same remainder
+## Same Remainder
 find leaves a remainder, one more than a multiple, smallest number that leaves
 = $\text{LCM} + \text{remainder}$
 when A number leaves the same remainder when you divide it by several numbers
@@ -705,11 +705,11 @@ tip Is a number 1 less than a multiple? Use −1. For 20 ÷ 7, −1 is easier th
 why 17 is 14 + 3, and 7 divides the 14 evenly.
 why Whatever you multiply the 14 by, it leaves nothing.
 why So only the 3 counts.
-## Last digit
+## Last Digit
 find units digit, ones digit, last digit of a power, rule of 4
 = $43 \div 4 = 10\text{ R}3 \to 7^{43}\text{ ends like }7^3$
 when They ask for the last digit or the units digit of a power
-learn The rule of 4
+learn The Rule of 4
 say The last digits of powers repeat, and the pattern always fits into 4. Here are the powers of 7:
 show 7^1 = 7 ; 7^2 = 49 ; 7^3 = 343 ; 7^4 = 2401 ; 7^5 = 16807
 say The last digits are 7, 9, 3, 1, and then 7 again. So groups of 4 change nothing. Only the remainder of the exponent counts.
@@ -721,7 +721,7 @@ check Number(7n**43n%10n)
 - 7^3 = 343
 3. Keep the last digit.
 - 3
-table Last digits, in order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
+table Last Digits, in Order : ends in 2 > 2, 4, 8, 6 ; ends in 3 > 3, 9, 7, 1 ; ends in 7 > 7, 9, 3, 1 ; ends in 8 > 8, 4, 2, 6 ; ends in 4 > 4, 6, 4, 6 ; ends in 9 > 9, 1, 9, 1
 + No remainder: use 4 : Units digit of $2^{40}$ ==> 6
 check Number(2n**40n%10n)
 - 40 ÷ 4 = 10R0
@@ -733,10 +733,10 @@ check Number(18n**21n%10n)
 - 8^1 = 8
 - 8
 tip Numbers that end in 0, 1, 5 or 6 always keep that last digit. The rule of 4 also works for the remainder when you divide by 5 or 10.
-## Powers, any divisor
+## Powers, Any Divisor
 find remainder of a power
 = The remainders of the powers repeat.
-learn The rule of 4, for any number
+learn The Rule of 4, for Any Number
 say For last digits, you divide the exponent by 4, because they repeat after 4. When you divide by another number, the remainders repeat too, but maybe after 2 or 6. So first find how many repeat. Once a power leaves 1, the list starts again.
 ? Remainder of 7^11 ÷ 12 ==> 7
 check Number(7n**11n%12n)
@@ -757,7 +757,7 @@ check Number(5n**12n%13n)
 - 5, 12, 8, 1 repeats after 4
 - 12 ÷ 4 = 3, so it is the last one: 1
 tip If the number and the divisor share a factor, the first remainders may not come back. The powers of 2 divided by 12 leave 2, 4, 8, 4, 8, … Then count only in the part that repeats.
-## Days of the week
+## Days of the Week
 find calendar, weekday, what day will it be, clock arithmetic, modular arithmetic
 = $\text{days} \div 7$: only the remainder counts
 ? Today is Tuesday. What day of the week will it be in 100 days? ==> Thursday
@@ -780,7 +780,7 @@ tip A leap year has 366 days, which leaves 2. Months with 31 days: January, Marc
 > You can buy only packs of two sizes. Which numbers can you never get?
 inside Largest number you can’t make
 find Chicken McNugget, Frobenius, largest number you cannot make, coin problem
-learn What can you make with 4 and 7?
+learn What Can You Make with 4 and 7?
 say You can use as many packs of each size as you like. These numbers work:
 show 4, 7, 8, 11, 12, 14 ; 15, 16, 18, 19, 20, …
 say From 18 on, every number works. So 17 is the largest that you can’t make. A formula finds it without a list. It is called the **Chicken McNugget Theorem**, because nuggets came in boxes of 9 and 20.
@@ -808,17 +808,17 @@ tip Check first that the sizes have no common factor except 1. Packs of 4 and 6 
 > Each place is worth 10 times as much as the place to its right.
 inside Digits, places, nearest hundred
 find place value, rounding, round to the nearest, expanded form, tenths, hundredths, thousandths
-## The places
+## The Places
 = 4735 = 4000 + 700 + 30 + 5
-learn The place decides the value
+learn The Place Decides the Value
 say The 7 in 4735 stands for 700, and the 7 in 47 only for 7. The digit is the same, but its place is not.
-learn Places after the decimal point
+learn Places After the Decimal Point
 say Each place is worth {1/10} of the place to its left. After the ones come tenths, then hundredths, then thousandths.
 show 6.25 = 6 + {2/10} + {5/100}
-learn Memorize the places
+learn Memorize the Places
 say The names after the decimal point end in “ths”.
 table Places : 100000 > hundred thousands ; 10000 > ten thousands ; 1000 > thousands ; 100 > hundreds ; 10 > tens ; 1 > ones ; .1 > tenths ; .01 > hundredths ; .001 > thousandths
-## Place value
+## Place Value
 find expanded form
 ? How much is the 7 worth in 4735? ==> 700
 check 7*100
@@ -841,7 +841,7 @@ check 5000/50
 tip How many hundreds make 4700? Divide: 4700 ÷ 100 = 47. The hundreds place has only a 7, but the 4 thousands are 40 hundreds more.
 ## Rounding
 find round to the nearest
-learn What is rounding?
+learn What Is Rounding?
 say Rounding to the nearest hundred means taking the closest number that ends in 00. 8362 is between 8300 and 8400, and closer to 8400. A number exactly in the middle, such as 8350, rounds up.
 ? Round 8362 to the nearest hundred. ==> 8400
 check Math.round(8362/100)*100
@@ -857,7 +857,7 @@ check 4.85
 check 3
 - 2.97: after the tenths comes a 7
 - 2.9 becomes 3.0, which is 3
-## Smallest & largest
+## Smallest & Largest
 find before rounding, smallest number that rounds to, largest number that rounds to
 when You know the rounded number, and they ask what it was before
 ? What is the smallest whole number that rounds to 700 when you round to the nearest hundred? ==> 650
@@ -879,17 +879,17 @@ check 375
 > Line up the decimal points, so that you add tenths to tenths and hundredths to hundredths.
 inside 3.7 + 1.25, 6 − 2.48
 find decimals, adding decimals, subtracting decimals, line up the decimal point
-## Decimal places
+## Decimal Places
 find tenths, hundredths, thousandths, zeros at the end
-learn What the digits stand for
+learn What the Digits Stand For
 say After the decimal point come tenths, then hundredths, then thousandths. So 3.75 is 3 wholes, 7 tenths and 5 hundredths.
 show 3.75 = 3 + {7/10} + {5/100}
-learn Zeros at the end change nothing
+learn Zeros at the End Change Nothing
 say 4 tenths are the same as 40 hundredths. So you can write zeros after the last digit, and every whole number can have a decimal point.
 show .4 = .40 ; 6 = 6.00
-learn Why you line up the points
+learn Why You Line Up the Points
 say You can only add things of the same kind: tenths to tenths, and hundredths to hundredths. When the points stand under each other, so do the kinds.
-learn A common mistake
+learn A Common Mistake
 say .5 + .25 is not .30. Write .5 as .50 first: 50 hundredths and 25 hundredths are 75 hundredths.
 show .50 + .25 = .75
 ## Add
@@ -934,11 +934,11 @@ tip Round to check where the point goes: 12.4 − 3.75 is about 12 − 4 = 8, so
 > Leave the points out, work with whole numbers, and put the point back.
 inside .4 × .07, 4.5 ÷ .09
 find decimals, powers of 10, multiplying decimals, dividing decimals, decimal point
-## Decimal places
-learn A decimal is a fraction
+## Decimal Places
+learn A Decimal Is a Fraction
 say .4 is 4 tenths, and .07 is 7 hundredths. Multiply them as fractions: the numerators give 28, and the denominators give thousandths.
 show {4/10} × {7/100} = {28/1000} = .028
-learn Count the decimal places
+learn Count the Decimal Places
 say Tenths times hundredths are thousandths: 1 place and 2 places make 3 places.
 ## Multiply
 ? .4 × .07 ==> .028
@@ -1007,14 +1007,14 @@ why When you multiply, every digit becomes worth 10 times as much with each zero
 > Subtract the first from the last, and add 1. Otherwise the first one isn’t counted.
 inside How many from 17 to 64?
 find how many numbers, how many multiples, even numbers, odd numbers, fence posts, inclusive
-## Why add 1?
+## Why Add 1?
 = $\text{last} - \text{first} + 1$
-learn Why add 1?
+learn Why Add 1?
 say How many whole numbers are there from 3 to 7? They are 3, 4, 5, 6 and 7. That is 5 numbers, but 7 − 3 is only 4.
-learn Subtracting counts the gaps
+learn Subtracting Counts the Gaps
 say From 3 to 7 there are 4 steps, but 5 numbers. It is like a hand: 5 fingers have 4 gaps between them. There is always one more number than there are gaps.
 show 7 − 3 + 1 = 5
-## Whole numbers
+## Whole Numbers
 ? How many whole numbers are there from 17 to 64, counting both? ==> 48
 check 64-17+1
 1. Subtract the first from the last.
@@ -1051,7 +1051,7 @@ check range(15,89).filter(n=>n%2===0).length
 - (88 − 16) ÷ 2 = 36
 - 36 + 1 = 37
 tip If you count from 1, just divide, and drop the remainder. From 1 to 150 there are 21 multiples of 7, because 150 ÷ 7 = 21R3.
-## Fence posts
+## Fence Posts
 find fence, posts
 ? A straight fence is 60 feet long. It has a post every 5 feet, and one at each end. How many posts does it have? ==> 13
 check 60/5+1
@@ -1073,15 +1073,15 @@ tip Around a circle there is no first and last, so there are as many posts as ga
 > A palindrome reads the same forward and backward, such as 474 or 2662.
 inside The next one, how many there are
 find palindrome, mirror
-## What a palindrome is
+## What a Palindrome Is
 = 1234321
-learn The front half decides the rest
+learn The Front Half Decides the Rest
 say Write the front half, and the back half is its mirror image. So to find palindromes, you only think about the front.
 show 26 | 62
-learn An odd number of digits
+learn An Odd Number of Digits
 say With an odd number of digits, the middle one has no partner. It can be anything, and it belongs to the front half.
 show 474 ; 52325
-## Next palindrome
+## Next Palindrome
 ? What is the smallest palindrome greater than 4837? ==> 4884
 check 4884
 1. Mirror the front half.
@@ -1100,7 +1100,7 @@ check range(269,999).find(n=>String(n)===[...String(n)].reverse().join(''))
 check 52225
 - 523 gives 52325
 - 52325 is more, so 522 gives 52225
-## How many?
+## How Many?
 ? How many five-digit numbers are palindromes? ==> 900
 check 9*10*10
 1. Find how many digits you can choose.

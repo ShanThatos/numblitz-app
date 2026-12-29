@@ -27,7 +27,7 @@ export function ChatDrawer({
         <View className="bg-coral" style={{ paddingTop: insets.top }}>
           <View className="min-h-[60px] flex-row items-center gap-2.5 py-2 pl-4 pr-2">
             <Text className="flex-1 text-[22px] leading-7 text-ink font-bold">
-              Past chats
+              Past Chats
             </Text>
             <IconButton
               icon={X}

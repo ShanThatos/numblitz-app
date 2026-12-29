@@ -18,7 +18,7 @@ why Usually some numbers are rounded up and some down, so the small mistakes mos
 # estimating_products
 > Round to numbers that are easy to multiply. If you round one up, round the other down.
 find estimate, estimation, approximate, rounding, estimating multiplication
-## Two numbers
+## Two Numbers
 ? 387 × 62 ==> ≈ 24000
 1. Round to easy numbers. Try one up and one down.
 - 387 × 62 ≈ 400 × 60
@@ -38,7 +38,7 @@ check 25.5*21
 - 25.50 × 21 ≈ 26 × 20
 - 26 × 2 = 52, and 1 zero ; 26 × 20 = 520
 why Rounding up makes the answer too big, and rounding down makes it too small. Doing one of each keeps it close.
-## Three numbers
+## Three Numbers
 find volume of a box
 ? 23 × 29 × 18 ==> ≈ 12000
 1. Round some up and some down.
@@ -56,7 +56,7 @@ check 12*37*27
 - 33 × 22 × 14 ≈ 35 × 20 × 15
 - 35 × 20 = 700
 - 700 × 15 = 10500
-## Products and sums
+## Products and Sums
 ? 284 × 61 + 379 × 40 ==> ≈ 33200
 1. Is one number in both products? Then add the other two first. If not, estimate each product.
 - 284 × 61 ≈ 300 × 60 = 18000 ; 379 × 40 ≈ 380 × 40 = 15200
@@ -97,7 +97,7 @@ find estimate, estimation, approximate, rounding, estimating division, compatibl
 - 20820 ÷ 100 ≈ 208
 - 208 × 4 = 832
 why A bigger number shared by more people gives about the same share. So move both numbers the same way, unlike in multiplication. From 40 to 44 is a tenth more, so 32000 needs a tenth more too: 35200.
-## Times, then divide
+## Times, Then Divide
 ? 387 × 62 ÷ 21 ==> ≈ 1170
 1. Look at the last two numbers first. They are almost a whole number.
 - 62 ÷ 21 ≈ 3
@@ -113,7 +113,7 @@ why A bigger number shared by more people gives about the same share. So move bo
 # estimating_percents
 > Round to a percent that you know, such as 10%, 25% or 50%, and change the number the other way.
 find estimate, estimation, approximate, rounding, estimating a percent of a number
-table Easy percents : 10% > ÷ 10 ; 20% > ÷ 5 ; 25% > ÷ 4 ; 50% > ÷ 2 ; 75% > ÷ 4 × 3
+table Easy Percents : 10% > ÷ 10 ; 20% > ÷ 5 ; 25% > ÷ 4 ; 50% > ÷ 2 ; 75% > ÷ 4 × 3
 ? What is 37% of 5164? ==> ≈ 2000
 check .37*5164
 1. Round the percent to an easy one. Move the number the other way, by about the same part.
@@ -141,8 +141,8 @@ tip Is the percent already easy? Then round only the number, to the closest one 
 # estimating_parts_of_100
 > Some numbers are almost exactly 100, 10000 or 1000000 divided by a small number, so multiplying by them is quick to estimate.
 find estimate, estimation, approximate, 142857, 1429, 14286, 14.2857, 3333, 33.333, 1667, 16.667, 1111, 11.111, 12.5
-## How to estimate
-table What to divide by : 142857 > 7 ; 1429 > 7 ; 3333 > 3 ; 1667 > 6 ; 12.5 > 8 ; 1111 > 9
+## How to Estimate
+table What to Divide By : 142857 > 7 ; 1429 > 7 ; 3333 > 3 ; 1667 > 6 ; 12.5 > 8 ; 1111 > 9
 ? 142857 × 63 ==> ≈ 9000000
 1. Which small number is hidden in the long one? Divide by it. If it doesn't go in evenly, take a number close by.
 - 142857 ≈ 1000000 ÷ 7 ; 63 ÷ 7 = 9
@@ -158,7 +158,7 @@ table What to divide by : 142857 > 7 ; 1429 > 7 ; 3333 > 3 ; 1667 > 6 ; 12.5 > 8
 - 3333 ≈ 10000 ÷ 3 ; 254 ≈ 255 ; 255 ÷ 3 = 85
 - 4 digits, so 4 zeros ; 85 × 10000 = 850000
 why {1000000/7} = 142857.14…, so 142857 of something is almost a million of them, divided by 7.
-## Multiples like 428571
+## Multiples Like 428571
 find 285714, 428571, 571428, 714285, 857142, 2857, 4286, 5714, 7143, 8571, 6667, 8333
 table Parts of 1000000 : 285714 > {2/7} ; 428571 > {3/7} ; 571428 > {4/7} ; 714285 > {5/7} ; 857142 > {6/7}
 ? 428571 × 56 ==> ≈ 24000000
@@ -220,7 +220,7 @@ tip Move by at most 2 for every 100. Is no easy square that close? Round one fac
 - 30 is 5 less and 40 is 5 more, so the last one stays
 - 30 × 40 = 1200 ; 1200 × 35 = 42000
 tip Close to 25? Use 25 × 25 = 625. So 26 × 26 × 26 ≈ 625 × 28 = 17500.
-## Fourth powers
+## Fourth Powers
 = $a^4 = (a^2)^2$
 ? 23^4 ==> ≈ 280900
 1. Square the number.
@@ -240,7 +240,7 @@ tip Close to 25? Use 25 × 25 = 625. So 26 × 26 × 26 ≈ 625 × 28 = 17500.
 # estimating_roots
 > Find a square or cube close to the number. Its root is close to the answer.
 find estimate, estimation, approximate, estimating square roots, estimating cube roots
-## Square roots
+## Square Roots
 ? $\sqrt{97741}$ ==> ≈ 310
 1. Split off 100s, two digits at a time from the right.
 - 97741 ≈ 977 × 100
@@ -257,7 +257,7 @@ find estimate, estimation, approximate, estimating square roots, estimating cube
 - 20^2 = 400
 - 20 × 10 × 10 = 2000
 tip Never split off a single 10. Its root isn't a whole number.
-## Cube roots
+## Cube Roots
 ? What is the cube root of 681472? ==> ≈ 88
 check Math.cbrt(681472)
 1. Split off 1000s, three digits at a time from the right.
@@ -276,7 +276,7 @@ check Math.cbrt(280016)
 - 280016 ≈ 280 × 1000
 - 6^3 = 216 ; 7^3 = 343 ; 280 is in the middle, so about 6.5
 - 6.5 × 10 = 65
-## Two roots
+## Two Roots
 ? $\sqrt{352} \times \sqrt{510}$ ==> ≈ 431
 1. Two square roots of numbers close together: take the average of the numbers.
 - 352 + 510 = 862
@@ -294,7 +294,7 @@ why $\sqrt{a} \times \sqrt{a} = a$. If the two numbers are close, the number hal
 # estimating_units
 > Multiply by how many small units are in a large one, with both numbers rounded.
 find estimate, estimation, approximate, rounding, feet in a mile, minutes in a day, seconds in an hour, hours in a year
-table Memorize these : 1 mile > 5280 feet ; 1 mile > 1760 yards ; 1 mile > 63360 inches ; 1 pound > 16 ounces ; 1 gallon > 128 fluid ounces ; 1 gallon > 231 cubic inches ; 1 square foot > 144 square inches ; 1 day > 24 hours ; 1 day > 1440 minutes ; 1 hour > 3600 seconds ; 1 year > 8760 hours
+table Memorize These : 1 mile > 5280 feet ; 1 mile > 1760 yards ; 1 mile > 63360 inches ; 1 pound > 16 ounces ; 1 gallon > 128 fluid ounces ; 1 gallon > 231 cubic inches ; 1 square foot > 144 square inches ; 1 day > 24 hours ; 1 day > 1440 minutes ; 1 hour > 3600 seconds ; 1 year > 8760 hours
 ? About how many feet are in 85 miles? ==> ≈ 450000
 check 85*5280
 1. How many small units are in one large one?
@@ -386,7 +386,7 @@ check Math.sqrt(3)*807
 - 807 ≈ 800
 - 800 ÷ 4 × 3 = 600
 - 800 + 600 = 1400
-## Height of a triangle
+## Height of a Triangle
 = $h = \frac{\sqrt{3}}{2} \times s$
 @ h is the height of an equilateral triangle, and s a side
 ? What is the height of an equilateral triangle with sides of 660? ==> ≈ 560
@@ -403,7 +403,7 @@ check Math.sqrt(3)/2*392
 check Math.sqrt(3)/2*163
 - 163 ≈ 160
 - 160 ÷ 8 = 20 ; 160 − 20 = 140
-## Square from its diagonal
+## Square from Its Diagonal
 = $A = \frac{d^2}{2}$
 @ d is the diagonal
 ? What is the area of a square with a diagonal of 212? ==> ≈ 22050
@@ -424,7 +424,7 @@ check 351**2/2
 # estimating_pi_and_e
 > Memorize a few powers of π and e, and build the others from them. Like π, e is a number whose decimals never end: about 2.718.
 find estimate, estimation, approximate, pi, powers of pi, powers of e, Euler's number, natural logarithm base
-table Memorize these : π > 3.14 ; $\pi^2$ > 9.9 ; $\pi^3$ > 31 ; e > 2.7 ; e^2 > 7.4 ; e^3 > 20 ; e^4 > 55
+table Memorize These : π > 3.14 ; $\pi^2$ > 9.9 ; $\pi^3$ > 31 ; e > 2.7 ; e^2 > 7.4 ; e^3 > 20 ; e^4 > 55
 ? $13\pi \times 2367$ ==> ≈ 96000
 check 13*Math.PI*2367
 1. Replace π and e with the numbers from the table.

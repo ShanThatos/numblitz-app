@@ -2,29 +2,29 @@
 > The words for lines, arcs and pieces of a circle.
 inside Chord, secant, tangent, arc
 find circle, radius, diameter, chord, secant, tangent, arc, sector, segment, semicircle, central angle, inscribed angle
-## Chords, secants & tangents
+## Chords, Secants & Tangents
 picture circlewords : A chord, a secant and a tangent
-learn Radius and diameter
+learn Radius and Diameter
 say All points of a circle are equally far from its **center**. A **radius** goes from the center to the circle. A **diameter** goes all the way across, through the center. It is two radii long.
-learn Chord, secant and tangent
+learn Chord, Secant and Tangent
 say A **chord** joins two points of the circle, and stops there. A **secant** is the same line, but it goes on past the circle at both ends. A **tangent** touches the circle at only one point.
 say The longest chord is a diameter.
-learn A tangent and a radius make 90°
+learn A Tangent and a Radius Make 90°
 say Draw the radius to the point where a tangent touches. No other point of the tangent is as close to the center, and the shortest way to a line always meets it at a right angle.
-learn A perpendicular radius cuts a chord in half
+learn A Perpendicular Radius Cuts a Chord in Half
 say **Perpendicular** means at a right angle. A radius that is perpendicular to a chord cuts it into two equal parts.
-## Arcs, sectors & segments
+## Arcs, Sectors & Segments
 picture circlepieces : A sector is a slice, and a segment is cut off by a chord
-learn Arc, semicircle and circumference
+learn Arc, Semicircle and Circumference
 say An **arc** is a part of the circle itself, like a piece of its rim. Half of the circle is a **semicircle**. The **circumference** is the distance all the way around.
-learn Sector and segment
+learn Sector and Segment
 say A **sector** is a slice, like pizza: two radii and an arc. A **segment** is the cap between a chord and its arc.
 ## Angles
 picture inscribed : 80° is a central angle, and 40° an inscribed angle
-learn Central and inscribed angles
+learn Central and Inscribed Angles
 say The corner of an angle is its **vertex**. A **central angle** has its vertex at the center. Its sides are radii.
 say An **inscribed angle** has its vertex on the circle. Its sides are chords.
-## Chord & tangent lengths
+## Chord & Tangent Lengths
 find longest chord, tangent length, right angle, distance from the center to a chord
 ? The radius of a circle is 9. How long is the longest chord of the circle? ==> 18
 check 18
@@ -50,12 +50,12 @@ tip A tangent, the radius to it and the line to the center make a right triangle
 > A whole circle is 360°. An arc has as many degrees as its central angle.
 inside Degrees, arc length, sector area
 find arc, sector, area of a sector, central angle, arc length, minor arc, major arc, degrees in a circle
-## What an arc is
+## What an Arc Is
 = $\text{arc} = \text{central angle}$
 picture centralangle : The angle at the center is 70°, so the arc is 70°
-learn An arc is measured by its angle
+learn An Arc Is Measured by Its Angle
 say Draw two radii. The angle between them at the center is the central angle. The arc that it cuts off has the same number of degrees.
-learn Degrees and length are different
+learn Degrees and Length Are Different
 say A quarter of a coin and a quarter of a giant wheel are both arcs of 90°. The degrees tell which part of the circle it is. How long the arc is depends on the size of the circle, too.
 show {90/360} = {1/4}
 ## Degrees
@@ -75,7 +75,7 @@ check '145°'
 - The arc is 215°
 - 360 − 215 = 145
 tip The shorter arc between two points is the minor arc. The longer one is the major arc.
-## Arc length
+## Arc Length
 = $\text{length} = \frac{\text{degrees}}{360} \times 2\pi r$
 @ $2\pi r$ = the circumference, $r$ = the radius
 ? The circumference of a circle is 40 cm. How long is an arc of 72° on it? ==> 8 cm
@@ -92,11 +92,11 @@ check 80/360*2*9
 check '60°'
 - {5/30} = {1/6}
 - 360 × {1/6} = 60
-## Sector area
+## Sector Area
 find area of a sector, slice of a circle
 = $\text{area} = \frac{\text{degrees}}{360} \times \pi r^2$
 @ $\pi r^2$ = the area of the circle, $r$ = the radius
-learn A sector is a part of the circle
+learn A Sector Is a Part of the Circle
 say A sector is a slice: two radii and an arc. A slice of 90° is a quarter of the circle, so it has a quarter of the area.
 ? The radius of a circle is 6 cm. The area of a sector of 40° is $k$π sq cm. What is $k$? ==> 4
 check 40/360*36
@@ -117,21 +117,21 @@ check 16/8
 > An angle with its vertex on the circle is half of its arc. The vertex is the corner of the angle.
 inside Half the arc, semicircles
 find inscribed angle, inscribed angle theorem, intercepted arc, Thales, semicircle, cyclic quadrilateral, inscribed quadrilateral
-## Half the arc
+## Half the Arc
 = $\text{inscribed angle} = \frac{\text{arc}}{2}$
 picture inscribed : Both angles cut off the same arc: 80° at the center, 40° on the circle
-learn Inscribed angle and its arc
+learn Inscribed Angle and Its Arc
 say The sides of an **inscribed angle** are two chords. The arc between their far ends is the arc it cuts off, also called the **intercepted arc**.
-learn Why half?
+learn Why Half?
 say Take an inscribed angle of 40° with a diameter as one side. Draw a radius to the end of the other side. That makes a triangle with two equal sides, so it has two angles of 40°, and 100° are left at the center.
 say The diameter is a straight line, so the central angle next to it is 80°: twice as big. Any other inscribed angle is two of these, added or subtracted.
 show 180 − 40 − 40 = 100 ; 180 − 100 = 80
-learn Same arc, same angle
+learn Same Arc, Same Angle
 say Slide the vertex along the circle. As long as it cuts off the same arc, the angle stays the same.
-learn Thales’s theorem: a diameter makes 90°
+learn Thales’s Theorem: A Diameter Makes 90°
 say If the arc is half the circle, 180°, the angle is 90°. So a triangle with a diameter as one side always has a right angle.
 show 180 ÷ 2 = 90
-## Angle & arc
+## Angle & Arc
 = $\text{angle} = \frac{\text{arc}}{2}$
 = $\text{arc} = 2 \times \text{angle}$
 ? An inscribed angle cuts off an arc of 84°. How many degrees is the angle? ==> 42°
@@ -144,7 +144,7 @@ check '70°'
 + From the central angle : A central angle of 130° and an inscribed angle cut off the same arc. How many degrees is the inscribed angle? ==> 65°
 check '65°'
 - The arc is 130° ; 130 ÷ 2 = 65
-## Angle in a semicircle
+## Angle in a Semicircle
 find on a diameter, Thales
 = $C = 90^{\circ}$
 @ $C$ = the angle across from the diameter
@@ -162,7 +162,7 @@ check '39°'
 check 10
 - Angle $C$ is 180 ÷ 2 = 90
 - 6^2 + 8^2 = 100 = 10^2
-## Inscribed quadrilaterals
+## Inscribed Quadrilaterals
 find cyclic quadrilateral, opposite angles
 = $A + C = 180^{\circ}$
 = $B + D = 180^{\circ}$
@@ -182,21 +182,21 @@ why The arcs of the two angles make the whole circle, 360°. Each angle is half 
 > Two lines cut two arcs out of a circle. Where the lines meet tells you to add or to subtract.
 inside Turning arcs into angles
 find secant, tangent, chord, two secants, intersecting chords, secant angle, tangent chord angle, two lines and a circle
-## Add or subtract arcs
+## Add or Subtract Arcs
 = $\text{inside} = \frac{a + b}{2}$
 = $\text{outside} = \frac{a - b}{2}$
 = $\text{on the circle} = \frac{\text{arc}}{2}$
 @ $a$, $b$ = the arcs between the lines, $a$ = the larger one
 picture lineangles : The two arcs between the lines count
-learn Two lines, two arcs
+learn Two Lines, Two Arcs
 say When two lines go through a circle, look at the two arcs that lie between them. If the lines meet inside, add the arcs. If they meet outside, subtract them. Then take half.
-learn Why add inside?
+learn Why Add Inside?
 say Join an end of one chord to an end of the other. That makes a triangle, and our angle is outside it, so it is as big as the two far angles of the triangle together. Those are inscribed angles, and each is half of its arc.
 show {80/2} + {50/2} = 40 + 25 = 65
-learn Why subtract outside?
+learn Why Subtract Outside?
 say Join the two lines in the same way. Now half of the larger arc is the angle outside the triangle, and half of the smaller arc is one of the two angles in it. Subtract to find the other.
 show {110/2} − {40/2} = 55 − 20 = 35
-## Inside the circle
+## Inside the Circle
 find intersecting chords
 = $\text{angle} = \frac{a + b}{2}$
 @ $a$, $b$ = the two arcs that the angle faces: one in front of it, and one behind it
@@ -215,7 +215,7 @@ check '55°'
 check '95°'
 - $x + 45 = 2 \times 70 = 140$
 - 140 − 45 = 95
-## Outside the circle
+## Outside the Circle
 find two secants, two tangents
 = $\text{angle} = \frac{a - b}{2}$
 @ $a$ = the larger arc, $b$ = the smaller arc
@@ -235,7 +235,7 @@ check '80°'
 - $a - 30 = 2 \times 25 = 50$
 - 50 + 30 = 80
 tip For two tangents, the angle is always 180° minus the smaller arc: 180 − 130 = 50.
-## On the circle
+## On the Circle
 find tangent and chord
 = $\text{angle} = \frac{\text{arc}}{2}$
 when A tangent and a chord meet at a point of the circle
@@ -254,17 +254,17 @@ check '80°'
 > Draw lines from one point through a circle. On each line, near × far gives the same product.
 inside Parts of chords, secants, tangents
 find power of the point, two lines and a circle, secant, tangent, chord, intersecting chords, tangent secant
-## What power of a point is
+## What Power of a Point Is
 = $\text{near} \times \text{far} = \text{near} \times \text{far}$
 picture linelengths : 3 × 8 = 4 × 6
-learn Start at the point where they meet
+learn Start at the Point Where They Meet
 say From that point, each line reaches the circle twice: once near, and once far. Multiply the two distances. Every line through the point gives the same product. That product is called the **power of the point**.
 show 3 × 8 = 4 × 6
-learn Outside, far means the whole way
+learn Outside, Far Means the Whole Way
 say If the point is outside, the far distance goes all the way to the second crossing. It includes the near part.
-learn A tangent touches only once
+learn A Tangent Touches Only Once
 say Near and far are the same for a tangent. So its product is its length squared.
-learn Why it works
+learn Why It Works
 say Join the ends of two chords that cross, so that you get two triangles across from each other. Inscribed angles on the same arc are equal, so the triangles are similar, and matching sides have the same ratio. Cross multiply, and you get the two products.
 show {3/6} = {4/8} ; 3 × 8 = 4 × 6
 ## Chords
@@ -284,7 +284,7 @@ check 5*12/4
 check 6
 - $x \times x = 2 \times 18 = 36$
 - 6 × 6 = 36, so $x = 6$
-## Two secants
+## Two Secants
 = $\text{near} \times \text{whole} = \text{near} \times \text{whole}$
 ? Two secants start at a point outside a circle. One reaches the circle after 4 and its far side after 15. The other reaches the circle after 5. How long is it all the way to the far side? ==> 12
 check 4*15/5
@@ -300,7 +300,7 @@ check 6*10/5-5
 check 48/4
 - 3 × 16 = 48
 - 48 ÷ 4 = 12
-## Tangent & secant
+## Tangent & Secant
 = $\text{tangent}^2 = \text{near} \times \text{whole}$
 ? A tangent and a secant start at the same point. The secant reaches the circle after 4 and its far side after 9. How long is the tangent? ==> 6
 check Math.sqrt(4*9)

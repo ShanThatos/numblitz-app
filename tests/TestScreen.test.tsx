@@ -145,14 +145,14 @@ test("shows all questions, and ends only after asking", async () => {
   expect(screen.getAllByTestId("answer-box")).toHaveLength(2);
   await press("Finish");
   screen.getByText("2 questions have no answer. Finish now?");
-  await press("Keep working");
+  await press("Keep Working");
   expect(finish).not.toHaveBeenCalled();
   // Answers the last one, and then the first, which was skipped.
   await answer();
   await answer();
   screen.getByText("Every question has an answer.");
   expect(finish).not.toHaveBeenCalled();
-  await press("Finish test");
+  await press("Finish Test");
   expect(finish).toHaveBeenCalledTimes(1);
 });
 
@@ -185,6 +185,6 @@ test("counts how long each question takes", async () => {
   // Back at the second one.
   await wait(3000);
   await press("Finish");
-  await press("Finish test");
+  await press("Finish Test");
   expect(finish).toHaveBeenLastCalledWith("e1", {}, [4, 12, 2]);
 });

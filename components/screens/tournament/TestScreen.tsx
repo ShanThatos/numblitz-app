@@ -230,7 +230,7 @@ export function TestScreen({
     return (
       <Message
         text="Your last answers were not sent yet. Check your internet connection and stay on this page."
-        action="Send again"
+        action="Send Again"
         loading={isSending}
         onPress={() =>
           void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds)

@@ -14,7 +14,7 @@ export default function TournamentSignInScreen() {
     <EmailSignIn
       to="/tournament"
       {...(isNew && {
-        title: "First, sign up your student",
+        title: "First, Sign Up Your Student",
         about:
           "Create their account, or sign in if they have one. Then you can register them for competitions.",
       })}

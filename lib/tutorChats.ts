@@ -9,7 +9,7 @@ export const byAge = <Chat extends { updated_at: string }>(
   const groups = [
     { name: "Today", since: today },
     { name: "Yesterday", since: today.minus({ days: 1 }) },
-    { name: "Last 7 days", since: today.minus({ days: 7 }) },
+    { name: "Last 7 Days", since: today.minus({ days: 7 }) },
     { name: "Older", since: null },
   ].map(({ name, since }) => ({ name, since, chats: [] as Chat[] }));
   for (const chat of chats) {

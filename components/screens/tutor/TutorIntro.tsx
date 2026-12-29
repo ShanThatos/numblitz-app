@@ -120,7 +120,7 @@ const GetMembership = () => {
           router.push("/membership");
         }}
       >
-        See the membership
+        See the Membership
       </Button>
       {!session && (
         <Button
@@ -129,7 +129,7 @@ const GetMembership = () => {
             router.push("/profile");
           }}
         >
-          I’m a member. Sign in
+          I’m a Member. Sign In
         </Button>
       )}
     </View>
@@ -161,7 +161,7 @@ export function TutorIntro() {
     </>
   );
   return (
-    <SectionPage title="Math tutor">
+    <SectionPage title="Math Tutor">
       {wide ? (
         <View className="flex-row items-start gap-11">
           <View className="max-w-[440px] flex-1 gap-6">

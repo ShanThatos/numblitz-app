@@ -40,7 +40,7 @@ export default function NewCustomQuizScreen() {
   };
   if (progress?.member === false) return <Redirect href="/membership" />;
   return (
-    <QuizPage title="New custom quiz">
+    <QuizPage title="New Custom Quiz">
       <View className="gap-3">
         <QuizPicker
           choice={choice}
@@ -56,7 +56,7 @@ export default function NewCustomQuizScreen() {
                 add(true);
               }}
             >
-              Start now
+              Start Now
             </Button>
             <Button
               look="outline"
@@ -65,7 +65,7 @@ export default function NewCustomQuizScreen() {
                 add(false);
               }}
             >
-              Save for later
+              Save for Later
             </Button>
           </>
         )}

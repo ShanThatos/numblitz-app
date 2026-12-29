@@ -17,7 +17,7 @@ import { Platform, Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
 
 const MODES: [ColorMode, string][] = [
-  ["system", "Match device"],
+  ["system", "Match Device"],
   ["light", "Light"],
   ["dark", "Dark"],
 ];
@@ -87,7 +87,7 @@ const MembershipRow = () => {
               router.push("/membership");
             }}
           >
-            {data.payment ? "Manage or cancel" : "See membership"}
+            {data.payment ? "Manage or Cancel" : "See Membership"}
           </Button>
         )}
       </View>
@@ -139,12 +139,12 @@ const StudentCard = () => {
             router.push("/profile/student");
           }}
         >
-          {isKnown ? "Edit name and grade" : "Add name and grade"}
+          {isKnown ? "Edit Name and Grade" : "Add Name and Grade"}
         </Button>
         {parentEmail && (
           <View className="gap-3.5 border-t border-line pt-3.5">
             <View>
-              <Text className="text-[15px] text-soft">Parent’s email</Text>
+              <Text className="text-[15px] text-soft">Parent’s Email</Text>
               <Text className="text-[17px]">{parentEmail}</Text>
             </View>
             <Button
@@ -154,7 +154,7 @@ const StudentCard = () => {
                 router.push("/profile/parent");
               }}
             >
-              Change parent’s email
+              Change Parent’s Email
             </Button>
           </View>
         )}
@@ -179,7 +179,7 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
             // Only here: the student may be taking a test on another device.
             onPress={() => void supabase.auth.signOut({ scope: "local" })}
           >
-            Sign out
+            Sign Out
           </Button>
           <DeleteAccount onDeleted={onDeleted} />
         </View>

@@ -79,7 +79,7 @@ export default function DeleteAccountScreen() {
 
   if (result) {
     return (
-      <PlainPage title="Not deleted yet" parent="/profile">
+      <PlainPage title="Not Deleted Yet" parent="/profile">
         <Text className="text-lg leading-7">{NOT_DELETED[result]}</Text>
         <View className="gap-3">
           <Button
@@ -87,7 +87,7 @@ export default function DeleteAccountScreen() {
             loading={isBusy}
             onPress={() => void finish(result === "not-confirmed")}
           >
-            Delete account
+            Delete Account
           </Button>
           <Button
             look="outline"
@@ -96,7 +96,7 @@ export default function DeleteAccountScreen() {
               router.dismissTo("/profile");
             }}
           >
-            Keep account
+            Keep Account
           </Button>
         </View>
       </PlainPage>
@@ -104,11 +104,11 @@ export default function DeleteAccountScreen() {
   }
   if (sent) {
     return (
-      <PlainPage title="Check the parent’s email" parent="/profile">
+      <PlainPage title="Check the Parent’s Email" parent="/profile">
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action="Delete account"
+          action="Delete Account"
           onSend={sendDeleteCode}
           onEnter={async (id, code) => {
             await enterDeleteCode(id, code);
@@ -132,7 +132,7 @@ export default function DeleteAccountScreen() {
     );
   }
   return (
-    <PlainPage title="Delete account?" parent="/profile">
+    <PlainPage title="Delete Account?" parent="/profile">
       <Text className="text-lg leading-7">
         This deletes the account and everything in it, such as scores and tests.
         You can’t undo this.
@@ -148,7 +148,7 @@ export default function DeleteAccountScreen() {
       </Text>
       <Problem>{problem}</Problem>
       <Button loading={isBusy} onPress={() => void send()}>
-        Email the code
+        Email the Code
       </Button>
     </PlainPage>
   );

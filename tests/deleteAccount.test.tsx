@@ -45,9 +45,9 @@ const press = async (name: string) => {
 };
 const enterCode = async () => {
   await render(<DeleteAccountScreen />);
-  await press("Email the code");
+  await press("Email the Code");
   await fireEvent.changeText(screen.getByLabelText("Code"), "123456");
-  await press("Delete account");
+  await press("Delete Account");
 };
 beforeEach(() => {
   jest.clearAllMocks();
@@ -61,7 +61,7 @@ test("deletes the account only after the parent's code", async () => {
   expect(screen.getByText("Wrong code")).toBeOnTheScreen();
   expect(mockRpc).not.toHaveBeenCalled();
 
-  await press("Delete account");
+  await press("Delete Account");
   expect(mockRpc).toHaveBeenCalledWith("delete_user");
   expect(mockDismissTo).toHaveBeenCalledWith("/");
 });
@@ -70,8 +70,8 @@ test("tries again without a new code when deleting failed", async () => {
   jest.spyOn(console, "error").mockImplementation(() => undefined);
   mockRpc.mockResolvedValueOnce({ error: { code: "" } });
   await enterCode();
-  expect(screen.getByText("Not deleted yet")).toBeOnTheScreen();
-  await press("Delete account");
+  expect(screen.getByText("Not Deleted Yet")).toBeOnTheScreen();
+  await press("Delete Account");
   expect(mockEnter).toHaveBeenCalledTimes(1);
   expect(mockDismissTo).toHaveBeenCalledWith("/");
 });
@@ -80,7 +80,7 @@ test("asks for a new code when the last one was too long ago", async () => {
   mockRpc.mockResolvedValueOnce({ error: { code: "PT403" } });
   await enterCode();
   expect(screen.getByText(/enter a new code/)).toBeOnTheScreen();
-  expect(screen.getByText("Email the code")).toBeOnTheScreen();
+  expect(screen.getByText("Email the Code")).toBeOnTheScreen();
 });
 
 test("is not for accounts without a parent's email", async () => {

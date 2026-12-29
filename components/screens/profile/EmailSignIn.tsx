@@ -15,7 +15,7 @@ import { Href, useRouter } from "expo-router";
 /** Signs in with a code from an email. The first time, that makes the account. */
 export function EmailSignIn({
   to,
-  title = "Continue with email",
+  title = "Continue with Email",
   about = "We’ll email you a code to sign in. If you’re new, this also creates your account.",
   children,
 }: {
@@ -57,11 +57,11 @@ export function EmailSignIn({
 
   if (sent) {
     return (
-      <PlainPage title="Check your email" parent={to}>
+      <PlainPage title="Check Your Email" parent={to}>
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action="Sign in"
+          action="Sign In"
           // The session then leads back.
           onEntered={forget}
           onNewCode={(id) => {
@@ -99,7 +99,7 @@ export function EmailSignIn({
       />
       <Problem>{problem}</Problem>
       <Button loading={isSending} onPress={() => void send()}>
-        Email me a code
+        Email Me a Code
       </Button>
       {children}
       <PrivacyLink />
