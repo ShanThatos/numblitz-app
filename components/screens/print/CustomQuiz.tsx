@@ -2,13 +2,11 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
   MOST_QUIZ_TOPICS,
+  NewPrint,
   PrintedQuiz,
   QuizTopic,
-  useMakePrint,
 } from "~/api/prints";
-import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
-import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
@@ -16,7 +14,6 @@ import { TextBox } from "~/components/ui/TextBox";
 import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
-import { makeFiles } from "~/lib/print/files";
 import {
   hasMostTopics,
   nextCount,
@@ -31,7 +28,7 @@ import { cn } from "~/lib/utils";
 import { Minus, Plus, Trash2 } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Choice, LEVEL_OPTIONS } from "./Choice";
-import { savePdf } from "./save";
+import { Failure } from "./Failure";
 import { countOf, TopicPicker } from "./TopicPicker";
 
 import type { PaperTopic } from "~/lib/print/quiz";
@@ -125,10 +122,16 @@ export interface QuizChoice {
 export const CustomQuiz = ({
   choice: { topics, order },
   onChange,
+  isMaking,
+  error,
+  onMake,
 }: {
   /** Kept by the page, so that a look at the tests doesn't lose it. */
   choice: QuizChoice;
   onChange: (change: (now: QuizChoice) => QuizChoice) => void;
+  isMaking: boolean;
+  error: Error | null;
+  onMake: (quiz: NewPrint) => void;
 }) => {
   const colors = useColors();
   const { data: tricks } = useTricks();
@@ -138,18 +141,6 @@ export const CustomQuiz = ({
     onChange((now) => ({ ...now, topics: change(now.topics) }));
   };
   const [isPicking, setIsPicking] = useState(false);
-  const make = useMakePrint();
-  const print = useMutation({
-    mutationFn: async () => {
-      const quiz = await make.mutateAsync({
-        topics,
-        level,
-        shuffled: order === "shuffled",
-      });
-      const { test: pdf } = await makeFiles(quiz.id);
-      if (pdf) savePdf("test", quiz, pdf);
-    },
-  });
   const room = roomIn(topics);
   const isFull = hasMostTopics(topics);
   const toggle = (name: string) => {
@@ -247,15 +238,15 @@ export const CustomQuiz = ({
       )}
       {topics.length > 0 && (
         <Button
-          loading={print.isPending}
+          loading={isMaking}
           onPress={() => {
-            print.mutate();
+            onMake({ topics, level, shuffled: order === "shuffled" });
           }}
         >
           Print a new quiz
         </Button>
       )}
-      <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
+      <Failure error={error} />
     </View>
   );
 };
@@ -287,7 +278,7 @@ export const SampleQuiz = () => {
       >
         Print a free sample
       </Button>
-      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+      <Failure error={save.error} />
     </View>
   );
 };
