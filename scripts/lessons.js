@@ -53,12 +53,13 @@ const split = (line, separator = " : ") => {
   return [line.slice(0, at).trim(), line.slice(at + separator.length).trim()];
 };
 
-/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2". */
+/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2" or "pairs 12-45". */
 const readStep = (source, rightToLeft) => {
   const step = { math: [] };
   for (const line of source.split(" ; ").map((line) => line.trim())) {
     const written = /^([ws]) (\S+)(?: (\d+))?$/.exec(line);
     const arcs = /^arcs (.+)$/.exec(line);
+    const pairs = /^pairs (.+)$/.exec(line);
     if (written) {
       const [, kind, digits, carry] = written;
       const before = step.written ?? "";
@@ -71,6 +72,10 @@ const readStep = (source, rightToLeft) => {
       step.arcs = arcs[1]
         .split(" ")
         .map((pair) => pair.split("-").map((digit) => Number(digit)));
+    } else if (pairs) {
+      step.pairs = pairs[1]
+        .split(" ")
+        .map((pair) => pair.split("-").map((part) => [...part].map(Number)));
     } else if (line) {
       step.math.push(tex(line));
     }
@@ -88,8 +93,8 @@ const addTiles = (worked, rightToLeft) => {
     complain(`the steps write ${total}, not ${worked.answer}`);
   }
   const digits = (worked.problem.match(/\d/g) ?? []).length;
-  for (const { arcs = [] } of worked.steps) {
-    if (arcs.flat().some((index) => !(index < digits))) {
+  for (const { arcs = [], pairs = [] } of worked.steps) {
+    if ([arcs, pairs].flat(3).some((index) => !(index < digits))) {
       complain(`an arc goes to a digit that ${worked.problem} does not have`);
     }
   }

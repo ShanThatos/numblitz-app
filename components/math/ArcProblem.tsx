@@ -7,23 +7,25 @@ import Svg, { Path } from "react-native-svg";
 const TOP = 1.35;
 const BOTTOM = 0.62;
 
-/** A problem with an arc between the digits that a step multiplies. */
+/** A problem with an arc between the digits, or parts, that a step multiplies. */
 export function ArcProblem({
   problem,
-  arcs,
+  pairs,
   size,
 }: {
   problem: string;
-  arcs: [number, number][];
+  pairs: [number[], number[]][];
   size: number;
 }) {
   const colors = useColors();
   const box = layoutProblem(problem);
   if (!box) return null;
   const digits = box.shapes.filter(({ char }) => char && /\d/.test(char));
-  const used = arcs.flat().map((index) => digits[index]);
-  const middle = (index: number) =>
-    1000 * (digits[index].x + digits[index].width / 2);
+  const used = pairs.flat(2).map((index) => digits[index]);
+  const middle = (part: number[]) => {
+    const [first, last] = [digits[part[0]], digits[part[part.length - 1]]];
+    return 500 * (first.x + last.x + last.width);
+  };
   return (
     <View aria-hidden>
       <Svg
@@ -40,7 +42,7 @@ export function ArcProblem({
           opacity={0.55}
         />
         <Path d={toPath(used, TOP)} fill={colors.fg} />
-        {arcs.map(([from, to], i) => {
+        {pairs.map(([from, to], i) => {
           // The second arc goes below, so that they don't cross.
           const y = 1000 * (i ? TOP + 0.13 : TOP - 0.78);
           const bend = i ? 650 : -800;
