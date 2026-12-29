@@ -14,12 +14,6 @@ jest.mock("~/lib/clients", () => ({
 }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 jest.mock("~/api/nextTrick", () => ({ useNextTrick: jest.fn() }));
-const mockProgress = jest.fn();
-jest.mock("~/api/progress", () => ({
-  useProgress: ({ enabled }: { enabled: boolean }) => ({
-    data: enabled ? (mockProgress() as unknown) : undefined,
-  }),
-}));
 const mockSteps = jest.fn();
 jest.mock("~/api/steps", () => ({
   useSolutions: (...args: unknown[]) => mockSteps(...args) as unknown,
@@ -40,11 +34,10 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       times={answers.map(() => 30)}
       time={90}
       timeRanOut={false}
-      isPractice={false}
       timed
       isSaved={false}
       onSaved={jest.fn()}
-      onRedo={jest.fn()}
+      onPractice={jest.fn()}
       onNew={jest.fn()}
       onSeeTrick={jest.fn()}
       onNextTrick={jest.fn()}
@@ -68,7 +61,6 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   jest.mocked(useNextTrick).mockReturnValue(undefined);
   mockSession(null);
-  mockProgress.mockReturnValue({ member: false });
   mockSteps.mockReturnValue([]);
 });
 
@@ -144,37 +136,11 @@ test("saves once the session has loaded", async () => {
 test.each<[string, string[], Partial<Props>]>([
   ["an untouched quiz", [], {}],
   ["a quiz with only empty answers", ["$$", "$\\frac{}{}$", ""], {}],
-  ["practice", ["$5$"], { isPractice: true }],
 ])("does not save %s", async (_name, answers, props) => {
   mockSession(signedIn);
   const insert = mockInsert(() => Promise.resolve());
   await render(resultsPage(answers, props));
   expect(insert).not.toHaveBeenCalled();
-});
-
-test("a member's practice takes the trick off the list, whatever the score", async () => {
-  mockSession(signedIn);
-  mockProgress.mockReturnValue(undefined);
-  const insert = mockInsert(() => Promise.resolve());
-  const view = await render(resultsPage(["$6$"], { isPractice: true }));
-  screen.getByText("Practice scores are not kept.");
-  mockProgress.mockReturnValue({
-    member: true,
-    to_fix: [{ trick: "times_11" }],
-  });
-  await view.rerender(resultsPage(["$6$"], { isPractice: true }));
-  await settle();
-  expect(insert).toHaveBeenCalledTimes(1);
-  expect(insert).toHaveBeenCalledWith({
-    user_id: "user-1",
-    model_id: 7,
-    type: "practice",
-    result: {},
-  });
-  // The list that arrives after saving no longer has it.
-  mockProgress.mockReturnValue({ member: true, to_fix: [] });
-  await view.rerender(resultsPage(["$6$"], { isPractice: true }));
-  screen.getByText("This topic is off your list.");
 });
 
 test("lets the user try again when saving fails", async () => {
@@ -201,10 +167,10 @@ test("asks a signed-out user to sign in instead of saving", async () => {
 });
 
 test("offers only the missed problems again after a good score", async () => {
-  const onRedo = jest.fn();
-  await render(resultsPage(["$5$", "$5$", "$5$", "$6$"], { onRedo }));
-  await fireEvent.press(screen.getByText("Redo This One"));
-  expect(onRedo).toHaveBeenCalledWith([problems[3]]);
+  const onPractice = jest.fn();
+  await render(resultsPage(["$5$", "$5$", "$5$", "$6$"], { onPractice }));
+  await fireEvent.press(screen.getByText("Practice This One"));
+  expect(onPractice).toHaveBeenCalledWith([problems[3]]);
 });
 
 test("shows how to work out a missed problem, when asked", async () => {
@@ -263,14 +229,14 @@ test("the device keeps the score only when signed out", async () => {
   expect(await getDeviceScores()).toEqual({});
 });
 
-test.each<[string, string[], Partial<Props>]>([
-  ["an untouched quiz", [], {}],
-  ["practice", ["$5$"], { isPractice: true }],
-])("the device does not keep %s", async (_name, answers, props) => {
-  await render(resultsPage(answers, props));
-  await settle();
-  expect(await getDeviceScores()).toEqual({});
-});
+test.each<[string, string[], Partial<Props>]>([["an untouched quiz", [], {}]])(
+  "the device does not keep %s",
+  async (_name, answers, props) => {
+    await render(resultsPage(answers, props));
+    await settle();
+    expect(await getDeviceScores()).toEqual({});
+  },
+);
 
 test("offers the next trick after a passed quiz, not otherwise", async () => {
   const next = { title: "Times 12" } as TrickSummary;
@@ -281,7 +247,5 @@ test("offers the next trick after a passed quiz, not otherwise", async () => {
   await fireEvent.press(screen.getByText("Open"));
   expect(onNextTrick).toHaveBeenCalledWith(next);
   await view.rerender(resultsPage([...right.slice(1), "$6$"]));
-  expect(screen.queryByText("Next: Times 12")).toBeNull();
-  await view.rerender(resultsPage(right, { isPractice: true }));
   expect(screen.queryByText("Next: Times 12")).toBeNull();
 });

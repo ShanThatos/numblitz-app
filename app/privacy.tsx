@@ -116,7 +116,7 @@ export default function PrivacyScreen() {
               "Why: to show your scores and what to practice.",
             ],
             [
-              "You finish a practice as a member",
+              "You solve five problems in practice as a member",
               "Which trick, and when.",
               "Why: to update the list of tricks to practice.",
             ],
