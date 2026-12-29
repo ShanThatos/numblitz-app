@@ -5,6 +5,8 @@ name: App Store version
 # SUBMIT_NOTE is the id of our note to the reviewers, which works once. With
 # SUBMIT_MEMBERSHIP set to "1" the subscription is reviewed too, and the version
 # waits after its approval until someone releases it.
+# With RELEASE set to a version that Apple approved, such as "1.4.0", it takes
+# the subscription off sale and then releases that version.
 # With PROMOTE set to "1" it changes the promotional text of the live version.
 # A version still waiting for its review is withdrawn for it.
 on:
@@ -20,6 +22,7 @@ jobs:
       SUBMIT_NOTE: ""
       SUBMIT_MEMBERSHIP: ""
       PROMOTE: ""
+      RELEASE: ""
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules

@@ -103,6 +103,7 @@ async function inspect(apple, context) {
       group: found.groupVersions.map(stateOf),
       versions: found.versions.map(stateOf),
       picture: stateOf(found.picture) ?? null,
+      onSale: await readSale(context, found.product),
     };
   });
   await attempt("Reviews in progress", async () =>
@@ -328,6 +329,71 @@ async function readMembership(context) {
       },
     ),
   };
+}
+
+// Where people can buy the subscription, for each way to pay.
+async function readSale(context, product) {
+  const plans = await get(
+    context,
+    `subscriptions/${product.id}/planAvailabilities`,
+  );
+  return Promise.all(
+    plans.map(async ({ id, attributes }) => {
+      const places = await get(
+        context,
+        `subscriptionPlanAvailabilities/${id}/availableTerritories?limit=200`,
+      );
+      return {
+        id,
+        ...attributes,
+        territories: places.map((place) => place.id),
+      };
+    }),
+  );
+}
+
+const isOnSale = (plan) =>
+  plan.availableInNewTerritories || plan.territories.length > 0;
+
+async function takeOffSale(context) {
+  const { product } = await readMembership(context);
+  const plans = await readSale(context, product);
+  if (!plans.length) {
+    throw new Error("Apple doesn't say where the membership is on sale.");
+  }
+  const type = "subscriptionPlanAvailabilities";
+  for (const { id } of plans.filter(isOnSale)) {
+    await send(context, "PATCH", `${type}/${id}`, {
+      type,
+      id,
+      attributes: { availableInNewTerritories: false },
+      relationships: { availableTerritories: { data: [] } },
+    });
+  }
+  if ((await readSale(context, product)).some(isOnSale)) {
+    throw new Error("The membership is still on sale.");
+  }
+  console.log("The membership is off sale.");
+}
+
+// Can't be undone. The price must never show while nobody may buy.
+async function release(apple, context, versionString) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+  const version = (await app.getAppStoreVersionsAsync()).find(
+    ({ attributes }) => attributes.versionString === versionString,
+  );
+  const state = version?.attributes.appStoreState;
+  if (state !== "PENDING_DEVELOPER_RELEASE") {
+    throw new Error(`${versionString} can't be released: ${state}.`);
+  }
+  await takeOffSale(context);
+  await send(context, "POST", "appStoreVersionReleaseRequests", {
+    type: "appStoreVersionReleaseRequests",
+    relationships: {
+      appStoreVersion: { data: { type: "appStoreVersions", id: version.id } },
+    },
+  });
+  console.log(`${versionString} is released.`);
 }
 
 const stateOf = (thing) =>
@@ -572,9 +638,10 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       );
       if (!signedIn) throw new Error("Could not sign in to Apple.");
       const context = getRequestContext(ctx.appStore.authCtx);
-      const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE } = process.env;
+      const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE, RELEASE } = process.env;
       try {
         if (PROMOTE) await promote(apple, context);
+        if (RELEASE) await release(apple, context, RELEASE);
         if (SUBMIT_VERSION && SUBMIT_BUILD) {
           await submit(apple, context, process.env);
         }
