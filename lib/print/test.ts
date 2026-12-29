@@ -167,7 +167,7 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   const count = test.questions.length.toString();
   const top = testTop(pdf, test, {
-    title: "Number sense test",
+    title: "Number Sense Test",
     note: `${LEVELS[test.level]}, ${count} problems, ${(test.questions.length / 8).toString()} minutes`,
     directions: DIRECTIONS,
   });
@@ -211,7 +211,7 @@ const GRADING = [
 
 const drawKey = (pdf: Pdf, test: PrintedTest) => {
   drawAnswers(pdf, test, {
-    note: `${LEVELS[test.level]} number sense test`,
+    note: `${LEVELS[test.level]} Number Sense Test`,
     grading: GRADING,
   });
 };
@@ -342,9 +342,9 @@ const PARTS = {
   math: { drawTest: drawMathTest, drawKey: drawMathKey },
 };
 
-/** "Elementary number sense test 7F3A0", for the window that shows the file. */
+/** "Elementary Number Sense Test 7F3A0", for the window that shows the file. */
 const titleOf = (test: PrintedTest) =>
-  `${LEVELS[test.level]} ${SUBJECTS[test.subject].toLowerCase()} test ${testCode(test)}`;
+  `${LEVELS[test.level]} ${SUBJECTS[test.subject]} Test ${testCode(test)}`;
 
 /** The test, ready to copy. */
 export const printTest = (test: PrintedTest) => {
@@ -355,7 +355,7 @@ export const printTest = (test: PrintedTest) => {
 
 /** One page of answers for quick grading, and then the solutions. */
 export const printKey = (test: PrintedTest) => {
-  const pdf = new Pdf(`Answer key and solutions, ${titleOf(test)}`);
+  const pdf = new Pdf(`Answer Key and Solutions, ${titleOf(test)}`);
   PARTS[test.subject].drawKey(pdf, test);
   drawSolutions(pdf, test);
   return pdf.toString();

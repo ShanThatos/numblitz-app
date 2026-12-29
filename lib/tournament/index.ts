@@ -2,11 +2,11 @@ import { Subject, TestReview, Tournament } from "~/api/tournaments";
 import { MathProblem } from "~/api/types";
 import { DateTime } from "luxon";
 
-export const LEVELS = { elementary: "Elementary", middle: "Middle school" };
+export const LEVELS = { elementary: "Elementary", middle: "Middle School" };
 
 export const SUBJECTS: Record<Subject, string> = {
-  number_sense: "Number sense",
-  math: "General math",
+  number_sense: "Number Sense",
+  math: "General Math",
 };
 
 /** The grades that take each test. The server has the same (`GRADES` in handler.ts). */

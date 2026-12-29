@@ -138,7 +138,7 @@ export const AllPrints = ({
         <View className="min-h-[74px] flex-row items-center gap-3 border-b border-line px-4 py-3">
           <View className="flex-1">
             <Text role="heading" aria-level={2} className="text-xl font-bold">
-              Your prints
+              Your Prints
             </Text>
             <Text aria-live="polite" className="text-[15px] text-soft">
               {ids.length
@@ -163,7 +163,7 @@ export const AllPrints = ({
             }}
           >
             <Text className="underline font-semibold">
-              {isAll ? "Select none" : "Select all"}
+              {isAll ? "Select None" : "Select All"}
             </Text>
           </Pressable>
           <View className="overflow-hidden rounded-[18px] border border-line bg-card">
@@ -194,7 +194,7 @@ export const AllPrints = ({
                 setShown(shown + STEP);
               }}
             >
-              {`Show ${Math.min(STEP, prints.length - shown).toString()} more`}
+              {`Show ${Math.min(STEP, prints.length - shown).toString()} More`}
             </Button>
           )}
         </PageScroll>
@@ -220,7 +220,9 @@ export const AllPrints = ({
                   else setIsAsking(true);
                 }}
               >
-                {isAsking ? "Delete" : `Delete ${countOf(ids.length)}`}
+                {isAsking
+                  ? "Delete"
+                  : `Delete ${ids.length.toString()} ${ids.length === 1 ? "Print" : "Prints"}`}
               </Button>
               {isAsking && (
                 <Button

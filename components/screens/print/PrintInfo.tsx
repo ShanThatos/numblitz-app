@@ -13,29 +13,25 @@ import { savePdf } from "./save";
 export const kindOf = ({ subject }: PrintSummary) =>
   subject === "worksheet" ? "quiz" : "test";
 
+/** Short enough for all to stand on one line of a phone (the owner's wish). */
 const FILE_NAMES = {
-  test: { test: "Test", key: "Answers & solutions", all: "Combined" },
-  quiz: {
-    test: "Quiz",
-    lessons: "Explanations",
-    key: "Answers",
-    all: "Combined",
-  },
+  test: { test: "Test", key: "Key & Solutions", all: "All" },
+  quiz: { lessons: "Topics", test: "Quiz", key: "Answers", all: "All" },
 };
 
 const FULL_LENGTHS = { number_sense: 80, math: 50 };
 
-/** Such as "Middle school number sense". */
+/** Such as "Middle School Number Sense". */
 export const nameOf = (
   print: PrintSummary,
   tricks: TrickSummary[] | undefined,
 ) => {
   if (print.subject !== "worksheet")
-    return `${LEVELS[print.level]} ${SUBJECTS[print.subject].toLowerCase()}`;
+    return `${LEVELS[print.level]} ${SUBJECTS[print.subject]}`;
   const titles = print.topics.flatMap(
     ({ name }) => tricks?.find((trick) => trick.name === name)?.title ?? [],
   );
-  return topicsLine(titles) || "Custom quiz";
+  return topicsLine(titles) || "Custom Quiz";
 };
 
 /** Such as "40 problems", or nothing for a whole test. */
@@ -68,13 +64,13 @@ export const FileButtons = ({
   const names: Partial<Record<PrintFile, string>> = FILE_NAMES[kindOf(print)];
   return (
     <View className="gap-2">
-      <View className="flex-row flex-wrap gap-2">
+      <View className="flex-row flex-wrap gap-1.5">
         {filesOf(print).map((file) => (
           <Button
             key={file}
             small
             look="outline"
-            className="px-3.5"
+            className="h-9 rounded-xl px-3"
             loading={save.isPending && save.variables === file}
             disabled={disabled || save.isPending}
             aria-label={`${names[file] ?? file}, ${testCode(print)}`}
