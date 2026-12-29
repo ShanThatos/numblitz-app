@@ -286,7 +286,9 @@ test("shows everyone but members what the tutor is", async () => {
   await render(<TutorScreen />);
   screen.getByLabelText("An example chat with the tutor");
   screen.getByLabelText(/^A rectangle/);
-  screen.getByText(/\$10 a month/);
+  screen.getByText("The tutor comes with a NumBlitz membership.");
+  // Only the membership page names the price.
+  expect(screen.queryByText(/\$/)).toBeNull();
   await fireEvent.press(screen.getByText("See the membership"));
   expect(mockPush).toHaveBeenLastCalledWith("/membership");
   screen.getByText("I’m a member. Sign in");

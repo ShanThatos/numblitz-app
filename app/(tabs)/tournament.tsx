@@ -96,27 +96,20 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** The iPhone app sells nothing, so it can't name a price or lead to one. */
+/** The iPhone app sells nothing, so it can't lead to the membership. */
 const Membership = () => (
   <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <View className="flex-row items-center gap-3">
-      <View className="flex-1">
-        <Text className="text-[17px] font-semibold">
-          {Platform.OS === "web" ? "Membership" : "This one is for members"}
-        </Text>
-        <Text className="text-[15px] leading-[21px] text-soft">
-          Practice on what they miss, timed tests and every competition
-        </Text>
-      </View>
-      {Platform.OS === "web" && (
-        <Text className="text-2xl font-bold">
-          $10 <Text className="text-[15px] font-medium">a month</Text>
-        </Text>
-      )}
+    <View>
+      <Text className="text-[17px] font-semibold">
+        {Platform.OS === "web" ? "Membership" : "This one is for members"}
+      </Text>
+      <Text className="text-[15px] leading-[21px] text-soft">
+        Practice on what they miss, timed tests and every competition
+      </Text>
     </View>
     {Platform.OS === "web" && (
       <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">About the membership</Text>
+        <Text className="underline font-semibold">See the membership</Text>
       </Link>
     )}
   </View>
