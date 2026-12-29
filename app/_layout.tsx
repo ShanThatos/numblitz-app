@@ -60,6 +60,7 @@ function Screens() {
           options={{ gestureEnabled: false, animation: "fade" }}
         />
         <Stack.Screen name="tournament/test" options={{ animation: "fade" }} />
+        <Stack.Screen name="custom-quiz/take" options={{ animation: "fade" }} />
         <Stack.Screen name="search" options={{ animation: "fade" }} />
       </Stack>
       <AskForStudent />

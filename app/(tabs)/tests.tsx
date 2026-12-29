@@ -1,6 +1,8 @@
 import { ComponentProps } from "react";
+import { useCustomQuizzes } from "~/api/customQuizzes";
 import { useProgress } from "~/api/progress";
 import { useSession } from "~/components/contexts/session";
+import { CustomQuizzes } from "~/components/screens/customQuiz/CustomQuizzes";
 import { PracticeTest } from "~/components/screens/progress/PracticeTest";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { PastTests } from "~/components/screens/tournament/PastTests";
@@ -39,6 +41,8 @@ export default function TestsScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data: progress, isError } = useProgress();
+
+  const { data: quizzes } = useCustomQuizzes();
 
   const member = session && progress?.member ? progress : undefined;
   const isWaiting = loading || (!!session && !progress && !isError);
@@ -110,6 +114,13 @@ export default function TestsScreen() {
                   </View>
                 )}
               </>
+            )}
+            {/* The app needs a new version for them. */}
+            {member && Platform.OS === "web" && (
+              <View className="gap-2.5">
+                <Heading>Custom quizzes</Heading>
+                <CustomQuizzes quizzes={quizzes} />
+              </View>
             )}
             {!wide && past.length > 0 && <PastPracticeTests tests={past} />}
             {/* The app can't save the files. */}

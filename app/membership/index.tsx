@@ -48,6 +48,10 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           ? ["An AI math tutor that guides students to the answer"]
           : []),
         "Virtual practice tests with instant solutions",
+        // The app doesn't have them yet.
+        ...(Platform.OS === "web"
+          ? ["Custom quizzes on the topics you pick, on screen"]
+          : []),
         "A short list of topics to practice, based on missed problems",
         ...(isForMembers ? ["Every weekly competition"] : []),
         ...(hasPrints

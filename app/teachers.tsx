@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
-import {
-  CustomQuiz,
-  QuizChoice,
-  SampleQuiz,
-} from "~/components/screens/print/CustomQuiz";
+import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
 import { FullTests } from "~/components/screens/print/FullTests";
 import { PastPrints } from "~/components/screens/print/PastPrints";
+import { QuizChoice } from "~/components/screens/print/QuizPicker";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";

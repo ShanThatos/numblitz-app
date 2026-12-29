@@ -18,6 +18,7 @@ import {
   duration,
   isMiss,
   questionsOf,
+  QuestionsReview,
   ReviewedQuestion,
   slowestOf,
   trickNamesOf,
@@ -191,7 +192,13 @@ const QuestionRow = memo(function QuestionRow({
 type Shown = "all" | "missed" | "slowest";
 
 /** Where the time went, then every question of a test with its answer and solution. */
-export function WholeTest({ review }: { review: TestReview }) {
+export function WholeTest({
+  review,
+  title = "The whole test",
+}: {
+  review: QuestionsReview & Partial<Pick<TestReview, "reached" | "time">>;
+  title?: string;
+}) {
   const [shown, setShown] = useState<Shown>("all");
   const [open, setOpen] = useState<number>();
   const toggle = useCallback((number: number) => {
@@ -204,7 +211,7 @@ export function WholeTest({ review }: { review: TestReview }) {
     missed: questions.filter(isMiss),
     slowest: slowestOf(questions),
   };
-  const { time, seconds = [], reached, marks } = review;
+  const { time, seconds = [], reached = 0, marks } = review;
   const count = (list: Shown) => lists[list].length.toString();
 
   return (
@@ -229,7 +236,7 @@ export function WholeTest({ review }: { review: TestReview }) {
       )}
       <View className="gap-3">
         <Text role="heading" aria-level={2} className="text-xl font-bold">
-          The whole test
+          {title}
         </Text>
         <Tabs<Shown>
           tabs={[
