@@ -648,6 +648,27 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE, RELEASE } = process.env;
       try {
         if (PROMOTE) await promote(apple, context);
+        if (PROMOTE) {
+          // Once: never print the note, it has the reviewers' codes.
+          const app = await apple.App.infoAsync(context, { id: APP_ID });
+          const version = (await app.getAppStoreVersionsAsync()).find(
+            ({ attributes }) => attributes.versionString === "1.4.0",
+          );
+          const detail = await version.getAppStoreReviewDetailAsync();
+          const old =
+            "It opens the math tutor, practice tests and a list of tricks to practice.";
+          const { notes } = detail.attributes;
+          if (notes.split(old).length !== 2) throw new Error("Other note.");
+          const better = notes.replace(
+            old,
+            "It opens the math tutor, the weekly competitions, practice tests and a list of tricks to practice.",
+          );
+          await patch(context, "appStoreReviewDetails", detail.id, {
+            notes: better,
+          });
+          const now = await version.getAppStoreReviewDetailAsync();
+          console.log("Note is new:", now.attributes.notes === better);
+        }
         if (RELEASE) await release(apple, context, RELEASE);
         if (SUBMIT_VERSION && SUBMIT_BUILD) {
           await submit(apple, context, process.env);

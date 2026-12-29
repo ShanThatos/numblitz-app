@@ -22,7 +22,7 @@ jobs:
       SUBMIT_BUILD: ""
       SUBMIT_NOTE: ""
       SUBMIT_MEMBERSHIP: ""
-      PROMOTE: ""
+      PROMOTE: "1"
       RELEASE: ""
     steps:
       - uses: eas/checkout
