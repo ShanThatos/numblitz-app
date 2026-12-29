@@ -801,7 +801,7 @@ const main = async () => {
     await phone.tap("Parent’s OK to Compete");
     await sleep(800);
     await phone.tap("Yes, Maya Can Compete");
-    await phone.find("Maya’s tests");
+    await phone.find("Maya’s Tests");
     await sleep(500);
     phone.shot("competitions after registering");
     await expectNothingToBuy();
