@@ -359,31 +359,7 @@ async function readSale(context, product) {
   );
 }
 
-const isOnSale = (plan) =>
-  plan.availableInNewTerritories || plan.territories.length > 0;
-
-async function takeOffSale(context) {
-  const { product } = await readMembership(context);
-  const plans = await readSale(context, product);
-  if (!plans.length) {
-    throw new Error("Apple doesn't say where the membership is on sale.");
-  }
-  const type = "subscriptionPlanAvailabilities";
-  for (const { id } of plans.filter(isOnSale)) {
-    await send(context, "PATCH", `${type}/${id}`, {
-      type,
-      id,
-      attributes: { availableInNewTerritories: false },
-      relationships: { availableTerritories: { data: [] } },
-    });
-  }
-  if ((await readSale(context, product)).some(isOnSale)) {
-    throw new Error("The membership is still on sale.");
-  }
-  console.log("The membership is off sale.");
-}
-
-// Can't be undone. The price must never show while nobody may buy.
+// Can't be undone.
 async function release(apple, context, versionString) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
   const version = (await app.getAppStoreVersionsAsync()).find(
@@ -393,7 +369,6 @@ async function release(apple, context, versionString) {
   if (state !== "PENDING_DEVELOPER_RELEASE") {
     throw new Error(`${versionString} can't be released: ${state}.`);
   }
-  await takeOffSale(context);
   await send(context, "POST", "appStoreVersionReleaseRequests", {
     type: "appStoreVersionReleaseRequests",
     relationships: {
@@ -551,8 +526,7 @@ async function submit(
   if (version.attributes.appStoreState === "READY_FOR_SALE") {
     throw new Error(`${versionString} is already live.`);
   }
-  // Once Apple approves the subscription, the App Store can show its price. While
-  // nobody may buy it, take it off sale first, then release the version by hand.
+  // With the subscription someone releases it by hand, to look at everything first.
   await version.updateAsync({
     versionString,
     releaseType: SUBMIT_MEMBERSHIP ? "MANUAL" : "AFTER_APPROVAL",
