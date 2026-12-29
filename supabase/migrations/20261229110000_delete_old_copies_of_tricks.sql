@@ -18,6 +18,7 @@ select cron.schedule('drop-old-trick-copies', '35 10 31 1 *', $job$
     private.before_capitals_trick_pages,
     private.before_check_pages,
     private.before_choose_mathgen_models,
+    private.before_drop_contest_plans,
     private.before_drawings_mathgen_models,
     private.before_drawings_trick_versions,
     private.before_equations_trick_pages,

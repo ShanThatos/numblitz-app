@@ -11,6 +11,7 @@ drop function private.forget_printed_solutions();
 -- Moved to `memberships` by 20261226000000_add_memberships.sql.
 alter table public.tournament_students drop column access_code, drop column code_tries, drop column tried_at;
 
+create table private.before_drop_contest_plans as select id, plan from public.contests where plan is not null;
 alter table public.contests drop column plan;
 
 -- The tutor is one model, `teacher`.
