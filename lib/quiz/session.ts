@@ -12,15 +12,11 @@ export interface QuizState {
   problems: MathProblem[];
   /** Whether each problem's answer starts from right to left. */
   rightToLeft: boolean[];
-  /** In practice, each answer is checked before the next problem comes. */
-  checksEach: boolean;
 
   index: number;
   input: InputState;
   /** The letter picked in a multiple choice problem. */
   choice: string | null;
-  /** The answer just checked is on the screen. */
-  checking: boolean;
 
   answers: string[];
   /** Seconds spent on each answered problem. */
@@ -35,14 +31,13 @@ export type QuizEvent =
   | { type: "enter"; now: number };
 
 export const startQuiz = (
-  options: Pick<QuizState, "problems" | "rightToLeft" | "checksEach">,
+  options: Pick<QuizState, "problems" | "rightToLeft">,
   now: number,
 ): QuizState => ({
   ...options,
   index: 0,
   input: emptyInput(options.problems[0].format, options.rightToLeft[0]),
   choice: null,
-  checking: false,
   answers: [],
   times: [],
   shownAt: now,
@@ -57,7 +52,6 @@ const goOn = (state: QuizState, now: number): QuizState => {
     index,
     input: emptyInput(state.problems[index].format, state.rightToLeft[index]),
     choice: null,
-    checking: false,
     shownAt: now,
   };
 };
@@ -68,7 +62,6 @@ export const quizReducer = (state: QuizState, event: QuizEvent): QuizState => {
   const isChoice = problem.format === "multiplechoice";
 
   if (event.type === "enter") {
-    if (state.checking) return goOn(state, event.now);
     const answered: QuizState = {
       ...state,
       answers: [
@@ -80,12 +73,9 @@ export const quizReducer = (state: QuizState, event: QuizEvent): QuizState => {
         Math.round((event.now - state.shownAt) / 100) / 10,
       ],
     };
-    return state.checksEach
-      ? { ...answered, checking: true }
-      : goOn(answered, event.now);
+    return goOn(answered, event.now);
   }
 
-  if (state.checking) return state;
   if (event.type === "choose") {
     const index = "ABCDEFG".indexOf(event.letter);
     return isChoice && index < (problem.choices?.length ?? 0)

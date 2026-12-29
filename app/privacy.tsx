@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 28, 2026</Text>
+        <Text className="text-soft">Last updated: December 29, 2026</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -116,7 +116,7 @@ export default function PrivacyScreen() {
               "Why: to show your scores and what to practice.",
             ],
             [
-              "You finish a practice as a member",
+              "You solve five problems in practice as a member",
               "Which trick, and when.",
               "Why: to update the list of tricks to practice.",
             ],

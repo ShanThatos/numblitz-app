@@ -144,6 +144,12 @@ export const typeInto = (
 
 export const isEmpty = ({ boxes }: InputState) => boxes.every((box) => !box);
 
+export const hasDigit = (text: string) => /\d/.test(text);
+
+/** The first box that needs a number, or -1. The whole number of a mixed number can stay empty. */
+export const missingBox = ({ boxes }: InputState) =>
+  boxes.findIndex((box, i) => i >= boxes.length - 2 && !hasDigit(box));
+
 /** The answer as the server writes it, such as `$-3\frac{1}{2}$`. */
 export const toAnswer = ({ negative, boxes }: InputState) => {
   const sign = negative ? "-" : "";

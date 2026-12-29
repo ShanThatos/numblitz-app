@@ -548,18 +548,21 @@ const main = async () => {
     await openEleven();
     await phone.tap("Practice");
     await phone.waitGone("5-minute quiz");
-    await phone.find(`1 of ${TOTAL}`);
+    await phone.find("Show me how");
     await until("the problems", () => state.quizzes.length);
     const [problem] = state.quizzes.at(-1).problems;
     await pressKeys(keysFor(problem.answer));
-    await phone.tap("Enter");
-    await phone.find("Right");
+    await phone.tap("Check");
+    await phone.find("1 in a row");
     await phone.tap("Next");
-    await phone.find(`2 of ${TOTAL}`);
-    await phone.tap("Enter");
+    await phone.waitGone("Right!");
+    phone.shot("practice");
+    await phone.tap("Show me how");
     await phone.find("The answer is");
     phone.shot("practice answer");
-    await phone.tap("Leave");
+    await phone.tap("Next problem");
+    await phone.find("Get 5 in a row");
+    await phone.tap("Done");
     await phone.find("5-minute quiz");
   });
 
@@ -634,7 +637,7 @@ const main = async () => {
     await phone.tap("17 right answers");
     await phone.scroll();
     phone.shot("right answers");
-    await phone.tap("Redo these 3");
+    await phone.tap("Practice these 3");
     await phone.find("1 of 3");
     await phone.tap("Leave");
     await phone.find("Best score 85%");

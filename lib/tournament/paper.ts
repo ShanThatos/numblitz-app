@@ -1,8 +1,10 @@
 import { MathProblem } from "~/api/types";
 import {
   emptyInput,
+  hasDigit,
   InputEvent,
   InputState,
+  missingBox,
   toAnswer,
   typeInto,
 } from "~/lib/quiz/input";
@@ -68,12 +70,6 @@ const withAnswer = (state: PaperState, index: number, answer: string) => ({
   ...state,
   answers: state.answers.map((old, i) => (i === index ? answer : old)),
 });
-
-const hasDigit = (text: string) => /\d/.test(text);
-
-/** Boxes that need a number. The whole number of a mixed number can stay empty. */
-const missingBox = ({ boxes }: InputState) =>
-  boxes.findIndex((box, i) => i >= boxes.length - 2 && !hasDigit(box));
 
 /** Enters what is typed, as if written with a pen. Half a fraction isn't an answer yet. */
 const settle = (state: PaperState): PaperState => {
