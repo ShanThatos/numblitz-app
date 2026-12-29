@@ -15,6 +15,7 @@ import {
   LessonIdea,
   LessonSection,
   LessonStep,
+  pairsOf,
   parseSoFar,
   trickPath,
   WorkedProblem,
@@ -593,14 +594,16 @@ const tiles = (soFar: string) => {
 
 const ARC_SIZE = 12.5;
 
-/** The problem with arcs between the digits that a step multiplies. */
-const arcProblem = (problem: string, arcs: [number, number][]) => {
+/** The problem with arcs between the digits, or parts, that a step multiplies. */
+const arcProblem = (problem: string, pairs: [number[], number[]][]) => {
   const box = layoutProblem(problem);
   if (!box) return null;
   const digits = box.shapes.filter(({ char }) => char && /\d/.test(char));
-  const used = arcs.flat().map((index) => digits[index]);
-  const middle = (index: number) =>
-    (digits[index].x + digits[index].width / 2) * ARC_SIZE;
+  const used = pairs.flat(2).map((index) => digits[index]);
+  const middle = (part: number[]) => {
+    const [first, last] = [digits[part[0]], digits[part[part.length - 1]]];
+    return ((first.x + last.x + last.width) / 2) * ARC_SIZE;
+  };
   const [above, below] = [1.35 * ARC_SIZE, 0.62 * ARC_SIZE];
   return {
     width: box.width * ARC_SIZE,
@@ -610,7 +613,7 @@ const arcProblem = (problem: string, arcs: [number, number][]) => {
       const others = box.shapes.filter((shape) => !used.includes(shape));
       pdf.box({ ...box, shapes: others }, x, y + above, ARC_SIZE, 0.6);
       pdf.box({ ...box, shapes: used }, x, y + above, ARC_SIZE);
-      arcs.forEach(([from, to], i) => {
+      pairs.forEach(([from, to], i) => {
         // The second arc goes below, so that they don't cross.
         const start = above + (i ? 0.13 : -0.78) * ARC_SIZE;
         const bend = start + (i ? 0.65 : -0.8) * ARC_SIZE;
@@ -645,8 +648,9 @@ const stepPiece = (
   problem: string,
   width: number,
 ) => {
+  const pairs = pairsOf(step);
   const asides = [
-    ...(step.arcs ? [arcProblem(problem, step.arcs)] : []),
+    ...(pairs ? [arcProblem(problem, pairs)] : []),
     ...(step.soFar ? [tiles(step.soFar)] : []),
   ].filter((x) => x !== null);
   const wordsWidth = (width - INDENT) * 0.5;

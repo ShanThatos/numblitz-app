@@ -421,42 +421,67 @@ rtl
 why The 0 leaves room for 2 digits in each part, so most of the time nothing is carried.
 
 # 3_digit_multiplication
-> Multiply crosswise from right to left, as with FOIL, but with one more digit. Use it when no faster trick fits.
-find 3-digit times 3-digit, cross multiplication, crisscross, vertically and crosswise, multiplying large numbers
-## 3 digits × 3 digits
-= $abc \times def$
-= **Ones:** $c \times f$
-= **Tens:** $b \times f + c \times e$
-= **Hundreds:** $a \times f + b \times e + c \times d$
-= **Thousands:** $a \times e + b \times d$
-= **Ten thousands:** $a \times d$
+> Split each number in two parts and use FOIL from right to left, as with 2-digit numbers. There are two ways to split.
+find 3-digit times 3-digit, FOIL with 3-digit numbers, splitting numbers, two digits at a time, multiplying large numbers
+## Write 2 digits at a time
+= $213 \times 132 = (200 + 13) \times (100 + 32)$
+= **Last:** $13 \times 32$
+= **Cross:** $2 \times 32 + 13 \times 1$
+= **First:** $2 \times 1$
 rtl
 ? 213 × 132 ==> 28116
-1. **Ones:** multiply the last digits. Write the ones digit and carry the rest.
-- 3 × 2 = 6 ; w 6 ; arcs 2-5
-2. **Tens:** cross the last two digits of each number. Add both products and the carry.
-- 1 × 2 = 2 ; 3 × 3 = 9 ; 2 + 9 = 11 ; w 1 1 ; arcs 1-5 2-4
-3. **Hundreds:** first digit × last digit, middle × middle, last × first. Add all three and the carry.
-- 2 × 2 = 4 ; 1 × 3 = 3 ; 3 × 1 = 3 ; 4 + 3 + 3 + [1] = 11 ; w 1 1 ; arcs 0-5 1-4 2-3
-4. **Thousands:** cross the first two digits of each number. Add both products and the carry.
-- 2 × 3 = 6 ; 1 × 1 = 1 ; 6 + 1 + [1] = 8 ; w 8 ; arcs 0-4 1-3
-5. **Ten thousands:** multiply the first digits. Add the carry and write it all.
-- 2 × 1 = 2 ; w 2 ; arcs 0-3
-+ Larger digits, larger carries : 347 × 256 ==> 88832
-- 7 × 6 = 42 ; w 2 4
-- 4 × 6 = 24 ; 7 × 5 = 35 ; 24 + 35 + [4] = 63 ; w 3 6
-- 3 × 6 = 18 ; 4 × 5 = 20 ; 7 × 2 = 14 ; 18 + 20 + 14 + [6] = 58 ; w 8 5
-- 3 × 5 = 15 ; 4 × 2 = 8 ; 15 + 8 + [5] = 28 ; w 8 2
-- 3 × 2 = 6 ; 6 + [2] = 8 ; w 8
-+ A square: the crosses are the same twice : 231^2 ==> 53361
-- 1 × 1 = 1 ; w 1
-- 3 × 1 = 3 ; 3 × 2 = 6 ; w 6
-- 2 × 1 × 2 = 4 ; 3 × 3 = 9 ; 4 + 9 = 13 ; w 3 1
-- 2 × 3 = 6 ; 6 × 2 = 12 ; 12 + [1] = 13 ; w 3 1
-- 2 × 2 = 4 ; 4 + [1] = 5 ; w 5
-tip The digits that you multiply move in and out: 1 pair, 2 pairs, 3 pairs, 2 pairs, 1 pair.
-tip Look for a faster trick first: a number near 100, a 0 in the middle, or a number such as 125 or 101.
-why Ones times hundreds, tens times tens and hundreds times ones all make hundreds. So step 3 adds those three products.
+1. **Last:** split both numbers after the first digit. Multiply the last parts. Write 2 digits and carry the rest.
+- 13 × 32 = 416 ; w 16 4 ; pairs 12-45
+2. **Cross:** multiply the two outside parts, then the two inside parts. Add both and the carry. Write 2 digits and carry the rest.
+- 2 × 32 = 64 ; 13 × 1 = 13 ; 64 + 13 + [4] = 81 ; w 81 ; pairs 0-45 12-3
+3. **First:** multiply the first digits. Add any carry and write it all.
+- 2 × 1 = 2 ; w 2 ; pairs 0-3
++ Only one digit: write a 0 in front : 201 × 304 ==> 61104
+- 1 × 4 = 4 ; w 04
+- 2 × 4 = 8 ; 1 × 3 = 3 ; 8 + 3 = 11 ; w 11
+- 2 × 3 = 6 ; w 6
++ Carry twice : 612 × 311 ==> 190332
+- 12 × 11 = 132 ; w 32 1
+- 6 × 11 = 66 ; 12 × 3 = 36 ; 66 + 36 + [1] = 103 ; w 03 1
+- 6 × 3 = 18 ; 18 + [1] = 19 ; w 19
+tip Split both numbers in the same place.
+why $213 = 2 \times 100 + 13$ and $132 = 1 \times 100 + 32$. Multiply each part by each part, and add.
+why It always works: $(100a + b)(100c + d)$ is $10000ac + 100(ad + bc) + bd$.
+why Cross counts hundreds. That is 2 places to the left of Last, so each step writes 2 digits.
+## Write 1 digit at a time
+= $213 \times 132 = (210 + 3) \times (130 + 2)$
+= **Last:** $3 \times 2$
+= **Cross:** $21 \times 2 + 3 \times 13$
+= **First:** $21 \times 13$
+rtl
+? 213 × 132 ==> 28116
+1. **Last:** split both numbers before the last digit. Multiply the last digits. Write 1 digit and carry the rest.
+- 3 × 2 = 6 ; w 6 ; pairs 2-5
+2. **Cross:** multiply the two outside parts, then the two inside parts. Add both and any carry. Write 1 digit and carry the rest.
+- 21 × 2 = 42 ; 3 × 13 = 39 ; 42 + 39 = 81 ; w 1 8 ; pairs 01-5 2-34
+3. **First:** multiply the first parts. Add the carry and write it all.
+- 21 × 13 = 273 ; 273 + [8] = 281 ; w 281 ; pairs 01-34
++ Carry in every step : 123 × 114 ==> 14022
+- 3 × 4 = 12 ; w 2 1
+- 12 × 4 = 48 ; 3 × 11 = 33 ; 48 + 33 + [1] = 82 ; w 2 8
+- 12 × 11 = 132 ; 132 + [8] = 140 ; w 140
++ Carry a 2-digit number : 238 × 124 ==> 29512
+- 8 × 4 = 32 ; w 2 3
+- 23 × 4 = 92 ; 8 × 12 = 96 ; 92 + 96 + [3] = 191 ; w 1 19
+- 23 × 12 = 276 ; 276 + [19] = 295 ; w 295
+tip Split both numbers in the same place.
+why $213 = 21 \times 10 + 3$ and $132 = 13 \times 10 + 2$. Multiply each part by each part, and add.
+why It always works: $(10a + b)(10c + d)$ is $100ac + 10(ad + bc) + bd$.
+why Cross counts tens. That is 1 place to the left of Last, so each step writes 1 digit.
+## Pick the easier split
+learn Both ways have one large product
+say Everything else in FOIL has a 1-digit number in it. So look only at the product of two 2-digit numbers, and pick the split where it is easier.
+show 213 × 132 ; 13 × 32 or 21 × 13
+learn What makes a product easy?
+say Small digits, a number such as 11 or 12, or one that ends in 0. If a middle digit is 0, split after the first digit: 2 digits such as 07 are only 7.
+table Compare the two products : Problem > Easier split ; 314 × 412 > 14 × 12, not 31 × 41 ; 128 × 137 > 12 × 13, not 28 × 37 ; 407 × 236 > 7 × 36, not 40 × 23
+learn Is there a faster trick?
+say Look for one first: numbers near 100, or a number such as 125 or 101.
 
 # double_and_half
 > Double one number and halve the other. Aim for a multiple of 10, or for another trick you know.

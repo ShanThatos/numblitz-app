@@ -6,7 +6,12 @@ import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
-import { LessonStep, parseSoFar, WorkedProblem } from "~/lib/trickPage";
+import {
+  LessonStep,
+  pairsOf,
+  parseSoFar,
+  WorkedProblem,
+} from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { View } from "react-native";
 
@@ -29,6 +34,7 @@ const Number = ({ number, small }: { number: number; small?: boolean }) => (
 
 const Work = ({ step, problem }: { step: LessonStep; problem: string }) => {
   const tiles = step.soFar ? parseSoFar(step.soFar) : [];
+  const pairs = pairsOf(step);
   return (
     <View className="flex-1 flex-row flex-wrap justify-between gap-x-3 gap-y-2">
       <View className="shrink gap-1">
@@ -38,11 +44,9 @@ const Work = ({ step, problem }: { step: LessonStep; problem: string }) => {
           </MathText>
         ))}
       </View>
-      {(step.arcs ?? !!tiles.length) && (
+      {(pairs ?? !!tiles.length) && (
         <View className="ml-auto items-end justify-end gap-2">
-          {step.arcs && (
-            <ArcProblem problem={problem} arcs={step.arcs} size={25} />
-          )}
+          {pairs && <ArcProblem problem={problem} pairs={pairs} size={25} />}
           {!!tiles.length && (
             <AnswerTiles tiles={tiles} size={tiles.length > 6 ? 21 : 26} />
           )}
