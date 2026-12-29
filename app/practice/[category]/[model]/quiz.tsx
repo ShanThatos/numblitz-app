@@ -5,6 +5,7 @@ import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import NotFoundScreen from "~/app/+not-found";
+import PracticeScreen from "~/components/screens/practice/PracticeScreen";
 import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
 import QuizView, { QuizResult } from "~/components/screens/quiz/QuizView";
 import QuizResults from "~/components/screens/results/QuizResults";
@@ -25,13 +26,35 @@ const PROBLEM_COUNT = 20;
 const UNTIMED_QUIZ_COUNT = 10;
 const QUIZ_MS = 5 * 60 * 1000;
 
+interface Address {
+  category: string;
+  model: string;
+}
+
+/** Practice has the same address with `clock=off`, from when that was all it changed. */
 export default function QuizRoute() {
   const { category, model, clock } = useLocalSearchParams<{
     category: string;
     model: string;
     clock?: string;
   }>();
-  const isPractice = clock === "off";
+  const router = useRouter();
+  if (clock !== "off") return <QuizScreen {...{ category, model }} />;
+  return (
+    <PracticeScreen
+      key={model}
+      {...{ category, model }}
+      onQuiz={() => {
+        router.replace({
+          pathname: "/practice/[category]/[model]/quiz",
+          params: { category, model },
+        });
+      }}
+    />
+  );
+}
+
+function QuizScreen({ category, model }: Address) {
   const router = useRouter();
   const goBack = useGoBack(`/practice/${category}/${model}`);
 
@@ -59,16 +82,17 @@ export default function QuizRoute() {
   // Not when the page is loaded again: that doesn't run this.
   useEffect(() => forgetResults, []);
   const [failed, setFailed] = useState(false);
+  /** Practice after the quiz, which starts with what was missed. */
+  const [missed, setMissed] = useState<MathProblem[]>();
 
   const timed = !!trick?.timed;
   const start = useCallback(
-    (problems: MathProblem[], isPractice: boolean) => {
+    (problems: MathProblem[]) => {
       setResult(null);
       setIsSaved(false);
       setQuiz((previous) => ({
         number: (previous?.number ?? 0) + 1,
         problems,
-        isPractice,
         timed,
         startedAt: Date.now(),
         oldBest: latestBest.current,
@@ -87,17 +111,17 @@ export default function QuizRoute() {
     try {
       const { problems } = await generateProblems(
         model,
-        isPractice || timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT,
+        timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT,
         isForMembers,
       );
       if (latestRequest.current !== request) return;
       if (!problems?.length) throw new Error("the server sent no problems");
-      start(problems, isPractice);
+      start(problems);
     } catch (error) {
       console.error(error);
       if (latestRequest.current === request) setFailed(true);
     }
-  }, [generateProblems, isForMembers, isPractice, model, start, timed]);
+  }, [generateProblems, isForMembers, model, start, timed]);
 
   // A clock starts with the problems, so everything else has to be here first.
   const isReady = !!trick;
@@ -139,7 +163,20 @@ export default function QuizRoute() {
     );
   }
 
-  const hasClock = quiz.timed && !quiz.isPractice;
+  if (missed) {
+    return (
+      <PracticeScreen
+        {...{ category, model }}
+        first={missed}
+        onQuiz={() => {
+          setMissed(undefined);
+          loadAgain();
+        }}
+      />
+    );
+  }
+
+  const hasClock = quiz.timed;
   const elapsed = () => {
     const passed = Date.now() - quiz.startedAt;
     return (hasClock ? Math.min(passed, QUIZ_MS) : passed) / 1000;
@@ -153,7 +190,6 @@ export default function QuizRoute() {
         problems={quiz.problems}
         typing={trick.typing}
         endsAt={hasClock ? quiz.startedAt + QUIZ_MS : undefined}
-        isPractice={quiz.isPractice}
         onFinish={(result) => {
           setResult({ ...result, time: elapsed() });
         }}
@@ -172,14 +208,13 @@ export default function QuizRoute() {
       times={result.times}
       time={result.time}
       timeRanOut={result.reason === "time"}
-      isPractice={quiz.isPractice}
       timed={quiz.timed}
       isSaved={isSaved}
       onSaved={() => {
         setIsSaved(true);
       }}
-      onRedo={(problems) => {
-        start(problems, true);
+      onPractice={(problems) => {
+        setMissed(problems);
       }}
       onNew={() => {
         loadAgain();

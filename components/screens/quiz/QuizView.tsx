@@ -8,18 +8,17 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Appear, Tint } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
-import useQuizSpace from "~/hooks/use-quiz-space";
+import useQuestionSize from "~/hooks/use-question-size";
 import useStatusBar from "~/hooks/use-status-bar";
-import { isCorrectAnswer, rangeText } from "~/lib/answers";
 import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
-import { Check, X } from "lucide-react-native";
+import { X } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerBoxes } from "./AnswerBoxes";
-import { Choices, LETTERS } from "./Choices";
+import { Choices } from "./Choices";
 import { Hint, KeyHints, typingHints } from "./KeyHints";
 import { Keypad } from "./Keypad";
 import { TimeLeft } from "./TimeLeft";
@@ -74,55 +73,6 @@ const hintsFor = (format: MathProblem["format"], input: InputState): Hint[] =>
         ["Enter", "next question"],
       ];
 
-/** In practice: right or wrong, and what the answer is. */
-const Checked = ({
-  problem,
-  answer,
-}: {
-  problem: MathProblem;
-  answer: string;
-}) => {
-  const isRight = isCorrectAnswer(answer, problem);
-  const { exact } = problem;
-  const isChoice = problem.format === "multiplechoice";
-  const expected = isChoice
-    ? (problem.choices?.[LETTERS.indexOf(problem.answer)] ?? problem.answer)
-    : (problem.format === "money" ? "\\$" : "") + problem.answer;
-  const Icon = isRight ? Check : X;
-  return (
-    <View
-      role="status"
-      className="w-full max-w-[420px] gap-1.5 rounded-[18px] bg-tile px-4 py-3"
-    >
-      <View className="flex-row items-center gap-3">
-        <View
-          className={cn(
-            "h-9 w-9 items-center justify-center rounded-xl",
-            isRight ? "bg-[#BBF7D0]" : "bg-[#FECACA]",
-          )}
-        >
-          <Icon size={22} strokeWidth={3} color={INK} />
-        </View>
-        <Text className="flex-1 text-lg text-ink font-semibold">
-          {exact !== undefined
-            ? `${isRight ? "Right" : "Not close enough"}. It is about`
-            : isRight
-              ? "Right"
-              : "The answer is"}
-        </Text>
-        {(!isRight || exact !== undefined) && (
-          <ProblemText size={26} weight={700} color={INK}>
-            {expected}
-          </ProblemText>
-        )}
-      </View>
-      {!isRight && exact !== undefined && (
-        <Text className="text-[15px] text-ink">{rangeText(exact)}</Text>
-      )}
-    </View>
-  );
-};
-
 export interface QuizResult {
   answers: string[];
   /** Seconds spent on each answered problem. */
@@ -136,8 +86,6 @@ interface QuizViewProps {
   typing: Record<string, Typing | undefined>;
   /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
-  /** Checks each answer before the next problem. */
-  isPractice?: boolean;
   onFinish: (result: QuizResult) => void;
   onLeave: () => void;
 }
@@ -147,7 +95,6 @@ export default function QuizView({
   problems,
   typing,
   endsAt,
-  isPractice = false,
   onFinish,
   onLeave,
 }: QuizViewProps) {
@@ -163,12 +110,11 @@ export default function QuizView({
         rightToLeft: problems.map(
           (problem) => typingOf(problem) === "right-to-left",
         ),
-        checksEach: isPractice,
       },
       Date.now(),
     ),
   );
-  const { index, answers, times, finished, checking } = state;
+  const { index, answers, times, finished } = state;
 
   const reported = useRef(false);
   const finish = (reason: QuizResult["reason"]) => {
@@ -196,64 +142,41 @@ export default function QuizView({
     onLetter: isChoice ? choose : undefined,
   });
 
-  const { width, space, sideways, hasKeyboard, ...quizSpace } = useQuizSpace();
-  // Drawings need room on small phones. The keys stay the same for the whole quiz.
-  const keyHeight =
-    !sideways && space < 740 && problems.some(({ figure }) => figure)
-      ? Math.min(quizSpace.keyHeight, 48)
-      : quizSpace.keyHeight;
-  const questionHeight = hasKeyboard
-    ? space - 180
-    : sideways
-      ? space - 60
-      : space - 90 - keyHeight * 4 - 36;
-  const questionWidth = (sideways ? width / 2 : Math.min(width, 1000)) - 32;
   const { figure } = problem;
-  const usualScale = clamp(
-    questionHeight / 330,
-    0.68,
-    hasKeyboard ? 1.7 : 1.15,
+  const {
+    space,
+    sideways,
+    hasKeyboard,
+    keyHeight,
+    questionWidth,
+    scale,
+    isTight,
+    figureHeight,
+  } = useQuestionSize(
+    problem,
+    problems.some(({ figure }) => figure),
   );
-  const isTight = !!figure && questionHeight < 400;
-  const scale = isTight ? 0.72 : usualScale;
-  // The answer box must stay in sight below the drawing.
-  const lines = Math.ceil(
-    (problem.question.length * 26 * scale * 0.56) / questionWidth,
-  );
-  const figureHeight = isTight
-    ? clamp(questionHeight - lines * 31 * scale - 74 * scale - 52, 100, 220)
-    : Math.max(150, questionHeight * 0.55);
 
-  const answer = checking ? (
-    <Appear
-      from="small"
-      duration={180}
-      style={{ width: "100%", maxWidth: 420 }}
-    >
-      <Checked problem={problem} answer={answers[index]} />
-    </Appear>
-  ) : (
-    !isChoice && (
-      <View className="flex-row flex-wrap items-center justify-center gap-3">
-        {problem.format === "money" && (
-          <ProblemText size={30 * Math.max(1, scale)} weight={600} color={INK}>
-            {"\\$"}
-          </ProblemText>
-        )}
-        <AnswerBoxes
-          state={state.input}
-          scale={Math.min(scale, questionWidth / 300)}
-          onPressBox={(box) => {
-            dispatch({ type: "input", event: { type: "box", box } });
-          }}
-        />
-        {!!problem.units && (
-          <ProblemText size={20 * Math.max(1, scale)} weight={500} color={INK}>
-            {problem.units.replace(/^\((.*)\)$/, "$1")}
-          </ProblemText>
-        )}
-      </View>
-    )
+  const answer = !isChoice && (
+    <View className="flex-row flex-wrap items-center justify-center gap-3">
+      {problem.format === "money" && (
+        <ProblemText size={30 * Math.max(1, scale)} weight={600} color={INK}>
+          {"\\$"}
+        </ProblemText>
+      )}
+      <AnswerBoxes
+        state={state.input}
+        scale={Math.min(scale, questionWidth / 300)}
+        onPressBox={(box) => {
+          dispatch({ type: "input", event: { type: "box", box } });
+        }}
+      />
+      {!!problem.units && (
+        <ProblemText size={20 * Math.max(1, scale)} weight={500} color={INK}>
+          {problem.units.replace(/^\((.*)\)$/, "$1")}
+        </ProblemText>
+      )}
+    </View>
   );
 
   const question = (
@@ -310,11 +233,7 @@ export default function QuizView({
     44,
     64,
   );
-  const controls = checking ? (
-    <Button look="deep" onPress={enter}>
-      {index + 1 === problems.length ? "Finish" : "Next"}
-    </Button>
-  ) : isChoice ? (
+  const controls = isChoice ? (
     <View className="gap-3">
       <Choices
         choices={problem.choices ?? []}
@@ -323,7 +242,7 @@ export default function QuizView({
         onSelect={choose}
       />
       <Button look="deep" onPress={enter}>
-        {state.choice || isPractice ? "Enter" : "Skip"}
+        {state.choice ? "Enter" : "Skip"}
       </Button>
     </View>
   ) : (
@@ -362,17 +281,13 @@ export default function QuizView({
           {index + 1} of {problems.length}
         </Text>
         <View className="w-24 items-end pr-2.5">
-          {isPractice ? (
-            <Text className="text-[15px] text-ink font-medium">Practice</Text>
-          ) : (
-            endsAt !== undefined && (
-              <TimeLeft
-                endsAt={endsAt}
-                onTimeUp={() => {
-                  finish("time");
-                }}
-              />
-            )
+          {endsAt !== undefined && (
+            <TimeLeft
+              endsAt={endsAt}
+              onTimeUp={() => {
+                finish("time");
+              }}
+            />
           )}
         </View>
       </View>
