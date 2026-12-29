@@ -57,6 +57,9 @@ const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
     competition.filter((x) => x.subject === subject).map((x) => x.level),
   );
 
+/** A name as the first word of a sentence. */
+const sentence = (name: string) => name[0] + name.slice(1).toLowerCase();
+
 /** "Number sense takes 10 minutes, and general math 40." */
 const howLong = (tests: Tournament[]) => {
   const [first, second] = tests.map(({ subject, minutes }) => ({
@@ -67,7 +70,7 @@ const howLong = (tests: Tournament[]) => {
     { name: string; minutes: string }?,
   ];
   return second
-    ? `${first.name} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
+    ? `${sentence(first.name)} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 

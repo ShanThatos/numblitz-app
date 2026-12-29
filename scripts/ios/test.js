@@ -1009,7 +1009,7 @@ const main = async () => {
     await phone.tap("Close");
     await phone.find("Virtual Practice Tests");
     await phone.tap("Progress");
-    await phone.find("Maya’s progress");
+    await phone.find("Maya’s Progress");
     await sleep(500);
     phone.shot("progress");
     await scrollTo("Missed Lately");

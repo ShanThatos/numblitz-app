@@ -120,13 +120,13 @@ test("a code works without pressing Subscribe, once signed in", async () => {
   mockMembership = { ...NOBODY, is_on: false, can_pay: false };
   mockSession = null;
   const { unmount } = await open();
-  await fireEvent.press(screen.getByText("Have a membership code?"));
+  await fireEvent.press(screen.getByText("Have a Membership Code?"));
   screen.getByText(/To use a membership code, sign in/);
   expect(screen.queryByLabelText("Membership Code")).toBeNull();
   await unmount();
   mockSession = {};
   await open();
-  await fireEvent.press(screen.getByText("Have a membership code?"));
+  await fireEvent.press(screen.getByText("Have a Membership Code?"));
   screen.getByLabelText("Membership Code");
   mockMembership = NOBODY;
 });
