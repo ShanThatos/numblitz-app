@@ -342,7 +342,7 @@ const main = async () => {
 
   await check("sections and the school switch", async () => {
     for (const [section, words] of [
-      ["Tests", /^Weekly competitions, Timed/],
+      ["Tests", /^Weekly Competitions, Timed/],
       ["Compete", "Compete"],
       ["Progress", /^of \d+ topics$/],
     ]) {
@@ -941,7 +941,7 @@ const main = async () => {
     await phone.find("Maya T. (you)");
     await sleep(500);
     phone.shot("ranking");
-    await phone.tap("Middle school");
+    await phone.tap("Middle School");
     await phone.find("Noah T.");
     await expectNothingToBuy();
     await phone.tap("See the whole test");
@@ -992,10 +992,10 @@ const main = async () => {
   contest.state.member = true;
   await check("practice tests of a member", async () => {
     await phone.tap("Tests");
-    await phone.find("Virtual practice tests");
+    await phone.find("Number Sense Test");
     await sleep(500);
     phone.shot("tests of a member");
-    await phone.tapFirst("Start");
+    await phone.tapFirst("Start: Number Sense Test");
     await phone.find(answered(0, 12));
     await sleep(1000);
     await answerOnPaper(numberSense[0]);
@@ -1007,7 +1007,7 @@ const main = async () => {
     await sleep(500);
     phone.shot("practice test results");
     await phone.tap("Close");
-    await phone.find("Virtual practice tests");
+    await phone.find("Number Sense Test");
     await phone.tap("Progress");
     await phone.find("Maya’s progress");
     await sleep(500);
@@ -1034,13 +1034,7 @@ const main = async () => {
   await check("general math practice test of a grade 4 student", async () => {
     const total = contest.ELEMENTARY_MATH_QUESTIONS.length;
     await phone.tap("Tests");
-    await phone.find("General math");
-    // Number sense comes first.
-    const starts = (await phone.elements()).filter(
-      (x) => x.label === "Start" && phone.isOnScreen(x),
-    );
-    expect(starts.length === 2, `${starts.length} tests to start`);
-    await phone.tapElement(starts[1]);
+    await phone.tapFirst("Start: General Math Test");
     await phone.find(answered(0, total));
     await sleep(1500);
     phone.shot("elementary general math test");

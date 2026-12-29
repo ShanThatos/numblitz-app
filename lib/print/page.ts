@@ -82,7 +82,7 @@ export const footer = (
   // Letters of the website's font are larger.
   const style = { size: isSerif ? SMALL : 7.5, width: WIDTH, font };
   const kind = level
-    ? `${LEVELS[level]}${subject === "math" ? " math" : ""} test`
+    ? `${LEVELS[level]}${subject === "math" ? " Math" : ""} Test`
     : "Quiz";
   const made = DateTime.fromISO(print.created_at).toFormat("LLLL d, yyyy");
   const name = `${kind} ${testCode(print)}, created ${made}`;

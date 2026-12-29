@@ -142,7 +142,7 @@ export const PastPrints = ({
   return (
     <View className="gap-2.5 pt-2">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
-        Your prints
+        Your Prints
       </Text>
       <PrintRows prints={prints.slice(0, SHOWN)} latest={latest} />
       <Text role="status" className="sr-only">
@@ -155,7 +155,7 @@ export const PastPrints = ({
             setIsAllOpen(true);
           }}
         >
-          {`See all ${prints.length.toString()}`}
+          {`See All ${prints.length.toString()}`}
         </Button>
       )}
       <AllPrints

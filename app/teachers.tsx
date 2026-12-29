@@ -3,6 +3,7 @@ import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
 import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
 import { FullTests } from "~/components/screens/print/FullTests";
+import { KindPicker, PrintKind } from "~/components/screens/print/KindPicker";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { QuizChoice } from "~/components/screens/print/QuizPicker";
 import { useNewPrint } from "~/components/screens/print/use-new-print";
@@ -12,19 +13,12 @@ import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
-import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { Platform, View } from "react-native";
-
-type Kind = "tests" | "quiz";
-const KINDS: { key: Kind; label: string }[] = [
-  { key: "tests", label: "Tests" },
-  { key: "quiz", label: "Custom quiz" },
-];
 
 /** Below the free samples, which everyone but members gets. */
 const ForMembers = () => {
@@ -33,8 +27,7 @@ const ForMembers = () => {
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        New tests and custom quizzes come with a NumBlitz membership, $10 a
-        month. Cancel anytime.
+        New tests and custom quizzes come with a membership.
       </Text>
       <Button
         look="outline"
@@ -42,7 +35,7 @@ const ForMembers = () => {
           router.push("/membership");
         }}
       >
-        See the membership
+        See the Membership
       </Button>
       {!session && (
         <>
@@ -54,7 +47,7 @@ const ForMembers = () => {
   );
 };
 
-const Prints = ({ kind }: { kind: Kind }) => {
+const Prints = ({ kind }: { kind: PrintKind }) => {
   const { session, loading } = useSession();
   const { data, isError, refetch } = usePrints();
   const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
@@ -66,15 +59,16 @@ const Prints = ({ kind }: { kind: Kind }) => {
   const making = {
     isMaking: latest.isMaking,
     error:
-      latest.asked && "topics" in latest.asked === (kind === "quiz")
+      latest.asked &&
+      ("topics" in latest.asked ? "quiz" : latest.asked.subject) === kind
         ? latest.error
         : null,
     onMake: latest.make,
   };
   return (
     <>
-      {kind === "tests" ? (
-        <FullTests key={String(isLocked)} isSample={isLocked} {...making} />
+      {kind !== "quiz" ? (
+        <FullTests key={kind} subject={kind} isSample={isLocked} {...making} />
       ) : isLocked ? (
         <SampleQuiz />
       ) : (
@@ -94,10 +88,11 @@ export default function TeachersScreen() {
   const wide = useWideScreen();
   // In the address, so that a link can open either.
   const { kind: asked } = useLocalSearchParams<{ kind?: string }>();
-  const kind: Kind = asked === "quiz" ? "quiz" : "tests";
+  const kind: PrintKind =
+    asked === "quiz" || asked === "math" ? asked : "number_sense";
   return (
     <SectionPage
-      title="Print tests and quizzes"
+      title="Print Tests and Quizzes"
       narrow
       hasAccountButton={false}
       before={
@@ -112,11 +107,12 @@ export default function TeachersScreen() {
       <View className="gap-5">
         {Platform.OS === "web" ? (
           <>
-            <Tabs
-              tabs={KINDS}
-              active={kind}
-              onPress={(key) => {
-                router.setParams({ kind: key === "quiz" ? key : undefined });
+            <KindPicker
+              value={kind}
+              onChange={(key) => {
+                router.setParams({
+                  kind: key === "number_sense" ? undefined : key,
+                });
               }}
             />
             <Prints kind={kind} />

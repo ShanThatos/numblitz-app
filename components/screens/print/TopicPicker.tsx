@@ -261,8 +261,8 @@ export const TopicPicker = ({
         >
           <Text className="underline font-semibold">
             {level === "elementary"
-              ? "Show middle school topics too"
-              : "Show only elementary topics"}
+              ? "Show Middle School Topics Too"
+              : "Show Only Elementary Topics"}
           </Text>
         </Pressable>
       </>
@@ -285,7 +285,7 @@ export const TopicPicker = ({
           <View className="min-h-[50px] flex-row items-center gap-3">
             <View className="flex-1">
               <Text role="heading" aria-level={2} className="text-xl font-bold">
-                Pick topics
+                Pick Topics
               </Text>
               <Text aria-live="polite" className="text-[15px] text-soft">
                 {about}
