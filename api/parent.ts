@@ -10,6 +10,8 @@ import { useQueryFocusRefetch } from "./utils";
 export type ParentsYes = {
   /** A new account, which saves nothing until a parent says yes, and is deleted after a week without. */
   waits: boolean;
+  /** Someone who said to be 18 or older, and to use the account alone. */
+  is_adult?: boolean;
 } & (
   | {
       /** Nobody asked a parent yet, or the email got no answer in time. */
@@ -57,8 +59,8 @@ export const useScoreUser = () => {
 };
 
 /** Emails the parent a code, with a link that does the same on their own phone. */
-export const askParent = (email: string) =>
-  ask<{ id: string }>("/parent/ask", { email });
+export const askParent = (email: string, isAdult = false) =>
+  ask<{ id: string }>("/parent/ask", { email, is_adult: isAdult });
 
 /** The code is left out where none is needed. */
 export const enterParentsCode = (id: string, code?: string) =>
@@ -88,6 +90,8 @@ export interface ParentsStudent {
   tutor: { is_on: boolean; has_data: boolean };
   /** Whether we may email about competitions. Null without a student who could compete. */
   mails: boolean | null;
+  /** An adult who uses the account alone. */
+  is_adult?: boolean;
 }
 
 export interface ParentsPage {

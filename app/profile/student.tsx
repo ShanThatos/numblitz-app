@@ -40,8 +40,6 @@ export default function StudentScreen() {
       parent="/profile"
     >
       <Text className="text-lg leading-7">
-        {grade === null &&
-          "For parents and teachers: one student per account. "}
         We use the grade to pick the right tricks and tests.
       </Text>
       <StudentForm

@@ -90,7 +90,9 @@ export default function PrivacyScreen() {
           Before the permission, we save only the two email addresses and the
           details of the sign-in. Scores stay on the device, and we don’t ask
           for a name or grade. If no parent agrees within 7 days, we delete the
-          new account and both addresses.
+          new account and both addresses. An adult who uses the account alone
+          can say so and confirm it with a code to their own email. We save and
+          protect the same things for them.
         </Paragraph>
         <Paragraph>
           A day after the permission, we email the parent a link to their parent
@@ -134,7 +136,7 @@ export default function PrivacyScreen() {
             ],
             [
               "We ask a parent, and they agree",
-              "The parent’s email address, when we asked and when they agreed, whether the tutor is off, which emails about competitions we sent, and whether the parent stopped them.",
+              "The parent’s email address, when we asked and when they agreed, whether an adult said that they use the account alone, whether the tutor is off, which emails about competitions we sent, and whether the parent stopped them.",
               "Why: to show that a parent agreed, to reach them, and to do what they decide.",
             ],
             [

@@ -25,6 +25,9 @@ create table public.parent_permissions (
   parent_email text not null check (char_length(parent_email) <= 200),
   -- What the parent agreed to. Raise it when we save or share more, and ask again then.
   terms integer not null default 1,
+  -- Someone who said to be 18 or older and to use the account alone. Nothing else about the account differs:
+  -- a site made for children has to treat everyone as a child (FTC's COPPA FAQ, D.4).
+  is_adult boolean not null default false,
   agreed_at timestamptz not null default now(),
   -- The id of the second email, a day later, which has the link to the parent's page.
   confirm_mail text
@@ -38,6 +41,7 @@ create table public.parent_requests (
   email text not null check (char_length(email) <= 200),
   hash text not null,
   token uuid not null unique default gen_random_uuid(),
+  is_adult boolean not null default false,
   tries integer not null default 0,
   sent_at timestamptz not null default now()
 );
@@ -99,7 +103,7 @@ $$;
 -- waits from then on. Older iPhone apps never open it, so their accounts go on as before.
 create function public.parents_yes_of(account uuid, marks boolean default false)
 returns table (agreed boolean, parent_email text, account_email text, is_new boolean, waits boolean,
-  request uuid, asked text)
+  request uuid, asked text, is_adult boolean)
 language plpgsql security definer set search_path = ''
 as $$
 #variable_conflict use_column
@@ -116,10 +120,14 @@ begin
       (select lower(users.email) from auth.users users where users.id = account),
       coalesce(made > now() - interval '1 day', false),
       exists (select from private.parent_waiting waiting where waiting.account_id = account),
-      latest.id, latest.email
+      latest.id, latest.email,
+      coalesce(
+        (select yes.is_adult from public.parent_permissions yes where yes.account_id = account),
+        latest.is_adult, false
+      )
     from (select 1) one
     left join lateral (
-      select asking.id, asking.email from public.parent_requests asking
+      select asking.id, asking.email, asking.is_adult from public.parent_requests asking
       where asking.account_id = account and asking.sent_at > now() - interval '7 days'
       order by asking.sent_at desc limit 1
     ) latest on true;
@@ -147,8 +155,8 @@ begin
   select * into asking from public.parent_requests
   where id = request and sent_at > now() - interval '7 days';
   if not found then return false; end if;
-  insert into public.parent_permissions (account_id, parent_email)
-  values (asking.account_id, lower(asking.email))
+  insert into public.parent_permissions (account_id, parent_email, is_adult)
+  values (asking.account_id, lower(asking.email), asking.is_adult)
   on conflict (account_id) do nothing;
   delete from private.parent_waiting where account_id = asking.account_id;
   -- The new second email says all that the older ones would.
@@ -255,7 +263,8 @@ $$;
 
 -- What a parent sees of each student.
 create function public.parents_page_of(email text)
-returns table (id uuid, name text, grade integer, topics jsonb, tests jsonb, tutor jsonb, mails boolean)
+returns table (id uuid, name text, grade integer, topics jsonb, tests jsonb, tutor jsonb, mails boolean,
+  is_adult boolean)
 language sql stable security definer set search_path = ''
 as $$
   select account, coalesce(student.name, nullif(btrim(profile.full_name), ''), 'Student'),
@@ -302,7 +311,8 @@ as $$
         or exists (select from public.tutor_notes where account_id = account)
     ),
     -- Null while there is no student who could compete.
-    case when student.id is not null then student.mail_stopped_at is null end
+    case when student.id is not null then student.mail_stopped_at is null end,
+    exists (select from public.parent_permissions yes where yes.account_id = account and yes.is_adult)
   from private.students_of_parent(parents_page_of.email) account
   left join public.profiles profile on profile.id = account
   left join public.tournament_students student on student.account_id = account
@@ -311,10 +321,10 @@ $$;
 
 -- Yeses from a day ago or more without the second email, oldest first.
 create function public.unconfirmed_parents(most integer)
-returns table (account_id uuid, email text, name text)
+returns table (account_id uuid, email text, name text, is_adult boolean)
 language sql stable security definer set search_path = ''
 as $$
-  select yes.account_id, yes.parent_email, nullif(btrim(profile.full_name), '')
+  select yes.account_id, yes.parent_email, nullif(btrim(profile.full_name), ''), yes.is_adult
   from public.parent_permissions yes
   left join public.profiles profile on profile.id = yes.account_id
   where yes.confirm_mail is null and yes.agreed_at < now() - interval '1 day'

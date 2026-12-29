@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { ParentsPage, ParentsYes } from "~/api/parent";
 import { ParentPage } from "~/components/screens/parent/ParentPage";
+import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import AskParentScreen from "../app/parent/ask";
 
 const mockAsk = jest.fn(() => Promise.resolve({ id: "7" }));
@@ -15,7 +16,9 @@ jest.mock("~/api/parent", () => ({
 }));
 const mockGrade = null;
 jest.mock("~/api/profile", () => ({
-  useProfile: () => ({ data: { data: { full_name: null, grade: mockGrade } } }),
+  useProfile: () => ({
+    data: { data: { id: "5", full_name: null, grade: mockGrade } },
+  }),
   useSaveStudent: () => ({ mutate: jest.fn() }),
 }));
 jest.mock("~/api/tournaments", () => ({
@@ -38,13 +41,18 @@ jest.mock("~/hooks/use-status-bar", () => jest.fn());
 jest.mock("~/components/contexts/session", () => ({
   useSession: () => ({ session: { user: { id: "5" } }, loading: false }),
 }));
-const mockDontAsk = jest.fn(() => Promise.resolve());
-jest.mock("~/components/screens/student/AskForStudent", () => ({
-  dontAskForStudent: (...args: unknown[]) => mockDontAsk(...(args as [])),
+const mockSignOut = jest.fn(() => Promise.resolve());
+jest.mock("~/lib/clients", () => ({
+  supabase: { auth: { signOut: () => mockSignOut() } },
 }));
+const mockPush = jest.fn();
+const mockRouter = { push: mockPush };
+let mockPath = "/";
 jest.mock("expo-router", () => ({
   Link: ({ children }: { children: unknown }) => children,
-  useRouter: () => ({ push: jest.fn() }),
+  Redirect: () => null,
+  usePathname: () => mockPath,
+  useRouter: () => mockRouter,
 }));
 
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
@@ -63,21 +71,44 @@ test("asks for the parent's email, and nothing about the student before the yes"
     " p@x.test ",
   );
   await fireEvent.press(screen.getByText("Email the Code"));
-  expect(mockAsk).toHaveBeenCalledWith("p@x.test");
-  // A new account is asked again next time.
-  await fireEvent.press(screen.getByText("Not Now, Just Look Around"));
-  expect(mockDontAsk).not.toHaveBeenCalled();
-  expect(mockGoBack).toHaveBeenCalled();
+  expect(mockAsk).toHaveBeenCalledWith("p@x.test", false);
+  // There is no way past it but signing out.
+  expect(screen.queryByLabelText("Back")).toBeNull();
+  expect(screen.queryByText("Account Settings")).toBeNull();
+  await fireEvent.press(screen.getByText("Sign Out"));
+  expect(mockSignOut).toHaveBeenCalled();
 });
 
-test("asks only the parent that an older account has, and only once", async () => {
+test("asks only the parent that an older account has, which can open its settings", async () => {
   mockYes = { state: "none", email: "mom@x.test", waits: false };
   await render(<AskParentScreen />);
   expect(screen.queryByLabelText("Parent’s Email")).toBeNull();
+  expect(screen.queryByText("I’m Over 18 and Using It Myself")).toBeNull();
   await fireEvent.press(screen.getByText("Email the Code"));
-  expect(mockAsk).toHaveBeenCalledWith("mom@x.test");
-  await fireEvent.press(screen.getByText("Not Now, Just Look Around"));
-  expect(mockDontAsk).toHaveBeenCalledWith("5");
+  expect(mockAsk).toHaveBeenCalledWith("mom@x.test", false);
+  screen.getByText("Account Settings");
+});
+
+test("an adult gets a code for their own email, and confirms their age with it", async () => {
+  mockYes = { state: "none", email: null, waits: true };
+  const page = await render(<AskParentScreen />);
+  await fireEvent.press(screen.getByText("I’m Over 18 and Using It Myself"));
+  await fireEvent.changeText(screen.getByLabelText("Your Email"), "me@x.test");
+  await fireEvent.press(screen.getByText("Email the Code"));
+  expect(mockAsk).toHaveBeenCalledWith("me@x.test", true);
+  mockYes = {
+    state: "asked",
+    email: "me@x.test",
+    waits: true,
+    is_adult: true,
+    id: "7",
+    needs_code: true,
+  };
+  await page.rerender(<AskParentScreen />);
+  screen.getByText(/you’re 18 or older/);
+  await fireEvent.changeText(screen.getByLabelText("Code"), "123456");
+  await fireEvent.press(screen.getByText("Confirm"));
+  expect(mockEnter).toHaveBeenCalledWith("7", "123456");
 });
 
 test("takes the parent's code", async () => {
@@ -145,4 +176,20 @@ test("a parent turns the tutor off, and confirms before anything is deleted", as
     { delete_account: true },
     expect.anything(),
   );
+});
+
+test("leads every page to the parent's yes, but not the ones that must stay open", async () => {
+  mockYes = { state: "none", email: null, waits: true };
+  const visit = async (path: string) => {
+    mockPath = path;
+    mockPush.mockClear();
+    await render(<AskForStudent />);
+    return mockPush.mock.calls.length > 0;
+  };
+  for (const path of ["/", "/tutor", "/profile", "/practice/a/b", "/search"])
+    expect(await visit(path)).toBe(true);
+  for (const path of ["/parent/ask", "/parent/allow", "/privacy", "/support"])
+    expect(await visit(path)).toBe(false);
+  mockYes = { state: "none", email: null, waits: false };
+  expect(await visit("/tests")).toBe(true);
 });

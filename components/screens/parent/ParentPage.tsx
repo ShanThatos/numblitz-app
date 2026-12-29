@@ -248,7 +248,10 @@ export function ParentPage({
     );
   }
   return (
-    <PlainPage title={`For ${student.name.split(" ")[0]}’s Parent`} parent="/">
+    <PlainPage
+      title={`${student.is_adult ? "" : "For "}${student.name.split(" ")[0]}’s ${student.is_adult ? "Account" : "Parent"}`}
+      parent="/"
+    >
       <View className="gap-7">
         {students.length > 1 && (
           <Tabs
