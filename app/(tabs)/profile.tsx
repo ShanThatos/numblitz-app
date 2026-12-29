@@ -21,8 +21,7 @@ const SignIn = () => (
         Sign Up or Sign In
       </Text>
       <Text className="text-center leading-[22px]">
-        A student or a parent can do this. If you’re new, a parent’s permission
-        comes next.
+        New here? A parent’s permission comes next.
       </Text>
     </View>
     <SignInChoices />

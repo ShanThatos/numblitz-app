@@ -60,13 +60,11 @@ const WayOut = ({
 /** A parent who just signed in with their own address has no second code to type. */
 const SameAddress = ({
   id,
-  email,
   onAgreed,
   onChange,
   wayOut,
 }: {
   id: string;
-  email: string;
   onAgreed: () => void;
   onChange: () => void;
   wayOut: ReactNode;
@@ -78,13 +76,8 @@ const SameAddress = ({
   return (
     <PlainPage title="Your Permission" hasBack={false}>
       <Text className="text-lg leading-7">
-        We emailed <Text className="text-lg font-bold">{email}</Text> what we
-        save and who gets it. You just signed in with this address, so there’s
-        no code to type.
-      </Text>
-      <Text className="text-lg leading-7">
-        By saying yes, you confirm that you’re the parent or guardian and that
-        your student may use NumBlitz and its AI math tutor.
+        You confirm you’re the parent or guardian and your student may use
+        NumBlitz and its AI tutor. We emailed you the details.
       </Text>
       <Problem>{agree.error ? messageFor(agree.error) : ""}</Problem>
       <View className="gap-3">
@@ -173,8 +166,8 @@ export default function AskParentScreen() {
       >
         <Text className="text-lg leading-7">
           {yes.data.is_adult
-            ? "Pick the grade that you want to practice or teach."
-            : "We use the grade to pick the right topics and tests."}
+            ? "Pick a grade to practice or teach."
+            : "The grade picks the right topics and tests."}
         </Text>
         <StudentForm
           isAdult={yes.data.is_adult}
@@ -203,12 +196,7 @@ export default function AskParentScreen() {
     };
     if (!needsCode)
       return (
-        <SameAddress
-          id={id}
-          email={to}
-          onChange={change}
-          {...{ onAgreed, wayOut }}
-        />
+        <SameAddress id={id} onChange={change} {...{ onAgreed, wayOut }} />
       );
     return (
       <PlainPage
@@ -228,17 +216,15 @@ export default function AskParentScreen() {
           onChangeEmail={change}
         >
           <Text className="text-lg leading-7">
-            We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{to}</Text>. By entering it, you
-            confirm that{" "}
+            Sent to <Text className="text-lg font-bold">{to}</Text>. By entering
+            the code, you confirm you’re{" "}
             {isSelf
-              ? "you’re 18 or older and only you will use this account, with its AI math tutor."
-              : "you’re the parent or guardian and that your student may use NumBlitz and its AI math tutor."}
+              ? "18 or older and the only one using this account."
+              : "the parent or guardian and your student may use NumBlitz and its AI tutor."}
           </Text>
           {!isSelf && (
             <Text className="leading-6 text-soft">
-              Is the parent somewhere else? The email also has a link to say yes
-              from their phone.
+              Parent not here? They can use the link in the email.
             </Text>
           )}
         </CodeStep>
@@ -252,16 +238,21 @@ export default function AskParentScreen() {
       hasBack={false}
     >
       <Text className="text-lg leading-7">
-        {isAdult
-          ? "NumBlitz is made for students, so adults get a code by email too. "
-          : "A parent has to say yes before we save anything for a student. "}
-        {!isAdult && <>We’ll email {known ? "a code to " : "them a code"}</>}
-        {known && <Text className="text-lg font-bold">{known}</Text>}
-        {!isAdult && ". "}You only do this once.
+        We’ll email{" "}
+        {known ? (
+          <>
+            a code to <Text className="text-lg font-bold">{known}</Text>
+          </>
+        ) : isAdult ? (
+          "you a code"
+        ) : (
+          "a parent a code"
+        )}
+        , just once.
       </Text>
       {!known && !isAdult && (
         <Text className="leading-6 text-soft">
-          Are you the parent? Use your own email here.
+          Are you the parent? Use your own email.
         </Text>
       )}
       {!known && (

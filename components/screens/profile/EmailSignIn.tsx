@@ -16,7 +16,7 @@ import { Href, useRouter } from "expo-router";
 export function EmailSignIn({
   to,
   title = "Continue with Email",
-  about = "We’ll email you a code to sign in. If you’re new, this also creates your account.",
+  about = "We’ll email you a code to sign up or sign in.",
   children,
 }: {
   /** The page that led here. */
@@ -73,8 +73,7 @@ export function EmailSignIn({
           }}
         >
           <Text className="text-lg leading-7">
-            We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{sent.to.email}</Text>.
+            Sent to <Text className="text-lg font-bold">{sent.to.email}</Text>.
           </Text>
         </CodeStep>
       </PlainPage>

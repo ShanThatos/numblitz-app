@@ -24,7 +24,7 @@ export default function AllowScreen() {
       <PlainPage title="Thank You" parent="/">
         <Text className="text-lg leading-7">
           Your student can go on now. Tomorrow we’ll email you a link to your
-          parent page, where you can see their progress and change your mind.
+          parent page.
         </Text>
       </PlainPage>
     );
@@ -33,8 +33,8 @@ export default function AllowScreen() {
     return (
       <PlainPage title="This link doesn’t work" parent="/">
         <Text className="text-lg leading-7">
-          It may be too old, or you already said yes. If your student is still
-          waiting, they can send you a new one.
+          It may be too old, or you already said yes. Your student can send you
+          a new one.
         </Text>
       </PlainPage>
     );
@@ -50,9 +50,8 @@ export default function AllowScreen() {
     <PlainPage title="Your Permission" parent="/">
       <Text className="text-lg leading-7">
         <Text className="text-lg font-bold">{data.account}</Text> would like to
-        use NumBlitz. By saying yes, you confirm that you’re the parent or
-        guardian and that your student may use NumBlitz and its AI math tutor,
-        as our email explains.
+        use NumBlitz. You confirm you’re the parent or guardian and your student
+        may use NumBlitz and its AI tutor.
       </Text>
       <Problem>{say.error ? messageFor(say.error) : ""}</Problem>
       <Button
@@ -64,7 +63,7 @@ export default function AllowScreen() {
         Yes, I Give Permission
       </Button>
       <Text className="leading-6 text-soft">
-        If you don’t agree, close this page. We then delete the request.
+        Don’t agree? Just close this page.
       </Text>
       <PrivacyLink />
     </PlainPage>

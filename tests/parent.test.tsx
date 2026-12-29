@@ -105,7 +105,7 @@ test("an adult gets a code for their own email, and confirms their age with it",
     needs_code: true,
   };
   await page.rerender(<AskParentScreen />);
-  screen.getByText(/you’re 18 or older/);
+  screen.getByText(/18 or older/);
   await fireEvent.changeText(screen.getByLabelText("Code"), "123456");
   await fireEvent.press(screen.getByText("Confirm"));
   expect(mockEnter).toHaveBeenCalledWith("7", "123456");
