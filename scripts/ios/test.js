@@ -490,6 +490,34 @@ const main = async () => {
     await phone.find(HOME);
   });
 
+  part = 2;
+  await check("search for a problem and a name", async () => {
+    await openSearch();
+    state.searches = [];
+    await tapKeyboard("32");
+    // The next key replaces the text with what the app knows, so look first.
+    await boxShows("32");
+    await phone.tap("Times");
+    await tapKeyboard("25");
+    await boxShows("32 × 25");
+    await phone.find(/^3 tricks work on/);
+    await sleep(500);
+    phone.shot("search for a problem");
+    await phone.saveTree("search");
+    await phone.tap("Clear");
+    await phone.find(/^Type a problem to see which tricks/);
+    phone.shot("search with nothing typed");
+    for (const typed of ["r", "ro", "rom", "roma", "roman"]) {
+      await phone.type(typed.slice(-1));
+      await boxShows(typed);
+    }
+    await phone.tapWhenStill("Roman Numerals");
+    await phone.find("5-minute quiz");
+    await phone.tap("Back");
+    await phone.tap("Back");
+    await phone.find(HOME);
+  });
+
   // The halves should take equally long, and the time limit is in the first.
   part = TIME_LIMIT ? 2 : 1;
   // The second letter is the one at risk, just after the app was opened.
@@ -959,35 +987,6 @@ const main = async () => {
       await phone.tap("Back");
       await phone.waitGone("5-minute quiz");
     }
-  });
-
-  // Not among the first: a Mac that is still busy with the new simulator drops
-  // some of these many quick taps.
-  await check("search for a problem and a name", async () => {
-    await openSearch();
-    state.searches = [];
-    await tapKeyboard("32");
-    // The next key replaces the text with what the app knows, so look first.
-    await boxShows("32");
-    await phone.tap("Times");
-    await tapKeyboard("25");
-    await boxShows("32 × 25");
-    await phone.find(/^3 tricks work on/);
-    await sleep(500);
-    phone.shot("search for a problem");
-    await phone.saveTree("search");
-    await phone.tap("Clear");
-    await phone.find(/^Type a problem to see which tricks/);
-    phone.shot("search with nothing typed");
-    for (const typed of ["r", "ro", "rom", "roma", "roman"]) {
-      await phone.type(typed.slice(-1));
-      await boxShows(typed);
-    }
-    await phone.tapWhenStill("Roman Numerals");
-    await phone.find("5-minute quiz");
-    await phone.tap("Back");
-    await phone.tap("Back");
-    await phone.find(HOME);
   });
 
   contest.state.member = true;
