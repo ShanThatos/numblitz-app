@@ -5,6 +5,7 @@ import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
 import { FullTests } from "~/components/screens/print/FullTests";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { QuizChoice } from "~/components/screens/print/QuizPicker";
+import { useNewPrint } from "~/components/screens/print/use-new-print";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
@@ -57,20 +58,30 @@ const Prints = ({ kind }: { kind: Kind }) => {
   const { session, loading } = useSession();
   const { data, isError, refetch } = usePrints();
   const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
+  // Here, so that a look at the other kind doesn't lose it.
+  const latest = useNewPrint();
   if (loading || (session && !data))
     return <Loading failed={isError} onRetry={() => void refetch()} />;
   const isLocked = data?.locked ?? true;
+  const making = {
+    isMaking: latest.isMaking,
+    error:
+      latest.asked && "topics" in latest.asked === (kind === "quiz")
+        ? latest.error
+        : null,
+    onMake: latest.make,
+  };
   return (
     <>
       {kind === "tests" ? (
-        <FullTests key={String(isLocked)} isSample={isLocked} />
+        <FullTests key={String(isLocked)} isSample={isLocked} {...making} />
       ) : isLocked ? (
         <SampleQuiz />
       ) : (
-        <CustomQuiz choice={quiz} onChange={setQuiz} />
+        <CustomQuiz choice={quiz} onChange={setQuiz} {...making} />
       )}
       {isLocked && <ForMembers />}
-      {!!data?.prints.length && <PastPrints prints={data.prints} />}
+      {data && <PastPrints prints={data.prints} latest={latest} />}
     </>
   );
 };

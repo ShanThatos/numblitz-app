@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { PrintedTest, useMakePrint } from "~/api/prints";
-import { messageFor, Subject } from "~/api/tournaments";
-import { Problem } from "~/components/screens/tournament/Problem";
+import { NewPrint, PrintedTest } from "~/api/prints";
+import { Subject } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
-import { makeFiles } from "~/lib/print/files";
 import { SUBJECTS } from "~/lib/tournament";
 import { View } from "react-native";
 import { Choice, LEVEL_OPTIONS } from "./Choice";
-import { kindName, savePdf } from "./save";
+import { Failure } from "./Failure";
+import { kindName } from "./save";
 
 type Level = PrintedTest["level"];
 
@@ -36,24 +35,24 @@ const SAMPLES = {
 };
 
 /** New tests like those at competitions, or without a membership a ready-made one of each kind. */
-export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
+export const FullTests = ({
+  isSample,
+  isMaking,
+  error,
+  onMake,
+}: {
+  isSample: boolean;
+  isMaking: boolean;
+  error: Error | null;
+  onMake: (test: NewPrint) => void;
+}) => {
   const [level, setLevel] = useState<Level>("elementary");
   const [subject, setSubject] = useState<Subject>("number_sense");
-  const make = useMakePrint();
-  const print = useMutation({
+  const sample = useMutation({
     mutationFn: async () => {
-      if (isSample) {
-        const { default: sample } = await SAMPLES[subject][level]();
-        const pdf = await drawFile("all", sample as unknown as PrintedTest);
-        download(`${kindName({ subject, level })}-sample`, pdf);
-        return;
-      }
-      const test = await make.mutateAsync({
-        subject,
-        level,
-      });
-      const { test: pdf } = await makeFiles(test.id);
-      if (pdf) savePdf("test", test, pdf);
+      const { default: test } = await SAMPLES[subject][level]();
+      const pdf = await drawFile("all", test as unknown as PrintedTest);
+      download(`${kindName({ subject, level })}-sample`, pdf);
     },
   });
   return (
@@ -75,14 +74,15 @@ export const FullTests = ({ isSample = false }: { isSample?: boolean }) => {
       />
       <Text className="text-[15px] text-soft">{SIZES[subject]}</Text>
       <Button
-        loading={print.isPending}
+        loading={isSample ? sample.isPending : isMaking}
         onPress={() => {
-          print.mutate();
+          if (isSample) sample.mutate();
+          else onMake({ subject, level });
         }}
       >
         {isSample ? "Print a free sample" : "Print a new test"}
       </Button>
-      <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
+      <Failure error={isSample ? sample.error : error} />
     </View>
   );
 };

@@ -1,17 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
-import { MOST_QUIZ_TOPICS, PrintedQuiz, useMakePrint } from "~/api/prints";
-import { messageFor } from "~/api/tournaments";
-import { Problem } from "~/components/screens/tournament/Problem";
+import { MOST_QUIZ_TOPICS, NewPrint, PrintedQuiz } from "~/api/prints";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
-import { makeFiles } from "~/lib/print/files";
 import { PAPER } from "~/lib/print/pick";
 import { View } from "react-native";
+import { Failure } from "./Failure";
 import { QuizChoice, QuizPicker } from "./QuizPicker";
-import { savePdf } from "./save";
 
 import type { PaperTopic } from "~/lib/print/quiz";
 
@@ -19,25 +16,19 @@ import type { PaperTopic } from "~/lib/print/quiz";
 export const CustomQuiz = ({
   choice,
   onChange,
+  isMaking,
+  error,
+  onMake,
 }: {
   /** Kept by the page, so that a look at the tests doesn't lose it. */
   choice: QuizChoice;
   onChange: (change: (now: QuizChoice) => QuizChoice) => void;
+  isMaking: boolean;
+  error: Error | null;
+  onMake: (quiz: NewPrint) => void;
 }) => {
   const { topics, order } = choice;
   const { level } = useLevel();
-  const make = useMakePrint();
-  const print = useMutation({
-    mutationFn: async () => {
-      const quiz = await make.mutateAsync({
-        topics,
-        level,
-        shuffled: order === "shuffled",
-      });
-      const { test: pdf } = await makeFiles(quiz.id);
-      if (pdf) savePdf("test", quiz, pdf);
-    },
-  });
   return (
     <View className="gap-3">
       <QuizPicker
@@ -48,15 +39,15 @@ export const CustomQuiz = ({
       />
       {topics.length > 0 && (
         <Button
-          loading={print.isPending}
+          loading={isMaking}
           onPress={() => {
-            print.mutate();
+            onMake({ topics, level, shuffled: order === "shuffled" });
           }}
         >
           Print a new quiz
         </Button>
       )}
-      <Problem>{print.error ? messageFor(print.error) : ""}</Problem>
+      <Failure error={error} />
     </View>
   );
 };
@@ -88,7 +79,7 @@ export const SampleQuiz = () => {
       >
         Print a free sample
       </Button>
-      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+      <Failure error={save.error} />
     </View>
   );
 };
