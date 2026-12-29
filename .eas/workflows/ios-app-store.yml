@@ -22,8 +22,8 @@ jobs:
       SUBMIT_BUILD: ""
       SUBMIT_NOTE: ""
       SUBMIT_MEMBERSHIP: ""
-      PROMOTE: ""
-      RELEASE: "1.4.0"
+      PROMOTE: "1"
+      RELEASE: ""
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules
