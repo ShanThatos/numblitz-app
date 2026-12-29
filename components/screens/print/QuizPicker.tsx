@@ -5,6 +5,7 @@ import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
+import { useLevel } from "~/lib/level";
 import {
   hasMostTopics,
   nextCount,
@@ -18,7 +19,7 @@ import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Minus, Plus, Trash2 } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-import { Choice } from "./Choice";
+import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { countOf, TopicPicker } from "./TopicPicker";
 
 const ORDERS = [
@@ -123,6 +124,8 @@ export const QuizPicker = ({
 }) => {
   const colors = useColors();
   const { data: tricks } = useTricks();
+  // The same as on Learn, where it also says which topics show.
+  const { level, setLevel } = useLevel();
   const setTopics = (change: (now: QuizTopic[]) => QuizTopic[]) => {
     onChange((now) => ({ ...now, topics: change(now.topics) }));
   };
@@ -132,8 +135,17 @@ export const QuizPicker = ({
   const toggle = (name: string) => {
     setTopics((now) => toggleTopic(now, name, size));
   };
+  const school = (
+    <Choice
+      label="School"
+      options={LEVEL_OPTIONS}
+      value={level}
+      onChange={setLevel}
+    />
+  );
   return (
     <>
+      {topics.length > 0 && school}
       {topics.length > 0 ? (
         <View className="overflow-hidden rounded-[18px] border border-line bg-card">
           {topics.map(({ name, count }) => {
@@ -184,6 +196,7 @@ export const QuizPicker = ({
       ) : (
         <>
           <Text className="text-lg leading-7">{about}</Text>
+          {school}
           <Button
             onPress={() => {
               setIsPicking(true);

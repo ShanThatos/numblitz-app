@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
+import { Level } from "~/lib/level";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { QuizTopic } from "./prints";
 import { ask, RunningTest, TestReview, TournamentRefusal } from "./tournaments";
@@ -24,6 +25,7 @@ export interface TakenQuiz {
 export interface CustomQuiz {
   id: string;
   topics: QuizTopic[];
+  level: Level;
   shuffled: boolean;
   /** Newest first. */
   taken: TakenQuiz[];
@@ -49,7 +51,7 @@ export const useCustomQuizzes = () => {
 export const useSaveCustomQuiz = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (quiz: Pick<CustomQuiz, "topics" | "shuffled">) =>
+    mutationFn: (quiz: Pick<CustomQuiz, "topics" | "level" | "shuffled">) =>
       ask<{ id: string }>("/quizzes", quiz),
     onSettled: () => client.invalidateQueries({ queryKey: [QUERY_KEY] }),
   });

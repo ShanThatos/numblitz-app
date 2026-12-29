@@ -4,6 +4,7 @@ import { messageFor } from "~/api/tournaments";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
+import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import { makeFiles } from "~/lib/print/files";
@@ -24,11 +25,13 @@ export const CustomQuiz = ({
   onChange: (change: (now: QuizChoice) => QuizChoice) => void;
 }) => {
   const { topics, order } = choice;
+  const { level } = useLevel();
   const make = useMakePrint();
   const print = useMutation({
     mutationFn: async () => {
       const quiz = await make.mutateAsync({
         topics,
+        level,
         shuffled: order === "shuffled",
       });
       const { test: pdf } = await makeFiles(quiz.id);

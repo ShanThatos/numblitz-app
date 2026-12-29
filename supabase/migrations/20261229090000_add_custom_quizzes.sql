@@ -9,6 +9,8 @@ create table public.custom_quizzes (
   account_id uuid not null references auth.users (id) on delete cascade,
   -- [{ "name": "squares", "count": 10 }], in the order of the page.
   topics jsonb not null,
+  -- For elementary school the problems are only those that its tests could ask.
+  level text not null check (level in ('elementary', 'middle')),
   shuffled boolean not null,
   created_at timestamptz not null default now()
 );

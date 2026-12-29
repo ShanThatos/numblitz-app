@@ -7,6 +7,7 @@ import { QuizPage } from "~/components/screens/customQuiz/QuizPage";
 import { QuizChoice, QuizPicker } from "~/components/screens/print/QuizPicker";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { useLevel } from "~/lib/level";
 import { SCREEN } from "~/lib/print/pick";
 import { Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -19,10 +20,15 @@ export default function NewCustomQuizScreen() {
     topics: [],
     order: "topics",
   });
+  const { level } = useLevel();
   const save = useSaveCustomQuiz();
   const add = (isNow: boolean) => {
     save.mutate(
-      { topics: choice.topics, shuffled: choice.order === "shuffled" },
+      {
+        topics: choice.topics,
+        level,
+        shuffled: choice.order === "shuffled",
+      },
       {
         onSuccess: ({ id }) => {
           // Its page either way, so that leaving the quiz leads there.

@@ -1,6 +1,12 @@
 import { Text } from "~/components/ui/Text";
+import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Pressable, useWindowDimensions, View } from "react-native";
+
+export const LEVEL_OPTIONS = [
+  ["elementary", LEVELS.elementary],
+  ["middle", LEVELS.middle],
+] as const;
 
 /** Two or three things side by side, of which one is picked. */
 export const Choice = <T extends string>({
