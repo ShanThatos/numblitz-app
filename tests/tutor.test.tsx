@@ -66,10 +66,6 @@ const CHAT: TutorChat = {
   ],
 };
 
-const mockSendCode = jest.fn((_email: string) => Promise.resolve({ id: "7" }));
-const mockEnterCode = jest.fn((_id: string, _code: string) =>
-  Promise.resolve(null),
-);
 const mockInvalidate = jest.fn();
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 jest.mock("@tanstack/react-query", () => ({
@@ -101,8 +97,6 @@ jest.mock("~/api/tutor", () => ({
   useTutorPhoto: (id?: string) => ({
     data: id && { type: "image/jpeg", data: "QUJD" },
   }),
-  sendTutorCode: (email: string) => mockSendCode(email),
-  enterTutorCode: (id: string, code: string) => mockEnterCode(id, code),
   useSay: () => ({
     mutateAsync: mockSay,
     isKept: mockIsKept,
@@ -298,22 +292,17 @@ test("shows everyone but members what the tutor is", async () => {
   expect(screen.queryByText("I’m a Member. Sign In")).toBeNull();
 });
 
-test("asks the parent who signed up the student", async () => {
+test("asks for a parent's yes, which is one for everything", async () => {
   mockTutor = {
     data: { access: "permission", parent_email: "p@x.test", name: "Maya" },
   };
   await render(<TutorScreen />);
-  expect(screen.queryByLabelText("Parent’s Email")).toBeNull();
-  await fireEvent.press(screen.getByText("Email the Code"));
-  expect(mockSendCode).toHaveBeenLastCalledWith("p@x.test");
-  expect(screen.queryByText("Use a Different Email")).toBeNull();
-  await fireEvent.changeText(screen.getByLabelText("Code"), "123 456");
-  await fireEvent.press(screen.getByText("Yes, Maya Can Use the Tutor"));
-  expect(mockEnterCode).toHaveBeenLastCalledWith("7", "123456");
-  expect(mockInvalidate).toHaveBeenCalledWith({ queryKey: ["tutor"] });
+  screen.getByText(/before Maya can use it/);
+  await fireEvent.press(screen.getByText("Ask a Parent"));
+  expect(mockPush).toHaveBeenLastCalledWith("/parent/ask");
 });
 
-test("offers no code once a parent had the tutor turned off", async () => {
+test("leads to the parent page once a parent turned the tutor off", async () => {
   mockTutor = {
     data: {
       access: "permission",
@@ -324,25 +313,8 @@ test("offers no code once a parent had the tutor turned off", async () => {
   };
   await render(<TutorScreen />);
   screen.getByText("The tutor is off");
-  screen.getByText("help@x.test");
-  expect(screen.queryByText("Email the Code")).toBeNull();
-});
-
-test("asks for a parent's address where we have none", async () => {
-  mockTutor = {
-    data: { access: "permission", parent_email: null, name: null },
-  };
-  await render(<TutorScreen />);
-  mockSendCode.mockClear();
-  await fireEvent.press(screen.getByText("Email the Code"));
-  expect(mockSendCode).not.toHaveBeenCalled();
-  await fireEvent.changeText(
-    screen.getByLabelText("Parent’s Email"),
-    "p@x.test",
-  );
-  await fireEvent.press(screen.getByText("Email the Code"));
-  expect(mockSendCode).toHaveBeenLastCalledWith("p@x.test");
-  screen.getByText("Yes, My Student Can Use the Tutor");
+  screen.getByText("parent page");
+  expect(screen.queryByText("Ask a Parent")).toBeNull();
 });
 
 test("everyone finds the tutor in the bar on the website, and nobody in the iPhone app", async () => {

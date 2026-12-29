@@ -6,12 +6,14 @@ import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
 export function StudentFields({
+  label = "Student’s Name",
   name,
   grade,
   missing,
   onChangeName,
   onChangeGrade,
 }: {
+  label?: string;
   name: string;
   grade: number | undefined;
   /** What was left out when the button was pressed. */
@@ -22,7 +24,7 @@ export function StudentFields({
   return (
     <>
       <TextField
-        label="Student’s Name"
+        label={label}
         // Not `value`: on iOS that can lose letters that are typed quickly.
         // Later changes of `name` don't reach the box (see `TextField`).
         defaultValue={name}
@@ -32,7 +34,7 @@ export function StudentFields({
         autoCorrect={false}
         autoComplete="off"
       />
-      <Problem>{missing === "name" ? "Add the student’s name." : ""}</Problem>
+      <Problem>{missing === "name" ? "Add a name." : ""}</Problem>
       <View className="gap-1.5">
         <Text className="text-[17px] font-semibold">Grade</Text>
         <View role="radiogroup" aria-label="Grade" className="flex-row gap-1.5">

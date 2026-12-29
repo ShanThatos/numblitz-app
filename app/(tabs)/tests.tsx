@@ -4,6 +4,7 @@ import { PracticeTests, useProgress } from "~/api/progress";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
+import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { CompetitionBanner } from "~/components/screens/tests/CompetitionBanner";
 import { Latest } from "~/components/screens/tests/Latest";
 import { practiceRows, quizRows } from "~/components/screens/tests/rows";
@@ -76,6 +77,9 @@ const Card = ({
     </View>
   );
 };
+
+/** Where a member goes first who hasn't finished signing up. */
+const FINISH = "/parent/ask";
 
 const NUMBER_SENSE = { questions: 80, minutes: 10, running: false };
 const MATH = { questions: 50, minutes: 40, running: false };
@@ -174,6 +178,9 @@ export default function TestsScreen() {
   const { data: tricks } = useTricks();
 
   const member = session && progress?.member ? progress : undefined;
+  // A member too, but the tests need a parent's yes and a grade.
+  const isUnfinished =
+    !!session && progress?.member === false && !!progress.needs_student;
   const isWaiting = loading || (!!session && !progress && !isError);
   const isWeb = Platform.OS === "web";
   const past = practiceRows(member);
@@ -195,27 +202,31 @@ export default function TestsScreen() {
                   <TestCard
                     title="Number Sense Test"
                     test={member?.practice ?? NUMBER_SENSE}
-                    href="/tournament/practice"
-                    isLocked={!member}
+                    href={isUnfinished ? FINISH : "/tournament/practice"}
+                    isLocked={!member && !isUnfinished}
                   />
                   <TestCard
                     title="General Math Test"
                     test={member?.math_practice ?? MATH}
-                    href="/tournament/math-practice"
-                    isLocked={!member}
+                    href={isUnfinished ? FINISH : "/tournament/math-practice"}
+                    isLocked={!member && !isUnfinished}
                   />
                   {isWeb && (
                     <Card
                       title="Custom Quiz"
                       note="Up to 5 topics that you pick"
                       action="Create"
-                      href="/custom-quiz/new"
-                      isLocked={!member}
+                      href={isUnfinished ? FINISH : "/custom-quiz/new"}
+                      isLocked={!member && !isUnfinished}
                     />
                   )}
                 </View>
               )}
-              {!member && isWeb && <ForMembers />}
+              {isUnfinished ? (
+                <FinishSignUp />
+              ) : (
+                !member && isWeb && <ForMembers />
+              )}
               {/* The app can't save the files. */}
               {isWeb && <PrintLink />}
             </View>

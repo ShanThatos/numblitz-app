@@ -5,10 +5,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import { queryClient, supabase } from "~/lib/clients";
-import { handOverDeviceScores } from "~/lib/quiz/deviceScores";
-import { saveKeptScore } from "~/lib/quiz/pendingScore";
-import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
+import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
 
 import type { Session } from "@supabase/supabase-js";
@@ -78,25 +75,6 @@ export const SessionProvider = ({ children }: { children: ReactNode }) => {
       subscription.unsubscribe();
     };
   }, []);
-
-  const userId = session?.user.id;
-  useEffect(() => {
-    if (!userId) return;
-    // From here on only the account's scores count, also after signing out.
-    void handOverDeviceScores()
-      .then(() => {
-        queryClient.removeQueries({ queryKey: ["best-scores", ""] });
-        return refreshBestScores(queryClient);
-      })
-      .catch((error: unknown) => {
-        console.error(error);
-      });
-    void saveKeptScore(userId)
-      .then(() => refreshBestScores(queryClient))
-      .catch((error: unknown) => {
-        console.error(error);
-      });
-  }, [userId]);
 
   return (
     <SessionContext.Provider value={{ session, loading, error }}>

@@ -492,7 +492,7 @@ const main = async () => {
       }
     };
     await Promise.all([work(), work(), work()]);
-    for (const url of ["/tournament/join", "/profile"]) {
+    for (const url of ["/parent", "/parent/ask", "/profile"]) {
       expect((await getText(url)).includes("noindex"), `${url} is listed`);
     }
     return `${tricks.length} trick pages`;

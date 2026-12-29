@@ -40,6 +40,9 @@ jest.mock("~/api/tournaments", () => ({
     data: { open: true, student: mockStudent, contests: [] },
   }),
 }));
+jest.mock("~/api/parent", () => ({
+  useParentsYes: () => ({ data: { state: "none", email: null } }),
+}));
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({
   Link: ({ children }: { children: unknown }) => children,
@@ -153,14 +156,14 @@ test("nobody gets to the payment without agreeing first", async () => {
   });
 });
 
-test("a member without a student is asked to register one", async () => {
+test("a member without a student is asked to finish signing up", async () => {
   jest.replaceProperty(Platform, "OS", "web");
   mockMembership = { ...NOBODY, payment: PAYMENT };
   mockStudent = null;
-  const name = "Register the Student";
+  const name = "Finish Signing Up";
   const { unmount } = await open();
   await fireEvent.press(screen.getByRole("button", { name }));
-  expect(mockPush).toHaveBeenCalledWith("/tournament/join");
+  expect(mockPush).toHaveBeenCalledWith("/parent/ask");
   await unmount();
 
   mockStudent = { name: "Maya", grade: 5 };

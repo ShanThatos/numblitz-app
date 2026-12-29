@@ -6,8 +6,8 @@ import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
-import { RegisterStudent } from "~/components/screens/membership/RegisterStudent";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
+import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -305,7 +305,7 @@ const Content = ({
   if (payment && Platform.OS === "web")
     return (
       <>
-        <RegisterStudent />
+        <FinishSignUp />
         <Payment payment={payment} freeUntil={freeUntil} />
       </>
     );
@@ -313,7 +313,7 @@ const Content = ({
     return (
       <>
         <Free until={freeUntil} />
-        <RegisterStudent />
+        <FinishSignUp />
         <Included hasPrints={hasPrints} />
       </>
     );

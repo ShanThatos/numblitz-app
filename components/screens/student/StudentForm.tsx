@@ -8,10 +8,13 @@ import { StudentFields } from "./StudentFields";
 /** Asks who uses the account, and saves it. */
 export function StudentForm({
   first,
+  isAdult,
   onSaved,
 }: {
   /** What is known so far. */
   first: { name: string; grade?: number };
+  /** Who uses the account alone. */
+  isAdult?: boolean;
   onSaved: (student: Student) => void;
 }) {
   const [name, setName] = useState(first.name);
@@ -29,6 +32,7 @@ export function StudentForm({
   return (
     <>
       <StudentFields
+        label={isAdult ? "Your Name" : undefined}
         name={name}
         grade={grade}
         missing={missing}

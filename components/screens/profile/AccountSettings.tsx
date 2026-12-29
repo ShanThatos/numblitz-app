@@ -11,7 +11,7 @@ import { membershipNote } from "~/lib/membership";
 import { ColorMode, useColorMode } from "~/lib/theme";
 import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { User } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
@@ -156,6 +156,9 @@ const StudentCard = () => {
             >
               Change Parent’s Email
             </Button>
+            <Link href="/parent" className="self-center py-1">
+              <Text className="underline font-semibold">Parent Page</Text>
+            </Link>
           </View>
         )}
       </View>
