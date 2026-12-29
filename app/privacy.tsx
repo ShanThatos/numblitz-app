@@ -54,8 +54,8 @@ export default function PrivacyScreen() {
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
-          iPad. Many of our students are under 13. Tricks and quizzes need no
-          account.
+          iPad. Many of our students are under 13. Explanations and many quizzes
+          need no account.
         </Paragraph>
         <Paragraph>
           We don’t show ads, sell information or use tracking tools.
@@ -302,7 +302,7 @@ export default function PrivacyScreen() {
               "Stop it",
               "To stop only our emails about competitions, use the link in any of them.",
               "To turn off the tutor for your student, email us.",
-              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores in an account. Tricks and quizzes still work without an account.",
+              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores in an account. Explanations and many quizzes still work without an account.",
             ],
           ]}
         />
