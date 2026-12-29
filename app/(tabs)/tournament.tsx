@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { useProfile } from "~/api/profile";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
@@ -57,6 +56,9 @@ const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
     competition.filter((x) => x.subject === subject).map((x) => x.level),
   );
 
+const weekday = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { weekday: "long" });
+
 /** A name as the first word of a sentence. */
 const sentence = (name: string) => name[0] + name.slice(1).toLowerCase();
 
@@ -74,13 +76,12 @@ const howLong = (tests: Tournament[]) => {
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
-/** What a parent wants to know before registering. */
-const RegisterNotes = ({ isSeveral }: { isSeveral: boolean }) => (
+/** What a parent wants to know. */
+const ParentNotes = () => (
   <View className="gap-2">
     <Text className="leading-6">
-      {isSeveral &&
-        "There’s a competition every week, and you register only once. "}
-      We’ll email you a code. Enter it to give your permission.
+      There’s a competition every week. Members can just show up and take a
+      test, without signing up for each one.
     </Text>
     <Text className="leading-6">
       Others see only a first name and initial, such as “Maya P.”, with the
@@ -206,7 +207,6 @@ export default function TournamentScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data, isError, refetch } = useTournaments();
-  const profile = useProfile();
   const now = useNow();
 
   if (!data || loading) {
@@ -238,9 +238,6 @@ export default function TournamentScreen() {
   );
   const isFree = ![...current, ...later].some((x) => x.members_only);
   const grades = gradesOf([...current, ...later].map(({ level }) => level));
-  const canRegister = !student && data.open;
-  // An account comes first. Once it has a student, the button says who is next.
-  const [newStudent] = profile.data?.data.full_name?.trim().split(" ") ?? [];
   const needsMembership = tests.some((x) => x.members_only) && !data.member;
 
   if (!shown) {
@@ -303,17 +300,20 @@ export default function TournamentScreen() {
           ))}
         </View>
       )}
-      {canRegister && (
+      {isBetween && student && own.length > 0 && !needsMembership && (
+        <Text className="text-[17px] leading-6 text-ink font-semibold">
+          {`${student.name.split(" ")[0]} is all set. Come back ${weekday(shown.opens_at)} to start.`}
+        </Text>
+      )}
+      {!isOver && needsMembership && Platform.OS === "web" && (
         <View>
           <Button
             look="deep"
             onPress={() => {
-              router.push(
-                session ? "/tournament/join" : "/tournament/sign-in?new=1",
-              );
+              router.push("/membership");
             }}
           >
-            {newStudent ? `Register ${newStudent}` : "Register"}
+            See the Membership
           </Button>
           {!session && (
             <Pressable
@@ -324,19 +324,14 @@ export default function TournamentScreen() {
               }}
             >
               <Text className="text-ink font-semibold">
-                Already registered?{" "}
+                Already a member?{" "}
                 <Text className="text-ink underline font-semibold">
-                  Sign in
+                  Sign In
                 </Text>
               </Text>
             </Pressable>
           )}
         </View>
-      )}
-      {student && isBetween && own.length > 0 && (
-        <Text className="text-[17px] leading-6 text-ink font-semibold">
-          {`${student.name.split(" ")[0]} is registered.`}
-        </Text>
       )}
     </View>
   );
@@ -396,12 +391,10 @@ export default function TournamentScreen() {
               />
             </View>
           )}
-          {(needsMembership || canRegister) && (
-            <ForParents>
-              {canRegister && <RegisterNotes isSeveral={later.length > 0} />}
-              {needsMembership && <Membership />}
-            </ForParents>
-          )}
+          <ForParents>
+            <ParentNotes />
+            {needsMembership && Platform.OS !== "web" && <Membership />}
+          </ForParents>
           {!isBetween && past.length > 0 && (
             <PastTests title="Past Competitions" tests={past} />
           )}
