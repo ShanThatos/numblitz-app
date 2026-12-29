@@ -11,6 +11,7 @@ import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
+import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import {
@@ -26,7 +27,7 @@ import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Minus, Plus, Trash2 } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-import { Choice } from "./Choice";
+import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { Failure } from "./Failure";
 import { countOf, TopicPicker } from "./TopicPicker";
 
@@ -134,6 +135,8 @@ export const CustomQuiz = ({
 }) => {
   const colors = useColors();
   const { data: tricks } = useTricks();
+  // The same as on Learn, where it also says which topics show.
+  const { level, setLevel } = useLevel();
   const setTopics = (change: (now: QuizTopic[]) => QuizTopic[]) => {
     onChange((now) => ({ ...now, topics: change(now.topics) }));
   };
@@ -143,8 +146,17 @@ export const CustomQuiz = ({
   const toggle = (name: string) => {
     setTopics((now) => toggleTopic(now, name));
   };
+  const school = (
+    <Choice
+      label="School"
+      options={LEVEL_OPTIONS}
+      value={level}
+      onChange={setLevel}
+    />
+  );
   return (
     <View className="gap-3">
+      {topics.length > 0 && school}
       {topics.length > 0 ? (
         <View className="overflow-hidden rounded-[18px] border border-line bg-card">
           {topics.map(({ name, count }) => {
@@ -196,6 +208,7 @@ export const CustomQuiz = ({
           <Text className="text-lg leading-7">
             {`Practice up to ${MOST_QUIZ_TOPICS.toString()} topics you choose. The quiz comes with explanations and an answer key.`}
           </Text>
+          {school}
           <Button
             onPress={() => {
               setIsPicking(true);
@@ -227,7 +240,7 @@ export const CustomQuiz = ({
         <Button
           loading={isMaking}
           onPress={() => {
-            onMake({ topics, shuffled: order === "shuffled" });
+            onMake({ topics, level, shuffled: order === "shuffled" });
           }}
         >
           Print a new quiz

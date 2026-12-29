@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useProfile } from "~/api/profile";
+import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
+import { profileQuery, useProfile } from "~/api/profile";
+import { supabase } from "~/lib/clients";
 
 import type { TrickSummary } from "~/api/tricks";
 
@@ -34,27 +35,50 @@ export const isForLevel = (
 
 const KEY = "level";
 const QUERY_KEY = ["level"];
+const CHOICE_QUERY = {
+  queryKey: QUERY_KEY,
+  queryFn: async (): Promise<Choice | null> => {
+    try {
+      return JSON.parse(
+        (await AsyncStorage.getItem(KEY)) ?? "null",
+      ) as Choice | null;
+    } catch (error) {
+      // The browser may refuse to store anything.
+      console.error(error);
+      return null;
+    }
+  },
+  staleTime: Infinity,
+  gcTime: Infinity,
+};
+
+/** For a request, which must not go out before the student's grade is known, and only once. */
+export const findLevel = async (client: QueryClient): Promise<Level> => {
+  const choice = await client.query({
+    ...CHOICE_QUERY,
+    staleTime: "static",
+  });
+  const { data } = await supabase.auth.getSession();
+  const id = data.session?.user.id;
+  if (!id) return levelFor(choice, null);
+  try {
+    const profile = await client.query({
+      ...profileQuery(id),
+      staleTime: "static",
+    });
+    return levelFor(choice, profile.data.grade);
+  } catch (error) {
+    // Problems matter more than how hard they are.
+    console.error(error);
+    return choice?.level ?? "middle";
+  }
+};
 
 export const useLevel = () => {
   const queryClient = useQueryClient();
   const { data: profile } = useProfile();
   const grade = profile?.data.grade ?? null;
-  const { data: choice } = useQuery({
-    queryKey: QUERY_KEY,
-    queryFn: async (): Promise<Choice | null> => {
-      try {
-        return JSON.parse(
-          (await AsyncStorage.getItem(KEY)) ?? "null",
-        ) as Choice | null;
-      } catch (error) {
-        // The browser may refuse to store anything.
-        console.error(error);
-        return null;
-      }
-    },
-    staleTime: Infinity,
-    gcTime: Infinity,
-  });
+  const { data: choice } = useQuery(CHOICE_QUERY);
   return {
     level: levelFor(choice, grade),
     setLevel: (level: Level) => {
