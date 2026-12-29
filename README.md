@@ -30,7 +30,7 @@ NumBlitz is for students in grades 3 to 8 who are getting ready for math competi
 - **More than 100 topics** in three parts: mental math tricks, concepts such as fractions and probability, and strategies for solving problems. Each has pictures and worked examples.
 - **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why. Typing a topic, such as GCF, works too.
 - **Endless practice.** Every quiz has new problems, generated to fit the topic: 20 in 5 minutes for mental math, and 10 without a clock where speed isn’t the point. Practice goes on for as long as you like, shows how to solve any problem, and brings back the kinds you missed.
-- **Weekly competitions**, taken at home and ranked by grade: number sense (80 questions in 10 minutes) and general math (50 questions in 40 minutes, some with drawings).
+- **Weekly competitions** for members, taken at home and ranked by grade: number sense (80 questions in 10 minutes) and general math (50 questions in 40 minutes, some with drawings).
 - **Solutions for the exact problem**, step by step, after a quiz or a test.
 - **Tests to print**, with answer keys and solutions, drawn as PDFs in the browser.
 - **Keys made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
