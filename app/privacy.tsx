@@ -141,6 +141,11 @@ export default function PrivacyScreen() {
               "Why: to grade the test, and show progress and what to practice.",
             ],
             [
+              "A member makes or takes a custom quiz",
+              "The topics, and each time it is taken the questions, answers, score, and start and end times. Only the member’s account can see them.",
+              "Why: to take the quiz again, grade it, and show what to practice.",
+            ],
+            [
               "A member uses the math tutor",
               "What the student writes, the tutor’s answers, a copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
               "The tutor also keeps a short note about how the student does in math: what they know, what is hard for them and what helps them learn. It writes the note itself from the chats and reads it in later ones. NumBlitz doesn’t show the note, but parents can ask us for a copy.",
@@ -352,6 +357,10 @@ export default function PrivacyScreen() {
             [
               "Practice tests",
               "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. When a new one replaces the oldest, we keep only that one’s date and score, to show progress over time. All are deleted with the account.",
+            ],
+            [
+              "Custom quizzes",
+              "Kept so that students can take them again and see their scores. Deleted when you delete the quiz, or with the account.",
             ],
             [
               "Photos sent to the tutor",

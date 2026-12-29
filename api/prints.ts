@@ -82,7 +82,8 @@ export const usePrints = () => {
 
 export type NewPrint =
   | Pick<TestSummary, "subject" | "level">
-  | Pick<QuizSummary, "topics" | "shuffled">;
+  /** The level says how hard its problems are. It isn't saved with the quiz. */
+  | (Pick<QuizSummary, "topics" | "shuffled"> & { level: Tournament["level"] });
 
 export const useMakePrint = () => {
   const client = useQueryClient();
@@ -96,11 +97,17 @@ export const useMakePrint = () => {
   });
 };
 
-/** For good, with its files. */
-export const useDeletePrint = () => {
+/** For good, with their files. */
+export const useDeletePrints = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => ask("/prints/delete", { id }),
+    mutationFn: async (ids: string[]) => {
+      // A few at a time, because someone may delete a hundred.
+      for (let i = 0; i < ids.length; i += 5)
+        await Promise.all(
+          ids.slice(i, i + 5).map((id) => ask("/prints/delete", { id })),
+        );
+    },
     onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
   });
 };

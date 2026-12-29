@@ -159,6 +159,19 @@ export const toAnswer = ({ negative, boxes }: InputState) => {
   return `$${sign}${whole}\\frac{${fraction[0]}}{${fraction[1]}}$`;
 };
 
+/** Back into the boxes, to change it. Typing replaces the first one. */
+export const fromAnswer = (
+  answer: string,
+  format: MathProblem["format"],
+): InputState => {
+  const [, sign = "", whole = "", top = "", bottom = ""] =
+    /^\$(-?)([\d.]*)(?:\\frac\{(\d*)\}\{(\d*)\})?\$$/.exec(answer) ?? [];
+  const boxes = [[whole], [top, bottom], [whole, top, bottom]][
+    boxCount(format) - 1
+  ];
+  return goToBox({ ...emptyInput(format), negative: !!sign, boxes }, 0);
+};
+
 /** True for a skipped problem, whichever format it has. */
 export const isSkipped = (answer: string | undefined) =>
   !answer || !/[A-G\d]/.test(answer);

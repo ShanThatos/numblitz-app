@@ -22,7 +22,10 @@ jest.mock("~/api/lock", () => ({ useIsLocked: () => () => false }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 const mockRpc = jest.fn();
 jest.mock("~/lib/clients", () => ({
-  supabase: { rpc: (name: string) => mockRpc(name) as unknown },
+  supabase: {
+    rpc: (name: string) => mockRpc(name) as unknown,
+    auth: { getSession: () => Promise.resolve({ data: { session: null } }) },
+  },
 }));
 
 const client = new QueryClient({

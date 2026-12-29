@@ -1,7 +1,15 @@
 import { PrintedQuiz } from "~/api/prints";
 import { PICTURES } from "~/components/screens/trick/pictures";
 import { Pdf } from "~/lib/print/pdf";
-import { nextCount, setCount, toggleTopic, totalOf } from "~/lib/print/pick";
+import {
+  nextCount,
+  PAPER,
+  QuizSize,
+  SCREEN,
+  setCount,
+  toggleTopic,
+  totalOf,
+} from "~/lib/print/pick";
 import { paperPicture } from "~/lib/print/pictures";
 import {
   PaperTopic,
@@ -94,39 +102,44 @@ test("shortens a long list of topics", () => {
   expect(topicsLine(["A", "B", "C", "D"])).toBe("A, B and 2 more");
 });
 
+const pick = (names: string[], size: QuizSize, from: QuizTopic[] = []) =>
+  names.reduce((now, name) => toggleTopic(now, name, size), from);
+
 test("never picks more than 50 problems", () => {
-  let picked = ["a", "b", "c", "d"].reduce(toggleTopic, []);
+  let picked = pick(["a", "b", "c", "d"], PAPER);
   expect(totalOf(picked)).toBe(40);
-  picked = setCount(picked, "a", 15);
-  expect(totalOf(toggleTopic(picked, "e"))).toBe(50);
-  picked = setCount(picked, "b", 99);
+  picked = setCount(picked, "a", 15, PAPER);
+  expect(totalOf(pick(["e"], PAPER, picked))).toBe(50);
+  picked = setCount(picked, "b", 99, PAPER);
   expect(totalOf(picked)).toBe(50);
-  expect(toggleTopic(picked, "e")).toBe(picked);
-  expect(toggleTopic(picked, "b").map(({ name }) => name)).toEqual([
+  expect(pick(["e"], PAPER, picked)).toBe(picked);
+  expect(pick(["b"], PAPER, picked).map(({ name }) => name)).toEqual([
     "a",
     "c",
     "d",
   ]);
-  expect(setCount(picked, "c", 0).find(({ name }) => name === "c")?.count).toBe(
-    1,
-  );
+  expect(
+    setCount(picked, "c", 0, PAPER).find(({ name }) => name === "c")?.count,
+  ).toBe(1);
 });
 
-test("takes five topics at most", () => {
-  const few = ["a", "b", "c", "d", "e"].reduce<QuizTopic[]>(
-    (now, name) => setCount(toggleTopic(now, name), name, 2),
-    [],
-  );
-  expect(few).toHaveLength(5);
-  expect(toggleTopic(few, "f")).toBe(few);
-  expect(toggleTopic(toggleTopic(few, "a"), "f")).toHaveLength(5);
+test("takes five topics at most, also on screen, with 20 problems", () => {
+  const few = pick(["a", "b", "c", "d", "e"], SCREEN);
+  expect([few.length, totalOf(few)]).toEqual([5, 20]);
+  const fewer = setCount(few, "a", 1, SCREEN);
+  expect(pick(["f"], SCREEN, fewer)).toBe(fewer);
+  expect(pick(["a", "f"], SCREEN, fewer)).toHaveLength(5);
+  expect(totalOf(setCount(few, "a", 99, SCREEN))).toBe(20);
 });
 
 test("counts by fives, and below five one by one", () => {
-  expect([1, 4, 5, 7, 10].map((x) => nextCount(x, true))).toEqual([
+  expect([1, 4, 5, 7, 10].map((x) => nextCount(x, true, 5))).toEqual([
     2, 5, 10, 10, 15,
   ]);
-  expect([2, 5, 7, 10].map((x) => nextCount(x, false))).toEqual([1, 4, 5, 5]);
+  expect([2, 5, 7, 10].map((x) => nextCount(x, false, 5))).toEqual([
+    1, 4, 5, 5,
+  ]);
+  expect([nextCount(4, true, 1), nextCount(4, false, 1)]).toEqual([5, 3]);
 });
 
 test("puts mental math in even columns, and other problems below each other", () => {

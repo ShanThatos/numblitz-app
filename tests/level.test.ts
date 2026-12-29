@@ -1,6 +1,7 @@
 import { isForLevel, levelFor } from "~/lib/level";
 
 jest.mock("~/api/profile", () => ({}));
+jest.mock("~/lib/clients", () => ({}));
 
 describe("levelFor", () => {
   it("starts from the grade", () => {
