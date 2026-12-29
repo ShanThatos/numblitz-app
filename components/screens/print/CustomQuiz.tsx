@@ -44,7 +44,7 @@ export const CustomQuiz = ({
             onMake({ topics, level, shuffled: order === "shuffled" });
           }}
         >
-          Print a new quiz
+          Print a New Quiz
         </Button>
       )}
       <Failure error={error} />
@@ -77,7 +77,7 @@ export const SampleQuiz = () => {
           save.mutate();
         }}
       >
-        Print a free sample
+        Print a Free Sample
       </Button>
       <Failure error={save.error} />
     </View>

@@ -14,7 +14,7 @@ export const drawAnswers = (
   { note, grading }: { note: string; grading: string[] },
 ) => {
   pdf.addPage();
-  heading(pdf, print, "Answer key", note, true);
+  heading(pdf, print, "Answer Key", note, true);
   let top = 88;
   for (const text of grading) {
     const block = typeset(text, { size: 9, width: WIDTH });

@@ -294,7 +294,7 @@ const CHARTS: Partial<Record<string, (width: number) => Piece[]>> = {
     ),
   roman: (width) => [
     ...equations(ROMAN, 4, width),
-    title("Fours and nines", width),
+    title("Fours and Nines", width),
     ...equations(FOURS_AND_NINES, 3, width),
   ],
   div: (width) => {
@@ -835,7 +835,7 @@ const readSection = (section: LessonSection, width: number): Part => {
     ]);
   const notes = [
     ...(tip ? [half("Tip", [tip])] : []),
-    ...(reasons ? [half("Why it works", reasons)] : []),
+    ...(reasons ? [half("Why It Works", reasons)] : []),
   ];
   const isLong = examples?.some(({ problem, steps: own }) =>
     [problem, ...own.flatMap(({ math }) => math)].some(
@@ -849,7 +849,7 @@ const readSection = (section: LessonSection, width: number): Part => {
     ...(useWhen
       ? [
           {
-            ...stack([title("Use it when", width), ...bullets(useWhen, width)]),
+            ...stack([title("Use It When", width), ...bullets(useWhen, width)]),
             gap: 14,
             keep: true,
           },
@@ -868,7 +868,7 @@ const readSection = (section: LessonSection, width: number): Part => {
     more: examples ? grid(examples, columns, width, shortExample, 16) : [],
     heading: (isApart) => ({
       ...title(
-        isApart && label ? `More examples: ${label}` : "More examples",
+        isApart && label ? `More Examples: ${label}` : "More Examples",
         width,
       ),
       gap: 7,

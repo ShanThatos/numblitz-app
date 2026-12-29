@@ -131,7 +131,7 @@ const directionsFor = (test: PrintedTest) => [
 export const drawMathTest = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   const top = testTop(pdf, test, {
-    title: "General math test",
+    title: "General Math Test",
     note: `${LEVELS[test.level]}, ${test.questions.length.toString()} problems, ${minutesOf(test)} minutes`,
     directions: directionsFor(test),
   });
@@ -178,8 +178,8 @@ export const drawMathKey = (pdf: Pdf, test: PrintedTest) => {
   heading(
     pdf,
     test,
-    "Answer key",
-    `${LEVELS[test.level]} general math test`,
+    "Answer Key",
+    `${LEVELS[test.level]} General Math Test`,
     true,
   );
   let top = 82;
