@@ -402,6 +402,9 @@ const handle = async (
   switch (route) {
     case "GET /progress":
       return { json: progress() };
+    // Custom quizzes are only on the website.
+    case "GET /quizzes":
+      return { json: { quizzes: [] } };
     case "POST /student":
       return { json: { name: body.name, grade: body.grade } };
     case "POST /start": {

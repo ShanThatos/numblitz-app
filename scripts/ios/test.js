@@ -638,8 +638,9 @@ const main = async () => {
     await phone.scroll();
     phone.shot("right answers");
     await phone.tap("Practice these 3");
-    await phone.find("1 of 3");
-    await phone.tap("Leave");
+    await phone.find("Get 5 in a row");
+    phone.shot("practice after a quiz");
+    await phone.tap("Done");
     await phone.find("Best score 85%");
     phone.shot("trick page with score");
   });
