@@ -22,7 +22,7 @@ export default function SupportScreen() {
         <Text className="text-lg leading-7">
           Members can cancel anytime under Account.{" "}
           <Link href="/membership" className="underline">
-            About the membership
+            See the membership
           </Link>
         </Text>
       )}
