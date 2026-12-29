@@ -26,7 +26,7 @@ export interface Membership {
 }
 
 /** After Stripe's pages, `cameBack` makes the server ask Stripe what happened there. */
-export const useMembership = ({ cameBack = false } = {}) => {
+export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
   const { loading } = useSession();
   const user = useUser()?.id;
   return useQueryFocusRefetch({
@@ -35,7 +35,7 @@ export const useMembership = ({ cameBack = false } = {}) => {
       cameBack && user
         ? askMembership<Membership>("/check", {})
         : askMembership<Membership>(""),
-    enabled: !loading,
+    enabled: enabled && !loading,
     // `askMembership` tries again by itself.
     retry: false,
   });

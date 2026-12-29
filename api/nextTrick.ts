@@ -1,5 +1,6 @@
 import { isForLevel, useLevel } from "~/lib/level";
 import { BestScores } from "~/lib/quiz/deviceScores";
+import { useIsLocked } from "./lock";
 import { isDone, useBestScores } from "./scores";
 import { TrickSummary, useTricks } from "./tricks";
 
@@ -23,11 +24,14 @@ export const useNextTrick = (trickId: number) => {
   const { data: tricks } = useTricks();
   const { data: best } = useBestScores();
   const { level } = useLevel();
+  const isLocked = useIsLocked(tricks ?? []);
   return (
     tricks &&
     best &&
     findNextTrick(
-      tricks.filter((x) => x.id === trickId || isForLevel(x, level)),
+      tricks.filter(
+        (x) => x.id === trickId || (isForLevel(x, level) && !isLocked(x)),
+      ),
       best,
       trickId,
     )

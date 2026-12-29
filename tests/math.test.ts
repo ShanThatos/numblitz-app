@@ -24,6 +24,10 @@ test.each([
   ["$a \\equiv b \\pmod{x + 1}$", "a is congruent to b (mod x + 1)"],
   ["$\\angle ABC \\neq \\theta$", "angle ABC is not equal to theta"],
   ["$\\triangle ABC$", "triangle ABC"],
+  ["$A \\cup B = \\{1, 2\\}$", "A union B = {1, 2}"],
+  ["$A \\cap B = \\emptyset$", "A intersection B = the empty set"],
+  ["$4 \\in A$", "4 is in A"],
+  ["$B \\subset A$", "B is a subset of A"],
   ["$\\ln 5 + \\sin(x)$", "ln 5 + sin(x)"],
 ])("reads %s aloud", (source, expected) => {
   expect(parseMathText(source)?.speech).toBe(expected);

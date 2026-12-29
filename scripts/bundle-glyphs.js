@@ -37,7 +37,7 @@ const LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // Lexend's are narrower than TeX's, so they get some space on both sides.
 const WIDER = "+−=<>×÷≈≤≥±";
 const SPACE = 70;
-const SIGNS = "√⋅⋯→←⇒∘∠θ≡≠";
+const SIGNS = "√⋅⋯→←⇒∘∠θ≡≠{}∪∩∅∈⊂";
 // Fira Math has none, so it is drawn here: the outside, and the hole the other way around.
 const TRIANGLE = [800, 680, 0, "M50 0L400 680L750 0ZM150 62L650 62L400 548Z"];
 // The fonts' names for their larger versions of ( ) and √.

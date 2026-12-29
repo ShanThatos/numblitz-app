@@ -952,7 +952,7 @@ tip The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are 1, 2 and 3. Check it: 1 × 2 + 1
 
 # factoring_expanding
 > Multiply two factors with FOIL, or go back and find them.
-inside FOIL, special products, remainders
+inside FOIL, special products
 find polynomials, binomials, FOIL with letters
 ## What a polynomial is
 = $(x + 3)(x + 5) = x^2 + 8x + 15$
@@ -1084,33 +1084,6 @@ check expand(2,-5,2,-5)==='4x^2 - 20x + 25'?25:0
 check expand(3,-4,3,-4)==='9x^2 - 24x + 16'?-24:0
 - 3 × (−4) = −12
 - 2 × (−12) = −24
-## Remainder theorem
-find factor theorem, remainder, polynomial division
-= $\text{divide by } x - r \text{: put in } r$
-learn It works like whole numbers
-say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
-show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
-say Put 3 in place of $x$. The first factor is 0, so everything goes away except the remainder, 17. You never have to divide. This is the **remainder theorem**.
-? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
-check 9+18-10
-1. Find the number that makes the divisor 0.
-- $x - 3 = 0$ when $x = 3$
-2. Put it in place of $x$.
-- 3^2 = 9 ; 6 × 3 = 18
-3. Add all of it.
-- 9 + 18 − 10 = 17
-+ Divided by $x + 2$: put in $-2$ : What is the remainder when $x^3 - 5x + 4$ is divided by $x + 2$? ==> 6
-check -8+10+4
-- $x + 2 = 0$ when $x = -2$
-- (−2)^3 = −8 ; −5 × (−2) = 10
-- −8 + 10 + 4 = 6
-+ A number in front of $x^2$ : What is the remainder when $2x^2 - 3x + 1$ is divided by $x - 4$? ==> 21
-check 32-12+1
-- $x - 4 = 0$ when $x = 4$
-- 2 × 4^2 = 32 ; 3 × 4 = 12
-- 32 − 12 + 1 = 21
-tip Remainder 0 means that it is a factor. This is the **factor theorem**. When a test gives you choices for a factor, you can try each one this way.
-
 # simons_factoring_trick
 > Add one number to both sides, and an equation with $xy$ turns into two factors.
 inside Whole numbers that fit an equation
@@ -1478,6 +1451,100 @@ check 16-48
 check 4*(20-12)-6
 - $5 \ \& \ 2$ is 4 × 5 − 6 × 2 = 8, so now $a = 8$ and $b = 1$
 - 4 × 8 − 6 × 1 = 26
+
+# polynomial_long_division
+> Divide a polynomial the way you divide whole numbers: one term of the answer at a time.
+inside Long and synthetic division
+find dividing polynomials, polynomial division, quotient, divide polynomials
+## How it works
+find quotient, divisor, dividend
+= $\text{dividend} = \text{divisor} \times \text{quotient} + \text{remainder}$
+learn The words
+say In 17 ÷ 5, the **dividend** is 17 and the **divisor** is 5. The answer is the **quotient** 3, with the **remainder** 2.
+show 17 = 5 × 3 + 2
+learn Polynomials do the same
+say A polynomial adds up powers of $x$. Divide $x^2 + 6x + 10$ by $x + 2$, and the quotient is $x + 4$ with the remainder 2.
+show $x^2 + 6x + 10 = (x + 2)(x + 4) + 2$
+learn When do you stop?
+say With whole numbers you stop when the rest is smaller than the divisor. With polynomials you stop when its highest power of $x$ is lower than the divisor’s. After dividing by $x + 2$, the remainder is only a number.
+learn If the remainder is 0
+say Then the divisor and the quotient are both factors of the dividend. That is how you break up a polynomial with $x^3$.
+## Long division
+= $\text{next term} = \frac{\text{first term of what is left}}{\text{first term of the divisor}}$
+? Divide $2x^2 + 7x + 9$ by $x + 2$ ==> $2x + 3$, remainder 3
+check 2*100+7*10+9===(10+2)*(2*10+3)+3?'2x + 3, remainder 3':''
+1. Divide the first terms. That is the first term of the quotient.
+- $2x^2 \div x = 2x$
+2. Multiply the whole divisor by it.
+- $2x(x + 2) = 2x^2 + 4x$
+3. Subtract. The first terms cancel. Bring down the next term.
+- $7x - 4x = 3x$ ; Left: $3x + 9$
+4. Do the same with what is left, until no $x$ is left.
+- $3x \div x = 3$ ; $3(x + 2) = 3x + 6$ ; $9 - 6 = 3$
++ A power is missing: write it with 0 : Divide $x^3 - 7x + 6$ by $x - 2$ ==> $x^2 + 2x - 3$
+check 1000-70+6===(10-2)*(100+20-3)?'x^2 + 2x - 3':''
+- Write $x^3 + 0x^2 - 7x + 6$ ; $x^3 \div x = x^2$
+- $x^2(x - 2) = x^3 - 2x^2$
+- $0x^2 + 2x^2 = 2x^2$ ; Left: $2x^2 - 7x + 6$
+- $2x^2 \div x = 2x$, and $-3x + 6$ is left ; $-3x \div x = -3$, and 0 is left
++ Dividing by $2x + 1$ : Divide $6x^2 + 7x + 2$ by $2x + 1$ ==> $3x + 2$
+check 600+70+2===(20+1)*(30+2)?'3x + 2':''
+- $6x^2 \div 2x = 3x$
+- $3x(2x + 1) = 6x^2 + 3x$
+- $7x - 3x = 4x$ ; Left: $4x + 2$
+- $4x \div 2x = 2$ ; $2(2x + 1) = 4x + 2$ ; 0 is left
+tip Subtracting a negative term adds it. That is where most mistakes happen.
+tip Check with $x = 1$: $2 + 7 + 9$ is 18, and $(1 + 2)(2 + 3) + 3$ is 18 too.
+## Synthetic division
+find quick way, coefficients, Ruffini
+= $\text{divide by } x - r \text{: bring down, multiply by } r \text{, add}$
+@ **coefficients** = the numbers in front of the powers of $x$
+when The divisor is $x$ plus or minus a number
+? Divide $x^3 - 4x^2 + x + 8$ by $x - 3$ ==> $x^2 - x - 2$, remainder 2
+check 1000-400+10+8===(10-3)*(100-10-2)+2?'x^2 - x - 2, remainder 2':''
+1. Write the coefficients in a row. Find $r$: it makes the divisor 0.
+- 1, −4, 1, 8 ; $x - 3 = 0$, so $r = 3$
+2. Bring down the first number. Then multiply by $r$, add the next number, and repeat.
+- 1 ; 1 × 3 − 4 = −1 ; −1 × 3 + 1 = −2 ; −2 × 3 + 8 = 2
+3. The last number is the remainder. The others are the coefficients of the quotient, which starts one power lower.
+- 1, −1, −2 give $x^2 - x - 2$ ; The remainder is 2
++ Divided by $x + 2$, so $r = -2$, with a missing power : Divide $2x^3 + 5x^2 - 4$ by $x + 2$ ==> $2x^2 + x - 2$
+check 2000+500-4===(10+2)*(200+10-2)?'2x^2 + x - 2':''
+- 2, 5, 0, −4 ; $r = -2$
+- 2 ; 2 × (−2) + 5 = 1 ; 1 × (−2) + 0 = −2 ; −2 × (−2) − 4 = 0
+- 2, 1, −2 give $2x^2 + x - 2$ ; The remainder is 0
++ Two terms: the quotient is short : Divide $x^2 + 5x - 3$ by $x + 7$ ==> $x - 2$, remainder 11
+check 100+50-3===(10+7)*(10-2)+11?'x - 2, remainder 11':''
+- 1, 5, −3 ; $r = -7$
+- 1 ; 1 × (−7) + 5 = −2 ; −2 × (−7) − 3 = 11
+- 1, −2 give $x - 2$ ; The remainder is 11
+why It is long division without writing $x$. The numbers are the same.
+## Remainder theorem
+find factor theorem, remainder, polynomial division
+= $\text{divide by } x - r \text{: put in } r$
+learn It works like whole numbers
+say 17 ÷ 5 is 3 with remainder 2. That means 17 = 5 × 3 + 2. Polynomials do the same:
+show $x^2 + 6x - 10 = (x - 3)(x + 9) + 17$
+say Put 3 in place of $x$. The first factor is 0, so everything goes away except the remainder, 17. You never have to divide. This is the **remainder theorem**.
+? What is the remainder when $x^2 + 6x - 10$ is divided by $x - 3$? ==> 17
+check 9+18-10
+1. Find the number that makes the divisor 0.
+- $x - 3 = 0$ when $x = 3$
+2. Put it in place of $x$.
+- 3^2 = 9 ; 6 × 3 = 18
+3. Add all of it.
+- 9 + 18 − 10 = 17
++ Divided by $x + 2$: put in $-2$ : What is the remainder when $x^3 - 5x + 4$ is divided by $x + 2$? ==> 6
+check -8+10+4
+- $x + 2 = 0$ when $x = -2$
+- (−2)^3 = −8 ; −5 × (−2) = 10
+- −8 + 10 + 4 = 6
++ A number in front of $x^2$ : What is the remainder when $2x^2 - 3x + 1$ is divided by $x - 4$? ==> 21
+check 32-12+1
+- $x - 4 = 0$ when $x = 4$
+- 2 × 4^2 = 32 ; 3 × 4 = 12
+- 32 − 12 + 1 = 21
+tip Remainder 0 means that it is a factor. This is the **factor theorem**. When a test gives you choices for a factor, you can try each one this way.
 
 # fractions_with_x
 > Factor the numerator and the denominator. What they share cancels, as in any other fraction.

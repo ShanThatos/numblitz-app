@@ -1,19 +1,23 @@
 import { useState } from "react";
 import { messageFor, redeemAccessCode } from "~/api/tournaments";
+import { useSession } from "~/components/contexts/session";
+import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 
 /** For those who got a code from us, and so don't pay. Only on the website: Apple's rule 3.1.1. */
 export const AccessCode = ({
   opensFirst = false,
   onRedeemed,
 }: {
-  /** Where paying comes first, the box waits behind a button. */
+  /** The box usually waits behind a link, because most people pay. */
   opensFirst?: boolean;
   onRedeemed: () => Promise<unknown>;
 }) => {
+  const { session } = useSession();
   const [isOpen, setIsOpen] = useState(opensFirst);
   const [code, setCode] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -32,14 +36,25 @@ export const AccessCode = ({
 
   if (!isOpen) {
     return (
-      <Button
-        look="outline"
+      <Pressable
+        role="button"
+        className="self-start py-1 active:opacity-60"
         onPress={() => {
           setIsOpen(true);
         }}
       >
-        I have a membership code
-      </Button>
+        <Text className="underline font-semibold">Have a membership code?</Text>
+      </Pressable>
+    );
+  }
+  if (!session) {
+    return (
+      <View className="gap-3">
+        <Text className="leading-6">
+          To use a membership code, sign in to the student’s account.
+        </Text>
+        <SignInChoices to="/membership" />
+      </View>
     );
   }
   return (
@@ -58,11 +73,7 @@ export const AccessCode = ({
         autoComplete="off"
       />
       <Problem>{problem}</Problem>
-      <Button
-        look={opensFirst ? "strong" : "outline"}
-        loading={isSending}
-        onPress={() => void send()}
-      >
+      <Button look="outline" loading={isSending} onPress={() => void send()}>
         Use this code
       </Button>
     </View>

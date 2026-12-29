@@ -22,8 +22,13 @@ interface TrickScreenProps {
   /** Counted from 0. */
   firstTab?: number;
   bestScore?: number;
+  /** Practice and quizzes are for members, and this person isn't one. */
+  isLocked: boolean;
   onPractice: () => void;
   onQuiz: () => void;
+  /** For a member who isn't signed in on this device. */
+  onSignIn?: () => void;
+  onSeeMembership: () => void;
   onRefresh: () => void;
 }
 
@@ -31,8 +36,11 @@ export default function TrickScreen({
   trick,
   firstTab = 0,
   bestScore,
+  isLocked,
   onPractice,
   onQuiz,
+  onSignIn,
+  onSeeMembership,
   onRefresh,
 }: TrickScreenProps) {
   const goBack = useGoBack("/");
@@ -97,7 +105,11 @@ export default function TrickScreen({
         </View>
       }
       footer={
-        <Footer timed={trick.timed} onPractice={onPractice} onQuiz={onQuiz} />
+        isLocked ? (
+          <LockedFooter {...{ onSignIn, onSeeMembership }} />
+        ) : (
+          <Footer timed={trick.timed} onPractice={onPractice} onQuiz={onQuiz} />
+        )
       }
     >
       {/* A new key puts covered charts and open rows back as they were. */}
@@ -107,6 +119,39 @@ export default function TrickScreen({
     </SplitPage>
   );
 }
+
+/** The explanation is open to everyone. Practice is not. */
+const LockedFooter = ({
+  onSignIn,
+  onSeeMembership,
+}: Pick<TrickScreenProps, "onSignIn" | "onSeeMembership">) => {
+  const wide = useWideScreen();
+  return (
+    <View className="gap-2.5">
+      <Text className={cn("text-[15px] leading-[21px]", wide && "text-ink")}>
+        Practice and quizzes on this topic come with a NumBlitz membership.
+      </Text>
+      <View className="flex-row gap-2.5">
+        {onSignIn && (
+          <Button
+            look={wide ? "tile" : "outline"}
+            className="flex-1 px-2"
+            onPress={onSignIn}
+          >
+            Sign in
+          </Button>
+        )}
+        <Button
+          look={wide ? "deep" : "strong"}
+          className="flex-[2] px-2"
+          onPress={onSeeMembership}
+        >
+          See the membership
+        </Button>
+      </View>
+    </View>
+  );
+};
 
 const Footer = ({
   timed,

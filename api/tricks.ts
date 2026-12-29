@@ -23,6 +23,8 @@ export interface TrickSummary {
   section: string | null;
   /** Its name under that heading, where the heading says the rest. */
   short: string | null;
+  /** Whether its practice and quizzes are for members. Its page never is. */
+  for_members: boolean;
 }
 
 export interface Trick extends TrickSummary {
@@ -48,7 +50,7 @@ export interface TrickFamily {
 }
 
 const SUMMARY =
-  "id, name, category_name, title, family, example, elementary, inside, section, short" as const;
+  "id, name, category_name, title, family, example, elementary, inside, section, short, for_members" as const;
 
 // React Query tries again already. Both together kept people waiting for half a minute.
 export const useTricks = () =>

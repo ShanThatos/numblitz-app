@@ -12,7 +12,7 @@ const FRESH_MS = 60_000;
 const LONGEST_MS = 3000;
 
 const SUMMARY =
-  "id,name,category_name,title,family,example,elementary,inside,section,short";
+  "id,name,category_name,title,family,example,elementary,inside,section,short,for_members";
 
 // Values, never promises: a server on Cloudflare can't wait for the promise of
 // another request.
