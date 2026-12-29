@@ -112,7 +112,7 @@ async function inspect(apple, context) {
 }
 
 const WHATS_NEW = `- Learn has three parts now: mental math, concepts and problem solving, with more than 100 topics.
-- Compete in general math too, not only number sense. Both are for grades 3 to 8, every week.
+- For members: weekly competitions in number sense and general math, for grades 3 to 8.
 - General math questions can have drawings, such as triangles, clocks and graphs.
 - After a test, go over every question and see how to solve it.
 - For members: an AI math tutor. Type a problem or take a photo of it, and it guides you to the answer.
@@ -139,7 +139,7 @@ FIND HELP FAST
 Type a problem or a topic, and see how to solve it.
 
 COMPETE EVERY WEEK
-Take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution. A parent signs up their student with an email address.
+For members: take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution. A parent signs up their student with an email address.
 
 SEE YOUR PROGRESS
 Know which topics are done and which come next.
@@ -150,7 +150,7 @@ Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
-  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, practice with endless new problems, and compete from home every week.";
+  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, and practice with endless new problems. For members: weekly competitions from home.";
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -252,15 +252,22 @@ async function tellReviewers(context, version, live, id) {
 
 async function promote(apple, context) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
-  const live = (await app.getAppStoreVersionsAsync()).find(
+  const versions = await app.getAppStoreVersionsAsync();
+  const live = versions.find(
     ({ attributes }) => attributes.appStoreState === "READY_FOR_SALE",
   );
-  for (const { id } of await live.getLocalizationsAsync()) {
-    await patch(context, "appStoreVersionLocalizations", id, {
-      promotionalText: PROMOTIONAL_TEXT,
-    });
+  const waiting = versions.find(
+    ({ attributes }) => attributes.appStoreState === "WAITING_FOR_REVIEW",
+  );
+  for (const version of [live, waiting].filter(Boolean)) {
+    for (const { id } of await version.getLocalizationsAsync()) {
+      await patch(context, "appStoreVersionLocalizations", id, {
+        promotionalText: PROMOTIONAL_TEXT,
+      });
+    }
+    const { versionString } = version.attributes;
+    console.log(`Changed the promotional text of ${versionString}.`);
   }
-  console.log("Changed the promotional text of the live version.");
 }
 
 async function replacePictures(text) {
