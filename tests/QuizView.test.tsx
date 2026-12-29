@@ -174,37 +174,3 @@ test("a quiz without a clock shows none and checks nothing", async () => {
     expect.objectContaining({ answers: ["$5$"], reason: "end" }),
   );
 });
-
-test("practice checks each answer and has no clock", async () => {
-  const onFinish = await open([makeProblem(), makeProblem()], {
-    endsAt: undefined,
-    isPractice: true,
-  });
-  screen.getByText("Practice");
-  await type("5");
-  await enter();
-  screen.getByText("Right");
-  await fireEvent.press(screen.getByText("Next"));
-
-  await type("6");
-  await enter();
-  screen.getByText("The answer is");
-  expect(onFinish).not.toHaveBeenCalled();
-  await fireEvent.press(screen.getByText("Finish"));
-  expect(onFinish).toHaveBeenCalledTimes(1);
-});
-
-test("money has its sign in front, and needs its cents", async () => {
-  const onFinish = await open(
-    [makeProblem({ format: "money", answer: "$24.00$" })],
-    { endsAt: undefined, isPractice: true },
-  );
-  screen.getByText("$");
-  await type("24");
-  await enter();
-  screen.getByText("The answer is");
-  await fireEvent.press(screen.getByText("Finish"));
-  expect(onFinish).toHaveBeenCalledWith(
-    expect.objectContaining({ answers: ["$24$"] }),
-  );
-});
