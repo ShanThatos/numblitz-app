@@ -2,6 +2,16 @@ import { ComponentType, ReactNode, useState } from "react";
 import { Maths } from "~/components/math/Maths";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
+import {
+  COUNTING,
+  CUBES,
+  DIVISIBILITY,
+  FOURS_AND_NINES,
+  POWERS_OF_2,
+  PRIMES,
+  ROMAN,
+  SQUARES,
+} from "~/lib/charts";
 import { DECIMAL_FAMILIES, decimalOf, percentOf } from "~/lib/decimals";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -30,7 +40,7 @@ const Cards = ({
   columns,
   big,
 }: {
-  cards: [string, string | number][];
+  cards: [string, string][];
   columns: number;
   big?: boolean;
 }) => (
@@ -45,7 +55,7 @@ const Cards = ({
         <View className="h-[62px] items-center justify-center rounded-xl border border-line bg-card">
           <Maths size={15}>{top}</Maths>
           <Maths size={big ? 24 : 19} weight={700} lineHeight={1.25}>
-            {String(bottom)}
+            {bottom}
           </Maths>
         </View>
       </View>
@@ -59,7 +69,7 @@ function FractionChart() {
   const colors = useColors();
   const [covered, setCovered] = useState<number | null>(null);
   const [peeked, setPeeked] = useState<string[]>([]);
-  const [open, setOpen] = useState<string[]>([]);
+  const [open, setOpen] = useState<string>();
 
   return (
     <View className="gap-5">
@@ -90,7 +100,7 @@ function FractionChart() {
         ))}
       </View>
       {DECIMAL_FAMILIES.map(({ name, folded, fractions }) => {
-        const isOpen = !folded || open.includes(name);
+        const isOpen = !folded || open === name;
         return (
           <View key={name}>
             {folded ? (
@@ -98,9 +108,7 @@ function FractionChart() {
                 role="button"
                 aria-expanded={isOpen}
                 onPress={() => {
-                  setOpen(
-                    isOpen ? open.filter((x) => x !== name) : [...open, name],
-                  );
+                  setOpen(isOpen ? undefined : name);
                 }}
                 className="h-14 flex-row items-center justify-between rounded-2xl border border-line bg-card px-4 active:opacity-70"
               >
@@ -172,105 +180,43 @@ function FractionChart() {
   );
 }
 
-const countTo = (n: number, from = 1) =>
-  Array.from({ length: n - from + 1 }, (_, i) => from + i);
-
-const power = (base: number, exponent: number): [string, number] => [
-  `${base.toString()}^${exponent.toString()}`,
-  base ** exponent,
-];
-
-const Squares = () => (
-  <Cards columns={4} cards={countTo(36).map((n) => power(n, 2))} />
-);
+const Squares = () => <Cards columns={4} cards={SQUARES} />;
 
 const Cubes = () => (
   <View className="gap-3">
     <Heading>Cubes</Heading>
-    <Cards
-      columns={4}
-      cards={[...countTo(16), 20, 25].map((n) => power(n, 3))}
-    />
+    <Cards columns={4} cards={CUBES} />
     <View className="pt-2">
       <Heading>Powers of 2</Heading>
     </View>
-    <Cards columns={4} cards={countTo(12, 4).map((n) => power(2, n))} />
+    <Cards columns={4} cards={POWERS_OF_2} />
   </View>
 );
 
-const isPrime = (n: number) =>
-  n > 1 && countTo(n - 1, 2).every((divisor) => n % divisor !== 0);
-
 const Primes = () => (
   <Rows>
-    {countTo(9, 0).map((ten) => {
-      const primes = countTo(ten * 10 + 9, ten * 10).filter(isPrime);
-      return (
-        <View key={ten} className="h-[46px] flex-row items-center">
-          <Text className="w-16 pl-3.5 text-[15px] text-soft">
-            {(ten * 10).toString()}s
+    {PRIMES.map(({ ten, primes }) => (
+      <View key={ten} className="h-[46px] flex-row items-center">
+        <Text className="w-16 pl-3.5 text-[15px] text-soft">{ten}</Text>
+        {[0, 1, 2, 3].map((i) => (
+          <Text key={i} className="flex-1 text-xl font-bold">
+            {primes[i] ?? ""}
           </Text>
-          {countTo(3, 0).map((i) => (
-            <Text key={i} className="flex-1 text-xl font-bold">
-              {primes[i] ?? ""}
-            </Text>
-          ))}
-        </View>
-      );
-    })}
+        ))}
+      </View>
+    ))}
   </Rows>
 );
 
 const Roman = () => (
   <View className="gap-3">
-    <Cards
-      big
-      columns={4}
-      cards={[
-        ["I", 1],
-        ["V", 5],
-        ["X", 10],
-        ["L", 50],
-        ["C", 100],
-        ["D", 500],
-        ["M", 1000],
-      ].map(([letter, value]) => [String(value), letter])}
-    />
+    <Cards big columns={4} cards={ROMAN} />
     <View className="pt-2">
-      <Heading>Fours and nines</Heading>
+      <Heading>Fours and Nines</Heading>
     </View>
-    <Cards
-      big
-      columns={3}
-      cards={[
-        ["4", "IV"],
-        ["9", "IX"],
-        ["40", "XL"],
-        ["90", "XC"],
-        ["400", "CD"],
-        ["900", "CM"],
-      ]}
-    />
+    <Cards big columns={3} cards={FOURS_AND_NINES} />
   </View>
 );
-
-const DIVISIBILITY: [divisor: number, rule: string, remainder: boolean][] = [
-  [2, "The last digit is even", false],
-  [3, "Add the digits, divide by 3", true],
-  [4, "Divide the last two digits by 4", true],
-  [5, "Divide the last digit by 5", true],
-  [6, "2 and 3 both divide it", false],
-  [
-    7,
-    "Double the last digit, take it from the rest. See if 7 divides that.",
-    false,
-  ],
-  [8, "Divide the last three digits by 8", true],
-  [9, "Add the digits, divide by 9", true],
-  [10, "The last digit is 0", true],
-  [11, "From the right: add, subtract, add, … Divide by 11", true],
-  [12, "3 and 4 both divide it", false],
-];
 
 const Divisibility = () => (
   <View className="gap-3">
@@ -304,14 +250,7 @@ const Counting = () => (
       Here are the same numbers in three bases.
     </Text>
     <Rows>
-      {[
-        ["Base 10", "Base 6", "Base 2"],
-        ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => [
-          n.toString(),
-          n.toString(6),
-          n.toString(2),
-        ]),
-      ].map((cells, i) => (
+      {COUNTING.map((cells, i) => (
         <View key={i} className="h-[42px] flex-row items-center">
           {cells.map((cell, j) => (
             <Text

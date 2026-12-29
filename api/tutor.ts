@@ -1,9 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  QueryClient,
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
+import { isUnnamed } from "~/lib/tutorChats";
 import { askTutor, TournamentRefusal } from "./tournaments";
 
 import type { Figure } from "~/lib/figure";
-import type { ChosenPhoto, Photo } from "~/lib/photo";
+import type { Photo } from "~/lib/photo";
 
 /** The first kind of drawing, which older conversations still have. */
 export interface Drawing {
@@ -25,13 +32,17 @@ export interface TutorMessage {
   who: "student" | "tutor";
   text: string;
   has_photo?: boolean;
-  /** The id of its small copy. Older photos have none. */
+  /** Its id. Older photos have none. */
   photo?: string;
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
   /** What to ask in a new conversation, because this one is about something else. */
   new_chat?: { text: string; has_photo?: boolean; photo?: string };
+  /** On the last one, while the tutor thinks about it. */
+  waiting?: boolean;
+  /** On the last one, when no answer came. */
+  failed?: boolean;
 }
 
 export interface TutorChat {
@@ -49,7 +60,11 @@ type Tutor =
       /** The address of the parent who signed up the student. */
       parent_email: string | null;
       name: string | null;
+      /** A parent asked us to turn the tutor off, so no code opens it. */
+      is_off?: boolean;
     };
+
+export type TutorAccess = Tutor["access"];
 
 interface OpenTutor {
   access: "open";
@@ -57,6 +72,12 @@ interface OpenTutor {
   is_ready: boolean;
   chat: TutorChat | null;
 }
+
+const SAY = ["tutor-say"];
+
+/** Whether an answer is on its way, also if someone left the page meanwhile. */
+export const isWaiting = (chat: TutorChat | null | undefined) =>
+  !!chat?.messages.at(-1)?.waiting;
 
 const isWorthRepeating = (count: number, error: Error) =>
   count < 1 && !(error instanceof TournamentRefusal);
@@ -67,26 +88,54 @@ const isWorthRepeating = (count: number, error: Error) =>
  */
 export const useTutor = (chat?: string, { enabled = true } = {}) => {
   const { session, loading } = useSession();
+  // This page gets the answer by itself, unless it was loaded again meanwhile.
+  const isSaying = useIsMutating({ mutationKey: SAY }) > 0;
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
     queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
     enabled: enabled && !loading,
     // The conversation on the screen is always the newest.
     staleTime: Infinity,
+    refetchInterval: ({ state: { data } }) =>
+      !isSaying && data?.access === "open" && isWaiting(data.chat) && 3000,
     retry: isWorthRepeating,
   });
 };
+
+interface ChatName {
+  id: string;
+  title: string;
+  updated_at: string;
+}
 
 /** The names of all conversations, the newest first. */
 export const useTutorChats = () => {
   const { session } = useSession();
   return useQuery({
     queryKey: ["tutor-chats", session?.user.id],
-    queryFn: () =>
-      askTutor<{ id: string; title: string; updated_at: string }[]>("/chats"),
+    queryFn: () => askTutor<ChatName[]>("/chats"),
     enabled: !!session,
+    // One gets its name with the tutor's first answer.
+    refetchInterval: ({ state: { data } }) =>
+      !!data?.some((chat) => isUnnamed(chat)) && 5000,
     retry: isWorthRepeating,
   });
+};
+
+/** Emails the parent who gave permission a code to delete all that the tutor has, and gives their address. */
+export const sendClearCode = () =>
+  askTutor<{ id: string; email: string }>("/clear/code", {});
+
+export const enterClearCode = async (id: string, code: string) => {
+  await askTutor("/clear/enter", { id, code });
+  return null;
+};
+
+/** After everything was deleted. */
+export const forgetTutor = (client: QueryClient) => {
+  client.removeQueries({ queryKey: ["tutor-photo"] });
+  void client.resetQueries({ queryKey: ["tutor-chats"] });
+  void client.resetQueries({ queryKey: ["tutor"] });
 };
 
 const photoKey = (user: string | undefined, id: string | undefined) => [
@@ -95,7 +144,7 @@ const photoKey = (user: string | undefined, id: string | undefined) => [
   id,
 ];
 
-/** The small copy of a photo in a conversation. */
+/** A photo in a conversation. */
 export const useTutorPhoto = (id: string | undefined) => {
   const user = useUser()?.id;
   return useQuery({
@@ -105,15 +154,6 @@ export const useTutorPhoto = (id: string | undefined) => {
     staleTime: Infinity,
     retry: isWorthRepeating,
   });
-};
-
-/** Emails a parent the code that says yes to the tutor. */
-export const sendTutorCode = (email: string) =>
-  askTutor<{ id: string }>("/permission/code", { email });
-
-export const enterTutorCode = async (id: string, code: string) => {
-  await askTutor("/permission/enter", { id, code });
-  return null;
 };
 
 /** These two are for the parent, whose email has the token. */
@@ -133,90 +173,101 @@ export const useStopTutor = (token: string) => {
   });
 };
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** The server never works longer than this on an answer. */
-const MOST_MS = 150_000;
-
-interface Order {
-  chat: string | null;
-  text: string;
-  photo: ChosenPhoto | null;
-}
-
 /**
- * The conversation with the answer to a message whose connection broke, as when an iPhone puts the app
- * to sleep. The server goes on without us and saves the answer, so sending it again would ask twice.
- * Undefined if it never got the message.
+ * The message is in the conversation at once, and stays there if someone leaves
+ * before the answer comes. If it fails, the conversation is as the server has it.
  */
-const findAnswer = async (
-  order: Order,
-  /** From before the message. */
-  known: TutorChat | null | undefined,
-  sentAt: number,
-) => {
-  const brokeAfter = Date.now() - sentAt;
-  // Without internet it breaks at once, and then nothing is on its way.
-  const end = sentAt + (brokeAfter > 5000 ? MOST_MS : brokeAfter + 6000);
-  for (;;) {
-    const isLast = Date.now() >= end;
-    const now = await askTutor<Tutor>(
-      order.chat ? `?chat=${order.chat}` : "",
-    ).catch(() => null);
-    const chat = now?.access === "open" ? now.chat : null;
-    const isNew = order.chat
-      ? (chat?.messages.length ?? 0) > (known?.messages.length ?? Infinity)
-      : !!chat && chat.id !== known?.id;
-    const said = chat?.messages.findLast((x) => x.who === "student");
-    if (
-      chat &&
-      isNew &&
-      said?.text === order.text &&
-      !!said.has_photo === !!order.photo
-    )
-      return chat;
-    if (isLast) return undefined;
-    await wait(3000);
-  }
-};
-
-/** Without a chat it starts a new one. */
-export const useSay = () => {
+export const useSay = (onStart: (chat: string) => void) => {
   const user = useUser()?.id;
   const client = useQueryClient();
-  return useMutation({
-    mutationFn: async (order: Order) => {
-      const { photo, ...rest } = order;
-      const before = client.getQueryData<Tutor>([
-        "tutor",
-        user,
-        order.chat ?? "latest",
-      ]);
-      const known = before?.access === "open" ? before.chat : undefined;
-      const sentAt = Date.now();
-      try {
-        return await askTutor<TutorChat>("/say", {
-          ...rest,
-          photo: photo && { type: photo.type, data: photo.data },
-          small: photo?.small,
-        });
-      } catch (error) {
-        if (error instanceof TournamentRefusal) throw error;
-        const answered = await findAnswer(order, known, sentAt);
-        if (!answered) throw error;
-        return answered;
-      }
+  const names = ["tutor-chats", user];
+  const keyOf = (id: string) => ["tutor", user, id];
+  const known = (id: string) => {
+    const tutor = client.getQueryData<Tutor>(keyOf(id));
+    return tutor?.access === "open" ? tutor.chat : null;
+  };
+  const keep = (key: string, chat: TutorChat | null) =>
+    client.setQueryData(keyOf(key), {
+      access: "open",
+      is_ready: true,
+      chat,
+    } satisfies OpenTutor);
+  const keepPhoto = (chat: TutorChat, photo: Photo | null) => {
+    const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
+    if (!kept || !photo) return;
+    client.setQueryData(photoKey(user, kept), photo);
+  };
+  const say = useMutation({
+    mutationKey: SAY,
+    mutationFn: ({ id, isNew, text, photo }: Saying) =>
+      askTutor<TutorChat>("/say", {
+        ...(isNew ? { id } : { chat: id }),
+        text,
+        photo,
+      }),
+    onMutate: ({ id, text, photo }) => {
+      const before = known(id);
+      const messages = before?.messages ?? [];
+      const last = messages.at(-1);
+      const isAgain = last?.failed && last.text === text;
+      const photoId = photo && `${id}-${messages.length.toString()}`;
+      if (photoId) client.setQueryData(photoKey(user, photoId), photo);
+      keep(id, {
+        id,
+        title: before?.title ?? "",
+        messages: [
+          ...(isAgain ? messages.slice(0, -1) : messages),
+          {
+            who: "student",
+            text,
+            ...(photoId && { has_photo: true, photo: photoId }),
+            waiting: true,
+          },
+        ],
+      });
+      if (!before)
+        client.setQueryData<ChatName[]>(
+          names,
+          (all) =>
+            all && [
+              { id, title: "", updated_at: new Date().toISOString() },
+              ...all,
+            ],
+        );
+      onStart(id);
+      return before;
     },
     onSuccess: (chat, { photo }) => {
-      const kept = chat.messages.findLast((x) => x.who === "student")?.photo;
-      if (kept && photo) client.setQueryData(photoKey(user, kept), photo.small);
-      for (const key of [chat.id, "latest"])
-        client.setQueryData(["tutor", user, key], {
-          access: "open",
-          is_ready: true,
-          chat,
-        } satisfies OpenTutor);
-      void client.invalidateQueries({ queryKey: ["tutor-chats", user] });
+      keepPhoto(chat, photo);
+      keep(chat.id, chat);
+      keep("latest", chat);
+    },
+    onError: async (_error, { id, photo }, before) => {
+      const saved = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
+      const chat = saved?.access === "open" ? saved.chat : before;
+      if (chat?.messages.at(-1)?.failed) keepPhoto(chat, photo);
+      // Without a chat, it is as if it never began.
+      keep(id, chat ?? null);
+    },
+    onSettled: () => {
+      // Nobody has to wait for the names.
+      void client.invalidateQueries({ queryKey: names });
     },
   });
+  return {
+    ...say,
+    /** Whether the conversation has a message that wasn't answered, so that nobody types it again. */
+    isKept: (id: string) => {
+      const last = known(id)?.messages.at(-1);
+      return !!last?.waiting || !!last?.failed;
+    },
+  };
 };
+
+interface Saying {
+  /** The conversation, or what a new one is to be called by. */
+  id: string;
+  isNew: boolean;
+  text: string;
+  photo: Photo | null;
+}

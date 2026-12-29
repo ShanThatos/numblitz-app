@@ -3,6 +3,7 @@ import { act, render, screen } from "@testing-library/react-native";
 import QuizRoute from "~/app/practice/[category]/[model]/quiz";
 import { makeProblem } from "./problems";
 
+let mockTimed = true;
 const mockParams = { category: "multiplying", model: "mult_11" };
 jest.mock("expo-router", () => ({
   useLocalSearchParams: () => ({ ...mockParams }),
@@ -11,14 +12,20 @@ jest.mock("expo-router", () => ({
 }));
 jest.mock("expo-haptics");
 jest.mock("~/api/tricks", () => ({
-  useTrick: () => ({ data: { id: 7, title: "Times 11", typing: {} } }),
+  useTrick: () => ({
+    data: { id: 7, title: "Times 11", typing: {}, timed: mockTimed },
+  }),
 }));
 jest.mock("~/api/scores", () => ({ useBestScores: () => ({}) }));
 jest.mock("~/api/nextTrick", () => ({}));
+jest.mock("~/api/lock", () => ({ useIsLocked: () => () => false }));
 jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
 const mockRpc = jest.fn();
 jest.mock("~/lib/clients", () => ({
-  supabase: { rpc: (name: string) => mockRpc(name) as unknown },
+  supabase: {
+    rpc: (name: string) => mockRpc(name) as unknown,
+    auth: { getSession: () => Promise.resolve({ data: { session: null } }) },
+  },
 }));
 
 const client = new QueryClient({
@@ -38,6 +45,7 @@ beforeEach(() => {
   client.clear();
   requests = [];
   mockParams.model = "mult_11";
+  mockTimed = true;
   mockRpc.mockReturnValue({
     throwOnError: () => Promise.resolve({ data: "https://one.example.com" }),
   });
@@ -73,6 +81,19 @@ test("asks for problems once, even if the server address changes", async () => {
   });
   await wait();
   expect(requests).toHaveLength(1);
+});
+
+test.each([
+  [true, "amount=20", 1],
+  [false, "amount=10", 0],
+])("with timed %s it asks for %s", async (timed, amount, clocks) => {
+  mockTimed = timed;
+  await render(app());
+  await wait();
+  expect(requests[0].url).toContain(amount);
+  requests[0].answer("first");
+  await wait();
+  expect(screen.queryAllByRole("timer")).toHaveLength(clocks);
 });
 
 test("ignores a late answer to an older request", async () => {

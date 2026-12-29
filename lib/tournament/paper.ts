@@ -1,8 +1,11 @@
 import { MathProblem } from "~/api/types";
 import {
   emptyInput,
+  fromAnswer,
+  hasDigit,
   InputEvent,
   InputState,
+  missingBox,
   toAnswer,
   typeInto,
 } from "~/lib/quiz/input";
@@ -11,11 +14,13 @@ import {
  * A test taken as on paper: the questions can be answered in any order.
  *
  * Typed answers are for number sense, which is written with a pen: an answer stays once it is
- * entered. Choices are for general math, where any answer can still change. The server has the
- * same rule (`withChanges` in handler.ts).
+ * entered. Choices are for general math, where any answer can still change, as in a custom quiz. The
+ * server has the same rule (`withChanges` in handler.ts).
  */
 export interface PaperState {
   problems: MathProblem[];
+  /** Whether typed answers can change too, as in a custom quiz. */
+  canChange: boolean;
   /** One for each question, empty without an answer. */
   answers: string[];
   /** Typed, but not entered yet. */
@@ -35,8 +40,10 @@ export type PaperEvent =
 export const isChoice = ({ format }: MathProblem) =>
   format === "multiplechoice";
 
-const canAnswer = ({ problems, answers }: PaperState, index: number) =>
-  isChoice(problems[index]) || !answers[index];
+const canAnswer = (
+  { problems, answers, canChange }: PaperState,
+  index: number,
+) => canChange || isChoice(problems[index]) || !answers[index];
 
 /** The first question after this one that has no answer. After the last one it starts over. */
 const nextOpen = ({ answers }: PaperState, after: number) => {
@@ -49,9 +56,16 @@ export const startPaper = (
   problems: MathProblem[],
   /** From before, such as after leaving the page. */
   earlier: string[] = [],
+  canChange = false,
 ): PaperState => {
   const answers = problems.map((_, i) => earlier[i] ?? "");
-  const state: PaperState = { problems, answers, drafts: {}, active: null };
+  const state: PaperState = {
+    problems,
+    canChange,
+    answers,
+    drafts: {},
+    active: null,
+  };
   const last = answers.findLastIndex((answer) => !!answer);
   const isAllChoices = problems.every(isChoice);
   return {
@@ -61,25 +75,28 @@ export const startPaper = (
 };
 
 /** Every answer starts from left to right. Turning around is for one question only. */
-export const draftOf = ({ problems, drafts }: PaperState, index: number) =>
-  drafts[index] ?? emptyInput(problems[index].format);
+export const draftOf = (
+  { problems, drafts, answers }: PaperState,
+  index: number,
+) =>
+  drafts[index] ??
+  (answers[index]
+    ? fromAnswer(answers[index], problems[index].format)
+    : emptyInput(problems[index].format));
 
 const withAnswer = (state: PaperState, index: number, answer: string) => ({
   ...state,
   answers: state.answers.map((old, i) => (i === index ? answer : old)),
 });
 
-const hasDigit = (text: string) => /\d/.test(text);
-
-/** Boxes that need a number. The whole number of a mixed number can stay empty. */
-const missingBox = ({ boxes }: InputState) =>
-  boxes.findIndex((box, i) => i >= boxes.length - 2 && !hasDigit(box));
-
 /** Enters what is typed, as if written with a pen. Half a fraction isn't an answer yet. */
 const settle = (state: PaperState): PaperState => {
-  const { active, drafts } = state;
+  const { active, drafts, answers } = state;
   const draft = active === null ? undefined : drafts[active];
-  if (active === null || !draft || missingBox(draft) >= 0) return state;
+  if (active === null || !draft) return state;
+  // Only an answer that can change can be there already, and now it was wiped out.
+  if (missingBox(draft) >= 0)
+    return answers[active] ? withAnswer(state, active, "") : state;
   return {
     ...withAnswer(state, active, toAnswer(draft)),
     drafts: { ...drafts, [active]: undefined },

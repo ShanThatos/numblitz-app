@@ -2,11 +2,11 @@ import { Subject, TestReview, Tournament } from "~/api/tournaments";
 import { MathProblem } from "~/api/types";
 import { DateTime } from "luxon";
 
-export const LEVELS = { elementary: "Elementary", middle: "Middle school" };
+export const LEVELS = { elementary: "Elementary", middle: "Middle School" };
 
 export const SUBJECTS: Record<Subject, string> = {
-  number_sense: "Number sense",
-  math: "General math",
+  number_sense: "Number Sense",
+  math: "General Math",
 };
 
 /** The grades that take each test. The server has the same (`GRADES` in handler.ts). */
@@ -145,14 +145,14 @@ export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
     : `${start} wrong one, ${skipped ? `−${(-skipped).toString()}` : "0"} for skipped.`;
 };
 
-/** The lowest and highest right answer. The server does the same (estimate.ts). */
-export const estimateRange = (exact: number) => [
-  Math.ceil(exact * 0.95 - 1e-9),
-  Math.floor(exact * 1.05 + 1e-9),
-];
-
-/** Questions without a trick of their own. */
+/** Questions without a page. */
 const NO_TRICK = ["estimate", "warmup"];
+
+/** What the server says about each question of a test or custom quiz. */
+export type QuestionsReview = Pick<
+  TestReview,
+  "marks" | "questions" | "answers" | "tricks" | "solutions" | "seconds"
+>;
 
 /** Every question of a test, with what the student did and how to solve it. */
 export const questionsOf = ({
@@ -162,7 +162,7 @@ export const questionsOf = ({
   tricks,
   solutions,
   seconds,
-}: TestReview) =>
+}: QuestionsReview) =>
   questions.map(({ choices, exact, ...question }, i) => {
     const problem: MathProblem = {
       ...question,

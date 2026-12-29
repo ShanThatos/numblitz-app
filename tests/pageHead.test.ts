@@ -1,3 +1,4 @@
+import { readdirSync } from "fs";
 import { toPlainText } from "~/lib/math";
 import { LISTED_PATHS, pageHead, trickNameIn } from "~/lib/site/pageHead";
 
@@ -44,6 +45,27 @@ test.each([
 ])("search engines may not list %s", (path) => {
   expect(pageHead(path, trick).isListed).toBe(false);
   expect(LISTED_PATHS).not.toContain(path);
+});
+
+test("every page has a name of its own, written the same way", () => {
+  const pages = readdirSync("app", { recursive: true, encoding: "utf8" })
+    .filter((file) => /^[^+]*\.tsx$/.test(file) && !file.includes("_layout"))
+    .map((file) =>
+      `/${file}`
+        .replace(/\/\([^)]+\)|(\/index)?\.tsx$/g, "")
+        .replace("[model]", "made_up")
+        .replace(/\[\w+\]/, "1"),
+    );
+  expect(pages).toContain("/tutor");
+  for (const page of pages) {
+    const { title } = pageHead(page || "/", trick);
+    expect(title).toMatch(/^[^|:]+(: [^|:]+)? \| NumBlitz$/);
+    expect(title).not.toContain("Not Found");
+  }
+  expect(pageHead("/nope").title).toBe("Page Not Found | NumBlitz");
+  expect(pageHead("/practice/misc/nope", null).title).toBe(
+    "Page Not Found | NumBlitz",
+  );
 });
 
 test("the old lists of categories count as the home page", () => {

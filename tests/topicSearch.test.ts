@@ -13,20 +13,20 @@ const entries = topicEntries(
     { name: "gcd", title: "Greatest Common Divisor" },
     { name: "averages", title: "Averages" },
     { name: "percent", title: "Percent of a Number" },
-    { name: "triangles", title: "Right Triangles" },
+    { name: "triangles", title: "Pythagorean Theorem" },
     { name: "no_topics", title: "Squares" },
   ],
   {
     primes: { find: null, tabs: [] },
     gcd: {
       find: ["GCD", "GCF", "greatest common factor"],
-      tabs: [tab("The idea"), tab("Quick way", "Euclidean algorithm")],
+      tabs: [tab("What the GCD is"), tab("Quick way", "Euclidean algorithm")],
     },
-    averages: { find: null, tabs: [tab("The idea"), tab("Mean")] },
+    averages: { find: null, tabs: [tab("What an average is"), tab("Mean")] },
     percent: {
       find: null,
       tabs: [
-        tab("The idea"),
+        tab("Out of 100"),
         tab("Discounts & tax", "sale price"),
         tab("Simple interest", "bank"),
       ],
@@ -53,7 +53,6 @@ test("finds the tab that teaches it", () => {
   expect(search("mean")).toEqual(["averages 2"]);
   expect(search("discount")).toEqual(["percent 2"]);
   expect(search("how to find simple interest")).toEqual(["percent 3"]);
-  expect(search("the idea")).toEqual([]);
 });
 
 test("doesn't take one number for another", () => {

@@ -21,7 +21,7 @@ export default function TutorPermissionScreen() {
     return (
       <PlainPage title="The tutor is closed" parent="/">
         <Text className="text-lg leading-7">
-          Its chats and photos are deleted. Everything else in the account
+          Its chats, photos and note are deleted. Everything else in the account
           stays.
         </Text>
       </PlainPage>
@@ -46,13 +46,13 @@ export default function TutorPermissionScreen() {
   }
   return (
     <PlainPage
-      title={`Your permission for ${data.name ?? "the tutor"}`}
+      title={`Your Permission for ${data.name ?? "the Tutor"}`}
       parent="/"
     >
       <Text className="text-lg leading-7">
         You said that {data.name ?? "your student"} can use the math tutor,
         which is an AI. To take that back, close the tutor. This deletes all its
-        chats and photos.
+        chats, its photos and its note about how they do in math.
       </Text>
       {isSure && (
         <Text role="alert" className="font-semibold">
@@ -69,7 +69,7 @@ export default function TutorPermissionScreen() {
             else setIsSure(true);
           }}
         >
-          {isSure ? "Yes, close it" : "Close the tutor"}
+          {isSure ? "Yes, Close It" : "Close the Tutor"}
         </Button>
         {isSure && (
           <Button
@@ -78,7 +78,7 @@ export default function TutorPermissionScreen() {
               setIsSure(false);
             }}
           >
-            Keep the tutor
+            Keep the Tutor
           </Button>
         )}
       </View>

@@ -5,7 +5,7 @@ import { Pressable, View } from "react-native";
 
 const LEVELS: [Level, string, string][] = [
   ["elementary", "Elementary", "Elementary"],
-  ["middle", "Middle school", "Middle"],
+  ["middle", "Middle School", "Middle"],
 ];
 
 /** Which tricks to show. It starts from the student's grade, and always stands on coral. */

@@ -35,8 +35,13 @@ export default function PastQuizScreen() {
   }
 
   const { created_at: createdAt, model_id: trickId, result } = data.data;
-  const { problems, answers, time, times } =
-    result as unknown as PracticeQuizScoreResult;
+  const {
+    problems,
+    answers,
+    time,
+    times,
+    timed = true,
+  } = result as unknown as PracticeQuizScoreResult;
   const trick = tricks?.find((trick) => trick.id === trickId);
   return (
     <ResultsView
@@ -44,9 +49,9 @@ export default function PastQuizScreen() {
       trick={trick?.name}
       problems={problems}
       answers={answers}
-      time={time}
-      times={times}
-      timeRanOut={answers.length < problems.length}
+      time={timed ? time : undefined}
+      times={timed ? times : undefined}
+      timeRanOut={timed && answers.length < problems.length}
       note={DateTime.fromISO(createdAt).toLocaleString(DateTime.DATETIME_MED)}
       onClose={goBack}
       footer={
@@ -57,7 +62,7 @@ export default function PastQuizScreen() {
               router.push(trickPath(trick));
             }}
           >
-            See the steps
+            See the Steps
           </Button>
         )
       }

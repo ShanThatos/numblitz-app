@@ -15,10 +15,14 @@ import { Href, useRouter } from "expo-router";
 /** Signs in with a code from an email. The first time, that makes the account. */
 export function EmailSignIn({
   to,
+  title = "Continue with Email",
+  about = "We’ll email you a code to sign up or sign in.",
   children,
 }: {
   /** The page that led here. */
   to: Href;
+  title?: string;
+  about?: string;
   /** Other ways to sign in. */
   children?: ReactNode;
 }) {
@@ -53,11 +57,11 @@ export function EmailSignIn({
 
   if (sent) {
     return (
-      <PlainPage title="Check your email" parent={to}>
+      <PlainPage title="Check Your Email" parent={to}>
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action="Sign in"
+          action="Sign In"
           // The session then leads back.
           onEntered={forget}
           onNewCode={(id) => {
@@ -69,19 +73,15 @@ export function EmailSignIn({
           }}
         >
           <Text className="text-lg leading-7">
-            We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{sent.to.email}</Text>.
+            Sent to <Text className="text-lg font-bold">{sent.to.email}</Text>.
           </Text>
         </CodeStep>
       </PlainPage>
     );
   }
   return (
-    <PlainPage title="Continue with email" parent={to}>
-      <Text className="text-lg leading-7">
-        We’ll email you a code to sign in. If you’re new, this also creates your
-        account.
-      </Text>
+    <PlainPage title={title} parent={to}>
+      <Text className="text-lg leading-7">{about}</Text>
       <TextField
         label="Email"
         defaultValue={email}
@@ -98,7 +98,7 @@ export function EmailSignIn({
       />
       <Problem>{problem}</Problem>
       <Button loading={isSending} onPress={() => void send()}>
-        Email me a code
+        Email Me a Code
       </Button>
       {children}
       <PrivacyLink />

@@ -1,18 +1,18 @@
-import { ComponentRef, ReactNode, useEffect, useRef, useState } from "react";
+import { ComponentRef, useEffect, useRef, useState } from "react";
 import { messageFor, TournamentRefusal } from "~/api/tournaments";
-import { TutorChat, useSay, useTutor } from "~/api/tutor";
-import { SectionBar } from "~/components/screens/sections/SectionBar";
+import { isWaiting, TutorChat, useSay, useTutor } from "~/api/tutor";
+import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { Appear } from "~/components/ui/motion";
+import { Appear, Pulse } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
-import useGoBack from "~/hooks/use-go-back";
-import useKeyboardOpen from "~/hooks/use-keyboard-open";
+import useKnownAccess from "~/hooks/use-known-access";
 import useStatusBar from "~/hooks/use-status-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { ChevronLeft, History } from "lucide-react-native";
+import { randomId } from "~/lib/tutorChats";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { Menu } from "lucide-react-native";
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -22,48 +22,65 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AskParent } from "./AskParent";
+import { ChatDrawer } from "./ChatDrawer";
 import { ChatList } from "./ChatList";
-import { Carried, Said, TutorSaid } from "./Message";
+import { ChatPlaceholder } from "./ChatPlaceholder";
+import { Carried, CarryButton, Said, TutorSaid } from "./Message";
 import { SayBox } from "./SayBox";
+import { TurnedOff } from "./TurnedOff";
 import { TutorIntro } from "./TutorIntro";
 
-import type { ChosenPhoto } from "~/lib/photo";
+import type { Photo } from "~/lib/photo";
 
 const isIos = Platform.OS === "ios";
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 
 const Conversation = ({
   chat,
+  isLoading,
   isReady,
-  top = 0,
+  canSend,
   takeCarried,
   onNew,
+  onBegin,
   onSaid,
+  onPastChats,
 }: {
   /** Null for a new one. */
   chat: TutorChat | null;
+  /** While an earlier one is on its way. */
+  isLoading: boolean;
   isReady: boolean;
-  /** How far it begins below the top of the screen. */
-  top?: number;
+  /** Not before the server has answered for the first time. */
+  canSend: boolean;
   /** What a new one starts with. */
   takeCarried: () => Carried | null;
   onNew: (carried?: Carried) => void;
-  onSaid: () => void;
+  /** With the id of a new conversation, or undefined if it couldn't begin. */
+  onBegin: (id: string | undefined) => void;
+  /** With the id of the conversation, once it has an answer. */
+  onSaid: (id: string) => void;
+  onPastChats: () => void;
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
-  const isKeyboardOpen = useKeyboardOpen();
-  const goBack = useGoBack("/");
-  const router = useRouter();
-  const say = useSay();
+  // Its name stays the same when it is sent again, so that it never begins twice.
+  const [newId] = useState(randomId);
+  const isOpen = useRef(false);
+  const say = useSay((id) => {
+    if (!chat && isOpen.current) onBegin(id);
+  });
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const waiting = say.isPending ? say.variables : null;
+  const waiting = isWaiting(chat);
+  const last = chat?.messages.at(-1);
+  const failed = last?.failed ? last : null;
   // Scrolls only to what is new.
-  const newest = [chat?.id, chat?.messages.length, say.status].join();
+  const newest = [chat?.id, chat?.messages.length, waiting, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
+  /** How far it begins below the top of the screen, which has the bar of sections on an iPad. */
+  const [top, setTop] = useState(0);
   const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const isOpen = useRef(false);
   useEffect(() => {
     isOpen.current = true;
     return () => {
@@ -83,15 +100,20 @@ const Conversation = ({
     };
   }, []);
 
-  const send = async (text: string, photo: ChosenPhoto | null) => {
-    try {
-      await say.mutateAsync({ chat: chat?.id ?? null, text, photo });
-      // Someone may have gone to another problem before the answer came.
-      if (isOpen.current) onSaid();
-      return true;
-    } catch {
-      return false;
+  const send = async (text: string, photo: Photo | null) => {
+    const id = chat?.id ?? newId;
+    const isKept = await say
+      .mutateAsync({ id, isNew: !chat, text, photo })
+      .then(
+        () => true,
+        () => say.isKept(id),
+      );
+    // Someone may have gone to another problem before the answer came.
+    if (isOpen.current) {
+      if (isKept) onSaid(id);
+      else if (!chat) onBegin(undefined);
     }
+    return isKept;
   };
 
   return (
@@ -99,6 +121,10 @@ const Conversation = ({
       className="flex-1 bg-page"
       behavior={isIos ? "padding" : undefined}
       keyboardVerticalOffset={top}
+      onLayout={({ currentTarget }) => {
+        if (isIos && typeof currentTarget === "object")
+          setTop(currentTarget.getBoundingClientRect().top);
+      }}
     >
       {!wide && (
         <View className="bg-coral" style={{ paddingTop: insets.top }}>
@@ -106,38 +132,31 @@ const Conversation = ({
             className={`${COLUMN} min-h-[60px] flex-row items-center gap-1 py-2`}
           >
             <IconButton
-              icon={ChevronLeft}
-              label="Back"
+              icon={Menu}
+              label="Past Chats"
               color="#121014"
               className="-ml-2"
-              onPress={goBack}
+              onPress={onPastChats}
             />
             <Text
               role="heading"
               aria-level={1}
               className="flex-1 text-[22px] leading-7 text-ink font-bold"
             >
-              Math tutor
+              Math Tutor
             </Text>
-            <IconButton
-              icon={History}
-              label="Past chats"
-              color="#121014"
-              onPress={() => {
-                router.push("/tutor/past");
-              }}
-            />
+            {!chat && !isLoading && (
+              <AccountButton color="#121014" className="-mr-2.5" />
+            )}
             {!!chat && (
               <Button
                 small
                 look="tile"
-                disabled={say.isPending}
                 onPress={() => {
-                  say.reset();
                   onNew();
                 }}
               >
-                New chat
+                New Chat
               </Button>
             )}
           </View>
@@ -157,17 +176,21 @@ const Conversation = ({
             return;
           if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
-          scroller.current?.scrollToEnd({ animated: true });
+          // An earlier conversation opens at its end. Only new words move it there.
+          const animated = say.status !== "idle";
+          scroller.current?.scrollToEnd({ animated });
+          if (!isIos) return;
           // Once more when nothing moves. The first can go too far, because the box below and the
           // words that wait for an answer are still about to change their height.
           clearTimeout(settling.current);
           settling.current = setTimeout(() => {
-            scroller.current?.scrollToEnd({ animated: true });
+            scroller.current?.scrollToEnd({ animated });
           }, 600);
         }}
       >
         <View className={`${COLUMN} gap-6 py-6`}>
-          {!chat && !waiting && (
+          {isLoading && <ChatPlaceholder />}
+          {!chat && !isLoading && (
             <View className="gap-2 py-6">
               <Text className="text-[26px] leading-8 font-bold">
                 What are you working on?
@@ -179,57 +202,70 @@ const Conversation = ({
               </Text>
             </View>
           )}
-          {chat?.messages.map((message, index) =>
-            message.who === "student" ? (
-              <Said
-                key={index}
-                text={message.text}
-                hasPhoto={message.has_photo}
-                photoId={message.photo}
-              />
-            ) : (
-              <TutorSaid
-                key={index}
-                message={message}
-                photo={
-                  index === chat.messages.length - 1
-                    ? say.variables?.photo
-                    : undefined
-                }
-                onNewChat={onNew}
-              />
-            ),
+          {!!chat && (
+            <Appear key={chat.id} from="still" when={say.status === "idle"}>
+              <View className="gap-6">
+                {chat.messages.map((message, index) =>
+                  message.who === "student" ? (
+                    <Said
+                      key={index}
+                      text={message.text}
+                      hasPhoto={message.has_photo}
+                      photoId={message.photo}
+                    />
+                  ) : (
+                    <TutorSaid
+                      key={index}
+                      message={message}
+                      photo={
+                        index === chat.messages.length - 1
+                          ? say.variables?.photo
+                          : undefined
+                      }
+                      isNew={
+                        say.isSuccess && index === chat.messages.length - 1
+                      }
+                      onNewChat={onNew}
+                    />
+                  ),
+                )}
+              </View>
+            </Appear>
           )}
           {waiting && (
-            <>
-              <Said
-                text={waiting.text}
-                hasPhoto={!!waiting.photo}
-                photo={waiting.photo?.small}
-              />
-              <Appear key="waiting" delay={400}>
+            <Appear key="waiting" delay={400}>
+              <Pulse>
                 <Text role="status" className="text-[17px] text-soft">
-                  {chat ? "Thinking…" : "Reading your problem…"}
+                  {chat?.messages.length === 1
+                    ? "Reading your problem…"
+                    : "Thinking…"}
                 </Text>
-              </Appear>
-            </>
+              </Pulse>
+            </Appear>
           )}
-          {say.error && (
+          {(!!failed || say.error) && !waiting && (
             <Text role="alert" className="font-semibold">
-              {messageFor(say.error)}
+              {say.error ? messageFor(say.error) : "The tutor didn’t answer."}
             </Text>
+          )}
+          {failed && (
+            <CarryButton
+              asked={failed}
+              photo={say.variables?.photo ?? null}
+              onPress={({ text, photo }) => void send(text, photo)}
+            >
+              Send Again
+            </CarryButton>
           )}
         </View>
       </ScrollView>
-      <View
-        style={{
-          paddingBottom: isKeyboardOpen ? 8 : Math.max(insets.bottom, 12),
-        }}
-      >
+      <View className="pb-3">
         <View className={`${COLUMN} gap-2 pt-2`}>
           <SayBox
-            placeholder={chat ? "Your answer or question" : "Type a problem"}
-            disabled={say.isPending || !isReady}
+            placeholder={
+              chat || isLoading ? "Your answer or question" : "Type a problem"
+            }
+            disabled={say.isPending || waiting || !canSend}
             takeCarried={takeCarried}
             onSay={send}
           />
@@ -243,82 +279,111 @@ const Conversation = ({
   );
 };
 
-/** `nothing` is for as long as there is no tutor for them: the page of an address that doesn't exist. */
-export function TutorScreen({ nothing }: { nothing: ReactNode }) {
+/**
+ * Its address without a chat is always a new one (the owner's wish, December 2026).
+ */
+export function TutorScreen() {
   const { chat } = useLocalSearchParams<{ chat?: string }>();
   const router = useRouter();
   const wide = useWideScreen();
-  const [barHeight, setBarHeight] = useState(0);
   useStatusBar("coral");
-  const [isNew, setIsNew] = useState(false);
+  const [isListOpen, setIsListOpen] = useState(false);
   // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
-  // The conversation's part is made anew when the window gets narrow, and must not send it again.
-  const carried = useRef<Carried | null>(null);
-  const takeCarried = () => {
-    const taken = carried.current;
-    carried.current = null;
-    return taken;
+  // The one that began here. It gets its address with the first answer, and just goes on.
+  const [begun, setBegun] = useState<string>();
+  const [before, setBefore] = useState(chat);
+  const startVisit = () => {
+    setVisit(visit + 1);
+    setBegun(undefined);
   };
-  const { data, error, refetch } = useTutor(chat);
-  // Until the server has answered this account, nothing says what this page is.
-  const [isKnown, setIsKnown] = useState(false);
-  if (data && !isKnown) setIsKnown(true);
-  if (error instanceof TournamentRefusal) return nothing;
-  if (error && !data)
+  const shown = chat ?? begun;
+  if (chat !== before) {
+    setBefore(chat);
+    if (!chat || chat !== begun) startVisit();
+  }
+  const carried = useRef<Carried | null>(null);
+  const { data, error, refetch } = useTutor(shown);
+  const access = useKnownAccess(data?.access);
+  // Such as an address of someone else's chat.
+  if (chat && error instanceof TournamentRefusal)
+    return <Redirect href="/tutor" />;
+  if (access === "member" && !error) return <TutorIntro />;
+  if (data?.access === "permission")
+    return data.is_off ? <TurnedOff /> : <AskParent name={data.name} />;
+
+  if (error || access !== "open") {
     return (
       <View className="flex-1 bg-page">
-        <Loading failed onRetry={() => void refetch()} />
+        <Loading failed={!!error} onRetry={() => void refetch()} />
       </View>
     );
-  if (data?.access === "member") return <TutorIntro />;
-  if (data?.access === "permission")
-    return <AskParent parentEmail={data.parent_email} name={data.name} />;
+  }
 
-  const show = (id: string | undefined, first: Carried | null = null) => {
-    carried.current = first;
-    setIsNew(!id);
-    setVisit((count) => count + 1);
-    router.setParams({ chat: id });
+  const open = data?.access === "open" ? data : undefined;
+  const show = (id: string | undefined) => {
+    if (id === chat) startVisit();
+    else router.setParams({ chat: id });
   };
   const startNew = (first?: Carried) => {
-    show(undefined, first);
+    carried.current = first ?? null;
+    show(undefined);
   };
-  const conversation = data ? (
+  const names = {
+    shown: shown ?? null,
+    onNew: () => {
+      startNew();
+    },
+    onChoose: (id: string) => {
+      if (id !== shown) show(id);
+    },
+    onClear: () => {
+      router.push("/tutor/clear");
+    },
+  };
+  const conversation = (
     <Conversation
       key={visit}
-      chat={isNew ? null : data.chat}
-      isReady={data.is_ready}
-      top={wide ? barHeight : 0}
-      takeCarried={takeCarried}
+      chat={shown ? (open?.chat ?? null) : null}
+      isLoading={!!chat && !open}
+      isReady={open?.is_ready ?? true}
+      canSend={!!open?.is_ready}
+      takeCarried={() => {
+        // It is for the new one, not for the one that is about to go.
+        if (chat) return null;
+        const taken = carried.current;
+        // The page is made anew when the window gets narrow, and must not send it again.
+        carried.current = null;
+        return taken;
+      }}
       onNew={startNew}
-      onSaid={() => {
-        setIsNew(false);
+      onBegin={setBegun}
+      onSaid={(id) => {
+        if (id !== chat) router.setParams({ chat: id });
+      }}
+      onPastChats={() => {
+        setIsListOpen(true);
       }}
     />
-  ) : (
-    <View className="flex-1 bg-page" />
   );
-  if (!wide || !isKnown) return conversation;
-  return (
-    <View className="flex-1 bg-page">
-      <View
-        onLayout={({ nativeEvent: { layout } }) => {
-          setBarHeight(layout.height);
-        }}
-      >
-        <SectionBar />
-      </View>
-      <View className="flex-1 flex-row">
-        <ChatList
-          shown={isNew ? null : (chat ?? data?.chat?.id ?? null)}
-          onNew={() => {
-            startNew();
-          }}
-          onChoose={show}
-        />
+  if (!wide) {
+    return (
+      <>
         {conversation}
-      </View>
+        <ChatDrawer
+          {...names}
+          open={isListOpen}
+          onClose={() => {
+            setIsListOpen(false);
+          }}
+        />
+      </>
+    );
+  }
+  return (
+    <View className="flex-1 flex-row bg-page">
+      <ChatList {...names} />
+      {conversation}
     </View>
   );
 }

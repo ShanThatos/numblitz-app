@@ -144,6 +144,12 @@ export const typeInto = (
 
 export const isEmpty = ({ boxes }: InputState) => boxes.every((box) => !box);
 
+export const hasDigit = (text: string) => /\d/.test(text);
+
+/** The first box that needs a number, or -1. The whole number of a mixed number can stay empty. */
+export const missingBox = ({ boxes }: InputState) =>
+  boxes.findIndex((box, i) => i >= boxes.length - 2 && !hasDigit(box));
+
 /** The answer as the server writes it, such as `$-3\frac{1}{2}$`. */
 export const toAnswer = ({ negative, boxes }: InputState) => {
   const sign = negative ? "-" : "";
@@ -151,6 +157,19 @@ export const toAnswer = ({ negative, boxes }: InputState) => {
   if (boxes.length === 1) return `$${sign}${boxes[0]}$`;
   const whole = boxes.length === 3 ? boxes[0] : "";
   return `$${sign}${whole}\\frac{${fraction[0]}}{${fraction[1]}}$`;
+};
+
+/** Back into the boxes, to change it. Typing replaces the first one. */
+export const fromAnswer = (
+  answer: string,
+  format: MathProblem["format"],
+): InputState => {
+  const [, sign = "", whole = "", top = "", bottom = ""] =
+    /^\$(-?)([\d.]*)(?:\\frac\{(\d*)\}\{(\d*)\})?\$$/.exec(answer) ?? [];
+  const boxes = [[whole], [top, bottom], [whole, top, bottom]][
+    boxCount(format) - 1
+  ];
+  return goToBox({ ...emptyInput(format), negative: !!sign, boxes }, 0);
 };
 
 /** True for a skipped problem, whichever format it has. */

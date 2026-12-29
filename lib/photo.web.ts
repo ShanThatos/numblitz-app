@@ -1,18 +1,16 @@
-import type { ChosenPhoto, Photo } from "./photo";
+import type { Photo } from "./photo";
 
-export type { ChosenPhoto, Photo };
+export type { Photo };
 
-/** The same as in photo.ts, which has native parts. */
+/** Enough to read small print, which at 1000 often goes wrong, and quick to send. */
 const MOST_PIXELS = 1600;
-const SMALL_PIXELS = 1000;
+const QUALITY = 0.85;
+
+type Picture = ImageBitmap | HTMLImageElement;
 
 /** Makes it smaller. It also leaves out where and when the photo was taken. */
-const drawAnew = (
-  image: ImageBitmap,
-  mostPixels: number,
-  quality: number,
-): Photo => {
-  const scale = Math.min(1, mostPixels / Math.max(image.width, image.height));
+const drawAnew = (image: Picture): Photo => {
+  const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.width * scale));
   canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -23,24 +21,46 @@ const drawAnew = (
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   const type = "image/jpeg";
-  return { type, data: canvas.toDataURL(type, quality).split(",")[1] };
+  return { type, data: canvas.toDataURL(type, QUALITY).split(",")[1] };
 };
 
-const shrink = async (file: Blob): Promise<ChosenPhoto> => {
-  const image = await createImageBitmap(file);
-  const photo = {
-    ...drawAnew(image, MOST_PIXELS, 0.85),
-    small: drawAnew(image, SMALL_PIXELS, 0.5),
-  };
-  image.close();
+/** The second way is slower, but opens some pictures that the first can't. */
+const open = async (file: Blob): Promise<Picture> => {
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    try {
+      image.src = url;
+      await image.decode();
+      return image;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+};
+
+const shrink = async (file: Blob): Promise<Photo> => {
+  const image = await open(file);
+  const photo = drawAnew(image);
+  if ("close" in image) image.close();
   return photo;
 };
 
+let chooser: HTMLInputElement | undefined;
+
 export const choosePhoto = () =>
-  new Promise<ChosenPhoto | null>((resolve, reject) => {
+  new Promise<Photo | null>((resolve, reject) => {
+    chooser?.remove();
     const input = document.createElement("input");
+    chooser = input;
     input.type = "file";
     input.accept = "image/*";
+    // Safari on iPhones can forget a chooser that isn't on the page, and then
+    // the first photo never arrives. It stays there until the next one.
+    input.hidden = true;
+    document.body.append(input);
     input.addEventListener("change", () => {
       const file = input.files?.[0];
       if (file) shrink(file).then(resolve, reject);
@@ -52,7 +72,7 @@ export const choosePhoto = () =>
     input.click();
   });
 
-export const onPastedPhoto = (take: (photo: Promise<ChosenPhoto>) => void) => {
+export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
   const paste = (event: ClipboardEvent) => {
     const file = [...(event.clipboardData?.files ?? [])].find((x) =>
       x.type.startsWith("image/"),

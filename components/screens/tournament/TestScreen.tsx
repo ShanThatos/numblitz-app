@@ -25,8 +25,25 @@ const TRY_AGAIN_MS = 2000;
 const QUICK_TRIES = 10;
 const TRY_LATER_MS = 30_000;
 
+/** A test has points and a clock, and a custom quiz has neither. */
+type Started = Pick<RunningTest, "entry" | "answers" | "questions"> &
+  Partial<RunningTest>;
+
+/** What happens to the answers. */
+export interface AnswerKeeper {
+  save: typeof saveTest;
+  finish: typeof finishTest;
+  results: (entry: string) => Href;
+}
+const TEST: AnswerKeeper = {
+  save: saveTest,
+  finish: finishTest,
+  results: (entry) => `/tournament/results?entry=${entry}`,
+};
+
 /** Sends one request at a time, so that an older answer never arrives last. */
 const makeSaver = (
+  saveAnswers: AnswerKeeper["save"],
   entry: string,
   /** Spent on each question so far. */
   firstSeconds: number[],
@@ -49,7 +66,7 @@ const makeSaver = (
         isWaiting = false;
         const sent = unsaved;
         try {
-          await saveTest(entry, sent, seconds);
+          await saveAnswers(entry, sent, seconds);
           unsaved = Object.fromEntries(
             Object.entries(unsaved).filter(
               ([index, answer]) => sent[Number(index)] !== answer,
@@ -69,7 +86,7 @@ const makeSaver = (
 };
 
 /** The browser gets no names, because they would give the tricks away. */
-const toPaper = ({ questions }: RunningTest) =>
+const toPaper = ({ questions }: Started) =>
   questions.map(({ choices, ...question }) => ({
     ...question,
     name: "",
@@ -102,13 +119,20 @@ const Message = ({
 interface TestScreenProps {
   title: string;
   /** Starts the test, or goes on with it. It must stay the same function. */
-  start: () => Promise<RunningTest>;
+  start: () => Promise<Started>;
+  /** Also always the same. A custom quiz has its own. */
+  keeper?: AnswerKeeper;
   /** The page that leads here. */
   parent: Href;
 }
 
-/** A timed test, for a competition or for practice. */
-export function TestScreen({ title, start: request, parent }: TestScreenProps) {
+/** A test for a competition or for practice, or a custom quiz. */
+export function TestScreen({
+  title,
+  start: request,
+  keeper = TEST,
+  parent,
+}: TestScreenProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const goBack = useGoBack(parent);
@@ -116,9 +140,10 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
   const userId = session?.user.id;
 
   const [test, setTest] = useState<
-    | (Pick<RunningTest, "entry" | "answers" | "seconds" | "points"> & {
+    | (Pick<RunningTest, "entry" | "answers" | "seconds"> & {
+        points?: RunningTest["points"];
         questions: PaperProblem[];
-        endsAt: number;
+        endsAt?: number;
         saver: ReturnType<typeof makeSaver>;
       })
     | null
@@ -132,10 +157,11 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     async (entry: string, changes: AnswerChanges, seconds: number[]) => {
       setIsSending(true);
       try {
-        await finishTest(entry, changes, seconds);
+        await keeper.finish(entry, changes, seconds);
         void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
         void queryClient.invalidateQueries({ queryKey: ["progress"] });
-        router.replace(`/tournament/results?entry=${entry}`);
+        void queryClient.invalidateQueries({ queryKey: ["custom-quizzes"] });
+        router.replace(keeper.results(entry));
       } catch (error) {
         console.error(error);
         setIsSending(false);
@@ -143,15 +169,22 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         setProblem("unsent");
       }
     },
-    [queryClient, router],
+    [keeper, queryClient, router],
   );
 
   const start = useCallback(async () => {
     try {
       const running = await request();
       setProblem("");
-      const { entry, answers, seconds, points } = running;
+      const {
+        entry,
+        answers,
+        seconds = [],
+        points,
+        milliseconds_left: left,
+      } = running;
       const saver = makeSaver(
+        keeper.save,
         entry,
         seconds,
         () => void send(entry, saver.unsaved(), saver.seconds()),
@@ -162,14 +195,14 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
         seconds,
         points,
         questions: toPaper(running),
-        endsAt: Date.now() + running.milliseconds_left,
+        endsAt: left === undefined ? undefined : Date.now() + left,
         saver,
       });
     } catch (error) {
       if (error instanceof TournamentRefusal) setRefusal(error.message);
       else setProblem("offline");
     }
-  }, [request, send]);
+  }, [keeper, request, send]);
 
   const isStarted = useRef(false);
   useEffect(() => {
@@ -197,7 +230,7 @@ export function TestScreen({ title, start: request, parent }: TestScreenProps) {
     return (
       <Message
         text="Your last answers were not sent yet. Check your internet connection and stay on this page."
-        action="Send again"
+        action="Send Again"
         loading={isSending}
         onPress={() =>
           void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds)

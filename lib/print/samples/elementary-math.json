@@ -112,7 +112,7 @@
       ],
       "written": "$\\frac{5}{17}$",
       "any_form": false,
-      "question": "A bag has $5$ red and $12$ blue marbles. You take one without looking. What is the probability that it is red?"
+      "question": "There are $5$ red and $12$ blue marbles in a bag. You pick one at random. What is the probability that it is red?"
     },
     {
       "rtl": false,
@@ -435,7 +435,7 @@
     },
     {
       "rtl": false,
-      "name": "greatest_common_divisor",
+      "name": "simplifying_fractions",
       "units": "(fraction)",
       "answer": "B",
       "format": "multiplechoice",
@@ -548,7 +548,7 @@
       "choices": ["$35$", "$55$", "$53$", "$44$", "$54$"],
       "written": "$44$",
       "any_form": false,
-      "question": "How many diagonals does a polygon with $11$ sides have?"
+      "question": "How many diagonals can you draw in a polygon with $11$ sides?"
     },
     {
       "rtl": false,
@@ -789,7 +789,7 @@
     },
     {
       "rtl": false,
-      "name": "percent_of_number",
+      "name": "discounts_tax_tips",
       "units": "",
       "answer": "D",
       "format": "multiplechoice",
@@ -997,7 +997,7 @@
       ],
       "written": "$85$",
       "any_form": false,
-      "question": "What is the area of a trapezoid with bases of $7$ ft and $10$ ft and a height of $10$ ft?"
+      "question": "The bases of a trapezoid are $7$ ft and $10$ ft, and its height is $10$ ft. What is its area?"
     },
     {
       "rtl": false,
@@ -1055,11 +1055,11 @@
       {
         "steps": [
           {
-            "do": "For fifteenths, the bottom must be 15. See what you multiply 5 by to get 15.",
+            "do": "For fifteenths, the denominator must be 15. See what you multiply 5 by to get 15.",
             "math": ["$15 \\div 5 = 3$"]
           },
           {
-            "do": "Do the same to the top. Then the fraction keeps its value.",
+            "do": "Do the same to the numerator. Then the fraction keeps its value.",
             "math": ["$1 \\times 3 = 3$, so $\\frac{1}{5} = \\frac{3}{15}$"]
           }
         ]
@@ -1120,7 +1120,7 @@
     null,
     [
       {
-        "name": "Greatest Common Divisor",
+        "name": "Simplifying Fractions",
         "steps": [
           {
             "do": "Look for the largest number that goes into both 56 and 72. It also goes into their difference, so subtract, and try the numbers that go into the difference.",
@@ -1346,7 +1346,7 @@
     ],
     [
       {
-        "name": "Percent of a Number",
+        "name": "Discounts, Sales Tax & Tips",
         "steps": [
           {
             "do": "With 5% tax you pay 105%, or $1.05$ times the price.",
@@ -1403,7 +1403,7 @@
     ],
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Area & Perimeter",
         "steps": [
           {
             "do": "The dashed line is the height.",
@@ -1507,7 +1507,7 @@
     ],
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Area & Perimeter",
         "steps": [
           {
             "do": "The area is $\\frac{(a + b)h}{2}$, with the bases $a$ and $b$.",

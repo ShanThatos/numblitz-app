@@ -22,8 +22,13 @@ interface TrickScreenProps {
   /** Counted from 0. */
   firstTab?: number;
   bestScore?: number;
+  /** Practice and quizzes are for members, and this person isn't one. */
+  isLocked: boolean;
   onPractice: () => void;
   onQuiz: () => void;
+  /** For a member who isn't signed in on this device. */
+  onSignIn?: () => void;
+  onSeeMembership: () => void;
   onRefresh: () => void;
 }
 
@@ -31,8 +36,11 @@ export default function TrickScreen({
   trick,
   firstTab = 0,
   bestScore,
+  isLocked,
   onPractice,
   onQuiz,
+  onSignIn,
+  onSeeMembership,
   onRefresh,
 }: TrickScreenProps) {
   const goBack = useGoBack("/");
@@ -54,7 +62,7 @@ export default function TrickScreen({
             />
             {bestScore !== undefined && (
               <Text className="pr-2 text-[15px] text-ink font-medium">
-                Best score {bestScore.toFixed(0)}%
+                Best Score {bestScore.toFixed(0)}%
               </Text>
             )}
           </View>
@@ -96,7 +104,13 @@ export default function TrickScreen({
           </Appear>
         </View>
       }
-      footer={<Footer onPractice={onPractice} onQuiz={onQuiz} />}
+      footer={
+        isLocked ? (
+          <LockedFooter {...{ onSignIn, onSeeMembership }} />
+        ) : (
+          <Footer timed={trick.timed} onPractice={onPractice} onQuiz={onQuiz} />
+        )
+      }
     >
       {/* A new key puts covered charts and open rows back as they were. */}
       <Appear key={current}>
@@ -106,27 +120,64 @@ export default function TrickScreen({
   );
 }
 
+/** The explanation is open to everyone. Practice is not. */
+const LockedFooter = ({
+  onSignIn,
+  onSeeMembership,
+}: Pick<TrickScreenProps, "onSignIn" | "onSeeMembership">) => {
+  const wide = useWideScreen();
+  return (
+    <View className="gap-2.5">
+      <Text className={cn("text-[15px] leading-[21px]", wide && "text-ink")}>
+        Practice and quizzes on this topic come with a NumBlitz membership.
+      </Text>
+      <View className="flex-row gap-2.5">
+        {onSignIn && (
+          <Button
+            look={wide ? "tile" : "outline"}
+            className="flex-1 px-2"
+            onPress={onSignIn}
+          >
+            Sign In
+          </Button>
+        )}
+        <Button
+          look={wide ? "deep" : "strong"}
+          className="flex-[2] px-2"
+          onPress={onSeeMembership}
+        >
+          See the Membership
+        </Button>
+      </View>
+    </View>
+  );
+};
+
 const Footer = ({
+  timed,
   onPractice,
   onQuiz,
-}: Pick<TrickScreenProps, "onPractice" | "onQuiz">) => {
+}: Pick<TrickScreenProps, "onPractice" | "onQuiz"> & { timed: boolean }) => {
   // On a laptop the buttons stand on coral.
   const wide = useWideScreen();
+  const main = wide ? "deep" : "strong";
+  const other = wide ? "tile" : "outline";
   return (
     <View className="flex-row gap-2.5">
       <Button
-        look={wide ? "tile" : "outline"}
+        // Without a clock, learning comes first.
+        look={timed ? other : main}
         className="flex-[1.35] px-2"
         onPress={onPractice}
       >
         Practice
       </Button>
       <Button
-        look={wide ? "deep" : "strong"}
+        look={timed ? main : other}
         className="flex-1 px-2"
         onPress={onQuiz}
       >
-        5-minute quiz
+        {timed ? "5-Minute Quiz" : "Quiz"}
       </Button>
     </View>
   );

@@ -42,7 +42,7 @@ const Terms = () => {
       <Text className="text-soft">
         Last updated: {DateTime.fromISO(TERMS_VERSION).toFormat("LLLL d, yyyy")}
       </Text>
-      <Section title="Who we are">
+      <Section title="Who We Are">
         <Text className="leading-6">
           {contact
             ? `NumBlitz is run by ${contact.company ?? contact.name}.`
@@ -69,27 +69,27 @@ const Terms = () => {
         competitions in a month, we’ll refund that month, and you don’t have to
         ask. If you paid Apple, Apple decides: ask at reportaproblem.apple.com.
       </Section>
-      <Section title="Price changes">
+      <Section title="Price Changes">
         We’ll email you at least 30 days before a new price on our website, and
         Apple tells you about a new price in the app. You can cancel first.
       </Section>
-      <Section title="Fair competition">
+      <Section title="Fair Competition">
         Students work alone, without a calculator or other help. We may remove a
         result that breaks this rule.
       </Section>
-      <Section title="What we can’t promise">
+      <Section title="What We Can’t Promise">
         We work to keep NumBlitz right and running, but it can have mistakes or
         stop for a while. It doesn’t guarantee a score or a place at any
         contest.
       </Section>
-      <Section title="Children’s information">
+      <Section title="Children’s Information">
         <Text className="leading-6">
           The privacy policy says what we keep. A parent can see it, delete it
           or take back their permission at any time.
         </Text>
         <PrivacyLink />
       </Section>
-      <Section title="The iPhone app">
+      <Section title="The iPhone App">
         For the app itself, Apple’s standard license agreement also applies:
         apple.com/legal/internet-services/itunes/dev/stdeula
       </Section>

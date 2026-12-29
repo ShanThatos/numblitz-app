@@ -86,7 +86,7 @@
     },
     {
       "rtl": false,
-      "name": "greatest_common_divisor",
+      "name": "simplifying_fractions",
       "units": "(fraction)",
       "answer": "$\\frac{1}{3}$",
       "format": "fraction",
@@ -426,7 +426,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "What is the area of a rectangle with a perimeter of $62$ ft and a length of $19$ ft?"
+      "question": "A rectangle has a perimeter of $62$ ft and a length of $19$ ft. What is its area?"
     },
     {
       "rtl": false,
@@ -541,7 +541,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "sets",
       "units": "",
       "answer": "$16$",
       "format": "number",
@@ -591,7 +591,7 @@
     },
     {
       "rtl": false,
-      "name": "area_perimeter_volume",
+      "name": "surface_area_volume",
       "units": "cu yd",
       "answer": "$450$",
       "format": "number",
@@ -638,7 +638,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "The angles of a triangle are in the ratio $1:4:7$. What is the largest angle?"
+      "question": "The three angles of a triangle have the ratio $1:4:7$. How big is the largest angle?"
     },
     {
       "rtl": false,
@@ -672,13 +672,13 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "$\\frac{1}{13}$",
       "format": "fraction",
       "choices": null,
       "any_form": false,
-      "question": "You draw one card from a standard deck of $52$. What is the probability that it is a jack?"
+      "question": "You pick a card at random from a standard deck of $52$ cards. What is the probability that it is a jack?"
     },
     {
       "rtl": false,
@@ -759,7 +759,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "The circumference of a circle with an area of $144$π sq yd is $k$π yd. What is $k$?"
+      "question": "A circle has an area of $144$π sq yd. Its circumference is $k$π yd. What is $k$?"
     },
     {
       "rtl": false,
@@ -835,11 +835,11 @@
       {
         "steps": [
           {
-            "do": "386 is 14 less than 400. Take away 400.",
+            "do": "386 is 14 less than 400. Subtract 400.",
             "math": ["$654 - 400 = 254$"]
           },
           {
-            "do": "That took away 14 too much, so add 14 back.",
+            "do": "That subtracts 14 too much, so add 14 back.",
             "math": ["$254 + 14 = 268$"]
           }
         ]
@@ -847,7 +847,7 @@
     ],
     [
       {
-        "name": "Greatest Common Divisor",
+        "name": "Simplifying Fractions",
         "steps": [
           {
             "do": "4 goes into both 4 and 12, and nothing larger does. Divide both by 4.",
@@ -863,7 +863,7 @@
     [
       {
         "name": "Squares",
-        "steps": [{ "do": "Know this one by heart.", "math": ["$13^2 = 169$"] }]
+        "steps": [{ "do": "Memorize this one.", "math": ["$13^2 = 169$"] }]
       }
     ],
     [
@@ -879,9 +879,9 @@
     [
       {
         "steps": [
-          { "do": "Take away 60 times 9.", "math": ["$615 - 540 = 75$"] },
+          { "do": "Subtract 60 times 9.", "math": ["$615 - 540 = 75$"] },
           {
-            "do": "Then take away 8 times 9. What is left is less than 9.",
+            "do": "Then subtract 8 times 9. What is left is less than 9.",
             "math": ["$75 - 72 = 3$"]
           }
         ]
@@ -935,7 +935,7 @@
     null,
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
@@ -1026,7 +1026,7 @@
             "soFar": "[93]___"
           },
           {
-            "do": "Nothing is left over, so the last 3 digits are 000.",
+            "do": "There is no remainder, so the last 3 digits are 000.",
             "math": ["Write $\\underline{000}$"],
             "soFar": "93[000]"
           }
@@ -1051,9 +1051,7 @@
     [
       {
         "name": "Cubes & Higher Powers",
-        "steps": [
-          { "do": "Know this one by heart.", "math": ["$5^{3} = 125$"] }
-        ]
+        "steps": [{ "do": "Memorize this one.", "math": ["$5^{3} = 125$"] }]
       }
     ],
     [
@@ -1068,7 +1066,7 @@
             "math": ["$90 + 1 = 91$"]
           },
           {
-            "do": "February has only 28, so take away 2.",
+            "do": "February has only 28, so subtract 2.",
             "math": ["$91 - 2 = 89$"]
           }
         ]
@@ -1122,7 +1120,7 @@
             "math": ["$2 \\times 7 = 14$"]
           },
           {
-            "do": "Add the 6 pieces from the fraction. The bottom stays 7.",
+            "do": "Add the 6 pieces from the fraction. The denominator stays 7.",
             "math": ["$14 + 6 = 20$, so $2\\frac{6}{7} = \\frac{20}{7}$"]
           }
         ]
@@ -1130,31 +1128,34 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
             "math": [
               "$6 \\times 9 = 54$",
               "Write $\\underline{4}$, carry $\\boxed{5}$"
-            ]
+            ],
+            "soFar": "___[4]"
           },
           {
-            "do": "**Cross:** multiply the two outside digits, then the two inside digits, and add. Add the carry.",
+            "do": "**Cross:** multiply the two outside digits, then the two inside digits. Add both products and the carry.",
             "math": [
-              "$3 \\times 9 = 27$ and $6 \\times 3 = 18$",
-              "$27 + 18 = 45$",
-              "$45 + \\boxed{5} = 50$",
+              "$3 \\times 9 = 27$",
+              "$6 \\times 3 = 18$",
+              "$27 + 18 + \\boxed{5} = 50$",
               "Write $\\underline{0}$, carry $\\boxed{5}$"
-            ]
+            ],
+            "soFar": "__[0]4"
           },
           {
             "do": "**Tens:** multiply the tens digits, and add the carry.",
             "math": [
               "$3 \\times 3 = 9$",
               "$9 + \\boxed{5} = 14$",
-              "Write $\\underline{14}$. That makes $1404$"
-            ]
+              "Write $\\underline{14}$"
+            ],
+            "soFar": "[14]04"
           }
         ]
       }
@@ -1189,7 +1190,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Combinations & Permutations",
         "steps": [
           {
             "do": "Every game is a choice of 2 of the 9 players. Cancel before you multiply.",
@@ -1203,7 +1204,7 @@
     [
       {
         "name": "Squares",
-        "steps": [{ "do": "Know this one by heart.", "math": ["$10^2 = 100$"] }]
+        "steps": [{ "do": "Memorize this one.", "math": ["$10^2 = 100$"] }]
       }
     ],
     [
@@ -1220,7 +1221,7 @@
             "soFar": "__[12]"
           },
           {
-            "do": "96 is 4 below 100, so take 4 away from 97. Write that in front.",
+            "do": "96 is 4 below 100, so subtract 4 from 97. Write that in front.",
             "math": ["$97 - 4 = 93$", "Write $\\underline{93}$"],
             "soFar": "[93]12"
           }
@@ -1232,13 +1233,10 @@
         "name": "Multiplying by 75",
         "steps": [
           {
-            "do": "Four 75s make 300. So divide 118 by 4 to see how many 300s there are.",
-            "math": ["$118 \\div 4 = 29\\text{ R}2$", "$29 \\times 300 = 8700$"]
+            "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 118, divide by 4, then multiply by 3.",
+            "math": ["$118 \\div 4 = 29.5$", "$29.5 \\times 3 = 88.5$"]
           },
-          {
-            "do": "The remainder is 2, so two more 75s are left. Add them.",
-            "math": ["$2 \\times 75 = 150$", "$8700 + 150 = 8850$"]
-          }
+          { "do": "Multiply by 100.", "math": ["$88.5 \\times 100 = 8850$"] }
         ]
       }
     ],
@@ -1270,7 +1268,7 @@
     ],
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Area & Perimeter",
         "steps": [
           {
             "do": "Let $w$ be the width. The perimeter is $2(l + w)$, with the length $l = 19$.",
@@ -1304,7 +1302,11 @@
         "name": "Difference of Squares",
         "steps": [
           {
-            "do": "The number halfway between them is 36. Both are 2 away from it.",
+            "do": "Find the number halfway between them: add them, and take half.",
+            "math": ["$34 + 38 = 72$", "$72 \\div 2 = 36$"]
+          },
+          {
+            "do": "Find how far each number is from 36.",
             "math": ["$38 - 36 = 2$ and $36 - 34 = 2$"]
           },
           {
@@ -1319,12 +1321,15 @@
         "name": "Comparing Fractions",
         "steps": [
           {
-            "do": "Change the fraction to a decimal.",
-            "math": ["$\\frac{2}{9} = .\\overline{2} = .222\\dots$"]
+            "do": "Cross multiply: each numerator times the other denominator.",
+            "math": [
+              "$\\frac{21}{100}$: $21 \\times 9 = 189$",
+              "$\\frac{2}{9}$: $2 \\times 100 = 200$"
+            ]
           },
           {
-            "do": "Compare digit by digit, from the left.",
-            "math": ["$.\\overline{2} > .21$, so $\\frac{2}{9}$ is larger"]
+            "do": "Each product belongs to the fraction whose numerator you used. So the larger product shows the larger fraction.",
+            "math": ["$200 > 189$, so $\\frac{2}{9}$ is larger"]
           }
         ]
       }
@@ -1334,7 +1339,7 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Know this one by heart.",
+            "do": "Memorize this one.",
             "math": ["$\\frac{5}{8} = .625 = 62\\frac{1}{2}\\%$"]
           }
         ]
@@ -1407,7 +1412,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           {
             "do": "The $n$th term is $a + (n - 1)d$. Here $a = 19$ is the first term, $d = 26 - 19 = 7$ is the step, and $n = 9$.",
@@ -1418,7 +1423,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Sets",
         "steps": [
           {
             "do": "f is already in. Each of the other 4 elements is either in the subset or not. That is 2 choices, 4 times.",
@@ -1492,7 +1497,7 @@
             "soFar": "___[154]"
           },
           {
-            "do": "986 is 14 below 1000, so take 14 away from 989. Write that in front.",
+            "do": "986 is 14 below 1000, so subtract 14 from 989. Write that in front.",
             "math": ["$989 - 14 = 975$", "Write $\\underline{975}$"],
             "soFar": "[975]154"
           }
@@ -1538,7 +1543,10 @@
             "do": "Use the rule $a^2 - b^2 = (a + b)(a - b)$. Add the two numbers.",
             "math": ["$95 + 5 = 100$"]
           },
-          { "do": "Subtract them.", "math": ["$95 - 5 = 90$"] },
+          {
+            "do": "Subtract them, in the same order.",
+            "math": ["$95 - 5 = 90$"]
+          },
           {
             "do": "Multiply the two results.",
             "math": ["$100 \\times 90 = 9000$"]
@@ -1567,11 +1575,11 @@
         "name": "Adding & Subtracting Fractions",
         "steps": [
           {
-            "do": "3 goes into 9, so use 9 as the bottom.",
+            "do": "3 goes into 9, so use 9 as the denominator.",
             "math": ["$\\frac{4}{3} = \\frac{12}{9}$"]
           },
           {
-            "do": "Add the tops.",
+            "do": "Add the numerators.",
             "math": ["$\\frac{12}{9} + \\frac{7}{9} = \\frac{19}{9}$"]
           },
           {
@@ -1583,7 +1591,7 @@
     ],
     [
       {
-        "name": "Sum of Arithmetic Sequence",
+        "name": "Arithmetic Series",
         "steps": [
           {
             "do": "The steps are equal, so the average is the number in the middle, 1490. Multiply it by how many there are.",
@@ -1611,14 +1619,14 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Probability",
         "steps": [
           {
-            "do": "There are four jacks in the deck, one in each suit.",
+            "do": "There are 4 jacks in the deck, one in each suit.",
             "math": ["$4$ cards"]
           },
           {
-            "do": "Put 4 over all 52 cards, and simplify.",
+            "do": "Put them over all 52 cards, and simplify.",
             "math": ["$\\frac{4}{52} = \\frac{1}{13}$"]
           }
         ]
@@ -1693,7 +1701,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
@@ -1763,7 +1771,7 @@
     ],
     [
       {
-        "name": "Area, Perimeter & Volume",
+        "name": "Area & Perimeter",
         "steps": [
           {
             "do": "The area is $\\pi r^2$.",
@@ -1781,7 +1789,7 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Know this one by heart.",
+            "do": "Memorize this one.",
             "math": ["$\\frac{8}{11} = .\\overline{72} = 72\\frac{8}{11}\\%$"]
           }
         ]

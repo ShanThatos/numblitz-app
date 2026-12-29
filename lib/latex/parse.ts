@@ -16,6 +16,8 @@ export type TexNode =
   | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
   /** n over k in tall parentheses: the number of ways to choose k of n. */
   | { type: "binom"; top: TexNode[]; bottom: TexNode[]; large: boolean }
+  /** Numbers in rows and columns, in tall parentheses. */
+  | { type: "matrix"; rows: TexNode[][][] }
   | { type: "script"; base: TexNode; sup?: TexNode[]; sub?: TexNode[] }
   | { type: "delimited"; open: string; close: string; body: TexNode[] }
   | { type: "sqrt"; body: TexNode[]; index?: TexNode[] }
@@ -56,6 +58,14 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   equiv: symbol("≡", "rel"),
   ne: symbol("≠", "rel"),
   neq: symbol("≠", "rel"),
+  // Sets
+  "{": symbol("{", "open"),
+  "}": symbol("}", "close"),
+  cup: symbol("∪", "bin"),
+  cap: symbol("∩", "bin"),
+  emptyset: symbol("∅", "ord"),
+  in: symbol("∈", "rel"),
+  subset: symbol("⊂", "rel"),
   "%": symbol("%", "ord"),
   $: symbol("$", "ord"),
   "&": symbol("&", "ord"),
@@ -160,6 +170,20 @@ class Reader {
         const bottom = this.argument();
         return { type: "binom", top, bottom, large: name === "dbinom" };
       }
+      case "begin": {
+        if (this.raw() !== "pmatrix") throw new Unknown();
+        const close = "\\end{pmatrix}";
+        const end = this.source.indexOf(close, this.at);
+        if (end < 0) throw new Unknown();
+        const inside = this.source.slice(this.at, end);
+        this.at = end + close.length;
+        const rows = inside
+          .split("\\\\")
+          .map((row) => row.split("&").map((cell) => new Reader(cell).list()));
+        if (rows.some((row) => row.length !== rows[0].length))
+          throw new Unknown();
+        return { type: "matrix", rows };
+      }
       case "sqrt": {
         if (this.source[this.at] !== "[")
           return { type: "sqrt", body: this.argument() };
@@ -240,7 +264,7 @@ class Reader {
 // 22072 \pmod 9 is written 22072 (mod 9).
 const PMOD = /\\pmod\s*(?:\{([^{}]*)\}|(\d+))/g;
 // Written upright, with a little space before a number or letter: ln 5, but ln(5).
-const FUNCTIONS = /\\(ln|log|sin|cos|tan)(?![a-zA-Z])\s*(?=(\S?))/g;
+const FUNCTIONS = /\\(ln|log|sin|cos|tan|csc|sec|cot)(?![a-zA-Z])\s*(?=(\S?))/g;
 
 const written = (source: string) =>
   source
@@ -289,6 +313,11 @@ const SPOKEN: Record<string, string | undefined> = {
   θ: "theta",
   "≡": "is congruent to",
   "≠": "is not equal to",
+  "∪": "union",
+  "∩": "intersection",
+  "∅": "the empty set",
+  "∈": "is in",
+  "⊂": "is a subset of",
 };
 
 /** What a screen reader says. */
@@ -314,6 +343,13 @@ export const texToSpeech = (nodes: TexNode[]): string =>
           return ` ${texToSpeech(node.top)} over ${texToSpeech(node.bottom)} `;
         case "binom":
           return ` ${texToSpeech(node.top)} choose ${texToSpeech(node.bottom)} `;
+        case "matrix":
+          return ` the matrix with ${node.rows
+            .map(
+              (row, i) =>
+                `row ${(i + 1).toString()}: ${row.map(texToSpeech).join(", ")}`,
+            )
+            .join("; ")}${PAUSE}`;
         case "script": {
           const base = texToSpeech([node.base]);
           const isNumber = node.base.type === "symbol" && !node.base.italic;
@@ -385,6 +421,10 @@ export const texToPlain = (nodes: TexNode[]): string =>
         }
         case "binom":
           return ` ${texToTerm(node.top)} choose ${texToTerm(node.bottom)} `;
+        case "matrix":
+          return `[${node.rows
+            .map((row) => row.map(texToPlain).join(", "))
+            .join("; ")}]`;
         case "script": {
           const isNumber = node.base.type === "symbol" && !node.base.italic;
           const sub = node.sub ? texToPlain(node.sub) : "";

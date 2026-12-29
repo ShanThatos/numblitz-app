@@ -15,15 +15,9 @@ export interface Photo {
   data: string;
 }
 
-/** A photo to send, with the small copy that is kept. */
-export interface ChosenPhoto extends Photo {
-  small: Photo;
-}
-
-/** Enough to read small print, and quick to send. */
+/** The same as in photo.web.ts. */
 const MOST_PIXELS = 1600;
-/** Still readable, and about a tenth of the size. */
-const SMALL_PIXELS = 1000;
+const QUALITY = 0.85;
 
 /** Nobody expects their photos to stay in the app's folder. */
 const forget = (uri: string) => {
@@ -35,18 +29,14 @@ const forget = (uri: string) => {
 };
 
 /** Draws it anew, which also turns it upright. */
-const drawAnew = async (
-  image: ImageRef,
-  mostPixels: number,
-  quality: number,
-): Promise<Photo> => {
-  const scale = Math.min(1, mostPixels / Math.max(image.width, image.height));
+const drawAnew = async (image: ImageRef): Promise<Photo> => {
+  const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
   const drawn = await ImageManipulator.manipulate(image)
     .resize({ width: Math.max(1, Math.round(image.width * scale)) })
     .renderAsync();
   const { uri, base64 } = await drawn.saveAsync({
     format: SaveFormat.JPEG,
-    compress: quality,
+    compress: QUALITY,
     base64: true,
   });
   forget(uri);
@@ -54,17 +44,14 @@ const drawAnew = async (
   return { type: "image/jpeg", data: withoutPrivateParts(base64) };
 };
 
-const shrink = async (uri: string): Promise<ChosenPhoto> => {
+const shrink = async (uri: string): Promise<Photo> => {
   try {
     // A photo from the camera is too large to hold in memory as it is.
     const image = await ImageManipulator.manipulate(uri, {
       maxWidth: MOST_PIXELS,
       maxHeight: MOST_PIXELS,
     }).renderAsync();
-    return {
-      ...(await drawAnew(image, MOST_PIXELS, 0.85)),
-      small: await drawAnew(image, SMALL_PIXELS, 0.5),
-    };
+    return await drawAnew(image);
   } finally {
     forget(uri);
   }
@@ -74,7 +61,7 @@ const askWhere = () =>
   new Promise<"camera" | "library" | null>((resolve) => {
     ActionSheetIOS.showActionSheetWithOptions(
       {
-        options: ["Take a photo", "Choose a photo", "Cancel"],
+        options: ["Take a Photo", "Choose a Photo", "Cancel"],
         cancelButtonIndex: 2,
       },
       (index) => {
@@ -98,7 +85,7 @@ const mayUseCamera = async () => {
 };
 
 /** Null when nothing was chosen. */
-export const choosePhoto = async (): Promise<ChosenPhoto | null> => {
+export const choosePhoto = async (): Promise<Photo | null> => {
   const where = await askWhere();
   if (!where) return null;
   if (where === "camera" && !(await mayUseCamera())) return null;
@@ -114,6 +101,5 @@ export const choosePhoto = async (): Promise<ChosenPhoto | null> => {
 };
 
 /** Calls back with each picture that is pasted. Returns how to stop. */
-export const onPastedPhoto =
-  (_take: (photo: Promise<ChosenPhoto>) => void) => () =>
-    undefined;
+export const onPastedPhoto = (_take: (photo: Promise<Photo>) => void) => () =>
+  undefined;

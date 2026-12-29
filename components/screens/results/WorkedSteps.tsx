@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { StepRow } from "~/components/screens/trick/WorkedCard";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
@@ -39,24 +38,25 @@ export const Solutions = ({
 export function WorkedSteps({
   solutions,
   problem,
+  isOpen,
+  onToggle,
 }: {
   solutions: Solution[];
   problem: string;
+  isOpen: boolean;
+  onToggle: () => void;
 }) {
   const colors = useColors();
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <View className="border-t border-line">
       <Pressable
         role="button"
         aria-expanded={isOpen}
         className="h-11 flex-row items-center justify-between active:opacity-70"
-        onPress={() => {
-          setIsOpen(!isOpen);
-        }}
+        onPress={onToggle}
       >
         <Text className="text-[15px] font-semibold">
-          {isOpen ? "Hide the steps" : "Show the steps"}
+          {isOpen ? "Hide the Steps" : "Show the Steps"}
         </Text>
         <Turn on={isOpen}>
           <ChevronDown size={20} color={colors.fg} />

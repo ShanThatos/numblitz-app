@@ -3,10 +3,12 @@ import { Text } from "~/components/ui/Text";
 import { cn } from "~/lib/utils";
 import { Pressable, useWindowDimensions, View } from "react-native";
 
+export const LEARN_TABS: LearnTab[] = ["mental", "concepts", "problems"];
+
 export const TAB_NAMES: Record<LearnTab, string> = {
-  mental: "Mental math",
+  mental: "Mental Math",
   concepts: "Concepts",
-  problems: "Problem solving",
+  problems: "Problem Solving",
 };
 
 /** The parts of Learn, as folder tabs at the lower edge of the coral. */

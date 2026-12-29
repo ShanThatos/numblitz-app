@@ -3,7 +3,7 @@ import { EmailSignIn } from "~/components/screens/profile/EmailSignIn";
 import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { View } from "react-native";
 
-/** For families that signed up before. */
+/** Signs in, and leads back to the competitions. */
 export default function TournamentSignInScreen() {
   return (
     <EmailSignIn to="/tournament">

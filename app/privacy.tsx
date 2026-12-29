@@ -48,26 +48,26 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
  */
 export default function PrivacyScreen() {
   return (
-    <PlainPage title="Privacy policy" parent="/" isText>
+    <PlainPage title="Privacy Policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 28, 2026</Text>
+        <Text className="text-soft">Last updated: December 29, 2026</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
-          iPad. Many of our students are under 13. Tricks and quizzes need no
-          account.
+          iPad. Many of our students are under 13. Explanations and many quizzes
+          need no account.
         </Paragraph>
         <Paragraph>
           We don’t show ads, sell information or use tracking tools.
         </Paragraph>
         <Paragraph>
-          For competitions and the math tutor, we follow COPPA, the US
-          children’s privacy law: we ask a parent first, collect only what they
-          need, and delete it when the parent asks.
+          We follow COPPA, the US children’s privacy law: we ask a parent before
+          we save anything for a student, collect only what we need, and delete
+          it when the parent asks.
         </Paragraph>
       </View>
 
-      <Section title="Who we are">
+      <Section title="Who We Are">
         <Paragraph>
           {COMPANY} runs NumBlitz. Shanth Koka answers all questions about
           privacy.
@@ -75,40 +75,69 @@ export default function PrivacyScreen() {
         <ContactDetails />
       </Section>
 
-      <Section title="Parents and accounts">
+      <Section title="A Parent’s Permission">
         <Paragraph>
-          Before a child can join our competitions, we ask a parent or guardian
-          for permission by email. The math tutor needs a permission of its own.
+          Right after an account is made, we ask for a parent’s email address
+          and write to it. The email says what we save, how we use it and who
+          receives it. The parent agrees with the code or the link in it, and so
+          says that they are the parent or guardian. If the parent just signed
+          in with that same address, they need no code. One permission is for
+          everything in NumBlitz: learning, tests, competitions and the math
+          tutor, which is an AI and not a person. A parent can turn the tutor
+          off and keep the rest.
         </Paragraph>
         <Paragraph>
-          Other accounts are for parents and teachers to make for one student,
-          but we don’t check who signs in. We save the email address, not the
-          name or picture of a Google or Apple account. Then we ask for the
-          student’s name and grade, which you can leave out. If your child is
-          under 13, please sign up for them. If your child signed in without you
-          and you don’t want that, use “Delete account” in NumBlitz or contact
-          us, and we will delete the account.
+          Before the permission, we save only the two email addresses and the
+          details of the sign-in. Scores stay on the device, and we don’t ask
+          for a name or grade. If no parent agrees within 7 days, we delete the
+          new account and both addresses. An adult who uses the account alone
+          can say so and confirm it with a code to their own email. We save and
+          protect the same things for them.
+        </Paragraph>
+        <Paragraph>
+          A day after the permission, we email the parent a link to their parent
+          page. It shows the student’s progress and latest test scores. There,
+          parents can turn the tutor or our emails off, and delete the tutor’s
+          chats or the whole account. The link works for 48 hours. We send a new
+          one only to the parent’s own address.
+        </Paragraph>
+        <Paragraph>
+          Accounts from before this rule, and those made in older versions of
+          the iPhone app, go on without a new permission until they ask for one.
+          In those, a parent agrees to competitions and to the tutor separately,
+          by email. If your child has such an account and you don’t want that,
+          contact us, and we will delete it.
+        </Paragraph>
+        <Paragraph>
+          We may email the parent before a competition and when its results are
+          out. These emails have the child’s first name, but no score. Each has
+          a link that stops them.
         </Paragraph>
       </Section>
 
-      <Section title="What we save, and why">
+      <Section title="What We Save, and Why">
         <Rows
           rows={[
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
+              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
               "You sign in",
               "Your email address. For each sign-in: the time, internet address, and type of browser or device. Google and Apple can also send us a name and picture, which we don’t save.",
-              "If the account is new, also the best score for each trick from this device.",
+              "If the account is new, also the best score for each trick from this device, once a parent agrees.",
               "Why: to sign you in, keep the account safe and keep your progress.",
             ],
             [
               "You tell us about your student",
               "The student’s name and grade.",
-              "Why: to show whose account it is, choose the right tests and fill in the competition sign-up for you.",
+              "Why: to show whose account it is and choose the right topics and tests.",
+            ],
+            [
+              "We ask a parent, and they agree",
+              "The parent’s email address, when we asked and when they agreed, whether an adult said that they use the account alone, whether the tutor is off, which emails about competitions we sent, and whether the parent stopped them.",
+              "Why: to show that a parent agreed, to reach them, and to do what they decide.",
             ],
             [
               "You finish a quiz while signed in",
@@ -116,7 +145,7 @@ export default function PrivacyScreen() {
               "Why: to show your scores and what to practice.",
             ],
             [
-              "You finish a practice as a member",
+              "You solve five problems in practice as a member",
               "Which trick, and when.",
               "Why: to update the list of tricks to practice.",
             ],
@@ -124,11 +153,6 @@ export default function PrivacyScreen() {
               "You open a trick in version 1.1.0 of the iPhone app while signed in",
               "Which tricks you opened last. Newer versions don’t save this.",
               "Why: that version showed them again on its first page.",
-            ],
-            [
-              "A parent signs up a child for competitions",
-              "The child’s name and grade, the parent’s email, when the parent said yes, any membership code used, which emails about competitions we sent, and whether the parent stopped them.",
-              "Why: to run the competition and reach the parent.",
             ],
             [
               "A student takes a competition test",
@@ -141,9 +165,15 @@ export default function PrivacyScreen() {
               "Why: to grade the test, and show progress and what to practice.",
             ],
             [
+              "A member makes or takes a custom quiz",
+              "The topics, and each time it is taken the questions, answers, score, and start and end times. Only the member’s account can see them.",
+              "Why: to take the quiz again, grade it, and show what to practice.",
+            ],
+            [
               "A member uses the math tutor",
-              "What the student writes, the tutor’s answers, a small copy of each photo, how many messages were sent each day and what they cost us. Also the parent’s email and when the parent said yes. A photo can show whatever is in front of the camera, so please send only the math problem.",
-              "Why: to answer, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
+              "What the student writes, the tutor’s answers, a copy of each photo, how many messages were sent each day and what they cost us. A photo can show whatever is in front of the camera, so please send only the math problem.",
+              "The tutor also keeps a short note about how the student does in math: what they know, what is hard for them and what helps them learn. It writes the note itself from the chats and reads it in later ones. NumBlitz doesn’t show the note, but parents can ask us for a copy.",
+              "Why: to answer, to teach in a way that fits the student, to go on with a problem later, and to make the tutor better, for which we may read some of the chats.",
             ],
             [
               "We give you the membership for free",
@@ -161,9 +191,14 @@ export default function PrivacyScreen() {
               "Why: to help you.",
             ],
             [
-              "You print a new test while signed in",
-              "Its questions, answers and PDF files, whether it is for elementary or middle school, and when you made it.",
-              "Why: so that you can print it again, and to limit how many are made each month.",
+              "You send feedback",
+              "What you write, the page you were on, the date, and whether you use the website or the iPhone app. We don’t save who sent it, and our server takes out email addresses and phone numbers. Please leave out names.",
+              "Why: to fix problems and make NumBlitz better.",
+            ],
+            [
+              "You print a new test or quiz while signed in",
+              "Its questions, answers and PDF files, which topics or school level you picked, and when you made it.",
+              "Why: so that you can print it again, and to stop misuse.",
             ],
           ]}
         />
@@ -179,7 +214,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="What others can see">
+      <Section title="What Others Can See">
         <Paragraph>
           After a competition ends, people who are signed in can see the
           results: the child’s first name and last initial, such as “Maya P.”,
@@ -192,7 +227,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="Companies that help us">
+      <Section title="Companies That Help Us">
         <Paragraph>
           They receive only what they need to do this work for us. This is the
           full list.
@@ -205,7 +240,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Resend",
-              "Sends our emails, such as sign-in codes. It receives the email address and, for competitions, the child’s name and grade.",
+              "Sends our emails, such as sign-in codes. It receives the parent’s and the student’s email addresses and, in emails to the parent, the child’s first name. Older versions of the iPhone app also send the full name and grade in the email that asks a parent.",
             ],
             [
               "Cloudflare and Expo",
@@ -225,7 +260,7 @@ export default function PrivacyScreen() {
             [
               "Anthropic",
               "Its AI, Claude, builds and looks after NumBlitz for us. It can reach our database when a task needs it, and read and answer emails that you send us.",
-              "Claude is also the math tutor. For that, Anthropic receives the messages and photos of each chat, but no name, grade or email from us. It doesn’t train its AI with them. It deletes them within 30 days, but may keep what its safety checks flag for up to 2 years.",
+              "Claude is also the math tutor. For that, Anthropic receives the messages and photos of each chat and the tutor’s note about the student, but no name, grade or email from us. It doesn’t train its AI with them. It deletes them within 30 days, but may keep what its safety checks flag for up to 2 years.",
             ],
           ]}
         />
@@ -234,68 +269,37 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="A parent’s permission for competitions">
-        <Paragraph>
-          To sign up a child, we ask for the child’s name and grade and the
-          parent’s email. We email the parent a 6-digit code. Entering it says
-          that they are the parent or guardian and agree to this policy. A
-          second email a day later has a link to take the permission back.
-        </Paragraph>
-        <Paragraph>
-          We may also email the parent before a competition and when its results
-          are out. These emails have the child’s first name, but no score. Each
-          has a link that stops them, and the child can still compete.
-        </Paragraph>
-        <Paragraph>
-          Without the code, the child is not signed up, and we delete the name
-          and email from our database within 2 days. We don’t ask students for
-          more than they need to take part.
-        </Paragraph>
-      </Section>
-
-      <Section title="A parent’s permission for the tutor">
-        <Paragraph>
-          The tutor is an AI, not a person. Before a student can use it, we
-          email a parent or guardian a 6-digit code, with what we save and who
-          receives it. Entering the code says that they are the parent or
-          guardian and agree. The permission for competitions doesn’t cover the
-          tutor, and a child can compete without it.
-        </Paragraph>
-        <Paragraph>
-          A second email a day later has a link to take the permission back.
-          That closes the tutor and deletes its chats and photos. Without the
-          code, the tutor stays closed, and we delete the email address within 2
-          days.
-        </Paragraph>
-      </Section>
-
-      <Section title="What parents can do">
+      <Section title="What Parents Can Do">
         <Rows
           rows={[
             [
               "See it",
-              "Sign in to see scores and results, or contact us for a copy of everything we have about your child.",
+              "Open your parent page at numblitz.app/parent for progress and test scores, or sign in to the account to see everything else. Contact us for a copy of everything we have about your child, with the tutor’s note.",
+            ],
+            [
+              "Change your email",
+              "Use “Change Parent’s Email” in the account. We email a code to the current address and one to the new address.",
             ],
             [
               "Delete it",
-              "Use “Delete account” in NumBlitz, or the link in our second email about competitions. Both delete the account and everything in it.",
-              "To delete only the chats and photos of the tutor, use the link in our second email about it. To delete a single chat, contact us.",
+              "On your parent page, delete the account with everything in it, or only what the tutor has: all its chats, photos and note.",
+              "“Delete Account” in NumBlitz does the same as the first. If you gave us your email address, it takes a code that we send there, on our website and in newer versions of the app. “Clear tutor data” below the past chats does the second, also with a code from your email.",
             ],
             [
               "Stop it",
-              "To stop only our emails about competitions, use the link in any of them.",
-              "You can take back your permission at any time. We then delete what we have and collect nothing more, so your child can’t compete or save scores in an account. Tricks and quizzes still work without an account.",
+              "Turn off the tutor or our emails about competitions on your parent page. Each of those emails also has a link that stops them.",
+              "To take back your permission, delete the account there. We then delete what we have and collect nothing more. Explanations and many quizzes still work without an account.",
             ],
           ]}
         />
         <Paragraph>
           You can also email, call or write to us. We first check that the
-          request comes from the parent, for example from the email address of
-          the account. We do what you ask within 7 days.
+          request comes from the parent, for example from the address that you
+          gave us as the parent. We do what you ask within 7 days.
         </Paragraph>
       </Section>
 
-      <Section title="Keeping it safe">
+      <Section title="Keeping It Safe">
         <Paragraph>
           Information travels encrypted and is stored encrypted. Each account
           can read only its own scores. Children’s competition names and tests
@@ -305,7 +309,7 @@ export default function PrivacyScreen() {
         </Paragraph>
       </Section>
 
-      <Section title="How long we keep it">
+      <Section title="How Long We Keep It">
         <Paragraph>
           This is our written retention policy. We keep a child’s information
           only while it is needed for the reason given here, and never forever.
@@ -313,7 +317,15 @@ export default function PrivacyScreen() {
         <Rows
           rows={[
             [
-              "A code we emailed, with the sign-up or permission it was for",
+              "Our question to a parent, and a new account that waits for the answer",
+              "Kept to wait for the answer. Deleted within 7 days without one, with both email addresses. An account with a membership stays.",
+            ],
+            [
+              "Links to the parent page",
+              "Kept so that an old link can email you a new one. Deleted after 30 days, or within a day after the account.",
+            ],
+            [
+              "Other codes we emailed",
               "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
             ],
             [
@@ -330,7 +342,7 @@ export default function PrivacyScreen() {
             ],
             [
               "Child’s name, grade, parent’s email and permission, and which emails we sent",
-              "Kept to run competitions and show that a parent agreed. Deleted with the account.",
+              "Kept to show that a parent agreed, and to reach them. Deleted with the account.",
             ],
             [
               "Competition tests and results",
@@ -341,16 +353,28 @@ export default function PrivacyScreen() {
               "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. When a new one replaces the oldest, we keep only that one’s date and score, to show progress over time. All are deleted with the account.",
             ],
             [
+              "Custom quizzes",
+              "Kept so that students can take them again and see their scores. Deleted when you delete the quiz, or with the account.",
+            ],
+            [
               "Photos sent to the tutor",
               "Kept to read the problem again. Deleted after 30 days.",
             ],
             [
               "Chats with the tutor",
-              "Kept so that the student can go back to a problem. Deleted with the account, or when a parent takes back the permission for the tutor.",
+              "Kept so that the student can go back to a problem. Deleted with the account, or when a parent clears the tutor’s data.",
             ],
             [
-              "Tests made to print",
-              "Kept with their PDF files, so that you can print them again. Deleted with the account.",
+              "The tutor’s note about how the student does in math",
+              "Kept so that the tutor can teach in a way that fits the student. Deleted together with the chats.",
+            ],
+            [
+              "A note that a parent had the tutor turned off",
+              "Kept so that it stays off. Deleted with the account, or when the parent turns it on again.",
+            ],
+            [
+              "Tests and quizzes made to print",
+              "Kept with their PDF files, so that you can print them again. Deleted when you delete them on the page for printing, or with the account.",
             ],
             [
               "Free memberships",
@@ -364,6 +388,7 @@ export default function PrivacyScreen() {
               "Emails you send us, and our answers",
               "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
+            ["Feedback", "Kept to act on it. Deleted after 90 days."],
             [
               "Copies of emails we sent",
               "Kept to find out why an email didn’t arrive. Deleted by Resend after 30 days.",
@@ -393,8 +418,8 @@ export default function PrivacyScreen() {
       <Section title="Changes">
         <Paragraph>
           We post changes here with a new date. If we want to collect more about
-          a child in our competitions, or use or share it differently, we first
-          ask the parent for permission again.
+          a child, or use or share it differently, we first ask the parent for
+          permission again.
         </Paragraph>
       </Section>
     </PlainPage>

@@ -62,7 +62,7 @@ export const BuyInApp = () => {
           buy.mutate();
         }}
       >
-        {`Join for ${product.price} a month`}
+        {`Join for ${product.price} a Month`}
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         Students, please ask a parent.
@@ -79,7 +79,7 @@ export const BuyInApp = () => {
         }}
       >
         <Text className="underline font-semibold">
-          {restore.isPending ? "Looking…" : "Restore a purchase"}
+          {restore.isPending ? "Looking…" : "Restore a Purchase"}
         </Text>
       </Pressable>
     </View>
@@ -99,7 +99,7 @@ export const ManageInApp = () => {
           .catch(console.warn);
       }}
     >
-      Change or cancel
+      Change or Cancel
     </Button>
   );
 };

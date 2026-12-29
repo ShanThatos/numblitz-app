@@ -19,6 +19,9 @@ export type Colors = typeof palettes.light;
 export const useColors = (): Colors =>
   palettes[useColorScheme().colorScheme === "dark" ? "dark" : "light"];
 
+/** What stands on a `tile`, which is light in both modes. */
+export const tileColors: Colors = palettes.light;
+
 export type ColorMode = "system" | "light" | "dark";
 
 /** `app/+html.tsx` reads this too, before the page is drawn. */

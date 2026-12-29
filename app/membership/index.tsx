@@ -1,8 +1,9 @@
 import { ReactNode, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
-import { useMySections } from "~/api/sections";
-import { messageFor, useTournaments } from "~/api/tournaments";
+import { useHasTutor } from "~/api/sections";
+import { messageFor } from "~/api/tournaments";
+import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
 import {
@@ -10,8 +11,8 @@ import {
   BuyInApp,
   ManageInApp,
 } from "~/components/screens/membership/BuyInApp";
-import { SignUpStudent } from "~/components/screens/membership/SignUpStudent";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
+import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -38,21 +39,27 @@ const TermsLink = () => (
 
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
-  // Not worth paying for while the competitions are free.
-  const { data } = useTournaments();
-  const hasTutor = useMySections().includes("tutor");
-  const isForMembers = data?.contests.some((x) => x.members_only);
+  const { data: topics } = useTricks();
+  const hasTutor = useHasTutor();
   return (
     <View className="gap-2.5">
       {[
-        "A short list of tricks to practice, based on missed problems",
-        "Virtual practice tests with instant solutions",
+        // Everyone has them in the iPhone app.
+        ...(Platform.OS === "web" && topics?.some((x) => x.for_members)
+          ? ["Practice and quizzes on every topic, including the harder ones"]
+          : []),
         ...(hasTutor
           ? ["An AI math tutor that guides students to the answer"]
           : []),
-        ...(isForMembers ? ["Every weekly competition"] : []),
+        "Virtual practice tests with instant solutions",
+        // The app doesn't have them yet.
+        ...(Platform.OS === "web"
+          ? ["Custom quizzes on the topics you pick, on screen"]
+          : []),
+        "A short list of topics to practice, based on missed problems",
+        "Every weekly competition, with a score and a rank",
         ...(hasPrints
-          ? ["Tests to print, with answer keys and solutions"]
+          ? ["New tests and custom quizzes to print, with answer keys"]
           : []),
       ].map((text) => (
         <View key={text} className="flex-row gap-3">
@@ -60,9 +67,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           <Text className="flex-1 leading-6">{text}</Text>
         </View>
       ))}
-      <Paragraph>
-        All tricks and their quizzes stay free for everyone.
-      </Paragraph>
+      <Paragraph>Every explanation is free for everyone.</Paragraph>
     </View>
   );
 };
@@ -131,11 +136,12 @@ const Join = () => {
           else setIsReminded(true);
         }}
       >
-        Pay $10 a month
+        Pay $10 a Month
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         You pay through Stripe, and we never see your card number. Students,
-        please ask a parent.
+        please ask a parent. What you buy here also works in the newest version
+        of the iPhone app.
       </Text>
     </View>
   );
@@ -144,14 +150,14 @@ const Join = () => {
 type Paid = NonNullable<Membership["payment"]>;
 
 const PaymentCard = ({
-  title,
+  state,
   children,
 }: {
-  title: string;
+  state: string;
   children: string;
 }) => (
   <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <Text className="text-[19px] leading-7 font-semibold">{title}</Text>
+    <Text className="text-[19px] leading-7 font-semibold">{state}</Text>
     <Paragraph>{children}</Paragraph>
   </View>
 );
@@ -164,7 +170,7 @@ const PaidElsewhere = ({ payment }: { payment: Paid }) => {
   return (
     <View className="gap-5">
       <PaymentCard
-        title={
+        state={
           failed
             ? "Your last payment didn’t go through"
             : endsAt
@@ -228,7 +234,7 @@ const Payment = ({
   return (
     <View className="gap-5">
       <PaymentCard
-        title={
+        state={
           failed
             ? "Your last payment didn’t go through"
             : endsAt
@@ -252,13 +258,13 @@ const Payment = ({
         {button(
           false,
           failed
-            ? "Change your card"
+            ? "Change Your Card"
             : endsAt
-              ? "Keep the membership"
-              : "Card and receipts",
+              ? "Keep the Membership"
+              : "Card and Receipts",
           failed || endsAt ? "strong" : "outline",
         )}
-        {!endsAt && button(true, "Cancel the membership", "outline")}
+        {!endsAt && button(true, "Cancel the Membership", "outline")}
       </View>
       <Problem>{open.error ? messageFor(open.error) : ""}</Problem>
       <Text className="text-[15px] leading-[21px] text-soft">
@@ -273,34 +279,72 @@ const Payment = ({
 };
 
 const Free = ({ until }: { until: string }) => (
-  <PaymentCard title={`Free membership until ${membershipDay(until)}`}>
+  <PaymentCard state={`Free membership until ${membershipDay(until)}`}>
     It ends on its own, and you won’t be charged.
   </PaymentCard>
 );
 
-/** While nobody can pay, a code from the owner is the only way in. It names no price. */
-const WithCode = ({
-  hasPrints,
-  onChange,
+/**
+ * The last step. The page around it already speaks of the finished subscription
+ * (the owner's wish, December 28, 2026), so turning on paying changes only this.
+ */
+const Subscribe = ({
+  isOn,
+  canPay,
+  onRedeemed,
 }: {
-  hasPrints: boolean;
-  onChange: () => Promise<unknown>;
+  isOn: boolean;
+  canPay: boolean;
+  onRedeemed: () => Promise<unknown>;
 }) => {
   const { session } = useSession();
+  const [isTold, setIsTold] = useState(false);
+  if (!isOn)
+    return (
+      <>
+        {isTold ? (
+          <View
+            role="alert"
+            className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5"
+          >
+            <Text className="text-[19px] leading-7 font-semibold">
+              Subscriptions open soon
+            </Text>
+            <Paragraph>
+              You can’t pay yet. If you have a membership code, use it here.
+            </Paragraph>
+          </View>
+        ) : (
+          <Button
+            onPress={() => {
+              setIsTold(true);
+            }}
+          >
+            Subscribe
+          </Button>
+        )}
+        <AccessCode
+          key={String(isTold)}
+          opensFirst={isTold}
+          onRedeemed={onRedeemed}
+        />
+      </>
+    );
   return (
     <>
-      <Paragraph>With a membership code, a student gets:</Paragraph>
-      <Included hasPrints={hasPrints} />
-      {session ? (
-        <AccessCode opensFirst onRedeemed={onChange} />
-      ) : (
+      {!session ? (
         <>
-          <Paragraph>
-            To use your code, sign in to the student’s account.
-          </Paragraph>
+          <Paragraph>To subscribe, sign in to the student’s account.</Paragraph>
           <SignInChoices to="/membership" />
         </>
+      ) : canPay ? (
+        <Join />
+      ) : (
+        <Paragraph>
+          You can’t subscribe just now. Please try again later.
+        </Paragraph>
       )}
+      {session && <AccessCode onRedeemed={onRedeemed} />}
     </>
   );
 };
@@ -322,7 +366,7 @@ const Content = ({
   if (payment && (Platform.OS === "web" || store))
     return (
       <>
-        <SignUpStudent />
+        <FinishSignUp />
         {payment.by === "stripe" && Platform.OS === "web" ? (
           <Payment payment={payment} freeUntil={freeUntil} />
         ) : (
@@ -334,7 +378,7 @@ const Content = ({
     return (
       <>
         <Free until={freeUntil} />
-        <SignUpStudent />
+        <FinishSignUp />
         <Included hasPrints={hasPrints} />
       </>
     );
@@ -357,28 +401,21 @@ const Content = ({
     ) : (
       <Paragraph>This account doesn’t have a membership.</Paragraph>
     );
-  if (!membership.is_on)
-    return <WithCode hasPrints={hasPrints} onChange={onChange} />;
   return (
     <>
-      <Text className="text-[33px] leading-10 font-bold">
-        $10 <Text className="text-lg font-medium">a month for one student</Text>
-      </Text>
+      <View className="gap-1">
+        <Text className="text-[33px] leading-10 font-bold">
+          $10{" "}
+          <Text className="text-lg font-medium">a month for one student</Text>
+        </Text>
+        <Paragraph>Cancel anytime.</Paragraph>
+      </View>
       <Included hasPrints={hasPrints} />
-      {!session ? (
-        <>
-          <Paragraph>To join, sign in to the student’s account.</Paragraph>
-          <SignInChoices to="/membership" />
-        </>
-      ) : membership.can_pay ? (
-        <Join />
-      ) : (
-        <Paragraph>You can’t join just now. Please try again later.</Paragraph>
-      )}
-      {session && <AccessCode onRedeemed={onChange} />}
-      <Text className="text-[15px] leading-[21px] text-soft">
-        What you buy here also works in the newest version of the iPhone app.
-      </Text>
+      <Subscribe
+        isOn={membership.is_on}
+        canPay={membership.can_pay}
+        onRedeemed={onChange}
+      />
     </>
   );
 };
@@ -391,7 +428,7 @@ export default function MembershipScreen() {
   });
   const queryClient = useQueryClient();
   return (
-    <PlainPage title="NumBlitz membership" parent="/profile">
+    <PlainPage title="NumBlitz Membership" parent="/profile">
       {data ? (
         <>
           {data.is_test && data.is_on && (
@@ -406,7 +443,7 @@ export default function MembershipScreen() {
           />
           {data.is_owner && (
             <Link href="/membership/give" className="self-start py-1">
-              <Text className="underline font-semibold">Give it for free</Text>
+              <Text className="underline font-semibold">Give It for Free</Text>
             </Link>
           )}
           <View className="flex-row gap-5">

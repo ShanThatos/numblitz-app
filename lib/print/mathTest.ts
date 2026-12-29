@@ -119,8 +119,11 @@ const arrange = (rows: Row[], top: number) => {
   return { counts: fill(rows, top, gap), gap };
 };
 
-const DIRECTIONS = [
-  "**Don’t start until you are told to.** You have 40 minutes. You can work on this paper, but calculators aren’t allowed.",
+const minutesOf = (test: PrintedTest) =>
+  Math.round(test.questions.length * 0.8).toString();
+
+const directionsFor = (test: PrintedTest) => [
+  `**Don’t start until you are told to.** You have ${minutesOf(test)} minutes. You can work on this paper, but calculators aren’t allowed.`,
   "**Write the letter** of the one best answer on the line beside each number.",
   "**Skip what you can’t solve.** A right answer earns 5 points, a wrong one costs 2 points, and a skipped one costs nothing.",
 ];
@@ -128,9 +131,9 @@ const DIRECTIONS = [
 export const drawMathTest = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   const top = testTop(pdf, test, {
-    title: "General math test",
-    note: `${LEVELS[test.level]}, ${test.questions.length.toString()} problems, 40 minutes`,
-    directions: DIRECTIONS,
+    title: "General Math Test",
+    note: `${LEVELS[test.level]}, ${test.questions.length.toString()} problems, ${minutesOf(test)} minutes`,
+    directions: directionsFor(test),
   });
   const rows = test.questions.map(readRow);
   const { counts, gap } = arrange(rows, top);
@@ -172,7 +175,13 @@ const GRADING = [
 /** One page with every letter, and the answer it stands for. */
 export const drawMathKey = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
-  heading(pdf, test, "Answer key", `${LEVELS[test.level]} general math test`);
+  heading(
+    pdf,
+    test,
+    "Answer Key",
+    `${LEVELS[test.level]} General Math Test`,
+    true,
+  );
   let top = 82;
   for (const text of GRADING) {
     const block = typeset(text, { size: 9, width: WIDTH });

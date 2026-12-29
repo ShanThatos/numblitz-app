@@ -100,6 +100,16 @@ const realJson = async (path, options) => {
   return response.json();
 };
 
+/** The drawers of Learn and their pages, in the order of the app. */
+const learnPages = async () => ({
+  tricks: await realJson(
+    "/rest/v1/tricks_view?select=name,title,family,elementary&order=order",
+  ),
+  families: await realJson(
+    "/rest/v1/trick_families?select=name,display_name,tab&order=order",
+  ),
+});
+
 const fromProblemServer = async (path, options) => {
   const server = await realJson("/rest/v1/rpc/get_numblitz_server", {
     method: "POST",
@@ -317,9 +327,23 @@ const handle = async (request, body) => {
     return { json: state.isNewAccount };
   }
 
+  // As for an account without a parent's email, so that deleting it takes no code.
+  if (
+    signedIn &&
+    ["my_parent_email", "my_deletion_email"].some(
+      (name) => pathname === `/rest/v1/rpc/${name}`,
+    )
+  )
+    return { json: null };
+
   if (pathname === "/rest/v1/rpc/delete_user" && signedIn) {
     state.accountsDeleted++;
     reset();
+    Object.assign(contest.state, {
+      parent: null,
+      hasAgreed: false,
+      student: null,
+    });
     return { status: 204 };
   }
 
@@ -393,6 +417,7 @@ const handle = async (request, body) => {
         body: body ? JSON.parse(body) : undefined,
         signedIn,
         isMember: contest.state.member,
+        hasPermission: contest.state.hasAgreed,
       },
     );
     if (answer) return answer;
@@ -493,6 +518,7 @@ module.exports = {
   start,
   state,
   getProblems,
+  learnPages,
   realJson,
   makeUpdate,
   BACK_TO_BUILT_IN,

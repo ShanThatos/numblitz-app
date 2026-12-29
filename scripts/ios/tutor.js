@@ -2,8 +2,6 @@
 // in numblitz-server gives. Its words are made up here, so no AI is asked.
 const crypto = require("node:crypto");
 
-const CODE = "123456";
-
 const RECTANGLE = {
   about:
     "A rectangle. Its width is w. Its length is cut into three pieces, and each is w.",
@@ -59,11 +57,10 @@ const RECTANGLE = {
 };
 
 const state = {
-  hasPermission: false,
   // Newest first.
   chats: [],
   photos: {},
-  // What the app sent with its newest photo.
+  // About the newest photo that the app sent.
   sentPhoto: null,
   // Set to true to save the next answer but never send it, as when an iPhone
   // puts the app to sleep.
@@ -112,21 +109,22 @@ const answerTo = (chat, text) => {
   ][Math.min(told, 2)];
 };
 
-const say = ({ chat: id, text, photo, small }) => {
+// The app chooses the id of a new chat.
+const say = ({ chat: id, id: newId, text, photo }) => {
   let chat = state.chats.find((x) => x.id === id);
   if (!chat) {
     chat = {
-      id: crypto.randomUUID(),
+      id: newId,
       title: text.slice(0, 80) || "Area of a rectangle",
       messages: [],
     };
   }
   const said = { who: "student", text };
   if (photo) {
-    state.sentPhoto = { large: readJpeg(photo), small: readJpeg(small) };
+    state.sentPhoto = readJpeg(photo);
     said.has_photo = true;
     said.photo = crypto.randomUUID();
-    state.photos[said.photo] = small;
+    state.photos[said.photo] = photo;
   }
   const messages = [...chat.messages, said];
   const answer = answerTo({ messages }, text);
@@ -137,13 +135,12 @@ const say = ({ chat: id, text, photo, small }) => {
 };
 
 /** Undefined for a request that it doesn't know. */
-const handle = async (route, { params, body, signedIn, isMember }) => {
+const handle = async (
+  route,
+  { params, body, signedIn, isMember, hasPermission },
+) => {
   const access =
-    !signedIn || !isMember
-      ? "member"
-      : state.hasPermission
-        ? "open"
-        : "permission";
+    !signedIn || !isMember ? "member" : hasPermission ? "open" : "permission";
   if (route === "GET " && access !== "open") {
     return {
       json: {
@@ -154,15 +151,6 @@ const handle = async (route, { params, body, signedIn, isMember }) => {
         }),
       },
     };
-  }
-  if (access === "permission") {
-    if (route === "POST /permission/code") return { json: { id: "code-1" } };
-    if (route === "POST /permission/enter") {
-      if (body.code !== CODE)
-        return { status: 422, json: { detail: "That’s not the right code" } };
-      state.hasPermission = true;
-      return { json: { agreed: true } };
-    }
   }
   if (access !== "open") return undefined;
   switch (route) {
@@ -194,4 +182,4 @@ const handle = async (route, { params, body, signedIn, isMember }) => {
   return undefined;
 };
 
-module.exports = { state, handle, CODE, RECTANGLE };
+module.exports = { state, handle, RECTANGLE };

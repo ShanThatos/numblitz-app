@@ -14,10 +14,16 @@ const INK = "#121014";
 const WIDTH = 284;
 
 /** A size at which the formula stays on one line. A sentence may take two. */
-const sizeOf = (line: string) =>
+export const sizeOf = (line: string) =>
   /[=$^{]/.test(line) ? Math.min(28, WIDTH / mathWidth(line)) : 19;
 
-const Parts = ({ parts }: { parts: [string, string][] }) => {
+export const Parts = ({
+  parts,
+  color = INK,
+}: {
+  parts: [string, string][];
+  color?: string;
+}) => {
   const total = parts.reduce(
     (sum, [name, math]) =>
       sum + Math.max(mathWidth(name) * 0.92, mathWidth(math)),
@@ -29,15 +35,13 @@ const Parts = ({ parts }: { parts: [string, string][] }) => {
       {parts.map(([name, math], i) => (
         <View
           key={i}
-          className={cn(
-            "items-center gap-0.5 px-2.5",
-            i > 0 && "border-l-2 border-ink",
-          )}
+          className={cn("items-center gap-0.5 px-2.5", i > 0 && "border-l-2")}
+          style={{ borderColor: color }}
         >
-          <MathText size={size * 0.9} weight={600} color={INK} align="center">
+          <MathText size={size * 0.9} weight={600} color={color} align="center">
             {name}
           </MathText>
-          <MathText size={size} color={INK} align="center">
+          <MathText size={size} color={color} align="center">
             {math}
           </MathText>
         </View>

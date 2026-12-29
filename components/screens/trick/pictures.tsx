@@ -2,79 +2,16 @@
 /* eslint-disable @typescript-eslint/no-deprecated */
 import { Fragment, ReactNode } from "react";
 import { Maths } from "~/components/math/Maths";
-import { fontFamily } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
-import palettes from "~/lib/theme.json";
 import { cn } from "~/lib/utils";
 import { View } from "react-native";
-import Svg, {
-  Circle,
-  Path,
-  Polygon,
-  Rect,
-  Text as SvgText,
-} from "react-native-svg";
+import Svg, { Circle, Path, Polygon, Rect } from "react-native-svg";
+import { BROWN, CORAL, DEEP, INK, Label, Picture, WHITE } from "./drawing";
+import { GEOMETRY } from "./geometry";
+import { MONEY } from "./money";
 
-// Pictures stand on coral, in light and in dark.
-const INK = "#121014";
-/** Of filled shapes. It is the same in both modes. */
-const DEEP = palettes.light.deep;
-/** Inside a drawing: white, but softer in dark mode. `Picture` sets it. */
-const WHITE = "currentColor";
-const BROWN = "#9C503E";
-const LAYERS = [DEEP, WHITE, "#D8735A", "#FBDDD6", BROWN];
+const LAYERS = [DEEP, WHITE, CORAL, "#FBDDD6", BROWN];
 
-const Label = ({
-  x,
-  y,
-  size = 16,
-  color = INK,
-  children,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-  color?: string;
-  children: string | number;
-}) => (
-  <SvgText
-    x={x}
-    y={y}
-    fontSize={size}
-    fontFamily={fontFamily(700)}
-    fill={color}
-    textAnchor="middle"
-  >
-    {children}
-  </SvgText>
-);
-
-const Picture = ({
-  width,
-  height,
-  label,
-  children,
-}: {
-  width: number;
-  height: number;
-  /** What a screen reader says. */
-  label: string;
-  children: ReactNode;
-}) => (
-  <View role="img" aria-label={label} className="self-center">
-    <Svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width.toString()} ${height.toString()}`}
-      style={{ maxWidth: "100%" }}
-      color={useColors().tile}
-    >
-      {children}
-    </Svg>
-  </View>
-);
-
-const Caption = ({ children }: { children: string }) => (
+export const Caption = ({ children }: { children: string }) => (
   <Maths size={16} weight={600} color={INK} align="center">
     {children}
   </Maths>
@@ -142,7 +79,7 @@ const Grid = ({
   </View>
 );
 
-const NeighborSums = () => {
+export const NeighborSums = () => {
   const size = 54;
   const gap = 10;
   const step = size + gap;
@@ -200,7 +137,7 @@ const NeighborSums = () => {
 };
 
 /** Adding or subtracting in columns, with the carries on top. */
-const Columns = ({
+export const Columns = ({
   carries,
   rows,
   answer,
@@ -482,9 +419,7 @@ const DotShape = () => {
             cx={x * size + 16}
             cy={(4 - y) * size + 16}
             r={border.has(name) || inside.has(name) ? 7 : 3.5}
-            fill={
-              border.has(name) ? DEEP : inside.has(name) ? "#D8735A" : BROWN
-            }
+            fill={border.has(name) ? DEEP : inside.has(name) ? CORAL : BROWN}
           />
         );
       })}
@@ -492,8 +427,81 @@ const DotShape = () => {
   );
 };
 
+export const PLACES = [
+  ["36s", "1", "36"],
+  ["6s", "2", "12"],
+  ["1s", "5", "5"],
+];
+export const PLACES_CAPTION = "36 + 12 + 5 = 53";
+
+/** What each digit of 125 in base 6 is worth. */
+export const PlaceValues = () => (
+  <View className="gap-3">
+    <View className="flex-row justify-center gap-3">
+      {PLACES.map(([place, digit, value]) => (
+        <View key={place} className="items-center gap-1.5">
+          <Maths size={16} weight={500} color={INK}>
+            {place}
+          </Maths>
+          <Square size={72}>{digit}</Square>
+          <Square size={50} width={72} isDark>
+            {value}
+          </Square>
+        </View>
+      ))}
+    </View>
+    <Caption>{PLACES_CAPTION}</Caption>
+  </View>
+);
+
 /** By the name in a section's `picture`. */
+/** Splits 72 until only primes are left, which are dark. */
+const FactorTree = () => {
+  const nodes: [value: number, x: number, y: number, parent?: number][] = [
+    [72, 150, 22],
+    [8, 90, 76, 0],
+    [9, 210, 76, 0],
+    [2, 50, 130, 1],
+    [4, 120, 130, 1],
+    [3, 185, 130, 2],
+    [3, 245, 130, 2],
+    [2, 95, 184, 4],
+    [2, 145, 184, 4],
+  ];
+  const isPrime = (value: number) => value < 4;
+  return (
+    <Picture
+      width={300}
+      height={206}
+      label="72 splits into 8 and 9. 8 splits into 2 and 4, and 4 into 2 and 2. 9 splits into 3 and 3."
+    >
+      {nodes.map(([, x, y, parent], i) => {
+        if (parent === undefined) return null;
+        const [, fromX, fromY] = nodes[parent];
+        return (
+          <Path
+            key={i}
+            d={`M${fromX.toString()} ${fromY.toString()}L${x.toString()} ${y.toString()}`}
+            stroke={INK}
+            strokeWidth={3}
+          />
+        );
+      })}
+      {nodes.map(([value, x, y], i) => (
+        <Fragment key={i}>
+          <Circle cx={x} cy={y} r={20} fill={isPrime(value) ? DEEP : WHITE} />
+          <Label x={x} y={y + 6} color={isPrime(value) ? "#fff" : INK}>
+            {value}
+          </Label>
+        </Fragment>
+      ))}
+    </Picture>
+  );
+};
+
 export const PICTURES: Record<string, ReactNode> = {
+  ...GEOMETRY,
+  ...MONEY,
   eleven: <NeighborSums />,
   area: (
     <Picture
@@ -600,28 +608,7 @@ export const PICTURES: Record<string, ReactNode> = {
       </Label>
     </Picture>
   ),
-  places: (
-    <View className="gap-3">
-      <View className="flex-row justify-center gap-3">
-        {[
-          ["36s", "1", "36"],
-          ["6s", "2", "12"],
-          ["1s", "5", "5"],
-        ].map(([place, digit, value]) => (
-          <View key={place} className="items-center gap-1.5">
-            <Maths size={16} weight={500} color={INK}>
-              {place}
-            </Maths>
-            <Square size={72}>{digit}</Square>
-            <Square size={50} width={72} isDark>
-              {value}
-            </Square>
-          </View>
-        ))}
-      </View>
-      <Caption>36 + 12 + 5 = 53</Caption>
-    </View>
-  ),
+  places: <PlaceValues />,
   addcol: (
     <Columns
       carries={["", "1", ""]}
@@ -725,48 +712,6 @@ export const PICTURES: Record<string, ReactNode> = {
           40
         </Label>,
       ])}
-    </Picture>
-  ),
-  cancel: (
-    <Picture
-      width={330}
-      height={172}
-      label="9 becomes 3, 10 becomes 5, and the 6 is gone"
-    >
-      <Label x={58} y={58} size={38}>
-        9
-      </Label>
-      <Label x={98} y={58} size={26}>
-        ×
-      </Label>
-      <Label x={150} y={58} size={38}>
-        10
-      </Label>
-      <Label x={203} y={58} size={26}>
-        ×
-      </Label>
-      <Label x={256} y={58} size={38}>
-        19
-      </Label>
-      <Rect x={24} y={76} width={282} height={4} rx={2} fill={DEEP} />
-      <Label x={165} y={122} size={38}>
-        6
-      </Label>
-      <Path
-        d="M40 62L78 26M124 62L178 26M146 126L184 90"
-        stroke={BROWN}
-        strokeWidth={5}
-        strokeLinecap="round"
-      />
-      <Label x={84} y={24} size={22}>
-        3
-      </Label>
-      <Label x={186} y={24} size={22}>
-        5
-      </Label>
-      <Label x={165} y={164} size={18}>
-        leaves 3 × 5 × 19
-      </Label>
     </Picture>
   ),
   jumps: (
@@ -892,7 +837,7 @@ export const PICTURES: Record<string, ReactNode> = {
         <Path
           key={i}
           d={`M${(30 + i * 30).toString()} 8V188M30 ${(8 + i * 30).toString()}H210`}
-          stroke="#D8735A"
+          stroke={CORAL}
           strokeWidth={1.5}
         />
       ))}
@@ -1046,7 +991,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <Path d="M78 98V170H6V98Z" fill={WHITE} />
       <Path d="M78 170H174V266H78Z" fill={WHITE} />
       <Path d="M78 98L174 170L246 74L150 2Z" fill={DEEP} />
-      <Path d="M78 98V170H174Z" fill="#D8735A" stroke={INK} strokeWidth={3} />
+      <Path d="M78 98V170H174Z" fill={CORAL} stroke={INK} strokeWidth={3} />
       <Label x={42} y={141} size={22}>
         9
       </Label>
@@ -1067,17 +1012,11 @@ export const PICTURES: Record<string, ReactNode> = {
       {/* 50°, 60° and 70°, in a triangle and then side by side. */}
       <Path d="M12 100H142L89.0 8.2Z" fill={WHITE} />
       <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill={DEEP} />
-      <Path
-        d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z"
-        fill="#D8735A"
-      />
+      <Path d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z" fill={CORAL} />
       <Path d="M89.0 8.2L69.7 31.2A30 30 0 0 0 104.0 34.2Z" fill={BROWN} />
       <Path d="M250.0 100.0L312.0 100.0A62 62 0 0 0 289.9 52.5Z" fill={DEEP} />
       <Path d="M250.0 100.0L289.9 52.5A62 62 0 0 0 219.0 46.3Z" fill={BROWN} />
-      <Path
-        d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z"
-        fill="#D8735A"
-      />
+      <Path d="M250.0 100.0L219.0 46.3A62 62 0 0 0 188.0 100.0Z" fill={CORAL} />
       <Path d="M172 101.5H328" stroke={INK} strokeWidth={3} />
     </Picture>
   ),
@@ -1101,6 +1040,7 @@ export const PICTURES: Record<string, ReactNode> = {
   ),
   starsbars: <StarsAndBars />,
   gridpaths: <GridPaths />,
+  factortree: <FactorTree />,
   pick: <DotShape />,
   venn: (
     <Picture
@@ -1112,7 +1052,7 @@ export const PICTURES: Record<string, ReactNode> = {
       <Circle cx={190} cy={102} r={70} fill="#FBDDD6" />
       <Path
         d="M150 44.6a70 70 0 0 1 0 114.8a70 70 0 0 1 0-114.8z"
-        fill="#D8735A"
+        fill={CORAL}
       />
       <Circle
         cx={110}

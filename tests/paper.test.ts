@@ -1,4 +1,5 @@
 import { MathProblem } from "~/api/types";
+import { fromAnswer, toAnswer } from "~/lib/quiz/input";
 import {
   changesBetween,
   PaperEvent,
@@ -151,4 +152,33 @@ test("knows which question the time went to", () => {
   expect(step(run(choices, choose(0)), choose(2))).toBe(2);
   expect(step(run(choices, choose(0)), ENTER)).toBeNull();
   expect(step(choices, { type: "move", step: 1 })).toBe(0);
+});
+
+test("lets every answer of a custom quiz change", () => {
+  const start = startPaper(
+    [1, 2].map(() => makeProblem({})),
+    ["$15$"],
+    true,
+  );
+  expect(start.active).toBe(1);
+  // The first digit replaces what was there.
+  const changed = run(start, go(0), ...digits("7"), ENTER);
+  expect([changed.answers, changed.active]).toEqual([["$7$", ""], 1]);
+  // Looking at it changes nothing, and wiping it out takes the answer back.
+  expect(run(changed, go(0), go(1)).answers).toEqual(["$7$", ""]);
+  const backspace: PaperEvent = {
+    type: "input",
+    event: { type: "backspace" },
+  };
+  expect(run(changed, go(0), backspace, go(1)).answers).toEqual(["", ""]);
+});
+
+test("puts an answer back into its boxes", () => {
+  for (const [answer, format] of [
+    ["$-12$", "number"],
+    ["$.05$", "decimal"],
+    ["$\\frac{3}{4}$", "fraction"],
+    ["$-2\\frac{1}{3}$", "mixed"],
+  ] as const)
+    expect(toAnswer(fromAnswer(answer, format))).toBe(answer);
 });

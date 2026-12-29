@@ -1,4 +1,4 @@
-import { useMySections } from "~/api/sections";
+import { useHasTutor } from "~/api/sections";
 import { SearchLink } from "~/components/screens/home/SearchLink";
 import { Logo } from "~/components/ui/Logo";
 import { Text } from "~/components/ui/Text";
@@ -24,7 +24,6 @@ const SECTIONS = [
   { href: "/tournament", name: "Compete", icon: Trophy },
   { href: "/progress", name: "Progress", icon: ChartNoAxesColumn },
 ] as const;
-/** The server says whether it is open. */
 const TUTOR = { href: "/tutor", name: "Tutor", icon: MessageCircle } as const;
 
 /** Moves between the sections: at the bottom of a phone, at the top of a laptop. */
@@ -33,9 +32,7 @@ export function SectionBar() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
-  const sections = useMySections().includes("tutor")
-    ? [...SECTIONS, TUTOR]
-    : SECTIONS;
+  const sections = useHasTutor() ? [...SECTIONS, TUTOR] : SECTIONS;
 
   if (wide) {
     return (
@@ -47,7 +44,7 @@ export function SectionBar() {
               NumBlitz
             </Text>
             <Text className="text-[13px] leading-4 text-ink font-medium">
-              Competition math
+              Competition Math
             </Text>
           </View>
           <View role="navigation" className="ml-5 flex-row gap-1.5">

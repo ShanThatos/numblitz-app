@@ -11,6 +11,7 @@ const path = require("node:path");
 require("sucrase/register/ts");
 const { fromNotation, parseMathText } = require("../lib/math.ts");
 const { parseTex } = require("../lib/latex/parse.ts");
+const { titleCase } = require("./title-case.js");
 
 const problems = [];
 let trick = "";
@@ -53,12 +54,13 @@ const split = (line, separator = " : ") => {
   return [line.slice(0, at).trim(), line.slice(at + separator.length).trim()];
 };
 
-/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2". */
+/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2" or "pairs 12-45". */
 const readStep = (source, rightToLeft) => {
   const step = { math: [] };
   for (const line of source.split(" ; ").map((line) => line.trim())) {
     const written = /^([ws]) (\S+)(?: (\d+))?$/.exec(line);
     const arcs = /^arcs (.+)$/.exec(line);
+    const pairs = /^pairs (.+)$/.exec(line);
     if (written) {
       const [, kind, digits, carry] = written;
       const before = step.written ?? "";
@@ -71,6 +73,10 @@ const readStep = (source, rightToLeft) => {
       step.arcs = arcs[1]
         .split(" ")
         .map((pair) => pair.split("-").map((digit) => Number(digit)));
+    } else if (pairs) {
+      step.pairs = pairs[1]
+        .split(" ")
+        .map((pair) => pair.split("-").map((part) => [...part].map(Number)));
     } else if (line) {
       step.math.push(tex(line));
     }
@@ -86,6 +92,12 @@ const addTiles = (worked, rightToLeft) => {
   const total = all.join("");
   if (steps.length && total !== worked.answer.replace(/[$,]|_\{\d+\}/g, "")) {
     complain(`the steps write ${total}, not ${worked.answer}`);
+  }
+  const digits = (worked.problem.match(/\d/g) ?? []).length;
+  for (const { arcs = [], pairs = [] } of worked.steps) {
+    if ([arcs, pairs].flat(3).some((index) => !(index < digits))) {
+      complain(`an arc goes to a digit that ${worked.problem} does not have`);
+    }
   }
   let before = "";
   for (const step of steps) {
@@ -475,9 +487,16 @@ const HELPERS = {
 const plain = (text) => text.replace(/[$\\]/g, "").replaceAll("\\ ", "");
 
 const checkWorked = (worked) => {
-  const { problem, answer, steps } = worked;
+  const { problem, steps } = worked;
   for (const step of steps) step.math.forEach(checkLine);
   const name = plain(problem);
+  // An estimate, such as ≈ 24000, only has to be as close as contests ask.
+  const isEstimate = worked.answer.includes("≈");
+  const answer = worked.answer.replace(/≈\s*/, "");
+  const isAnswer = (value, given) =>
+    isEstimate
+      ? Math.abs(given - value) <= 0.05 * Math.abs(value)
+      : close(value, given);
   const answerFormula = formulasIn(answer);
   const answerValue =
     answerFormula.length === 1
@@ -492,7 +511,7 @@ const checkWorked = (worked) => {
     const isRight =
       typeof value === "string"
         ? value === plain(answer)
-        : close(value, answerValue ?? NaN);
+        : isAnswer(value, answerValue ?? NaN);
     if (!isRight) {
       complain(`${name}: the check gives ${value}, not ${plain(answer)}`);
     }
@@ -505,7 +524,7 @@ const checkWorked = (worked) => {
         : undefined;
     if (value === undefined || answerValue === undefined) {
       complain(`${name} needs a check`);
-    } else if (!close(value, answerValue)) {
+    } else if (!isAnswer(value, answerValue)) {
       complain(`${name} is ${value}, not ${plain(answer)}`);
     }
   }
@@ -523,6 +542,11 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
     if (!lesson.idea) complain("no idea");
     for (const section of lesson.sections) {
       const label = section.label ?? "";
+      const titles = section.learn?.map(({ title }) => title) ?? [];
+      for (const title of [label, section.table?.title ?? "", ...titles]) {
+        const right = titleCase(title);
+        if (title !== right) complain(`"${title}" should be "${right}"`);
+      }
       for (const { text, math = [], after = [] } of section.learn ?? []) {
         [...text, ...math, ...after].forEach(checkLine);
       }

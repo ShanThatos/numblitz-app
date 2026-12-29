@@ -7,7 +7,7 @@ export const PrivacyLink = ({ className }: { className?: string }) => (
   // On iPhone a link doesn't take a place of its own.
   <View className={className}>
     <Link href="/privacy">
-      <Text className="text-[15px] text-soft underline">Privacy policy</Text>
+      <Text className="text-[15px] text-soft underline">Privacy Policy</Text>
     </Link>
   </View>
 );

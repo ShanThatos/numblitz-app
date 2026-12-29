@@ -32,7 +32,7 @@ export interface Membership {
 }
 
 /** After Stripe's pages, `cameBack` makes the server ask Stripe what happened there. */
-export const useMembership = ({ cameBack = false } = {}) => {
+export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
   const { loading } = useSession();
   const user = useUser()?.id;
   return useQueryFocusRefetch({
@@ -41,7 +41,7 @@ export const useMembership = ({ cameBack = false } = {}) => {
       cameBack && user
         ? askMembership<Membership>("/check", {})
         : askMembership<Membership>(""),
-    enabled: !loading,
+    enabled: enabled && !loading,
     // `askMembership` tries again by itself.
     retry: false,
   });
@@ -49,8 +49,9 @@ export const useMembership = ({ cameBack = false } = {}) => {
 
 /** Whether we may speak of joining here. An iPhone app may only if it sells the membership itself. */
 export const useMaySell = () => {
-  const { data } = useMembership();
-  return Platform.OS === "web" || (!!store && !!data?.can_buy);
+  const isWeb = Platform.OS === "web";
+  const { data } = useMembership({ enabled: !isWeb });
+  return isWeb || (!!store && !!data?.can_buy);
 };
 
 /** Opens a page of Stripe's, where families pay, change the card or cancel. */

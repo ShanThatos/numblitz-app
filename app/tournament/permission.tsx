@@ -71,7 +71,7 @@ export default function TournamentPermissionScreen() {
 
   const [firstName] = student.name.split(" ");
   return (
-    <PlainPage title={`Your permission for ${firstName}`}>
+    <PlainPage title={`Your Permission for ${firstName}`}>
       <Text className="text-lg leading-7">
         We save {firstName}’s name and grade, test and practice results, your
         email, and the email used to sign in. Others see “
@@ -105,7 +105,7 @@ export default function TournamentPermissionScreen() {
               });
           }}
         >
-          {isSure ? "Yes, delete it" : `Delete ${firstName}’s account`}
+          {isSure ? "Yes, Delete It" : `Delete ${firstName}’s Account`}
         </Button>
         {isSure && (
           <Button
@@ -114,7 +114,7 @@ export default function TournamentPermissionScreen() {
               setIsSure(false);
             }}
           >
-            Keep account
+            Keep Account
           </Button>
         )}
       </View>

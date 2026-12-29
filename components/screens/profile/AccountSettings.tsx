@@ -1,5 +1,5 @@
 import { useMaySell, useMembership } from "~/api/membership";
-import { useProfile } from "~/api/profile";
+import { useParentEmail, useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { LinkRows } from "~/components/ui/LinkRows";
@@ -12,13 +12,13 @@ import { ColorMode, useColorMode } from "~/lib/theme";
 import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { store } from "~/modules/store";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { User } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
 import { DeleteAccount } from "./DeleteAccount";
 
 const MODES: [ColorMode, string][] = [
-  ["system", "Match device"],
+  ["system", "Match Device"],
   ["light", "Light"],
   ["dark", "Dark"],
 ];
@@ -72,10 +72,8 @@ const MembershipRow = () => {
   const maySell = useMaySell();
   if (!data) return null;
   const note =
-    membershipNote(data) ||
-    (Platform.OS === "web" ? "Have a membership code?" : "");
+    membershipNote(data) || (Platform.OS === "web" ? "Not a member yet" : "");
   if (!note) return null;
-  const isCodeOnly = !data.is_on && !data.free_until && !data.payment;
   return (
     <View className="gap-2.5">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
@@ -91,11 +89,7 @@ const MembershipRow = () => {
               router.push("/membership");
             }}
           >
-            {data.payment
-              ? "Manage or cancel"
-              : isCodeOnly
-                ? "Enter your code"
-                : "See membership"}
+            {data.payment ? "Manage or Cancel" : "See Membership"}
           </Button>
         )}
       </View>
@@ -106,6 +100,7 @@ const MembershipRow = () => {
 const StudentCard = () => {
   const router = useRouter();
   const { data: profile } = useProfile();
+  const { data: parentEmail } = useParentEmail();
   if (!profile) return null;
   const { full_name: fullName, grade } = profile.data;
   // Older versions of the app could save a blank one.
@@ -146,8 +141,28 @@ const StudentCard = () => {
             router.push("/profile/student");
           }}
         >
-          {isKnown ? "Edit name and grade" : "Add name and grade"}
+          {isKnown ? "Edit Name and Grade" : "Add Name and Grade"}
         </Button>
+        {parentEmail && (
+          <View className="gap-3.5 border-t border-line pt-3.5">
+            <View>
+              <Text className="text-[15px] text-soft">Parent’s Email</Text>
+              <Text className="text-[17px]">{parentEmail}</Text>
+            </View>
+            <Button
+              small
+              look="outline"
+              onPress={() => {
+                router.push("/profile/parent");
+              }}
+            >
+              Change Parent’s Email
+            </Button>
+            <Link href="/parent" className="self-center py-1">
+              <Text className="underline font-semibold">Parent Page</Text>
+            </Link>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -169,7 +184,7 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
             // Only here: the student may be taking a test on another device.
             onPress={() => void supabase.auth.signOut({ scope: "local" })}
           >
-            Sign out
+            Sign Out
           </Button>
           <DeleteAccount onDeleted={onDeleted} />
         </View>

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
-import { enterCode, messageFor, sendCode, SignUp } from "~/api/tournaments";
+import { enterCode, messageFor, sendCode } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
@@ -8,19 +8,18 @@ import { Problem } from "./Problem";
 
 interface CodeStepProps {
   /** Whom the code was sent to. */
-  to: SignUp | { email: string };
+  to: { email: string };
   /** Of the code. */
   id: string;
   /** What the button says. */
   action: string;
-  /** Gives the name of the account's student. */
-  onEntered: (student: string | null) => void;
+  onEntered: () => void;
   onNewCode: (id: string) => void;
   /** Without it the code can go to no other address. */
   onChangeEmail?: () => void;
-  /** Sends another code. Without these two it is a code that signs up or signs in. */
+  /** Sends another code. Without these two it is a code that signs in. */
   onSend?: () => Promise<{ id: string }>;
-  onEnter?: (id: string, code: string) => Promise<string | null>;
+  onEnter?: (id: string, code: string) => Promise<unknown>;
   children: ReactNode;
 }
 
@@ -70,7 +69,8 @@ export const CodeStep = ({
       return;
     }
     void run("entering", async () => {
-      onEntered(await onEnter(id, code));
+      await onEnter(id, code);
+      onEntered();
     });
   };
 
@@ -115,11 +115,11 @@ export const CodeStep = ({
             })
           }
         >
-          Send a new code
+          Send a New Code
         </Button>
         {onChangeEmail && (
           <Button look="outline" onPress={onChangeEmail}>
-            Use a different email
+            Use a Different Email
           </Button>
         )}
       </View>

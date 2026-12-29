@@ -27,6 +27,7 @@ import { emptyInput, isEmpty } from "~/lib/quiz/input";
 import {
   AnswerChanges,
   changesBetween,
+  draftOf,
   isChoice,
   PaperEvent,
   paperReducer,
@@ -46,16 +47,26 @@ const SIDE_WIDTH = 324;
 /** The number and the space around a question. */
 const AROUND_QUESTION = 58;
 
-const rulesFor = (isAllChoices: boolean, points: Points, hasStars: boolean) =>
+const pointsFor = (points: Points) => [
+  `Right: +${points.right.toString()}.`,
+  points.skipped === 0
+    ? `Wrong: −${(-points.wrong).toString()}. Skipped: 0.`
+    : `Wrong or skipped: −${(-points.wrong).toString()}. Questions after your last answer don’t count.`,
+];
+
+const rulesFor = (
+  isAllChoices: boolean,
+  points: Points | undefined,
+  hasStars: boolean,
+) =>
   [
     "Answer in any order.",
-    isAllChoices
-      ? "You can change your answers until time is up."
-      : "Once you enter an answer, you can’t change it.",
-    `Right: +${points.right.toString()}.`,
-    points.skipped === 0
-      ? `Wrong: −${(-points.wrong).toString()}. Skipped: 0.`
-      : `Wrong or skipped: −${(-points.wrong).toString()}. Questions after your last answer don’t count.`,
+    !points
+      ? "You can change your answers until you finish."
+      : isAllChoices
+        ? "You can change your answers until time is up."
+        : "Once you enter an answer, you can’t change it.",
+    ...(points ? pointsFor(points) : []),
     ...(hasStars ? ["A star (*) means estimate: within 5% is right."] : []),
   ].join(" ");
 
@@ -100,11 +111,13 @@ const Numbers = ({
 );
 
 const Finish = ({
+  kind,
   open,
   asking,
   onAsk,
   onFinish,
 }: {
+  kind: "Test" | "Quiz";
   /** How many questions have no answer. */
   open: number;
   asking: boolean;
@@ -142,7 +155,7 @@ const Finish = ({
               onAsk(false);
             }}
           >
-            Keep working
+            Keep Working
           </Button>
         )}
         <Button
@@ -150,7 +163,7 @@ const Finish = ({
           className={wide ? undefined : "flex-1"}
           onPress={onFinish}
         >
-          Finish test
+          {`Finish ${kind}`}
         </Button>
       </View>
     </View>
@@ -160,9 +173,10 @@ const Finish = ({
 interface TestPaperProps {
   title: string;
   problems: PaperProblem[];
-  points: Points;
-  /** When the clock runs out, in milliseconds. */
-  endsAt: number;
+  /** Without them it's a custom quiz, where any answer can change. */
+  points?: Points;
+  /** When the clock runs out, in milliseconds. Without it there is no clock. */
+  endsAt?: number;
   /** Given before, to go on with them. */
   firstAnswers: string[];
   /** Spent on each question before. */
@@ -173,7 +187,7 @@ interface TestPaperProps {
   onLeave: () => void;
 }
 
-/** A test like one on paper: many questions at once, answered in any order. */
+/** A test or custom quiz like one on paper: many questions at once, answered in any order. */
 export function TestPaper({
   title,
   problems,
@@ -188,11 +202,12 @@ export function TestPaper({
   useStatusBar("coral");
   const insets = useSafeAreaInsets();
   const isStill = useReducedMotion();
+  const isQuiz = !points;
   const wide = useWideScreen();
   const { width, space, sideways, hasKeyboard } = useQuizSpace();
 
   const [state, dispatch] = useReducer(paperReducer, undefined, () =>
-    startPaper(problems, firstAnswers),
+    startPaper(problems, firstAnswers, isQuiz),
   );
   const { answers, active, drafts } = state;
   const [blanks] = useState(() =>
@@ -270,13 +285,14 @@ export function TestPaper({
     reveal(index, true);
   };
   const problem = active === null ? null : problems[active];
+  const isChoosing = problem ? isChoice(problem) : isAllChoices;
   useKeyPresses({
     onInput: (event) => {
       act({ type: "input", event });
     },
     onEnter: enter,
     onLetter:
-      active !== null && isAllChoices
+      active !== null && isChoosing
         ? (letter) => {
             act({ type: "choose", index: active, letter });
           }
@@ -355,8 +371,18 @@ export function TestPaper({
                       <PaperQuestion
                         index={index}
                         problem={question}
-                        answer={answers[index]}
-                        draft={drafts[index] ?? blanks[index]}
+                        // One that is being changed is back in its boxes.
+                        answer={
+                          index === active && !isChoice(question)
+                            ? ""
+                            : answers[index]
+                        }
+                        draft={
+                          index === active
+                            ? draftOf(state, index)
+                            : (drafts[index] ?? blanks[index])
+                        }
+                        canChange={isQuiz}
                         active={index === active}
                         width={questionWidth}
                         dispatch={act}
@@ -368,7 +394,7 @@ export function TestPaper({
             ))}
           </View>
         ))}
-        {!wide && (open > 0 || isAllChoices) && (
+        {!wide && (open > 0 || isAllChoices || isQuiz) && (
           <View className="px-2 pt-4">
             <Button
               onPress={() => {
@@ -389,6 +415,7 @@ export function TestPaper({
   );
   const finishing = (
     <Finish
+      kind={isQuiz ? "Quiz" : "Test"}
       open={open}
       asking={isAsking}
       onAsk={(asking) => {
@@ -398,7 +425,7 @@ export function TestPaper({
       onFinish={finish}
     />
   );
-  const draft = active === null ? null : (drafts[active] ?? blanks[active]);
+  const draft = active === null ? null : draftOf(state, active);
   const keys =
     problem && draft && !isChoice(problem) ? (
       <Keypad
@@ -417,7 +444,7 @@ export function TestPaper({
         onEnter={enter}
       />
     ) : null;
-  const hints: Hint[] = isAllChoices
+  const hints: Hint[] = isChoosing
     ? [
         ["A, B, …", "choose"],
         ["↑ ↓", "change question"],
@@ -459,7 +486,7 @@ export function TestPaper({
         </Pressable>
       )}
       <View className="w-24 items-end pr-2.5">
-        <TimeLeft endsAt={endsAt} onTimeUp={finish} />
+        {endsAt !== undefined && <TimeLeft endsAt={endsAt} onTimeUp={finish} />}
       </View>
     </View>
   );

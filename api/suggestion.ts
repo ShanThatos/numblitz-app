@@ -1,4 +1,5 @@
 import { BestScores } from "~/lib/quiz/deviceScores";
+import { useIsLocked } from "./lock";
 import { MemberProgress, tricksToFix, useProgress } from "./progress";
 import { isDone } from "./scores";
 import { TrickSummary } from "./tricks";
@@ -32,5 +33,7 @@ export const findSuggestion = (
 /** One of these to go on with. Nobody has one before their first quiz or test. */
 export const useSuggestion = (tricks: TrickSummary[], best?: BestScores) => {
   const { data: progress } = useProgress();
-  return findSuggestion(tricks, best, progress?.member ? progress : undefined);
+  const isLocked = useIsLocked(tricks);
+  const open = tricks.filter((trick) => !isLocked(trick));
+  return findSuggestion(open, best, progress?.member ? progress : undefined);
 };

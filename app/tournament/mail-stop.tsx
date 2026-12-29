@@ -39,7 +39,7 @@ export default function TournamentMailStopScreen() {
 
   const isStopped = stopped.data.stopped;
   return (
-    <PlainPage title={isStopped ? "Emails turned off" : "Emails turned on"}>
+    <PlainPage title={isStopped ? "Emails Turned Off" : "Emails Turned On"}>
       <Text className="text-lg leading-7">
         {isStopped
           ? "We won’t email you about competitions or results. Your child can still compete."
@@ -53,7 +53,7 @@ export default function TournamentMailStopScreen() {
           change.mutate(!isStopped);
         }}
       >
-        {isStopped ? "Turn emails back on" : "Turn emails off"}
+        {isStopped ? "Turn Emails Back On" : "Turn Emails Off"}
       </Button>
       <PrivacyLink />
     </PlainPage>

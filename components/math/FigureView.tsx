@@ -2,7 +2,7 @@ import { memo, useMemo } from "react";
 import { Figure, FigureColor } from "~/lib/figure";
 import { Drawing, layoutFigure } from "~/lib/figure/layout";
 import { toPath } from "~/lib/latex/layout";
-import { Colors, useColors } from "~/lib/theme";
+import { Colors, tileColors, useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { useColorScheme } from "nativewind";
 import { View } from "react-native";
@@ -35,14 +35,23 @@ export const FigureView = memo(function FigureView({
   figure,
   paper,
   centered,
+  onTile = false,
+  size = SIZE,
+  maxHeight = Infinity,
 }: {
   figure: Figure;
   centered?: boolean;
   /** The color behind it. With it, a line is cut where a letter stands on it. */
   paper?: keyof Colors;
+  /** On the coral of a quiz, where a tile is light in dark mode too. */
+  onTile?: boolean;
+  /** Of its letters. */
+  size?: number;
+  maxHeight?: number;
 }) {
-  const colors = useColors();
-  const isDark = useColorScheme().colorScheme === "dark";
+  const modeColors = useColors();
+  const colors = onTile ? tileColors : modeColors;
+  const isDark = useColorScheme().colorScheme === "dark" && !onTile;
   const drawing = useMemo(() => readFigure(figure), [figure]);
   if (!drawing) return <MathText>{figure.about}</MathText>;
   const { width, height, strokes, labels } = drawing;
@@ -61,7 +70,10 @@ export const FigureView = memo(function FigureView({
         role="img"
         accessibilityLabel={figure.about.replaceAll("$", "")}
         className="shrink"
-        style={{ flexBasis: width * SIZE, aspectRatio: width / height }}
+        style={{
+          flexBasis: width * Math.min(size, maxHeight / height),
+          aspectRatio: width / height,
+        }}
       >
         <Svg
           width="100%"

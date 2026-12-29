@@ -103,10 +103,11 @@ export const topicEntries = (
         words: wordsOf(text),
       })),
       ...tabs.flatMap(({ label, find }, i) =>
-        [
-          ...(label && label !== "The idea" ? [label] : []),
-          ...(find ?? []),
-        ].map((text) => ({ name, part: i + 1, words: wordsOf(text) })),
+        [...(label ? [label] : []), ...(find ?? [])].map((text) => ({
+          name,
+          part: i + 1,
+          words: wordsOf(text),
+        })),
       ),
     ];
   });

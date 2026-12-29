@@ -19,7 +19,7 @@ export function ConfirmStudent({
   const [isChanging, setIsChanging] = useState(false);
   if (isChanging) {
     return (
-      <PlainPage title="About the student">
+      <PlainPage title="About the Student">
         <StudentForm
           first={student}
           onSaved={() => {
@@ -30,7 +30,7 @@ export function ConfirmStudent({
     );
   }
   return (
-    <PlainPage title="Is this you?">
+    <PlainPage title="Is This You?">
       <View className="rounded-[18px] border border-line bg-card px-4 py-3.5">
         <Text className="text-2xl leading-8 font-bold">{student.name}</Text>
         <Text className="text-lg text-soft">Grade {student.grade}</Text>
@@ -43,14 +43,14 @@ export function ConfirmStudent({
           : "Once you enter an answer, you can’t change it."}
       </Text>
       <View className="gap-3">
-        <Button onPress={onConfirm}>Yes, start the test</Button>
+        <Button onPress={onConfirm}>Yes, Start the Test</Button>
         <Button
           look="outline"
           onPress={() => {
             setIsChanging(true);
           }}
         >
-          Change name or grade
+          Change Name or Grade
         </Button>
       </View>
     </PlainPage>

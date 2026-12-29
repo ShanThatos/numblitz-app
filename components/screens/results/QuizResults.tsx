@@ -1,22 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNextTrick } from "~/api/nextTrick";
-import { useProgress } from "~/api/progress";
+import { useScoreUser } from "~/api/parent";
 import { DONE_SCORE } from "~/api/scores";
 import { TrickSummary } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
-import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { Notice } from "~/components/ui/Notice";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
-import {
-  keepScoreForSignIn,
-  savePractice,
-  saveScore,
-} from "~/lib/quiz/pendingScore";
+import { keepScoreForSignIn, saveScore } from "~/lib/quiz/pendingScore";
 import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
 import { useRouter } from "expo-router";
 import { Platform, View } from "react-native";
@@ -32,12 +27,12 @@ interface QuizResultsProps {
   /** In seconds. */
   time: number;
   timeRanOut: boolean;
-  /** Practice has no clock, so its score is not kept. */
-  isPractice: boolean;
+  /** On other pages nothing says how long it took. */
+  timed: boolean;
   /** Whether the account has it already. */
   isSaved: boolean;
   onSaved: () => void;
-  onRedo: (problems: MathProblem[]) => void;
+  onPractice: (problems: MathProblem[]) => void;
   onNew: () => void;
   onSeeTrick: () => void;
   onNextTrick: (trick: TrickSummary) => void;
@@ -62,10 +57,10 @@ export default function QuizResults({
   times,
   time,
   timeRanOut,
-  isPractice,
+  timed,
   isSaved,
   onSaved,
-  onRedo,
+  onPractice,
   onNew,
   onSeeTrick,
   onNextTrick,
@@ -74,8 +69,7 @@ export default function QuizResults({
   const router = useRouter();
   const queryClient = useQueryClient();
   const wide = useWideScreen();
-  const { session, loading: sessionLoading } = useSession();
-  const userId = session?.user.id;
+  const { userId, isWaiting, loading: sessionLoading } = useScoreUser();
   const { marks, right, score } = gradeQuiz(problems, answers);
   const missed = problems.filter((_, i) => marks[i] !== "right");
 
@@ -83,14 +77,7 @@ export default function QuizResults({
     "idle",
   );
   // An untouched quiz was most likely left alone, so its 0% is not worth keeping.
-  const isDone = !answers.every(isSkipped);
-  const isWorthSaving = !isPractice && isDone;
-  // A finished practice takes the trick off a member's list.
-  const { data: progress } = useProgress({ enabled: isPractice && isDone });
-  const isMember = isPractice && isDone && !!progress?.member;
-  const [wasOnList, setWasOnList] = useState(false);
-  const isOnList =
-    isMember && progress.to_fix.some((x) => x.trick === trick.name);
+  const isWorthSaving = !answers.every(isSkipped);
   const scoreToSave = {
     modelId: trick.id,
     result: {
@@ -101,6 +88,7 @@ export default function QuizResults({
       problems,
       answers,
       times,
+      timed,
     },
   };
   const latestScore = useRef(scoreToSave);
@@ -114,8 +102,7 @@ export default function QuizResults({
     if (!userId) return;
     setSaveState("saving");
     try {
-      if (isPractice) await savePractice(userId, trick.id);
-      else await saveScore(userId, latestScore.current);
+      await saveScore(userId, latestScore.current);
       setSaveState("idle");
       latestOnSaved.current();
       void refreshBestScores(queryClient);
@@ -124,18 +111,16 @@ export default function QuizResults({
       console.error(error);
       setSaveState("failed");
     }
-  }, [isPractice, queryClient, trick.id, userId]);
+  }, [queryClient, userId]);
 
   const triedToSave = useRef(isSaved);
   useEffect(() => {
-    if (!userId || !(isWorthSaving || isMember) || triedToSave.current) return;
+    if (!userId || !isWorthSaving || triedToSave.current) return;
     triedToSave.current = true;
-    // Saving takes it off the list, so this has to be known before.
-    setWasOnList(isOnList);
     void save();
-  }, [isMember, isOnList, isWorthSaving, save, userId]);
+  }, [isWorthSaving, save, userId]);
 
-  // Without an account, the device remembers the best score.
+  // Without an account, or before a parent agreed, the device remembers the best score.
   const keptOnDevice = useRef(false);
   useEffect(() => {
     if (sessionLoading || userId || !isWorthSaving) return;
@@ -149,17 +134,17 @@ export default function QuizResults({
   }, [isWorthSaving, queryClient, score, sessionLoading, trick.id, userId]);
 
   const nextTrick = useNextTrick(trick.id);
-  const isPassed = !isPractice && score >= DONE_SCORE;
+  const isPassed = score >= DONE_SCORE;
 
   const signIn = () => {
     void (async () => {
       if (Platform.OS === "web") await keepScoreForSignIn(scoreToSave);
-      router.push("/profile");
+      router.push(isWaiting ? "/parent/ask" : "/profile");
     })();
   };
 
   const comparison =
-    oldBest === undefined || isPractice
+    oldBest === undefined
       ? ""
       : score > oldBest
         ? ` Your old best was ${oldBest.toFixed(0)}%.`
@@ -169,15 +154,19 @@ export default function QuizResults({
     saveState === "failed" ? (
       <Notice
         role="alert"
-        text={`This ${isPractice ? "practice" : "score"} wasn’t saved. Check your internet connection.`}
-        action="Try again"
+        text="This score wasn’t saved. Check your internet connection."
+        action="Try Again"
         onPress={() => void save()}
       />
     ) : isWorthSaving && !sessionLoading && !userId ? (
       <Notice
         role="alert"
-        text="Sign in to keep this score on all your devices."
-        action="Sign in"
+        text={
+          isWaiting
+            ? "We can keep this score in your account once a parent says yes."
+            : "Sign in to keep this score on all your devices."
+        }
+        action={isWaiting ? "Ask a Parent" : "Sign In"}
         onPress={signIn}
       />
     ) : undefined;
@@ -190,16 +179,10 @@ export default function QuizResults({
       trick={trick.name}
       problems={problems}
       answers={answers}
-      times={times}
-      time={time}
+      times={timed ? times : undefined}
+      time={timed ? time : undefined}
       timeRanOut={timeRanOut}
-      note={
-        isPractice
-          ? wasOnList && saveState === "idle"
-            ? "This topic is off your list."
-            : "Practice scores are not kept."
-          : scoreNote(score, problems.length) + comparison
-      }
+      note={scoreNote(score, problems.length) + comparison}
       notice={
         <>
           {isPassed && nextTrick && (
@@ -224,24 +207,24 @@ export default function QuizResults({
               showTrick
                 ? onSeeTrick
                 : () => {
-                    onRedo(missed);
+                    onPractice(missed);
                   }
             }
           >
             {showTrick
               ? missed.length
-                ? "See the steps again"
-                : "Back to the steps"
+                ? "See the Steps Again"
+                : "Back to the Steps"
               : missed.length === 1
-                ? "Redo this one"
-                : `Redo these ${missed.length.toString()}`}
+                ? "Practice This One"
+                : `Practice These ${missed.length.toString()}`}
           </Button>
           <Button
             look={wide ? "deep" : "strong"}
             className="flex-1 px-2"
             onPress={onNew}
           >
-            {isPractice ? "New practice" : "New quiz"}
+            New Quiz
           </Button>
         </View>
       }

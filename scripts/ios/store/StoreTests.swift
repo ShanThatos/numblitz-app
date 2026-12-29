@@ -59,16 +59,14 @@ final class StoreTests: XCTestCase {
     let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Continue"]
     XCTAssert(question.waitForExistence(timeout: 30))
     question.tap()
-    // The first sign-in asks for the student's name.
-    if text("Not now").waitForExistence(timeout: 15) { text("Not now").tap() }
     if !text("Join for").waitForExistence(timeout: 10) { openMembership() }
 
-    expect(text("Join for $12.98 a month"), "button to join")
+    expect(text("Join for $12.98 a Month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
-    text("Restore a purchase").tap()
+    text("Restore a Purchase").tap()
     // While a busy Mac still loads the page after signing in, iOS once let go of the button without a press.
-    if !text("Apple found no membership").waitForExistence(timeout: 20), text("Restore a purchase").exists {
-      text("Restore a purchase").tap()
+    if !text("Apple found no membership").waitForExistence(timeout: 20), text("Restore a Purchase").exists {
+      text("Restore a Purchase").tap()
     }
     expect(text("Apple found no membership"), "nothing to restore")
 
@@ -82,16 +80,16 @@ final class StoreTests: XCTestCase {
     app.activate()
     expect(text("You’re a member"), "member after a parent approved")
 
-    expect(text("Change or cancel"), "button to cancel")
-    text("Change or cancel").tap()
+    expect(text("Change or Cancel"), "button to cancel")
+    text("Change or Cancel").tap()
     sleep(5)
     keep("Apple's page to cancel")
 
     // As on a new iPhone.
     forgetPurchase()
     openAgain()
-    expect(text("Restore a purchase"), "button to restore")
-    text("Restore a purchase").tap()
+    expect(text("Restore a Purchase"), "button to restore")
+    text("Restore a Purchase").tap()
     expect(text("You’re a member"), "member after restoring")
 
     // The usual way: Apple takes the payment at once.

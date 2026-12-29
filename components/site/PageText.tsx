@@ -54,7 +54,7 @@ const Section = ({ section }: { section: LessonSection }) => (
     ))}
     {section.useWhen && (
       <>
-        <h3>Use it when</h3>
+        <h3>Use It When</h3>
         <Lines lines={section.useWhen} />
       </>
     )}
@@ -73,7 +73,7 @@ const Section = ({ section }: { section: LessonSection }) => (
       </>
     )}
     {section.tip && <Lines lines={[`Tip: ${section.tip}`]} />}
-    {!!section.examples?.length && <h3>More examples</h3>}
+    {!!section.examples?.length && <h3>More Examples</h3>}
     {section.examples?.map((example, i) => (
       <div key={i}>
         <Lines lines={[example.when]} />
@@ -82,7 +82,7 @@ const Section = ({ section }: { section: LessonSection }) => (
     ))}
     {section.why && !(section.learn && !section.steps.length) && (
       <>
-        <h3>Why it works</h3>
+        <h3>Why It Works</h3>
         <Lines lines={section.why} />
       </>
     )}
@@ -114,13 +114,14 @@ export const HomeText = ({
   description: string;
 }) => (
   <main>
-    <h1>NumBlitz: competition math for grades 3 to 8</h1>
+    <h1>NumBlitz: Competition Math for Grades 3 to 8</h1>
     <p>{description}</p>
     {families.map((family) => (
       <section key={family.name}>
         <h2>
           {TAB_NAMES[family.tab]}: {family.display_name}
         </h2>
+        <p>{family.about}</p>
         <ul>
           {tricks
             .filter((trick) => trick.family === family.name)

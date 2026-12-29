@@ -111,8 +111,8 @@ const Give = () => {
       <Choice
         label="For"
         options={[
-          ["person", "One person"],
-          ["group", "A group"],
+          ["person", "One Person"],
+          ["group", "A Group"],
         ]}
         value={kind}
         onChange={setKind}
@@ -120,7 +120,7 @@ const Give = () => {
       {kind === "person" ? (
         <TextField
           key="email"
-          label="Their email address"
+          label="Their Email Address"
           onChangeText={setEmail}
           inputMode="email"
           autoCapitalize="none"
@@ -131,7 +131,7 @@ const Give = () => {
         <>
           <TextField
             key="note"
-            label="Who it is for"
+            label="Who It Is For"
             placeholder="Such as January classes"
             onChangeText={setNote}
             maxLength={100}
@@ -139,7 +139,7 @@ const Give = () => {
           />
           <TextField
             key="places"
-            label="How many people"
+            label="How Many People"
             defaultValue={places}
             onChangeText={setPlaces}
             inputMode="numeric"
@@ -148,7 +148,7 @@ const Give = () => {
         </>
       )}
       <Choice
-        label="How long"
+        label="How Long"
         options={[1, 2, 3, 6, 12].map((x): [number, string] => [
           x,
           `${x.toString()} mo`,
@@ -164,12 +164,12 @@ const Give = () => {
           change.mutate({ path: "/give", body: gift });
         }}
       >
-        {kind === "person" ? "Give free membership" : "Make a code"}
+        {kind === "person" ? "Give Free Membership" : "Make a Code"}
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         {kind === "person"
           ? "It starts when they sign in with this email, even if they’re new. We don’t email them, so let them know."
-          : "Each student signs in at numblitz.app/membership and enters the code once. It ends for all of them on the same day."}
+          : "Each student opens numblitz.app/membership, taps “Have a Membership Code?”, signs in and enters it once. It ends for all of them on the same day."}
       </Text>
       {data.gifts.map(({ email, free_until: until }) => (
         <TestCard
@@ -197,7 +197,7 @@ const Give = () => {
 export default function GiveScreen() {
   const { session, loading } = useSession();
   return (
-    <PlainPage title="Give a free membership" parent="/membership">
+    <PlainPage title="Give a Free Membership" parent="/membership">
       {session ? (
         <Give />
       ) : loading ? (

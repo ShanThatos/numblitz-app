@@ -57,6 +57,12 @@ const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
     competition.filter((x) => x.subject === subject).map((x) => x.level),
   );
 
+const weekday = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { weekday: "long" });
+
+/** A name as the first word of a sentence. */
+const sentence = (name: string) => name[0] + name.slice(1).toLowerCase();
+
 /** "Number sense takes 10 minutes, and general math 40." */
 const howLong = (tests: Tournament[]) => {
   const [first, second] = tests.map(({ subject, minutes }) => ({
@@ -67,59 +73,79 @@ const howLong = (tests: Tournament[]) => {
     { name: string; minutes: string }?,
   ];
   return second
-    ? `${first.name} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
+    ? `${sentence(first.name)} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
-/** What a parent wants to know before signing up. */
-const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
+/** What a parent wants to know, until the account has a student. */
+const ParentNotes = () => (
   <View className="gap-2">
     <Text className="leading-6">
-      {isSeveral &&
-        "There’s a competition every week, and you sign up only once. "}
-      We’ll email you a code. Enter it to give your permission.
+      There’s a competition every week. Members can just show up and take a
+      test, without signing up for each one.
     </Text>
     <Text className="leading-6">
       Others see only a first name and initial, such as “Maya P.”, with the
       grade and score.
     </Text>
     <Link href="/support" className="self-start py-2">
-      <Text className="underline font-semibold">Contact us</Text>
+      <Text className="underline font-semibold">Contact Us</Text>
     </Link>
   </View>
 );
 
 const ForParents = ({ children }: { children: ReactNode }) => (
   <View className="gap-3">
-    <Heading>For parents</Heading>
+    <Heading>For Parents</Heading>
     {children}
   </View>
 );
 
-/** The price in the iPhone app is Apple's. An app without the store can't name one or lead to it. */
-const Membership = () => {
+/** The way in for everyone who isn't a member. An app that sells nothing can't lead anywhere. */
+const ForMembers = ({ isSignedIn }: { isSignedIn: boolean }) => {
   const maySell = useMaySell();
+  const router = useRouter();
+  const signIn = () => {
+    router.push("/tournament/sign-in");
+  };
   return (
-    <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-      <View className="flex-row items-center gap-3">
-        <View className="flex-1">
-          <Text className="text-[17px] font-semibold">
-            {maySell ? "Membership" : "This one is for members"}
-          </Text>
-          <Text className="text-[15px] leading-[21px] text-soft">
-            Practice on what they miss, timed tests and every competition
-          </Text>
+    <View className="gap-3">
+      <Text className="text-[17px] leading-6 text-ink font-semibold">
+        {maySell
+          ? "Competitions come with a NumBlitz membership."
+          : "Competitions are for members."}
+      </Text>
+      {maySell ? (
+        <View>
+          <Button
+            look="deep"
+            onPress={() => {
+              router.push("/membership");
+            }}
+          >
+            See the Membership
+          </Button>
+          {!isSignedIn && (
+            <Pressable
+              role="link"
+              className="-mb-2 h-11 items-center justify-center active:opacity-60"
+              onPress={signIn}
+            >
+              <Text className="text-ink font-semibold">
+                Already a member?{" "}
+                <Text className="text-ink underline font-semibold">
+                  Sign in
+                </Text>
+              </Text>
+            </Pressable>
+          )}
         </View>
-        {Platform.OS === "web" && (
-          <Text className="text-2xl font-bold">
-            $10 <Text className="text-[15px] font-medium">a month</Text>
-          </Text>
-        )}
-      </View>
-      {maySell && (
-        <Link href="/membership" className="self-start py-1">
-          <Text className="underline font-semibold">About the membership</Text>
-        </Link>
+      ) : (
+        !isSignedIn && (
+          <Button look="deep" onPress={signIn}>
+            Sign In
+          </Button>
+        )
       )}
     </View>
   );
@@ -170,7 +196,7 @@ const Test = ({
         router.push(`/tournament/results?entry=${entry.id}`);
       }}
     >
-      See results
+      See Results
     </Button>
   ) : tournament.members_only && !member && !isStarted ? (
     <Text className="text-[15px] text-soft">For members</Text>
@@ -242,9 +268,7 @@ export default function TournamentScreen() {
   const later = byTime.filter(
     (x) => !!shown && Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
-  const isFree = ![...current, ...later].some((x) => x.members_only);
   const grades = gradesOf([...current, ...later].map(({ level }) => level));
-  const canSignUp = !student && data.open;
   const needsMembership = tests.some((x) => x.members_only) && !data.member;
 
   if (!shown) {
@@ -268,9 +292,7 @@ export default function TournamentScreen() {
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
       <View className="gap-1">
         <Text className="text-[15px] text-ink font-semibold">
-          {isFree
-            ? "Free virtual math competition"
-            : "Virtual math competition"}
+          Virtual Math Competition
         </Text>
         <Text
           role="heading"
@@ -307,37 +329,20 @@ export default function TournamentScreen() {
           ))}
         </View>
       )}
-      {canSignUp && (
-        <View>
-          <Button
-            look="deep"
-            onPress={() => {
-              router.push("/tournament/join");
-            }}
-          >
-            Sign up
-          </Button>
-          {!session && (
-            <Pressable
-              role="link"
-              className="-mb-2 h-11 items-center justify-center active:opacity-60"
-              onPress={() => {
-                router.push("/tournament/sign-in");
-              }}
-            >
-              <Text className="text-ink font-semibold">
-                Already signed up?{" "}
-                <Text className="text-ink underline font-semibold">
-                  Sign in
-                </Text>
-              </Text>
-            </Pressable>
-          )}
-        </View>
+      {needsMembership && <ForMembers isSignedIn={!!session} />}
+      {!needsMembership && !student && !isOver && (
+        <Button
+          look="deep"
+          onPress={() => {
+            router.push(session ? "/parent/ask" : "/tournament/sign-in");
+          }}
+        >
+          {session ? "Finish Signing Up" : "Sign In"}
+        </Button>
       )}
-      {student && isBetween && own.length > 0 && (
+      {student && !needsMembership && isBetween && own.length > 0 && (
         <Text className="text-[17px] leading-6 text-ink font-semibold">
-          {`${student.name.split(" ")[0]} is signed up.`}
+          {`${student.name.split(" ")[0]} is all set. Come back ${weekday(shown.opens_at)} to start.`}
         </Text>
       )}
     </View>
@@ -346,7 +351,7 @@ export default function TournamentScreen() {
   // Before it opens, the coral card says all there is to say.
   const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
-      <Heading>{`${student.name.split(" ")[0]}’s tests`}</Heading>
+      <Heading>{`${student.name.split(" ")[0]}’s Tests`}</Heading>
       {own.map((tournament) => (
         <Test
           key={tournament.id}
@@ -371,41 +376,40 @@ export default function TournamentScreen() {
           {/* While it is open, the student's own tests come first. */}
           {ownTests}
           {isBetween && past.length > 0 && (
-            <PastTests title="Past competitions" tests={past} shown={2} />
+            <PastTests title="Past Competitions" tests={past} shown={2} />
           )}
           {card}
         </View>
         <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
           {now < Date.parse(shown.results_at) && (
             <View className="gap-4">
-              <Heading>How it works</Heading>
+              <Heading>How It Works</Heading>
               <Step
                 number={1}
                 title={
-                  tests.length > 1 ? "Take one test or both" : "Take the test"
+                  tests.length > 1 ? "Take One Test or Both" : "Take the Test"
                 }
                 text={`At home, on any device, with no calculator. ${howLong(tests)}`}
               />
               <Step
                 number={2}
-                title="See your score and rank"
+                title="See Your Score and Rank"
                 text={`You get your score right away. Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
               />
               <Step
                 number={3}
-                title="Go over your test"
+                title="Go Over Your Test"
                 text="See every question with its answer, and how to solve it."
               />
             </View>
           )}
-          {(needsMembership || canSignUp) && (
+          {!student && (
             <ForParents>
-              {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
-              {needsMembership && <Membership />}
+              <ParentNotes />
             </ForParents>
           )}
           {!isBetween && past.length > 0 && (
-            <PastTests title="Past competitions" tests={past} />
+            <PastTests title="Past Competitions" tests={past} />
           )}
           {Platform.OS !== "web" && <Rules grades={grades} />}
         </View>

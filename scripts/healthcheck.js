@@ -30,11 +30,13 @@ const FORMATS = [
 ];
 const GROUPS = 5;
 const QUIZ_LENGTH = 20;
+/** A quiz without a clock is shorter. */
+const UNTIMED_QUIZ_LENGTH = 10;
 const TIMEOUT = 30_000;
 const TABS = {
-  mental: "Mental math",
+  mental: "Mental Math",
   concepts: "Concepts",
-  problems: "Problem solving",
+  problems: "Problem Solving",
 };
 
 const env = require("../eas.json").build.production.env;
@@ -201,6 +203,25 @@ const expectQuestion = async (page, { question }, number) => {
   }
 };
 
+// A topic for members explains everything, but has no quiz for a visitor.
+const checkLock = (context, trick) =>
+  checkPage(
+    context,
+    `lock of ${trick.name}`,
+    `/practice/${trick.category_name}/${trick.name}`,
+    async (page) => {
+      await page.getByRole("heading", { name: trick.title }).first().waitFor();
+      await page.getByRole("button", { name: "See the Membership" }).waitFor();
+      const quizzes = page.getByRole("button", { name: /quiz$|^Practice$/i });
+      expect((await quizzes.count()) === 0, "a visitor can start a quiz");
+      const status = await page.evaluate(
+        async (url) => (await fetch(url)).status,
+        `${PROBLEM_SERVER}/generate/model/${trick.name}?amount=3`,
+      );
+      expect(status === 402, `the server answered ${status}, not 402`);
+    },
+  );
+
 // Takes a whole quiz, answers everything correctly and expects 100%.
 const takeQuiz = (context, trick, isPhone = false) =>
   checkPage(
@@ -208,6 +229,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
     `${isPhone ? "phone quiz" : "quiz"} ${trick.name}`,
     `/practice/${trick.category_name}/${trick.name}`,
     async (page) => {
+      const length = trick.timed ? QUIZ_LENGTH : UNTIMED_QUIZ_LENGTH;
       const responses = [];
       page.on("response", (response) => {
         if (
@@ -218,8 +240,17 @@ const takeQuiz = (context, trick, isPhone = false) =>
         }
       });
       await page.getByRole("heading", { name: trick.title }).first().waitFor();
-      await page.getByRole("button", { name: "5-minute quiz" }).click();
-      await page.getByText(`1 of ${QUIZ_LENGTH}`).waitFor();
+      await page
+        .getByRole("button", {
+          name: trick.timed ? "5-Minute Quiz" : "Quiz",
+          exact: true,
+        })
+        .click();
+      await page.getByText(`1 of ${length}`).waitFor();
+      expect(
+        (await page.getByRole("timer").count()) === (trick.timed ? 1 : 0),
+        trick.timed ? "the clock is missing" : "it has a clock",
+      );
       // Lets a second request start, which would change the questions.
       await page.waitForTimeout(5000);
       expect(
@@ -227,10 +258,10 @@ const takeQuiz = (context, trick, isPhone = false) =>
         `the quiz asked for problems ${responses.length} times`,
       );
       const { problems } = await responses[0].json();
-      validateProblems(problems, QUIZ_LENGTH);
+      validateProblems(problems, length);
 
       for (const [index, problem] of problems.entries()) {
-        await page.getByText(`${index + 1} of ${QUIZ_LENGTH}`).waitFor();
+        await page.getByText(`${index + 1} of ${length}`).waitFor();
         await expectQuestion(page, problem, index + 1);
         const typing = trick.typing[problem.name] ?? trick.typing["*"];
         await typeAnswer(page, problem, typing === "right-to-left", isPhone);
@@ -250,7 +281,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
 
         .first()
         .waitFor();
-      return `${QUIZ_LENGTH} questions answered, scored 100%`;
+      return `${length} questions answered, scored 100%`;
     },
   );
 
@@ -299,7 +330,7 @@ const main = async () => {
     return PROBLEM_SERVER;
   });
 
-  // Asking for the list also deletes sign-ups that no parent answered in 7 days,
+  // Asking for the list also deletes registrations that no parent answered in 7 days,
   // even when nobody opens the page.
   await check("tournaments", async () => {
     const { contests, math_contests } = await getJson(
@@ -343,7 +374,9 @@ const main = async () => {
   let firstInDrawer;
   await check("trick list", async () => {
     const [visible, families, all] = await Promise.all([
-      table("tricks_view?select=name,category_name,title,family,typing"),
+      table(
+        "tricks_view?select=name,category_name,title,family,typing,timed,for_members",
+      ),
       table("trick_families?select=name,display_name,tab&order=order"),
       table("mathgen_models_view?select=name"),
     ]);
@@ -459,7 +492,7 @@ const main = async () => {
       }
     };
     await Promise.all([work(), work(), work()]);
-    for (const url of ["/tournament/join", "/profile"]) {
+    for (const url of ["/parent", "/parent/ask", "/profile"]) {
       expect((await getText(url)).includes("noindex"), `${url} is listed`);
     }
     return `${tricks.length} trick pages`;
@@ -487,8 +520,8 @@ const main = async () => {
       ).tricks.map(({ name }) => name);
     const found = await search("32x25");
     expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);
-    const none = await search("237 × 64");
-    expect(!none.length, `237 × 64 finds ${none}`);
+    const none = await search("237 × 29");
+    expect(!none.length, `237 × 29 finds ${none}`);
   });
 
   await checkPage(context, "home page", "/", async (page) => {
@@ -506,7 +539,7 @@ const main = async () => {
     await page.getByRole("img", { name: /tricks work on/ }).waitFor();
     await input.fill("roman");
     await page.getByRole("link", { name: "Roman Numerals" }).click();
-    await page.getByRole("button", { name: "5-minute quiz" }).waitFor();
+    await page.getByRole("button", { name: "5-Minute Quiz" }).waitFor();
   });
   await checkPage(context, "sections", "/", async (page) => {
     for (const name of ["Tests", "Compete", "Progress"]) {
@@ -550,7 +583,7 @@ const main = async () => {
   });
   // The law asks for both, with a way to reach the owner.
   for (const [name, title] of [
-    ["privacy", "Privacy policy"],
+    ["privacy", "Privacy Policy"],
     ["support", "Help"],
   ]) {
     await checkPage(context, `${name} page`, `/${name}`, async (page) => {
@@ -565,9 +598,13 @@ const main = async () => {
   const isChoice = (trick) =>
     samples[trick.name]?.every(({ format }) => format === "multiplechoice");
   const day = centralDay();
+  // The others are for members.
+  const open = tricks.filter(
+    (trick) => samples[trick.name] && !trick.for_members,
+  );
   for (const list of [
-    tricks.filter((trick) => samples[trick.name] && !isChoice(trick)),
-    tricks.filter(isChoice),
+    open.filter((trick) => !isChoice(trick)),
+    open.filter(isChoice),
   ]) {
     if (list.length) await takeQuiz(context, list[day % list.length]);
   }
@@ -578,10 +615,10 @@ const main = async () => {
     isMobile: true,
     hasTouch: true,
   });
-  const withProblems = tricks.filter((trick) => samples[trick.name]);
-  if (withProblems.length) {
-    await takeQuiz(phone, withProblems[day % withProblems.length], true);
-  }
+  if (open.length) await takeQuiz(phone, open[day % open.length], true);
+
+  const locked = tricks.filter((trick) => trick.for_members);
+  if (locked.length) await checkLock(context, locked[day % locked.length]);
 
   await browser.close();
 

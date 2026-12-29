@@ -94,7 +94,13 @@ export interface LessonStep {
   soFar?: string;
   /** Pairs of digits in the problem that are multiplied, counted from 0. */
   arcs?: [number, number][];
+  /** The same for parts with more than one digit. Apps before 2027 don't show them. */
+  pairs?: [number[], number[]][];
 }
+
+/** What the arcs of a step join. */
+export const pairsOf = ({ arcs, pairs }: LessonStep) =>
+  pairs ?? arcs?.map(([from, to]): [number[], number[]] => [[from], [to]]);
 
 /** One way to work out a problem. */
 export interface Solution {

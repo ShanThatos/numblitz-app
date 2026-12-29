@@ -48,7 +48,7 @@ export default function TournamentTestScreen() {
   if (loading) return <View className="flex-1 bg-page" />;
   return (
     <TestScreen
-      title={isMath ? "General math" : "Number sense"}
+      title={isMath ? "General Math" : "Number Sense"}
       start={start}
       parent="/tournament"
     />

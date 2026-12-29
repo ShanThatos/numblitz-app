@@ -5,7 +5,8 @@ import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { IconButton } from "~/components/ui/IconButton";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
-import { useNavigation, useRouter } from "expo-router";
+import useGoBack from "~/hooks/use-go-back";
+import { useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 
@@ -17,10 +18,10 @@ const SignIn = () => (
         aria-level={2}
         className="text-center text-xl leading-7 font-bold"
       >
-        Sign up your student,{"\n"}or sign in
+        Sign Up or Sign In
       </Text>
       <Text className="text-center leading-[22px]">
-        For parents and teachers. See your student’s scores on any device.
+        New here? A parent’s permission comes next.
       </Text>
     </View>
     <SignInChoices />
@@ -32,24 +33,21 @@ const SignIn = () => (
 export default function AccountScreen() {
   const router = useRouter();
   const { session, loading } = useSession();
-  // Such as the results of a quiz, which lead here to keep the score.
-  const cameFrom = useNavigation().getParent();
+  // Back goes to the section before, or to a page such as the results of a quiz, which lead here to keep
+  // the score.
+  const goBack = useGoBack("/");
   return (
     <SectionPage
       narrow
       title="Account"
       hasAccountButton={false}
       before={
-        cameFrom?.canGoBack() && (
-          <IconButton
-            icon={ChevronLeft}
-            label="Back"
-            className="-ml-2"
-            onPress={() => {
-              cameFrom.goBack();
-            }}
-          />
-        )
+        <IconButton
+          icon={ChevronLeft}
+          label="Back"
+          className="-ml-2"
+          onPress={goBack}
+        />
       }
     >
       <View className="gap-7">

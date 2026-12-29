@@ -1,12 +1,11 @@
-import { useMaySell, useMembership } from "~/api/membership";
+import { useMaySell } from "~/api/membership";
 import { useSession } from "~/components/contexts/session";
-import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useRouter } from "expo-router";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 import { Said, TutorSaid } from "./Message";
 
 import type { TutorMessage } from "~/api/tutor";
@@ -109,11 +108,9 @@ const ExampleChat = () => (
   </View>
 );
 
-/** The only way in while nobody can pay is a code. Later the same button leads to the price. */
 const GetMembership = () => {
   const router = useRouter();
   const { session } = useSession();
-  const { data: membership } = useMembership();
   const maySell = useMaySell();
   return (
     <View className="gap-3">
@@ -127,9 +124,7 @@ const GetMembership = () => {
             router.push("/membership");
           }}
         >
-          {membership?.is_on || Platform.OS !== "web"
-            ? "See the membership"
-            : "Enter a membership code"}
+          See the Membership
         </Button>
       )}
       {!session && (
@@ -139,7 +134,7 @@ const GetMembership = () => {
             router.push("/profile");
           }}
         >
-          I’m a member. Sign in
+          I’m a Member. Sign In
         </Button>
       )}
     </View>
@@ -170,8 +165,8 @@ export function TutorIntro() {
       </Text>
     </>
   );
-  const page = (
-    <SectionPage title="Math tutor">
+  return (
+    <SectionPage title="Math Tutor">
       {wide ? (
         <View className="flex-row items-start gap-11">
           <View className="max-w-[440px] flex-1 gap-6">
@@ -190,12 +185,5 @@ export function TutorIntro() {
         </View>
       )}
     </SectionPage>
-  );
-  return (
-    <View className="flex-1 bg-page">
-      {wide && <SectionBar />}
-      {page}
-      {!wide && <SectionBar />}
-    </View>
   );
 }

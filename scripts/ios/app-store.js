@@ -139,7 +139,7 @@ FIND HELP FAST
 Type a problem or a topic, and see how to solve it.
 
 COMPETE EVERY WEEK
-For members: take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution. A parent signs up their student with an email address.
+For members: take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution.
 
 SEE YOUR PROGRESS
 Know which topics are done and which come next.

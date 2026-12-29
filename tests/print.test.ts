@@ -1,18 +1,13 @@
 import { PrintedTest, testCode } from "~/api/prints";
+import { toCurves } from "~/lib/print/outlines";
 import { withEquals } from "~/lib/print/page";
 import { Pdf } from "~/lib/print/pdf";
+import { blankLabels, keyAnswer, numberOf } from "~/lib/print/question";
 import elementaryMath from "~/lib/print/samples/elementary-math.json";
 import elementary from "~/lib/print/samples/elementary.json";
 import math from "~/lib/print/samples/math.json";
 import middle from "~/lib/print/samples/middle.json";
-import {
-  blankLabels,
-  keyAnswer,
-  numberOf,
-  printAll,
-  printKey,
-  printTest,
-} from "~/lib/print/test";
+import { fitOnSheet, printAll, printKey, printTest } from "~/lib/print/test";
 import { typeset } from "~/lib/print/typeset";
 
 jest.mock("~/lib/clients", () => ({ supabase: {} }));
@@ -205,6 +200,27 @@ test("fits a test on one sheet", () => {
   expect(printTest({ ...test80, questions: long })).toContain("/Count 2 ");
 });
 
+test("never prints a number sense test on more than two pages", () => {
+  // Far more than any real test: every question has four lines.
+  const longest = Array.from({ length: 80 }, () =>
+    question({
+      question:
+        "One pump can fill a pool in $12$ hours, another in $4$ hours, and a third one in $6$ hours. How many hours do all three pumps need to fill the pool together?",
+      units: "(mixed number)",
+      format: "mixed",
+    }),
+  );
+  expect(printTest({ ...test80, questions: longest })).toContain("/Count 2 ");
+  // It starts with the normal text, and gets smaller only if it has to.
+  const sizes = [0, 20, 50, 80].map((count) => {
+    const questions = longest.map((x, i) => (i < count ? x : question()));
+    return fitOnSheet(questions, 190)?.fit.size ?? 0;
+  });
+  expect(sizes[0]).toBe(11.5);
+  expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
+  expect(sizes[3]).toBeGreaterThan(5);
+});
+
 test("says exactly where each part of the file is", () => {
   for (const file of [printTest(test80), printAll(test80)]) {
     // One byte for each character, or the numbers would be wrong.
@@ -315,29 +331,43 @@ test("says which test it is and when it was made, on every page", () => {
 });
 
 test.each([
-  ["number_sense", "elementary", "Elementary test"],
-  ["number_sense", "middle", "Middle school test"],
-  ["math", "elementary", "Elementary math test"],
-  ["math", "middle", "Middle school math test"],
+  ["number_sense", "elementary", "Elementary Test"],
+  ["number_sense", "middle", "Middle School Test"],
+  ["math", "elementary", "Elementary Math Test"],
+  ["math", "middle", "Middle School Math Test"],
 ] as const)("names a %s test for %s school", (subject, level, footer) => {
   const test = {
     ...(subject === "math" ? mathTest() : test80),
     subject,
     level,
   };
-  const kind = subject === "math" ? "general math" : "number sense";
-  const school = level === "middle" ? "Middle school" : "Elementary";
+  const kind = subject === "math" ? "General Math" : "Number Sense";
+  const school = level === "middle" ? "Middle School" : "Elementary";
   const box = jest.spyOn(Pdf.prototype, "box");
   const file = printKey(test);
   const drawn = box.mock.calls
     .map(([{ shapes }]) => shapes.map(({ char }) => char).join(""))
     .join(" ");
   box.mockRestore();
-  expect(drawn).toContain(`${school} ${kind} test Test`);
+  expect(drawn).toContain(`Answer Key ${school} ${kind} Test Score`);
+  // Whoever finds the paper knows where it is from.
+  expect(drawn).toContain("NumBlitz");
+  expect(drawn.match(/numblitz\.app/g)?.length).toBeGreaterThan(1);
   expect(drawn).toContain(`${footer} 7F3A0, created`);
-  const title = `Answer key and solutions, ${school} ${kind} test 7F3A0`;
+  const title = `Answer Key and Solutions, ${school} ${kind} Test 7F3A0`;
   const codes = Array.from(title, (char) =>
     char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"),
   );
   expect(file).toContain(`<FEFF${codes.join("")}>`);
+});
+
+test("never writes an outline that some viewers would draw wrong", () => {
+  const pdf = new Pdf("Logo");
+  pdf.addPage();
+  const at = { x: 0, y: 0, scale: 1 };
+  expect(() => {
+    pdf.path("M0 0H10V10Z", at, { fill: 0 });
+  }).toThrow("toCurves");
+  pdf.path(toCurves("M0 0H10V10Z"), at, { fill: 0 });
+  expect(pdf.toString()).toContain("0 0 m 10 0 l 10 10 l h f*");
 });

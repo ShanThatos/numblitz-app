@@ -2,14 +2,15 @@ import { MathProblem } from "~/api/types";
 import { QuizResult } from "~/components/screens/quiz/QuizView";
 import { Platform } from "react-native";
 
-const KEY = "quiz-results";
+const KEY = "quiz-scores";
 const KEEP_FOR_MS = 30 * 60_000;
 
 export interface Quiz {
   /** Each quiz on this page has its own. */
   number: number;
   problems: MathProblem[];
-  isPractice: boolean;
+  /** Whether this page's quizzes have a clock. */
+  timed: boolean;
   startedAt: number;
   /** Before this quiz, so that the results can compare. */
   oldBest?: number;

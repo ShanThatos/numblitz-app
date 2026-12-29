@@ -1,9 +1,11 @@
 import { ReactNode, useState } from "react";
 import { useSolutions } from "~/api/steps";
 import { MathProblem } from "~/api/types";
+import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
+import { rangeText } from "~/lib/answers";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
@@ -97,15 +99,20 @@ const Mistake = ({
   number,
   mark,
   solutions,
+  isOpen,
+  onToggle,
 }: {
   problem: MathProblem;
   answer: string;
   number: number;
   mark: Mark;
   solutions?: Solution[] | null;
+  isOpen: boolean;
+  onToggle: () => void;
 }) => {
+  const { exact } = problem;
   const digits =
-    mark === "wrong" && !problem.units
+    mark === "wrong" && !problem.units && exact === undefined
       ? wrongDigits(answer, problem.answer)
       : null;
   return (
@@ -118,6 +125,11 @@ const Mistake = ({
           </ProblemText>
         </View>
       </View>
+      {problem.figure && (
+        <View className="pb-2">
+          <FigureView figure={problem.figure} centered />
+        </View>
+      )}
       <Line label="You">
         {mark === "skipped" ? (
           <Text className="text-lg font-medium">No answer</Text>
@@ -139,14 +151,22 @@ const Mistake = ({
           <Digits digits={digits.map(({ expected }) => ({ text: expected }))} />
         ) : (
           <ProblemText size={24} weight={700} align="right">
-            {written(problem, problem.answer)}
+            {`${exact === undefined ? "" : "≈ "}${written(problem, problem.answer)}`}
           </ProblemText>
         )}
       </Line>
+      {exact !== undefined && (
+        <Text className="text-[15px] text-soft">{rangeText(exact)}</Text>
+      )}
       {solutions && (
         <Appear from="still">
           <View className="-mb-2 pt-1">
-            <WorkedSteps solutions={solutions} problem={problem.question} />
+            <WorkedSteps
+              solutions={solutions}
+              problem={problem.question}
+              isOpen={isOpen}
+              onToggle={onToggle}
+            />
           </View>
         </Appear>
       )}
@@ -175,7 +195,12 @@ export function Review({
 }: ReviewProps) {
   const colors = useColors();
   const [showAll, setShowAll] = useState(false);
-  const [showRight, setShowRight] = useState(false);
+  // The number of a mistake with its steps, or the right answers: one at a time.
+  const [open, setOpen] = useState<number | "right">();
+  const showRight = open === "right";
+  const toggle = (what: number | "right") => {
+    setOpen(open === what ? undefined : what);
+  };
   const indexes = problems.map((_, i) => i);
   const byMark = (mark: Mark) => indexes.filter((i) => marks[i] === mark);
   const right = byMark("right");
@@ -195,7 +220,7 @@ export function Review({
       {!!mistakes.length && (
         <View className="gap-2.5">
           <Text role="heading" aria-level={2} className="text-xl font-bold">
-            Problems you missed
+            Problems You Missed
           </Text>
           {shown.map((i, at) => (
             <Appear key={i} delay={(at % SHOWN_AT_FIRST) * 50}>
@@ -205,6 +230,10 @@ export function Review({
                 number={i + 1}
                 mark={marks[i]}
                 solutions={solutions[at]}
+                isOpen={open === i}
+                onToggle={() => {
+                  toggle(i);
+                }}
               />
             </Appear>
           ))}
@@ -217,7 +246,7 @@ export function Review({
               }}
             >
               <Text className="font-semibold">
-                See the other {mistakes.length - shown.length}
+                See the Other {mistakes.length - shown.length}
               </Text>
             </Pressable>
           )}
@@ -230,7 +259,7 @@ export function Review({
             aria-expanded={showRight}
             className="h-14 flex-row items-center justify-between active:opacity-70"
             onPress={() => {
-              setShowRight(!showRight);
+              toggle("right");
             }}
           >
             <Text className="text-[17px] font-bold">
@@ -249,6 +278,11 @@ export function Review({
                 <MarkNumber number={i + 1} mark="right" />
                 <View className="flex-1">
                   <ProblemText size={18}>{problems[i].question}</ProblemText>
+                  {problems[i].figure && (
+                    <View className="py-2">
+                      <FigureView figure={problems[i].figure} size={13} />
+                    </View>
+                  )}
                 </View>
                 <ProblemText size={18} weight={700}>
                   {written(problems[i], problems[i].answer)}

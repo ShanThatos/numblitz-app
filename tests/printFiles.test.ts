@@ -14,7 +14,7 @@ jest.mock("~/api/prints", () => ({
 // Jest can't load code later, as the page does.
 const mockPrint = { test: printTest, key: printKey, all: printAll };
 jest.mock("~/lib/print/draw", () => ({
-  drawFile: (file: prints.PrintFile, test: prints.PrintedTest) =>
+  drawFile: (file: keyof typeof mockPrint, test: prints.PrintedTest) =>
     Promise.resolve(mockPrint[file](test)),
 }));
 

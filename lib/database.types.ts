@@ -200,19 +200,25 @@ export type Database = {
       };
       trick_families: {
         Row: {
+          about: string;
           display_name: string;
+          elementary_about: string | null;
           name: string;
           order: number;
           tab: string;
         };
         Insert: {
+          about: string;
           display_name: string;
+          elementary_about?: string | null;
           name: string;
           order: number;
           tab: string;
         };
         Update: {
+          about?: string;
           display_name?: string;
+          elementary_about?: string | null;
           name?: string;
           order?: number;
           tab?: string;
@@ -227,6 +233,9 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          section: string | null;
+          short: string | null;
+          timed: boolean;
           title: string;
           typing: Json;
         };
@@ -237,6 +246,9 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          section?: string | null;
+          short?: string | null;
+          timed?: boolean;
           title: string;
           typing?: Json;
         };
@@ -247,6 +259,9 @@ export type Database = {
           order?: number;
           lesson?: Json | null;
           page?: Json;
+          section?: string | null;
+          short?: string | null;
+          timed?: boolean;
           title?: string;
           typing?: Json;
         };
@@ -364,12 +379,16 @@ export type Database = {
           elementary: string | null;
           example: string;
           family: string;
+          for_members: boolean;
           id: number;
           inside: string | null;
           name: string;
           order: number;
           lesson: Json | null;
           page: Json;
+          section: string | null;
+          short: string | null;
+          timed: boolean;
           title: string;
           topics: Json;
           typing: Json;
@@ -404,9 +423,17 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
-      my_sections: {
+      my_deletion_email: {
         Args: Record<PropertyKey, never>;
-        Returns: string[];
+        Returns: string | null;
+      };
+      my_parent_email: {
+        Args: Record<PropertyKey, never>;
+        Returns: string | null;
+      };
+      send_feedback: {
+        Args: { message: string; page: string; app: string };
+        Returns: undefined;
       };
       take_device_scores: {
         Args: { best: Json };

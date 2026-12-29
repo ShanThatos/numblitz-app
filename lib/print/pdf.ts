@@ -21,14 +21,20 @@ const nums = (...values: number[]) => values.map(num).join(" ");
 const hex = (code: number, digits: number) =>
   code.toString(16).padStart(digits, "0").toUpperCase();
 
+/** How many numbers each command of an outline takes. */
+const TAKES: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
+
 /** An outline, as PDF commands, and the corners of a rectangle around it. */
 const readOutline = (path: string) => {
   const xs: number[] = [];
   const ys: number[] = [];
   let [x, y] = [0, 0];
-  const commands = [...path.matchAll(/([MLQCZ])([^MLQCZ]*)/g)].map(
+  const commands = [...path.matchAll(/([a-z])([^a-z]*)/gi)].map(
     ([, name, text]) => {
       const points = (text.match(/-?[\d.]+/g) ?? []).map(Number);
+      // Some viewers guess what a wrong command means, and others draw nonsense.
+      if (points.length !== TAKES[name])
+        throw new Error(`can't draw ${name}${text}: use toCurves first`);
       xs.push(...points.filter((_, i) => i % 2 === 0));
       ys.push(...points.filter((_, i) => i % 2 === 1));
       const [startX, startY] = [x, y];
@@ -70,6 +76,14 @@ const readOutline = (path: string) => {
   };
 };
 
+/** 0 is black and 1 is white. Without a gray, that part isn't painted. */
+export interface Paint {
+  fill?: number;
+  stroke?: number;
+  width?: number;
+  dash?: number[];
+}
+
 interface Glyph {
   char: string;
   width: number;
@@ -78,6 +92,7 @@ interface Glyph {
 
 export class Pdf {
   private pages: string[][] = [];
+  private current = -1;
   private glyphs: Glyph[] = [];
   /** Where each outline is in `glyphs`. */
   private found = new Map<string, number>();
@@ -85,12 +100,30 @@ export class Pdf {
   constructor(private title: string) {}
 
   addPage() {
-    this.pages.push([]);
+    this.current = this.pages.push([]) - 1;
   }
 
-  /** On the latest page, as everything below. */
+  get count() {
+    return this.pages.length;
+  }
+
+  /** Back to an earlier page, counted from 0, such as for its number. */
+  goTo(page: number) {
+    this.current = page;
+  }
+
+  /** On the current page, as everything below. */
   private write(command: string) {
-    this.pages[this.pages.length - 1].push(command);
+    this.pages[this.current].push(command);
+  }
+
+  /** Everything that `drawIt` draws gets this much larger or smaller, and so do its places. */
+  scaled(scale: number, drawIt: () => void) {
+    this.write(
+      `q ${nums(scale, 0, 0, scale, 0, PAGE.height * (1 - scale))} cm`,
+    );
+    drawIt();
+    this.write("Q");
   }
 
   private glyph(glyph: Glyph) {
@@ -101,8 +134,14 @@ export class Pdf {
     return this.glyphs.push(glyph) - 1;
   }
 
-  /** `y` is where the baseline is. */
-  box(box: Box, x: number, y: number, size: number) {
+  /** `y` is where the baseline is. `gray` is 0 for black and 1 for white. */
+  box(box: Box, x: number, y: number, size: number, gray = 0) {
+    if (gray) this.write(`q ${num(gray)} g`);
+    this.shapes(box, x, y, size);
+    if (gray) this.write("Q");
+  }
+
+  private shapes(box: Box, x: number, y: number, size: number) {
     for (const shape of box.shapes) {
       const scale = shape.scale * size;
       const left = x + shape.x * size;
@@ -150,12 +189,46 @@ export class Pdf {
       this.box(box, x + left * size, y + baseline * size, size);
   }
 
+  /** An outline with only M, L, Q, C and Z. `x` and `y` are where its own 0, 0 goes. */
+  path(
+    path: string,
+    { x, y, scale }: { x: number; y: number; scale: number },
+    { fill, stroke, width = 1, dash }: Paint,
+  ) {
+    if (fill === undefined && stroke === undefined) return;
+    // Upside down, because y goes down here.
+    const matrix = nums(scale, 0, 0, -scale, x, PAGE.height - y);
+    const paint = [
+      fill === undefined ? "" : `${num(fill)} g`,
+      stroke === undefined
+        ? ""
+        : `${num(stroke)} G ${num(width)} w 1 j 1 J [${dash ? nums(...dash) : ""}] 0 d`,
+    ].join(" ");
+    const end = stroke === undefined ? "f*" : fill === undefined ? "S" : "B*";
+    this.write(
+      `q ${matrix} cm ${paint} ${readOutline(path).commands} ${end} Q`,
+    );
+  }
+
+  /** A filled rectangle. */
+  shade(x: number, y: number, width: number, height: number, gray: number) {
+    const area = nums(x, PAGE.height - y, width, -height);
+    this.write(`q ${num(gray)} g ${area} re f Q`);
+  }
+
   line(x: number, y: number, width: number, thickness = 0.7) {
     this.write(`${nums(x, PAGE.height - y, width, -thickness)} re f`);
   }
 
-  frame(x: number, y: number, width: number, height: number) {
-    this.write(`0.7 w ${nums(x, PAGE.height - y, width, -height)} re S`);
+  /** Upright. */
+  rule(x: number, y: number, height: number, thickness = 0.7) {
+    this.write(`${nums(x, PAGE.height - y, thickness, -height)} re f`);
+  }
+
+  frame(x: number, y: number, width: number, height: number, thickness = 0.7) {
+    this.write(
+      `${num(thickness)} w ${nums(x, PAGE.height - y, width, -height)} re S`,
+    );
   }
 
   /** The whole file. It has only ASCII characters. */

@@ -1,26 +1,28 @@
 # converting_between_bases
 > Each place of a number is worth a power of its base.
-inside To and from base 10
-find number bases, base 2, base 3, base 4, base 5, base 6, base 7, base 8, base 9, base 12, binary, base ten
-## The idea
+inside To and from base 10, unknown bases
+find number bases, base 2, base 3, base 4, base 5, base 6, base 7, base 8, base 9, base 12, base 16, binary, octal, hexadecimal, base ten
+## What a Base Is
 = 25_6 = 2 × 6 + 5 = 17
 chart count
-learn Why do we count in tens?
+learn Why Do We Count in Tens?
 say Probably because we have ten fingers. After 9 we write 10: one group of ten, and no ones. The **base** is the size of that group.
-learn Base 6 counts in sixes
-say After 5 comes 10, which now means one six and no ones. So 25_6 is 2 sixes and 5 ones.
+learn Base 6 Counts in Sixes
+say The small number tells you the base. Base 6 has only the digits 0 to 5. After 5 comes 10, which now means one six and no ones. So 25_6 is 2 sixes and 5 ones.
 show 2 × 6 + 5 = 17
-learn Each place is a bigger group
-say In base 10 the places are ones, tens and hundreds. In base 6 they are ones, sixes and thirty-sixes. Each place is the base times the one before.
+learn Each Place Is a Bigger Group
+say In base 10 the places are worth 1, 10 and 100. In base 6 they are worth 1, 6 and 36. Start with 1 on the right, and multiply by the base each time.
 show 125_6 = 1 × 36 + 2 × 6 + 5 = 53
-## To base 10
+learn Names to Memorize
+say Base 2 is called **binary**, base 8 is **octal**, and base 16 is **hexadecimal**. Bases above 10 need more digits, so they use letters: A is 10, B is 11, and so on. Base 16 goes up to F, which is 15.
+## To Base 10
 = $abc_{n} = a \times n^2 + b \times n + c$
 picture places
 ? Write 125_6 in base 10 ==> 53
 check from(125,6)
 1. Number the places from the right: 0, 1, 2, …
 - 5: place 0 ; 2: place 1 ; 1: place 2
-2. Multiply each digit by the base to that power.
+2. Multiply each digit by the base to that power. The base to the power 0 is 1.
 - 5 × 6^0 = 5 ; 2 × 6^1 = 12 ; 1 × 6^2 = 36
 3. Add. In your head, add as you go.
 - 5 + 12 + 36 = 53
@@ -34,16 +36,16 @@ check from(2374,9)
 - 4: place 0 ; 7: place 1 ; 3: place 2 ; 2: place 3
 - 4 × 9^0 = 4 ; 7 × 9^1 = 63 ; 3 × 9^2 = 243 ; 2 × 9^3 = 1458
 - 4 + 63 + 243 + 1458 = 1768
-## From base 10
+## From Base 10
 = Divide by the base. Write the remainder. Repeat.
 rtl
 ? Write 204 in base 5 ==> 1304_5
 check 204
 1. Divide the number by the base.
 - 204 ÷ 5 = 40R4
-2. Write the remainder.
+2. Write the remainder. The digits go from right to left.
 - w 4
-3. Repeat with the whole number, until it is 0.
+3. Divide the quotient in the same way, until it is 0.
 - 40 ÷ 5 = 8R0 ; w 0 ; 8 ÷ 5 = 1R3 ; w 3 ; 1 ÷ 5 = 0R1 ; w 1
 + Two digits : Write 59 in base 8 ==> 73_8
 check 59
@@ -55,7 +57,70 @@ check 289
 - 289 ÷ 3 = 96R1
 - w 1
 - 96 ÷ 3 = 32R0 ; w 0 ; 32 ÷ 3 = 10R2 ; w 2 ; 10 ÷ 3 = 3R1 ; w 1 ; 3 ÷ 3 = 1R0 ; w 0 ; 1 ÷ 3 = 0R1 ; w 1
-tip To go from one base to another, go through base 10. Bases 2, 4 and 8, or 3 and 9, have a shortcut. See Special Base Conversions.
+why 204 makes 40 groups of 5, and 4 ones are left. So 4 is the ones digit. Then the 40 groups are put into bigger groups in the same way.
+tip Is it split into places already? Then just read off the digits: 2 × 125 + 3 × 25 + 4 is 2304_5. There are no fives, so their place gets a 0.
+## Base to Base
+find from base 6 to base 4, two bases
+= Go through base 10
+? Write 34_6 in base 4 ==> 112_4
+check from(34,6)
+1. Change it to base 10.
+- 3 × 6 + 4 = 22
+2. Divide by the new base until you reach 0.
+- 22 ÷ 4 = 5R2 ; 5 ÷ 4 = 1R1 ; 1 ÷ 4 = 0R1
+3. Read the remainders from the last to the first.
+- 112_4
++ Three digits : Write 201_3 in base 7 ==> 25_7
+check from(201,3)
+- 2 × 9 + 0 × 3 + 1 = 19
+- 19 ÷ 7 = 2R5 ; 2 ÷ 7 = 0R2
+- 25_7
++ To base 2 : Write 23_9 in base 2 ==> 10101_2
+check from(23,9)
+- 2 × 9 + 3 = 21
+- 21 ÷ 2 = 10R1 ; 10 ÷ 2 = 5R0 ; 5 ÷ 2 = 2R1 ; 2 ÷ 2 = 1R0 ; 1 ÷ 2 = 0R1
+- 10101_2
+tip Bases 2, 4 and 8, or 3 and 9, have a shortcut. See Special Base Conversions.
+## Find the Base
+find unknown base, missing base, which base
+= $12_{b} = 1 \times b + 2$
+? If $25_{b} = 17$, what is $b$? ==> 6
+check range(6,10).find(b=>from(25,b)===17)
+1. Write what each place is worth, with $b$ for the base.
+- $2b + 5 = 17$
+2. Solve for $b$.
+- $2b = 12$, so $b = 6$
++ Three digits: factor out $b$ : If $132_{b} = 42$, what is $b$? ==> 5
+check range(4,10).find(b=>from(132,b)===42)
+- $b^2 + 3b + 2 = 42$
+- $b^2 + 3b = 40$ ; $b(b + 3) = 40 = 5 \times 8$, so $b = 5$
++ The smallest base: look at the largest digit : What is the smallest base in which 3602 can be a number? ==> 7
+check Math.max(3,6,0,2)+1
+- The largest digit is 6
+- A digit is always less than the base, so 7
+## Fractions
+find decimals in other bases, places after the point
+= $.ab_{n} = \frac{a}{n} + \frac{b}{n^2}$
+learn After the Point
+say In base 10, the places after the point are tenths and hundredths. In base 5 they are fifths and twenty-fifths.
+? Write $.13_{5}$ in base 10, as a fraction ==> {8/25}
+check from(13,5)/25
+1. Find what each place is worth.
+- {1/5} and {1/25}
+2. Multiply each digit by its place.
+- {1/5} and {3/25}
+3. Add them with the same denominator.
+- {5/25} + {3/25} = {8/25}
++ Simplify at the end : Write $.4_{6}$ in base 10, as a fraction ==> {2/3}
+check 4/6
+- {1/6}
+- 4 × {1/6} = {4/6}
+- {4/6} = {2/3}
++ Base 2 : Write $.101_{2}$ in base 10, as a fraction ==> {5/8}
+check from(101,2)/8
+- {1/2}, {1/4} and {1/8}
+- {1/2}, 0 and {1/8}
+- {4/8} + {1/8} = {5/8}
 
 # special_base_conversions
 > Switch between bases 2, 4 and 8, or 3 and 9, one group of digits at a time.
@@ -72,6 +137,7 @@ check from(1100111,2)
 2. Turn each group into one digit. Write it down.
 - $11 \rightarrow 3$ ; s 3 ; $01 \rightarrow 1$ ; s 1 ; $10 \rightarrow 2$ ; s 2 ; $1 \rightarrow 1$ ; s 1
 table Groups : 00 > 0 ; 01 > 1 ; 10 > 2 ; 11 > 3
+why In a group of 2 digits, the places are worth 2 and 1. So a group is worth 0 to 3, and those are just the digits of base 4. $11 \rightarrow 2 + 1 = 3$
 + Every group is full : 101110_2 in base 4 ==> 232_4
 check from(101110,2)
 - $10\ \ 11\ \ 10$
@@ -108,6 +174,8 @@ check from(10111001,2)
 - $10\ \ 111\ \ 001$
 2. Turn each group into one digit. Write it down.
 - $001 \rightarrow 1$ ; s 1 ; $111 \rightarrow 7$ ; s 7 ; $10 \rightarrow 2$ ; s 2
+why In a group of 3 digits, the places are worth 4, 2 and 1. So a group is worth 0 to 7, just the digits of base 8. $101 \rightarrow 4 + 1 = 5$
+tip Memorize this table, and you can go from base 2 to base 8 and back at once.
 table Groups : 000 > 0 ; 001 > 1 ; 010 > 2 ; 011 > 3 ; 100 > 4 ; 101 > 5 ; 110 > 6 ; 111 > 7
 + Every group is full : 110101_2 in base 8 ==> 65_8
 check from(110101,2)
@@ -135,6 +203,7 @@ check from(64,8)
 check from(305,8)
 - $3 \rightarrow 011$ ; $0 \rightarrow 000$ ; $5 \rightarrow 101$
 - $\cancel{0}11\ \ 000\ \ 101$
+tip From base 4 to base 8, or back, go through base 2.
 ## 3 → 9
 = 3^2 = 9, so 2 digits become 1
 groups 22 > 8 , 01 > 1 , 20 > 6
@@ -145,6 +214,7 @@ check from(220120,3)
 - $22\ \ 01\ \ 20$
 2. Turn each group into one digit. Write it down.
 - $20 \rightarrow 6$ ; s 6 ; $01 \rightarrow 1$ ; s 1 ; $22 \rightarrow 8$ ; s 8
+why In a group of 2 digits, the places are worth 3 and 1. So a group is worth 0 to 8, just the digits of base 9. $21 \rightarrow 6 + 1 = 7$
 table Groups : 00 > 0 ; 01 > 1 ; 02 > 2 ; 10 > 3 ; 11 > 4 ; 12 > 5 ; 20 > 6 ; 21 > 7 ; 22 > 8
 + One digit is left over : 21102_3 in base 9 ==> 242_9
 check from(21102,3)
@@ -175,7 +245,7 @@ check from(302,9)
 
 # addition_subtraction_bases
 > Add and subtract as usual, but carry and borrow the base instead of 10.
-inside Different bases too
+inside Carrying, borrowing, mixed bases
 find adding in other bases, subtracting in other bases, base arithmetic
 ## Adding
 = Divide each sum by the base: write the remainder, carry the rest
@@ -195,6 +265,10 @@ rtl
 + Three digits : 246_8 + 135_8 ==> 403_8
 - 6 + 5 = 11 ; 11 ÷ 8 = 1R3 ; w 3 1
 - 4 + 3 + [1] = 8 ; 8 ÷ 8 = 1R0 ; w 0 1 ; 2 + 1 + [1] = 4 ; w 4
++ Three numbers: you may carry 2 : 45_6 + 34_6 + 25_6 ==> 152_6
+- 5 + 4 + 5 = 14 ; 14 ÷ 6 = 2R2 ; w 2 2
+- 4 + 3 + 2 + [2] = 11 ; 11 ÷ 6 = 1R5 ; w 15
+why In base 10, ten ones make a new ten. In base 9, nine ones make a new group. So 15 ones are 1 group of nine, which you carry, and 6 ones.
 ## Subtracting
 = Too small? Borrow the base
 picture subcol : In base 5
@@ -210,7 +284,11 @@ rtl
 + Borrow once : 52_7 − 16_7 ==> 33_7
 - 2 is less than 6: borrow 7 ; 2 + 7 − 6 = 3 ; w 3
 - 5 is now 4 ; 4 − 1 = 3 ; w 3
-## Different bases
++ A 0 has nothing to lend: it borrows first : 302_5 − 14_5 ==> 233_5
+- 2 is less than 4: borrow 5 ; 2 + 5 − 4 = 3 ; w 3
+- 0 borrows 5 and lends 1: 0 + 5 − 1 = 4 ; 4 − 1 = 3 ; w 3 ; 3 is now 2 ; w 2
+why In base 5, a 1 in the next place is a group of five. So when you borrow it, you get 5 more.
+## Different Bases
 = Go through base 10
 ? 21_3 + 14_5, in base 4 ==> 100_4
 check 16
@@ -230,3 +308,60 @@ check 18
 - 111_2 = 7 ; 23_4 = 11
 - 7 + 11 = 18
 - 18
+
+# multiply_divide_bases
+> Multiply and divide as usual, but carry when you reach the base, not 10.
+inside 23₅ × 4₅, 132₅ ÷ 3₅
+find multiplying in other bases, dividing in other bases
+## Multiply
+= Divide each product by the base: write the remainder, carry the rest
+rtl
+? 23_5 × 4_5 ==> 202_5
+1. Multiply the last digit. Divide by the base. Write the remainder and carry the rest.
+- 3 × 4 = 12 ; 12 ÷ 5 = 2R2 ; w 2 2
+2. Multiply the next digit, and add what you carried. At the front, write it all.
+- 2 × 4 + [2] = 10 ; 10 ÷ 5 = 2R0 ; w 20
++ Base 8 : 35_8 × 6_8 ==> 256_8
+- 5 × 6 = 30 ; 30 ÷ 8 = 3R6 ; w 6 3
+- 3 × 6 + [3] = 21 ; 21 ÷ 8 = 2R5 ; w 25
++ Base 4 : 32_4 × 3_4 ==> 222_4
+- 2 × 3 = 6 ; 6 ÷ 4 = 1R2 ; w 2 1
+- 3 × 3 + [1] = 10 ; 10 ÷ 4 = 2R2 ; w 22
+why 12 ones are 2 groups of five and 2 ones. The groups belong in the next place, so you carry them.
+## Two Digits by Two Digits
+find FOIL in other bases
+= FOIL from the right: last, outer + inner, first
+rtl
+? 23_5 × 14_5 ==> 432_5
+1. Multiply the last digits. Write the remainder and carry the rest.
+- 3 × 4 = 12 ; 12 ÷ 5 = 2R2 ; w 2 2
+2. Multiply the outer digits and the inner digits. Add them and the carry.
+- 2 × 4 + 3 × 1 + [2] = 13 ; 13 ÷ 5 = 2R3 ; w 3 2
+3. Multiply the first digits, and add the carry. At the front, write it all.
+- 2 × 1 + [2] = 4 ; w 4
++ Base 8 : 35_8 × 21_8 ==> 755_8
+- 5 × 1 = 5 ; w 5
+- 3 × 1 + 5 × 2 = 13 ; 13 ÷ 8 = 1R5 ; w 5 1
+- 3 × 2 + [1] = 7 ; w 7
++ Four digits in the answer : 32_4 × 23_4 ==> 2122_4
+- 2 × 3 = 6 ; 6 ÷ 4 = 1R2 ; w 2 1
+- 3 × 3 + 2 × 2 + [1] = 14 ; 14 ÷ 4 = 3R2 ; w 2 3
+- 3 × 2 + [3] = 9 ; 9 ÷ 4 = 2R1 ; w 21
+## Divide
+= Next, divide: remainder × base + next digit
+? 132_5 ÷ 3_5 ==> 24_5
+1. Start from the left. If the digit is too small, take the next one too. Divide, and keep the remainder.
+- 13_5 = 1 × 5 + 3 = 8 ; 8 ÷ 3 = 2R2 ; w 2
+2. Multiply the remainder by the base, and add the next digit.
+- 2 × 5 + 2 = 12
+3. Divide again.
+- 12 ÷ 3 = 4 ; w 4
++ Base 7 : 246_7 ÷ 4_7 ==> 45_7
+- 24_7 = 2 × 7 + 4 = 18 ; 18 ÷ 4 = 4R2 ; w 4
+- 2 × 7 + 6 = 20
+- 20 ÷ 4 = 5 ; w 5
++ Base 6 : 213_6 ÷ 3_6 ==> 43_6
+- 21_6 = 2 × 6 + 1 = 13 ; 13 ÷ 3 = 4R1 ; w 4
+- 1 × 6 + 3 = 9
+- 9 ÷ 3 = 3 ; w 3
+tip Check by multiplying back in the same base. Or change both numbers to base 10, divide, and change back.

@@ -187,7 +187,7 @@
     },
     {
       "rtl": false,
-      "name": "percent_of_number",
+      "name": "discounts_tax_tips",
       "units": "",
       "answer": "$4.00$",
       "format": "money",
@@ -294,7 +294,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "A right triangle has legs of $15$ cm and $8$ cm. How long is its hypotenuse?"
+      "question": "The legs of a right triangle are $15$ cm and $8$ cm. How long is the hypotenuse?"
     },
     {
       "rtl": false,
@@ -345,7 +345,7 @@
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "An isosceles triangle has a vertex angle of $82$°. How big is each base angle?"
+      "question": "In an isosceles triangle, the vertex angle is $82$°. How big is each base angle?"
     },
     {
       "rtl": false,
@@ -379,7 +379,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "$5625$",
       "format": "number",
@@ -541,7 +541,7 @@
     },
     {
       "rtl": false,
-      "name": "right_triangles",
+      "name": "special_right_triangles",
       "units": "ft",
       "answer": "$34$",
       "format": "number",
@@ -551,7 +551,7 @@
     },
     {
       "rtl": false,
-      "name": "exponent_rules",
+      "name": "remainders",
       "units": "",
       "answer": "$9$",
       "format": "number",
@@ -612,7 +612,7 @@
     },
     {
       "rtl": false,
-      "name": "solving_for_x",
+      "name": "functions",
       "units": "",
       "answer": "$7$",
       "format": "number",
@@ -622,7 +622,7 @@
     },
     {
       "rtl": false,
-      "name": "quadratic_roots",
+      "name": "vietas_formulas",
       "units": "",
       "answer": "$-3$",
       "format": "number",
@@ -723,13 +723,13 @@
     },
     {
       "rtl": false,
-      "name": "angles_polygons",
+      "name": "clock_angles",
       "units": "°",
       "answer": "$164$",
       "format": "number",
       "choices": null,
       "any_form": true,
-      "question": "What is the smaller angle between the hands of a clock at 3:52?"
+      "question": "At 3:52, how big is the smaller angle between the hands of a clock?"
     },
     {
       "rtl": false,
@@ -783,7 +783,7 @@
     },
     {
       "rtl": false,
-      "name": "counting_probability",
+      "name": "probability",
       "units": "(fraction)",
       "answer": "$\\frac{7}{12}$",
       "format": "fraction",
@@ -823,7 +823,7 @@
             "math": ["$760 - 513 = 247$"]
           },
           {
-            "do": "You take away more than there is, so the answer is below zero.",
+            "do": "You subtract more than there is, so the answer is below zero.",
             "math": ["$513 - 760 = -247$"]
           }
         ]
@@ -854,7 +854,7 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "Know this one by heart.",
+            "do": "Memorize this one.",
             "math": ["$\\frac{2}{5} = .4 = 40\\%$"]
           }
         ]
@@ -887,7 +887,7 @@
         "name": "Roman Numerals",
         "steps": [
           {
-            "do": "Split it into groups, and add up what the letters are worth. A letter before a bigger one is taken away from it.",
+            "do": "Split it into groups, and add up what the letters are worth. Subtract a letter that stands before a bigger one.",
             "math": [
               "$\\text{M} = 1000$",
               "$\\text{CC} = 100 + 100 = 200$",
@@ -949,7 +949,7 @@
         "name": "Adding & Subtracting Fractions",
         "steps": [
           {
-            "do": "Give the fractions the same bottom. 2 and 7 both go into 14.",
+            "do": "Give the fractions the same denominator. 2 and 7 both go into 14.",
             "math": [
               "$\\frac{1}{2} = \\frac{7}{14}$ and $\\frac{6}{7} = \\frac{12}{14}$"
             ]
@@ -1005,38 +1005,41 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
             "math": [
               "$6 \\times 8 = 48$",
               "Write $\\underline{8}$, carry $\\boxed{4}$"
-            ]
+            ],
+            "soFar": "___[8]"
           },
           {
-            "do": "**Cross:** multiply the two outside digits, then the two inside digits, and add. Add the carry.",
+            "do": "**Cross:** multiply the two outside digits, then the two inside digits. Add both products and the carry.",
             "math": [
-              "$3 \\times 8 = 24$ and $6 \\times 2 = 12$",
-              "$24 + 12 = 36$",
-              "$36 + \\boxed{4} = 40$",
+              "$3 \\times 8 = 24$",
+              "$6 \\times 2 = 12$",
+              "$24 + 12 + \\boxed{4} = 40$",
               "Write $\\underline{0}$, carry $\\boxed{4}$"
-            ]
+            ],
+            "soFar": "__[0]8"
           },
           {
             "do": "**Tens:** multiply the tens digits, and add the carry.",
             "math": [
               "$3 \\times 2 = 6$",
               "$6 + \\boxed{4} = 10$",
-              "Write $\\underline{10}$. That makes $1008$"
-            ]
+              "Write $\\underline{10}$"
+            ],
+            "soFar": "[10]08"
           }
         ]
       }
     ],
     [
       {
-        "name": "Percent of a Number",
+        "name": "Discounts, Sales Tax & Tips",
         "steps": [
           {
             "do": "10% is a tenth, so divide by 10.",
@@ -1086,9 +1089,7 @@
     [
       {
         "name": "Cubes & Higher Powers",
-        "steps": [
-          { "do": "Know this one by heart.", "math": ["$8^{3} = 512$"] }
-        ]
+        "steps": [{ "do": "Memorize this one.", "math": ["$8^{3} = 512$"] }]
       }
     ],
     [
@@ -1096,12 +1097,12 @@
         "name": "Fractions, Decimals & Percents",
         "steps": [
           {
-            "do": "16 is 2 times 8, so $\\frac{1}{16}$ is half of $\\frac{1}{8}$, which is .125.",
-            "math": ["$.125 \\div 2 = .0625$"]
+            "do": "Start from the fraction with 1 in the numerator. Divide 1 by 16.",
+            "math": ["$\\frac{1}{16} = 1 \\div 16 = .0625$"]
           },
           {
-            "do": "Multiply by the top, 11.",
-            "math": ["$11 \\times .0625 = .6875$"]
+            "do": "Multiply by the numerator, 11.",
+            "math": ["$.0625 \\times 11 = .6875$"]
           }
         ]
       }
@@ -1133,7 +1134,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Combinations & Permutations",
         "steps": [
           {
             "do": "Each of the 7 roads to Pine Hill can be followed by any of the 4 roads after it. So multiply.",
@@ -1144,10 +1145,10 @@
     ],
     [
       {
-        "name": "Right Triangles",
+        "name": "Pythagorean Theorem",
         "steps": [
           {
-            "do": "This is the 8-15-17 triangle. It is one to know by heart.",
+            "do": "This is the 8-15-17 triangle. It is one to memorize.",
             "math": ["$8^2 + 15^2 = 17^2$, so the hypotenuse is $17$"]
           }
         ]
@@ -1266,7 +1267,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "Factor the perfect square: half of 16 is 8, and $8^2 = 64$.",
@@ -1304,7 +1305,7 @@
     ],
     [
       {
-        "name": "Arithmetic Sequence Nth Term",
+        "name": "Nth Term of a Sequence",
         "steps": [
           {
             "do": "The $n$th term is $a + (n - 1)d$. Here $a = 5$ is the first term, $d = 17 - 5 = 12$ is the step, and $n = 6$.",
@@ -1358,7 +1359,7 @@
       {
         "steps": [
           {
-            "do": "Take the square root of the top and of the bottom.",
+            "do": "Take the square root of the numerator and of the denominator.",
             "math": ["$7^2 = 49$ and $3^2 = 9$, so the roots are 7 and 3"]
           },
           {
@@ -1373,11 +1374,11 @@
         "name": "Sum of 1 to n",
         "steps": [
           {
-            "do": "The sum is 35 times the next number, 36, divided by 2.",
+            "do": "To add 1 to 35, multiply 35 by the next number, 36, and take half.",
             "math": ["$35 \\times 36 \\div 2$"]
           },
           {
-            "do": "Halve the even number first.",
+            "do": "Halve the even number, 36, first.",
             "math": ["$36 \\div 2 = 18$"]
           },
           {
@@ -1389,7 +1390,7 @@
     ],
     [
       {
-        "name": "Remainders of Powers & Sums",
+        "name": "Remainders",
         "steps": [
           {
             "do": "Find the remainders of the first few powers. Multiply the last remainder by 6, and divide by 14 again.",
@@ -1545,7 +1546,7 @@
     ],
     [
       {
-        "name": "Right Triangles",
+        "name": "Special Right Triangles",
         "steps": [
           {
             "do": "The hypotenuse is a leg times $\\sqrt{2}$. Divide by $\\sqrt{2}$ to find the leg.",
@@ -1560,7 +1561,7 @@
     ],
     [
       {
-        "name": "Exponent Rules",
+        "name": "Remainders",
         "steps": [
           {
             "do": "Only the last digit of 17 matters. The last digits of the powers of 7 repeat in groups of 4.",
@@ -1601,7 +1602,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "Split 807 into 800 and 7. Each part of the answer gets 2 digits. Start on the right, and square 7.",
@@ -1686,7 +1687,7 @@
     ],
     [
       {
-        "name": "Solving for x",
+        "name": "Functions",
         "steps": [
           {
             "do": "$f^{-1}(24)$ is the $x$ that makes $f(x) = 24$.",
@@ -1701,7 +1702,7 @@
     ],
     [
       {
-        "name": "Roots of a Quadratic",
+        "name": "Vieta’s Formulas",
         "steps": [
           {
             "do": "In $ax^3 + bx^2 + cx + d = 0$, the sum of the roots is $-\\frac{b}{a}$. Here $a = 1$ and $b = 3$.",
@@ -1872,7 +1873,7 @@
     ],
     [
       {
-        "name": "Angles & Polygons",
+        "name": "Clock Angles",
         "steps": [
           {
             "do": "There is a formula for clock hands. $h$ is the hour and $m$ is the minutes.",
@@ -1887,7 +1888,7 @@
             "math": ["$286 - 90 = 196$"]
           },
           {
-            "do": "That is more than 180°, so the smaller angle is the rest of the circle.",
+            "do": "196° is more than 180°, so the smaller angle is the rest of the circle.",
             "math": ["$360 - 196 = 164$"]
           }
         ]
@@ -1910,11 +1911,15 @@
         "name": "Repeating Decimals to Fractions",
         "steps": [
           {
-            "do": "Three digits repeat, so put them over 999.",
+            "do": "3 digits repeat, so put them over 999.",
             "math": ["$.\\overline{201} = \\frac{201}{999}$"]
           },
           {
-            "do": "Simplify: divide both by 3.",
+            "do": "Simplify. The digits of 201 add up to 3. Divide both by 3.",
+            "math": ["$201 \\div 3 = 67$ and $999 \\div 3 = 333$"]
+          },
+          {
+            "do": "Write the new numerator over the new denominator.",
             "math": ["$\\frac{201}{999} = \\frac{67}{333}$"]
           }
         ]
@@ -1940,7 +1945,7 @@
             "math": ["$1 + 2 + 4 = 7 = 8 - 1$"]
           },
           {
-            "do": "The power after $2^{11}$ is 4096. This sum starts at 4, so take away 4 instead of 1.",
+            "do": "The power after $2^{11}$ is 4096. This sum starts at 4, so subtract 4 instead of 1.",
             "math": ["$4096 - 4 = 4092$"]
           }
         ]
@@ -1950,7 +1955,7 @@
       {
         "steps": [
           {
-            "do": "Dividing by 3 shows how many multiples of 3 there are up to a number. Count up to 112, and take away those below 84.",
+            "do": "Dividing by 3 shows how many multiples of 3 there are up to a number. Count up to 112, and subtract those below 84.",
             "math": [
               "$112 \\div 3 = 37\\text{ R}1$",
               "$83 \\div 3 = 27\\text{ R}2$",
@@ -1974,7 +1979,7 @@
     ],
     [
       {
-        "name": "Counting & Probability",
+        "name": "Probability",
         "steps": [
           {
             "do": "For the first one, 7 of the 9 beads are white.",
@@ -1995,10 +2000,13 @@
       {
         "steps": [
           {
-            "do": "The bottom of the exponent, 2, means the square root. Take that first, because it makes the number small.",
+            "do": "The denominator of the exponent, 2, means the square root. Take that first, because it makes the number small.",
             "math": ["$\\sqrt{9} = 3$, because $3^2 = 9$"]
           },
-          { "do": "The top, 3, is a normal power.", "math": ["$3^3 = 27$"] }
+          {
+            "do": "The numerator, 3, is a normal power.",
+            "math": ["$3^3 = 27$"]
+          }
         ]
       }
     ],

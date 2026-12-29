@@ -53,7 +53,7 @@ const Key = ({ isCompetition }: { isCompetition: boolean }) => {
         )}
       </Svg>
       <Text className="text-[15px] text-soft">
-        {isCompetition ? "Competition" : "Practice test"}
+        {isCompetition ? "Competition" : "Practice Test"}
       </Text>
     </View>
   );
@@ -64,7 +64,8 @@ export function ScoreChart({
   title,
   scores,
 }: {
-  title: string;
+  /** Left out where tabs above say it. */
+  title?: string;
   /** Oldest first. */
   scores: TestScore[];
 }) {
@@ -94,19 +95,19 @@ export function ScoreChart({
 
   return (
     <View className="gap-1.5 rounded-[18px] border border-line bg-card px-4 pb-3 pt-3.5">
-      <View className="flex-row items-baseline justify-between gap-3">
+      {title && (
         <Text role="heading" aria-level={3} className="text-[17px] font-bold">
           {title}
         </Text>
-        <Text className="text-[15px] text-soft">
-          best {Math.max(...values)}
-        </Text>
-      </View>
+      )}
       <View className="flex-row items-baseline gap-2">
         <Text className="text-[28px] leading-9 tracking-tight font-bold">
           {score}
         </Text>
         <Text className="flex-1 text-[15px] text-soft">{about}</Text>
+        <Text className="text-[15px] text-soft">
+          best {Math.max(...values)}
+        </Text>
       </View>
       <View
         style={{ height: HEIGHT }}

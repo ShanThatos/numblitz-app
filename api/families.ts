@@ -7,6 +7,8 @@ export interface FamilyWithTricks {
   name: string;
   tab: LearnTab;
   title: string;
+  /** What is inside, in a few words. */
+  about: string;
   tricks: TrickSummary[];
   done: number;
 }
@@ -28,7 +30,8 @@ export const useFamilies = () => {
       families:
         tricks &&
         families
-          ?.map(({ name, tab, display_name: title }): FamilyWithTricks => {
+          ?.map((family): FamilyWithTricks => {
+            const { name, tab, display_name: title } = family;
             const own = tricks.filter(
               (trick) => trick.family === name && isForLevel(trick, level),
             );
@@ -36,6 +39,10 @@ export const useFamilies = () => {
               name,
               tab,
               title,
+              about:
+                level === "elementary"
+                  ? (family.elementary_about ?? family.about)
+                  : family.about,
               tricks: own,
               done: own.filter(({ id }) => isDone(best, id)).length,
             };

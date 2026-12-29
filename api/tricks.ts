@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { queryClient, supabase } from "~/lib/clients";
 import { Topics } from "~/lib/topicSearch";
+import { TRICK, TRICK_FAMILY, TRICK_SUMMARY } from "~/lib/trickColumns";
 import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -19,11 +20,19 @@ export interface TrickSummary {
   elementary: "main" | null;
   /** What a concept's page has, in a few words. Mental math tricks have none. */
   inside: string | null;
+  /** The heading it stands under in its drawer. Short drawers have none. */
+  section: string | null;
+  /** Its name under that heading, where the heading says the rest. */
+  short: string | null;
+  /** Whether its practice and quizzes are for members. Its page never is. */
+  for_members: boolean;
 }
 
 export interface Trick extends TrickSummary {
   /** By the name of the kind of problem, with "*" for all others. */
   typing: Record<string, Typing | undefined>;
+  /** Whether its quiz has a clock. Only where being fast is the point. */
+  timed: boolean;
   lesson: Lesson;
 }
 
@@ -35,10 +44,11 @@ export interface TrickFamily {
   name: string;
   tab: LearnTab;
   display_name: string;
+  /** What is inside, in a few words. */
+  about: string;
+  /** The same for elementary school, where that differs. */
+  elementary_about: string | null;
 }
-
-const SUMMARY =
-  "id, name, category_name, title, family, example, elementary, inside" as const;
 
 // React Query tries again already. Both together kept people waiting for half a minute.
 export const useTricks = () =>
@@ -48,7 +58,7 @@ export const useTricks = () =>
       (
         await supabase
           .from("tricks_view")
-          .select(SUMMARY)
+          .select(TRICK_SUMMARY)
           .order("order", { ascending: true })
           .retry(false)
           .throwOnError()
@@ -78,7 +88,7 @@ export const useTrickFamilies = () =>
       (
         await supabase
           .from("trick_families")
-          .select("name, display_name, tab")
+          .select(TRICK_FAMILY)
           .order("order", { ascending: true })
           .retry(false)
           .throwOnError()
@@ -93,7 +103,7 @@ export const trickQuery = (name: string) =>
       (
         await supabase
           .from("tricks_view")
-          .select(`${SUMMARY}, typing, lesson`)
+          .select(TRICK)
           .eq("name", name)
           .maybeSingle()
           .retry(false)

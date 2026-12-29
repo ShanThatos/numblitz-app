@@ -4,6 +4,8 @@ find perfect squares, square numbers, squaring
 ## Squares
 = a^2 = a × a
 chart squares
+learn Memorize These
+say Memorize the squares up to 25^2 = 625. They are in the table below. Many other tricks start from them.
 ? 21^2 ==> 441
 1. Forgot one? Start from the square before it.
 - 20^2 = 400
@@ -17,32 +19,57 @@ chart squares
 - 900 − 30 − 29 = 841
 tip Farther from a ten? 23 is 3 away from 20. Go 3 down and 3 up, multiply, and add 3^2: 20 × 26 + 9 = 529
 why $(a + 1)^2 = a^2 + a + (a + 1)$
-## Square roots
+## Square Roots
 find roots
 = $\sqrt{a^2} = a$
-? $\sqrt{729}$ ==> 27
-1. Find the two tens that it is between.
-- 20^2 = 400 ; 30^2 = 900
-2. Look at the last digit. Which digits have a square that ends like that?
-- It ends in 9: 23 or 27
-3. Compare with the number that ends in 5, in the middle.
-- 25^2 = 625, and 729 is more
-table The square ends in : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
-+ A root above 50 : $\sqrt{2704}$ ==> 52
+@ $a$ = 0 or more
+? $\sqrt{289}$ ==> 17
+1. Read the squares backwards. Which number was squared?
+- 17^2 = 289
+2. Forgot it? The last digit leaves only a few numbers. Pick one by its size.
+- It ends in 9: 13 or 17 ; 13^2 = 169 is too small
++ A larger square : $\sqrt{1156}$ ==> 34
+- 34^2 = 1156
+- It ends in 6: 34 or 36 ; 35^2 = 1225, and 1156 is less
++ It ends in 5 : $\sqrt{625}$ ==> 25
+- 25^2 = 625
+- It ends in 5: 15 or 25 ; 15^2 = 225 is too small
+tip Is the number larger than 36^2 = 1296? The page Large Square Roots shows how to find its root.
+
+# large_square_roots
+> Some square roots are too large to memorize. Three clues lead you to the answer.
+find square roots, roots, perfect squares
+when The root is a whole number, and the question asks for it exactly
+? $\sqrt{5776}$ ==> 76
+1. Square the tens. Which two is it between?
+- 70^2 = 4900 ; 80^2 = 6400
+2. Square the number in the middle. It ends in 5, so multiply what is before the 5 by the next number, and write 25. Is 5776 less or more?
+- 7 × 8 = 56, so 75^2 = 5625 ; 5776 is more: 75 to 80
+3. Look at the last digit. Only one number between those two fits.
+- It ends in 6: 76
+table The Square Ends In : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
++ Less than the middle : $\sqrt{2704}$ ==> 52
 - 50^2 = 2500 ; 60^2 = 3600
-- It ends in 4: 52 or 58
-- 55^2 = 3025, and 2704 is less
-+ It ends in 5: only one digit fits : $\sqrt{4225}$ ==> 65
+- 5 × 6 = 30, so 55^2 = 3025 ; 2704 is less: 50 to 55
+- It ends in 4: 52
++ A root above 100 : $\sqrt{16129}$ ==> 127
+- 120^2 = 14400 ; 130^2 = 16900
+- 12 × 13 = 156, so 125^2 = 15625 ; 16129 is more: 125 to 130
+- It ends in 9: 127
++ It ends in 5: skip the middle : $\sqrt{4225}$ ==> 65
 - 60^2 = 3600 ; 70^2 = 4900
-- It ends in 5: 65
-- Nothing to compare
+- 4225 ends in 5, so its root does too. Skip this step
+- Between 60 and 70, and it ends in 5: 65
+why Two digits can have squares that end alike, such as 4 and 6. One is below 5 and the other above it, so the number in the middle tells them apart.
 
 # cubes_higher_powers
 > A cube is a number multiplied by itself, and by itself again. A cube root goes back.
 find perfect cubes, powers of 2, powers of 3, powers
-## Cubes
+## Cubes & Powers of 2
 = a^3 = a × a × a
 chart cubes
+learn Memorize These
+say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. They are in the table below. They come up often, and cube roots need them too.
 ? 7^3 ==> 343
 1. Forgot one? Square the number first.
 - 7^2 = 49
@@ -55,7 +82,8 @@ chart cubes
 - 2^10 = 1024
 - 1024 × 2 = 2048
 tip Each power of 2 is double the one before.
-## Cube roots
+## Cube Roots
+when The number is the cube of a whole number
 ? What is the cube root of 13,824? ==> 24
 check Math.cbrt(13824)
 1. The last digit gives the last digit of the root. Look it up in the table.
@@ -64,7 +92,7 @@ check Math.cbrt(13824)
 - 20^3 = 8000 ; 30^3 = 27000
 3. Put both together.
 - Between 20 and 30, and it ends in 4
-table The cube ends in : 1 > 1 ; 2 > 8 ; 3 > 7 ; 4 > 4 ; 5 > 5 ; 6 > 6 ; 7 > 3 ; 8 > 2 ; 9 > 9 ; 0 > 0
+table The Cube Ends In : 1 > 1 ; 2 > 8 ; 3 > 7 ; 4 > 4 ; 5 > 5 ; 6 > 6 ; 7 > 3 ; 8 > 2 ; 9 > 9 ; 0 > 0
 + 3 and 7 trade places, like 2 and 8 : What is the cube root of 50,653? ==> 37
 check Math.cbrt(50653)
 - 3 comes from 7, because 7^3 = 343
@@ -76,31 +104,54 @@ check Math.cbrt(91125)
 - 40^3 = 64000 ; 50^3 = 125000
 - Between 40 and 50, and it ends in 5
 why Every last digit comes from only one digit, so there is nothing to compare. With square roots there are two.
+## Difference of Cubes
+find subtracting cubes, sum of cubes, adding cubes
+= $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
+= $a^3 - b^3 = 3ab + 1$ if $a$ is 1 more than $b$
+when The two numbers are 1 apart
+? 13^3 − 12^3 ==> 469
+1. Multiply the two numbers.
+- 13 × 12 = 156
+2. Multiply by 3, and add 1.
+- 156 × 3 + 1 = 469
++ Small ones : 8^3 − 7^3 ==> 169
+- 8 × 7 = 56
+- 56 × 3 + 1 = 169
++ Easy tens : 21^3 − 20^3 ==> 1261
+- 21 × 20 = 420
+- 420 × 3 + 1 = 1261
+tip The sum of cubes looks almost the same: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
+why In the first formula, $a - b$ is 1, so only $a^2 + ab + b^2$ is left.
+why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
-inside Same base, letters, fractions
+inside Same base, different bases
 find exponents, powers, laws of exponents
-## The idea
+## The Rules
 = 2^5 = 2 × 2 × 2 × 2 × 2
 | the base : 2
 | the exponent : 5
-learn What an exponent says
+learn What Is an Exponent?
 say The small number, the **exponent**, says how many of the big number, the **base**, to multiply together.
 show 2 × 2 × 2 × 2 × 2 = 32
-learn Multiplying: count them all
-say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s.
+learn Multiplying: Add the Exponents
+say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s, because 3 + 4 = 7.
 show 2^3 × 2^4 = 2^7
-learn Dividing: cancel them
-say Each 2 on the bottom cancels a 2 on the top. Start with five 2s, cancel two, and three are left.
+learn Dividing: Subtract the Exponents
+say Each 2 in the denominator cancels a 2 in the numerator. Start with five 2s, cancel two, and three are left, because 5 − 2 = 3.
 show {2 × 2 × 2 × 2 × 2/2 × 2} = 2^3
-learn A power of a power: groups
+learn A Power of a Power: Multiply the Exponents
 say $(2^3)^4$ is four groups, with three 2s in each. That is 4 × 3 = 12 of them.
 show $(2^3)^4 = 2^{12}$
-learn What about 0 and less?
+learn Zero and Negative Exponents
 say Each time the exponent goes down by 1, you divide by the base. Just keep going.
 show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$
-## Same base
+say So any number to the power 0 is 1, except 0 itself.
+learn The Same Exponent: Multiply the Bases
+say Here the exponents match, not the bases. Pair up each 4 with a 25.
+show 4^3 × 25^3 = (4 × 25)^3 = 100^3
+## Same Base
 = $a^m \times a^n = a^{m + n}$
 = $a^m \div a^n = a^{m - n}$
 = $(a^m)^n = a^{m \times n}$
@@ -118,8 +169,10 @@ check 9-4
 check 3*4
 - Only one base, 5
 - 3 × 4 = 12
+tip There is no rule for adding powers. But equal powers can be counted: $3^5 + 3^5 + 3^5$ is $3 \times 3^5$, so $3^6$.
 why $2^5$ is five 2s multiplied, and $2^7$ is seven more. That makes twelve 2s.
-## Different bases
+## Different Bases
+find solve for the exponent, exponential equation, find x in the exponent
 = $(a^m)^n = a^{m \times n}$
 when One base is a power of the other: $4 = 2^2$
 ? $4^5 \times 2^3 = 2^k$ ==> 13
@@ -128,9 +181,9 @@ check Math.log2(4**5*8)
 - 4 = 2^2
 2. A power of a power: multiply the exponents.
 - $4^5 = (2^2)^5 = 2^{10}$
-3. Now the bases match. Add or subtract the exponents.
+3. Now the bases match. Add or subtract the exponents. On both sides of =, matching bases have equal exponents.
 - 10 + 3 = 13
-table Know these : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
+table Memorize These : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
 + Only one power : $27^4 = 3^k$ ==> 12
 check 3*4
 - 27 = 3^3
@@ -145,7 +198,12 @@ check 12-5
 check 12/3
 - 8 = 2^3
 - $8^k = 2^{3 \times k}$
-- 12 ÷ 3 = 4
+- $12 = 3 \times k$, so $k = 12 \div 3 = 4$
++ Solve for $x$ : $3^{x + 2} = 81$. What is $x$? ==> 2
+check 4-2
+- 81 = 3^4
+- $3^{x + 2} = 3^4$
+- $x + 2 = 4$, so $x = 2$
 ## From $3^x$ to $9^x$
 = $(a^m)^x = (a^x)^m$
 when You know $3^x$, and they ask for $9^x$. You never need $x$.
@@ -167,7 +225,7 @@ check 5*9
 check 12/2
 - $2^{x - 1} = 2^x \div 2$
 - 12 ÷ 2 = 6
-## With letters
+## With Letters
 find monomials
 = $(ka^mb^n)^p = k^pa^{mp}b^{np}$
 ? $(3a^2b)^3$ ==> $27a^6b^3$
@@ -185,17 +243,52 @@ check `${12/4}a^${5-2}b^${3-1}`
 - 12 ÷ 4 = 3
 - $a$: 5 − 2 = 3 ; $b$: 3 − 1 = 2
 tip Multiply the numbers, but add the exponents. Mixing those up is a common mistake.
-## Fraction powers
-find fractional exponents, rational exponents, power of one half
+
+# negative_fractional_exponents
+> A minus in the exponent makes a fraction, and a fraction in the exponent makes a root.
+inside Fractions and roots as powers
+find exponents, powers, zero exponent
+## Negative Exponents
+find negative powers, reciprocal, zero exponent
 = $a^{-n} = \frac{1}{a^n}$
+= $\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$
+@ $a$, $b$ = any numbers except 0
+learn Zero and Negative Exponents
+say Each time the exponent goes down by 1, you divide by the base. Just keep going past 1.
+show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$ ; $2^{-2} = \frac{1}{4}$
+say So any number to the power 0 is 1, except 0 itself. And a minus in the exponent means 1 over the power. It never makes the answer negative.
+learn The Rules for Exponents Still Work
+say Add the exponents when you multiply: 3 + (−3) = 0, and any power 0 is 1. So $2^{-3}$ must be the number that gives 1 when you multiply it by 8.
+show $2^3 \times 2^{-3} = 2^0 = 1$
+? $5^{-1} + 5^{-2}$ ==> {6/25}
+check 1/5+1/25
+1. Turn each negative power into a fraction.
+- $5^{-1} = \frac{1}{5}$ ; $5^{-2} = \frac{1}{25}$
+2. Make the denominators equal, and add.
+- {5/25} + {1/25} = {6/25}
++ Subtract : $2^{-3} - 2^{-4}$ ==> {1/16}
+check 1/8-1/16
+- $2^{-3} = \frac{1}{8}$ ; $2^{-4} = \frac{1}{16}$
+- {2/16} − {1/16} = {1/16}
++ A fraction turns over : $\left(\frac{9}{4}\right)^{-2}$ ==> {16/81}
+check 16/81
+- $\left(\frac{9}{4}\right)^{-2} = \left(\frac{4}{9}\right)^2$
+- 4^2 = 16 ; 9^2 = 81 ; {16/81}
+why Each step down divides by $a$: $5^2 = 25$, $5^1 = 5$, $5^0 = 1$, so $5^{-1} = \frac{1}{5}$.
+## Fractional Exponents
+find fraction powers, rational exponents, power of one half
 = $a^{\frac{1}{n}} = \sqrt[n]{a}$
 = $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$
-@ $a$ = a positive number
+@ $a$ = any positive number, $n$ = which root, $m$ = which power
+learn One Half as an Exponent
+say Multiply $9^{\frac{1}{2}}$ by itself, and add the exponents. The number that gives 9 when you square it is the square root of 9.
+show $9^{\frac{1}{2}} \times 9^{\frac{1}{2}} = 9^1$ ; $9^{\frac{1}{2}} = \sqrt{9} = 3$
+say In the same way, the exponent {1/3} is a cube root, and {1/4} is a fourth root.
 ? $8^{\frac{2}{3}}$ ==> 4
 check 4
-1. The bottom of the exponent is a root. Do it first, because it makes the number small.
+1. The denominator of the exponent tells you which root to take: 2 is a square root, 3 is a cube root. Do it first, because it makes the number small.
 - $\sqrt[3]{8} = 2$
-2. The top is an ordinary power.
+2. The numerator is an ordinary power.
 - 2^2 = 4
 3. Does the exponent have a minus? Put 1 over the answer.
 - No minus
@@ -214,10 +307,20 @@ why $8^{\frac{1}{3}} \times 8^{\frac{1}{3}} \times 8^{\frac{1}{3}} = 8^1$. So $8
 # scientific_notation
 > Write very large and very small numbers with a power of 10.
 inside Large and small numbers
-find scientific notation, power of ten
-## Write a number
+find powers of 10, power of ten, standard form
+## How It Is Written
 = $a \times 10^n$
 @ $a$ = 1 or more, but less than 10
+learn What Is Scientific Notation?
+say Light travels about 300,000,000 meters in a second. All those zeros are hard to read. So write a short number, times a power of 10.
+show 300000000 = $3 \times 10^8$
+learn Powers of 10
+say A positive exponent counts the zeros. A negative exponent makes a number less than 1.
+show 10^3 = 1000 ; $10^{-3} = \frac{1}{1000} = .001$
+learn One Digit Before the Point
+say The first number must be at least 1 and less than 10. So 47 × 10^3 is not scientific notation, but 4.7 × 10^4 is.
+## Write a Number
+= $a \times 10^n$
 ? $47000 = a \times 10^n$ in scientific notation. What is $n$? ==> 4
 check 4
 1. Put the point after the first digit that is not 0.
@@ -237,7 +340,9 @@ check 620000
 - 5 places
 - The exponent is positive, so the number gets larger: 620000
 why Each place that the point moves is one × 10 or ÷ 10.
-## Multiply & divide
+## Multiply & Divide
+find add numbers in scientific notation
+= $(a \times 10^m) \times (b \times 10^n) = ab \times 10^{m + n}$
 ? $(3 \times 10^5) \times (4 \times 10^3) = a \times 10^n$ in scientific notation. What is $n$? ==> 9
 check 9
 1. Multiply the front numbers. Add the exponents.
@@ -252,49 +357,89 @@ check 5
 check 6
 - 6 × 5 = 30 ; −2 + 7 = 5
 - 30 = $3 \times 10^1$, so 5 + 1 = 6
++ The front number is less than 1 : $(2 \times 10^9) \div (8 \times 10^4) = a \times 10^n$ in scientific notation. What is $n$? ==> 4
+check 4
+- 2 ÷ 8 = .25 ; 9 − 4 = 5
+- .25 = $2.5 \times 10^{-1}$, so 5 − 1 = 4
+tip To add or subtract, make the exponents equal first. In $3 \times 10^5 + 4 \times 10^4$, change $3 \times 10^5$ to $30 \times 10^4$. The sum is $34 \times 10^4$, or $3.4 \times 10^5$.
+why Multiplication works in any order. So the front numbers go together, and so do the powers of 10.
 
 # logarithms
 > A logarithm asks: which exponent do I need?
-inside Reading and adding logs
+inside Evaluate, product & quotient rules
 find log, logs, logarithm
+## What a Logarithm Is
 = $\text{log}_b n = x$ means $b^x = n$
-| $\text{log}_b(m \times n)$ : $\text{log}_b m + \text{log}_b n$
-| $\text{log}_b(m \div n)$ : $\text{log}_b m - \text{log}_b n$
-learn A logarithm is an exponent
-say 2^5 = 32. Now hide the 5 and ask: which exponent turns 2 into 32? That question is written with a small 2, and the answer is 5.
+@ $b$ = the base
+learn A Logarithm Is an Exponent
+say 2^5 = 32. Now hide the 5 and ask: which exponent turns 2 into 32? That question is written with a small 2, the base. The answer is 5.
 show $\text{log}_2 32 = 5$
+say Read it as “log base 2 of 32”.
+learn Memorize These Two
+say Any base to the power 0 is 1, and to the power 1 it is itself.
+show $\text{log}_b 1 = 0$ ; $\text{log}_b b = 1$
+learn No Base? It Is 10
+say Without a small number, the base is 10. So count the zeros.
+show $\text{log}\,1000 = 3$
+## Evaluate
+find solve a logarithm, change of base
+= $\text{log}_b n = x$ means $b^x = n$
 ? $\text{log}_2 32$ ==> 5
 check Math.log2(32)
-1. A logarithm asks for the exponent. Write it as a power.
+1. Write it as a power.
 - $2^x = 32$
-2. Find the exponent.
+2. Find what is missing.
 - 32 = 2^5, so $x = 5$
-+ A sum: multiply the numbers first : $\text{log}_6 4 + \text{log}_6 9$ ==> 2
-check 2
-- $\text{log}_6 (4 \times 9) = \text{log}_6 36$, so $6^x = 36$
-- 36 = 6^2, so $x = 2$
++ The number is missing : $\text{log}_3 x = 4$. What is $x$? ==> 81
+check 3**4
+- $3^4 = x$
+- $x = 81$
++ A fraction: the exponent is negative : $\text{log}_2 \frac{1}{8}$ ==> −3
+check -3
+- $2^x = \frac{1}{8}$
+- $\frac{1}{8} = 2^{-3}$, so $x = -3$
 + The answer is a fraction: use a base that fits both : $\text{log}_4 8$ ==> {3/2}
 check 3/2
 - $4^x = 8$, so $2^{2x} = 2^3$
 - $2x = 3$, so $x = \frac{3}{2}$
-why To multiply powers, you add the exponents, and a logarithm is an exponent. So logarithms add when the numbers multiply.
-tip Without a small number at the bottom, the base is 10: $\text{log}\,1000 = 3$.
+tip You can change the base. Divide two logs with a new base: $\text{log}_4 8 = \frac{\text{log}_2 8}{\text{log}_2 4} = \frac{3}{2}$
+## Log Rules
+find product rule, quotient rule, power rule, adding logs, subtracting logs, laws of logarithms
+= $\text{log}_b m + \text{log}_b n = \text{log}_b (m \times n)$
+= $\text{log}_b m - \text{log}_b n = \text{log}_b (m \div n)$
+= $k \, \text{log}_b n = \text{log}_b (n^k)$
+when The bases are the same
+? $\text{log}_6 4 + \text{log}_6 9$ ==> 2
+check 2
+1. Make one log. Adding? Multiply the numbers. Subtracting? Divide them.
+- $\text{log}_6 (4 \times 9) = \text{log}_6 36$
+2. Find the exponent.
+- 36 = 6^2, so 2
++ Subtract : $\text{log}_2 40 - \text{log}_2 5$ ==> 3
+check 3
+- $\text{log}_2 (40 \div 5) = \text{log}_2 8$
+- 8 = 2^3, so 3
++ A number in front becomes an exponent : $2 \, \text{log}_6 3 + \text{log}_6 4$ ==> 2
+check 2
+- $\text{log}_6 (3^2 \times 4) = \text{log}_6 36$
+- 36 = 6^2, so 2
+why To multiply powers, you add the exponents, and a logarithm is an exponent. So adding logs multiplies the numbers.
 
 # simplifying_square_roots
 > A square inside a root can come out. The rest stays inside.
-inside Add, multiply, divide roots
+inside Add, multiply, rationalize
 find radicals, roots
-## The idea
+## What a Root Is
 = $\sqrt{25} = 5$
-learn What is a square root?
+learn What Is a Square Root?
 say A square with area 25 has sides of 5. A square root goes from the area back to the side.
 show 5 × 5 = 25 ; $\sqrt{25} = 5$
-learn Most roots never end
+learn Most Roots Never End
 say $\sqrt{2}$ is 1.41421… and goes on forever, without a pattern. So we just leave it as $\sqrt{2}$. That is exact, and a rounded decimal isn’t.
-learn Roots can be split
+learn Roots Can Be Split
 say With × inside, you can take the root of each part. If one part is a square, it comes out.
 show $\sqrt{4 \times 9} = \sqrt{4} \times \sqrt{9} = 6$ ; $\sqrt{12} = \sqrt{4} \times \sqrt{3} = 2\sqrt{3}$
-learn But not with + inside
+learn But Not with + Inside
 say These two are different. Never split a root when + or − is inside.
 show $\sqrt{9 + 16} = \sqrt{25} = 5$ ; $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$
 ## Simplify
@@ -313,8 +458,8 @@ check String.raw`5sqrt{7}`
 check String.raw`8sqrt{3}`
 - 192 = 16 × 12, and 12 = 4 × 3
 - $4 \times 2 = 8$, so $8\sqrt{3}$
-table Try these squares : 4 > 2 ; 9 > 3 ; 16 > 4 ; 25 > 5 ; 36 > 6 ; 49 > 7
-## Add & subtract
+table Try These Squares : 4 > 2 ; 9 > 3 ; 16 > 4 ; 25 > 5 ; 36 > 6 ; 49 > 7
+## Add & Subtract
 when Both roots have the same number inside, after you simplify
 ? $3\sqrt{8} + \sqrt{50} = k\sqrt{2}$. What is $k$? ==> 11
 check 6+5
@@ -356,23 +501,30 @@ check 7
 - 14 = 7 × 2 ; 21 = 7 × 3
 - $\sqrt{7} \times \sqrt{7} = 7$
 - 2 × 3 = 6 stays inside
-## Divide by a root
-find rationalize the denominator
+## Rationalize
+find rationalizing, rationalize the denominator, divide by a root, conjugate
 = $\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$
+when There is a root in the denominator
+learn What Does It Mean?
+say To **rationalize** is to cancel out the root in the denominator. The fraction looks different, but it is still the same number.
+learn Multiply by 1
+say Multiply the numerator and the denominator by the same root. That is the same as multiplying by 1. A root times itself is a whole number, so the root is gone from the denominator.
+show $\frac{1}{\sqrt{2}} = \frac{1 \times \sqrt{2}}{\sqrt{2} \times \sqrt{2}} = \frac{\sqrt{2}}{2}$
 ? Which is equal to $\frac{18}{\sqrt{3}}$? ==> $6\sqrt{3}$
 check String.raw`6sqrt{3}`
-1. Multiply the top and the bottom by the root. The bottom turns into a whole number.
+1. Multiply the numerator and the denominator by the root. The denominator turns into a whole number.
 - $\sqrt{3} \times \sqrt{3} = 3$
-2. Divide the numbers. The root stays on top.
+2. Divide the numbers. The root stays in the numerator.
 - 18 ÷ 3 = 6, so $6\sqrt{3}$
-+ A two-digit root : Which is equal to $\frac{70}{\sqrt{10}}$? ==> $7\sqrt{10}$
-check String.raw`7sqrt{10}`
-- $\sqrt{10} \times \sqrt{10} = 10$
-- 70 ÷ 10 = 7, so $7\sqrt{10}$
-+ A small number in front : Which is equal to $\frac{22}{\sqrt{11}}$? ==> $2\sqrt{11}$
-check String.raw`2sqrt{11}`
-- $\sqrt{11} \times \sqrt{11} = 11$
-- 22 ÷ 11 = 2, so $2\sqrt{11}$
++ The numbers don’t divide evenly : $\frac{5}{\sqrt{6}} = \frac{5\sqrt{6}}{k}$. What is $k$? ==> 6
+check 6
+- $\sqrt{6} \times \sqrt{6} = 6$
+- 5 and 6 have no common factor, so $\frac{5\sqrt{6}}{6}$ stays
++ With + or −, multiply by the conjugate : Which is equal to $\frac{22}{5 - \sqrt{3}}$? ==> $5 + \sqrt{3}$
+check String.raw`5 + sqrt{3}`
+- $(5 - \sqrt{3})(5 + \sqrt{3}) = 25 - 3 = 22$
+- 22 ÷ 22 = 1, so $5 + \sqrt{3}$
+why The **conjugate** has the same two parts with the other sign between them. $(a - b)(a + b) = a^2 - b^2$, so both parts are squared and the root is gone.
 
 # squaring_ending_in_5
 > The answer always ends in 25.
@@ -448,8 +600,8 @@ why $= 100(25 + a) + a^2$
 
 # difference_of_squares
 > Turn two squares into one product, or one product into two squares.
-## $a^2 - b^2$
-find subtracting squares
+## Subtract Squares
+find subtracting squares, factoring squares
 = a^2 − b^2 = (a + b)(a − b)
 ? 39^2 − 31^2 ==> 560
 1. Add the two numbers.
@@ -466,14 +618,16 @@ find subtracting squares
 - 46 + 45 = 91
 - 46 − 45 = 1
 - 91 × 1 = 91
-## 47 × 53
+why $(a + b)(a - b) = a^2 - ab + ab - b^2$, and the middle cancels.
+## Around a Middle Number
+find sum times difference, numbers equally far from the middle, 47 × 53
 = (a − b)(a + b) = a^2 − b^2
 @ $a$ = the number in the middle
 @ $b$ = how far both are from the middle
 when Both numbers are equally far from an easy number
 ? 47 × 53 ==> 2491
-1. Find the number in the middle.
-- 50
+1. Find the number in the middle. Can’t see it? Add both numbers, and take half.
+- 47 + 53 = 100 ; 100 ÷ 2 = 50
 2. Find how far both numbers are from it.
 - 53 − 50 = 3
 3. Square both, and subtract.
@@ -486,11 +640,33 @@ when Both numbers are equally far from an easy number
 - 25
 - 27 − 25 = 2
 - 25^2 − 2^2 = 625 − 4 = 621
+why 47 × 53 = (50 − 3) × (50 + 3) = 50^2 − 3^2
+## Alternating Squares
+find alternating squares, squares added and subtracted
+= $a^2 - b^2 = a + b$ if $a$ is 1 more than $b$
+when Squares in a row are subtracted and added in turn
+? 9^2 − 8^2 + 7^2 − 6^2 ==> 30
+1. Make pairs of neighbors.
+- (9^2 − 8^2) + (7^2 − 6^2)
+2. In each pair, add the two numbers.
+- 17 + 13
+3. So add all the numbers.
+- 9 + 8 + 7 + 6 = 30
++ Down to 1 : 6^2 − 5^2 + 4^2 − 3^2 + 2^2 − 1^2 ==> 21
+- (6^2 − 5^2) + (4^2 − 3^2) + (2^2 − 1^2)
+- 11 + 7 + 3
+- 6 + 5 + 4 + 3 + 2 + 1 = 21
++ Larger numbers : 31^2 − 30^2 + 29^2 − 28^2 ==> 118
+- (31^2 − 30^2) + (29^2 − 28^2)
+- 61 + 57
+- 31 + 30 + 29 + 28 = 118
+tip Is each pair 2 apart? Then double the sum: 12^2 − 10^2 + 8^2 − 6^2 = 2 × (12 + 10 + 8 + 6) = 72
+why $a^2 - b^2 = (a + b)(a - b)$, and $a - b$ is 1.
 
 # adding_squares
 > Add two squares without working out both of them.
 find sum of two squares
-## One is a multiple
+## One Is a Multiple
 = $a^2 + (2a)^2 = 5a^2$
 = $a^2 + (3a)^2 = 10a^2$
 = $a^2 + (7a)^2 = 50a^2$
@@ -515,27 +691,106 @@ when The bigger number is 2, 3, 7 or 10 times the smaller one
 - 80 ÷ 8 = 10, so $101a^2$
 - 8^2 = 64
 - 101 × 64 = 6464
-tip If you know both squares by heart, just add them: 5^2 + 10^2 = 25 + 100 = 125
+tip If you memorized both squares, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
-## The 101 pattern
+why So for any multiple, square it and add 1. 4 times as big gives $17a^2$.
+## The 101 Pattern
 = $101 \times (a^2 + b^2)$
-@ $a$ and $b$ = the digits of the number with the larger inside digit
-when The inside digits are neighbors: 4 and 3
-when The outside digits add to 10: 2 + 8 = 10
+@ $a$ and $b$ = the digits of the first number
+when The inside digits go down by 1: the 4 in 24, then the 3 in 38
+when The outside digits add to 10: 2 + 8
 ? 24^2 + 38^2 ==> 2020
-1. Check the digits of the two numbers.
-- 4 and 3 are neighbors ; 2 + 8 = 10
-2. Take the number with the larger inside digit. Square its digits and add.
+1. Check the inside digits, then the outside digits. If they don’t fit, swap the two numbers.
+- 4, then 3: 1 less ; 2 + 8 = 10
+2. Take the first number. Square its digits and add.
 - 24: 2^2 + 4^2 = 20
 3. Multiply by 101.
 - 20 × 101 = 2020
-+ The other number comes first : 57^2 + 65^2 ==> 7474
-- 7 and 6 are neighbors ; 5 + 5 = 10
++ They don’t fit: swap them : 65^2 + 57^2 ==> 7474
+- 57^2 + 65^2: 7, then 6 ; 5 + 5 = 10
 - 57: 5^2 + 7^2 = 74
 - 74 × 101 = 7474
 + More than 100 : 88^2 + 72^2 ==> 12928
-- 8 and 7 are neighbors ; 8 + 2 = 10
+- 8, then 7 ; 8 + 2 = 10
 - 88: 8^2 + 8^2 = 128
 - 128 × 101 = 12928
 why The numbers are $10a + b$ and $10(b - 1) + (10 - a)$, which is $10b - a$
-why $(10a + b)^2 + (10b - a)^2 = 101a^2 + 101b^2$
+why $(10a + b)^2 + (10b - a)^2 = 101a^2 + 101b^2$, because $20ab$ and $-20ab$ cancel
+
+# powers_of_i
+> i is the number whose square is −1. Its powers repeat in groups of 4.
+inside Large powers, multiply, conjugates
+find imaginary numbers, complex numbers, imaginary unit, conjugate, powers of i
+## What i Is
+find square root of a negative number, add complex numbers
+= $i^2 = -1$
+learn What Is i?
+say No number you know has a negative square: 3 × 3 and −3 × −3 are both 9. So people made up a new one, the **imaginary unit** $i$. Now negative numbers have square roots too.
+show $\sqrt{-1} = i$ ; $\sqrt{-9} = 3i$
+learn Memorize the Powers of i
+say Multiply by $i$ again and again. After 4 steps you are back at 1, and it starts over.
+show $i^1 = i$ ; $i^2 = -1$ ; $i^3 = -i$ ; $i^4 = 1$
+learn Complex Numbers
+say A **complex number** has two parts, such as $3 + 2i$: the real part 3, and the imaginary part 2. To add, combine each kind.
+show $(3 + 2i) + (4 + 5i) = 7 + 7i$
+## Large Powers
+= $i^n = i^r$
+@ $r$ = the remainder of $n \div 4$
+? What is $i^{47}$? ==> $-i$
+check '-i'
+1. Divide the exponent by 4. Only the remainder counts.
+- $47 \div 4 = 11\text{ R}3$
+2. Take that power.
+- $i^3 = -i$
+table Remainder : 1 > $i$ ; 2 > $-1$ ; 3 > $-i$ ; 0 > $1$
++ No remainder : What is $i^{100}$? ==> 1
+check 1
+- $100 \div 4 = 25\text{ R}0$
+- $i^4 = 1$
++ The remainder is 2 : What is $i^{86}$? ==> −1
+check -1
+- $86 \div 4 = 21\text{ R}2$
+- $i^2 = -1$
+tip Large exponent? Divide only its last two digits by 4, because 100 is a multiple of 4.
+why $i^4 = 1$, so each group of 4 only multiplies by 1.
+## Multiply
+find multiply complex numbers, FOIL
+? What is $3i \times 5i$? ==> −15
+check -15
+1. Multiply the numbers and the letters.
+- $3 \times 5 = 15$ and $i \times i = i^2$
+2. Put −1 in place of $i^2$.
+- $15 \times (-1) = -15$
++ A square : What is $(6i)^2$? ==> −36
+check -36
+- $6 \times 6 = 36$ and $i^2$
+- $36 \times (-1) = -36$
++ Three at once : What is $2i \times 3i \times 4i$? ==> $-24i$
+check '-24i'
+- $2 \times 3 \times 4 = 24$ and $i^3$
+- $24 \times (-i) = -24i$
++ Two parts each: multiply every part by every part (FOIL) : What is $(2 + 3i)(4 + 5i)$? ==> $-7 + 22i$
+check '-7 + 22i'
+- $8 + 10i + 12i + 15i^2$
+- $8 + 22i - 15 = -7 + 22i$
+## Conjugates
+find complex conjugate, divide complex numbers
+= $(a + bi)(a - bi) = a^2 + b^2$
+learn What Is a Conjugate?
+say The **conjugate** has the same two parts, with the other sign between them. Multiply the two, and $i$ is gone.
+? What is $(4 + 3i)(4 - 3i)$? ==> 25
+check 16+9
+1. Square the two numbers.
+- 4^2 = 16 and 3^2 = 9
+2. Add them.
+- 16 + 9 = 25
++ Another pair : What is $(7 + 2i)(7 - 2i)$? ==> 53
+check 49+4
+- 7^2 = 49 and 2^2 = 4
+- 49 + 4 = 53
++ With 1 : What is $(1 + 5i)(1 - 5i)$? ==> 26
+check 26
+- 1^2 = 1 and 5^2 = 25
+- 1 + 25 = 26
+tip To divide, multiply the numerator and the denominator by the conjugate of the denominator: $\frac{5}{1 + 2i} = \frac{5(1 - 2i)}{1 + 4} = 1 - 2i$
+why It is a difference of squares, $a^2 - (bi)^2$. The $i^2$ is −1, so the minus turns into a plus.

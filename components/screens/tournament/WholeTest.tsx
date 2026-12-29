@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
 import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
@@ -9,15 +9,16 @@ import { Solutions } from "~/components/screens/results/WorkedSteps";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
+import { rangeText } from "~/lib/answers";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import {
   askedWithChoices,
   clock,
   duration,
-  estimateRange,
   isMiss,
   questionsOf,
+  QuestionsReview,
   ReviewedQuestion,
   slowestOf,
   trickNamesOf,
@@ -27,12 +28,6 @@ import { cn } from "~/lib/utils";
 import { useRouter } from "expo-router";
 import { ChevronDown, ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-
-/** Which answers to an estimate are right. */
-const rangeOf = (exact: number) => {
-  const [low, high] = estimateRange(exact);
-  return `Any whole number from ${low.toString()} to ${high.toString()} is right.`;
-};
 
 /** The choices as on the test. The right one is green, and a wrong pick red. */
 const Choices = ({ question }: { question: ReviewedQuestion }) => {
@@ -59,7 +54,7 @@ const Choices = ({ question }: { question: ReviewedQuestion }) => {
             </View>
             {(isRight || isPicked) && (
               <Text className="text-[15px] text-soft">
-                {isPicked ? "Your answer" : "Right answer"}
+                {isPicked ? "Your Answer" : "Right Answer"}
               </Text>
             )}
           </View>
@@ -81,7 +76,7 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
       }}
     >
       <Text numberOfLines={1} className="shrink text-[15px] font-semibold">
-        Learn the trick: {trick.title}
+        Learn the Trick: {trick.title}
       </Text>
       <ChevronRight size={18} strokeWidth={2.4} color={colors.fg} />
     </Pressable>
@@ -92,12 +87,15 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
 const QuestionRow = memo(function QuestionRow({
   question,
   trick,
+  isOpen,
+  onToggle,
 }: {
   question: ReviewedQuestion;
   trick?: MissedTrick;
+  isOpen: boolean;
+  onToggle: (number: number) => void;
 }) {
   const colors = useColors();
-  const [isOpen, setIsOpen] = useState(false);
   const { number, mark, problem, answer, exact, solutions, seconds } = question;
   const rightAnswer = written(problem, problem.answer);
   // A long answer would leave the question only a narrow column beside it.
@@ -124,7 +122,7 @@ const QuestionRow = memo(function QuestionRow({
         disabled={!opens}
         className="min-h-14 flex-row items-center gap-3 px-3.5 py-2.5 active:opacity-70"
         onPress={() => {
-          setIsOpen(!isOpen);
+          onToggle(number);
         }}
       >
         <MarkNumber number={number} mark={mark} star={exact !== undefined} />
@@ -178,7 +176,7 @@ const QuestionRow = memo(function QuestionRow({
       {opens && (
         <Drawer open={isOpen}>
           <View className="gap-4 px-3.5 pb-4 pt-1">
-            {exact !== undefined && <Text>{rangeOf(exact)}</Text>}
+            {exact !== undefined && <Text>{rangeText(exact)}</Text>}
             {problem.choices && <Choices question={question} />}
             {solutions && (
               <Solutions solutions={solutions} problem={problem.question} />
@@ -194,8 +192,18 @@ const QuestionRow = memo(function QuestionRow({
 type Shown = "all" | "missed" | "slowest";
 
 /** Where the time went, then every question of a test with its answer and solution. */
-export function WholeTest({ review }: { review: TestReview }) {
+export function WholeTest({
+  review,
+  title = "The Whole Test",
+}: {
+  review: QuestionsReview & Partial<Pick<TestReview, "reached" | "time">>;
+  title?: string;
+}) {
   const [shown, setShown] = useState<Shown>("all");
+  const [open, setOpen] = useState<number>();
+  const toggle = useCallback((number: number) => {
+    setOpen((open) => (open === number ? undefined : number));
+  }, []);
   const questions = questionsOf(review);
   const { data: tricks } = useMissedTricks(trickNamesOf(questions));
   const lists: Record<Shown, ReviewedQuestion[]> = {
@@ -203,7 +211,7 @@ export function WholeTest({ review }: { review: TestReview }) {
     missed: questions.filter(isMiss),
     slowest: slowestOf(questions),
   };
-  const { time, seconds = [], reached, marks } = review;
+  const { time, seconds = [], reached = 0, marks } = review;
   const count = (list: Shown) => lists[list].length.toString();
 
   return (
@@ -212,7 +220,7 @@ export function WholeTest({ review }: { review: TestReview }) {
         <View className="gap-2.5">
           <View className="flex-row items-baseline justify-between gap-3">
             <Text role="heading" aria-level={2} className="text-xl font-bold">
-              Your time: {clock(time)}
+              Your Time: {clock(time)}
             </Text>
             <Text className="text-[15px] text-soft">
               about {duration(Math.max(1, Math.round(time / reached)))} each
@@ -228,7 +236,7 @@ export function WholeTest({ review }: { review: TestReview }) {
       )}
       <View className="gap-3">
         <Text role="heading" aria-level={2} className="text-xl font-bold">
-          The whole test
+          {title}
         </Text>
         <Tabs<Shown>
           tabs={[
@@ -237,7 +245,7 @@ export function WholeTest({ review }: { review: TestReview }) {
               ? [{ key: "missed" as const, label: `Missed ${count("missed")}` }]
               : []),
             ...(lists.slowest.length
-              ? [{ key: "slowest" as const, label: "Took longest" }]
+              ? [{ key: "slowest" as const, label: "Took Longest" }]
               : []),
           ]}
           active={shown}
@@ -251,6 +259,8 @@ export function WholeTest({ review }: { review: TestReview }) {
             >
               <QuestionRow
                 question={question}
+                isOpen={open === question.number}
+                onToggle={toggle}
                 trick={tricks?.find(({ name }) => name === question.trick)}
               />
             </View>

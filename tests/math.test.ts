@@ -24,6 +24,10 @@ test.each([
   ["$a \\equiv b \\pmod{x + 1}$", "a is congruent to b (mod x + 1)"],
   ["$\\angle ABC \\neq \\theta$", "angle ABC is not equal to theta"],
   ["$\\triangle ABC$", "triangle ABC"],
+  ["$A \\cup B = \\{1, 2\\}$", "A union B = {1, 2}"],
+  ["$A \\cap B = \\emptyset$", "A intersection B = the empty set"],
+  ["$4 \\in A$", "4 is in A"],
+  ["$B \\subset A$", "B is a subset of A"],
   ["$\\ln 5 + \\sin(x)$", "ln 5 + sin(x)"],
 ])("reads %s aloud", (source, expected) => {
   expect(parseMathText(source)?.speech).toBe(expected);
@@ -143,6 +147,17 @@ test("n choose k is read and written the way people say it", () => {
   const stacked = "$\\dbinom{12}{3} = \\frac{12!}{3! \\times 9!}$";
   expect(parseMathText(stacked)?.speech).toContain("12 choose 3 =");
   expect(toPlainText("$\\binom{8}{3}$")).toBe("8 choose 3");
+});
+
+test("a matrix is drawn, read and written by its rows", () => {
+  const line = "$A = \\begin{pmatrix} 3 & -5 \\\\ 2 & 7 \\end{pmatrix}$";
+  expect(parseMathText(line)?.speech).toBe(
+    "A = the matrix with row 1: 3, −5; row 2: 2, 7",
+  );
+  expect(toPlainText(line)).toBe("A = [3, −5; 2, 7]");
+  // Rows of different lengths are a mistake.
+  const uneven = "$\\begin{pmatrix} 3 & 5 \\\\ 2 \\end{pmatrix}$";
+  expect(parseMathText(uneven)).toBeNull();
 });
 
 test("orders are read and written apart from choices", () => {

@@ -62,7 +62,7 @@ const show = (page: React.ReactElement) =>
 const buy = async () => {
   await show(<BuyInApp />);
   await fireEvent.press(
-    await screen.findByRole("button", { name: "Join for $12.99 a month" }),
+    await screen.findByRole("button", { name: "Join for $12.99 a Month" }),
   );
 };
 
@@ -113,7 +113,7 @@ test("a parent may have to approve it", async () => {
 test("restoring says so when there is nothing, or when it is another account's", async () => {
   mockStore.restore.mockResolvedValueOnce([]);
   await show(<BuyInApp />);
-  const name = "Restore a purchase";
+  const name = "Restore a Purchase";
   await fireEvent.press(await screen.findByRole("button", { name }));
   expect(await screen.findByText(/found no membership/)).toBeTruthy();
 

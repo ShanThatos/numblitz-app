@@ -15,6 +15,10 @@ jest.mock("~/components/contexts/session", () => ({
   },
 }));
 jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
+let mockWaits = false;
+jest.mock("~/api/parent", () => ({
+  useScoreUser: () => ({ isWaiting: mockWaits }),
+}));
 
 const mockScores = jest.fn();
 const mockTake = jest.fn();
@@ -88,6 +92,15 @@ test("an account never shows the scores of the device", async () => {
   await keepDeviceScore(8, 100);
   mockUser.mockReturnValue({ id: "someone" });
   expect((await refresh()).data).toEqual({ 7: 90 });
+});
+
+test("a new account shows the scores of the device until a parent agrees", async () => {
+  mockWaits = true;
+  await keepDeviceScore(8, 100);
+  mockUser.mockReturnValue({ id: "someone" });
+  expect((await refresh()).data).toEqual({ 8: 100 });
+  expect(mockScores).not.toHaveBeenCalled();
+  mockWaits = false;
 });
 
 test("damaged scores on the device count as none", async () => {

@@ -56,7 +56,7 @@ export default function Root({
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="NumBlitz: competition math for grades 3 to 8"
+          content="NumBlitz: Competition Math for Grades 3 to 8"
         />
         <meta name="twitter:card" content="summary_large_image" />
 
