@@ -471,7 +471,7 @@ export default function PracticeView({
       </View>
       {hasKeyboard && !isReady && (
         <View className="px-8 pb-8 pt-4">
-          <KeyHints hints={hintsFor(state)} />
+          <KeyHints hints={hintsFor(state)} onPage />
         </View>
       )}
     </View>
