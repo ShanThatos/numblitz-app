@@ -5,7 +5,7 @@ import { ProblemText } from "~/components/math/ProblemText";
 import { AnswerBoxes } from "~/components/screens/quiz/AnswerBoxes";
 import { LETTERS } from "~/components/screens/quiz/Choices";
 import { Text } from "~/components/ui/Text";
-import { mathWidth } from "~/lib/math";
+import { mathWidth, toPlainText } from "~/lib/math";
 import { InputState } from "~/lib/quiz/input";
 import { useColors } from "~/lib/theme";
 import { askedWithChoices } from "~/lib/tournament";
@@ -25,6 +25,8 @@ interface QuestionProps {
   /** What is typed so far. */
   draft: InputState;
   active: boolean;
+  /** Whether an answer that was typed can still change. */
+  canChange?: boolean;
   /** How wide the question can be. */
   width: number;
   dispatch: Dispatch<PaperEvent>;
@@ -94,10 +96,21 @@ const Blank = ({
   answer,
   draft,
   active,
+  canChange,
   dispatch,
 }: QuestionProps) => {
   const colors = useColors();
-  /** Like a pen: what is written this way stays. */
+  // As with a pen, unless it can change.
+  const entered = (
+    <View
+      testID="entered"
+      className="min-w-[88px] items-center border-b-2 border-pen px-2 pb-0.5"
+    >
+      <ProblemText size={21} weight={700} color={colors.pen}>
+        {answer}
+      </ProblemText>
+    </View>
+  );
   return (
     <View className="ml-auto flex-row items-center gap-1.5">
       {problem.format === "money" && (
@@ -105,15 +118,19 @@ const Blank = ({
           {"\\$"}
         </ProblemText>
       )}
-      {answer ? (
-        <View
-          testID="entered"
-          className="min-w-[88px] items-center border-b-2 border-pen px-2 pb-0.5"
+      {answer && canChange ? (
+        <Pressable
+          role="button"
+          aria-label={`Change answer ${(index + 1).toString()}: ${toPlainText(answer)}`}
+          className="active:opacity-60"
+          onPress={() => {
+            dispatch({ type: "go", index });
+          }}
         >
-          <ProblemText size={21} weight={700} color={colors.pen}>
-            {answer}
-          </ProblemText>
-        </View>
+          {entered}
+        </Pressable>
+      ) : answer ? (
+        entered
       ) : (
         <AnswerBoxes
           state={draft}
@@ -136,7 +153,7 @@ const Blank = ({
 
 /** One question of a test, with its answer beside or below it. */
 export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
-  const { index, problem, answer, active, dispatch } = props;
+  const { index, problem, answer, active, canChange, dispatch } = props;
   const hasChoices = isChoice(problem);
   const question = (
     <ProblemText
@@ -182,7 +199,8 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
     active && "bg-pale",
     hasChoices && "pb-3",
   );
-  if (hasChoices || answer) return <View className={className}>{content}</View>;
+  if (hasChoices || (answer && !canChange))
+    return <View className={className}>{content}</View>;
   return (
     <Pressable
       // The boxes inside are what a screen reader needs.

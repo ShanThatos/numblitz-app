@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 28, 2026</Text>
+        <Text className="text-soft">Last updated: December 29, 2026</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -139,6 +139,11 @@ export default function PrivacyScreen() {
               "A member takes a practice test",
               "The questions, answers, time spent on each question, score, and start and end times. Only the member’s account can see them.",
               "Why: to grade the test, and show progress and what to practice.",
+            ],
+            [
+              "A member makes or takes a custom quiz",
+              "The topics, and each time it is taken the questions, answers, score, and start and end times. Only the member’s account can see them.",
+              "Why: to take the quiz again, grade it, and show what to practice.",
             ],
             [
               "A member uses the math tutor",
@@ -352,6 +357,10 @@ export default function PrivacyScreen() {
             [
               "Practice tests",
               "Kept to show solutions and progress. We keep the latest 10 of each student in each subject. When a new one replaces the oldest, we keep only that one’s date and score, to show progress over time. All are deleted with the account.",
+            ],
+            [
+              "Custom quizzes",
+              "Kept so that students can take them again and see their scores. Deleted when you delete the quiz, or with the account.",
             ],
             [
               "Photos sent to the tutor",

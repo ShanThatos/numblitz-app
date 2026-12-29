@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FamilyWithTricks, useFamilies } from "~/api/families";
-import { MOST_QUIZ_PROBLEMS, MOST_QUIZ_TOPICS, QuizTopic } from "~/api/prints";
+import { MOST_QUIZ_TOPICS, QuizTopic } from "~/api/prints";
 import { LearnTab, TrickSummary, useTricks } from "~/api/tricks";
 import { LEARN_TABS, TAB_NAMES } from "~/components/screens/home/LearnTabs";
 import { useTopicSearch } from "~/components/screens/search/SearchResults";
@@ -15,7 +15,7 @@ import { TextBox } from "~/components/ui/TextBox";
 import useBackCloses from "~/hooks/use-back-closes";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useLevel } from "~/lib/level";
-import { hasMostTopics, roomIn, totalOf } from "~/lib/print/pick";
+import { hasMostTopics, QuizSize, roomIn, totalOf } from "~/lib/print/pick";
 import { useColors } from "~/lib/theme";
 import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { cn } from "~/lib/utils";
@@ -30,6 +30,7 @@ export const countOf = (count: number) =>
 
 interface Picking {
   picked: QuizTopic[];
+  size: QuizSize;
   onToggle: (name: string) => void;
 }
 
@@ -37,11 +38,12 @@ interface Picking {
 const TopicRows = ({
   tricks,
   picked,
+  size,
   onToggle,
   isGrouped,
 }: Picking & { tricks: TrickSummary[]; isGrouped?: boolean }) => {
   const colors = useColors();
-  const isFull = hasMostTopics(picked) || roomIn(picked) <= 0;
+  const isFull = hasMostTopics(picked) || roomIn(picked, size) <= 0;
   return tricks.map((trick) => {
     const { name, title } = trick;
     const isPicked = picked.some((topic) => topic.name === name);
@@ -83,9 +85,10 @@ const TopicRows = ({
 const NumberKeys = ({
   tricks,
   picked,
+  size,
   onToggle,
 }: Picking & { tricks: TrickSummary[] }) => {
-  const isFull = hasMostTopics(picked) || roomIn(picked) <= 0;
+  const isFull = hasMostTopics(picked) || roomIn(picked, size) <= 0;
   return (
     <View className="flex-row flex-wrap px-3 pb-3">
       {tricks.map((trick) => {
@@ -216,7 +219,7 @@ export const TopicPicker = ({
   const [text, setText] = useState("");
   const [tab, setTab] = useState<LearnTab>("mental");
   const found = text.trim() ? search(text).map(({ trick }) => trick) : null;
-  const { picked } = picking;
+  const { picked, size } = picking;
   const most = MOST_QUIZ_TOPICS.toString();
   const count = picked.length.toString();
   // One line on a phone too, so that nothing moves below it.
@@ -224,8 +227,8 @@ export const TopicPicker = ({
     ? `Up to ${most} for one quiz`
     : hasMostTopics(picked)
       ? `${count} topics, the most for one quiz`
-      : roomIn(picked) <= 0
-        ? `${MOST_QUIZ_PROBLEMS.toString()} problems, the most for one quiz`
+      : roomIn(picked, size) <= 0
+        ? `${size.most.toString()} problems, the most for one quiz`
         : `${count} of ${most} picked, ${countOf(totalOf(picked))}`;
   const tabs = LEARN_TABS.filter((key) =>
     families?.some((family) => family.tab === key),
