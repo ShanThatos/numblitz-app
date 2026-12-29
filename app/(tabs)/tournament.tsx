@@ -99,24 +99,54 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** The iPhone app sells nothing, so it can't lead to the membership. */
-const Membership = () => (
-  <View className="gap-3 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <View>
-      <Text className="text-[17px] font-semibold">
-        {Platform.OS === "web" ? "Membership" : "This one is for members"}
+/** The way in for everyone who isn't a member. The iPhone app sells nothing, so it leads nowhere there. */
+const ForMembers = ({ isSignedIn }: { isSignedIn: boolean }) => {
+  const router = useRouter();
+  const signIn = () => {
+    router.push("/tournament/sign-in");
+  };
+  return (
+    <View className="gap-3">
+      <Text className="text-[17px] leading-6 text-ink font-semibold">
+        {Platform.OS === "web"
+          ? "Competitions come with a NumBlitz membership."
+          : "Competitions are for members."}
       </Text>
-      <Text className="text-[15px] leading-[21px] text-soft">
-        Practice on what they miss, timed tests and every competition
-      </Text>
+      {Platform.OS === "web" ? (
+        <View>
+          <Button
+            look="deep"
+            onPress={() => {
+              router.push("/membership");
+            }}
+          >
+            See the Membership
+          </Button>
+          {!isSignedIn && (
+            <Pressable
+              role="link"
+              className="-mb-2 h-11 items-center justify-center active:opacity-60"
+              onPress={signIn}
+            >
+              <Text className="text-ink font-semibold">
+                Already a member?{" "}
+                <Text className="text-ink underline font-semibold">
+                  Sign in
+                </Text>
+              </Text>
+            </Pressable>
+          )}
+        </View>
+      ) : (
+        !isSignedIn && (
+          <Button look="deep" onPress={signIn}>
+            Sign In
+          </Button>
+        )
+      )}
     </View>
-    {Platform.OS === "web" && (
-      <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">See the Membership</Text>
-      </Link>
-    )}
-  </View>
-);
+  );
+};
 
 /** Apple wants the rules in the app, and that they say it has no part in this (rule 5.3.2). */
 const Rules = ({ grades }: { grades: string }) => (
@@ -236,12 +266,11 @@ export default function TournamentScreen() {
   const later = byTime.filter(
     (x) => !!shown && Date.parse(x.opens_at) > Date.parse(shown.opens_at),
   );
-  const isFree = ![...current, ...later].some((x) => x.members_only);
   const grades = gradesOf([...current, ...later].map(({ level }) => level));
-  const canRegister = !student && data.open;
+  const needsMembership = tests.some((x) => x.members_only) && !data.member;
+  const canRegister = !student && data.open && !needsMembership;
   // An account comes first. Once it has a student, the button says who is next.
   const [newStudent] = profile.data?.data.full_name?.trim().split(" ") ?? [];
-  const needsMembership = tests.some((x) => x.members_only) && !data.member;
 
   if (!shown) {
     return (
@@ -264,9 +293,7 @@ export default function TournamentScreen() {
     <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
       <View className="gap-1">
         <Text className="text-[15px] text-ink font-semibold">
-          {isFree
-            ? "Free Virtual Math Competition"
-            : "Virtual Math Competition"}
+          Virtual Math Competition
         </Text>
         <Text
           role="heading"
@@ -303,6 +330,7 @@ export default function TournamentScreen() {
           ))}
         </View>
       )}
+      {needsMembership && <ForMembers isSignedIn={!!session} />}
       {canRegister && (
         <View>
           <Button
@@ -333,7 +361,7 @@ export default function TournamentScreen() {
           )}
         </View>
       )}
-      {student && isBetween && own.length > 0 && (
+      {student && !needsMembership && isBetween && own.length > 0 && (
         <Text className="text-[17px] leading-6 text-ink font-semibold">
           {`${student.name.split(" ")[0]} is registered.`}
         </Text>
@@ -396,10 +424,9 @@ export default function TournamentScreen() {
               />
             </View>
           )}
-          {(needsMembership || canRegister) && (
+          {canRegister && (
             <ForParents>
-              {canRegister && <RegisterNotes isSeveral={later.length > 0} />}
-              {needsMembership && <Membership />}
+              <RegisterNotes isSeveral={later.length > 0} />
             </ForParents>
           )}
           {!isBetween && past.length > 0 && (

@@ -18,7 +18,7 @@ export interface PageHead {
 const HOME: PageHead = {
   title: "Learn: Competition Math, Number Sense & Mental Math | NumBlitz",
   description:
-    "Competition math for grades 3 to 8: mental math tricks, concepts and problem solving, explained step by step. Every explanation and the weekly competitions are free.",
+    "Competition math for grades 3 to 8: mental math tricks, concepts and problem solving, explained step by step. Every explanation is free.",
   path: "/",
   isListed: true,
 };
@@ -44,7 +44,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/tournament": {
     title: "Compete: Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
     description:
-      "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and register.",
+      "A virtual competition every week, in number sense and general math, for elementary and middle school. For NumBlitz members. See the next dates.",
     isListed: true,
   },
   "/tutor": {
@@ -57,7 +57,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/membership": {
     title: "Membership | NumBlitz",
     description:
-      "An AI math tutor, practice tests, and new tests and quizzes to print. $10 a month for one student. Cancel anytime.",
+      "An AI math tutor, weekly competitions, practice tests, and new tests and quizzes to print. $10 a month for one student. Cancel anytime.",
     isListed: false,
   },
   "/terms": {
