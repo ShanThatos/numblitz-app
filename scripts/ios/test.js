@@ -342,7 +342,7 @@ const main = async () => {
 
   await check("sections and the school switch", async () => {
     for (const [section, words] of [
-      ["Tests", /^Weekly competitions, Timed/],
+      ["Tests", /^Weekly Competitions, Timed/],
       ["Compete", "Compete"],
       ["Progress", /^of \d+ topics$/],
     ]) {
