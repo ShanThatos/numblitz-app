@@ -127,6 +127,30 @@ export function Tint({
   );
 }
 
+/** On the website, moves the page just far enough that all of this can be seen, once it is there. */
+export function ComeIntoView({
+  when = true,
+  children,
+}: {
+  when?: boolean;
+  children: ReactNode;
+}) {
+  const isStill = useReducedMotion();
+  const view = useRef<ViewInstance>(null);
+  useEffect(() => {
+    if (!when || Platform.OS !== "web") return;
+    (view.current as unknown as HTMLElement).scrollIntoView({
+      block: "nearest",
+      behavior: isStill ? "auto" : "smooth",
+    });
+  }, [isStill, when]);
+  return (
+    <View ref={view} className="web:scroll-my-6">
+      {children}
+    </View>
+  );
+}
+
 /** Turns an arrow around while something is open. */
 export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
   const isStill = useReducedMotion();
