@@ -158,19 +158,15 @@ export const askMembership = <T>(path: string, body?: unknown) =>
 export const askTutor = <T>(path: string, body?: unknown) =>
   askFunction<T>("tutor", path, body, body ? [] : undefined);
 
-/** The email is the parent's. */
-export type Registration = TournamentStudent & { email: string };
-
-/** Emails a code that registers the student, or that signs in if there is no student. */
-export const sendCode = (to: Registration | { email: string }) =>
+/** Emails a code that signs in, also for the first time. */
+export const sendCode = (to: { email: string }) =>
   ask<{ id: string }>("/code", to);
 
-/** Signs in, and gives the name of the account's student. */
+/** Signs in. */
 export const enterCode = async (id: string, code: string) => {
-  const { token, student } = await ask<{
+  const { token } = await ask<{
     /** Null if the browser was signed in already. */
     token: string | null;
-    student: string | null;
   }>("/enter", { id, code });
   if (token) {
     const { error } = await supabase.auth.verifyOtp({
@@ -179,7 +175,6 @@ export const enterCode = async (id: string, code: string) => {
     });
     if (error) throw error;
   }
-  return student;
 };
 
 /** Gives the account the membership for free, until a date. */
@@ -251,8 +246,6 @@ interface TournamentList {
   member: boolean;
   /** When free access ends. Null without free access. */
   free_until: string | null;
-  /** Whether students can register. */
-  open: boolean;
   student: TournamentStudent | null;
   /** Number sense first. */
   contests: Tournament[];

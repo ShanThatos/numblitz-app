@@ -9,6 +9,7 @@ import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { AppUpdates } from "~/components/AppUpdates";
 import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
+import { HandOverScores } from "~/components/screens/student/HandOverScores";
 import { PageFade } from "~/components/ui/motion";
 import usePageHead from "~/hooks/use-page-head";
 import { queryClient } from "~/lib/clients";
@@ -64,6 +65,7 @@ function Screens() {
         <Stack.Screen name="search" options={{ animation: "fade" }} />
       </Stack>
       <AskForStudent />
+      <HandOverScores />
     </AppUpdates>
   );
 }

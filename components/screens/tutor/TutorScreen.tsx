@@ -272,11 +272,7 @@ export function TutorScreen() {
     return <Redirect href="/tutor" />;
   if (access === "member" && !error) return <TutorIntro />;
   if (data?.access === "permission")
-    return data.is_off ? (
-      <TurnedOff />
-    ) : (
-      <AskParent parentEmail={data.parent_email} name={data.name} />
-    );
+    return data.is_off ? <TurnedOff /> : <AskParent name={data.name} />;
 
   if (error || access !== "open") {
     return (

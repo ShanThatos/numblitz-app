@@ -37,7 +37,13 @@ export interface MemberProgress {
   math_practice: PracticeTests | null;
 }
 
-type Progress = MemberProgress | { member: false };
+type Progress =
+  | MemberProgress
+  | {
+      member: false;
+      /** A member, but a parent's yes or the name and grade are missing. */
+      needs_student?: boolean;
+    };
 
 export const useProgress = ({ enabled = true } = {}) => {
   const user = useUser()?.id;

@@ -168,19 +168,21 @@ const Student = ({
               }}
             />
           </Row>
-          <Row
-            title="Emails About Competitions"
-            note="A reminder before one, and a note when results are out."
-          >
-            <Switch
-              label="Emails about competitions"
-              isOn={mails}
-              disabled={change.isPending}
-              onChange={(mails) => {
-                save({ mails });
-              }}
-            />
-          </Row>
+          {mails !== null && (
+            <Row
+              title="Emails About Competitions"
+              note="A reminder before one, and a note when results are out."
+            >
+              <Switch
+                label="Emails about competitions"
+                isOn={mails}
+                disabled={change.isPending}
+                onChange={(mails) => {
+                  save({ mails });
+                }}
+              />
+            </Row>
+          )}
         </Card>
       </Part>
       <Part title="Delete">

@@ -156,15 +156,6 @@ export const useTutorPhoto = (id: string | undefined) => {
   });
 };
 
-/** Emails a parent the code that says yes to the tutor. */
-export const sendTutorCode = (email: string) =>
-  askTutor<{ id: string }>("/permission/code", { email });
-
-export const enterTutorCode = async (id: string, code: string) => {
-  await askTutor("/permission/enter", { id, code });
-  return null;
-};
-
 /** These two are for the parent, whose email has the token. */
 export const useTutorPermission = (token: string) =>
   useQuery({

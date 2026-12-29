@@ -2,12 +2,12 @@ import { ReactNode, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Membership, openStripe, useMembership } from "~/api/membership";
 import { useHasTutor } from "~/api/sections";
-import { messageFor, useTournaments } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
 import { AccessCode } from "~/components/screens/membership/AccessCode";
-import { RegisterStudent } from "~/components/screens/membership/RegisterStudent";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
+import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
@@ -33,10 +33,8 @@ const TermsLink = () => (
 
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   const colors = useColors();
-  const { data } = useTournaments();
   const { data: topics } = useTricks();
   const hasTutor = useHasTutor();
-  const isForMembers = data?.contests.some((x) => x.members_only);
   return (
     <View className="gap-2.5">
       {[
@@ -53,7 +51,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           ? ["Custom quizzes on the topics you pick, on screen"]
           : []),
         "A short list of topics to practice, based on missed problems",
-        ...(isForMembers ? ["Every weekly competition"] : []),
+        "Every weekly competition, with a score and a rank",
         ...(hasPrints
           ? ["New tests and custom quizzes to print, with answer keys"]
           : []),
@@ -63,11 +61,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           <Text className="flex-1 leading-6">{text}</Text>
         </View>
       ))}
-      <Paragraph>
-        {isForMembers
-          ? "Every explanation is free for everyone."
-          : "Every explanation and the weekly competitions are free for everyone."}
-      </Paragraph>
+      <Paragraph>Every explanation is free for everyone.</Paragraph>
     </View>
   );
 };
@@ -311,7 +305,7 @@ const Content = ({
   if (payment && Platform.OS === "web")
     return (
       <>
-        <RegisterStudent />
+        <FinishSignUp />
         <Payment payment={payment} freeUntil={freeUntil} />
       </>
     );
@@ -319,7 +313,7 @@ const Content = ({
     return (
       <>
         <Free until={freeUntil} />
-        <RegisterStudent />
+        <FinishSignUp />
         <Included hasPrints={hasPrints} />
       </>
     );

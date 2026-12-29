@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNextTrick } from "~/api/nextTrick";
+import { useScoreUser } from "~/api/parent";
 import { DONE_SCORE } from "~/api/scores";
 import { TrickSummary } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
-import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
 import { Notice } from "~/components/ui/Notice";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -69,8 +69,7 @@ export default function QuizResults({
   const router = useRouter();
   const queryClient = useQueryClient();
   const wide = useWideScreen();
-  const { session, loading: sessionLoading } = useSession();
-  const userId = session?.user.id;
+  const { userId, isWaiting, loading: sessionLoading } = useScoreUser();
   const { marks, right, score } = gradeQuiz(problems, answers);
   const missed = problems.filter((_, i) => marks[i] !== "right");
 
@@ -121,7 +120,7 @@ export default function QuizResults({
     void save();
   }, [isWorthSaving, save, userId]);
 
-  // Without an account, the device remembers the best score.
+  // Without an account, or before a parent agreed, the device remembers the best score.
   const keptOnDevice = useRef(false);
   useEffect(() => {
     if (sessionLoading || userId || !isWorthSaving) return;
@@ -140,7 +139,7 @@ export default function QuizResults({
   const signIn = () => {
     void (async () => {
       if (Platform.OS === "web") await keepScoreForSignIn(scoreToSave);
-      router.push("/profile");
+      router.push(isWaiting ? "/parent/ask" : "/profile");
     })();
   };
 
@@ -162,8 +161,12 @@ export default function QuizResults({
     ) : isWorthSaving && !sessionLoading && !userId ? (
       <Notice
         role="alert"
-        text="Sign in to keep this score on all your devices."
-        action="Sign In"
+        text={
+          isWaiting
+            ? "We can keep this score in your account once a parent says yes."
+            : "Sign in to keep this score on all your devices."
+        }
+        action={isWaiting ? "Ask a Parent" : "Sign In"}
         onPress={signIn}
       />
     ) : undefined;

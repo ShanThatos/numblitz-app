@@ -2,8 +2,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { useNextTrick } from "~/api/nextTrick";
+import { useScoreUser } from "~/api/parent";
 import { TrickSummary } from "~/api/tricks";
-import { useSession } from "~/components/contexts/session";
 import QuizResults from "~/components/screens/results/QuizResults";
 import { getDeviceScores } from "~/lib/quiz/deviceScores";
 import { makeProblem } from "./problems";
@@ -12,7 +12,7 @@ const mockFrom = jest.fn();
 jest.mock("~/lib/clients", () => ({
   supabase: { from: (table: string) => mockFrom(table) as unknown },
 }));
-jest.mock("~/components/contexts/session", () => ({ useSession: jest.fn() }));
+jest.mock("~/api/parent", () => ({ useScoreUser: jest.fn() }));
 jest.mock("~/api/nextTrick", () => ({ useNextTrick: jest.fn() }));
 const mockSteps = jest.fn();
 jest.mock("~/api/steps", () => ({
@@ -47,8 +47,16 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
   </QueryClientProvider>
 );
 
-const mockSession = (session: object | null, loading = false) =>
-  jest.mocked(useSession).mockReturnValue({ session, loading } as never);
+const mockSession = (
+  session: { user: { id: string } } | null,
+  loading = false,
+  isWaiting = false,
+) =>
+  jest.mocked(useScoreUser).mockReturnValue({
+    userId: isWaiting ? undefined : session?.user.id,
+    isWaiting,
+    loading,
+  });
 const mockInsert = (save: () => Promise<unknown>) => {
   const insert = jest.fn(() => ({ throwOnError: save }));
   mockFrom.mockReturnValue({ insert });
@@ -164,6 +172,17 @@ test("asks a signed-out user to sign in instead of saving", async () => {
   await fireEvent.press(screen.getByText("Sign In"));
   expect(mockPush).toHaveBeenCalledWith("/profile");
   expect(insert).not.toHaveBeenCalled();
+});
+
+test("saves nothing in a new account until a parent agrees", async () => {
+  mockSession(signedIn, false, true);
+  const insert = mockInsert(() => Promise.resolve());
+  await render(resultsPage(["$5$"]));
+  await settle();
+  expect(insert).not.toHaveBeenCalled();
+  expect(await AsyncStorage.getItem("best-scores")).not.toBeNull();
+  await fireEvent.press(screen.getByText("Ask a Parent"));
+  expect(mockPush).toHaveBeenLastCalledWith("/parent/ask");
 });
 
 test("offers only the missed problems again after a good score", async () => {

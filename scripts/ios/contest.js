@@ -174,9 +174,11 @@ const ELEMENTARY_MATH_QUESTIONS = [
 ];
 
 const state = {
-  // Set by entering the code from the email, as in the real one.
+  // Whom we asked for the parent's yes, and whether it came.
+  parent: null,
+  hasAgreed: false,
+  // Set by saving the name and grade after the yes, as in the real one.
   student: null,
-  registration: null,
   member: false,
   areResultsOut: false,
   numberSense: [],
@@ -385,16 +387,16 @@ const handle = async (
       },
     };
   }
-  if (route === "POST /code") {
-    state.registration = body;
-    return { json: { id: "code-1" } };
-  }
+  if (route === "POST /code") return { json: { id: "code-1" } };
   if (route === "POST /enter") {
     if (body.code !== CODE)
       return { status: 422, json: { detail: "This code isn't right" } };
-    const { name, grade } = state.registration;
-    state.student = { name, grade };
-    return { json: { token: signedIn ? null : token, student: name } };
+    return {
+      json: {
+        token: signedIn ? null : token,
+        student: state.student?.name ?? null,
+      },
+    };
   }
   if (!signedIn) return null;
 
@@ -402,7 +404,32 @@ const handle = async (
   switch (route) {
     case "GET /progress":
       return { json: progress() };
+    case "GET /parent":
+      return {
+        json: state.hasAgreed
+          ? { state: "agreed", email: state.parent, waits: false }
+          : state.parent
+            ? {
+                state: "asked",
+                email: state.parent,
+                waits: true,
+                id: "parent-1",
+                needs_code: true,
+              }
+            : { state: "none", email: null, waits: true },
+      };
+    case "POST /parent/ask":
+      state.parent = body.email;
+      return { json: { id: "parent-1", needs_code: true } };
+    case "POST /parent/enter":
+      if (body.code !== CODE)
+        return { status: 422, json: { detail: "This code isn't right" } };
+      state.hasAgreed = true;
+      return { json: { agreed: true } };
     case "POST /student":
+      if (!state.hasAgreed)
+        return { status: 403, json: { detail: "First a parent has to agree" } };
+      state.student = { name: body.name, grade: body.grade };
       return { json: { name: body.name, grade: body.grade } };
     case "POST /start": {
       const contest = contests().find(({ id }) => id === body.contest);

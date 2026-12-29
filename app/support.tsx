@@ -14,8 +14,12 @@ export default function SupportScreen() {
       </Text>
       <ContactDetails />
       <Text className="text-lg leading-7">
-        Parents: if you don’t want your student to use the AI tutor, email us
-        and we’ll turn it off.
+        Parents: see your student’s progress, turn the AI tutor off or delete
+        the account on your{" "}
+        <Link href="/parent" className="underline">
+          parent page
+        </Link>
+        .
       </Text>
       {/* The iPhone app can't say how to become a member. */}
       {Platform.OS === "web" && (

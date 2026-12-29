@@ -38,7 +38,10 @@ export default function NewCustomQuizScreen() {
       },
     );
   };
-  if (progress?.member === false) return <Redirect href="/membership" />;
+  if (progress?.member === false)
+    return (
+      <Redirect href={progress.needs_student ? "/parent/ask" : "/membership"} />
+    );
   return (
     <QuizPage title="New Custom Quiz">
       <View className="gap-3">
