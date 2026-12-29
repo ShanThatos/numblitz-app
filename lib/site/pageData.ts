@@ -1,3 +1,5 @@
+import { TRICK, TRICK_FAMILY, TRICK_SUMMARY } from "~/lib/trickColumns";
+
 import type { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
 
 /**
@@ -10,9 +12,6 @@ export type PageData = [key: string[], value: unknown][];
 const FRESH_MS = 60_000;
 // Longer than that, and the page goes out without it. The app then loads it.
 const LONGEST_MS = 3000;
-
-const SUMMARY =
-  "id,name,category_name,title,family,example,elementary,inside,section,short,for_members";
 
 // Values, never promises: a server on Cloudflare can't wait for the promise of
 // another request.
@@ -42,11 +41,10 @@ const read = async (query: string) => {
   }
 };
 
-const TRICKS = `tricks_view?select=${SUMMARY}&order=order`;
-const FAMILIES =
-  "trick_families?select=name,display_name,tab,about,elementary_about&order=order";
+const TRICKS = `tricks_view?select=${TRICK_SUMMARY}&order=order`;
+const FAMILIES = `trick_families?select=${TRICK_FAMILY}&order=order`;
 const trickQuery = (name: string) =>
-  `tricks_view?select=${SUMMARY},typing,lesson&name=eq.${encodeURIComponent(name)}`;
+  `tricks_view?select=${TRICK}&name=eq.${encodeURIComponent(name)}`;
 
 export const loadTricks = async () =>
   (await read(TRICKS)) as TrickSummary[] | undefined;

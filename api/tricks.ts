@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { queryClient, supabase } from "~/lib/clients";
 import { Topics } from "~/lib/topicSearch";
+import { TRICK, TRICK_FAMILY, TRICK_SUMMARY } from "~/lib/trickColumns";
 import { Lesson } from "~/lib/trickPage";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -49,9 +50,6 @@ export interface TrickFamily {
   elementary_about: string | null;
 }
 
-const SUMMARY =
-  "id, name, category_name, title, family, example, elementary, inside, section, short, for_members" as const;
-
 // React Query tries again already. Both together kept people waiting for half a minute.
 export const useTricks = () =>
   useQueryFocusRefetch({
@@ -60,7 +58,7 @@ export const useTricks = () =>
       (
         await supabase
           .from("tricks_view")
-          .select(SUMMARY)
+          .select(TRICK_SUMMARY)
           .order("order", { ascending: true })
           .retry(false)
           .throwOnError()
@@ -90,7 +88,7 @@ export const useTrickFamilies = () =>
       (
         await supabase
           .from("trick_families")
-          .select("name, display_name, tab, about, elementary_about")
+          .select(TRICK_FAMILY)
           .order("order", { ascending: true })
           .retry(false)
           .throwOnError()
@@ -105,7 +103,7 @@ export const trickQuery = (name: string) =>
       (
         await supabase
           .from("tricks_view")
-          .select(`${SUMMARY}, typing, timed, lesson`)
+          .select(TRICK)
           .eq("name", name)
           .maybeSingle()
           .retry(false)
