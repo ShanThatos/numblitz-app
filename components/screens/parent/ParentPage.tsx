@@ -140,7 +140,7 @@ const Student = ({
         <Card>
           <Row
             isFirst
-            title={`${topics.done.toString()} topics done`}
+            title={`${topics.done.toString()} ${topics.done === 1 ? "topic" : "topics"} done`}
             note={`Of ${topics.all.toString()} for ${firstName}’s level`}
           />
           {tests.map(({ title, taken_at: date, score }) => (
