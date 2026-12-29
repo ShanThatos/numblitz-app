@@ -935,7 +935,7 @@
     null,
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
@@ -1128,7 +1128,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
@@ -1701,7 +1701,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",

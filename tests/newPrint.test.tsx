@@ -91,5 +91,5 @@ test("a long list shows only the latest three", async () => {
   await show(Array.from({ length: 100 }, (_, i) => testOf(`T${i.toString()}`)));
   screen.getByLabelText("Test, T2");
   expect(screen.queryByLabelText("Test, T3")).toBeNull();
-  screen.getByText("See all 100");
+  screen.getByText("See All 100");
 });

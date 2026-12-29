@@ -3,6 +3,7 @@ import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
 import { Level } from "~/lib/level";
 import { AnswerChanges } from "~/lib/tournament/paper";
+import { Platform } from "react-native";
 import { QuizTopic } from "./prints";
 import { ask, RunningTest, TestReview, TournamentRefusal } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
@@ -43,7 +44,8 @@ export const useCustomQuizzes = () => {
     queryKey: [QUERY_KEY, user],
     queryFn: async () =>
       (await ask<{ quizzes: CustomQuiz[] }>("/quizzes")).quizzes,
-    enabled: !!user,
+    // Only the website has them.
+    enabled: !!user && Platform.OS === "web",
     retry: canTryAgain,
   });
 };
@@ -99,7 +101,8 @@ export const useCustomQuizReview = (entry: string) => {
   return useQuery({
     queryKey: ["custom-quiz-review", entry, user],
     queryFn: () => ask<CustomQuizReview>(`/quizzes/review?entry=${entry}`),
-    enabled: !!user,
+    // Only the website has them.
+    enabled: !!user && Platform.OS === "web",
     staleTime: Infinity,
     retry: canTryAgain,
   });

@@ -23,7 +23,7 @@ import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { countOf, TopicPicker } from "./TopicPicker";
 
 const ORDERS = [
-  ["topics", "Topic by topic"],
+  ["topics", "Topic by Topic"],
   ["shuffled", "Shuffled"],
 ] as const;
 
@@ -181,7 +181,7 @@ export const QuizPicker = ({
           >
             {!isFull && <Plus size={20} strokeWidth={2.4} color={colors.fg} />}
             <Text className="flex-1 text-[17px] font-semibold">
-              {isFull ? "Change topics" : "Add topics"}
+              {isFull ? "Change Topics" : "Add Topics"}
             </Text>
             <Text
               className={cn(
@@ -202,7 +202,7 @@ export const QuizPicker = ({
               setIsPicking(true);
             }}
           >
-            Pick topics
+            Pick Topics
           </Button>
         </>
       )}

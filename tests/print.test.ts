@@ -331,30 +331,30 @@ test("says which test it is and when it was made, on every page", () => {
 });
 
 test.each([
-  ["number_sense", "elementary", "Elementary test"],
-  ["number_sense", "middle", "Middle school test"],
-  ["math", "elementary", "Elementary math test"],
-  ["math", "middle", "Middle school math test"],
+  ["number_sense", "elementary", "Elementary Test"],
+  ["number_sense", "middle", "Middle School Test"],
+  ["math", "elementary", "Elementary Math Test"],
+  ["math", "middle", "Middle School Math Test"],
 ] as const)("names a %s test for %s school", (subject, level, footer) => {
   const test = {
     ...(subject === "math" ? mathTest() : test80),
     subject,
     level,
   };
-  const kind = subject === "math" ? "general math" : "number sense";
-  const school = level === "middle" ? "Middle school" : "Elementary";
+  const kind = subject === "math" ? "General Math" : "Number Sense";
+  const school = level === "middle" ? "Middle School" : "Elementary";
   const box = jest.spyOn(Pdf.prototype, "box");
   const file = printKey(test);
   const drawn = box.mock.calls
     .map(([{ shapes }]) => shapes.map(({ char }) => char).join(""))
     .join(" ");
   box.mockRestore();
-  expect(drawn).toContain(`Answer key ${school} ${kind} test Score`);
+  expect(drawn).toContain(`Answer Key ${school} ${kind} Test Score`);
   // Whoever finds the paper knows where it is from.
   expect(drawn).toContain("NumBlitz");
   expect(drawn.match(/numblitz\.app/g)?.length).toBeGreaterThan(1);
   expect(drawn).toContain(`${footer} 7F3A0, created`);
-  const title = `Answer key and solutions, ${school} ${kind} test 7F3A0`;
+  const title = `Answer Key and Solutions, ${school} ${kind} Test 7F3A0`;
   const codes = Array.from(title, (char) =>
     char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"),
   );

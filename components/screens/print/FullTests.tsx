@@ -1,27 +1,15 @@
-import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { NewPrint, PrintedTest } from "~/api/prints";
 import { Subject } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
+import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
-import { SUBJECTS } from "~/lib/tournament";
 import { View } from "react-native";
 import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { Failure } from "./Failure";
 import { kindName } from "./save";
-
-type Level = PrintedTest["level"];
-
-const SUBJECT_OPTIONS = [
-  ["number_sense", SUBJECTS.number_sense],
-  ["math", SUBJECTS.math],
-] as const;
-const SIZES = {
-  number_sense: "80 problems, 10 minutes",
-  math: "50 problems, 40 minutes",
-};
 
 const SAMPLES = {
   number_sense: {
@@ -36,18 +24,19 @@ const SAMPLES = {
 
 /** New tests like those at competitions, or without a membership a ready-made one of each kind. */
 export const FullTests = ({
+  subject,
   isSample,
   isMaking,
   error,
   onMake,
 }: {
+  subject: Subject;
   isSample: boolean;
   isMaking: boolean;
   error: Error | null;
   onMake: (test: NewPrint) => void;
 }) => {
-  const [level, setLevel] = useState<Level>("elementary");
-  const [subject, setSubject] = useState<Subject>("number_sense");
+  const { level, setLevel } = useLevel();
   const sample = useMutation({
     mutationFn: async () => {
       const { default: test } = await SAMPLES[subject][level]();
@@ -66,13 +55,6 @@ export const FullTests = ({
         value={level}
         onChange={setLevel}
       />
-      <Choice
-        label="Subject"
-        options={SUBJECT_OPTIONS}
-        value={subject}
-        onChange={setSubject}
-      />
-      <Text className="text-[15px] text-soft">{SIZES[subject]}</Text>
       <Button
         loading={isSample ? sample.isPending : isMaking}
         onPress={() => {
@@ -80,7 +62,7 @@ export const FullTests = ({
           else onMake({ subject, level });
         }}
       >
-        {isSample ? "Print a free sample" : "Print a new test"}
+        {isSample ? "Print a Free Sample" : "Print a New Test"}
       </Button>
       <Failure error={isSample ? sample.error : error} />
     </View>

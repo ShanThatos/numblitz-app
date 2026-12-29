@@ -259,7 +259,7 @@ const drawProblems = (pdf: Pdf, quiz: Quiz, topics: Topics) => {
   const titles = titlesOf(quiz, topics);
   const single = quiz.topics.length === 1 ? titles.at(0) : undefined;
   const top = testTop(pdf, quiz, {
-    title: single ?? "Math quiz",
+    title: single ?? "Math Quiz",
     note: single
       ? countOf(questions.length)
       : `${countOf(questions.length)}: ${topicsLine(titles)}`,
@@ -326,7 +326,7 @@ const explain = (pdf: Pdf, quiz: Quiz, topics: Topics) => {
   );
 };
 
-const titleOf = (quiz: Quiz) => `Math quiz ${testCode(quiz)}`;
+const titleOf = (quiz: Quiz) => `Math Quiz ${testCode(quiz)}`;
 
 /** The problems, ready to copy. */
 export const printQuiz = (quiz: Quiz, topics: Topics) => {
@@ -336,7 +336,7 @@ export const printQuiz = (quiz: Quiz, topics: Topics) => {
 };
 
 export const printQuizKey = (quiz: Quiz, topics: Topics) => {
-  const pdf = new Pdf(`Answer key, ${titleOf(quiz)}`);
+  const pdf = new Pdf(`Answer Key, ${titleOf(quiz)}`);
   drawKey(pdf, quiz, topics);
   return pdf.toString();
 };
