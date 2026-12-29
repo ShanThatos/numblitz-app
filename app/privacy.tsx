@@ -108,7 +108,7 @@ export default function PrivacyScreen() {
             [
               "You tell us about your student",
               "The student’s name and grade.",
-              "Why: to show whose account it is, choose the right tests and fill in the competition sign-up for you.",
+              "Why: to show whose account it is, choose the right tests and fill in the competition registration for you.",
             ],
             [
               "You finish a quiz while signed in",
@@ -126,7 +126,7 @@ export default function PrivacyScreen() {
               "Why: that version showed them again on its first page.",
             ],
             [
-              "A parent signs up a child for competitions",
+              "A parent registers a child for competitions",
               "The child’s name and grade, the parent’s email, when the parent said yes, any membership code used, which emails about competitions we sent, and whether the parent stopped them.",
               "Why: to run the competition and reach the parent.",
             ],
@@ -237,10 +237,11 @@ export default function PrivacyScreen() {
 
       <Section title="A parent’s permission for competitions">
         <Paragraph>
-          To sign up a child, we ask for the child’s name and grade and the
-          parent’s email. We email the parent a 6-digit code. Entering it says
-          that they are the parent or guardian and agree to this policy. A
-          second email a day later has a link to take the permission back.
+          A parent registers a child from the child’s account, with the child’s
+          name and grade and the parent’s email. We email the parent a 6-digit
+          code. Entering it says that they are the parent or guardian and agree
+          to this policy. A second email a day later has a link to take the
+          permission back.
         </Paragraph>
         <Paragraph>
           We may also email the parent before a competition and when its results
@@ -248,9 +249,9 @@ export default function PrivacyScreen() {
           has a link that stops them, and the child can still compete.
         </Paragraph>
         <Paragraph>
-          Without the code, the child is not signed up, and we delete the name
-          and email from our database within 2 days. We don’t ask students for
-          more than they need to take part.
+          Without the code, the child is not registered, and we delete the
+          request with the parent’s email within 2 days. The account itself
+          stays. We don’t ask students for more than they need to take part.
         </Paragraph>
       </Section>
 
@@ -325,7 +326,7 @@ export default function PrivacyScreen() {
         <Rows
           rows={[
             [
-              "A code we emailed, with the sign-up or permission it was for",
+              "A code we emailed, with the registration or permission it was for",
               "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
             ],
             [

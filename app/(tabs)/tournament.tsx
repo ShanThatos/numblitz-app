@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useProfile } from "~/api/profile";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
@@ -70,12 +71,12 @@ const howLong = (tests: Tournament[]) => {
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
-/** What a parent wants to know before signing up. */
-const SignUpNotes = ({ isSeveral }: { isSeveral: boolean }) => (
+/** What a parent wants to know before registering. */
+const RegisterNotes = ({ isSeveral }: { isSeveral: boolean }) => (
   <View className="gap-2">
     <Text className="leading-6">
       {isSeveral &&
-        "There’s a competition every week, and you sign up only once. "}
+        "There’s a competition every week, and you register only once. "}
       We’ll email you a code. Enter it to give your permission.
     </Text>
     <Text className="leading-6">
@@ -209,6 +210,7 @@ export default function TournamentScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data, isError, refetch } = useTournaments();
+  const profile = useProfile();
   const now = useNow();
 
   if (!data || loading) {
@@ -240,7 +242,9 @@ export default function TournamentScreen() {
   );
   const isFree = ![...current, ...later].some((x) => x.members_only);
   const grades = gradesOf([...current, ...later].map(({ level }) => level));
-  const canSignUp = !student && data.open;
+  const canRegister = !student && data.open;
+  // An account comes first. Once it has a student, the button says who is next.
+  const [newStudent] = profile.data?.data.full_name?.trim().split(" ") ?? [];
   const needsMembership = tests.some((x) => x.members_only) && !data.member;
 
   if (!shown) {
@@ -303,15 +307,17 @@ export default function TournamentScreen() {
           ))}
         </View>
       )}
-      {canSignUp && (
+      {canRegister && (
         <View>
           <Button
             look="deep"
             onPress={() => {
-              router.push("/tournament/join");
+              router.push(
+                session ? "/tournament/join" : "/tournament/sign-in?new=1",
+              );
             }}
           >
-            Sign up
+            {newStudent ? `Register ${newStudent}` : "Register"}
           </Button>
           {!session && (
             <Pressable
@@ -322,7 +328,7 @@ export default function TournamentScreen() {
               }}
             >
               <Text className="text-ink font-semibold">
-                Already signed up?{" "}
+                Already registered?{" "}
                 <Text className="text-ink underline font-semibold">
                   Sign in
                 </Text>
@@ -333,7 +339,7 @@ export default function TournamentScreen() {
       )}
       {student && isBetween && own.length > 0 && (
         <Text className="text-[17px] leading-6 text-ink font-semibold">
-          {`${student.name.split(" ")[0]} is signed up.`}
+          {`${student.name.split(" ")[0]} is registered.`}
         </Text>
       )}
     </View>
@@ -394,9 +400,9 @@ export default function TournamentScreen() {
               />
             </View>
           )}
-          {(needsMembership || canSignUp) && (
+          {(needsMembership || canRegister) && (
             <ForParents>
-              {canSignUp && <SignUpNotes isSeveral={later.length > 0} />}
+              {canRegister && <RegisterNotes isSeveral={later.length > 0} />}
               {needsMembership && <Membership />}
             </ForParents>
           )}

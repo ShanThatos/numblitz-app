@@ -44,7 +44,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   "/tournament": {
     title: "Compete: Virtual Math Competitions for Grades 3 to 8 | NumBlitz",
     description:
-      "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and sign up.",
+      "A virtual competition every week, in number sense and general math, for elementary and middle school. See the next dates and register.",
     isListed: true,
   },
   "/tutor": {
@@ -91,7 +91,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
 
 /** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {
-  "/tournament/join": "Sign Up Your Student",
+  "/tournament/join": "Register for Competitions",
   "/tournament/sign-in": "Sign In",
   "/tournament/permission": "Parent’s Permission",
   "/tournament/mail-stop": "Email Settings",

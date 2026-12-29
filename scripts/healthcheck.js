@@ -330,7 +330,7 @@ const main = async () => {
     return PROBLEM_SERVER;
   });
 
-  // Asking for the list also deletes sign-ups that no parent answered in 7 days,
+  // Asking for the list also deletes registrations that no parent answered in 7 days,
   // even when nobody opens the page.
   await check("tournaments", async () => {
     const { contests, math_contests } = await getJson(

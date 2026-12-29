@@ -1,5 +1,10 @@
 import { ReactNode, useEffect, useState } from "react";
-import { enterCode, messageFor, sendCode, SignUp } from "~/api/tournaments";
+import {
+  enterCode,
+  messageFor,
+  Registration,
+  sendCode,
+} from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
@@ -8,7 +13,7 @@ import { Problem } from "./Problem";
 
 interface CodeStepProps {
   /** Whom the code was sent to. */
-  to: SignUp | { email: string };
+  to: Registration | { email: string };
   /** Of the code. */
   id: string;
   /** What the button says. */
@@ -18,7 +23,7 @@ interface CodeStepProps {
   onNewCode: (id: string) => void;
   /** Without it the code can go to no other address. */
   onChangeEmail?: () => void;
-  /** Sends another code. Without these two it is a code that signs up or signs in. */
+  /** Sends another code. Without these two it is a code that registers or signs in. */
   onSend?: () => Promise<{ id: string }>;
   onEnter?: (id: string, code: string) => Promise<string | null>;
   children: ReactNode;
