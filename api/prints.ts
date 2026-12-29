@@ -82,7 +82,8 @@ export const usePrints = () => {
 
 export type NewPrint =
   | Pick<TestSummary, "subject" | "level">
-  | Pick<QuizSummary, "topics" | "shuffled">;
+  /** The level says how hard its problems are. It isn't saved with the quiz. */
+  | (Pick<QuizSummary, "topics" | "shuffled"> & { level: Tournament["level"] });
 
 export const useMakePrint = () => {
   const client = useQueryClient();

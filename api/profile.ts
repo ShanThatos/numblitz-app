@@ -21,23 +21,20 @@ export const useSaveStudent = () => {
   });
 };
 
+export const profileQuery = (id: string) => ({
+  queryKey: ["profile", id],
+  queryFn: async () =>
+    await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", id)
+      .single()
+      .throwOnError(),
+});
+
 export const useProfile = () => {
-  const user = useUser();
-  const id = user?.id ?? "";
-
-  const results = useQueryFocusRefetch({
-    queryKey: ["profile", id],
-    queryFn: async () =>
-      await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", id)
-        .single()
-        .throwOnError(),
-    enabled: !!id,
-  });
-
-  return results;
+  const id = useUser()?.id ?? "";
+  return useQueryFocusRefetch({ ...profileQuery(id), enabled: !!id });
 };
 
 /** The address of the parent who gave permission for competitions or the tutor, or null. */

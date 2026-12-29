@@ -8,17 +8,13 @@ import { Text } from "~/components/ui/Text";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import { makeFiles } from "~/lib/print/files";
-import { LEVELS, SUBJECTS } from "~/lib/tournament";
+import { SUBJECTS } from "~/lib/tournament";
 import { View } from "react-native";
-import { Choice } from "./Choice";
+import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { kindName, savePdf } from "./save";
 
 type Level = PrintedTest["level"];
 
-const LEVEL_OPTIONS = [
-  ["elementary", LEVELS.elementary],
-  ["middle", LEVELS.middle],
-] as const;
 const SUBJECT_OPTIONS = [
   ["number_sense", SUBJECTS.number_sense],
   ["math", SUBJECTS.math],
