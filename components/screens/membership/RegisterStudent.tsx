@@ -19,7 +19,7 @@ export const RegisterStudent = () => {
           router.push("/tournament/join");
         }}
       >
-        Register the student
+        Register the Student
       </Button>
     </View>
   );

@@ -1005,7 +1005,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "**Ones:** multiply the ones digits.",
@@ -1602,7 +1602,7 @@
     ],
     [
       {
-        "name": "FOIL 2-digit Multiplication",
+        "name": "FOIL 2-Digit Multiplication",
         "steps": [
           {
             "do": "Split 807 into 800 and 7. Each part of the answer gets 2 digits. Start on the right, and square 7.",

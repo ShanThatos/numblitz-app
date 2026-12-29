@@ -57,6 +57,9 @@ const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
     competition.filter((x) => x.subject === subject).map((x) => x.level),
   );
 
+/** A name as the first word of a sentence. */
+const sentence = (name: string) => name[0] + name.slice(1).toLowerCase();
+
 /** "Number sense takes 10 minutes, and general math 40." */
 const howLong = (tests: Tournament[]) => {
   const [first, second] = tests.map(({ subject, minutes }) => ({
@@ -67,7 +70,7 @@ const howLong = (tests: Tournament[]) => {
     { name: string; minutes: string }?,
   ];
   return second
-    ? `${first.name} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
+    ? `${sentence(first.name)} takes ${first.minutes}\u00A0minutes, and ${second.name.toLowerCase()} ${second.minutes}.`
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
@@ -84,14 +87,14 @@ const RegisterNotes = ({ isSeveral }: { isSeveral: boolean }) => (
       grade and score.
     </Text>
     <Link href="/support" className="self-start py-2">
-      <Text className="underline font-semibold">Contact us</Text>
+      <Text className="underline font-semibold">Contact Us</Text>
     </Link>
   </View>
 );
 
 const ForParents = ({ children }: { children: ReactNode }) => (
   <View className="gap-3">
-    <Heading>For parents</Heading>
+    <Heading>For Parents</Heading>
     {children}
   </View>
 );
@@ -109,7 +112,7 @@ const Membership = () => (
     </View>
     {Platform.OS === "web" && (
       <Link href="/membership" className="self-start py-1">
-        <Text className="underline font-semibold">See the membership</Text>
+        <Text className="underline font-semibold">See the Membership</Text>
       </Link>
     )}
   </View>
@@ -160,7 +163,7 @@ const Test = ({
         router.push(`/tournament/results?entry=${entry.id}`);
       }}
     >
-      See results
+      See Results
     </Button>
   ) : tournament.members_only && !member && !isStarted ? (
     <Text className="text-[15px] text-soft">For members</Text>
@@ -262,8 +265,8 @@ export default function TournamentScreen() {
       <View className="gap-1">
         <Text className="text-[15px] text-ink font-semibold">
           {isFree
-            ? "Free virtual math competition"
-            : "Virtual math competition"}
+            ? "Free Virtual Math Competition"
+            : "Virtual Math Competition"}
         </Text>
         <Text
           role="heading"
@@ -341,7 +344,7 @@ export default function TournamentScreen() {
   // Before it opens, the coral card says all there is to say.
   const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
-      <Heading>{`${student.name.split(" ")[0]}’s tests`}</Heading>
+      <Heading>{`${student.name.split(" ")[0]}’s Tests`}</Heading>
       {own.map((tournament) => (
         <Test
           key={tournament.id}
@@ -366,29 +369,29 @@ export default function TournamentScreen() {
           {/* While it is open, the student's own tests come first. */}
           {ownTests}
           {isBetween && past.length > 0 && (
-            <PastTests title="Past competitions" tests={past} shown={2} />
+            <PastTests title="Past Competitions" tests={past} shown={2} />
           )}
           {card}
         </View>
         <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
           {now < Date.parse(shown.results_at) && (
             <View className="gap-4">
-              <Heading>How it works</Heading>
+              <Heading>How It Works</Heading>
               <Step
                 number={1}
                 title={
-                  tests.length > 1 ? "Take one test or both" : "Take the test"
+                  tests.length > 1 ? "Take One Test or Both" : "Take the Test"
                 }
                 text={`At home, on any device, with no calculator. ${howLong(tests)}`}
               />
               <Step
                 number={2}
-                title="See your score and rank"
+                title="See Your Score and Rank"
                 text={`You get your score right away. Ranks for each grade come out ${dayAndHour(shown.results_at)}.`}
               />
               <Step
                 number={3}
-                title="Go over your test"
+                title="Go Over Your Test"
                 text="See every question with its answer, and how to solve it."
               />
             </View>
@@ -400,7 +403,7 @@ export default function TournamentScreen() {
             </ForParents>
           )}
           {!isBetween && past.length > 0 && (
-            <PastTests title="Past competitions" tests={past} />
+            <PastTests title="Past Competitions" tests={past} />
           )}
           {Platform.OS !== "web" && <Rules grades={grades} />}
         </View>

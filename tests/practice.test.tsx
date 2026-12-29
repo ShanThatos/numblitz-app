@@ -135,16 +135,16 @@ test("says so at five in a row, and can be left at any time", async () => {
   await fireEvent.press(screen.getByText("Done"));
   expect(props.onLeave).toHaveBeenCalledTimes(1);
   for (let i = 1; i <= 5; i++) {
-    expect(screen.queryByText("Take the quiz")).toBeNull();
+    expect(screen.queryByText("Take the Quiz")).toBeNull();
     await press("5");
     await press("Check");
     if (i < 5) await press("Next");
   }
   expect(props.onSolved).toHaveBeenLastCalledWith(5);
   screen.getByText("You’re ready for the quiz.");
-  await fireEvent.press(screen.getByText("Take the quiz"));
+  await fireEvent.press(screen.getByText("Take the Quiz"));
   expect(props.onQuiz).toHaveBeenCalledTimes(1);
-  await fireEvent.press(screen.getByText("Keep practicing"));
+  await fireEvent.press(screen.getByText("Keep Practicing"));
   expect(screen.queryByText("You’re ready for the quiz.")).toBeNull();
   expect(props.getMore).toHaveBeenCalled();
 });
@@ -154,7 +154,7 @@ test("shows the steps, or only the answer where there are none", async () => {
     [{ name: "Times 11", steps: [{ do: "Add them", math: [] }] }],
   ]);
   await open([makeProblem()]);
-  await fireEvent.press(screen.getByText("Show me how"));
+  await fireEvent.press(screen.getByText("Show Me How"));
   screen.getByText("The answer is");
   screen.getByText("Add them");
 });
@@ -162,6 +162,6 @@ test("shows the steps, or only the answer where there are none", async () => {
 test("plain schoolwork offers its answer", async () => {
   mockSteps.mockReturnValue([null]);
   await open([makeProblem()]);
-  await fireEvent.press(screen.getByText("Show the answer"));
+  await fireEvent.press(screen.getByText("Show the Answer"));
   screen.getByText("The answer is");
 });

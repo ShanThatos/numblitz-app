@@ -44,10 +44,10 @@ export function Loading({
         This didn’t load. Check your internet connection.
       </Text>
       <View className="w-full max-w-[240px] gap-3">
-        <Button onPress={onRetry}>Try again</Button>
+        <Button onPress={onRetry}>Try Again</Button>
         {parent && (
           <Button look="outline" onPress={goBack}>
-            Go back
+            Go Back
           </Button>
         )}
       </View>

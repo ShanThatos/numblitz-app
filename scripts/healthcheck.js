@@ -34,9 +34,9 @@ const QUIZ_LENGTH = 20;
 const UNTIMED_QUIZ_LENGTH = 10;
 const TIMEOUT = 30_000;
 const TABS = {
-  mental: "Mental math",
+  mental: "Mental Math",
   concepts: "Concepts",
-  problems: "Problem solving",
+  problems: "Problem Solving",
 };
 
 const env = require("../eas.json").build.production.env;
@@ -211,7 +211,7 @@ const checkLock = (context, trick) =>
     `/practice/${trick.category_name}/${trick.name}`,
     async (page) => {
       await page.getByRole("heading", { name: trick.title }).first().waitFor();
-      await page.getByRole("button", { name: "See the membership" }).waitFor();
+      await page.getByRole("button", { name: "See the Membership" }).waitFor();
       const quizzes = page.getByRole("button", { name: /quiz$|^Practice$/i });
       expect((await quizzes.count()) === 0, "a visitor can start a quiz");
       const status = await page.evaluate(
@@ -242,7 +242,7 @@ const takeQuiz = (context, trick, isPhone = false) =>
       await page.getByRole("heading", { name: trick.title }).first().waitFor();
       await page
         .getByRole("button", {
-          name: trick.timed ? "5-minute quiz" : "Quiz",
+          name: trick.timed ? "5-Minute Quiz" : "Quiz",
           exact: true,
         })
         .click();
@@ -539,7 +539,7 @@ const main = async () => {
     await page.getByRole("img", { name: /tricks work on/ }).waitFor();
     await input.fill("roman");
     await page.getByRole("link", { name: "Roman Numerals" }).click();
-    await page.getByRole("button", { name: "5-minute quiz" }).waitFor();
+    await page.getByRole("button", { name: "5-Minute Quiz" }).waitFor();
   });
   await checkPage(context, "sections", "/", async (page) => {
     for (const name of ["Tests", "Compete", "Progress"]) {
@@ -583,7 +583,7 @@ const main = async () => {
   });
   // The law asks for both, with a way to reach the owner.
   for (const [name, title] of [
-    ["privacy", "Privacy policy"],
+    ["privacy", "Privacy Policy"],
     ["support", "Help"],
   ]) {
     await checkPage(context, `${name} page`, `/${name}`, async (page) => {

@@ -2,22 +2,22 @@
 > Know the formula, find the missing side, then put it in.
 inside Rectangles, triangles, circles
 find geometry, shapes, area, perimeter
-## What area & perimeter measure
+## What Area & Perimeter Measure
 = 3 × 5 = 15
 picture tiles : 3 rows with 5 squares each
-learn Area counts squares
+learn Area Counts Squares
 say **Area** is how many squares cover a shape. 3 rows of 5 squares are 15 squares, so multiply length × width. The unit is squared, such as square feet.
-learn Perimeter goes around
+learn Perimeter Goes Around
 say **Perimeter** is the distance once around the edge. Add all the sides. The unit is a plain length, such as feet.
 show 3 + 5 + 3 + 5 = 16
-learn Other shapes come from rectangles
+learn Other Shapes Come from Rectangles
 say A triangle is half of a rectangle with the same base and height, so divide by 2.
 show {3 × 5/2} = 7.5
 say For a parallelogram, cut a triangle off one end and move it to the other end. That makes a rectangle.
-learn Shapes made of several parts
+learn Shapes Made of Several Parts
 say Cut the shape into rectangles and triangles, and add their areas. Or draw the whole rectangle around it, and subtract the piece that is missing.
 show 6 × 5 − 2 × 3 = 24
-## Rectangles & squares
+## Rectangles & Squares
 find square, rectangle, area of a rectangle, area of a square
 = $\text{area} = \text{length} \times \text{width}$
 = $\text{perimeter} = 2 \times (\text{length} + \text{width})$
@@ -43,7 +43,7 @@ check 10*10/2
 - The formula with the diagonal needs no side
 - {10 × 10/2} = 50
 why The two diagonals cut a square into 4 triangles. Those fill half of a larger square, whose sides are as long as the diagonal.
-## Triangles & trapezoids
+## Triangles & Trapezoids
 find area of a triangle, area of a trapezoid, parallelogram, rhombus, kite, median, midsegment
 = $\text{triangle} = \frac{\text{base} \times \text{height}}{2}$
 = $\text{trapezoid} = \frac{\text{base} + \text{base}}{2} \times \text{height}$
@@ -117,21 +117,21 @@ check 9
 > Find the edges or the radius first, then put them in the formula.
 inside Boxes, cylinders, cones, spheres
 find volume, surface area, solids, 3D shapes, geometry
-## What volume & surface area measure
+## What Volume & Surface Area Measure
 = $\text{volume of a prism} = \text{base area} \times \text{height}$
-learn Volume counts cubes
+learn Volume Counts Cubes
 say **Volume** is how many cubes fill a solid. Count the cubes in the bottom layer, and multiply by the number of layers. For example, 2 layers with 3 rows of 5 cubes each:
 show 3 × 5 × 2 = 30
 say The unit is cubed, such as cubic feet.
-learn Every solid with equal layers works like that
+learn Every Solid with Equal Layers Works Like That
 say In a **prism**, such as a box, every layer is the same as the bottom. A **cylinder** has circles for layers. So the volume of both is base area × height.
-learn Solids that come to a point
+learn Solids That Come to a Point
 say A **cone** or a **pyramid** has a third of the volume of the prism or cylinder with the same base and height.
 show {1/3} × 15 × 2 = 10
-learn Surface area covers the outside
+learn Surface Area Covers the Outside
 say **Surface area** is the area of all the faces together, as if you wrapped the solid in paper. It is an area, so its unit is squared.
 show 2 × (3 × 5 + 3 × 2 + 5 × 2) = 62
-## Cubes & boxes
+## Cubes & Boxes
 find surface area, cube, rectangular prism, volume of a box, surface area of a box
 = $\text{box volume} = l \times w \times h$
 = $\text{box surface} = 2(lw + lh + wh)$
@@ -144,7 +144,7 @@ check Math.sqrt(54/6)**3
 - 54 ÷ 6 = 9 ; 3 × 3 = 9, so the edge is 3
 2. Put the edges in the formula you need.
 - 3 × 3 × 3 = 27
-table Memorize these cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
+table Memorize These Cubes : 3^3 > 27 ; 4^3 > 64 ; 5^3 > 125 ; 6^3 > 216 ; 7^3 > 343 ; 8^3 > 512 ; 9^3 > 729 ; 11^3 > 1331 ; 12^3 > 1728
 + From volume to surface : A cube has volume 125. What is its surface area? ==> 150
 check 6*25
 - 5 × 5 × 5 = 125, so the edge is 5
@@ -163,13 +163,13 @@ check Math.sqrt(15*24*40)
 - 40 × 3 = 120
 tip Only the four walls: go around the bottom, then times the height. For 5 by 8 by 3 that is 2 × (5 + 8) × 3 = 78.
 why Two faces of a box share an edge. Multiply their areas, and that edge is in there twice. Divide by the third face, and the other two edges cancel.
-## Cylinders, cones & spheres
+## Cylinders, Cones & Spheres
 find volume of a cylinder, sphere, cone, pyramid, prism, lateral area
 = $\text{cylinder} = \pi r^2h$
 = $\text{cone} = \frac{1}{3}\pi r^2h$
 = $\text{sphere} = \frac{4}{3}\pi r^3$
 @ $r$ = radius, $h$ = height
-table Memorize these too : cylinder’s side > $2\pi rh$ ; cylinder’s surface > $2\pi rh + 2\pi r^2$ ; sphere’s surface > $4\pi r^2$ ; any prism > base area × height ; any pyramid > {1/3} × base area × height
+table Memorize These Too : cylinder’s side > $2\pi rh$ ; cylinder’s surface > $2\pi rh + 2\pi r^2$ ; sphere’s surface > $4\pi r^2$ ; any prism > base area × height ; any pyramid > {1/3} × base area × height
 ? A cylinder has radius 5 and height 8. Its volume is $k\pi$. What is $k$? ==> 200
 check 25*8
 1. Find the radius. It is half of the diameter.
@@ -194,9 +194,9 @@ why Unroll the side of a cylinder and you get a rectangle: as long as the circum
 > To a smaller unit, multiply. To a bigger unit, divide.
 inside Feet, liters, temperature, coins
 find measurement, measurements, converting units
-## Everyday units
+## Everyday Units
 find everyday units, feet, inches, yards, miles, pounds, ounces, cups, pints, quarts, gallons, length, weight, capacity
-learn The number changes, not the amount
+learn The Number Changes, Not the Amount
 say A **unit** is what you measure with. A door is just as tall in inches as in feet. But an inch is smaller than a foot, so you need more inches: 12 for every foot.
 ? How many feet are in 90 inches? ==> 7{1/2}
 check 90/12
@@ -206,7 +206,7 @@ check 90/12
 - 90 ÷ 12 = 7R6
 3. Turn any remainder into a fraction.
 - {6/12} = {1/2}
-table Memorize these : 1 foot > 12 in ; 1 yard > 3 ft, or 36 in ; 1 mile > 5280 ft, or 1760 yd ; 1 pound > 16 oz ; 1 ton > 2000 lb ; 1 cup > 8 fl oz ; 1 pint > 2 cups ; 1 quart > 2 pints ; 1 gallon > 4 quarts, or 231 cu in ; 1 hour > 60 min ; 1 minute > 60 sec ; 1 day > 24 hours ; 1 week > 7 days ; 1 year > 12 months, or 365 days ; 1 decade > 10 years ; 1 score > 20 years ; 1 century > 100 years ; 1 dozen > 12 ; 1 gross > 144, or 12 dozen
+table Memorize These : 1 foot > 12 in ; 1 yard > 3 ft, or 36 in ; 1 mile > 5280 ft, or 1760 yd ; 1 pound > 16 oz ; 1 ton > 2000 lb ; 1 cup > 8 fl oz ; 1 pint > 2 cups ; 1 quart > 2 pints ; 1 gallon > 4 quarts, or 231 cu in ; 1 hour > 60 min ; 1 minute > 60 sec ; 1 day > 24 hours ; 1 week > 7 days ; 1 year > 12 months, or 365 days ; 1 decade > 10 years ; 1 score > 20 years ; 1 century > 100 years ; 1 dozen > 12 ; 1 gross > 144, or 12 dozen
 + To a smaller unit, no remainder : How many ounces are in 9 pounds? ==> 144
 check 9*16
 - 1 pound = 16 ounces
@@ -232,7 +232,7 @@ check 15*12
 - 1 gross = 12 dozen
 - 15 × 12 = 180
 - No remainder
-## Two units
+## Two Units
 find hours, minutes, seconds, time, feet and inches
 ? How many minutes are in 2 hours 25 minutes? ==> 145
 check 145
@@ -261,7 +261,7 @@ check 250
 - 1 meter = 100 centimeters
 2. Move the decimal point once for each 0. To a smaller unit, move it right. To a bigger unit, move it left.
 - 2.5 × 100 = 250
-table Memorize what the names mean : kilo > 1000 ; hecto > 100 ; deka > 10 ; deci > {1/10} ; centi > {1/100} ; milli > {1/1000}
+table Memorize What the Names Mean : kilo > 1000 ; hecto > 100 ; deka > 10 ; deci > {1/10} ; centi > {1/100} ; milli > {1/1000}
 + To a bigger unit : How many kilograms are in 340 grams? ==> .34
 check .34
 - 1 kilogram = 1000 grams
@@ -298,13 +298,13 @@ check (77-32)*5/9
 - 77 − 32 = 45
 - 45 ÷ 9 = 5
 - 5 × 5 = 25
-table Memorize these : water freezes > 0°C = 32°F ; water boils > 100°C = 212°F ; the same in both > −40°C = −40°F
+table Memorize These : water freezes > 0°C = 32°F ; water boils > 100°C = 212°F ; the same in both > −40°C = −40°F
 tip For a change in temperature, leave out the 32: 5°C warmer is 9°F warmer.
 why From freezing to boiling is 100 degrees in Celsius and 180 in Fahrenheit. So each degree Celsius counts for {180/100} = {9/5} degrees Fahrenheit. Add 32, because 0°C is already 32°F.
 why Doubling and subtracting a tenth is the same as times {9/5}, because {9/5} is 2 minus {1/5}, and {1/5} is a tenth of 2.
-## Area, volume & speed
+## Area, Volume & Speed
 find square feet, square yards, cubic feet, cubic yards, acres, miles per hour, feet per second
-learn Square and cubic units
+learn Square and Cubic Units
 say A square yard is 3 feet long and 3 feet wide, so it holds 9 square feet. A cubic yard is also 3 feet high, so it holds 27 cubic feet.
 show 3^2 = 9 ; 3^3 = 27
 ? How many square feet are in 5 square yards? ==> 45
@@ -313,7 +313,7 @@ check 45
 - 1 square yard = 3^2 = 9 square feet
 2. To a smaller unit, multiply. To a bigger unit, divide.
 - 5 × 9 = 45
-table Memorize these : 1 square foot > 144 sq in ; 1 square yard > 9 sq ft ; 1 cubic foot > 1728 cu in ; 1 cubic yard > 27 cu ft ; 1 square mile > 640 acres ; 1 square meter > 10,000 sq cm ; 1 liter > 1000 cu cm ; 1 cubic meter > 1000 liters ; 15 mph > 22 ft per second ; 18 km per hour > 5 m per second
+table Memorize These : 1 square foot > 144 sq in ; 1 square yard > 9 sq ft ; 1 cubic foot > 1728 cu in ; 1 cubic yard > 27 cu ft ; 1 square mile > 640 acres ; 1 square meter > 10,000 sq cm ; 1 liter > 1000 cu cm ; 1 cubic meter > 1000 liters ; 15 mph > 22 ft per second ; 18 km per hour > 5 m per second
 + To a bigger unit : How many cubic feet are in 3456 cubic inches? ==> 2
 check 3456/1728
 - 1 cubic foot = 12^3 = 1728 cubic inches
@@ -357,26 +357,26 @@ check (7*25+12*10)/100
 > One corner is a right angle, 90°. The longest side, across from it, is the hypotenuse. The other two are the legs.
 inside Missing sides, 3-4-5, boxes
 find right triangles, Pythagorean triples, hypotenuse, legs
-## What the theorem says
+## What the Theorem Says
 = a^2 + b^2 = c^2
 picture triple : 9 + 16 = 25
-learn The Pythagorean theorem
+learn The Pythagorean Theorem
 say Draw a square on each side of a right triangle. The two smaller squares together are exactly as big as the largest one.
 show 3^2 + 4^2 = 9 + 16 = 25 = 5^2
-learn Why it works
+learn Why It Works
 say Put 4 copies of the 3-4-5 triangle in the corners of a square with sides 3 + 4 = 7. A tilted square stays open in the middle, and its sides are the hypotenuses. Each triangle has area 6, so subtract 4 × 6.
 show 7^2 − 4 × 6 = 49 − 24 = 25 = 5^2
-learn Find a missing side
+learn Find a Missing Side
 say If you know two sides, you can find the third. For the hypotenuse, add the squares. For a leg, subtract them.
 show 13^2 − 5^2 = 169 − 25 = 144 = 12^2
 say The answer can be a root: legs of 2 and 3 make a hypotenuse of $\sqrt{13}$.
-learn Is it a right triangle?
+learn Is It a Right Triangle?
 say Square all three sides. If the two smaller squares add up to the largest, it is a right triangle. If they add up to more, all angles are less than 90°, so it is **acute**. If they add up to less, one angle is more than 90°, so it is **obtuse**.
-## Pythagorean triples
+## Pythagorean Triples
 find 3 4 5 triangle, 5 12 13, isosceles triangle, rhombus, ladder
 = a^2 + b^2 = c^2
 @ $a$, $b$ = the legs, $c$ = the hypotenuse
-learn What is a Pythagorean triple?
+learn What Is a Pythagorean Triple?
 say Three whole numbers that fit the formula, such as 3-4-5. Multiply all three by the same number, and they still fit: 6-8-10 and 9-12-15.
 ? The legs are 9 and 12. What is the hypotenuse? ==> 15
 check Math.hypot(9,12)
@@ -386,7 +386,7 @@ check Math.hypot(9,12)
 - 3-4-5, so it is 5
 3. Multiply back.
 - 5 × 3 = 15
-table Memorize these : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625 ; 9-40-41 > 81 + 1600 = 1681 ; 11-60-61 > 121 + 3600 = 3721 ; 12-35-37 > 144 + 1225 = 1369 ; 20-21-29 > 400 + 441 = 841
+table Memorize These : 3-4-5 > 9 + 16 = 25 ; 5-12-13 > 25 + 144 = 169 ; 8-15-17 > 64 + 225 = 289 ; 7-24-25 > 49 + 576 = 625 ; 9-40-41 > 81 + 1600 = 1681 ; 11-60-61 > 121 + 3600 = 3721 ; 12-35-37 > 144 + 1225 = 1369 ; 20-21-29 > 400 + 441 = 841
 + A leg is missing : The hypotenuse is 26 and one leg is 10. What is the other leg? ==> 24
 check Math.sqrt(26**2-10**2)
 - 10 ÷ 2 = 5 ; 26 ÷ 2 = 13
@@ -409,7 +409,7 @@ check (6+8-10)/2
 - 3-4-5, so it is 5
 - 5 × 2 = 10 ; {6 + 8 − 10/2} = 2
 why The circle inside touches each leg $r$ away from the right angle. The rest of both legs together is as long as the hypotenuse, so $a + b - 2r = c$.
-## Diagonal of a box
+## Diagonal of a Box
 find space diagonal, inner diagonal, diagonal of a cube
 = a^2 + b^2 + c^2 = d^2
 @ $a$, $b$, $c$ = the edges, $d$ = the diagonal from one corner to the farthest corner
@@ -429,7 +429,7 @@ check Math.hypot(4,4,7)
 - 9 × 9 = 81, so it is 9
 tip A cube with edge $e$ has the inner diagonal $e\sqrt{3}$.
 why The diagonal of the bottom and the edge that stands up are the legs of a right triangle. The square of the bottom’s diagonal is already $a^2 + b^2$.
-## Sides 1 apart
+## Sides 1 Apart
 = $\text{long leg} + \text{hypotenuse} = \text{short leg}^2$
 when The two longer sides are whole numbers that are 1 apart
 ? The short leg is 9, and the other sides are 1 apart. What is the hypotenuse? ==> 41
@@ -456,21 +456,21 @@ why $c^2 - b^2 = (c + b)(c - b)$, and $c - b = 1$. So $a^2 = c + b$.
 > In these triangles, one side is enough to find the other two.
 inside 45-45-90, 30-60-90, equilateral
 find right triangles, special triangles
-## Why one side is enough
+## Why One Side Is Enough
 = $x, \; x, \; x\sqrt{2}$
 = $x, \; x\sqrt{3}, \; 2x$
-learn The words
+learn The Words
 say A right triangle has one angle of 90°. The side across from it is the **hypotenuse**, the longest side. The other two are the **legs**.
-learn Two triangles worth memorizing
+learn Two Triangles Worth Memorizing
 say Triangles with the same angles have the same shape. So in every 45-45-90 triangle the hypotenuse is the same number times a leg, and the sides of a 30-60-90 triangle always go together in the same way, too.
-table Memorize the sides : 45-45-90 > $x$, $x$, $x\sqrt{2}$ ; 30-60-90 > $x$, $x\sqrt{3}$, $2x$
-learn 45-45-90 is half of a square
+table Memorize the Sides : 45-45-90 > $x$, $x$, $x\sqrt{2}$ ; 30-60-90 > $x$, $x\sqrt{3}$, $2x$
+learn 45-45-90 Is Half of a Square
 say Cut a square from corner to corner. Both legs are $x$, and the Pythagorean theorem gives the hypotenuse.
 show $x^2 + x^2 = 2x^2$ ; $\sqrt{2x^2} = x\sqrt{2}$
-learn 30-60-90 is half of an equilateral triangle
+learn 30-60-90 Is Half of an Equilateral Triangle
 say Cut a triangle with three sides of $2x$ down the middle. The short leg is half of a side, so $x$. The other leg comes from the Pythagorean theorem.
 show $(2x)^2 - x^2 = 3x^2$ ; $\sqrt{3x^2} = x\sqrt{3}$
-learn Which side is which?
+learn Which Side Is Which?
 say The shortest side is across from the smallest angle. In a 30-60-90 triangle the short leg is across from 30°, the long leg across from 60°, and the hypotenuse across from 90°.
 ## 45-45-90
 find isosceles right triangle, diagonal of a square
@@ -518,7 +518,7 @@ check 12/3
 - Multiply numerator and denominator by √3: $\frac{12}{\sqrt{3}} = \frac{12\sqrt{3}}{3} = 4\sqrt{3}$
 - $k = 4$
 why It is half of a triangle with three equal sides. The short leg is half of one side.
-## Equilateral triangles
+## Equilateral Triangles
 find area of an equilateral triangle, area of a regular hexagon
 = $\text{area} = \frac{s^2}{4}\sqrt{3}$
 = $\text{height} = \frac{s}{2}\sqrt{3}$
@@ -549,28 +549,28 @@ why The height cuts it into two 30-60-90 triangles. So the height is half of a s
 > Most angle questions come from a few totals: 90°, 180° and 360°.
 inside Triangles, polygons, parallels
 find geometry, angle
-## Kinds of angles
+## Kinds of Angles
 | right angle : 90°
 | straight line : 180°
 | full turn : 360°
 picture corners : A triangle’s corners make a straight line
-learn An angle is a turn
+learn An Angle Is a Turn
 say Turn all the way around, and you have turned 360°. Half of that is 180°: now you look straight back. A quarter is 90°, a **right angle**.
-learn Acute, obtuse and reflex
+learn Acute, Obtuse and Reflex
 say An **acute** angle is less than 90°. An **obtuse** angle is between 90° and 180°. A **reflex** angle is more than 180°.
-learn The angles of a triangle add to 180°
+learn The Angles of a Triangle Add to 180°
 say Cut any triangle out of paper and tear off its three corners. Put them side by side, and they always make a straight line.
-learn Other shapes are made of triangles
+learn Other Shapes Are Made of Triangles
 say A **polygon** is a closed shape with straight sides. Pick one corner, and cut from there to the other corners. Any shape with 4 sides makes 2 triangles, a pentagon (5 sides) 3 and a hexagon (6 sides) 4: always 2 less than the number of sides. So the 6 angles of a hexagon add up to 720°.
 show (6 − 2) × 180 = 720
-## Missing angles
+## Missing Angles
 find complementary, supplementary, complement, supplement, angles of a triangle, ratios, vertical angles, exterior angle theorem, isosceles
 | complements : add to 90°
 | supplements : add to 180°
 | a triangle’s angles : add to 180°
-learn Complementary and supplementary
+learn Complementary and Supplementary
 say Two angles that add up to 90° are **complementary**, and each is the complement of the other. Two that add up to 180° are **supplementary**.
-learn Isosceles triangle
+learn Isosceles Triangle
 say An **isosceles** triangle has two equal sides. The angles across from them are equal too, and are called **base angles**. The third angle is the **vertex angle**.
 ? Two angles of a triangle are 47° and 68°. What is the third angle? ==> 65°
 check '65°'
@@ -627,9 +627,9 @@ find interior angle, exterior angle, pentagon, hexagon, octagon, sum of the angl
 = $\text{interior angle} = 180 - \frac{360}{n}$
 = $\text{all interior angles} = (n - 2) \times 180$
 @ $n$ = how many sides it has
-learn Interior and exterior angles
+learn Interior and Exterior Angles
 say An **interior angle** is inside the polygon. The **exterior angle** is how far you turn at a corner when you walk around it. The two make a straight line, 180°. Once around, you turn 360° in all.
-learn Regular polygons
+learn Regular Polygons
 say In a **regular** polygon, all sides are equal and all angles are equal. Only then can you divide by $n$.
 ? How big is each interior angle of a regular octagon? ==> 135°
 check '135°'
@@ -637,7 +637,7 @@ check '135°'
 - An octagon has $n = 8$ sides
 2. Work it out.
 - 360 ÷ 8 = 45 ; 180 − 45 = 135
-table Memorize these : triangle > 3 sides, 60° each if regular ; square > 4 sides, 90° each ; pentagon > 5 sides, 108° each ; hexagon > 6 sides, 120° each ; heptagon > 7 sides ; octagon > 8 sides, 135° each ; nonagon > 9 sides, 140° each ; decagon > 10 sides, 144° each ; dodecagon > 12 sides, 150° each
+table Memorize These : triangle > 3 sides, 60° each if regular ; square > 4 sides, 90° each ; pentagon > 5 sides, 108° each ; hexagon > 6 sides, 120° each ; heptagon > 7 sides ; octagon > 8 sides, 135° each ; nonagon > 9 sides, 140° each ; decagon > 10 sides, 144° each ; dodecagon > 12 sides, 150° each
 + All the angles together : What do the interior angles of a heptagon add to? ==> 900°
 check '900°'
 - A heptagon has $n = 7$ sides
@@ -650,12 +650,12 @@ check 360/24
 check 360/(180-150)
 - The exterior angle is 180 − 150 = 30, so $\frac{360}{n} = 30$
 - 360 ÷ 30 = 12
-## Parallel lines
+## Parallel Lines
 find corresponding, alternate interior, alternate exterior, same-side interior, vertical angles, transversal
 picture parallel : Only two sizes: all 1s are equal, and all 2s are equal
-learn Only two sizes
+learn Only Two Sizes
 say **Parallel** lines never meet. A line that crosses two of them, a **transversal**, makes 8 angles. At both crossings they are the same, so there are only two sizes. Together the two sizes make 180°.
-learn What the names mean
+learn What the Names Mean
 say **Corresponding** angles are in the same place at both crossings. **Interior** angles are between the parallel lines, and **exterior** ones outside them. **Alternate** means on opposite sides of the transversal, and **same-side** on the same side. **Vertical** angles are across from each other at one crossing.
 ? Two parallel lines are crossed by a third line. One angle is 65°. How many degrees is its same-side interior angle? ==> 115°
 check '115°'
@@ -671,12 +671,12 @@ check '48°'
 check 20
 - Corresponding: they are equal, so $3x + 10 = 70$
 - $3x = 60$, so $x = 20$
-table Which are equal? : corresponding > equal ; alternate interior > equal ; alternate exterior > equal ; vertical > equal ; same-side interior > add to 180°
+table Which Are Equal? : corresponding > equal ; alternate interior > equal ; alternate exterior > equal ; vertical > equal ; same-side interior > add to 180°
 tip Forgot the names? All the acute angles are equal, and so are all the obtuse ones. One of each makes 180°.
 ## Diagonals
 = $\text{diagonals} = \frac{n \times (n - 3)}{2}$
 @ $n$ = how many sides it has
-learn What is a diagonal?
+learn What Is a Diagonal?
 say A **diagonal** joins two corners of a polygon that aren’t neighbors.
 ? How many diagonals does a decagon have? ==> 35
 given A decagon has $n = 10$ sides
@@ -700,7 +700,7 @@ why That counts each diagonal from both of its ends, so take half.
 ## Radians
 find degrees, pi
 = $\pi \text{ radians} = 180^{\circ}$
-learn What is a radian?
+learn What Is a Radian?
 say A **radian** is a larger unit for angles. The arc of 1 radian is as long as the radius. Half of a circle is π radii long, so 180° are π radians.
 ? How many degrees is $\frac{2\pi}{5}$ radians? ==> 72°
 check `${2*180/5}°`
@@ -716,14 +716,14 @@ check `${180/12}°`
 check 40/180
 - {40/180}
 - Divide both by 20: {2/9}
-table Memorize these : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$ ; 360° > $2\pi$
+table Memorize These : 30° > $\frac{\pi}{6}$ ; 45° > $\frac{\pi}{4}$ ; 60° > $\frac{\pi}{3}$ ; 90° > $\frac{\pi}{2}$ ; 360° > $2\pi$
 
 # triangle_inequality
 > Two sides of a triangle tell you how long the third can be.
 inside How long can the third side be?
 find triangle inequality, possible sides of a triangle
 = $\text{difference} < \text{third side} < \text{sum}$
-learn The triangle inequality
+learn The Triangle Inequality
 say Going straight from one corner to another is always shorter than going around by the third corner. So any two sides together are longer than the third side. That is why 3, 4 and 8 can’t make a triangle: 3 + 4 is only 7.
 when You know two sides of a triangle
 ? Two sides of a triangle are 5 and 9. How many whole numbers can the third side be? ==> 9
@@ -752,10 +752,10 @@ inside Angle between the hands
 find time, clock angle
 = $\text{angle} = 30 \times h - 5.5 \times m$
 @ $h$ = the hour, $m$ = the minutes
-learn A clock is a full turn
+learn A Clock Is a Full Turn
 say The 12 numbers share the 360° evenly, so there are 30° from each number to the next.
 show 360 ÷ 12 = 30
-learn How fast the hands turn
+learn How Fast the Hands Turn
 say The minute hand goes all the way around in 60 minutes. The hour hand goes only 30° in that time. Memorize both: 6° and .5° each minute.
 show 360 ÷ 60 = 6 ; 30 ÷ 60 = .5
 ? What is the smaller angle between the hands of a clock at 4:20? ==> 10°
@@ -787,21 +787,21 @@ why At 4:00 the hour hand is 4 × 30° = 120° ahead. After 20 minutes the minut
 > Similar shapes have the same shape, but one can be larger. One number, the scale factor, takes you from one to the other.
 inside Scale factor, shadows, areas
 find similar triangles, similar figures, scale factor
-## Similar & congruent
+## Similar & Congruent
 = lengths × $k$, areas × $k^2$, volumes × $k^3$
 @ $k$ = the scale factor: how many times as long each side is
 picture scale : Sides 3 times as long, so 3 × 3 = 9 times the area
-learn Similar or congruent?
+learn Similar or Congruent?
 say In similar shapes, all matching angles are equal, and all matching sides have the same ratio. If they are also the same size, they are **congruent**.
-learn All lengths grow alike
+learn All Lengths Grow Alike
 say Make a photo 3 times as wide, and it is 3 times as tall too. Every length is multiplied by 3, even the diagonal and the perimeter.
-learn Area: multiply by 3 twice
+learn Area: Multiply by 3 Twice
 say An area is one length times another. Both are 3 times as long, so multiply by 3 for each of them.
 show 3 × 3 = 9
-learn Volume: multiply by 3 three times
+learn Volume: Multiply by 3 Three Times
 say A box has a length, a width and a height. Multiply by 3 for each of them.
 show 3 × 3 × 3 = 27
-## Missing side
+## Missing Side
 find shadow, proportional sides, matching sides
 = $\frac{\text{side}}{\text{matching side}}$ is always the same
 ? A triangle has sides 4, 6 and 9. The shortest side of a similar triangle is 10. How long is its longest side? ==> 22.5
@@ -823,7 +823,7 @@ check 54
 - {21/7} = 3
 - 5 + 6 + 7 = 18 ; 18 × 3 = 54
 why How do you know that two triangles are similar? Two equal angles are enough, because the third is then equal too. This is called AA. In the shadow problem, both have a right angle, and the sun shines at the same angle.
-## Area & volume
+## Area & Volume
 find ratio of areas, ratio of volumes, scale model
 = $\text{areas: } k^2$
 = $\text{volumes: } k^3$
@@ -856,7 +856,7 @@ tip Units work the same way: 1 yard is 3 feet, so 1 square yard is 3 × 3 = 9 sq
 > Three sides are enough to find the area of a triangle, and the circles inside and around it.
 inside Area from sides, circle radius
 find Heron, Hero’s formula, area from three sides, semiperimeter
-## Heron’s formula
+## Heron’s Formula
 = $s = \frac{a + b + c}{2}$
 = $\text{area} = \sqrt{s(s - a)(s - b)(s - c)}$
 @ $a$, $b$, $c$ = the three sides, $s$ = half of the perimeter, called the semiperimeter
@@ -884,7 +884,7 @@ check Math.sqrt(18*9*8*1)
 - 18 × 9 × 8 × 1 = 144 × 9 = 12^2 × 3^2
 - 12 × 3 = 36
 tip Check first if it is a right triangle, such as 5-12-13. Then the area is just half of leg × leg.
-## Inscribed circle
+## Inscribed Circle
 find inradius, incircle, radius of the circle inside
 = $r = \frac{\text{area}}{s}$
 @ $r$ = the radius of the inscribed circle, which touches all three sides from inside
@@ -908,7 +908,7 @@ check 3*20
 - $\text{area} = s \times r$
 - 20 × 3 = 60
 why Join the center to the three corners. That cuts the triangle into 3 small ones, each with $r$ as its height. Together, $\text{area} = \frac{(a + b + c) \times r}{2} = s \times r$.
-## Circumscribed circle
+## Circumscribed Circle
 find circumradius, circumcircle, radius of the circle around
 = $R = \frac{a \times b \times c}{4 \times \text{area}}$
 @ $R$ = the radius of the circumscribed circle, which goes through all three corners
@@ -1002,20 +1002,20 @@ why Draw a square of area 1 around each dot. Inside the shape the whole square c
 > A face is a flat side of a solid, an edge is a line where two faces meet, and a vertex is a corner.
 inside Faces, edges, Euler’s formula
 find polyhedron, polyhedra, 3D shapes, faces, edges, vertices, Platonic solids
-## Faces, edges & vertices
+## Faces, Edges & Vertices
 = $\text{faces} + \text{vertices} = \text{edges} + 2$
-learn A prism has the same top and bottom
+learn A Prism Has the Same Top and Bottom
 say Think of a box. Its top and bottom have 4 corners each, so it has 8 vertices. There are 4 edges around the top, 4 around the bottom, and 4 that stand up.
 show 4 + 4 + 4 = 12
 say The faces are the top, the bottom and one for each side.
 show 4 + 2 = 6
-learn A pyramid goes up to one point
+learn A Pyramid Goes Up to One Point
 say Its base has corners, and the tip is one more. An edge goes from every corner of the base to the tip. On a square base, that makes 4 edges around the base and 4 that go up.
 show 4 + 4 = 8
-learn One rule for all of them
+learn One Rule for All of Them
 say Add the faces and the vertices of any solid with flat faces and no holes. The sum is always 2 more than the number of edges. This is Euler’s formula.
 show 6 + 8 = 12 + 2
-## Prisms & pyramids
+## Prisms & Pyramids
 find prism, pyramid
 | prism : $n + 2$ faces, $3n$ edges, $2n$ vertices
 | pyramid : $n + 1$ faces, $2n$ edges, $n + 1$ vertices
@@ -1038,8 +1038,8 @@ check 2*8
 check 3+1
 - A triangle has $n = 3$ sides
 - 3 + 1 = 4
-table Memorize the names of the bases : pentagonal > 5 sides ; hexagonal > 6 sides ; heptagonal > 7 sides ; octagonal > 8 sides ; nonagonal > 9 sides ; decagonal > 10 sides ; dodecagonal > 12 sides
-## Euler’s formula
+table Memorize the Names of the Bases : pentagonal > 5 sides ; hexagonal > 6 sides ; heptagonal > 7 sides ; octagonal > 8 sides ; nonagonal > 9 sides ; decagonal > 10 sides ; dodecagonal > 12 sides
+## Euler’s Formula
 find Euler, F + V = E + 2
 = $F + V = E + 2$
 @ $F$ = faces, $V$ = vertices, $E$ = edges
@@ -1059,7 +1059,7 @@ check 15+2-7
 - $7 + V = 15 + 2$
 - 15 + 2 − 7 = 10
 tip You may also see it as $V - E + F = 2$, which is the same rule.
-## From the faces
+## From the Faces
 find Platonic solids, regular solids, tetrahedron, octahedron, dodecahedron, icosahedron
 = $\text{edges} = \frac{\text{sides of all faces}}{2}$
 ? The faces of a solid are 5 squares and 2 pentagons. How many edges does it have? ==> 15
@@ -1076,7 +1076,7 @@ check 20*3/2
 check 24+2-14
 - 8 × 3 + 6 × 4 = 48
 - 48 ÷ 2 = 24 ; 24 + 2 − 14 = 12
-table Memorize the five regular (Platonic) solids : tetrahedron > 4 triangles ; cube > 6 squares ; octahedron > 8 triangles ; dodecahedron > 12 pentagons ; icosahedron > 20 triangles
+table Memorize the Five Regular (Platonic) Solids : tetrahedron > 4 triangles ; cube > 6 squares ; octahedron > 8 triangles ; dodecahedron > 12 pentagons ; icosahedron > 20 triangles
 tip In a regular solid, all faces are the same regular polygon, and the same number of them meet at every vertex. There are only five.
 why Every edge belongs to 2 faces, so the sides of all faces count each edge twice.
 
@@ -1114,18 +1114,18 @@ why A cube has 8 corners, 12 edges and 6 faces. A small cube at a corner shows 3
 > An hour has 60 minutes, not 100. Count the full hours first, then the minutes.
 inside Minutes between two times
 find elapsed time, time, hours and minutes, 24-hour clock, a.m., p.m.
-## 60 minutes, not 100
+## 60 Minutes, Not 100
 = 1 hour = 60 minutes
-learn Times are not decimals
+learn Times Are Not Decimals
 say 9:45 is 15 minutes before 10:00. So you can’t subtract 9:45 from 12:10 as if it were money.
-learn Jump from hour to hour
+learn Jump from Hour to Hour
 say Go from hour to hour, and count the rest at the ends. It is like walking on a number line whose marks are 60 apart.
 show $9{:}45 \to 11{:}45 \to 12{:}00 \to 12{:}10$
 say That is 2 hours, 15 minutes and 10 minutes.
 show 120 + 15 + 10 = 145
 learn a.m. and p.m.
 say A day has 24 hours. The 12 hours from midnight to noon are a.m., and the 12 hours from noon to midnight are p.m. So 12:00 a.m. is midnight, and 12:00 p.m. is noon.
-## Elapsed time
+## Elapsed Time
 find how long, minutes between
 ? How many minutes is it from 9:45 a.m. to 12:10 p.m.? ==> 145
 check (12*60+10)-(9*60+45)
@@ -1150,7 +1150,7 @@ check 9
 - 10:20 p.m. to 12:20 a.m. is 2 hours ; 12:20 a.m. to 7:20 a.m. is 7 hours
 - No minutes are left
 - 2 + 7 = 9
-## Start & end times
+## Start & End Times
 find when does it end, when did it start
 ? A movie starts at 6:45 p.m. and lasts 1 hour and 40 minutes. When does it end? ==> 8:25 p.m.
 check '8:25 p.m.'
@@ -1170,7 +1170,7 @@ check '1:15 a.m.'
 - 10:50 → 12:50
 - 12:50 → 1:00 is 10 minutes
 - 25 − 10 = 15 ; 1:00 → 1:15 a.m.
-## 24-hour clock
+## 24-Hour Clock
 find military time
 ? How is 3:40 p.m. written on a 24-hour clock? ==> 15:40
 check '15:40'
@@ -1197,15 +1197,15 @@ find trigonometry, trig, sine, cosine, tangent, cosecant, secant, cotangent, SOH
 = $\cos A = \dfrac{\text{adjacent}}{\text{hypotenuse}}$
 = $\tan A = \dfrac{\text{opposite}}{\text{adjacent}}$
 picture trig : The sides are named from angle A
-learn Opposite and adjacent
+learn Opposite and Adjacent
 say Stand at angle $A$. The side across from you is the opposite. The leg next to you is the adjacent. The hypotenuse is always across from the right angle.
 say At the other acute angle, $B$, opposite and adjacent trade places. So $\sin A = \cos B$. The two angles add up to 90°, so $\sin 20^{\circ} = \cos 70^{\circ}$.
-learn The angle decides the fractions
+learn The Angle Decides the Fractions
 say Make the triangle twice as large. Every side doubles, so each fraction stays the same. That is why $\sin A$ depends only on the angle, not on the size.
 show {3/5} = {6/10} = {9/15}
 learn SOH CAH TOA
 say Memorize this word: SOH CAH TOA. **S**ine is **O**pposite over **H**ypotenuse, **C**osine is **A**djacent over **H**ypotenuse, and **T**angent is **O**pposite over **A**djacent.
-## sin, cos & tan
+## Sin, Cos & Tan
 find SOH CAH TOA
 ? In a right triangle, the side opposite angle $A$ is 5, the leg next to it is 12, and the hypotenuse is 13. What is $\cos A$? ==> {12/13}
 check 12/13
@@ -1221,7 +1221,7 @@ check 6/8
 check 6/10
 - Sine: opposite over hypotenuse
 - {6/10} = {3/5}
-## csc, sec & cot
+## Csc, Sec & Cot
 find cosecant, secant, cotangent, reciprocal
 = $\csc A = \dfrac{1}{\sin A}$
 = $\sec A = \dfrac{1}{\cos A}$
@@ -1242,7 +1242,7 @@ check 24/7
 - Cotangent goes with tangent
 - {24/7}
 tip Each pair has only one “co”: **co**secant goes with sine, and secant goes with **co**sine.
-## One from another
+## One from Another
 find Pythagorean identity
 = $\sin^2 A + \cos^2 A = 1$
 @ $\sin^2 A$ means $(\sin A)^2$
@@ -1265,7 +1265,7 @@ check 15/8
 - 17^2 − 8^2 = 225 = 15^2, so the opposite is 15
 - {15/8}
 why The formula is the Pythagorean theorem. Divide $\text{opposite}^2 + \text{adjacent}^2 = \text{hypotenuse}^2$ by $\text{hypotenuse}^2$. Check it with the first example: {25/169} + {144/169} = 1.
-## Special angles
+## Special Angles
 find sin 30, cos 60, tan 45, exact values, 30 45 60
 when The angle is 30°, 45° or 60°
 ? What is $\cos 30^{\circ}$? ==> $\frac{\sqrt{3}}{2}$
@@ -1286,8 +1286,8 @@ check Math.sqrt(3)
 - 60°, so 1, $\sqrt{3}$ and 2
 - Opposite $\sqrt{3}$, adjacent 1
 - $\frac{\sqrt{3}}{1} = \sqrt{3}$
-table Memorize these : $\sin 30^{\circ}$ > $\frac{1}{2}$ ; $\sin 45^{\circ}$ > $\frac{\sqrt{2}}{2}$ ; $\sin 60^{\circ}$ > $\frac{\sqrt{3}}{2}$ ; $\cos 30^{\circ}$ > $\frac{\sqrt{3}}{2}$ ; $\cos 45^{\circ}$ > $\frac{\sqrt{2}}{2}$ ; $\cos 60^{\circ}$ > $\frac{1}{2}$ ; $\tan 30^{\circ}$ > $\frac{\sqrt{3}}{3}$ ; $\tan 45^{\circ}$ > $1$ ; $\tan 60^{\circ}$ > $\sqrt{3}$
-## A missing side
+table Memorize These : $\sin 30^{\circ}$ > $\frac{1}{2}$ ; $\sin 45^{\circ}$ > $\frac{\sqrt{2}}{2}$ ; $\sin 60^{\circ}$ > $\frac{\sqrt{3}}{2}$ ; $\cos 30^{\circ}$ > $\frac{\sqrt{3}}{2}$ ; $\cos 45^{\circ}$ > $\frac{\sqrt{2}}{2}$ ; $\cos 60^{\circ}$ > $\frac{1}{2}$ ; $\tan 30^{\circ}$ > $\frac{\sqrt{3}}{3}$ ; $\tan 45^{\circ}$ > $1$ ; $\tan 60^{\circ}$ > $\sqrt{3}$
+## A Missing Side
 ? In a right triangle, $\sin A = \frac{3}{5}$, and the hypotenuse is 20. How long is the side opposite angle $A$? ==> 12
 check 20*3/5
 1. Write the fraction with the side you want.
@@ -1311,16 +1311,16 @@ check 14/2
 > A triangle has four kinds of special lines. Each kind meets at one point with its own name.
 inside Medians, altitudes, circles
 find centroid, incenter, circumcenter, orthocenter, median, altitude, height, angle bisector, perpendicular bisector, inscribed circle, circumscribed circle, incircle, circumcircle
-## The four centers
-learn Four kinds of lines
+## The Four Centers
+learn Four Kinds of Lines
 say Three of them start at a corner. A **median** goes to the middle of the other side. An **altitude** meets the other side at a right angle. An **angle bisector** cuts the angle in half.
 say The fourth kind needs no corner. A **perpendicular bisector** cuts a side in half, at a right angle.
-learn They meet at one point
+learn They Meet at One Point
 say Draw all three lines of one kind, and they cross at the same point. That point is a center of the triangle.
-learn Two centers make circles
+learn Two Centers Make Circles
 say The incenter is the center of the circle that fits **inside**. The circumcenter is the center of the circle that goes **around**, through all three corners.
-table Memorize which lines meet where : medians > centroid ; altitudes > orthocenter ; angle bisectors > incenter ; perpendicular bisectors > circumcenter
-## Medians: centroid
+table Memorize Which Lines Meet Where : medians > centroid ; altitudes > orthocenter ; angle bisectors > incenter ; perpendicular bisectors > circumcenter
+## Medians: Centroid
 find median of a triangle, centroid, balance point
 picture centroid : The three medians meet at the centroid
 = $\text{corner to centroid} = \frac{2}{3} \text{ of the median}$
@@ -1340,27 +1340,27 @@ check `(${(1+4+7)/3}, ${(2+9+1)/3})`
 - (1 + 4 + 7) ÷ 3 = 4
 - (2 + 9 + 1) ÷ 3 = 4
 tip The centroid is the balance point. A cardboard triangle rests on a pencil there. Each median also cuts the triangle into two parts with the same area.
-## Altitudes: orthocenter
+## Altitudes: Orthocenter
 find altitude of a triangle, height of a triangle, orthocenter
 picture orthocenter : The three altitudes meet at the orthocenter
-learn An altitude is a height
+learn An Altitude Is a Height
 say It goes from a corner to the opposite side, and meets it at a right angle. “Ortho” means right, as in right angle.
-learn It can leave the triangle
+learn It Can Leave the Triangle
 say If all three angles are acute (less than 90°), the orthocenter is inside. In a right triangle it is the corner with the right angle, because the legs are altitudes. With an obtuse angle (more than 90°), it is outside: two altitudes meet their sides only if you make those sides longer.
-## Angle bisectors: incenter
+## Angle Bisectors: Incenter
 find angle bisector, incenter, inscribed circle, incircle, inradius
 picture incenter : The circle inside touches all three sides
-learn Equally far from the sides
+learn Equally Far from the Sides
 say Each point of an angle bisector is equally far from both sides of the angle. So the incenter is equally far from all three sides.
-learn The circle inside
+learn The Circle Inside
 say That distance is the radius of the circle inside. It touches each side once, so this circle is called **inscribed**. In every triangle, the incenter is inside.
-## Perpendicular bisectors: circumcenter
+## Perpendicular Bisectors: Circumcenter
 find perpendicular bisector, circumcenter, circumscribed circle, circumcircle, circumradius
 picture circumcenter : The circle around goes through all three corners
-learn Equally far from the corners
+learn Equally Far from the Corners
 say Each point of a perpendicular bisector is equally far from both ends of the side. So the circumcenter is equally far from all three corners.
-learn The circle around
+learn The Circle Around
 say That distance is the radius of the circle around, the **circumscribed** circle. The circumcenter is inside a triangle with three acute angles, and outside one with an obtuse angle.
-learn In a right triangle
+learn In a Right Triangle
 say In a right triangle, the circumcenter is the middle of the hypotenuse, so the radius is half of the hypotenuse. If the hypotenuse is 26, the radius is 13.
 tip An equilateral triangle has all four centers at the same point.

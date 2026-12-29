@@ -53,7 +53,7 @@ export function Feedback({ className }: { className: string }) {
               aria-level={2}
               className="flex-1 text-xl font-bold"
             >
-              Send feedback
+              Send Feedback
             </Text>
             <IconButton
               icon={X}

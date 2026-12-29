@@ -62,7 +62,7 @@ export default function TrickScreen({
             />
             {bestScore !== undefined && (
               <Text className="pr-2 text-[15px] text-ink font-medium">
-                Best score {bestScore.toFixed(0)}%
+                Best Score {bestScore.toFixed(0)}%
               </Text>
             )}
           </View>
@@ -138,7 +138,7 @@ const LockedFooter = ({
             className="flex-1 px-2"
             onPress={onSignIn}
           >
-            Sign in
+            Sign In
           </Button>
         )}
         <Button
@@ -146,7 +146,7 @@ const LockedFooter = ({
           className="flex-[2] px-2"
           onPress={onSeeMembership}
         >
-          See the membership
+          See the Membership
         </Button>
       </View>
     </View>
@@ -177,7 +177,7 @@ const Footer = ({
         className="flex-1 px-2"
         onPress={onQuiz}
       >
-        {timed ? "5-minute quiz" : "Quiz"}
+        {timed ? "5-Minute Quiz" : "Quiz"}
       </Button>
     </View>
   );

@@ -27,7 +27,7 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
   const colors = useColors();
   return (
     <View className="gap-1.5 rounded-2xl border-2 border-coral bg-card px-3.5 py-3">
-      <Text className="font-bold">Use it when</Text>
+      <Text className="font-bold">Use It When</Text>
       {reasons.map((reason) => (
         <View key={reason} className="flex-row items-center gap-2">
           <Check size={18} strokeWidth={3} color={colors.fg} />
@@ -154,7 +154,7 @@ export function Explanation({ section }: { section: LessonSection }) {
       {useWhen && <UseWhen reasons={useWhen} />}
       {Chart && <Chart />}
       {!!section.steps.length && (
-        <Part title={Chart ? "How to use it" : "Steps"}>
+        <Part title={Chart ? "How to Use It" : "Steps"}>
           <StepsCard worked={section} />
         </Part>
       )}
@@ -172,7 +172,7 @@ export function Explanation({ section }: { section: LessonSection }) {
         </View>
       )}
       {!!examples?.length && (
-        <Part title="More examples">
+        <Part title="More Examples">
           <View className="flex-row gap-3">
             {(roomy ? [0, 1] : [0]).map((column) => (
               <View key={column} className="flex-1 gap-3">
@@ -187,7 +187,7 @@ export function Explanation({ section }: { section: LessonSection }) {
         </Part>
       )}
       {why && !(learn && !section.steps.length) && (
-        <Part title="Why it works">
+        <Part title="Why It Works">
           <View className="gap-1">
             {why.map((line) => (
               <MathText key={line} size={16} lineHeight={1.5}>

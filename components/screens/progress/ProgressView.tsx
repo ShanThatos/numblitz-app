@@ -33,25 +33,25 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
 const subjectsWith = (progress: MemberProgress) =>
   [
     {
-      title: "Number sense",
+      title: "Number Sense",
       scores: scoresOf(progress.tests, progress.practice),
     },
     {
-      title: "General math",
+      title: "General Math",
       scores: scoresOf(progress.math_tests, progress.math_practice),
     },
   ].filter(({ scores }) => scores.length > 0);
 
 /** One subject at a time, so that the page stays short. */
 const Scores = ({ progress }: { progress: MemberProgress }) => {
-  const [picked, setPicked] = useState("Number sense");
+  const [picked, setPicked] = useState("Number Sense");
   const subjects = subjectsWith(progress);
   if (!subjects.length) return null;
   const { title, scores } =
     subjects.find((subject) => subject.title === picked) ?? subjects[0];
   const hasTabs = subjects.length > 1;
   return (
-    <Part title="Test scores">
+    <Part title="Test Scores">
       {hasTabs && (
         <Tabs
           tabs={subjects.map(({ title }) => ({ key: title, label: title }))}
@@ -69,7 +69,7 @@ const Scores = ({ progress }: { progress: MemberProgress }) => {
 };
 
 const ToFix = ({ tricks }: { tricks: TrickSummary[] }) => (
-  <Part title="Missed lately">
+  <Part title="Missed Lately">
     {tricks.length ? (
       <>
         <Text className="-mt-1.5 text-[15px] text-soft">
@@ -164,7 +164,7 @@ export function ProgressView({
               className="flex-1 text-[25px] leading-8 tracking-tight text-ink font-bold"
             >
               {progress
-                ? `${progress.name.split(" ")[0]}’s progress`
+                ? `${progress.name.split(" ")[0]}’s Progress`
                 : "Progress"}
             </Text>
             {!wide && <AccountButton color="#121014" className="-mr-2.5" />}
@@ -181,7 +181,7 @@ export function ProgressView({
           {!session ? (
             <Notice
               text="Sign up to see your progress on any device."
-              action="Sign up"
+              action="Sign Up"
               onPress={() => {
                 router.navigate("/profile");
               }}
@@ -189,7 +189,7 @@ export function ProgressView({
           ) : onRetry ? (
             <Notice
               text="Your test scores didn’t load."
-              action="Try again"
+              action="Try Again"
               onPress={onRetry}
             />
           ) : (
@@ -197,7 +197,7 @@ export function ProgressView({
             !done && (
               <Notice
                 text="Pass a topic’s quiz, and it counts here."
-                action="See topics"
+                action="See Topics"
                 onPress={() => {
                   router.navigate("/");
                 }}

@@ -120,11 +120,11 @@ export const CodeStep = ({
             })
           }
         >
-          Send a new code
+          Send a New Code
         </Button>
         {onChangeEmail && (
           <Button look="outline" onPress={onChangeEmail}>
-            Use a different email
+            Use a Different Email
           </Button>
         )}
       </View>

@@ -4,7 +4,7 @@ find perfect squares, square numbers, squaring
 ## Squares
 = a^2 = a × a
 chart squares
-learn Memorize these
+learn Memorize These
 say Memorize the squares up to 25^2 = 625. They are in the table below. Many other tricks start from them.
 ? 21^2 ==> 441
 1. Forgot one? Start from the square before it.
@@ -19,7 +19,7 @@ say Memorize the squares up to 25^2 = 625. They are in the table below. Many oth
 - 900 − 30 − 29 = 841
 tip Farther from a ten? 23 is 3 away from 20. Go 3 down and 3 up, multiply, and add 3^2: 20 × 26 + 9 = 529
 why $(a + 1)^2 = a^2 + a + (a + 1)$
-## Square roots
+## Square Roots
 find roots
 = $\sqrt{a^2} = a$
 @ $a$ = 0 or more
@@ -47,7 +47,7 @@ when The root is a whole number, and the question asks for it exactly
 - 7 × 8 = 56, so 75^2 = 5625 ; 5776 is more: 75 to 80
 3. Look at the last digit. Only one number between those two fits.
 - It ends in 6: 76
-table The square ends in : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
+table The Square Ends In : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
 + Less than the middle : $\sqrt{2704}$ ==> 52
 - 50^2 = 2500 ; 60^2 = 3600
 - 5 × 6 = 30, so 55^2 = 3025 ; 2704 is less: 50 to 55
@@ -65,10 +65,10 @@ why Two digits can have squares that end alike, such as 4 and 6. One is below 5 
 # cubes_higher_powers
 > A cube is a number multiplied by itself, and by itself again. A cube root goes back.
 find perfect cubes, powers of 2, powers of 3, powers
-## Cubes & powers of 2
+## Cubes & Powers of 2
 = a^3 = a × a × a
 chart cubes
-learn Memorize these
+learn Memorize These
 say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. They are in the table below. They come up often, and cube roots need them too.
 ? 7^3 ==> 343
 1. Forgot one? Square the number first.
@@ -82,7 +82,7 @@ say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. 
 - 2^10 = 1024
 - 1024 × 2 = 2048
 tip Each power of 2 is double the one before.
-## Cube roots
+## Cube Roots
 when The number is the cube of a whole number
 ? What is the cube root of 13,824? ==> 24
 check Math.cbrt(13824)
@@ -92,7 +92,7 @@ check Math.cbrt(13824)
 - 20^3 = 8000 ; 30^3 = 27000
 3. Put both together.
 - Between 20 and 30, and it ends in 4
-table The cube ends in : 1 > 1 ; 2 > 8 ; 3 > 7 ; 4 > 4 ; 5 > 5 ; 6 > 6 ; 7 > 3 ; 8 > 2 ; 9 > 9 ; 0 > 0
+table The Cube Ends In : 1 > 1 ; 2 > 8 ; 3 > 7 ; 4 > 4 ; 5 > 5 ; 6 > 6 ; 7 > 3 ; 8 > 2 ; 9 > 9 ; 0 > 0
 + 3 and 7 trade places, like 2 and 8 : What is the cube root of 50,653? ==> 37
 check Math.cbrt(50653)
 - 3 comes from 7, because 7^3 = 343
@@ -104,7 +104,7 @@ check Math.cbrt(91125)
 - 40^3 = 64000 ; 50^3 = 125000
 - Between 40 and 50, and it ends in 5
 why Every last digit comes from only one digit, so there is nothing to compare. With square roots there are two.
-## Difference of cubes
+## Difference of Cubes
 find subtracting cubes, sum of cubes, adding cubes
 = $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
 = $a^3 - b^3 = 3ab + 1$ if $a$ is 1 more than $b$
@@ -128,30 +128,30 @@ why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
 > Work with the exponents, the small numbers. You never need the big answer.
 inside Same base, different bases
 find exponents, powers, laws of exponents
-## The rules
+## The Rules
 = 2^5 = 2 × 2 × 2 × 2 × 2
 | the base : 2
 | the exponent : 5
-learn What is an exponent?
+learn What Is an Exponent?
 say The small number, the **exponent**, says how many of the big number, the **base**, to multiply together.
 show 2 × 2 × 2 × 2 × 2 = 32
-learn Multiplying: add the exponents
+learn Multiplying: Add the Exponents
 say 2^3 is three 2s, and 2^4 is four 2s. Together they are seven 2s, because 3 + 4 = 7.
 show 2^3 × 2^4 = 2^7
-learn Dividing: subtract the exponents
+learn Dividing: Subtract the Exponents
 say Each 2 in the denominator cancels a 2 in the numerator. Start with five 2s, cancel two, and three are left, because 5 − 2 = 3.
 show {2 × 2 × 2 × 2 × 2/2 × 2} = 2^3
-learn A power of a power: multiply the exponents
+learn A Power of a Power: Multiply the Exponents
 say $(2^3)^4$ is four groups, with three 2s in each. That is 4 × 3 = 12 of them.
 show $(2^3)^4 = 2^{12}$
-learn Zero and negative exponents
+learn Zero and Negative Exponents
 say Each time the exponent goes down by 1, you divide by the base. Just keep going.
 show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$
 say So any number to the power 0 is 1, except 0 itself.
-learn The same exponent: multiply the bases
+learn The Same Exponent: Multiply the Bases
 say Here the exponents match, not the bases. Pair up each 4 with a 25.
 show 4^3 × 25^3 = (4 × 25)^3 = 100^3
-## Same base
+## Same Base
 = $a^m \times a^n = a^{m + n}$
 = $a^m \div a^n = a^{m - n}$
 = $(a^m)^n = a^{m \times n}$
@@ -171,7 +171,7 @@ check 3*4
 - 3 × 4 = 12
 tip There is no rule for adding powers. But equal powers can be counted: $3^5 + 3^5 + 3^5$ is $3 \times 3^5$, so $3^6$.
 why $2^5$ is five 2s multiplied, and $2^7$ is seven more. That makes twelve 2s.
-## Different bases
+## Different Bases
 find solve for the exponent, exponential equation, find x in the exponent
 = $(a^m)^n = a^{m \times n}$
 when One base is a power of the other: $4 = 2^2$
@@ -183,7 +183,7 @@ check Math.log2(4**5*8)
 - $4^5 = (2^2)^5 = 2^{10}$
 3. Now the bases match. Add or subtract the exponents. On both sides of =, matching bases have equal exponents.
 - 10 + 3 = 13
-table Memorize these : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
+table Memorize These : powers of 2 > 4, 8, 16, 32 ; powers of 3 > 9, 27, 81 ; powers of 5 > 25, 125
 + Only one power : $27^4 = 3^k$ ==> 12
 check 3*4
 - 27 = 3^3
@@ -225,7 +225,7 @@ check 5*9
 check 12/2
 - $2^{x - 1} = 2^x \div 2$
 - 12 ÷ 2 = 6
-## With letters
+## With Letters
 find monomials
 = $(ka^mb^n)^p = k^pa^{mp}b^{np}$
 ? $(3a^2b)^3$ ==> $27a^6b^3$
@@ -248,16 +248,16 @@ tip Multiply the numbers, but add the exponents. Mixing those up is a common mis
 > A minus in the exponent makes a fraction, and a fraction in the exponent makes a root.
 inside Fractions and roots as powers
 find exponents, powers, zero exponent
-## Negative exponents
+## Negative Exponents
 find negative powers, reciprocal, zero exponent
 = $a^{-n} = \frac{1}{a^n}$
 = $\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$
 @ $a$, $b$ = any numbers except 0
-learn Zero and negative exponents
+learn Zero and Negative Exponents
 say Each time the exponent goes down by 1, you divide by the base. Just keep going past 1.
 show 2^2 = 4 ; 2^1 = 2 ; 2^0 = 1 ; $2^{-1} = \frac{1}{2}$ ; $2^{-2} = \frac{1}{4}$
 say So any number to the power 0 is 1, except 0 itself. And a minus in the exponent means 1 over the power. It never makes the answer negative.
-learn The rules for exponents still work
+learn The Rules for Exponents Still Work
 say Add the exponents when you multiply: 3 + (−3) = 0, and any power 0 is 1. So $2^{-3}$ must be the number that gives 1 when you multiply it by 8.
 show $2^3 \times 2^{-3} = 2^0 = 1$
 ? $5^{-1} + 5^{-2}$ ==> {6/25}
@@ -275,12 +275,12 @@ check 16/81
 - $\left(\frac{9}{4}\right)^{-2} = \left(\frac{4}{9}\right)^2$
 - 4^2 = 16 ; 9^2 = 81 ; {16/81}
 why Each step down divides by $a$: $5^2 = 25$, $5^1 = 5$, $5^0 = 1$, so $5^{-1} = \frac{1}{5}$.
-## Fractional exponents
+## Fractional Exponents
 find fraction powers, rational exponents, power of one half
 = $a^{\frac{1}{n}} = \sqrt[n]{a}$
 = $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$
 @ $a$ = any positive number, $n$ = which root, $m$ = which power
-learn One half as an exponent
+learn One Half as an Exponent
 say Multiply $9^{\frac{1}{2}}$ by itself, and add the exponents. The number that gives 9 when you square it is the square root of 9.
 show $9^{\frac{1}{2}} \times 9^{\frac{1}{2}} = 9^1$ ; $9^{\frac{1}{2}} = \sqrt{9} = 3$
 say In the same way, the exponent {1/3} is a cube root, and {1/4} is a fourth root.
@@ -308,18 +308,18 @@ why $8^{\frac{1}{3}} \times 8^{\frac{1}{3}} \times 8^{\frac{1}{3}} = 8^1$. So $8
 > Write very large and very small numbers with a power of 10.
 inside Large and small numbers
 find powers of 10, power of ten, standard form
-## How it is written
+## How It Is Written
 = $a \times 10^n$
 @ $a$ = 1 or more, but less than 10
-learn What is scientific notation?
+learn What Is Scientific Notation?
 say Light travels about 300,000,000 meters in a second. All those zeros are hard to read. So write a short number, times a power of 10.
 show 300000000 = $3 \times 10^8$
 learn Powers of 10
 say A positive exponent counts the zeros. A negative exponent makes a number less than 1.
 show 10^3 = 1000 ; $10^{-3} = \frac{1}{1000} = .001$
-learn One digit before the point
+learn One Digit Before the Point
 say The first number must be at least 1 and less than 10. So 47 × 10^3 is not scientific notation, but 4.7 × 10^4 is.
-## Write a number
+## Write a Number
 = $a \times 10^n$
 ? $47000 = a \times 10^n$ in scientific notation. What is $n$? ==> 4
 check 4
@@ -340,7 +340,7 @@ check 620000
 - 5 places
 - The exponent is positive, so the number gets larger: 620000
 why Each place that the point moves is one × 10 or ÷ 10.
-## Multiply & divide
+## Multiply & Divide
 find add numbers in scientific notation
 = $(a \times 10^m) \times (b \times 10^n) = ab \times 10^{m + n}$
 ? $(3 \times 10^5) \times (4 \times 10^3) = a \times 10^n$ in scientific notation. What is $n$? ==> 9
@@ -368,17 +368,17 @@ why Multiplication works in any order. So the front numbers go together, and so 
 > A logarithm asks: which exponent do I need?
 inside Evaluate, product & quotient rules
 find log, logs, logarithm
-## What a logarithm is
+## What a Logarithm Is
 = $\text{log}_b n = x$ means $b^x = n$
 @ $b$ = the base
-learn A logarithm is an exponent
+learn A Logarithm Is an Exponent
 say 2^5 = 32. Now hide the 5 and ask: which exponent turns 2 into 32? That question is written with a small 2, the base. The answer is 5.
 show $\text{log}_2 32 = 5$
 say Read it as “log base 2 of 32”.
-learn Memorize these two
+learn Memorize These Two
 say Any base to the power 0 is 1, and to the power 1 it is itself.
 show $\text{log}_b 1 = 0$ ; $\text{log}_b b = 1$
-learn No base? It is 10
+learn No Base? It Is 10
 say Without a small number, the base is 10. So count the zeros.
 show $\text{log}\,1000 = 3$
 ## Evaluate
@@ -403,7 +403,7 @@ check 3/2
 - $4^x = 8$, so $2^{2x} = 2^3$
 - $2x = 3$, so $x = \frac{3}{2}$
 tip You can change the base. Divide two logs with a new base: $\text{log}_4 8 = \frac{\text{log}_2 8}{\text{log}_2 4} = \frac{3}{2}$
-## Log rules
+## Log Rules
 find product rule, quotient rule, power rule, adding logs, subtracting logs, laws of logarithms
 = $\text{log}_b m + \text{log}_b n = \text{log}_b (m \times n)$
 = $\text{log}_b m - \text{log}_b n = \text{log}_b (m \div n)$
@@ -429,17 +429,17 @@ why To multiply powers, you add the exponents, and a logarithm is an exponent. S
 > A square inside a root can come out. The rest stays inside.
 inside Add, multiply, rationalize
 find radicals, roots
-## What a root is
+## What a Root Is
 = $\sqrt{25} = 5$
-learn What is a square root?
+learn What Is a Square Root?
 say A square with area 25 has sides of 5. A square root goes from the area back to the side.
 show 5 × 5 = 25 ; $\sqrt{25} = 5$
-learn Most roots never end
+learn Most Roots Never End
 say $\sqrt{2}$ is 1.41421… and goes on forever, without a pattern. So we just leave it as $\sqrt{2}$. That is exact, and a rounded decimal isn’t.
-learn Roots can be split
+learn Roots Can Be Split
 say With × inside, you can take the root of each part. If one part is a square, it comes out.
 show $\sqrt{4 \times 9} = \sqrt{4} \times \sqrt{9} = 6$ ; $\sqrt{12} = \sqrt{4} \times \sqrt{3} = 2\sqrt{3}$
-learn But not with + inside
+learn But Not with + Inside
 say These two are different. Never split a root when + or − is inside.
 show $\sqrt{9 + 16} = \sqrt{25} = 5$ ; $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$
 ## Simplify
@@ -458,8 +458,8 @@ check String.raw`5sqrt{7}`
 check String.raw`8sqrt{3}`
 - 192 = 16 × 12, and 12 = 4 × 3
 - $4 \times 2 = 8$, so $8\sqrt{3}$
-table Try these squares : 4 > 2 ; 9 > 3 ; 16 > 4 ; 25 > 5 ; 36 > 6 ; 49 > 7
-## Add & subtract
+table Try These Squares : 4 > 2 ; 9 > 3 ; 16 > 4 ; 25 > 5 ; 36 > 6 ; 49 > 7
+## Add & Subtract
 when Both roots have the same number inside, after you simplify
 ? $3\sqrt{8} + \sqrt{50} = k\sqrt{2}$. What is $k$? ==> 11
 check 6+5
@@ -505,7 +505,7 @@ check 7
 find rationalizing, rationalize the denominator, divide by a root, conjugate
 = $\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$
 when There is a root in the denominator
-learn What does it mean?
+learn What Does It Mean?
 say To **rationalize** is to cancel out the root in the denominator. The fraction looks different, but it is still the same number.
 learn Multiply by 1
 say Multiply the numerator and the denominator by the same root. That is the same as multiplying by 1. A root times itself is a whole number, so the root is gone from the denominator.
@@ -600,7 +600,7 @@ why $= 100(25 + a) + a^2$
 
 # difference_of_squares
 > Turn two squares into one product, or one product into two squares.
-## Subtract squares
+## Subtract Squares
 find subtracting squares, factoring squares
 = a^2 − b^2 = (a + b)(a − b)
 ? 39^2 − 31^2 ==> 560
@@ -619,7 +619,7 @@ find subtracting squares, factoring squares
 - 46 − 45 = 1
 - 91 × 1 = 91
 why $(a + b)(a - b) = a^2 - ab + ab - b^2$, and the middle cancels.
-## Around a middle number
+## Around a Middle Number
 find sum times difference, numbers equally far from the middle, 47 × 53
 = (a − b)(a + b) = a^2 − b^2
 @ $a$ = the number in the middle
@@ -641,7 +641,7 @@ when Both numbers are equally far from an easy number
 - 27 − 25 = 2
 - 25^2 − 2^2 = 625 − 4 = 621
 why 47 × 53 = (50 − 3) × (50 + 3) = 50^2 − 3^2
-## Alternating squares
+## Alternating Squares
 find alternating squares, squares added and subtracted
 = $a^2 - b^2 = a + b$ if $a$ is 1 more than $b$
 when Squares in a row are subtracted and added in turn
@@ -666,7 +666,7 @@ why $a^2 - b^2 = (a + b)(a - b)$, and $a - b$ is 1.
 # adding_squares
 > Add two squares without working out both of them.
 find sum of two squares
-## One is a multiple
+## One Is a Multiple
 = $a^2 + (2a)^2 = 5a^2$
 = $a^2 + (3a)^2 = 10a^2$
 = $a^2 + (7a)^2 = 50a^2$
@@ -694,7 +694,7 @@ when The bigger number is 2, 3, 7 or 10 times the smaller one
 tip If you memorized both squares, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
 why So for any multiple, square it and add 1. 4 times as big gives $17a^2$.
-## The 101 pattern
+## The 101 Pattern
 = $101 \times (a^2 + b^2)$
 @ $a$ and $b$ = the digits of the first number
 when The inside digits go down by 1: the 4 in 24, then the 3 in 38
@@ -721,19 +721,19 @@ why $(10a + b)^2 + (10b - a)^2 = 101a^2 + 101b^2$, because $20ab$ and $-20ab$ ca
 > i is the number whose square is −1. Its powers repeat in groups of 4.
 inside Large powers, multiply, conjugates
 find imaginary numbers, complex numbers, imaginary unit, conjugate, powers of i
-## What i is
+## What i Is
 find square root of a negative number, add complex numbers
 = $i^2 = -1$
-learn What is i?
+learn What Is i?
 say No number you know has a negative square: 3 × 3 and −3 × −3 are both 9. So people made up a new one, the **imaginary unit** $i$. Now negative numbers have square roots too.
 show $\sqrt{-1} = i$ ; $\sqrt{-9} = 3i$
-learn Memorize the powers of i
+learn Memorize the Powers of i
 say Multiply by $i$ again and again. After 4 steps you are back at 1, and it starts over.
 show $i^1 = i$ ; $i^2 = -1$ ; $i^3 = -i$ ; $i^4 = 1$
-learn Complex numbers
+learn Complex Numbers
 say A **complex number** has two parts, such as $3 + 2i$: the real part 3, and the imaginary part 2. To add, combine each kind.
 show $(3 + 2i) + (4 + 5i) = 7 + 7i$
-## Large powers
+## Large Powers
 = $i^n = i^r$
 @ $r$ = the remainder of $n \div 4$
 ? What is $i^{47}$? ==> $-i$
@@ -776,7 +776,7 @@ check '-7 + 22i'
 ## Conjugates
 find complex conjugate, divide complex numbers
 = $(a + bi)(a - bi) = a^2 + b^2$
-learn What is a conjugate?
+learn What Is a Conjugate?
 say The **conjugate** has the same two parts, with the other sign between them. Multiply the two, and $i$ is gone.
 ? What is $(4 + 3i)(4 - 3i)$? ==> 25
 check 16+9

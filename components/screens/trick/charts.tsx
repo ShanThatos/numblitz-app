@@ -212,7 +212,7 @@ const Roman = () => (
   <View className="gap-3">
     <Cards big columns={4} cards={ROMAN} />
     <View className="pt-2">
-      <Heading>Fours and nines</Heading>
+      <Heading>Fours and Nines</Heading>
     </View>
     <Cards big columns={3} cards={FOURS_AND_NINES} />
   </View>

@@ -48,11 +48,11 @@ export function AskParent({
 
   if (sent) {
     return (
-      <PlainPage title="Check your email" parent="/">
+      <PlainPage title="Check Your Email" parent="/">
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action={`Yes, ${name ?? "my student"} can use the tutor`}
+          action={`Yes, ${name ?? "My Student"} Can Use the Tutor`}
           onSend={() => sendTutorCode(sent.to.email)}
           onEnter={enterTutorCode}
           onEntered={() => {
@@ -81,7 +81,7 @@ export function AskParent({
     );
   }
   return (
-    <PlainPage title="A parent’s permission" parent="/">
+    <PlainPage title="A Parent’s Permission" parent="/">
       <Text className="text-lg leading-7">
         The tutor is an AI, so a parent has to say yes before {who} can use it.
         {parentEmail && (
@@ -94,7 +94,7 @@ export function AskParent({
       </Text>
       {!parentEmail && (
         <TextField
-          label="Parent’s email"
+          label="Parent’s Email"
           onChangeText={(text) => {
             setEmail(text.trim());
             setProblem("");
@@ -109,7 +109,7 @@ export function AskParent({
       )}
       <Problem>{problem}</Problem>
       <Button loading={isSending} onPress={() => void send()}>
-        Email the code
+        Email the Code
       </Button>
       <PrivacyLink />
     </PlainPage>

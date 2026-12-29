@@ -34,7 +34,7 @@ const Delete = ({ id }: { id: string }) => {
           setIsAsking(true);
         }}
       >
-        Delete quiz
+        Delete Quiz
       </Button>
     );
   }
@@ -106,7 +106,7 @@ const Quiz = ({ id, topics, taken }: CustomQuiz) => {
       {finished.length > 0 && (
         <View className="gap-2.5">
           <Text role="heading" aria-level={2} className="text-xl font-bold">
-            Past scores
+            Past Scores
           </Text>
           <LinkRows
             rows={(isAll ? finished : finished.slice(0, SHOWN)).map((x) => ({
@@ -123,7 +123,7 @@ const Quiz = ({ id, topics, taken }: CustomQuiz) => {
                 setIsAll(true);
               }}
             >
-              {`See all ${finished.length.toString()}`}
+              {`See All ${finished.length.toString()}`}
             </Button>
           )}
         </View>
@@ -139,7 +139,7 @@ export default function CustomQuizScreen() {
   const { data: quizzes, isError, isFetching, refetch } = useCustomQuizzes();
   const quiz = quizzes?.find((x) => x.id === id);
   return (
-    <QuizPage title="Custom quiz">
+    <QuizPage title="Custom Quiz">
       {quiz ? (
         <Quiz {...quiz} />
       ) : quizzes && !isFetching ? (

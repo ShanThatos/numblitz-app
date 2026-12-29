@@ -44,14 +44,14 @@ const show = () =>
 
 test("changes the parent's email with a code from each address", async () => {
   await show();
-  await fireEvent.changeText(screen.getByLabelText("New email"), "new");
-  await fireEvent.press(screen.getByText("Email the code"));
+  await fireEvent.changeText(screen.getByLabelText("New Email"), "new");
+  await fireEvent.press(screen.getByText("Email the Code"));
   expect(mockSend).not.toHaveBeenCalled();
   await fireEvent.changeText(
-    screen.getByLabelText("New email"),
+    screen.getByLabelText("New Email"),
     " new@x.test ",
   );
-  await fireEvent.press(screen.getByText("Email the code"));
+  await fireEvent.press(screen.getByText("Email the Code"));
   expect(mockSend).toHaveBeenCalledWith("new@x.test");
 
   screen.getByText("old@x.test");
@@ -62,10 +62,10 @@ test("changes the parent's email with a code from each address", async () => {
   screen.getByText("new@x.test");
   expect(mockFinish).not.toHaveBeenCalled();
   // The box is empty again.
-  await fireEvent.press(screen.getByText("Change email"));
+  await fireEvent.press(screen.getByText("Change Email"));
   expect(mockFinish).not.toHaveBeenCalled();
   await fireEvent.changeText(screen.getByLabelText("Code"), "654321");
-  await fireEvent.press(screen.getByText("Change email"));
+  await fireEvent.press(screen.getByText("Change Email"));
   expect(mockFinish).toHaveBeenCalledWith("2", "654321");
   expect(mockDismissTo).toHaveBeenCalledWith("/profile");
 });
@@ -73,6 +73,6 @@ test("changes the parent's email with a code from each address", async () => {
 test("asks for no parent's email where there is none", async () => {
   mockCurrent = null;
   await show();
-  expect(screen.queryByLabelText("New email")).toBeNull();
+  expect(screen.queryByLabelText("New Email")).toBeNull();
   expect(mockRedirect).toHaveBeenCalledWith("/profile");
 });

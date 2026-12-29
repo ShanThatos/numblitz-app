@@ -183,7 +183,7 @@ export function TutorSaid({
         )}
         {asked && (
           <CarryButton asked={asked} photo={photo} onPress={onNewChat}>
-            Start a new chat
+            Start a New Chat
           </CarryButton>
         )}
       </View>

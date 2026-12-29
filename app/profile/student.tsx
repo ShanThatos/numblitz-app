@@ -32,7 +32,7 @@ export default function StudentScreen() {
   const { id, full_name: name, grade } = data.data;
   return (
     <PlainPage
-      title={grade === null ? "About your student" : "Edit name and grade"}
+      title={grade === null ? "About Your Student" : "Edit Name and Grade"}
       parent="/profile"
     >
       <Text className="text-lg leading-7">
@@ -52,7 +52,7 @@ export default function StudentScreen() {
             goBack();
           }}
         >
-          Not now
+          Not Now
         </Button>
       )}
       <PrivacyLink />

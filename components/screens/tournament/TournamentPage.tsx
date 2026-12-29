@@ -42,7 +42,7 @@ export function TournamentPage({
               router.push("/tournament/sign-in");
             }}
           >
-            Sign in
+            Sign In
           </Button>
         </View>
       )}

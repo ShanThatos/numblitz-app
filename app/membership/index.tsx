@@ -136,7 +136,7 @@ const Join = () => {
           else setIsReminded(true);
         }}
       >
-        Pay $10 a month
+        Pay $10 a Month
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         You pay through Stripe, and we never see your card number. Students,
@@ -202,13 +202,13 @@ const Payment = ({
         {button(
           false,
           failed
-            ? "Change your card"
+            ? "Change Your Card"
             : endsAt
-              ? "Keep the membership"
-              : "Card and receipts",
+              ? "Keep the Membership"
+              : "Card and Receipts",
           failed || endsAt ? "strong" : "outline",
         )}
-        {!endsAt && button(true, "Cancel the membership", "outline")}
+        {!endsAt && button(true, "Cancel the Membership", "outline")}
       </View>
       <Problem>{open.error ? messageFor(open.error) : ""}</Problem>
       <Text className="text-[15px] leading-[21px] text-soft">
@@ -354,7 +354,7 @@ export default function MembershipScreen() {
   });
   const queryClient = useQueryClient();
   return (
-    <PlainPage title="NumBlitz membership" parent="/profile">
+    <PlainPage title="NumBlitz Membership" parent="/profile">
       {data ? (
         <>
           {data.is_test && data.is_on && (
@@ -369,7 +369,7 @@ export default function MembershipScreen() {
           />
           {data.is_owner && (
             <Link href="/membership/give" className="self-start py-1">
-              <Text className="underline font-semibold">Give it for free</Text>
+              <Text className="underline font-semibold">Give It for Free</Text>
             </Link>
           )}
           <View className="flex-row gap-5">

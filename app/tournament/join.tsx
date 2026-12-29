@@ -78,7 +78,7 @@ const Form = ({
           </View>
           <Pressable
             role="button"
-            aria-label="Change name or grade"
+            aria-label="Change Name or Grade"
             className="h-11 justify-center active:opacity-60"
             onPress={() => {
               setIsChanging(true);
@@ -89,7 +89,7 @@ const Form = ({
         </View>
       )}
       <TextField
-        label="Parent’s email"
+        label="Parent’s Email"
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
@@ -114,7 +114,7 @@ const Form = ({
           if (registration) onSend(registration);
         }}
       >
-        Email the code
+        Email the Code
       </Button>
       <PrivacyLink />
     </>
@@ -155,11 +155,11 @@ export default function TournamentJoinScreen() {
   if (sent) {
     const [firstName] = sent.to.name.split(" ");
     return (
-      <PlainPage title="Parent’s OK to compete">
+      <PlainPage title="Parent’s OK to Compete">
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action={`Yes, ${firstName} can compete`}
+          action={`Yes, ${firstName} Can Compete`}
           onEntered={() => {
             forget();
             void refetch();
@@ -201,7 +201,7 @@ export default function TournamentJoinScreen() {
   }
   const known = profile.data?.data;
   return (
-    <PlainPage title="Register for competitions">
+    <PlainPage title="Register for Competitions">
       <Form
         first={
           registration ?? {

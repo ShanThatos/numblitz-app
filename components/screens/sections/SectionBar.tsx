@@ -44,7 +44,7 @@ export function SectionBar() {
               NumBlitz
             </Text>
             <Text className="text-[13px] leading-4 text-ink font-medium">
-              Competition math
+              Competition Math
             </Text>
           </View>
           <View role="navigation" className="ml-5 flex-row gap-1.5">

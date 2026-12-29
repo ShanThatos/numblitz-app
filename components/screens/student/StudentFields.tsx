@@ -22,7 +22,7 @@ export function StudentFields({
   return (
     <>
       <TextField
-        label="Student’s name"
+        label="Student’s Name"
         // Not `value`: on iOS that can lose letters that are typed quickly.
         // Later changes of `name` don't reach the box (see `TextField`).
         defaultValue={name}

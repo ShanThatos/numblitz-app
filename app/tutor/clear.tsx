@@ -42,11 +42,11 @@ export default function ClearTutorScreen() {
 
   if (sent) {
     return (
-      <PlainPage title="Check your email" parent="/tutor">
+      <PlainPage title="Check Your Email" parent="/tutor">
         <CodeStep
           to={sent.to}
           id={sent.id}
-          action="Clear everything"
+          action="Clear Everything"
           onSend={sendClearCode}
           onEnter={enterClearCode}
           onEntered={() => {
@@ -68,7 +68,7 @@ export default function ClearTutorScreen() {
     );
   }
   return (
-    <PlainPage title="Clear all tutor data?" parent="/tutor">
+    <PlainPage title="Clear All Tutor Data?" parent="/tutor">
       <Text className="text-lg leading-7">
         This deletes all chats with the tutor, all photos, and everything else
         it saved from them. You can’t undo this.
@@ -79,7 +79,7 @@ export default function ClearTutorScreen() {
       </Text>
       <Problem>{problem}</Problem>
       <Button loading={isSending} onPress={() => void send()}>
-        Email the code
+        Email the Code
       </Button>
     </PlainPage>
   );

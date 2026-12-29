@@ -222,7 +222,7 @@ export default function PracticeView({
   const isTyping = phase === "typing";
   const isShown = phase === "shown";
   // Plain schoolwork has no steps, on purpose.
-  const helpLabel = solutions === null ? "Show the answer" : "Show me how";
+  const helpLabel = solutions === null ? "Show the Answer" : "Show Me How";
   const boxScale = Math.min(scale, (Math.min(questionWidth, 640) - 40) / 300);
 
   const card = (
@@ -307,7 +307,7 @@ export default function PracticeView({
           </Text>
           {hasKeyboard && (
             <Button small onPress={enter}>
-              Next problem
+              Next Problem
             </Button>
           )}
         </View>
@@ -453,15 +453,15 @@ export default function PracticeView({
                       className="flex-1 px-2"
                       onPress={enter}
                     >
-                      Keep practicing
+                      Keep Practicing
                     </Button>
                     <Button className="flex-1 px-2" onPress={onQuiz}>
-                      Take the quiz
+                      Take the Quiz
                     </Button>
                   </>
                 ) : (
                   <Button className="flex-1" onPress={enter}>
-                    Next problem
+                    Next Problem
                   </Button>
                 )}
               </View>

@@ -77,7 +77,7 @@ export default function ParentEmailScreen() {
     const { email, next, first } = sent.to;
     return (
       <PlainPage
-        title={first ? "Now check the new email" : "Check the current email"}
+        title={first ? "Now Check the New Email" : "Check the Current Email"}
         parent="/profile"
       >
         <CodeStep
@@ -85,7 +85,7 @@ export default function ParentEmailScreen() {
           key={first ? "new" : "current"}
           to={{ email: first ? next : email }}
           id={sent.id}
-          action={first ? "Change email" : "Continue"}
+          action={first ? "Change Email" : "Continue"}
           onSend={() =>
             first
               ? enterParentCode(first.id, first.code, next)
@@ -123,7 +123,7 @@ export default function ParentEmailScreen() {
     );
   }
   return (
-    <PlainPage title="Change parent’s email" parent="/profile">
+    <PlainPage title="Change Parent’s Email" parent="/profile">
       <Text className="text-lg leading-7">
         We’ll first email a code to{" "}
         <Text className="text-lg font-bold">{current}</Text>. Can’t open that
@@ -134,7 +134,7 @@ export default function ParentEmailScreen() {
         .
       </Text>
       <TextField
-        label="New email"
+        label="New Email"
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
@@ -149,7 +149,7 @@ export default function ParentEmailScreen() {
       />
       <Problem>{problem}</Problem>
       <Button loading={isSending} onPress={() => void send()}>
-        Email the code
+        Email the Code
       </Button>
     </PlainPage>
   );

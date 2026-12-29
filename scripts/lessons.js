@@ -11,6 +11,7 @@ const path = require("node:path");
 require("sucrase/register/ts");
 const { fromNotation, parseMathText } = require("../lib/math.ts");
 const { parseTex } = require("../lib/latex/parse.ts");
+const { titleCase } = require("./title-case.js");
 
 const problems = [];
 let trick = "";
@@ -541,6 +542,11 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
     if (!lesson.idea) complain("no idea");
     for (const section of lesson.sections) {
       const label = section.label ?? "";
+      const titles = section.learn?.map(({ title }) => title) ?? [];
+      for (const title of [label, section.table?.title ?? "", ...titles]) {
+        const right = titleCase(title);
+        if (title !== right) complain(`"${title}" should be "${right}"`);
+      }
       for (const { text, math = [], after = [] } of section.learn ?? []) {
         [...text, ...math, ...after].forEach(checkLine);
       }

@@ -156,14 +156,14 @@ export default function QuizResults({
       <Notice
         role="alert"
         text="This score wasn’t saved. Check your internet connection."
-        action="Try again"
+        action="Try Again"
         onPress={() => void save()}
       />
     ) : isWorthSaving && !sessionLoading && !userId ? (
       <Notice
         role="alert"
         text="Sign in to keep this score on all your devices."
-        action="Sign in"
+        action="Sign In"
         onPress={signIn}
       />
     ) : undefined;
@@ -210,18 +210,18 @@ export default function QuizResults({
           >
             {showTrick
               ? missed.length
-                ? "See the steps again"
-                : "Back to the steps"
+                ? "See the Steps Again"
+                : "Back to the Steps"
               : missed.length === 1
-                ? "Practice this one"
-                : `Practice these ${missed.length.toString()}`}
+                ? "Practice This One"
+                : `Practice These ${missed.length.toString()}`}
           </Button>
           <Button
             look={wide ? "deep" : "strong"}
             className="flex-1 px-2"
             onPress={onNew}
           >
-            New quiz
+            New Quiz
           </Button>
         </View>
       }

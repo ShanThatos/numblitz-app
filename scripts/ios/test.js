@@ -135,11 +135,11 @@ const openFirstDrawer = async (trick = ELEVEN) => {
 const openEleven = async () => {
   await openFirstDrawer();
   await phone.tapWhenStill(ELEVEN);
-  await phone.find("5-minute quiz");
+  await phone.find("5-Minute Quiz");
   await phone.waitGone(HOME);
 };
 
-const startQuiz = async (button = "5-minute quiz", total = TOTAL) => {
+const startQuiz = async (button = "5-Minute Quiz", total = TOTAL) => {
   const before = state.quizzes.length;
   await phone.tap(button);
   await phone.find(`1 of ${total}`);
@@ -352,7 +352,7 @@ const main = async () => {
       phone.shot(`section ${section}`);
       if (section !== "Tests") continue;
       // A short page ends just above the bar, and doesn't hide its last line.
-      const policy = await phone.find("Privacy policy");
+      const policy = await phone.find("Privacy Policy");
       const bar = await phone.find("Compete");
       expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
     }
@@ -366,7 +366,7 @@ const main = async () => {
       return now && now !== label;
     });
     phone.shot("elementary");
-    await phone.tap("Middle school");
+    await phone.tap("Middle School");
   });
 
   // Reads the live list, as the app does, and looks for every page where a
@@ -375,9 +375,9 @@ const main = async () => {
   const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const labelOf = (title) => new RegExp(`^${escaped(title)}(, |$)`);
   const TAB_NAMES = [
-    ["mental", "Mental math"],
+    ["mental", "Mental Math"],
     ["concepts", "Concepts"],
-    ["problems", "Problem solving"],
+    ["problems", "Problem Solving"],
   ];
   const drawersOf = async (level) => {
     const { tricks, families } = await backend.learnPages();
@@ -386,7 +386,7 @@ const main = async () => {
         ...family,
         titles: tricks
           .filter((x) => x.family === family.name)
-          .filter((x) => level === "Middle school" || x.elementary)
+          .filter((x) => level === "Middle School" || x.elementary)
           .map(({ title }) => title),
       }))
       .filter(({ titles }) => titles.length);
@@ -400,11 +400,11 @@ const main = async () => {
     return drawer;
   };
   const scrollToTop = async () => {
-    for (let i = 0; i < 8 && !(await hasNow("Mental math")); i++)
+    for (let i = 0; i < 8 && !(await hasNow("Mental Math")); i++)
       await phone.scroll(-0.6);
   };
 
-  for (const level of ["Middle school", ...(ONLY ? ["Elementary"] : [])]) {
+  for (const level of ["Middle School", ...(ONLY ? ["Elementary"] : [])]) {
     await check(`every topic is in its drawer, ${level}`, async () => {
       // The iPad shows the drawers beside their pages, from the same list.
       if (phone.isTablet()) return;
@@ -430,14 +430,14 @@ const main = async () => {
         }
       }
       await scrollToTop();
-      await phone.tap("Middle school");
+      await phone.tap("Middle School");
       expect(!missing.length, `missing: ${missing.join("; ")}`);
     });
   }
 
   if (ONLY) {
     for (const [tab, name] of TAB_NAMES) {
-      for (const drawer of await drawersOf("Middle school")) {
+      for (const drawer of await drawersOf("Middle School")) {
         if (drawer.tab !== tab) continue;
         await check(`every topic opens: ${drawer.display_name}`, async () => {
           await phone.tap(name);
@@ -481,11 +481,11 @@ const main = async () => {
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
-    await phone.find("5-minute quiz");
+    await phone.find("5-Minute Quiz");
     await sleep(1000);
     phone.shot("trick page with a chart");
     await phone.tap("Back");
-    await phone.waitGone("5-minute quiz");
+    await phone.waitGone("5-Minute Quiz");
     await phone.scroll(-0.6);
     await phone.find(HOME);
   });
@@ -512,7 +512,7 @@ const main = async () => {
       await boxShows(typed);
     }
     await phone.tapWhenStill("Roman Numerals");
-    await phone.find("5-minute quiz");
+    await phone.find("5-Minute Quiz");
     await phone.tap("Back");
     await phone.tap("Back");
     await phone.find(HOME);
@@ -547,8 +547,8 @@ const main = async () => {
   await check("practice without a clock", async () => {
     await openEleven();
     await phone.tap("Practice");
-    await phone.waitGone("5-minute quiz");
-    await phone.find("Show me how");
+    await phone.waitGone("5-Minute Quiz");
+    await phone.find("Show Me How");
     await until("the problems", () => state.quizzes.length);
     const [problem] = state.quizzes.at(-1).problems;
     await pressKeys(keysFor(problem.answer));
@@ -557,13 +557,13 @@ const main = async () => {
     await phone.tap("Next");
     await phone.waitGone("Right!");
     phone.shot("practice");
-    await phone.tap("Show me how");
+    await phone.tap("Show Me How");
     await phone.find("The answer is");
     phone.shot("practice answer");
-    await phone.tap("Next problem");
+    await phone.tap("Next Problem");
     await phone.find("Get 5 in a row");
     await phone.tap("Done");
-    await phone.find("5-minute quiz");
+    await phone.find("5-Minute Quiz");
   });
 
   await check("quiz with every answer right, then sign in", async () => {
@@ -576,31 +576,31 @@ const main = async () => {
     phone.shot("results all right");
     await phone.find(/^Next: /);
     expect(state.scores.length === 0, "a score was saved without an account");
-    await phone.tap("Sign in");
+    await phone.tap("Sign In");
     await phone.find("Continue with Apple");
     await sleep(500);
     phone.shot("signed out profile");
-    await phone.tap("Privacy policy");
+    await phone.tap("Privacy Policy");
     await phone.find("owner@example.com");
     phone.shot("privacy policy");
     await phone.tap("Back");
     await phone.find("Continue with Apple");
     await signIn();
-    await phone.find("About your student");
+    await phone.find("About Your Student");
     await phone.tap("5");
-    await phone.fillBox("Student’s name", "Test Learner");
+    await phone.fillBox("Student’s Name", "Test Learner");
     await sleep(500);
     phone.shot("first sign-in");
     await phone.tap("Save");
-    await phone.waitGone("About your student");
+    await phone.waitGone("About Your Student");
     await phone.find("Test Learner");
     expect(state.profile.grade === 5, "the grade was not saved");
     await phone.tap("Back");
     await phone.waitGone(/^Sign in to keep this score/);
     await sleep(1000);
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
-    await phone.tap("Back to the steps");
-    await phone.find("Best score 100%");
+    await phone.tap("Back to the Steps");
+    await phone.find("Best Score 100%");
     expect(
       Object.values(state.deviceScores).join() === "100",
       "the new account did not take over the score on the device",
@@ -623,7 +623,7 @@ const main = async () => {
     await sleep(500);
     phone.shot("results with mistakes");
     await phone.saveTree("results");
-    await phone.tap("Try again");
+    await phone.tap("Try Again");
     await phone.waitGone(/^This score wasn’t saved/);
     const [saved] = state.scores;
     expect(state.scores.length === 1, `${state.scores.length} scores saved`);
@@ -637,11 +637,11 @@ const main = async () => {
     await phone.tap("17 right answers");
     await phone.scroll();
     phone.shot("right answers");
-    await phone.tap("Practice these 3");
+    await phone.tap("Practice These 3");
     await phone.find("Get 5 in a row");
     phone.shot("practice after a quiz");
     await phone.tap("Done");
-    await phone.find("Best score 85%");
+    await phone.find("Best Score 85%");
     phone.shot("trick page with score");
   });
 
@@ -677,12 +677,12 @@ const main = async () => {
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
     await phone.tapWhenStill(`${ELEVEN}, done`);
-    await phone.find("5-minute quiz");
+    await phone.find("5-Minute Quiz");
     await sleep(800);
     phone.shot("dark trick page");
     await phone.tap("Back");
     await phone.tap("Account");
-    await phone.tap("Match device");
+    await phone.tap("Match Device");
   });
 
   if (TIME_LIMIT) {
@@ -697,7 +697,7 @@ const main = async () => {
       }
       await sleep(270_000);
       await expectResult(2, 60_000);
-      await phone.find("Time ran out");
+      await phone.find("Time Ran Out");
       await sleep(500);
       phone.shot("results out of time");
     });
@@ -706,18 +706,18 @@ const main = async () => {
   await check("sign out and delete the account", async () => {
     await phone.tap("Account");
     await phone.find("Test Learner");
-    await scrollTo("Sign out");
-    await phone.tap("Sign out");
+    await scrollTo("Sign Out");
+    await phone.tap("Sign Out");
     await signIn();
     await phone.find("Test Learner");
-    await scrollTo("Delete account");
-    await phone.tap("Delete account");
-    await scrollTo("Keep account");
+    await scrollTo("Delete Account");
+    await phone.tap("Delete Account");
+    await scrollTo("Keep Account");
     phone.shot("delete account question");
-    await phone.tap("Keep account");
-    await phone.waitGone("Delete your account?");
+    await phone.tap("Keep Account");
+    await phone.waitGone("Delete Your Account?");
     expect(!state.accountsDeleted, "Keep account deleted the account");
-    await phone.tap("Delete account");
+    await phone.tap("Delete Account");
     await scrollTo("Delete");
     await phone.tap("Delete");
     await phone.find(HOME);
@@ -733,7 +733,7 @@ const main = async () => {
   const lastTest = () => Object.values(contest.state.entries).at(-1);
   const openCompetitions = async () => {
     await phone.tapWhenStill("Compete");
-    await phone.find("Free virtual math competition");
+    await phone.find("Free Virtual Math Competition");
     await sleep(500);
   };
   // Apple allows no word about paying on the website.
@@ -763,7 +763,7 @@ const main = async () => {
     await phone.tapElement(buttons.at(-1));
     await phone.find(`${open} questions have no answer.\nFinish now?`);
     phone.shot(`finish a test with ${open} open`);
-    await phone.tap("Finish test");
+    await phone.tap("Finish Test");
   };
   const answerOnPaper = async (problem, isWrong) => {
     await pressKeys([...(isWrong ? ["7"] : []), ...paperKeys(problem)]);
@@ -783,29 +783,29 @@ const main = async () => {
     await phone.scroll(-0.6);
     // An account comes first, and leads back to the competitions.
     await phone.tap("Register");
-    await phone.find("First, sign up your student");
+    await phone.find("First, Sign Up Your Student");
     phone.shot("sign up before registering");
     await signIn();
-    await phone.find("About your student");
+    await phone.find("About Your Student");
     await phone.tap("6");
-    await phone.fillBox("Student’s name", "Maya Test");
+    await phone.fillBox("Student’s Name", "Maya Test");
     await phone.tap("Save");
-    await phone.waitGone("About your student");
+    await phone.waitGone("About Your Student");
     await phone.tapWhenStill("Register Maya");
-    await phone.find("Register for competitions");
-    await phone.fillBox("Parent’s email", "parent@example.com");
+    await phone.find("Register for Competitions");
+    await phone.fillBox("Parent’s Email", "parent@example.com");
     phone.shot("register for competitions");
     // Closes the keyboard.
-    await phone.tap("Register for competitions");
+    await phone.tap("Register for Competitions");
     await sleep(800);
-    await phone.tap("Email the code");
-    await phone.find("Parent’s OK to compete");
+    await phone.tap("Email the Code");
+    await phone.find("Parent’s OK to Compete");
     await phone.fillBox("Code", contest.CODE);
     phone.shot("code from the email");
-    await phone.tap("Parent’s OK to compete");
+    await phone.tap("Parent’s OK to Compete");
     await sleep(800);
-    await phone.tap("Yes, Maya can compete");
-    await phone.find("Maya’s tests");
+    await phone.tap("Yes, Maya Can Compete");
+    await phone.find("Maya’s Tests");
     await sleep(500);
     phone.shot("competitions after registering");
     await expectNothingToBuy();
@@ -819,10 +819,10 @@ const main = async () => {
   await check("number sense competition", async () => {
     await openCompetitions();
     await phone.tapFirst("Start");
-    await phone.find("Is this you?");
+    await phone.find("Is This You?");
     await phone.find("Maya Test");
     phone.shot("before a test");
-    await phone.tap("Yes, start the test");
+    await phone.tap("Yes, Start the Test");
     await phone.find(answered(0, 12));
     // The rules must be read before the first answer.
     await phone.find(/^Answer in any order\./);
@@ -902,7 +902,7 @@ const main = async () => {
     await openCompetitions();
     await phone.tapFirst("Start");
     await phone.find(/You can change your answers until time is up/);
-    await phone.tap("Yes, start the test");
+    await phone.tap("Yes, Start the Test");
     await phone.find(answered(0, total));
     await sleep(1500);
     phone.shot("general math test");
@@ -937,9 +937,9 @@ const main = async () => {
   contest.state.areResultsOut = true;
   await check("competition results", async () => {
     await openCompetitions();
-    await scrollTo("See results");
+    await scrollTo("See Results");
     phone.shot("competitions when it is over");
-    await phone.tapFirst("See results");
+    await phone.tapFirst("See Results");
     await phone.find("22");
     await phone.find("1st of 2 in grade 6");
     await phone.find("Maya T. (you)");
@@ -948,9 +948,9 @@ const main = async () => {
     await phone.tap("Middle School");
     await phone.find("Noah T.");
     await expectNothingToBuy();
-    await phone.tap("See the whole test");
-    await phone.find(/^Your time: /);
-    await phone.find("Took longest");
+    await phone.tap("See the Whole Test");
+    await phone.find(/^Your Time: /);
+    await phone.find("Took Longest");
     await sleep(800);
     phone.shot("whole test");
     await phone.saveTree("whole test");
@@ -958,10 +958,10 @@ const main = async () => {
     await sleep(800);
     phone.shot("misses");
     await phone.tapFirst(/, (You typed|Skipped)/);
-    await scrollTo(/^Learn the trick: /);
-    const link = await phone.find(/^Learn the trick: /);
+    await scrollTo(/^Learn the Trick: /);
+    const link = await phone.find(/^Learn the Trick: /);
     // The solution above it has the name of the trick.
-    const name = link.label.replace("Learn the trick: ", "");
+    const name = link.label.replace("Learn the Trick: ", "");
     await phone.waitUntil(`the solution with ${name}`, (all) =>
       all.some(({ label }) => label === name),
     );
@@ -972,8 +972,8 @@ const main = async () => {
   await check("tricks that explain an idea", async () => {
     await phone.tap("Concepts");
     for (const [drawer, trick, label] of [
-      ["Geometry", "Pythagorean Theorem", "What the theorem says"],
-      ["Counting", "Combinations & Permutations", "Does order matter?"],
+      ["Geometry", "Pythagorean Theorem", "What the Theorem Says"],
+      ["Counting", "Combinations & Permutations", "Does Order Matter?"],
     ]) {
       await scrollTo(new RegExp(`^${drawer}, `, "i"));
       await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
@@ -989,7 +989,7 @@ const main = async () => {
       await phone.scroll(-0.6);
       await phone.scroll(-0.6);
       await phone.tap("Back");
-      await phone.waitGone("5-minute quiz");
+      await phone.waitGone("5-Minute Quiz");
     }
   });
 
@@ -1006,17 +1006,17 @@ const main = async () => {
     await answerOnPaper(numberSense[1], true);
     await phone.find(answered(2, 12));
     await finishTest(10);
-    await phone.find("The whole test");
+    await phone.find("The Whole Test");
     await phone.find("Missed 1");
     await sleep(500);
     phone.shot("practice test results");
     await phone.tap("Close");
     await phone.find("Number Sense Test");
     await phone.tap("Progress");
-    await phone.find("Maya’s progress");
+    await phone.find("Maya’s Progress");
     await sleep(500);
     phone.shot("progress");
-    await scrollTo("Missed lately");
+    await scrollTo("Missed Lately");
     phone.shot("progress scrolled");
     // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);
@@ -1030,7 +1030,7 @@ const main = async () => {
     await scrollTo("Membership");
     await sleep(500);
     phone.shot("account of a member");
-    await phone.waitGone("See more");
+    await phone.waitGone("See More");
   });
 
   // The app draws bars, cube roots and blanks itself, on every kind of page.
@@ -1053,7 +1053,7 @@ const main = async () => {
       phone.shot(`elementary general math drawing in question ${i + 1}`);
     }
     await finishTest(total);
-    await phone.find("The whole test");
+    await phone.find("The Whole Test");
     await sleep(800);
     phone.shot("elementary general math results");
     await phone.scroll();

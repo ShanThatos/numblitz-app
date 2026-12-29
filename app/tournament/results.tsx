@@ -123,7 +123,10 @@ export default function TournamentResultsScreen() {
                   <Text className="shrink pr-2.5 text-right text-ink font-semibold">
                     {contest
                       ? `${SUBJECTS[contest.subject]}, ${datesOf(contest)}`
-                      : review.title}
+                      : // The server writes "Number sense practice test".
+                        review.title.replace(/\b[a-z]/g, (x) =>
+                          x.toUpperCase(),
+                        )}
                   </Text>
                 )}
               </View>
@@ -164,7 +167,7 @@ export default function TournamentResultsScreen() {
                   router.push(`/tournament/review?entry=${entry}`);
                 }}
               >
-                See the whole test
+                See the Whole Test
               </Button>
             )
           }

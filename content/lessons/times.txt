@@ -129,7 +129,7 @@ find times 25
 - 53 ÷ 4 = 13R1 ; w 13
 2. Multiply the remainder by 25. Write it as 2 digits.
 - 1 × 25 = 25 ; w 25
-table Memorize the last two digits : R0 > 00 ; R1 > 25 ; R2 > 50 ; R3 > 75
+table Memorize the Last Two Digits : R0 > 00 ; R1 > 25 ; R2 > 50 ; R3 > 75
 + No remainder: write 00 : 48 × 25 ==> 1200
 - 48 ÷ 4 = 12R0 ; w 12
 - 0 × 25 = 0 ; w 00
@@ -149,7 +149,7 @@ find times 250
 - 48 ÷ 4 = 12R0 ; w 12
 2. Multiply the remainder by 250. Write it as 3 digits.
 - 0 × 250 = 0 ; w 000
-table Memorize the last three digits : R0 > 000 ; R1 > 250 ; R2 > 500 ; R3 > 750
+table Memorize the Last Three Digits : R0 > 000 ; R1 > 250 ; R2 > 500 ; R3 > 750
 + Remainder 3 : 250 × 27 ==> 6750
 - 27 ÷ 4 = 6R3 ; w 6
 - 3 × 250 = 750 ; w 750
@@ -200,7 +200,7 @@ why 75 is a quarter of 300, and it is {3/4} of 100. So divide by 4, multiply by 
 # multiplying_by_101
 > Write the number twice, two places apart, and add.
 find times 101
-## 2 digits × 101
+## 2 Digits × 101
 = $ab \times 101 = abab$
 ? 85 × 101 ==> 8585
 1. Write the number.
@@ -214,7 +214,7 @@ find times 101
 - w 7
 - w 07
 why 101 is 100 + 1, so two copies are added, two places apart: 8500 + 85 = 8585
-## 3 digits × 101
+## 3 Digits × 101
 = $abc \times 101$
 | first two : $ab$
 | middle : $a + c$
@@ -236,7 +236,7 @@ rtl
 - 6 + 4 = 10 ; w 0 1
 - 60 + [1] = 61 ; w 61
 why 101 is 100 + 1, so two copies are added, two places apart: 28500 + 285 = 28785
-## 4 digits × 101
+## 4 Digits × 101
 = $abcd \times 101$
 | in front : $abcd + ab$
 | last two : $cd$
@@ -295,7 +295,7 @@ find times 125
 - 38 ÷ 8 = 4R6 ; w 4
 2. Multiply the remainder by 125. Write it as 3 digits.
 - 6 × 125 = 750 ; w 750
-table Memorize the last three digits : R0 > 000 ; R1 > 125 ; R2 > 250 ; R3 > 375 ; R4 > 500 ; R5 > 625 ; R6 > 750 ; R7 > 875
+table Memorize the Last Three Digits : R0 > 000 ; R1 > 125 ; R2 > 250 ; R3 > 375 ; R4 > 500 ; R5 > 625 ; R6 > 750 ; R7 > 875
 + No remainder: write 000 : 125 × 96 ==> 12000
 - 96 ÷ 8 = 12R0 ; w 12
 - 0 × 125 = 0 ; w 000
@@ -338,7 +338,7 @@ when 7 divides the other number
 - 286 = 2 × 143 ; 9 × 2 = 18
 3. Multiply by 1001: write the number, then write it again as 3 digits.
 - 18 × 1001 = 18018
-table Memorize the multiples of 143 : 2 × 143 > 286 ; 3 × 143 > 429 ; 4 × 143 > 572 ; 5 × 143 > 715 ; 6 × 143 > 858
+table Memorize the Multiples of 143 : 2 × 143 > 286 ; 3 × 143 > 429 ; 4 × 143 > 572 ; 5 × 143 > 715 ; 6 × 143 > 858
 + 3 times 143 : 429 × 56 ==> 24024
 - 56 ÷ 7 = 8
 - 429 = 3 × 143 ; 8 × 3 = 24
@@ -352,7 +352,7 @@ why 63 × 286 is 9 × 7 × 2 × 143. The 7 and the 143 make 1001, so 9 × 2 is l
 # 2_digit_multiplication_foil
 > FOIL means First, Outer, Inner, Last: the four small products in a 2-digit multiplication. Use it when no faster trick fits.
 find first outer inner last, multiplying, multiplication, 2-digit times 2-digit
-## 2 digits × 2 digits
+## 2 Digits × 2 Digits
 = $ab \times cd$
 | Tens : $a \times c$
 | Cross : $a \times d + b \times c$
@@ -380,7 +380,7 @@ rtl
 why Split both numbers: 21 = 20 + 1 and 13 = 10 + 3. Multiply each part by each part, and add.
 why First: 20 × 10 = 200. Outer: 20 × 3 = 60. Inner: 1 × 10 = 10. Last: 1 × 3 = 3.
 why 200 + 60 + 10 + 3 = 273. Outer and Inner are both tens, so step 2 adds them.
-## Both in the teens
+## Both in the Teens
 = $1b \times 1d$
 | Left, plus any carry : $1b + d$
 | Ones : $b \times d$
@@ -397,7 +397,7 @@ rtl
 - 4 × 4 = 16 ; w 6 1
 - 14 + 4 = 18 ; 18 + [1] = 19 ; w 19
 why Both tens digits are 1, so tens and cross together are 10 + 3 + 2 = 13 + 2
-## 0 in the middle
+## 0 in the Middle
 = $a0b \times c0d$
 | First : $a \times c$
 | Cross : $a \times d + b \times c$
@@ -423,7 +423,7 @@ why The 0 leaves room for 2 digits in each part, so most of the time nothing is 
 # 3_digit_multiplication
 > Split each number in two parts and use FOIL from right to left, as with 2-digit numbers. There are two ways to split.
 find 3-digit times 3-digit, FOIL with 3-digit numbers, splitting numbers, two digits at a time, multiplying large numbers
-## Write 2 digits at a time
+## Write 2 Digits at a Time
 = $213 \times 132 = (200 + 13) \times (100 + 32)$
 = **Last:** $13 \times 32$
 = **Cross:** $2 \times 32 + 13 \times 1$
@@ -448,7 +448,7 @@ tip Split both numbers in the same place.
 why $213 = 2 \times 100 + 13$ and $132 = 1 \times 100 + 32$. Multiply each part by each part, and add.
 why It always works: $(100a + b)(100c + d)$ is $10000ac + 100(ad + bc) + bd$.
 why Cross counts hundreds. That is 2 places to the left of Last, so each step writes 2 digits.
-## Write 1 digit at a time
+## Write 1 Digit at a Time
 = $213 \times 132 = (210 + 3) \times (130 + 2)$
 = **Last:** $3 \times 2$
 = **Cross:** $21 \times 2 + 3 \times 13$
@@ -473,19 +473,19 @@ tip Split both numbers in the same place.
 why $213 = 21 \times 10 + 3$ and $132 = 13 \times 10 + 2$. Multiply each part by each part, and add.
 why It always works: $(10a + b)(10c + d)$ is $100ac + 10(ad + bc) + bd$.
 why Cross counts tens. That is 1 place to the left of Last, so each step writes 1 digit.
-## Pick the easier split
-learn Both ways have one large product
+## Pick the Easier Split
+learn Both Ways Have One Large Product
 say Everything else in FOIL has a 1-digit number in it. So look only at the product of two 2-digit numbers, and pick the split where it is easier.
 show 213 × 132 ; 13 × 32 or 21 × 13
-learn What makes a product easy?
+learn What Makes a Product Easy?
 say Small digits, a number such as 11 or 12, or one that ends in 0. If a middle digit is 0, split after the first digit: 2 digits such as 07 are only 7.
-table Compare the two products : Problem > Easier split ; 314 × 412 > 14 × 12, not 31 × 41 ; 128 × 137 > 12 × 13, not 28 × 37 ; 407 × 236 > 7 × 36, not 40 × 23
-learn Is there a faster trick?
+table Compare the Two Products : Problem > Easier split ; 314 × 412 > 14 × 12, not 31 × 41 ; 128 × 137 > 12 × 13, not 28 × 37 ; 407 × 236 > 7 × 36, not 40 × 23
+learn Is There a Faster Trick?
 say Look for one first: numbers near 100, or a number such as 125 or 101.
 
 # double_and_half
 > Double one number and halve the other. Aim for a multiple of 10, or for another trick you know.
-## Double & halve
+## Double & Halve
 = $a \times b = 2a \times \frac{b}{2}$
 ? 45 × 14 ==> 630
 1. Double one number and halve the other.
@@ -513,7 +513,7 @@ when One number is a simple part of 100, such as 33{1/3} or 12{1/2}
 - 48 ÷ 3 = 16
 3. Multiply the easier pair.
 - 16 × 100 = 1600
-table Memorize how many make 100 : 33{1/3} > 3 ; 16{2/3} > 6 ; 12{1/2} > 8 ; 11{1/9} > 9 ; 8{1/3} > 12 ; 6{1/4} > 16
+table Memorize How Many Make 100 : 33{1/3} > 3 ; 16{2/3} > 6 ; 12{1/2} > 8 ; 11{1/9} > 9 ; 8{1/3} > 12 ; 6{1/4} > 16
 + It doesn’t divide evenly: half of 100 is 50 : 12{1/2} × 28 ==> 350
 - 12{1/2} × 8 = 100
 - 28 ÷ 8 = 3{1/2}

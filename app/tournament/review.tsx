@@ -37,7 +37,7 @@ export default function TournamentReviewScreen() {
                 aria-level={1}
                 className="text-[25px] leading-8 tracking-tight font-bold"
               >
-                Your test
+                Your Test
               </Text>
             </View>
             {review && <WholeTest review={review} />}

@@ -109,8 +109,8 @@ test("while nobody can pay, only the last step says so", async () => {
   screen.getByText("Subscriptions open soon");
   expect(screen.queryByRole("button", { name: "Subscribe" })).toBeNull();
   expect(mockOpenStripe).not.toHaveBeenCalled();
-  await fireEvent.changeText(screen.getByLabelText("Membership code"), "ABCD");
-  await fireEvent.press(screen.getByRole("button", { name: "Use this code" }));
+  await fireEvent.changeText(screen.getByLabelText("Membership Code"), "ABCD");
+  await fireEvent.press(screen.getByRole("button", { name: "Use This Code" }));
   expect(mockRedeem).toHaveBeenCalledWith("ABCD");
   mockMembership = NOBODY;
 });
@@ -120,14 +120,14 @@ test("a code works without pressing Subscribe, once signed in", async () => {
   mockMembership = { ...NOBODY, is_on: false, can_pay: false };
   mockSession = null;
   const { unmount } = await open();
-  await fireEvent.press(screen.getByText("Have a membership code?"));
+  await fireEvent.press(screen.getByText("Have a Membership Code?"));
   screen.getByText(/To use a membership code, sign in/);
-  expect(screen.queryByLabelText("Membership code")).toBeNull();
+  expect(screen.queryByLabelText("Membership Code")).toBeNull();
   await unmount();
   mockSession = {};
   await open();
-  await fireEvent.press(screen.getByText("Have a membership code?"));
-  screen.getByLabelText("Membership code");
+  await fireEvent.press(screen.getByText("Have a Membership Code?"));
+  screen.getByLabelText("Membership Code");
   mockMembership = NOBODY;
 });
 
@@ -139,13 +139,13 @@ test("nobody gets to the payment without agreeing first", async () => {
     true,
   );
   await fireEvent.press(
-    screen.getByRole("button", { name: "Pay $10 a month" }),
+    screen.getByRole("button", { name: "Pay $10 a Month" }),
   );
   expect(mockOpenStripe).not.toHaveBeenCalled();
   expect(screen.getByRole("alert")).toBeTruthy();
   await fireEvent.press(box);
   await fireEvent.press(
-    screen.getByRole("button", { name: "Pay $10 a month" }),
+    screen.getByRole("button", { name: "Pay $10 a Month" }),
   );
   expect(mockOpenStripe).toHaveBeenCalledWith("/checkout", {
     plan: "month",
@@ -157,7 +157,7 @@ test("a member without a student is asked to register one", async () => {
   jest.replaceProperty(Platform, "OS", "web");
   mockMembership = { ...NOBODY, payment: PAYMENT };
   mockStudent = null;
-  const name = "Register the student";
+  const name = "Register the Student";
   const { unmount } = await open();
   await fireEvent.press(screen.getByRole("button", { name }));
   expect(mockPush).toHaveBeenCalledWith("/tournament/join");
