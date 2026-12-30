@@ -44,7 +44,8 @@ const drawAnew = async (image: ImageRef): Promise<Photo> => {
   return { type: "image/jpeg", data: withoutPrivateParts(base64) };
 };
 
-const shrink = async (uri: string): Promise<Photo> => {
+/** Makes it small enough to send, and deletes the file. */
+export const openPhoto = async (uri: string): Promise<Photo> => {
   try {
     // A photo from the camera is too large to hold in memory as it is.
     const image = await ImageManipulator.manipulate(uri, {
@@ -97,9 +98,5 @@ export const choosePhoto = async (): Promise<Photo | null> => {
           preferredAssetRepresentationMode:
             UIImagePickerPreferredAssetRepresentationMode.Current,
         });
-  return assets?.[0] ? shrink(assets[0].uri) : null;
+  return assets?.[0] ? openPhoto(assets[0].uri) : null;
 };
-
-/** Calls back with each picture that is pasted. Returns how to stop. */
-export const onPastedPhoto = (_take: (photo: Promise<Photo>) => void) => () =>
-  undefined;

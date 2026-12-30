@@ -11,6 +11,7 @@
 // "a family signs up" to "delete the account with a parent's code", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
+const path = require("node:path");
 const backend = require("./backend");
 const contest = require("./contest");
 const { Phone, sleep } = require("./phone");
@@ -1293,9 +1294,29 @@ const main = async () => {
     await sleep(1500);
     phone.shot("tutor with equations");
 
+    // A clear background must turn white, or black words on it can't be read.
+    const textBox = (await phone.elements()).find(
+      ({ type }) => type === "TextView",
+    );
+    await phone.tapElement(textBox);
+    await sleep(1500);
+    await phone.paste(
+      textBox,
+      fs.readFileSync(path.join(__dirname, "clear.png")),
+      "image",
+    );
+    await phone.find("Remove the photo");
+    await sleep(800);
+    phone.shot("tutor with a pasted picture");
+    await phone.tap("Remove the photo");
+    await phone.waitGone("Remove the photo");
+
     // The answer never arrives, but the server has it.
     tutor.state.loseNextAnswer = true;
-    await write("6");
+    await phone.paste(textBox, "6", "plaintext");
+    await phone.waitUntil("the pasted text", (elements) =>
+      elements.some(({ type, value }) => type === "TextView" && value === "6"),
+    );
     await phone.tap("Send");
     await phone.find(/how long is the rectangle/);
     expect(

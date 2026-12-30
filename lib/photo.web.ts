@@ -72,6 +72,7 @@ export const choosePhoto = () =>
     input.click();
   });
 
+/** Calls back with each picture that is pasted. Returns how to stop. */
 export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
   const paste = (event: ClipboardEvent) => {
     const file = [...(event.clipboardData?.files ?? [])].find((x) =>
