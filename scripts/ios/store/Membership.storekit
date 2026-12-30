@@ -1,0 +1,37 @@
+{
+  "identifier" : "7E1B0A52",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [
+    {
+      "id" : "20B4C1D0",
+      "localizations" : [],
+      "name" : "Membership",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "12.98",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "5C3E9F11",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "For one student",
+              "displayName" : "NumBlitz membership",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.shanthatos.numblitz.membership.month",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Membership, monthly",
+          "subscriptionGroupID" : "20B4C1D0",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

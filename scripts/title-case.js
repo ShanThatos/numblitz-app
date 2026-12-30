@@ -21,6 +21,7 @@ const titleCase = (text) => {
   return words
     .map((word, i) => {
       if (/\$|^[ap]\.m\./.test(word) || !word.trim()) return word;
+      if (/^i(Phone|Pad)/.test(word)) return word;
       const bare = word.replace(/[^\p{L}\p{N}]/gu, "");
       // The names of numbers, such as x, but never the word "a".
       if (/^[b-z]$/.test(bare)) return word;

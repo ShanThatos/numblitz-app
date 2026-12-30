@@ -181,6 +181,11 @@ export default function PrivacyScreen() {
               "Why: to open it for you when you sign in.",
             ],
             [
+              "You buy the membership in the iPhone app",
+              "Apple’s number of the purchase, whether it is paid, and until when. Apple keeps your account’s number here with it. We never see how you pay.",
+              "Why: to open the membership for the right account.",
+            ],
+            [
               "You email us",
               "Your email address, what you write and our answer.",
               "Why: to help you.",
@@ -374,6 +379,10 @@ export default function PrivacyScreen() {
             [
               "Free memberships",
               "Kept to open the membership. The email address is deleted within a month after the last day, and everything with the account.",
+            ],
+            [
+              "Purchases in the iPhone app",
+              "Kept to open the membership. Deleted with the account.",
             ],
             [
               "Emails you send us, and our answers",

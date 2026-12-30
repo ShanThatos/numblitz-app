@@ -4,9 +4,11 @@ import { askParent, enterParentsCode, useParentsYes } from "~/api/parent";
 import { useProfile } from "~/api/profile";
 import { messageFor } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import { DeleteAccount } from "~/components/screens/profile/DeleteAccount";
 import { StudentForm } from "~/components/screens/student/StudentForm";
 import { CodeStep } from "~/components/screens/tournament/CodeStep";
 import { Problem } from "~/components/screens/tournament/Problem";
+import { AboutAi } from "~/components/screens/tutor/AboutAi";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
@@ -44,16 +46,20 @@ const WayOut = ({
   isOlder: boolean;
   onSignOut: () => void;
 }) => (
-  <View className="flex-row flex-wrap items-center gap-x-6">
-    <TextLink onPress={onSignOut}>Sign Out</TextLink>
-    {isOlder && (
-      <Link href="/profile">
-        <Text className="text-[15px] text-soft underline">
-          Account Settings
-        </Text>
-      </Link>
-    )}
-    <PrivacyLink />
+  <View className="gap-3">
+    <View className="flex-row flex-wrap items-center gap-x-6">
+      <TextLink onPress={onSignOut}>Sign Out</TextLink>
+      {isOlder && (
+        <Link href="/profile">
+          <Text className="text-[15px] text-soft underline">
+            Account Settings
+          </Text>
+        </Link>
+      )}
+      <PrivacyLink />
+    </View>
+    {/* The settings stay closed to a new account, and Apple wants this in the app (rule 5.1.1). */}
+    {!isOlder && <DeleteAccount onDeleted={onSignOut} />}
   </View>
 );
 
@@ -79,6 +85,7 @@ const SameAddress = ({
         You confirm you’re the parent or guardian and your student may use
         NumBlitz and its AI tutor. We emailed you the details.
       </Text>
+      <AboutAi />
       <Problem>{agree.error ? messageFor(agree.error) : ""}</Problem>
       <View className="gap-3">
         <Button
@@ -222,6 +229,7 @@ export default function AskParentScreen() {
               ? "18 or older and the only one using this account."
               : "the parent or guardian and your student may use NumBlitz and its AI tutor."}
           </Text>
+          <AboutAi />
           {!isSelf && (
             <Text className="leading-6 text-soft">
               Parent not here? They can use the link in the email.

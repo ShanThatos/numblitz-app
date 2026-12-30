@@ -11,6 +11,7 @@ jest.mock("~/api/profile", () => ({
   sendDeleteCode: () => mockSend(),
   enterDeleteCode: (id: string, code: string) => mockEnter(id, code),
 }));
+jest.mock("~/api/membership", () => ({ useMembership: () => ({}) }));
 jest.mock("~/api/tournaments", () => ({ messageFor: () => "Wrong code" }));
 const mockRpc = jest.fn((_name: string) =>
   Promise.resolve<{ error: { code: string } | null }>({ error: null }),

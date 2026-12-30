@@ -6,6 +6,7 @@ import { Text } from "~/components/ui/Text";
 import { asksApple, deleteAccount, NOT_DELETED } from "~/lib/deleteAccount";
 import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
+import { AppleKeepsCharging } from "./AppleKeepsCharging";
 
 const WAIT_SECONDS = 5;
 
@@ -81,6 +82,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           asksApple(user) &&
           " Apple will ask you to confirm."}
       </Text>
+      <AppleKeepsCharging />
       <View className="flex-row gap-2.5">
         <Button
           look="outline"

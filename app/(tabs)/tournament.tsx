@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useMaySell } from "~/api/membership";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
@@ -100,8 +101,9 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** The way in for everyone who isn't a member. The iPhone app sells nothing, so it leads nowhere there. */
+/** The way in for everyone who isn't a member. An app that sells nothing can't lead anywhere. */
 const ForMembers = ({ isSignedIn }: { isSignedIn: boolean }) => {
+  const maySell = useMaySell();
   const router = useRouter();
   const signIn = () => {
     router.push("/tournament/sign-in");
@@ -109,11 +111,11 @@ const ForMembers = ({ isSignedIn }: { isSignedIn: boolean }) => {
   return (
     <View className="gap-3">
       <Text className="text-[17px] leading-6 text-ink font-semibold">
-        {Platform.OS === "web"
+        {maySell
           ? "Competitions come with a NumBlitz membership."
           : "Competitions are for members."}
       </Text>
-      {Platform.OS === "web" ? (
+      {maySell ? (
         <View>
           <Button
             look="deep"

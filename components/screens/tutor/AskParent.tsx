@@ -2,6 +2,7 @@ import { Button } from "~/components/ui/Button";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { useRouter } from "expo-router";
+import { AboutAi } from "./AboutAi";
 
 /** The tutor needs a parent's yes, which is one for everything: see app/parent/ask.tsx. */
 export function AskParent({
@@ -18,6 +19,7 @@ export function AskParent({
         {name ?? "a student"} can use it. They do this only once, for everything
         on NumBlitz.
       </Text>
+      <AboutAi />
       <Button
         onPress={() => {
           router.push("/parent/ask");

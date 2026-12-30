@@ -9,6 +9,7 @@ const http = require("node:http");
 const path = require("node:path");
 
 const contest = require("./contest");
+const tutor = require("./tutor");
 
 const env = require("../../eas.json").build.production.env;
 const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
@@ -17,6 +18,7 @@ const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
 const CONTEST = "/functions/v1/contest";
+const TUTOR = "/functions/v1/tutor";
 const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
 const USER = {
@@ -62,6 +64,9 @@ const state = {
   // The versions of the code that the app says it runs and was built with.
   runningUpdate: null,
   builtInUpdate: null,
+  // Whether the app may sell the membership, and Apple's number of what it sold.
+  sells: false,
+  purchase: null,
   // Requests the app made that this file does not know.
   unknown: [],
 };
@@ -342,24 +347,46 @@ const handle = async (request, body) => {
     return { status: 204 };
   }
 
-  // Paying is off, as in the real one for nearly everyone.
-  if (pathname === "/functions/v1/membership" && method === "GET") {
+  if (pathname === "/test/forget-purchase") {
+    state.purchase = null;
+    return { json: {} };
+  }
+
+  // The real one asks Apple. Buying is only tried in `scripts/ios/store`.
+  if (pathname === "/functions/v1/membership/apple" && signedIn && state.sells)
+    state.purchase = JSON.parse(body).transaction;
+  if (
+    pathname === "/functions/v1/membership" ||
+    (pathname === "/functions/v1/membership/apple" && state.purchase)
+  ) {
+    const renews = new Date(Date.now() + 30 * 24 * 3600_000).toISOString();
     return {
       json: {
-        is_on: false,
+        // Off, as in the real one for nearly everyone.
+        is_on: state.sells,
         is_owner: false,
-        prints_locked: false,
+        prints_locked: true,
         can_pay: false,
+        can_buy: state.sells,
         is_test: false,
         free_until: contest.state.member ? contest.freeUntil() : null,
-        payment: null,
+        payment:
+          signedIn && state.purchase
+            ? {
+                by: "apple",
+                failed: false,
+                paid_until: renews,
+                renews_at: renews,
+                ends_at: null,
+              }
+            : null,
       },
     };
   }
 
   if (pathname.startsWith(CONTEST)) {
-    // Without it, a membership that was paid on the website would count here.
-    if (request.headers["x-numblitz-app"] !== "ios")
+    // Without it, our server can't tell this app from those that sell nothing.
+    if (request.headers["x-numblitz-app"] !== "ios-store")
       return { status: 400, json: { detail: "the app didn't say what it is" } };
     const path = pathname.slice(CONTEST.length);
     const sent = body ? JSON.parse(body) : undefined;
@@ -378,6 +405,22 @@ const handle = async (request, body) => {
       }
       return answer;
     }
+  }
+
+  if (pathname.startsWith(TUTOR)) {
+    if (request.headers["x-numblitz-app"] !== "ios-store")
+      return { status: 400, json: { detail: "the app didn't say what it is" } };
+    const answer = await tutor.handle(
+      `${method} ${pathname.slice(TUTOR.length)}`,
+      {
+        params: searchParams,
+        body: body ? JSON.parse(body) : undefined,
+        signedIn,
+        isMember: contest.state.member,
+        hasPermission: contest.state.hasAgreed,
+      },
+    );
+    if (answer) return answer;
   }
 
   const table = pathname.replace("/rest/v1/", "");
@@ -418,7 +461,12 @@ const handle = async (request, body) => {
   if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
-      headers: { accept: request.headers.accept ?? "*/*" },
+      // The database hides pages from apps that can't show them, by these.
+      headers: Object.fromEntries(
+        ["accept", "x-client-info", "x-numblitz-estimates"]
+          .filter((name) => request.headers[name])
+          .map((name) => [name, request.headers[name]]),
+      ),
     });
     return {
       status: response.status,
@@ -442,7 +490,12 @@ const start = () =>
       request.on("end", () => {
         handle(request, Buffer.concat(chunks).toString())
           .catch((error) => ({ status: 502, json: { message: error.message } }))
-          .then(({ status = 200, headers = {}, json, text }) => {
+          .then(({ status = 200, headers = {}, json, text, lost }) => {
+            if (lost) {
+              console.log(`    [app] lost ${request.url.split("?")[0]}`);
+              response.destroy();
+              return;
+            }
             console.log(
               `    [app] ${status} ${request.method} ${request.url.split("?")[0]}`,
             );

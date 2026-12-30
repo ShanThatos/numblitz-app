@@ -2,7 +2,7 @@
   "expo": {
     "name": "NumBlitz",
     "slug": "numblitz",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "numblitz",
@@ -71,6 +71,14 @@
             "./assets/fonts/lexend/Lexend_600SemiBold.ttf",
             "./assets/fonts/lexend/Lexend_700Bold.ttf"
           ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "NumBlitz uses the camera so you can take a photo of a math problem and send it to the math tutor.",
+          "photosPermission": "NumBlitz uses the photo of a math problem that you choose, to send it to the math tutor.",
+          "microphonePermission": false
         }
       ],
       "expo-secure-store",

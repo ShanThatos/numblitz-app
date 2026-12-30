@@ -1,3 +1,4 @@
+import { useMaySell } from "~/api/membership";
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
@@ -110,18 +111,22 @@ const ExampleChat = () => (
 const GetMembership = () => {
   const router = useRouter();
   const { session } = useSession();
+  const maySell = useMaySell();
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
         The tutor comes with a NumBlitz membership.
       </Text>
-      <Button
-        onPress={() => {
-          router.push("/membership");
-        }}
-      >
-        See the Membership
-      </Button>
+      {/* An iPhone app that can't sell it can't say how to get one either. */}
+      {maySell && (
+        <Button
+          onPress={() => {
+            router.push("/membership");
+          }}
+        >
+          See the Membership
+        </Button>
+      )}
       {!session && (
         <Button
           look="outline"

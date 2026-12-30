@@ -14,6 +14,7 @@ const os = require("node:os");
 const backend = require("./backend");
 const contest = require("./contest");
 const { Phone, sleep } = require("./phone");
+const tutor = require("./tutor");
 
 const [udid, outDir] = process.argv.slice(2);
 const TIME_LIMIT = process.argv.includes("--time-limit");
@@ -124,6 +125,20 @@ const tapKeyboard = async (digits) => {
     await phone.tapElement(key);
     await sleep(200);
   }
+};
+
+// The drawer that has a trick now. Drawers get new names without a release.
+const drawerOf = async (title) => {
+  const [[trick], drawers] = await Promise.all([
+    backend.realJson(
+      `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
+    ),
+    backend.realJson("/rest/v1/trick_families?select=name,display_name"),
+  ]);
+  const drawer = drawers.find(({ name }) => name === trick?.family);
+  if (!drawer) throw new Error(`no drawer has ${title}`);
+  const name = drawer.display_name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${name}, \\d+ of`, "i");
 };
 
 // On a wide iPad it is open from the start, and tapping it again changes nothing.
@@ -265,6 +280,8 @@ const finishSignUp = async (name, grade) => {
   await sleep(800);
   await phone.tap("Email the Code");
   await phone.find("Check the Parent’s Email");
+  // Apple wants the app to say who gets what a child writes to the AI.
+  await phone.find(/Anthropic/);
   await phone.fillBox("Code", contest.CODE);
   phone.shot("code from the parent's email");
   await phone.tap("Check the Parent’s Email");
@@ -355,13 +372,19 @@ const main = async () => {
     await openFirstDrawer();
     await sleep(500);
     phone.shot("a drawer");
-    await phone.tap("Concepts");
-    await scrollTo(/^Arithmetic, 0 of/i);
-    await phone.tap(/^Arithmetic, 0 of/i);
+    await phone.tapWhenStill("Concepts");
+    const fractions = await drawerOf("Percent of a Number");
+    await scrollTo(fractions);
+    await phone.tap(fractions);
     await scrollTo("Percent of a Number");
     await phone.waitGone(ELEVEN);
     await sleep(500);
     phone.shot("another drawer");
+    await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
+    await phone.tapWhenStill("Problem Solving");
+    await sleep(1000);
+    phone.shot("problem solving");
   });
 
   await check("sections and the school switch", async () => {
@@ -381,8 +404,8 @@ const main = async () => {
       expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
     }
     await phone.tap("Learn");
-    await phone.tap("Concepts");
-    const drawer = /^Algebra, 0 of/i;
+    await phone.tapWhenStill("Concepts");
+    const drawer = await drawerOf("Absolute Value");
     const { label } = await phone.find(drawer);
     await phone.tap("Elementary");
     await phone.waitUntil("fewer tricks after the switch", (elements) => {
@@ -499,9 +522,10 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
-    await phone.tap("Concepts");
-    await scrollTo(/^Arithmetic, 0 of/i);
-    await phone.tap(/^Arithmetic, 0 of/i);
+    await phone.tapWhenStill("Concepts");
+    const fractions = await drawerOf("Fractions, Decimals & Percents");
+    await scrollTo(fractions);
+    await phone.tap(fractions);
     await sleep(1500);
     await scrollTo("Fractions, Decimals & Percents");
     await phone.tapWhenStill("Fractions, Decimals & Percents");
@@ -813,6 +837,7 @@ const main = async () => {
         "Maya Test, 6, parent@example.com",
       `signed up ${student.name}, ${student.grade}, ${parent}`,
     );
+    await phone.waitGone("Tutor");
   });
 
   await check("number sense competition", async () => {
@@ -969,13 +994,14 @@ const main = async () => {
   });
 
   await check("tricks that explain an idea", async () => {
-    await phone.tap("Concepts");
-    for (const [drawer, trick, label] of [
-      ["Geometry", "Pythagorean Theorem", "What the Theorem Says"],
-      ["Counting", "Combinations & Permutations", "Does Order Matter?"],
+    await phone.tapWhenStill("Concepts");
+    for (const [trick, label] of [
+      ["Pythagorean Theorem", "What the Theorem Says"],
+      ["Combinations & Permutations", "Does Order Matter?"],
     ]) {
-      await scrollTo(new RegExp(`^${drawer}, `, "i"));
-      await phone.tapWhenStill(new RegExp(`^${drawer}, `, "i"));
+      const drawer = await drawerOf(trick);
+      await scrollTo(drawer);
+      await phone.tapWhenStill(drawer);
       await sleep(1500);
       await scrollTo(trick);
       await phone.tapWhenStill(trick);
@@ -1032,6 +1058,131 @@ const main = async () => {
     await phone.waitGone("See More");
   });
 
+  await check("math tutor of a member", async () => {
+    const sentPhoto = () => tutor.state.sentPhoto;
+    // The box has more than one line, so it is of another type than the others.
+    const write = async (text) => {
+      let box;
+      await phone.waitUntil("the box to write in", (elements) => {
+        box = elements.find(({ type }) => type === "TextView");
+        return box;
+      });
+      await phone.tapElement(box);
+      await phone.waitUntil("the keyboard", (elements) =>
+        elements.some(({ type }) => type === "Key"),
+      );
+      await sleep(800);
+      await phone.type(text);
+    };
+    const bottomOf = (element) => element.y + element.height;
+
+    await phone.tap("Tutor");
+    // The parent's yes from signing up is for the tutor too.
+    await phone.find("What are you working on?");
+    await sleep(800);
+    phone.shot("tutor without a chat");
+    await phone.saveTree("tutor without a chat");
+
+    await phone.tap("Add a photo");
+    await phone.find("Take a Photo");
+    await sleep(800);
+    phone.shot("tutor asks where the photo is");
+    await phone.tap("Choose a Photo");
+    // `ios.yml` put `problem.jpg` there. iOS names each photo by the date in its file.
+    await sleep(3000);
+    phone.shot("choosing a photo");
+    await phone.saveTree("choosing a photo");
+    await phone.tapWhenStill(/^Photo, .*December 0?1\b/);
+    await phone.find("Remove the photo");
+    await sleep(800);
+    phone.shot("tutor with a photo to send");
+    await phone.tap("Send");
+    await until("the photo", sentPhoto);
+    await phone.find(tutor.RECTANGLE.about);
+    await sleep(1500);
+    phone.shot("tutor answers a photo");
+    // All of it fits, so nothing has to be scrolled away.
+    const { y: photoTop } = await phone.find("Your photo");
+    // On a wide iPad only the bar of sections is above the chat.
+    const isWide = !(await hasNow("Math Tutor"));
+    const above = await phone.find(isWide ? "Compete" : "Math Tutor");
+    expect(photoTop > bottomOf(above), "the photo is scrolled away");
+    await phone.saveTree("tutor answers a photo");
+    const { width, height, isPrivate } = sentPhoto();
+    console.log(`      sent ${JSON.stringify(sentPhoto())}`);
+    // The file itself lies on its side.
+    expect(
+      width === 1600 && height === 1200,
+      "the photo isn't upright, or has another size",
+    );
+    expect(!isPrivate, "the photo says where it was taken");
+
+    await write("8 of them");
+    await phone.waitUntil("the question above the box and keyboard", (all) => {
+      const question = phone.pick(all, /How many .* go all the way around/);
+      const button = phone.pick(all, "Send");
+      const keys = all.filter(({ type }) => type === "Key");
+      return (
+        question &&
+        button &&
+        bottomOf(question) <= button.y &&
+        bottomOf(button) <= Math.min(...keys.map(({ y }) => y))
+      );
+    });
+    await sleep(800);
+    phone.shot("tutor with the keyboard");
+    await phone.tap("Send");
+    await phone.find("Area, Perimeter & Volume");
+    await sleep(1500);
+    phone.shot("tutor with equations");
+
+    // The answer never arrives, but the server has it.
+    tutor.state.loseNextAnswer = true;
+    await write("6");
+    await phone.tap("Send");
+    await phone.find(/how long is the rectangle/);
+    expect(
+      tutor.state.chats[0].messages.length === 6,
+      "the app sent a message twice",
+    );
+
+    // What was answered doesn't come back into the box.
+    await phone.waitUntil("an empty box", (elements) => {
+      const box = elements.find(({ type }) => type === "TextView");
+      return box && !/^6/.test(box.value ?? "");
+    });
+
+    await write("is 91 prime");
+    await phone.tap("Send");
+    await phone.find("Start a New Chat");
+    await sleep(1000);
+    phone.shot("tutor asks for a new chat");
+    await phone.tap("Start a New Chat");
+    await until("the new chat", () => tutor.state.chats.length === 2);
+    expect(
+      tutor.state.chats[0].messages[0].text.toLowerCase() === "is 91 prime",
+      `the new chat began with "${tutor.state.chats[0].messages[0].text}"`,
+    );
+    await phone.waitGone("Start a New Chat");
+    await phone.find(tutor.RECTANGLE.about);
+
+    // On a wide iPad they stand beside the chat.
+    if (!isWide) await phone.tap("Past Chats");
+    const older = "Area of a rectangle";
+    await phone.find(older);
+    await sleep(800);
+    phone.shot("past chats");
+    await phone.tap(older);
+    await phone.find("Start a New Chat");
+    await sleep(800);
+    phone.shot("an older chat");
+    await expectNothingToBuy();
+    for (let i = 0; i < 4; i++) await phone.scroll(-0.6);
+    await phone.find("Your photo");
+    await sleep(800);
+    phone.shot("an older chat with its photo");
+  });
+
   // The app draws bars, cube roots and blanks itself, on every kind of page.
   contest.state.student = { name: "Maya Test", grade: 4 };
   await check("general math practice test of a grade 4 student", async () => {
@@ -1065,9 +1216,10 @@ const main = async () => {
     }
   });
   await check("absolute values", async () => {
-    await phone.tap("Concepts");
-    await scrollTo(/^Algebra, /i);
-    await phone.tapWhenStill(/^Algebra, /i);
+    await phone.tapWhenStill("Concepts");
+    const algebra = await drawerOf("Absolute Value");
+    await scrollTo(algebra);
+    await phone.tapWhenStill(algebra);
     await sleep(1500);
     await scrollTo("Absolute Value");
     phone.shot("drawer with absolute value");
@@ -1172,6 +1324,8 @@ const main = async () => {
     // goes back by itself.
     await phone.launch();
     await fetched();
+    // A busy Mac kept the closed app on the screen for 46 seconds.
+    for (let i = 0; i < 150 && phone.isRunning(); i++) await sleep(500);
     if (!phone.isRunning()) await phone.launch();
     await phone.find(FIRST_DRAWER);
     await runs(newest.id);

@@ -11,7 +11,6 @@ import { Image, Platform, View } from "react-native";
 import type { Carried } from "./Message";
 
 const MOST_HEIGHT = 160;
-const canChoosePhotos = Platform.OS === "web";
 
 /** Where the student types, with a photo if they like. */
 export function SayBox({
@@ -92,24 +91,19 @@ export function SayBox({
         </View>
       )}
       <View className="flex-row items-end gap-1 rounded-[22px] border border-line bg-card p-1 focus-within:border-tick">
-        {canChoosePhotos && (
-          <IconButton
-            icon={ImagePlus}
-            label="Add a photo"
-            onPress={() => {
-              take(choosePhoto());
-            }}
-          />
-        )}
+        <IconButton
+          icon={ImagePlus}
+          label="Add a photo"
+          onPress={() => {
+            take(choosePhoto());
+          }}
+        />
         <TextBox
           multiline
           aria-label="Your message"
           placeholder={placeholder}
           placeholderTextColor={colors.soft}
-          className={cn(
-            "flex-1 py-[10px] web:outline-none",
-            !canChoosePhotos && "pl-3",
-          )}
+          className="flex-1 py-[10px] web:outline-none"
           style={{
             color: colors.fg,
             fontFamily: fontFamily(400),

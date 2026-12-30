@@ -71,6 +71,8 @@ jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
+let mockMaySell = true;
+jest.mock("~/api/membership", () => ({ useMaySell: () => mockMaySell }));
 let mockSession: object | null = { user: { id: "5" } };
 let mockTutor: object = {};
 let mockChats: object = {};
@@ -132,8 +134,6 @@ jest.mock("~/components/contexts/session", () => ({
   useSession: () => ({ session: mockSession, loading: false }),
 }));
 
-const NOWHERE = "We can’t find this page";
-
 beforeEach(() => {
   mockParams = { chat: CHAT.id };
 });
@@ -142,11 +142,21 @@ beforeAll(() => {
   jest.replaceProperty(Platform, "OS", "web");
 });
 
-test("the iPhone app has no tutor", async () => {
+test("the iPhone app has the tutor, and nothing about getting a membership", async () => {
   const web = jest.replaceProperty(Platform, "OS", "ios");
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
   await render(<TutorScreen />);
-  screen.getByText(NOWHERE);
+  screen.getByText("is it $53");
+  screen.getByLabelText("Add a photo");
+  await screen.unmount();
+  mockTutor = { data: { access: "member" } };
+  mockMaySell = false;
+  await render(<TutorScreen />);
+  screen.getByLabelText("An example chat with the tutor");
+  expect(screen.queryByText(/code|see the membership|\$\d/i)).toBeNull();
+  await screen.unmount();
+  mockMaySell = true;
+  await AsyncStorage.clear();
   web.replaceValue("web");
 });
 
@@ -317,16 +327,28 @@ test("leads to the parent page once a parent turned the tutor off", async () => 
   expect(screen.queryByText("Ask a Parent")).toBeNull();
 });
 
-test("everyone finds the tutor in the bar on the website, and nobody in the iPhone app", async () => {
+test("everyone finds the tutor in the bar on the website, and only members in the iPhone app", async () => {
   mockSession = null;
   await render(<SectionBar />);
   screen.getByText("Tutor");
   await screen.unmount();
   mockSession = { user: { id: "5" } };
   const web = jest.replaceProperty(Platform, "OS", "ios");
-  await render(<SectionBar />);
-  screen.getByText("Progress");
-  expect(screen.queryByText("Tutor")).toBeNull();
+  // For everyone who isn't a member, only an app that sells the membership shows it.
+  for (const [access, sells, isShown] of [
+    ["member", false, false],
+    ["member", true, true],
+    ["permission", false, true],
+    ["open", false, true],
+  ] as const) {
+    mockTutor = { data: { access } };
+    mockMaySell = sells;
+    await render(<SectionBar />);
+    screen.getByText("Progress");
+    expect(!!screen.queryByText("Tutor")).toBe(isShown);
+    await screen.unmount();
+  }
+  mockMaySell = true;
   web.replaceValue("web");
 });
 

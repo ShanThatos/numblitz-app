@@ -10,8 +10,6 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import useSentCode from "~/hooks/use-sent-code";
 import { Redirect, useRouter } from "expo-router";
-import { Platform } from "react-native";
-import NotFoundScreen from "../+not-found";
 
 /**
  * Everything or nothing: there is no way to delete a single chat. It takes a code from an email to the
@@ -24,7 +22,6 @@ export default function ClearTutorScreen() {
   const { sent, setSent, forget } = useSentCode<{ email: string }>("clear");
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
-  if (Platform.OS !== "web") return <NotFoundScreen />;
   if (loading) return null;
   if (!session) return <Redirect href="/tutor" />;
 

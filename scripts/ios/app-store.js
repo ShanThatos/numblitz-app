@@ -3,8 +3,11 @@
 // Expo can upload a build but can't send a version to Apple's review. This
 // signs in to Apple with the App Store Connect key saved in the Expo account
 // and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
-// set, it first sends that build to review. It prints no secrets.
+// set, it first sends that build to review. SUBMIT_NOTE is the id of our note to
+// the reviewers: the migration let_apples_reviewers_sign_in explains it. With
+// SUBMIT_MEMBERSHIP the subscription goes to review with it. It prints no secrets.
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -14,6 +17,10 @@ const SITE = "https://numblitz.app";
 
 // One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
+
+// The monthly membership, and the picture of its page that only reviewers see.
+const MEMBERSHIP_GROUP = "22764872";
+const MEMBERSHIP_PICTURE = path.join(__dirname, "../../store/membership.jpg");
 
 // The library's objects carry the private key they were fetched with, also when
 // nested inside another object's attributes. Print none of them.
@@ -89,15 +96,26 @@ async function inspect(apple, context) {
       (await app.getEditAppInfoAsync()) ?? (await app.getLiveAppInfoAsync());
     return (await info.getAgeRatingDeclarationAsync()).attributes;
   });
+  await attempt("Membership", async () => {
+    const found = await readMembership(context);
+    return {
+      product: stateOf(found.product),
+      group: found.groupVersions.map(stateOf),
+      versions: found.versions.map(stateOf),
+      picture: stateOf(found.picture) ?? null,
+      onSale: await readSale(context, found.product),
+    };
+  });
   await attempt("Reviews in progress", async () =>
     (await app.getReviewSubmissionsAsync()).map((review) => review.attributes),
   );
 }
 
 const WHATS_NEW = `- Learn has three parts now: mental math, concepts and problem solving, with more than 100 topics.
-- Compete in general math too, not only number sense. Both are for grades 3 to 8, every week.
+- For members: weekly competitions in number sense and general math, for grades 3 to 8.
 - General math questions can have drawings, such as triangles, clocks and graphs.
 - After a test, go over every question and see how to solve it.
+- For members: an AI math tutor. Type a problem or take a photo of it, and it guides you to the answer.
 - A new look, and an easier keypad.`;
 
 // Apple changes the name, subtitle, description and keywords only with a new version.
@@ -121,16 +139,18 @@ FIND HELP FAST
 Type a problem or a topic, and see how to solve it.
 
 COMPETE EVERY WEEK
-Take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution. A parent registers their student with an email address.
+For members: take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution.
 
 SEE YOUR PROGRESS
 Know which topics are done and which come next.
 
-No ads. Topics and quizzes need no account.`;
+No ads. Topics and quizzes need no account.
+
+Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`;
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
-  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, practice with endless new problems, and compete from home every week.";
+  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, and practice with endless new problems. For members: weekly competitions from home.";
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
@@ -152,36 +172,102 @@ const NEW_AGE_RATING_ANSWERS = {
 const CONTESTS = "INFREQUENT_OR_MILD";
 
 // For what the library doesn't know, and to change one text without the others.
-async function patch(context, type, id, attributes) {
+async function send(context, method, path, data) {
   const response = await fetch(
-    `https://api.appstoreconnect.apple.com/v1/${type}/${id}`,
+    `https://api.appstoreconnect.apple.com/v1/${path}`,
     {
-      method: "PATCH",
+      method,
       headers: {
         Authorization: `Bearer ${await context.token.getToken()}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        data: { type, id, attributes },
-      }),
+      body: data && JSON.stringify({ data }),
     },
   );
+  const answer = await response.text();
   if (!response.ok) {
-    throw new Error(`Apple refused ${type}: ${await response.text()}`);
+    throw Object.assign(
+      new Error(`Apple refused ${method} ${path}: ${answer}`),
+      { status: response.status },
+    );
   }
+  return answer ? JSON.parse(answer).data : undefined;
+}
+
+const get = (context, path) => send(context, "GET", path);
+
+const patch = (context, type, id, attributes) =>
+  send(context, "PATCH", `${type}/${id}`, { type, id, attributes });
+
+/** What the reviewers need to try everything. It works once, so ask for it only when it is used. */
+async function takeNote(id) {
+  const env = require("../../eas.json").build.production.env;
+  const response = await fetch(
+    `${env.EXPO_PUBLIC_SUPABASE_API_URL}/rest/v1/rpc/take_review_note`,
+    {
+      method: "POST",
+      headers: {
+        apikey: env.EXPO_PUBLIC_SUPABASE_API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ note_id: id }),
+    },
+  );
+  const [found] = response.ok ? await response.json() : [];
+  if (!found) throw new Error("The note to the reviewers is gone or too old.");
+  return found;
+}
+
+async function tellReviewers(context, version, live, id) {
+  const { note, account, password } = await takeNote(id);
+  const attributes = {
+    notes: note,
+    demoAccountName: account,
+    demoAccountPassword: password,
+    demoAccountRequired: true,
+  };
+  const detail = await version.getAppStoreReviewDetailAsync();
+  if (detail) {
+    await patch(context, "appStoreReviewDetails", detail.id, attributes);
+  } else {
+    const { contactFirstName, contactLastName, contactPhone, contactEmail } = (
+      await live.getAppStoreReviewDetailAsync()
+    ).attributes;
+    await send(context, "POST", "appStoreReviewDetails", {
+      type: "appStoreReviewDetails",
+      attributes: {
+        contactFirstName,
+        contactLastName,
+        contactPhone,
+        contactEmail,
+        ...attributes,
+      },
+      relationships: {
+        appStoreVersion: { data: { type: "appStoreVersions", id: version.id } },
+      },
+    });
+  }
+  console.log("Wrote the note to the reviewers.");
 }
 
 async function promote(apple, context) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
-  const live = (await app.getAppStoreVersionsAsync()).find(
+  const versions = await app.getAppStoreVersionsAsync();
+  const live = versions.find(
     ({ attributes }) => attributes.appStoreState === "READY_FOR_SALE",
   );
-  for (const { id } of await live.getLocalizationsAsync()) {
-    await patch(context, "appStoreVersionLocalizations", id, {
-      promotionalText: PROMOTIONAL_TEXT,
-    });
+  const waiting = versions.find(
+    ({ attributes }) => attributes.appStoreState === "WAITING_FOR_REVIEW",
+  );
+  for (const version of [live, waiting].filter(Boolean)) {
+    for (const { id } of await version.getLocalizationsAsync()) {
+      await patch(context, "appStoreVersionLocalizations", id, {
+        promotionalText: PROMOTIONAL_TEXT,
+      });
+    }
+    const { versionString } = version.attributes;
+    console.log(`Changed the promotional text of ${versionString}.`);
   }
-  console.log("Changed the promotional text of the live version.");
 }
 
 async function replacePictures(text) {
@@ -221,7 +307,189 @@ async function withdrawWaiting(app) {
   throw new Error("Apple hasn't withdrawn the version that was waiting.");
 }
 
-async function submit(apple, context, versionString, buildNumber) {
+const PICTURE_TYPE = "subscriptionAppStoreReviewScreenshots";
+// The last three are for another try.
+const CAN_BE_SENT = [
+  "PREPARE_FOR_SUBMISSION",
+  "READY_FOR_REVIEW",
+  "REJECTED",
+  "DEVELOPER_REJECTED",
+];
+
+/** The subscription as Apple has it now. */
+async function readMembership(context) {
+  const group = `subscriptionGroups/${MEMBERSHIP_GROUP}`;
+  const products = await get(context, `${group}/subscriptions`);
+  if (products.length !== 1) {
+    throw new Error(`Expected one subscription, not ${products.length}.`);
+  }
+  const [product] = products;
+  const path = `subscriptions/${product.id}`;
+  return {
+    product,
+    groupVersions: await get(context, `${group}/versions`),
+    versions: await get(context, `${path}/versions`),
+    picture: await get(context, `${path}/appStoreReviewScreenshot`).catch(
+      (error) => {
+        if (error.status === 404) return null;
+        throw error;
+      },
+    ),
+  };
+}
+
+// Where people can buy the subscription, for each way to pay.
+async function readSale(context, product) {
+  const plans = await get(
+    context,
+    `subscriptions/${product.id}/planAvailabilities`,
+  );
+  return Promise.all(
+    plans.map(async ({ id, attributes }) => {
+      const places = await get(
+        context,
+        `subscriptionPlanAvailabilities/${id}/availableTerritories?limit=200`,
+      );
+      return {
+        id,
+        ...attributes,
+        territories: places.map((place) => place.id),
+      };
+    }),
+  );
+}
+
+// Can't be undone.
+async function release(apple, context, versionString) {
+  const app = await apple.App.infoAsync(context, { id: APP_ID });
+  const version = (await app.getAppStoreVersionsAsync()).find(
+    ({ attributes }) => attributes.versionString === versionString,
+  );
+  const state = version?.attributes.appStoreState;
+  if (state !== "PENDING_DEVELOPER_RELEASE") {
+    throw new Error(`${versionString} can't be released: ${state}.`);
+  }
+  await send(context, "POST", "appStoreVersionReleaseRequests", {
+    type: "appStoreVersionReleaseRequests",
+    relationships: {
+      appStoreVersion: { data: { type: "appStoreVersions", id: version.id } },
+    },
+  });
+  console.log(`${versionString} is released.`);
+}
+
+const stateOf = (thing) =>
+  thing?.attributes.state ?? thing?.attributes.assetDeliveryState?.state;
+
+/** Gives what has to be in the submission beside the app version. */
+async function prepareMembership(context) {
+  const found = await readMembership(context);
+  const { id } = found.product;
+
+  // Without a picture it can't be reviewed. One that isn't complete is from a
+  // try that broke off.
+  if (stateOf(found.picture) !== "COMPLETE") {
+    const bytes = fs.readFileSync(MEMBERSHIP_PICTURE);
+    const type = PICTURE_TYPE;
+    if (found.picture) {
+      await send(context, "DELETE", `${type}/${found.picture.id}`);
+    }
+    const picture = await send(context, "POST", type, {
+      type,
+      attributes: { fileName: "membership.jpg", fileSize: bytes.length },
+      relationships: { subscription: { data: { type: "subscriptions", id } } },
+    });
+    for (const part of picture.attributes.uploadOperations) {
+      const { method, url, offset, length, requestHeaders } = part;
+      const sent = await fetch(url, {
+        method,
+        headers: Object.fromEntries(
+          requestHeaders.map(({ name, value }) => [name, value]),
+        ),
+        body: bytes.subarray(offset, offset + length),
+      });
+      if (!sent.ok) throw new Error(`The picture failed: ${sent.status}`);
+    }
+    await patch(context, type, picture.id, {
+      uploaded: true,
+      sourceFileChecksum: crypto.createHash("md5").update(bytes).digest("hex"),
+    });
+    for (let tries = 0; ; tries++) {
+      const state = stateOf(await get(context, `${type}/${picture.id}`));
+      if (state === "COMPLETE") break;
+      if (state === "FAILED" || tries === 30) {
+        throw new Error(`Apple didn't take the picture: ${state}.`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 5_000));
+    }
+    console.log("Sent the picture of the membership page.");
+  }
+
+  return [
+    [found.groupVersions, "subscriptionGroupVersion"],
+    [found.versions, "subscriptionVersion"],
+  ].map(([versions, relationship]) => {
+    const ready = versions.filter((x) => CAN_BE_SENT.includes(stateOf(x)));
+    if (ready.length !== 1) {
+      throw new Error(
+        `Not one ${relationship} to send: ${JSON.stringify(versions.map(stateOf))}.`,
+      );
+    }
+    return [relationship, { type: `${relationship}s`, id: ready[0].id }];
+  });
+}
+
+/**
+ * Makes the submission hold exactly these parts, whatever an earlier try left
+ * there. Stops before anything is sent if Apple refuses one.
+ */
+async function fillReview(context, review, parts) {
+  const names = "appStoreVersion,subscriptionGroupVersion,subscriptionVersion";
+  const isOf = (item, [name, { id }]) =>
+    item.relationships?.[name]?.data?.id === id;
+  const read = async () => {
+    const items = await get(
+      context,
+      `reviewSubmissions/${review.id}/items?include=${names}&limit=50`,
+    );
+    return {
+      missing: parts.filter((part) => !items.some((item) => isOf(item, part))),
+      extra: items.filter((item) => !parts.some((part) => isOf(item, part))),
+    };
+  };
+  const before = await read();
+  for (const { id } of before.extra) {
+    await send(context, "DELETE", `reviewSubmissionItems/${id}`);
+  }
+  for (const [name, data] of before.missing) {
+    await send(context, "POST", "reviewSubmissionItems", {
+      type: "reviewSubmissionItems",
+      relationships: {
+        reviewSubmission: {
+          data: { type: "reviewSubmissions", id: review.id },
+        },
+        [name]: { data },
+      },
+    });
+  }
+  const { missing, extra } = await read();
+  if (missing.length || extra.length) {
+    throw new Error(
+      `The submission isn't right: ${JSON.stringify({ missing, extra })}.`,
+    );
+  }
+}
+
+async function submit(
+  apple,
+  context,
+  {
+    SUBMIT_VERSION: versionString,
+    SUBMIT_BUILD: buildNumber,
+    SUBMIT_NOTE,
+    SUBMIT_MEMBERSHIP,
+  },
+) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
 
   const build = (await app.getBuildsAsync()).find(
@@ -236,6 +504,8 @@ async function submit(apple, context, versionString, buildNumber) {
     );
   }
 
+  // First, because the product can have a problem of its own.
+  const membership = SUBMIT_MEMBERSHIP ? await prepareMembership(context) : [];
   await withdrawWaiting(app);
 
   // Apple refuses the filters in the library's own helpers for this.
@@ -256,7 +526,11 @@ async function submit(apple, context, versionString, buildNumber) {
   if (version.attributes.appStoreState === "READY_FOR_SALE") {
     throw new Error(`${versionString} is already live.`);
   }
-  await version.updateAsync({ versionString, releaseType: "AFTER_APPROVAL" });
+  // With the subscription someone releases it by hand, to look at everything first.
+  await version.updateAsync({
+    versionString,
+    releaseType: SUBMIT_MEMBERSHIP ? "MANUAL" : "AFTER_APPROVAL",
+  });
 
   // An update blanks every text it leaves out, so carry over the live ones.
   const live = versions.find(
@@ -280,6 +554,7 @@ async function submit(apple, context, versionString, buildNumber) {
     await replacePictures(text);
   }
   await version.updateBuildAsync({ buildId: build.id });
+  if (SUBMIT_NOTE) await tellReviewers(context, version, live, SUBMIT_NOTE);
 
   const info = await app.getEditAppInfoAsync();
   for (const text of await info.getLocalizationsAsync()) {
@@ -305,8 +580,10 @@ async function submit(apple, context, versionString, buildNumber) {
   const review =
     reviews.find(({ attributes }) => attributes.state === "READY_FOR_REVIEW") ??
     (await app.createReviewSubmissionAsync({ platform: "IOS" }));
-  const items = await review.getReviewSubmissionItemsAsync();
-  if (!items.length) await review.addAppStoreVersionToReviewItems(version.id);
+  await fillReview(context, review, [
+    ["appStoreVersion", { type: "appStoreVersions", id: version.id }],
+    ...membership,
+  ]);
   await review.submitForReviewAsync();
   console.log(`Sent ${versionString} (build ${buildNumber}) to review.`);
 }
@@ -342,11 +619,12 @@ if (root && (process.argv[1] ?? "").includes("eas-cli")) {
       );
       if (!signedIn) throw new Error("Could not sign in to Apple.");
       const context = getRequestContext(ctx.appStore.authCtx);
-      const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE } = process.env;
+      const { SUBMIT_VERSION, SUBMIT_BUILD, PROMOTE, RELEASE } = process.env;
       try {
         if (PROMOTE) await promote(apple, context);
+        if (RELEASE) await release(apple, context, RELEASE);
         if (SUBMIT_VERSION && SUBMIT_BUILD) {
-          await submit(apple, context, SUBMIT_VERSION, SUBMIT_BUILD);
+          await submit(apple, context, process.env);
         }
       } finally {
         await inspect(apple, context);

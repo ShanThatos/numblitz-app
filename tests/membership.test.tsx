@@ -11,11 +11,13 @@ const NOBODY: Membership = {
   is_owner: false,
   prints_locked: false,
   can_pay: true,
+  can_buy: false,
   is_test: false,
   free_until: null,
   payment: null,
 };
 const PAYMENT = {
+  by: "stripe" as const,
   failed: false,
   paid_until: "2099-02-19T15:00:00Z",
   renews_at: "2099-02-16T15:00:00Z",

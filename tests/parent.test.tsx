@@ -20,7 +20,9 @@ jest.mock("~/api/profile", () => ({
     data: { data: { id: "5", full_name: null, grade: mockGrade } },
   }),
   useSaveStudent: () => ({ mutate: jest.fn() }),
+  useDeletionEmail: () => ({ data: null }),
 }));
+jest.mock("~/api/membership", () => ({ useMembership: () => ({}) }));
 jest.mock("~/api/tournaments", () => ({
   messageFor: (error: Error) => error.message,
 }));
@@ -40,6 +42,7 @@ jest.mock("~/hooks/use-go-back", () => () => mockGoBack);
 jest.mock("~/hooks/use-status-bar", () => jest.fn());
 jest.mock("~/components/contexts/session", () => ({
   useSession: () => ({ session: { user: { id: "5" } }, loading: false }),
+  useUser: () => undefined,
 }));
 const mockSignOut = jest.fn(() => Promise.resolve());
 jest.mock("~/lib/clients", () => ({
@@ -58,6 +61,16 @@ jest.mock("expo-router", () => ({
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 
 beforeEach(() => jest.clearAllMocks());
+
+test("a new account can be deleted before the yes, and an older one in its settings", async () => {
+  for (const waits of [true, false]) {
+    mockYes = { state: "none", email: null, waits };
+    await render(<AskParentScreen />);
+    expect(!!screen.queryByText("Delete Account")).toBe(waits);
+    expect(!!screen.queryByText("Account Settings")).toBe(!waits);
+    await screen.unmount();
+  }
+});
 
 test("asks for the parent's email, and nothing about the student before the yes", async () => {
   mockYes = { state: "none", email: null, waits: true };

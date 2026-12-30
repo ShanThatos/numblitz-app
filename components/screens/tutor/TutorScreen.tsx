@@ -2,7 +2,6 @@ import { ComponentRef, useEffect, useRef, useState } from "react";
 import { messageFor, TournamentRefusal } from "~/api/tournaments";
 import { isWaiting, TutorChat, useSay, useTutor } from "~/api/tutor";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
-import { FORMS } from "~/components/ui/BandPage";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
@@ -14,7 +13,13 @@ import useWideScreen from "~/hooks/use-wide-screen";
 import { randomId } from "~/lib/tutorChats";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { Menu } from "lucide-react-native";
-import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AskParent } from "./AskParent";
 import { ChatDrawer } from "./ChatDrawer";
@@ -27,6 +32,7 @@ import { TutorIntro } from "./TutorIntro";
 
 import type { Photo } from "~/lib/photo";
 
+const isIos = Platform.OS === "ios";
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
 
 const Conversation = ({
@@ -72,10 +78,25 @@ const Conversation = ({
   const newest = [chat?.id, chat?.messages.length, waiting, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
+  /** How far it begins below the top of the screen, which has the bar of sections on an iPad. */
+  const [top, setTop] = useState(0);
+  const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
     isOpen.current = true;
     return () => {
       isOpen.current = false;
+      clearTimeout(settling.current);
+    };
+  }, []);
+
+  // The keyboard takes half of the screen, and the newest words would be under it. While it still
+  // moves, iOS works out the end with the old height.
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidShow", () => {
+      scroller.current?.scrollToEnd({ animated: true });
+    });
+    return () => {
+      subscription.remove();
     };
   }, []);
 
@@ -98,7 +119,12 @@ const Conversation = ({
   return (
     <KeyboardAvoidingView
       className="flex-1 bg-page"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={isIos ? "padding" : undefined}
+      keyboardVerticalOffset={top}
+      onLayout={({ currentTarget }) => {
+        if (isIos && typeof currentTarget === "object")
+          setTop(currentTarget.getBoundingClientRect().top);
+      }}
     >
       {!wide && (
         <View className="bg-coral" style={{ paddingTop: insets.top }}>
@@ -139,7 +165,11 @@ const Conversation = ({
       <ScrollView
         ref={scroller}
         className="flex-1"
-        {...FORMS}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode={isIos ? "on-drag" : "none"}
+        onScrollBeginDrag={() => {
+          clearTimeout(settling.current);
+        }}
         onContentSizeChange={() => {
           // A photo or drawing may come a little later and push the end down.
           if (shown.current === newest && Date.now() - shownAt.current > 1500)
@@ -147,7 +177,15 @@ const Conversation = ({
           if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
           // An earlier conversation opens at its end. Only new words move it there.
-          scroller.current?.scrollToEnd({ animated: say.status !== "idle" });
+          const animated = say.status !== "idle";
+          scroller.current?.scrollToEnd({ animated });
+          if (!isIos) return;
+          // Once more when nothing moves. The first can go too far, because the box below and the
+          // words that wait for an answer are still about to change their height.
+          clearTimeout(settling.current);
+          settling.current = setTimeout(() => {
+            scroller.current?.scrollToEnd({ animated });
+          }, 600);
         }}
       >
         <View className={`${COLUMN} gap-6 py-6`}>

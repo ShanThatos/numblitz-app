@@ -6,6 +6,7 @@ import {
 } from "~/api/profile";
 import { messageFor } from "~/api/tournaments";
 import { useSession, useUser } from "~/components/contexts/session";
+import { AppleKeepsCharging } from "~/components/screens/profile/AppleKeepsCharging";
 import { CodeStep } from "~/components/screens/tournament/CodeStep";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
@@ -146,6 +147,7 @@ export default function DeleteAccountScreen() {
         </Link>
         .
       </Text>
+      <AppleKeepsCharging />
       <Problem>{problem}</Problem>
       <Button loading={isBusy} onPress={() => void send()}>
         Email the Code
