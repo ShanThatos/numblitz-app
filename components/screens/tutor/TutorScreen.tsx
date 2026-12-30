@@ -1,4 +1,10 @@
-import { ComponentRef, useEffect, useRef, useState } from "react";
+import {
+  ComponentRef,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { messageFor, TournamentRefusal } from "~/api/tournaments";
 import { isWaiting, TutorChat, useSay, useTutor } from "~/api/tutor";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
@@ -86,7 +92,8 @@ const Conversation = ({
   const shown = useRef("");
   const shownAt = useRef(0);
   const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => {
+  // Before the box below sends what a new conversation starts with, or the page stays empty until the answer.
+  useLayoutEffect(() => {
     isOpen.current = true;
     return () => {
       isOpen.current = false;
