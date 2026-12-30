@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMaySell } from "~/api/membership";
 import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
 import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
@@ -24,19 +25,26 @@ import { Platform, View } from "react-native";
 const ForMembers = () => {
   const { session } = useSession();
   const router = useRouter();
+  // An app that can't sell it may not say how to get it.
+  const canSay = useMaySell() || Platform.OS === "web";
+  if (!canSay && session) return null;
   return (
     <View className="gap-3">
-      <Text className="text-lg leading-7">
-        New tests and custom quizzes come with a membership.
-      </Text>
-      <Button
-        look="outline"
-        onPress={() => {
-          router.push("/membership");
-        }}
-      >
-        See the Membership
-      </Button>
+      {canSay && (
+        <>
+          <Text className="text-lg leading-7">
+            New tests and custom quizzes come with a membership.
+          </Text>
+          <Button
+            look="outline"
+            onPress={() => {
+              router.push("/membership");
+            }}
+          >
+            See the Membership
+          </Button>
+        </>
+      )}
       {!session && (
         <>
           <Text className="text-lg leading-7">Already a member? Sign in:</Text>
@@ -105,23 +113,15 @@ export default function TeachersScreen() {
       }
     >
       <View className="gap-5">
-        {Platform.OS === "web" ? (
-          <>
-            <KindPicker
-              value={kind}
-              onChange={(key) => {
-                router.setParams({
-                  kind: key === "number_sense" ? undefined : key,
-                });
-              }}
-            />
-            <Prints kind={kind} />
-          </>
-        ) : (
-          <Text className="text-lg leading-7">
-            To print one, open numblitz.app/teachers on a computer.
-          </Text>
-        )}
+        <KindPicker
+          value={kind}
+          onChange={(key) => {
+            router.setParams({
+              kind: key === "number_sense" ? undefined : key,
+            });
+          }}
+        />
+        <Prints kind={kind} />
         <Text className="text-lg leading-7">
           There’s also a{" "}
           <Link href="/tournament" className="underline">

@@ -173,7 +173,29 @@ const ELEMENTARY_MATH_QUESTIONS = [
   },
 ];
 
+// What the server gives for a new one is one of our free samples.
+const SAMPLES = {
+  number_sense: {
+    elementary: require("../../lib/print/samples/elementary.json"),
+    middle: require("../../lib/print/samples/middle.json"),
+  },
+  math: {
+    elementary: require("../../lib/print/samples/elementary-math.json"),
+    middle: require("../../lib/print/samples/math.json"),
+  },
+};
+const { quiz: QUIZ } = require("../../lib/print/samples/quiz.json");
+
+const makePrint = ({ subject, level, topics, shuffled }) => ({
+  ...(topics ? { ...QUIZ, topics, shuffled } : SAMPLES[subject][level]),
+  id: crypto.randomUUID(),
+  created_at: new Date().toISOString(),
+});
+
 const state = {
+  // Newest last, and the files that the app stored for them.
+  prints: [],
+  printFiles: {},
   // Whom we asked for the parent's yes, and whether it came.
   parent: null,
   hasAgreed: false,
@@ -404,6 +426,39 @@ const handle = async (
   switch (route) {
     case "GET /progress":
       return { json: progress() };
+    case "GET /prints": {
+      const id = params.get("id");
+      if (id && params.get("file"))
+        return {
+          json: { pdf: state.printFiles[id]?.[params.get("file")] ?? null },
+        };
+      if (id) return { json: state.prints.find((x) => x.id === id) };
+      const isQuiz = (x) => x.subject === "worksheet";
+      const summaries = state.prints.map(
+        ({ questions, solutions: _, ...x }) => ({
+          ...x,
+          length: questions.length,
+        }),
+      );
+      return {
+        json: {
+          tests: summaries.filter((x) => !isQuiz(x)),
+          worksheets: summaries.filter(isQuiz),
+          locked: !state.member,
+        },
+      };
+    }
+    case "POST /prints": {
+      const print = makePrint(body);
+      state.prints.push(print);
+      return { json: print };
+    }
+    case "POST /prints/files":
+      state.printFiles[body.id] = body.files;
+      return { json: {} };
+    case "POST /prints/delete":
+      state.prints = state.prints.filter((x) => x.id !== body.id);
+      return { json: {} };
     case "GET /parent":
       return {
         json: state.hasAgreed

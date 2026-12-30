@@ -14,6 +14,7 @@ import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import useSentCode from "~/hooks/use-sent-code";
+import { ACCOUNT } from "~/lib/account";
 import {
   asksApple,
   deleteAccount,
@@ -44,14 +45,14 @@ export default function DeleteAccountScreen() {
     return (
       <View className="flex-1 bg-page">
         <Loading
-          parent="/profile"
+          parent={ACCOUNT}
           failed={isError}
           onRetry={() => void refetch()}
         />
       </View>
     );
   }
-  if (!email) return <Redirect href="/profile" />;
+  if (!email) return <Redirect href={ACCOUNT} />;
 
   const send = async () => {
     setIsBusy(true);
@@ -80,7 +81,7 @@ export default function DeleteAccountScreen() {
 
   if (result) {
     return (
-      <PlainPage title="Not Deleted Yet" parent="/profile">
+      <PlainPage title="Not Deleted Yet" parent={ACCOUNT}>
         <Text className="text-lg leading-7">{NOT_DELETED[result]}</Text>
         <View className="gap-3">
           <Button
@@ -94,7 +95,7 @@ export default function DeleteAccountScreen() {
             look="outline"
             disabled={isBusy}
             onPress={() => {
-              router.dismissTo("/profile");
+              router.dismissTo(ACCOUNT);
             }}
           >
             Keep Account
@@ -105,7 +106,7 @@ export default function DeleteAccountScreen() {
   }
   if (sent) {
     return (
-      <PlainPage title="Check the Parent’s Email" parent="/profile">
+      <PlainPage title="Check the Parent’s Email" parent={ACCOUNT}>
         <CodeStep
           to={sent.to}
           id={sent.id}
@@ -133,7 +134,7 @@ export default function DeleteAccountScreen() {
     );
   }
   return (
-    <PlainPage title="Delete Account?" parent="/profile">
+    <PlainPage title="Delete Account?" parent={ACCOUNT}>
       <Text className="text-lg leading-7">
         This deletes the account and everything in it, such as scores and tests.
         You can’t undo this.

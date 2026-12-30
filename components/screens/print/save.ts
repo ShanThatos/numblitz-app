@@ -15,6 +15,5 @@ const ENDINGS: Record<PrintFile, string> = {
   all: "-all",
 };
 
-export const savePdf = (file: PrintFile, print: PrintSummary, pdf: string) => {
+export const savePdf = (file: PrintFile, print: PrintSummary, pdf: string) =>
   download(`${kindName(print)}-${testCode(print)}${ENDINGS[file]}`, pdf);
-};

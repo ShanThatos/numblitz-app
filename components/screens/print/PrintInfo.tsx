@@ -58,7 +58,7 @@ export const FileButtons = ({
 }) => {
   const save = useMutation({
     mutationFn: async (file: PrintFile) => {
-      savePdf(file, print, await getFile(print.id, file));
+      await savePdf(file, print, await getFile(print.id, file));
     },
   });
   const names: Partial<Record<PrintFile, string>> = FILE_NAMES[kindOf(print)];

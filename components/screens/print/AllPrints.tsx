@@ -131,7 +131,7 @@ export const AllPrints = ({
       <View
         className={cn(
           "flex-1 bg-page",
-          wide && "rounded-[22px] border border-line",
+          wide && "web:rounded-[22px] web:border web:border-line",
         )}
         style={{ paddingTop: insets.top }}
       >

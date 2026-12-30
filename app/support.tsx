@@ -2,13 +2,14 @@ import { ContactDetails } from "~/components/ui/ContactDetails";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import { ACCOUNT } from "~/lib/account";
 import { Link } from "expo-router";
 import { Platform } from "react-native";
 
 /** The App Store leads here. */
 export default function SupportScreen() {
   return (
-    <PlainPage title="Help" parent="/profile">
+    <PlainPage title="Help" parent={ACCOUNT}>
       <Text className="text-lg leading-7">
         Questions or problems? Contact us:
       </Text>

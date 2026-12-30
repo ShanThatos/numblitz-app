@@ -16,6 +16,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import useSentCode from "~/hooks/use-sent-code";
+import { ACCOUNT } from "~/lib/account";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Link, Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -42,19 +43,19 @@ export default function ParentEmailScreen() {
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
 
-  if (!session && !loading) return <Redirect href="/profile" />;
+  if (!session && !loading) return <Redirect href={ACCOUNT} />;
   if (isPending || isError) {
     return (
       <View className="flex-1 bg-page">
         <Loading
-          parent="/profile"
+          parent={ACCOUNT}
           failed={isError}
           onRetry={() => void refetch()}
         />
       </View>
     );
   }
-  if (!current) return <Redirect href="/profile" />;
+  if (!current) return <Redirect href={ACCOUNT} />;
 
   const send = async () => {
     const next = email.trim();
@@ -78,7 +79,7 @@ export default function ParentEmailScreen() {
     return (
       <PlainPage
         title={first ? "Now Check the New Email" : "Check the Current Email"}
-        parent="/profile"
+        parent={ACCOUNT}
       >
         <CodeStep
           // The second code starts with an empty box.
@@ -97,7 +98,7 @@ export default function ParentEmailScreen() {
               forget();
               await client.invalidateQueries({ queryKey: ["parent-email"] });
               void client.invalidateQueries({ queryKey: ["tutor"] });
-              router.dismissTo("/profile");
+              router.dismissTo(ACCOUNT);
             } else {
               const { id: nextId } = await enterParentCode(id, code, next);
               setSent({ id: nextId, to: { ...sent.to, first: { id, code } } });
@@ -123,7 +124,7 @@ export default function ParentEmailScreen() {
     );
   }
   return (
-    <PlainPage title="Change Parent’s Email" parent="/profile">
+    <PlainPage title="Change Parent’s Email" parent={ACCOUNT}>
       <Text className="text-lg leading-7">
         We’ll first email a code to{" "}
         <Text className="text-lg font-bold">{current}</Text>. Can’t open that

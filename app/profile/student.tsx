@@ -9,22 +9,23 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
+import { ACCOUNT } from "~/lib/account";
 import { Redirect } from "expo-router";
 import { View } from "react-native";
 
 /** From the settings. After the first sign-in, app/parent/ask.tsx asks the same. */
 export default function StudentScreen() {
-  const goBack = useGoBack("/profile");
+  const goBack = useGoBack(ACCOUNT);
   const { session, loading } = useSession();
   const { data, isError, refetch } = useProfile();
   const { data: yes } = useParentsYes();
 
-  if (!session && !loading) return <Redirect href="/profile" />;
+  if (!session && !loading) return <Redirect href={ACCOUNT} />;
   if (!data) {
     return (
       <View className="flex-1 bg-page">
         <Loading
-          parent="/profile"
+          parent={ACCOUNT}
           failed={isError}
           onRetry={() => void refetch()}
         />
@@ -37,7 +38,7 @@ export default function StudentScreen() {
   return (
     <PlainPage
       title={grade === null ? "About Your Student" : "Edit Name and Grade"}
-      parent="/profile"
+      parent={ACCOUNT}
     >
       <Text className="text-lg leading-7">
         We use the grade to pick the right tricks and tests.

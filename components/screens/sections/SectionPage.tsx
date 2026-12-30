@@ -2,13 +2,14 @@ import { ReactNode } from "react";
 import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
+import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountButton } from "./AccountButton";
 
-/** A section with its title on top. On a laptop the bar has the account button. */
+/** A section with its title on top. On a laptop the website's bar has the account button. */
 export function SectionPage({
   title,
   before,
@@ -27,14 +28,15 @@ export function SectionPage({
   children: ReactNode;
 }) {
   const wide = useWideScreen();
-  // On an iPad the bar on top is coral.
-  useStatusBar(wide ? "coral" : "page");
+  const hasTopBar = useTopBar();
+  useStatusBar("page");
   const insets = useSafeAreaInsets();
   return (
     <ScrollView
       className="flex-1 bg-page"
       contentContainerClassName="grow"
       style={{ marginTop: insets.top }}
+      contentContainerStyle={{ paddingBottom: insets.bottom }}
       refreshControl={
         onRefresh && <RefreshControl refreshing={false} onRefresh={onRefresh} />
       }
@@ -45,8 +47,8 @@ export function SectionPage({
           wide
             ? cn("gap-5 px-9 pt-7", narrow ? "max-w-[712px]" : "max-w-[1280px]")
             : "max-w-[640px] gap-3 px-4 pt-2",
+          "pb-10",
         )}
-        style={{ paddingBottom: insets.bottom + 40 }}
       >
         <View className="min-h-11 flex-row items-center gap-1">
           {before}
@@ -60,11 +62,13 @@ export function SectionPage({
           >
             {title}
           </Text>
-          {!wide && hasAccountButton && <AccountButton className="-mr-2.5" />}
+          {!hasTopBar && hasAccountButton && (
+            <AccountButton className="-mr-2.5" />
+          )}
         </View>
         {children}
       </View>
-      {!wide && <SmallPrint className="mt-auto px-4 pb-5" />}
+      {!hasTopBar && <SmallPrint className="mt-auto px-4 pb-5" />}
     </ScrollView>
   );
 }

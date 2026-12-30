@@ -7,8 +7,10 @@ import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { Appear, Pulse } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
+import useKeyboardOpen from "~/hooks/use-keyboard-open";
 import useKnownAccess from "~/hooks/use-known-access";
 import useStatusBar from "~/hooks/use-status-bar";
+import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { randomId } from "~/lib/tutorChats";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
@@ -64,6 +66,8 @@ const Conversation = ({
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
+  // The keyboard covers the bar of sections.
+  const isKeyboardOpen = useKeyboardOpen();
   // Its name stays the same when it is sent again, so that it never begins twice.
   const [newId] = useState(randomId);
   const isOpen = useRef(false);
@@ -259,7 +263,9 @@ const Conversation = ({
           )}
         </View>
       </ScrollView>
-      <View className="pb-3">
+      <View
+        style={{ paddingBottom: 12 + (isKeyboardOpen ? 0 : insets.bottom) }}
+      >
         <View className={`${COLUMN} gap-2 pt-2`}>
           <SayBox
             placeholder={
@@ -283,6 +289,8 @@ const Conversation = ({
  * Its address without a chat is always a new one (the owner's wish, December 2026).
  */
 export function TutorScreen() {
+  const hasTopBar = useTopBar();
+  const insets = useSafeAreaInsets();
   const { chat } = useLocalSearchParams<{ chat?: string }>();
   const router = useRouter();
   const wide = useWideScreen();
@@ -381,9 +389,25 @@ export function TutorScreen() {
     );
   }
   return (
-    <View className="flex-1 flex-row bg-page">
-      <ChatList {...names} />
-      {conversation}
+    <View className="flex-1 bg-page">
+      {!hasTopBar && (
+        <View className="bg-coral" style={{ paddingTop: insets.top }}>
+          <View className="min-h-[60px] flex-row items-center py-2 pl-5 pr-3">
+            <Text
+              role="heading"
+              aria-level={1}
+              className="flex-1 text-[22px] leading-7 text-ink font-bold"
+            >
+              Math Tutor
+            </Text>
+            <AccountButton color="#121014" />
+          </View>
+        </View>
+      )}
+      <View className="flex-1 flex-row">
+        <ChatList {...names} />
+        {conversation}
+      </View>
     </View>
   );
 }

@@ -4,6 +4,7 @@ import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { ACCOUNT } from "~/lib/account";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 import { Said, TutorSaid } from "./Message";
@@ -131,7 +132,7 @@ const GetMembership = () => {
         <Button
           look="outline"
           onPress={() => {
-            router.push("/profile");
+            router.push(ACCOUNT);
           }}
         >
           I’m a Member. Sign In

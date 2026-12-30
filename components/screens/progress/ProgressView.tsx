@@ -12,7 +12,9 @@ import { BandPage } from "~/components/ui/BandPage";
 import { Notice } from "~/components/ui/Notice";
 import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
+import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { ACCOUNT } from "~/lib/account";
 import { scoresOf } from "~/lib/scoreChart";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
@@ -140,6 +142,7 @@ export function ProgressView({
 }) {
   const router = useRouter();
   const wide = useWideScreen();
+  const hasTopBar = useTopBar();
   const { session } = useSession();
   const { families = [] } = useFamilies();
   const toFix = progress && tricksToFix(progress, tricks);
@@ -167,7 +170,9 @@ export function ProgressView({
                 ? `${progress.name.split(" ")[0]}’s Progress`
                 : "Progress"}
             </Text>
-            {!wide && <AccountButton color="#121014" className="-mr-2.5" />}
+            {!hasTopBar && (
+              <AccountButton color="#121014" className="-mr-2.5" />
+            )}
           </View>
           <BigCount
             count={done}
@@ -183,7 +188,7 @@ export function ProgressView({
               text="Sign up to see your progress on any device."
               action="Sign Up"
               onPress={() => {
-                router.navigate("/profile");
+                router.navigate(ACCOUNT);
               }}
             />
           ) : onRetry ? (

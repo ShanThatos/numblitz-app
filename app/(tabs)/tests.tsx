@@ -227,8 +227,7 @@ export default function TestsScreen() {
               ) : (
                 !member && isWeb && <ForMembers />
               )}
-              {/* The app can't save the files. */}
-              {isWeb && <PrintLink />}
+              <PrintLink />
             </View>
             <Lists>
               {saved.length > 0 && (

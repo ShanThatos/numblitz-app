@@ -13,7 +13,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
 const contest = require("./contest");
-const { Phone, sleep } = require("./phone");
+const { Phone, simctl, sleep } = require("./phone");
 const tutor = require("./tutor");
 
 const [udid, outDir] = process.argv.slice(2);
@@ -252,7 +252,7 @@ const scrollTo = async (wanted) => {
     const elements = await phone.elements();
     const found = phone.pick(elements, wanted);
     const bar = elements.find(
-      (x) => x.type === "Link" && x.label === "Compete",
+      (x) => x.type === "Button" && x.label === "Compete",
     );
     const end = bar && bar.y > phone.screen.height / 2 ? bar.y : Infinity;
     if (found && found.y + found.height < end) return;
@@ -1058,6 +1058,40 @@ const main = async () => {
     await phone.waitGone("See More");
   });
 
+  await check("print a test and share it", async () => {
+    await phone.tap("Tests");
+    await scrollTo("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print a New Test");
+    await until("the test", () => contest.state.prints.length === 1);
+    const [{ id }] = contest.state.prints;
+    const code = id.slice(0, 5).toUpperCase();
+    // The app stores the PDFs once they are drawn, and never opens one by itself.
+    await until("the PDFs", () => contest.state.printFiles[id]?.test);
+    await sleep(1000);
+    phone.shot("a new print");
+    await phone.saveTree("a new print");
+    await scrollTo(`Test, ${code}`);
+    await phone.tapWhenStill(`Test, ${code}`);
+    await phone.find(/^Print$/);
+    await phone.find("Save to Files");
+    await sleep(1000);
+    phone.shot("share screen");
+    await phone.saveTree("share screen");
+    await phone.launch();
+    await phone.tap("Tests");
+    await scrollTo("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print Tests and Quizzes");
+    await scrollTo(`Delete test ${code}`);
+    await phone.tapWhenStill(`Delete test ${code}`);
+    await phone.find("Delete this test and its PDFs?");
+    await sleep(500);
+    phone.shot("delete a print");
+    await phone.tap("Delete");
+    await until("deleting", () => contest.state.prints.length === 0);
+    await phone.waitGone("Your Prints");
+  });
+
   await check("math tutor of a member", async () => {
     const sentPhoto = () => tutor.state.sentPhoto;
     // The box has more than one line, so it is of another type than the others.
@@ -1351,6 +1385,82 @@ const main = async () => {
     }
     phone.shot("home after undoing an update");
   });
+
+  // For the pictures that the owner picks from. It goes with `lib/look.ts`.
+  if (ONLY?.test("both looks")) {
+    Object.assign(contest.state, {
+      parent: "parent@example.com",
+      hasAgreed: true,
+      student: { name: "Maya Test", grade: 6 },
+      member: true,
+    });
+    Object.assign(state.profile, { full_name: "Maya Test", grade: 6 });
+    state.isNewAccount = false;
+    await check("both looks: sign in", async () => {
+      await phone.tap("Account");
+      await phone.tapWhenStill("Continue with Google");
+      await phone.find("Continue");
+      await phone.tap("Continue");
+      await phone.find(/Maya Test/);
+      await sleep(1000);
+      phone.shot("account");
+    });
+    for (const colors of ["light", "dark"])
+      for (const look of ["a", "b"])
+        for (const isWide of phone.isTablet() ? [false, true] : [false])
+          await check(`both looks: ${look} ${colors} ${isWide}`, async () => {
+            const shoot = async (name) => {
+              await sleep(1200);
+              phone.shot(`${look} ${colors}${isWide ? " wide" : ""} ${name}`);
+            };
+            simctl("ui", udid, "appearance", colors);
+            await phone.launch("-look", look);
+            if (phone.isTablet())
+              await phone.call("POST", `${phone.session}/orientation`, {
+                orientation: isWide ? "LANDSCAPE" : "PORTRAIT",
+              });
+            await phone.find("Tutor");
+            await sleep(1500);
+            await shoot("learn");
+            await phone.saveTree(`${look} ${colors} ${isWide} learn`);
+            await phone.scroll();
+            await shoot("learn scrolled");
+            await phone.tap("Learn");
+            await shoot("learn tapped again");
+            if (look === "b") {
+              await phone.tap("Middle School");
+              await shoot("level menu");
+              await phone.tapAt(phone.screen.width / 2, 700);
+              await sleep(800);
+            }
+            await phone.tap("Concepts");
+            await shoot("concepts");
+            for (const section of ["Tests", "Compete", "Progress", "Tutor"]) {
+              await phone.tap(section);
+              await sleep(1000);
+              await shoot(section);
+              if (section === "Tests") await phone.scroll();
+              if (section === "Tests") await shoot("tests scrolled");
+            }
+            let box;
+            await phone.waitUntil("the box", (all) => {
+              box = all.find(({ type }) => type === "TextView");
+              return box;
+            });
+            await phone.tapElement(box);
+            await shoot("tutor keyboard");
+            await phone.launch("-look", look);
+            await phone.tap("Tests");
+            await scrollTo("Print Tests and Quizzes");
+            await phone.tapWhenStill("Print Tests and Quizzes");
+            await phone.find("Print a New Test");
+            await shoot("print");
+            await phone.tap(/^Custom Quiz/);
+            await phone.tapWhenStill(/^(Pick|Add).*Topics?$/);
+            await shoot("topics");
+          });
+    simctl("ui", udid, "appearance", "light");
+  }
 
   for (const request of new Set(state.unknown)) {
     failures++;
