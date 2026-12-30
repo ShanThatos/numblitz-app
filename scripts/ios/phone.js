@@ -286,6 +286,20 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
+  // Copies a picture or text (`plaintext`) and pastes it with the menu that iOS shows.
+  async paste(box, content, contentType) {
+    await this.call("POST", `${this.session}/wda/setPasteboard`, {
+      content: Buffer.from(content).toString("base64"),
+      contentType,
+    });
+    await this.call("POST", `${this.session}/wda/touchAndHold`, {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+      duration: 1,
+    });
+    await this.tap("Paste", 15_000);
+  }
+
   // Of several with the same name, the one at the top.
   async tapFirst(wanted) {
     await this.find(wanted);
