@@ -12,10 +12,7 @@ import {
   ViewProps,
   ViewStyle,
 } from "react-native";
-import {
-  SafeAreaInsetsContext,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Animated, cubicBezier, useReducedMotion } from "./animated";
 import { useStayInPlace } from "./PageScroll";
 
@@ -392,9 +389,14 @@ interface SheetProps {
   children: ReactNode;
 }
 
+/** What to keep free inside a `Sheet`. The iPhone's own begins below the clock. */
+export const useSheetInsets = () => {
+  const { top, bottom } = useSafeAreaInsets();
+  return { top: Platform.OS === "web" ? top : 8, bottom };
+};
+
 /** The iPhone's own, which closes with a swipe down too. An iPad shows it as a window. */
 function AppSheet({ open, onClose, children }: SheetProps) {
-  const insets = useSafeAreaInsets();
   return (
     <Modal
       visible={open}
@@ -402,10 +404,7 @@ function AppSheet({ open, onClose, children }: SheetProps) {
       presentationStyle="pageSheet"
       onRequestClose={onClose}
     >
-      {/* It begins below the clock. */}
-      <SafeAreaInsetsContext value={{ ...insets, top: 8 }}>
-        {children}
-      </SafeAreaInsetsContext>
+      {children}
     </Modal>
   );
 }

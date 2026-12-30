@@ -296,6 +296,40 @@ const finishSignUp = async (name, grade) => {
   await phone.waitGone("Who Is the Student?");
 };
 
+const printAndShare = async () => {
+  await phone.tap("Tests");
+  await scrollTo("Print Tests and Quizzes");
+  await phone.tapWhenStill("Print Tests and Quizzes");
+  await phone.tapWhenStill("Print a New Test");
+  await until("the test", () => contest.state.prints.length === 1);
+  const [{ id }] = contest.state.prints;
+  const code = id.slice(0, 5).toUpperCase();
+  // The app stores the PDFs once they are drawn, and never opens one by itself.
+  await until("the PDFs", () => contest.state.printFiles[id]?.test);
+  await sleep(1000);
+  phone.shot("a new print");
+  await phone.saveTree("a new print");
+  await scrollTo(`Test, ${code}`);
+  await phone.tapWhenStill(`Test, ${code}`);
+  await phone.find(/^Print$/);
+  await phone.find("Save to Files");
+  await sleep(1000);
+  phone.shot("share screen");
+  await phone.saveTree("share screen");
+  await phone.launch();
+  await phone.tap("Tests");
+  await scrollTo("Print Tests and Quizzes");
+  await phone.tapWhenStill("Print Tests and Quizzes");
+  await scrollTo(`Delete test ${code}`);
+  await phone.tapWhenStill(`Delete test ${code}`);
+  await phone.find("Delete this test and its PDFs?");
+  await sleep(500);
+  phone.shot("delete a print");
+  await phone.tap("Delete");
+  await until("deleting", () => contest.state.prints.length === 0);
+  await phone.waitGone("Your Prints");
+};
+
 // A simulator that has just started is so busy that it can drop the first tap.
 // So before the checks, open the app until that is quick, and tap once where
 // nothing happens.
@@ -1058,39 +1092,7 @@ const main = async () => {
     await phone.waitGone("See More");
   });
 
-  await check("print a test and share it", async () => {
-    await phone.tap("Tests");
-    await scrollTo("Print Tests and Quizzes");
-    await phone.tapWhenStill("Print Tests and Quizzes");
-    await phone.tapWhenStill("Print a New Test");
-    await until("the test", () => contest.state.prints.length === 1);
-    const [{ id }] = contest.state.prints;
-    const code = id.slice(0, 5).toUpperCase();
-    // The app stores the PDFs once they are drawn, and never opens one by itself.
-    await until("the PDFs", () => contest.state.printFiles[id]?.test);
-    await sleep(1000);
-    phone.shot("a new print");
-    await phone.saveTree("a new print");
-    await scrollTo(`Test, ${code}`);
-    await phone.tapWhenStill(`Test, ${code}`);
-    await phone.find(/^Print$/);
-    await phone.find("Save to Files");
-    await sleep(1000);
-    phone.shot("share screen");
-    await phone.saveTree("share screen");
-    await phone.launch();
-    await phone.tap("Tests");
-    await scrollTo("Print Tests and Quizzes");
-    await phone.tapWhenStill("Print Tests and Quizzes");
-    await scrollTo(`Delete test ${code}`);
-    await phone.tapWhenStill(`Delete test ${code}`);
-    await phone.find("Delete this test and its PDFs?");
-    await sleep(500);
-    phone.shot("delete a print");
-    await phone.tap("Delete");
-    await until("deleting", () => contest.state.prints.length === 0);
-    await phone.waitGone("Your Prints");
-  });
+  await check("print a test and share it", printAndShare);
 
   await check("math tutor of a member", async () => {
     const sentPhoto = () => tutor.state.sentPhoto;
@@ -1405,6 +1407,7 @@ const main = async () => {
       await sleep(1000);
       phone.shot("account");
     });
+    await check("both looks: print", printAndShare);
     for (const colors of ["light", "dark"])
       for (const look of ["a", "b"])
         for (const isWide of phone.isTablet() ? [false, true] : [false])
@@ -1428,13 +1431,17 @@ const main = async () => {
             await phone.tap("Learn");
             await shoot("learn tapped again");
             if (look === "b") {
-              await phone.tap("Middle School");
+              await phone.tap("School: Middle School");
               await shoot("level menu");
               await phone.tapAt(phone.screen.width / 2, 700);
               await sleep(800);
             }
             await phone.tap("Concepts");
             await shoot("concepts");
+            await phone.scroll();
+            await shoot("concepts scrolled");
+            await phone.tap("Learn");
+            await shoot("concepts back at the top");
             for (const section of ["Tests", "Compete", "Progress", "Tutor"]) {
               await phone.tap(section);
               await sleep(1000);
@@ -1448,6 +1455,9 @@ const main = async () => {
               return box;
             });
             await phone.tapElement(box);
+            await phone.waitUntil("the keyboard", (all) =>
+              all.some(({ type }) => type === "Key"),
+            );
             await shoot("tutor keyboard");
             await phone.launch("-look", look);
             await phone.tap("Tests");

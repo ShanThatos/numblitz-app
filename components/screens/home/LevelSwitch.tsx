@@ -34,7 +34,7 @@ export function LevelSwitch({
         <View
           accessible
           role="button"
-          aria-label="School"
+          aria-label={`School: ${LEVELS.find(([value]) => value === level)?.[1] ?? ""}`}
           className="h-10 flex-row items-center gap-1 rounded-full bg-key pl-3.5 pr-2.5"
         >
           <Text className="text-[15px] text-ink font-semibold">
