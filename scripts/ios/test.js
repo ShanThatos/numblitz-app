@@ -273,7 +273,8 @@ const signIn = async () => {
 
 // Opens by itself after the first sign-in: a parent's yes, then the name and grade.
 const finishSignUp = async (name, grade) => {
-  await phone.find("A Parent’s Permission");
+  // On a busy Mac the window to sign in alone can take half a minute.
+  await phone.find("A Parent’s Permission", 180_000);
   await phone.fillBox("Parent’s Email", "parent@example.com");
   phone.shot("ask a parent");
   // Closes the keyboard.
