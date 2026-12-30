@@ -68,12 +68,13 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   // Both are about whoever uses this device.
   "/tests": {
     title: "Tests | NumBlitz",
-    description: "Timed practice tests, and tests to print.",
+    description:
+      "Practice tests, custom quizzes and weekly competitions, and tests to print.",
     isListed: false,
   },
   "/progress": {
     title: "Progress | NumBlitz",
-    description: "The tricks you have done, and what to practice next.",
+    description: "The topics you have done, and what to practice next.",
     isListed: false,
   },
   "/profile": {
@@ -91,7 +92,7 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
 
 /** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {
-  "/tournament/join": "Register for Competitions",
+  "/tournament/join": "Compete",
   "/tournament/sign-in": "Sign In",
   "/tournament/permission": "Parent’s Permission",
   "/tournament/mail-stop": "Email Settings",
