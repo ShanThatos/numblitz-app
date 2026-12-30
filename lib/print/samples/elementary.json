@@ -391,11 +391,11 @@
       "rtl": false,
       "name": "multiplying_by_75",
       "units": "",
-      "answer": "$8850$",
+      "answer": "$8700$",
       "format": "number",
       "choices": null,
       "any_form": false,
-      "question": "$118 \\times 75$"
+      "question": "$116 \\times 75$"
     },
     {
       "rtl": false,
@@ -1233,10 +1233,10 @@
         "name": "Multiplying by 75",
         "steps": [
           {
-            "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 118, divide by 4, then multiply by 3.",
-            "math": ["$118 \\div 4 = 29.5$", "$29.5 \\times 3 = 88.5$"]
+            "do": "75 is $\\frac{3}{4}$ of 100. To find $\\frac{3}{4}$ of 116, divide by 4, then multiply by 3.",
+            "math": ["$116 \\div 4 = 29$", "$29 \\times 3 = 87$"]
           },
-          { "do": "Multiply by 100.", "math": ["$88.5 \\times 100 = 8850$"] }
+          { "do": "Multiply by 100.", "math": ["$87 \\times 100 = 8700$"] }
         ]
       }
     ],

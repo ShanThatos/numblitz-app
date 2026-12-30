@@ -11,7 +11,7 @@ import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
-/** Each account has one student, registered for competitions by a parent. */
+/** Each account has one student, whose parent said yes to competitions. */
 export interface TournamentStudent {
   name: string;
   grade: number;
@@ -182,16 +182,6 @@ export const enterCode = async (id: string, code: string) => {
 
 /** Gives the account the membership for free, until a date. */
 export const redeemAccessCode = (code: string) => ask("/access", { code });
-
-/** These two are for the parent, whose email has the token. */
-export const forgetStudent = (token: string) => ask("/forget", { token });
-
-export const usePermission = (token: string) =>
-  useQuery({
-    queryKey: ["permission", token],
-    queryFn: () => ask<TournamentStudent>(`/permission?token=${token}`),
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
-  });
 
 const setMail = (token: string, stop: boolean) =>
   ask<{ stopped: boolean }>(

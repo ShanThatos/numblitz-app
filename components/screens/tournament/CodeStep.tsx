@@ -17,6 +17,7 @@ interface CodeStepProps {
   onNewCode: (id: string) => void;
   /** Without it the code can go to no other address. */
   onChangeEmail?: () => void;
+  changeAction?: string;
   /** Sends another code. Without these two it is a code that signs in. */
   onSend?: () => Promise<{ id: string }>;
   onEnter?: (id: string, code: string) => Promise<unknown>;
@@ -31,6 +32,7 @@ export const CodeStep = ({
   onEntered,
   onNewCode,
   onChangeEmail,
+  changeAction = "Use a Different Email",
   onSend = () => sendCode(to),
   onEnter = enterCode,
   children,
@@ -119,7 +121,7 @@ export const CodeStep = ({
         </Button>
         {onChangeEmail && (
           <Button look="outline" onPress={onChangeEmail}>
-            Use a Different Email
+            {changeAction}
           </Button>
         )}
       </View>

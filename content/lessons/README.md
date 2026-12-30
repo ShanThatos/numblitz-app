@@ -25,6 +25,8 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `@ …`                                | What a letter in the formula stands for                                                                                                                                                                            |
 | `groups 11 > 3 , 01 > 1`             | Digits that turn into others                                                                                                                                                                                       |
 | `picture name : caption`             | A drawing from `components/screens/trick/pictures.tsx`                                                                                                                                                             |
+| `pattern a:4 b:2/5 × a:4 b:3/5`      | How to recognize the problem, above the formula. See below.                                                                                                                                                        |
+| `mark a above : Same`                | What the numbers with that letter have in common                                                                                                                                                                   |
 | `learn title`                        | A piece of the idea behind the steps, for tricks that are concepts. The three lines below belong to it.                                                                                                            |
 | `say …`                              | A sentence of it, above or below its box and math                                                                                                                                                                  |
 | `box x , 3 by x , 5 > a , b ; c , d` | A rectangle cut into pieces: left sides, top sides, then each row of pieces                                                                                                                                        |
@@ -40,6 +42,19 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `check …`                            | JavaScript that gives the answer, when the problem is not plain arithmetic                                                                                                                                         |
 | `table title : a > b ; c > d`        | A small table                                                                                                                                                                                                      |
 | `tip …`, `why …`                     | A tip, and lines of why it works                                                                                                                                                                                   |
+
+## The pattern to recognize
+
+Where spotting the problem is the hard part, `pattern` shows it above the
+formula, with lines between the numbers that belong together. Leave it out where
+the formula shows that already, so that ordinary pages don't get fuller. It
+shows the problem of the `?` line, or its start and `…`.
+
+- `a:4` belongs to the mark `a`, and `ab:5` to two marks. `^2` is raised.
+- `b:2/5` is a fraction in one box. `a:5/b:9` has a box for each half, and
+  `a:8/:11` only for the upper one.
+- `mark a below : Add to 10` writes that under them. With `above` they are dark,
+  and `above >` draws an arrow to the last one.
 
 ## Concept or trick?
 

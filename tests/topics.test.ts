@@ -28,7 +28,11 @@ const five = {
   section: "Multiplying by X",
   short: "5",
 };
-const elevens = { ...five, title: "Dividing by 11 & 111", short: "11 & 111" };
+const elevens = {
+  ...five,
+  title: "Dividing by 11, 101 & 111",
+  short: "11, 101 & 111",
+};
 const foil = { title: "FOIL", section: "Any numbers", short: null };
 
 it("puts topics under their headings, in their order", () => {

@@ -15,14 +15,10 @@ import { Href, useRouter } from "expo-router";
 /** Signs in with a code from an email. The first time, that makes the account. */
 export function EmailSignIn({
   to,
-  title = "Continue with Email",
-  about = "We’ll email you a code to sign up or sign in.",
   children,
 }: {
   /** The page that led here. */
   to: Href;
-  title?: string;
-  about?: string;
   /** Other ways to sign in. */
   children?: ReactNode;
 }) {
@@ -80,8 +76,10 @@ export function EmailSignIn({
     );
   }
   return (
-    <PlainPage title={title} parent={to}>
-      <Text className="text-lg leading-7">{about}</Text>
+    <PlainPage title="Continue with Email" parent={to}>
+      <Text className="text-lg leading-7">
+        We’ll email you a code to sign up or sign in.
+      </Text>
       <TextField
         label="Email"
         defaultValue={email}

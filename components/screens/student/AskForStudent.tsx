@@ -1,11 +1,9 @@
 import { useEffect, useRef } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useParentsYes } from "~/api/parent";
 import { useProfile } from "~/api/profile";
 import { ACCOUNT } from "~/lib/account";
 import { usePathname, useRouter } from "expo-router";
 
-const KEY = "student-not-now";
 /** The name and grade are asked for here, never in the middle of something else. */
 const ASKS_ON = ["/", "/tests", "/tournament", "/progress", ACCOUNT];
 /**
@@ -25,10 +23,6 @@ const OPEN = [
   "/tournament/test",
   "/custom-quiz/take",
 ];
-
-/** So that this device doesn't ask for the name and grade again by itself. */
-export const dontAskForStudent = (user: string) =>
-  AsyncStorage.setItem(KEY, user);
 
 /**
  * Leads whoever is signed in to a parent's yes, from every page, with no way past it but signing out (the
@@ -60,17 +54,8 @@ export function AskForStudent() {
   useEffect(() => {
     if (!needsStudent || !isHere || askedStudent.current === needsStudent)
       return;
-    let isStale = false;
-    void AsyncStorage.getItem(KEY)
-      .catch(() => null)
-      .then((notNow) => {
-        if (isStale) return;
-        askedStudent.current = needsStudent;
-        if (notNow !== needsStudent) router.push("/parent/ask");
-      });
-    return () => {
-      isStale = true;
-    };
+    askedStudent.current = needsStudent;
+    router.push("/parent/ask");
   }, [isHere, router, needsStudent]);
   return null;
 }

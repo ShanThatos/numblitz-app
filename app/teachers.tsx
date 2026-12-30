@@ -19,14 +19,14 @@ import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 
 /** Below the free samples, which everyone but members gets. */
 const ForMembers = () => {
   const { session } = useSession();
   const router = useRouter();
   // An app that can't sell it may not say how to get it.
-  const canSay = useMaySell() || Platform.OS === "web";
+  const canSay = useMaySell();
   if (!canSay && session) return null;
   return (
     <View className="gap-3">

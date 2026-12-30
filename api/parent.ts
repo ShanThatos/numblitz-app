@@ -87,11 +87,14 @@ export interface ParentsStudent {
   topics: { done: number; all: number };
   /** The latest few, newest first. */
   tests: { title: string; taken_at: string; score: number }[];
-  tutor: { is_on: boolean; has_data: boolean };
+  /** `needs_yes` where the parent agreed only to competitions, long ago. */
+  tutor: { is_on: boolean; needs_yes: boolean; has_data: boolean };
   /** Whether we may email about competitions. Null without a student who could compete. */
   mails: boolean | null;
   /** An adult who uses the account alone. */
   is_adult?: boolean;
+  /** Only the buyer can end that. */
+  pays_apple: boolean;
 }
 
 export interface ParentsPage {

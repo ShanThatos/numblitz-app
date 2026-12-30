@@ -117,7 +117,10 @@ export default function AskParentScreen() {
   const profile = useProfile();
   const yes = useParentsYes({ isWatching: true });
   const [email, setEmail] = useState("");
-  /** An adult who uses the account alone gets the same email and code (the owner's wish). */
+  /**
+   * An adult who uses the account alone gets the same email and code, always at the account's own address
+   * (the owner's wishes). The server sends it nowhere else.
+   */
   const [isAdult, setIsAdult] = useState(false);
   /** To send it to another address. */
   const [isChanging, setIsChanging] = useState(false);
@@ -128,7 +131,8 @@ export default function AskParentScreen() {
   const refresh = () => client.invalidateQueries({ queryKey: ["parents-yes"] });
   /** The tutor, tests and competitions open with it too. */
   const onAgreed = () => void client.invalidateQueries();
-  const known = yes.data?.state === "none" ? yes.data.email : null;
+  const parent = yes.data?.state === "none" ? yes.data.email : null;
+  const known = parent ?? (isAdult ? session?.user.email : null);
 
   const send = async () => {
     const to = known ?? email.trim();
@@ -198,8 +202,8 @@ export default function AskParentScreen() {
   if (yes.data.state === "asked" && !isChanging) {
     const { id, email: to, needs_code: needsCode, is_adult: isSelf } = yes.data;
     const change = () => {
-      setEmail(to);
-      setIsAdult(!!isSelf);
+      setEmail(isSelf ? "" : to);
+      setIsAdult(false);
       setIsChanging(true);
     };
     if (!needsCode)
@@ -222,6 +226,7 @@ export default function AskParentScreen() {
           onEntered={onAgreed}
           onNewCode={() => void refresh()}
           onChangeEmail={change}
+          changeAction={isSelf ? "Ask a Parent Instead" : undefined}
         >
           <Text className="text-lg leading-7">
             Sent to <Text className="text-lg font-bold">{to}</Text>. By entering
@@ -252,22 +257,19 @@ export default function AskParentScreen() {
           <>
             a code to <Text className="text-lg font-bold">{known}</Text>
           </>
-        ) : isAdult ? (
-          "you a code"
         ) : (
           "a parent a code"
         )}
         , just once.
       </Text>
-      {!known && !isAdult && (
+      {!known && (
         <Text className="leading-6 text-soft">
           Are you the parent? Use your own email.
         </Text>
       )}
       {!known && (
         <TextField
-          key={isAdult ? "adult" : "parent"}
-          label={isAdult ? "Your Email" : "Parent’s Email"}
+          label="Parent’s Email"
           defaultValue={email}
           onChangeText={(text) => {
             setEmail(text);
@@ -285,7 +287,7 @@ export default function AskParentScreen() {
       <Button loading={isSending} onPress={() => void send()}>
         Email the Code
       </Button>
-      {!known && (
+      {!parent && (
         <TextLink
           onPress={() => {
             setIsAdult(!isAdult);

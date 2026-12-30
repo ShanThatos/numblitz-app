@@ -6,6 +6,7 @@ import {
   useParentsChange,
 } from "~/api/parent";
 import { messageFor } from "~/api/tournaments";
+import { APPLE_KEEPS_CHARGING } from "~/components/screens/profile/AppleKeepsCharging";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { PlainPage } from "~/components/ui/PlainPage";
@@ -120,7 +121,7 @@ const Danger = ({
 
 const Student = ({
   link,
-  student: { id, name, topics, tests, tutor, mails },
+  student: { id, name, topics, tests, tutor, mails, pays_apple: paysApple },
   onDeleted,
 }: {
   link: string;
@@ -157,16 +158,22 @@ const Student = ({
           <Row
             isFirst
             title="AI Math Tutor"
-            note="Guides students to the answer. It is an AI, not a person."
+            note={
+              tutor.needs_yes
+                ? `Off. It needs your permission first. We’ll ask when ${firstName} next opens NumBlitz.`
+                : "Guides students to the answer. It is an AI, not a person."
+            }
           >
-            <Switch
-              label="AI math tutor"
-              isOn={tutor.is_on}
-              disabled={change.isPending}
-              onChange={(tutor) => {
-                save({ tutor });
-              }}
-            />
+            {!tutor.needs_yes && (
+              <Switch
+                label="AI math tutor"
+                isOn={tutor.is_on}
+                disabled={change.isPending}
+                onChange={(tutor) => {
+                  save({ tutor });
+                }}
+              />
+            )}
           </Row>
           {mails !== null && (
             <Row
@@ -206,7 +213,7 @@ const Student = ({
           >
             <Danger
               action={`Delete ${firstName}’s Account`}
-              question="This takes back your permission and deletes everything we have: name, scores, tests and tutor chats. You can’t undo this."
+              question={`This takes back your permission and deletes everything we have: name, scores, tests and tutor chats. You can’t undo this.${paysApple ? ` ${APPLE_KEEPS_CHARGING}` : ""}`}
               confirm="Delete Account"
               keep="Keep Account"
               isBusy={isBusy("delete_account")}
