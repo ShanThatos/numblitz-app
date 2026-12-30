@@ -47,6 +47,7 @@ const Conversation = ({
   onBegin,
   onSaid,
   onPastChats,
+  top,
 }: {
   /** Null for a new one. */
   chat: TutorChat | null;
@@ -63,6 +64,8 @@ const Conversation = ({
   /** With the id of the conversation, once it has an answer. */
   onSaid: (id: string) => void;
   onPastChats: () => void;
+  /** How far it begins below the top of the screen. */
+  top: number;
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
@@ -82,8 +85,6 @@ const Conversation = ({
   const newest = [chat?.id, chat?.messages.length, waiting, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
-  /** How far it begins below the top of the screen, which has the bar of sections on an iPad. */
-  const [top, setTop] = useState(0);
   const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
     isOpen.current = true;
@@ -125,10 +126,6 @@ const Conversation = ({
       className="flex-1 bg-page"
       behavior={isIos ? "padding" : undefined}
       keyboardVerticalOffset={top}
-      onLayout={({ currentTarget }) => {
-        if (isIos && typeof currentTarget === "object")
-          setTop(currentTarget.getBoundingClientRect().top);
-      }}
     >
       {!wide && (
         <View className="bg-coral" style={{ paddingTop: insets.top }}>
@@ -296,6 +293,8 @@ export function TutorScreen() {
   const wide = useWideScreen();
   useStatusBar("coral");
   const [isListOpen, setIsListOpen] = useState(false);
+  // On a wide iPad the conversation begins below it.
+  const [headerHeight, setHeaderHeight] = useState(0);
   // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
   // The one that began here. It gets its address with the first answer, and just goes on.
@@ -372,6 +371,7 @@ export function TutorScreen() {
       onPastChats={() => {
         setIsListOpen(true);
       }}
+      top={wide ? headerHeight : 0}
     />
   );
   if (!wide) {
@@ -391,7 +391,13 @@ export function TutorScreen() {
   return (
     <View className="flex-1 bg-page">
       {!hasTopBar && (
-        <View className="bg-coral" style={{ paddingTop: insets.top }}>
+        <View
+          className="bg-coral"
+          style={{ paddingTop: insets.top }}
+          onLayout={({ nativeEvent }) => {
+            setHeaderHeight(nativeEvent.layout.height);
+          }}
+        >
           <View className="min-h-[60px] flex-row items-center py-2 pl-5 pr-3">
             <Text
               role="heading"

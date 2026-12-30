@@ -25,6 +25,7 @@ import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { loadPageData } from "~/lib/site/pageData";
 import { useColors } from "~/lib/theme";
+import { useScrollToTop } from "expo-router";
 import {
   ScrollView,
   ScrollViewInstance,
@@ -54,6 +55,9 @@ export default function HomeScreen() {
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
   const scroll = useRef<ScrollViewInstance>(null);
+  // Pressing Learn again goes back to the top. The bar finds the only list of a narrow page itself.
+  const topics = useRef<ScrollViewInstance>(null);
+  useScrollToTop(topics);
   const top = useRef<ViewInstance>(null);
   const drawers = useRef(new Map<string, ViewInstance>());
   const [picked, setPicked] = useState<LearnTab>("mental");
@@ -156,6 +160,7 @@ export default function HomeScreen() {
                 ))}
               </ScrollView>
               <ScrollView
+                ref={topics}
                 key={selected.name}
                 className="flex-1"
                 contentContainerClassName="pt-7"
