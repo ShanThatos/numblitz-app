@@ -10,7 +10,7 @@ export const drawFile = async (
   topics: PaperTopic[] = [],
 ) => {
   if (print.subject === "worksheet") {
-    const quiz = await import("./quiz");
+    const quiz = await import("./pdfs");
     const byName = new Map(topics.map((topic) => [topic.name, topic]));
     return {
       lessons: quiz.printExplanations,
@@ -19,7 +19,7 @@ export const drawFile = async (
       all: quiz.printQuizAll,
     }[file](print, byName);
   }
-  const { printAll, printKey, printTest } = await import("./test");
+  const { printAll, printKey, printTest } = await import("./pdfs");
   if (file === "lessons") throw new Error("a test has no explanations");
   return { test: printTest, key: printKey, all: printAll }[file](print);
 };

@@ -11,15 +11,6 @@ const ContactLink = ({ href, text }: { href: Href; text: string }) => (
   </Link>
 );
 
-/** Where one line is enough. */
-export function ContactEmail() {
-  const { data: contact, error, refetch } = useContact();
-  if (!contact) {
-    return <Loading failed={!!error} onRetry={() => void refetch()} />;
-  }
-  return <ContactLink href={`mailto:${contact.email}`} text={contact.email} />;
-}
-
 export function ContactDetails({ hasName = true }: { hasName?: boolean }) {
   const { data: contact, error, refetch } = useContact();
   if (!contact) {
