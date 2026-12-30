@@ -34,11 +34,13 @@ find roots
 + It ends in 5 : $\sqrt{625}$ ==> 25
 - 25^2 = 625
 - It ends in 5: 15 or 25 ; 15^2 = 225 is too small
-tip Is the number larger than 36^2 = 1296? The page Large Square Roots shows how to find its root.
+tip Is the number larger than 36^2 = 1296? The page Larger Roots shows how to find its root.
 
 # large_square_roots
-> Some square roots are too large to memorize. Three clues lead you to the answer.
-find square roots, roots, perfect squares
+> Some roots are too large to memorize. The last digit and the nearest tens lead you to the answer.
+find large square roots, roots, square roots, cube roots
+## Square Roots
+find perfect squares
 when The root is a whole number, and the question asks for it exactly
 ? $\sqrt{5776}$ ==> 76
 1. Square the tens. Which two is it between?
@@ -46,49 +48,29 @@ when The root is a whole number, and the question asks for it exactly
 2. Square the number in the middle. It ends in 5, so multiply what is before the 5 by the next number, and write 25. Is 5776 less or more?
 - 7 × 8 = 56, so 75^2 = 5625 ; 5776 is more: 75 to 80
 3. Look at the last digit. Only one number between those two fits.
-- It ends in 6: 76
+- 5776 ends in 6, so the root ends in 4 or 6 ; Between 75 and 80: 76
 table The Square Ends In : 1 > 1 or 9 ; 4 > 2 or 8 ; 9 > 3 or 7 ; 6 > 4 or 6 ; 5 > 5 ; 0 > 0
 + Less than the middle : $\sqrt{2704}$ ==> 52
 - 50^2 = 2500 ; 60^2 = 3600
 - 5 × 6 = 30, so 55^2 = 3025 ; 2704 is less: 50 to 55
-- It ends in 4: 52
+- 2704 ends in 4, so the root ends in 2 or 8 ; Between 50 and 55: 52
 + A root above 100 : $\sqrt{16129}$ ==> 127
 - 120^2 = 14400 ; 130^2 = 16900
 - 12 × 13 = 156, so 125^2 = 15625 ; 16129 is more: 125 to 130
-- It ends in 9: 127
+- 16129 ends in 9, so the root ends in 3 or 7 ; Between 125 and 130: 127
 + It ends in 5: skip the middle : $\sqrt{4225}$ ==> 65
 - 60^2 = 3600 ; 70^2 = 4900
 - 4225 ends in 5, so its root does too. Skip this step
 - Between 60 and 70, and it ends in 5: 65
 why Two digits can have squares that end alike, such as 4 and 6. One is below 5 and the other above it, so the number in the middle tells them apart.
-
-# cubes_higher_powers
-> A cube is a number multiplied by itself, and by itself again. A cube root goes back.
-find perfect cubes, powers of 2, powers of 3, powers
-## Cubes & Powers of 2
-= a^3 = a × a × a
-chart cubes
-learn Memorize These
-say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. They are in the table below. They come up often, and cube roots need them too.
-? 7^3 ==> 343
-1. Forgot one? Square the number first.
-- 7^2 = 49
-2. Multiply by the number once more.
-- 49 × 7 = 343
-+ A 2-digit number : 12^3 ==> 1728
-- 12^2 = 144
-- 144 × 12 = 1728
-+ A power of 2: split it into two you know : 2^11 ==> 2048
-- 2^10 = 1024
-- 1024 × 2 = 2048
-tip Each power of 2 is double the one before.
 ## Cube Roots
+find perfect cubes, large cube roots
 when The number is the cube of a whole number
 ? What is the cube root of 13,824? ==> 24
 check Math.cbrt(13824)
 1. The last digit gives the last digit of the root. Look it up in the table.
 - 4 comes from 4, because 4^3 = 64
-2. Find the two tens that it is between.
+2. Cube the tens. Which two cubes is the number between?
 - 20^3 = 8000 ; 30^3 = 27000
 3. Put both together.
 - Between 20 and 30, and it ends in 4
@@ -104,25 +86,26 @@ check Math.cbrt(91125)
 - 40^3 = 64000 ; 50^3 = 125000
 - Between 40 and 50, and it ends in 5
 why Every last digit comes from only one digit, so there is nothing to compare. With square roots there are two.
-## Difference of Cubes
-find subtracting cubes, sum of cubes, adding cubes
-= $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
-= $a^3 - b^3 = 3ab + 1$ if $a$ is 1 more than $b$
-when The two numbers are 1 apart
-? 13^3 − 12^3 ==> 469
-1. Multiply the two numbers.
-- 13 × 12 = 156
-2. Multiply by 3, and add 1.
-- 156 × 3 + 1 = 469
-+ Small ones : 8^3 − 7^3 ==> 169
-- 8 × 7 = 56
-- 56 × 3 + 1 = 169
-+ Easy tens : 21^3 − 20^3 ==> 1261
-- 21 × 20 = 420
-- 420 × 3 + 1 = 1261
-tip The sum of cubes looks almost the same: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
-why In the first formula, $a - b$ is 1, so only $a^2 + ab + b^2$ is left.
-why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
+
+# cubes_higher_powers
+> A cube uses a number three times: 7 × 7 × 7. A cube root goes back.
+find perfect cubes, powers of 2, powers of 3, powers, small cube roots
+= a^3 = a × a × a
+chart cubes
+learn Memorize These
+say Memorize the cubes up to 12^3 = 1728 and the powers of 2 up to 2^10 = 1024. They are in the table below. They come up often, and cube roots need them too.
+? 7^3 ==> 343
+1. Forgot one? Square the number first.
+- 7^2 = 49
+2. Multiply by the number once more.
+- 49 × 7 = 343
++ A 2-digit number : 12^3 ==> 1728
+- 12^2 = 144
+- 144 × 12 = 1728
++ A larger number : 18^3 ==> 5832
+- 18^2 = 324
+- 324 × 18 = 5832
+tip Each power of 2 is double the one before: 2^11 = 1024 × 2 = 2048. A cube root goes back: the cube root of 343 is 7, because 7^3 = 343. For larger ones, see the page Larger Roots.
 
 # exponent_rules
 > Work with the exponents, the small numbers. You never need the big answer.
@@ -599,7 +582,7 @@ why $= 2500 + 100a + a^2$
 why $= 100(25 + a) + a^2$
 
 # difference_of_squares
-> Turn two squares into one product, or one product into two squares.
+> Turn two squares into one product.
 ## Subtract Squares
 find subtracting squares, factoring squares
 = a^2 − b^2 = (a + b)(a − b)
@@ -619,28 +602,6 @@ find subtracting squares, factoring squares
 - 46 − 45 = 1
 - 91 × 1 = 91
 why $(a + b)(a - b) = a^2 - ab + ab - b^2$, and the middle cancels.
-## Around a Middle Number
-find sum times difference, numbers equally far from the middle, 47 × 53
-= (a − b)(a + b) = a^2 − b^2
-@ $a$ = the number in the middle
-@ $b$ = how far both are from the middle
-when Both numbers are equally far from an easy number
-? 47 × 53 ==> 2491
-1. Find the number in the middle. Can’t see it? Add both numbers, and take half.
-- 47 + 53 = 100 ; 100 ÷ 2 = 50
-2. Find how far both numbers are from it.
-- 53 − 50 = 3
-3. Square both, and subtract.
-- 50^2 − 3^2 = 2500 − 9 = 2491
-+ The bigger number comes first : 89 × 71 ==> 6319
-- 80
-- 89 − 80 = 9
-- 80^2 − 9^2 = 6400 − 81 = 6319
-+ The middle ends in 5 : 23 × 27 ==> 621
-- 25
-- 27 − 25 = 2
-- 25^2 − 2^2 = 625 − 4 = 621
-why 47 × 53 = (50 − 3) × (50 + 3) = 50^2 − 3^2
 ## Alternating Squares
 find alternating squares, squares added and subtracted
 = $a^2 - b^2 = a + b$ if $a$ is 1 more than $b$
@@ -794,3 +755,88 @@ check 26
 - 1 + 25 = 26
 tip To divide, multiply the numerator and the denominator by the conjugate of the denominator: $\frac{5}{1 + 2i} = \frac{5(1 - 2i)}{1 + 4} = 1 - 2i$
 why It is a difference of squares, $a^2 - (bi)^2$. The $i^2$ is −1, so the minus turns into a plus.
+
+# sum_difference_of_cubes
+> Memorize two formulas. Then you never need the cubes themselves.
+find sum of cubes, difference of cubes, adding cubes, subtracting cubes, factoring cubes
+## Difference of Cubes
+= $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
+when The difference of the numbers is easy to multiply by, such as 2, 5 or 10
+? 15^3 − 5^3 ==> 3250
+1. Subtract the two numbers.
+- 15 − 5 = 10
+2. Square both numbers, multiply them, and add all three.
+- 15^2 + 15 × 5 + 5^2 ; 225 + 75 + 25 = 325
+3. Multiply the two results.
+- 10 × 325 = 3250
++ The numbers are 2 apart : 13^3 − 11^3 ==> 866
+- 13 − 11 = 2
+- 169 + 143 + 121 = 433
+- 2 × 433 = 866
++ Divided by the difference: skip the last step : (7^3 − 5^3) ÷ (7 − 5) ==> 109
+- You divide by 7 − 5, so that part is gone
+- 49 + 35 + 25 = 109
+- Nothing left to multiply
+tip The sign between the cubes comes first. The next sign is the other one, and the last is always plus.
+why Multiply $(a - b)(a^2 + ab + b^2)$ out: $a^2b$ and $ab^2$ come once with plus and once with minus. Only $a^3 - b^3$ is left.
+## Sum of Cubes
+= $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
+when The sum of the numbers is easy to multiply by, such as 10 or 20
+? 13^3 + 7^3 ==> 2540
+1. Add the two numbers.
+- 13 + 7 = 20
+2. Square both numbers. Add the squares, and subtract the product.
+- 13^2 − 13 × 7 + 7^2 ; 169 − 91 + 49 = 127
+3. Multiply the two results.
+- 20 × 127 = 2540
++ The sum is 30 : 16^3 + 14^3 ==> 6840
+- 16 + 14 = 30
+- 256 − 224 + 196 = 228
+- 30 × 228 = 6840
++ Divided by the sum: skip the last step : (3^3 + 11^3) ÷ (3 + 11) ==> 97
+- You divide by 3 + 11, so that part is gone
+- 9 − 33 + 121 = 97
+- Nothing left to multiply
+tip It is the other formula with both signs swapped: plus first, then minus.
+why Multiply $(a + b)(a^2 - ab + b^2)$ out: $a^2b$ and $ab^2$ come once with plus and once with minus. Only $a^3 + b^3$ is left.
+## 1 Apart
+find neighbor cubes, consecutive cubes
+= $a^3 - b^3 = 3ab + 1$ if $a - b = 1$
+? 13^3 − 12^3 ==> 469
+1. Multiply the two numbers.
+- 13 × 12 = 156
+2. Multiply by 3, and add 1.
+- 156 × 3 + 1 = 469
++ Small ones : 8^3 − 7^3 ==> 169
+- 8 × 7 = 56
+- 56 × 3 + 1 = 169
++ Easy tens : 21^3 − 20^3 ==> 1261
+- 21 × 20 = 420
+- 420 × 3 + 1 = 1261
+why In the formula for a difference of cubes, $a - b$ is 1. So only $a^2 + ab + b^2$ is left.
+why $a^2 + b^2 = (a - b)^2 + 2ab = 1 + 2ab$, so together it is $3ab + 1$.
+## From $x + y$ and $xy$
+find x cubed plus y cubed, x cubed minus y cubed, sum and product
+= $x^3 + y^3 = (x + y)\left((x + y)^2 - 3xy\right)$
+= $x^3 - y^3 = (x - y)\left((x - y)^2 + 3xy\right)$
+when They give you the sum or the difference, and the product. You never need $x$ or $y$ itself
+? If $x + y = 7$ and $xy = 5$, what is $x^3 + y^3$? ==> 238
+check 7*(49-15)
+1. Square the sum or the difference that you know.
+- 7^2 = 49
+2. From a sum, subtract 3 times the product $xy$. To a difference, add it.
+- 3 × 5 = 15 ; 49 − 15 = 34
+3. Multiply by the sum or the difference.
+- 7 × 34 = 238
++ You know the difference: add instead : If $x - y = 4$ and $xy = 3$, what is $x^3 - y^3$? ==> 100
+check 4*(16+9)
+- 4^2 = 16
+- 3 × 3 = 9 ; 16 + 9 = 25
+- 4 × 25 = 100
++ A larger sum : If $x + y = 10$ and $xy = 8$, what is $x^3 + y^3$? ==> 760
+check 10*(100-24)
+- 10^2 = 100
+- 3 × 8 = 24 ; 100 − 24 = 76
+- 10 × 76 = 760
+why $(x + y)^2 = x^2 + 2xy + y^2$. The formula for $x^3 + y^3$ needs $x^2 - xy + y^2$, which is $3xy$ less.
+why $(x - y)^2 = x^2 - 2xy + y^2$. The formula for $x^3 - y^3$ needs $x^2 + xy + y^2$, which is $3xy$ more.
