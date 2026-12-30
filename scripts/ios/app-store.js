@@ -152,7 +152,7 @@ Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
 
 // Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
-  "Competition math for grades 3 to 8: learn mental math, concepts and problem solving, and practice with endless new problems. For members: weekly competitions from home.";
+  "Competition math for grades 3 to 8: mental math, concepts and endless new problems. For members: an AI math tutor, weekly competitions, and tests and quizzes to print.";
 
 // Apple added these questions after version 1.0. NumBlitz has no ads, chat,
 // posts from users, location sharing or web browsing.
