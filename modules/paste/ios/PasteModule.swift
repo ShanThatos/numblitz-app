@@ -62,25 +62,38 @@ class PasteBox: ExpoView {
   /// Says whether there was a picture. One that was copied from a website comes with its address, which
   /// nobody wants to paste.
   private func takePicture() -> Bool {
-    let types = UIImage.readableTypeIdentifiersForItemProvider
-    for provider in UIPasteboard.general.itemProviders {
-      guard let type = provider.registeredTypeIdentifiers.first(where: { types.contains($0) }) else { continue }
-      provider.loadFileRepresentation(forTypeIdentifier: type) { [weak self] file, _ in
-        // iOS deletes its file right after this.
-        var copy: URL?
-        if let file {
-          let place = FileManager.default.temporaryDirectory
-            .appendingPathComponent(UUID().uuidString)
-            .appendingPathExtension(file.pathExtension)
-          if (try? FileManager.default.copyItem(at: file, to: place)) != nil { copy = place }
-        }
-        let uri: Any = copy?.absoluteString ?? NSNull()
-        DispatchQueue.main.async {
-          self?.onPicture(["uri": uri])
-        }
+    let providers = UIPasteboard.general.itemProviders
+    guard let provider = providers.first(where: { $0.canLoadObject(ofClass: UIImage.self) }) else { return false }
+    // Not its file: some apps copy a picture in Apple's own form, which only UIImage can read.
+    provider.loadObject(ofClass: UIImage.self) { [weak self] picture, _ in
+      let file = (picture as? UIImage).flatMap(PasteBox.save)
+      let uri: Any = file?.absoluteString ?? NSNull()
+      DispatchQueue.main.async {
+        self?.onPicture(["uri": uri])
       }
-      return true
     }
-    return false
+    return true
+  }
+
+  /// As in `lib/photo.ts`.
+  private static let mostPixels: CGFloat = 1600
+
+  /// On white, because a clear background would turn black.
+  private static func save(_ picture: UIImage) -> URL? {
+    let pixels = CGSize(width: picture.size.width * picture.scale, height: picture.size.height * picture.scale)
+    guard pixels.width >= 1, pixels.height >= 1 else { return nil }
+    let share = min(1, mostPixels / max(pixels.width, pixels.height))
+    let size = CGSize(width: max(1, (pixels.width * share).rounded()), height: max(1, (pixels.height * share).rounded()))
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = true
+    let data = UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.95) { context in
+      UIColor.white.setFill()
+      context.fill(CGRect(origin: .zero, size: size))
+      picture.draw(in: CGRect(origin: .zero, size: size))
+    }
+    guard let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
+    let file = folder.appendingPathComponent(UUID().uuidString + ".jpg")
+    return (try? data.write(to: file)) == nil ? nil : file
   }
 }
