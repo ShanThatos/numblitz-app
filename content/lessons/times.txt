@@ -999,3 +999,32 @@ check 2/27
 - 27 × 37 = 999 ; 2 × 37 = 74
 - {74/999} = {.~074}
 why {1/999} = {.~001}, so {135/999} is 135 times that: {.~135}
+
+# midpoint_trick
+> Two numbers with an easy number halfway between them: turn their product into two squares.
+find around a middle number, sum times difference, numbers equally far from the middle, 47 × 53, difference of squares
+= (a − b)(a + b) = a^2 − b^2
+@ $a$ = the midpoint, the number halfway between them
+@ $b$ = how far both are from it
+when The square of the midpoint is easy, such as 50^2, 25^2 or 21^2
+? 47 × 53 ==> 2491
+1. Find the midpoint. Can’t see it? Add both numbers, and take half.
+- 47 + 53 = 100 ; 100 ÷ 2 = 50
+2. Find how far both numbers are from it.
+- 53 − 50 = 3
+3. Square both, and subtract.
+- 50^2 − 3^2 = 2500 − 9 = 2491
++ The bigger number comes first : 89 × 71 ==> 6319
+- 89 + 71 = 160 ; 160 ÷ 2 = 80
+- 89 − 80 = 9
+- 80^2 − 9^2 = 6400 − 81 = 6319
++ You memorized the square of the midpoint : 19 × 23 ==> 437
+- 19 + 23 = 42 ; 42 ÷ 2 = 21
+- 23 − 21 = 2
+- 21^2 − 2^2 = 441 − 4 = 437
++ The small square is added back: only the big one is left : 17 × 21 + 4 ==> 361
+- 17 + 21 = 38 ; 38 ÷ 2 = 19
+- 21 − 19 = 2
+- 19^2 − 2^2 + 4 = 19^2 = 361
+tip Is one number even and the other odd? Then the midpoint isn’t a whole number, so use another way.
+why 47 × 53 = (50 − 3) × (50 + 3) = 50^2 − 3^2
