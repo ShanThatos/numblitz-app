@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { Pattern } from "~/components/screens/trick/Pattern";
 import {
   COUNTING,
   CUBES,
@@ -435,10 +437,14 @@ const formulaPiece = (section: LessonSection, width: number) => {
 const TALLEST_PICTURE = 108;
 
 const picturePiece = (
-  { picture, caption }: LessonSection,
+  { pattern, picture, caption }: LessonSection,
   width: number,
 ): Piece | null => {
-  const drawing = picture ? paperPicture(picture) : null;
+  const drawing = pattern
+    ? paperPicture(createElement(Pattern, { pattern }))
+    : picture
+      ? paperPicture(picture)
+      : null;
   const words = [
     ...(drawing?.caption ? [fromNotation(drawing.caption)] : []),
     ...(caption ? [caption] : []),
@@ -462,16 +468,18 @@ const picturePiece = (
   return pieces.length ? stack(pieces) : null;
 };
 
-/** What the trick looks like at a glance: the formula, and a picture beside it. */
+/** What the trick looks like at a glance: the formula, and a picture beside it. A pattern comes first. */
 const lead = (section: LessonSection, width: number): Piece[] => {
   const inset = 9;
-  if (section.rightToLeft && !section.formula && !section.picture)
+  const { pattern } = section;
+  const hasPicture = !!(pattern ?? section.picture);
+  if (section.rightToLeft && !section.formula && !hasPicture)
     return [
       textPiece(RIGHT_TO_LEFT, width, { gray: SOFT, gap: 10, keep: true }),
     ];
-  const pictureWidth = section.picture ? width * 0.42 : width;
+  const pictureWidth = hasPicture ? width * 0.42 : width;
   const picture = picturePiece(section, pictureWidth - 2 * inset);
-  if (!picture || !section.picture) {
+  if (!picture || !hasPicture) {
     const parts = [formulaPiece(section, width), picture].filter(
       (x) => x !== null,
     );
@@ -482,10 +490,15 @@ const lead = (section: LessonSection, width: number): Piece[] => {
   const formula = formulaPiece(section, width - pictureWidth);
   const inner = formula
     ? beside(
-        [
-          { piece: formula, x: 0 },
-          { piece: picture, x: width - pictureWidth + inset },
-        ],
+        pattern
+          ? [
+              { piece: picture, x: inset },
+              { piece: formula, x: pictureWidth },
+            ]
+          : [
+              { piece: formula, x: 0 },
+              { piece: picture, x: width - pictureWidth + inset },
+            ],
         { isMiddle: true },
       )
     : beside([{ piece: picture, x: (width - pictureWidth) / 2 + inset }]);

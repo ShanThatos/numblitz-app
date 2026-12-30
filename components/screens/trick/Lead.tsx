@@ -6,6 +6,7 @@ import { LessonSection } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
+import { Pattern } from "./Pattern";
 import { PICTURES } from "./pictures";
 
 // This part of the page is coral in light and dark, so its text is too.
@@ -77,12 +78,13 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
 
 /** Shows the whole trick at a glance, above the steps. */
 export function Lead({ section }: { section: LessonSection }) {
-  const { formula, parts, letters, groups, picture, caption, rightToLeft } =
-    section;
+  const { formula, parts, letters, groups, picture, caption } = section;
+  const { pattern, rightToLeft } = section;
   const smallest = Math.min(...(formula ?? []).map(sizeOf));
   const drawing = picture && PICTURES[picture];
   return (
     <View className="gap-4">
+      {pattern && <Pattern pattern={pattern} />}
       {(formula ?? parts) && (
         <View className="items-center gap-4 rounded-[18px] bg-tile px-3 py-4">
           {formula?.map((line) => (
