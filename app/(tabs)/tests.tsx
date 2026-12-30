@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { useCustomQuizzes } from "~/api/customQuizzes";
+import { useMaySell } from "~/api/membership";
 import { PracticeTests, useProgress } from "~/api/progress";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
@@ -183,6 +184,7 @@ export default function TestsScreen() {
     !!session && progress?.member === false && !!progress.needs_student;
   const isWaiting = loading || (!!session && !progress && !isError);
   const isWeb = Platform.OS === "web";
+  const maySell = useMaySell();
   const past = practiceRows(member);
   // The app needs a new version for them.
   const saved = member && isWeb ? quizRows(quizzes, tricks) : [];
@@ -196,8 +198,8 @@ export default function TestsScreen() {
         ) : (
           <>
             <View className={wide ? "gap-5" : "gap-3"}>
-              {/* The iPhone app can't say how to become a member. */}
-              {(member ?? isWeb) && (
+              {/* Without the membership to sell, the iPhone app can't speak of it. */}
+              {(member ?? maySell) && (
                 <View className={wide ? "flex-row gap-5" : "gap-3"}>
                   <TestCard
                     title="Number Sense Test"
@@ -225,7 +227,7 @@ export default function TestsScreen() {
               {isUnfinished ? (
                 <FinishSignUp />
               ) : (
-                !member && isWeb && <ForMembers />
+                !member && maySell && <ForMembers />
               )}
               <PrintLink />
             </View>

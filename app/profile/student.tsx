@@ -1,9 +1,7 @@
 import { useParentsYes } from "~/api/parent";
 import { useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
-import { dontAskForStudent } from "~/components/screens/student/AskForStudent";
 import { StudentForm } from "~/components/screens/student/StudentForm";
-import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
@@ -34,7 +32,7 @@ export default function StudentScreen() {
   }
   // The law lets us save them only after a parent's yes.
   if (yes?.waits) return <Redirect href="/parent/ask" />;
-  const { id, full_name: name, grade } = data.data;
+  const { full_name: name, grade } = data.data;
   return (
     <PlainPage
       title={grade === null ? "About Your Student" : "Edit Name and Grade"}
@@ -47,17 +45,6 @@ export default function StudentScreen() {
         first={{ name: name?.trim() ?? "", grade: grade ?? undefined }}
         onSaved={goBack}
       />
-      {grade === null && (
-        <Button
-          look="outline"
-          onPress={() => {
-            void dontAskForStudent(id).catch(console.error);
-            goBack();
-          }}
-        >
-          Not Now
-        </Button>
-      )}
       <PrivacyLink />
     </PlainPage>
   );

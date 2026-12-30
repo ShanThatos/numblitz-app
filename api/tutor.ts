@@ -156,23 +156,6 @@ export const useTutorPhoto = (id: string | undefined) => {
   });
 };
 
-/** These two are for the parent, whose email has the token. */
-export const useTutorPermission = (token: string) =>
-  useQuery({
-    queryKey: ["tutor-permission", token],
-    queryFn: () =>
-      askTutor<{ name: string | null }>(`/permission?token=${token}`),
-    retry: isWorthRepeating,
-  });
-
-export const useStopTutor = (token: string) => {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: () => askTutor("/permission/stop", { token }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["tutor"] }),
-  });
-};
-
 /**
  * The message is in the conversation at once, and stays there if someone leaves
  * before the answer comes. If it fails, the conversation is as the server has it.

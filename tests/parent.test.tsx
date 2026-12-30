@@ -170,8 +170,9 @@ const PAGE: ParentsPage = {
       grade: 5,
       topics: { done: 3, all: 91 },
       tests: [],
-      tutor: { is_on: true, has_data: true },
+      tutor: { is_on: true, needs_yes: false, has_data: true },
       mails: null,
+      pays_apple: false,
     },
   ],
 };
@@ -189,6 +190,26 @@ test("a parent turns the tutor off, and confirms before anything is deleted", as
     { delete_account: true },
     expect.anything(),
   );
+});
+
+test("the parent page says what a switch there can't do", async () => {
+  const [student] = PAGE.students;
+  const page = {
+    ...PAGE,
+    students: [
+      {
+        ...student,
+        tutor: { is_on: false, needs_yes: true, has_data: false },
+        pays_apple: true,
+      },
+    ],
+  };
+  await render(<ParentPage link="l" page={page} />);
+  // An older yes was only to competitions.
+  screen.getByText(/It needs your permission first/);
+  expect(screen.queryByLabelText("AI math tutor")).toBeNull();
+  await fireEvent.press(screen.getByText("Delete Maya’s Account"));
+  screen.getByText(/Apple keeps charging you/);
 });
 
 test("leads every page to the parent's yes, but not the ones that must stay open", async () => {
