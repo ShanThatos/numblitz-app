@@ -656,6 +656,9 @@ tip If you memorized both squares, just add them: 5^2 + 10^2 = 25 + 100 = 125
 why $a^2 + (3a)^2 = a^2 + 9a^2 = 10a^2$
 why So for any multiple, square it and add 1. 4 times as big gives $17a^2$.
 ## The 101 Pattern
+pattern a:2 b:4 ^2 + b:3 a:8 ^2
+mark b above > : 1 less
+mark a below : Add to 10
 = $101 \times (a^2 + b^2)$
 @ $a$ and $b$ = the digits of the first number
 when The inside digits go down by 1: the 4 in 24, then the 3 in 38

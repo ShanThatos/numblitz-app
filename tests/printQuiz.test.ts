@@ -96,6 +96,32 @@ test("can print every picture of the pages", () => {
   }
 });
 
+test("prints how to recognize a problem", () => {
+  const [first] = list;
+  const pattern = {
+    numbers: [
+      { text: "4", on: "a" },
+      { top: { text: "2" }, bottom: { text: "5" }, on: "b" },
+      { text: "×" },
+      { text: "4", on: "a" },
+      { top: { text: "3" }, bottom: { text: "5" }, on: "b" },
+    ],
+    marks: [
+      { name: "a", label: "Same" },
+      { name: "b", label: "Add to 1", isBelow: true },
+    ],
+  };
+  const [section, ...others] = first.lesson.sections;
+  const lesson = {
+    ...first.lesson,
+    sections: [{ ...section, pattern }, ...others],
+  };
+  const some = new Map(topics).set(first.name, { ...first, lesson });
+  const { text } = textOf(() => printExplanations(quiz, some));
+  expect(text).toMatch(/Same/);
+  expect(text).toMatch(/Add ?to ?1/);
+});
+
 test("shortens a long list of topics", () => {
   expect(topicsLine(["Squares"])).toBe("Squares");
   expect(topicsLine(["A", "B", "C"])).toBe("A, B and C");
