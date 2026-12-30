@@ -93,10 +93,10 @@ tip 1111 is 11 × 101. So for 45 × 1111, multiply by 11, then by 101: 45 × 11 
 why 111 is 100 + 10 + 1, so three shifted copies are added: 23400 + 2340 + 234 = 25974
 
 # multiplying_by_15
-> Multiplying by 15 is the same as dividing by 2 and multiplying by 30.
+> There are two quick ways to multiply by 15: one for even numbers and one for odd numbers.
 find times 15
+## Even Numbers
 = a × 15 = {a/2} × 30
-when The number is even, or you don’t mind a .5
 ? 48 × 15 ==> 720
 1. Divide by 2.
 - 48 ÷ 2 = 24
@@ -112,12 +112,26 @@ when The number is even, or you don’t mind a .5
 - 76 ÷ 2 = 38
 - 38 × 3 = 114
 - 114 × 10 = 1140
-+ An odd number : 37 × 15 ==> 555
-- 37 ÷ 2 = 18.5
-- 18.5 × 3 = 55.5
-- 55.5 × 10 = 555
-tip Another way: add half of the number, then multiply by 10. 48 + 24 = 72, so 48 × 15 = 720
 why 15 is half of 30, so half of the number times 30 gives the same answer.
+## Odd Numbers
+= a × 15 = a × 10 + a × 5
+? 37 × 15 ==> 555
+1. Multiply by 10.
+- 37 × 10 = 370
+2. Multiply by 5. That is half of what you just got.
+- 37 × 5 = 185
+3. Add.
+- 370 + 185 = 555
++ A smaller number : 13 × 15 ==> 195
+- 13 × 10 = 130
+- 13 × 5 = 65
+- 130 + 65 = 195
++ Carry when you add : 15 × 39 ==> 585
+- 39 × 10 = 390
+- 39 × 5 = 195
+- 390 + 195 = 585
+tip This works for even numbers too: 24 × 15 = 240 + 120 = 360
+why 15 is 10 + 5. An odd number has no whole half, so this way avoids decimals.
 
 # multiplying_by_25
 > Multiplying by 25 is the same as dividing by 4 and multiplying by 100. It works with any number.
