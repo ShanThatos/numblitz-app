@@ -1148,15 +1148,28 @@ const main = async () => {
     await phone.waitGone("Your Prints");
   });
 
-  await check("a section goes back to its top", async () => {
+  // Lying down, an iPad has other layouts, such as the topics in a list of their own.
+  const lyingDown = async (run) => {
     const turn = async (orientation) => {
       if (!phone.isTablet()) return;
       await phone.call("POST", `${phone.session}/orientation`, { orientation });
       await sleep(1500);
     };
-    // Lying down, an iPad has the topics in a list of their own.
     await turn("LANDSCAPE");
     try {
+      await run();
+    } catch (error) {
+      // The picture of a failure is taken after turning back.
+      phone.shot("FAIL lying down");
+      await phone.saveTree("FAIL lying down");
+      throw error;
+    } finally {
+      await turn("PORTRAIT");
+    }
+  };
+
+  await check("a section goes back to its top", () =>
+    lyingDown(async () => {
       await phone.tap("Concepts");
       await sleep(800);
       const placeOf = async () => {
@@ -1175,28 +1188,29 @@ const main = async () => {
       phone.shot("back at the top");
       const after = await placeOf();
       expect(after === before, `it was at ${before} and is at ${after}`);
+    }),
+  );
 
+  await check("the keyboard doesn't cover the tutor's box", () =>
+    lyingDown(async () => {
       await phone.tap("Tutor");
-      let box;
-      await phone.waitUntil("the box", (all) => {
-        box = all.find(({ type }) => type === "TextView");
-        return box;
-      });
-      await phone.tapElement(box);
+      await phone.find("What are you working on?");
+      await sleep(800);
+      const boxIn = (all) => all.find(({ type }) => type === "TextView");
+      await phone.tapElement(boxIn(await phone.elements()));
       await phone.waitUntil("the box above the keyboard", (all) => {
         const keys = all.filter(({ type }) => type === "Key");
-        const here = all.find(({ type }) => type === "TextView");
+        const box = boxIn(all);
         return (
+          box &&
           keys.length > 0 &&
-          here.y + here.height <= Math.min(...keys.map(({ y }) => y))
+          box.y + box.height <= Math.min(...keys.map(({ y }) => y))
         );
       });
       await sleep(800);
       phone.shot("tutor with the keyboard");
-    } finally {
-      await turn("PORTRAIT");
-    }
-  });
+    }),
+  );
 
   await check("math tutor of a member", async () => {
     const sentPhoto = () => tutor.state.sentPhoto;
