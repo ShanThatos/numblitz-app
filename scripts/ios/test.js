@@ -402,7 +402,9 @@ const main = async () => {
       // A short page ends just above the bar, and doesn't hide its last line.
       const policy = await phone.find("Privacy Policy");
       const bar = await phone.find("Compete");
-      expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
+      // On an iPad the bar is on top.
+      const end = bar.y > phone.screen.height / 2 ? bar.y : Infinity;
+      expect(policy.y + policy.height <= end, "the bar covers the footer");
     }
     await phone.tap("Learn");
     await phone.tapWhenStill("Concepts");
@@ -748,7 +750,9 @@ const main = async () => {
     await phone.find("Test Learner");
     await sleep(500);
     phone.shot("account");
-    await phone.tap("Progress");
+    // It covers the bar.
+    await phone.tap("Back");
+    await phone.tapWhenStill("Progress");
     await scrollTo(/^Quizzes/);
     await phone.tapWhenStill(/^Quizzes/);
     await scrollTo(/^85%/);
@@ -766,7 +770,7 @@ const main = async () => {
     await phone.tap("Dark");
     await sleep(800);
     phone.shot("dark account");
-    await phone.tap("Learn");
+    await phone.tap("Back");
     await phone.find(HOME);
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
