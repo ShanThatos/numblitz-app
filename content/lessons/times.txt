@@ -204,11 +204,11 @@ find times 75
 - 124 ÷ 4 = 31
 - 31 × 3 = 93
 - 93 × 100 = 9300
-+ An even number that 4 doesn’t divide : 82 × 75 ==> 6150
-- 82 ÷ 4 = 20.5
-- 20.5 × 3 = 61.5
-- 61.5 × 100 = 6150
-tip When 4 doesn’t divide the number, FOIL or Double & Half may be easier.
++ Carry when you multiply by 3 : 196 × 75 ==> 14700
+- 196 ÷ 4 = 49
+- 49 × 3 = 147
+- 147 × 100 = 14700
+tip Use this when 4 divides the number. If it doesn’t, use FOIL or Double & Half.
 why 75 is a quarter of 300, and it is {3/4} of 100. So divide by 4, multiply by 3, and multiply by 100.
 
 # multiplying_by_101
