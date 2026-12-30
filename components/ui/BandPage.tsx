@@ -1,4 +1,5 @@
-import { ReactNode, RefObject } from "react";
+import { ReactNode, RefObject, useRef } from "react";
+import { ScrollsUp } from "~/components/screens/sections/ScrollsUp";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import { cn } from "~/lib/utils";
@@ -40,6 +41,8 @@ export function BandPage({
 }: BandPageProps) {
   useStatusBar("coral");
   const hasTopBar = useTopBar();
+  const own = useRef<ScrollViewInstance>(null);
+  const page = scroll ?? own;
   const insets = useSafeAreaInsets();
   const column = cn("mx-auto w-full px-4", width);
   const refreshControl = onRefresh && (
@@ -51,8 +54,9 @@ export function BandPage({
   );
   return (
     <View className="flex-1 bg-page">
+      {isSection && <ScrollsUp scroll={page} />}
       <PageScroll
-        ref={scroll}
+        ref={page}
         className="flex-1"
         contentContainerClassName="grow"
         style={{ marginTop: insets.top }}
@@ -70,8 +74,7 @@ export function BandPage({
           <SmallPrint className="mt-auto px-4 pb-5" />
         )}
       </PageScroll>
-      {/* Keeps the page from sliding under the phone's clock. The iPhone's bar scrolls a page to its top only
-          if the page comes first. */}
+      {/* Keeps the page from sliding under the phone's clock. */}
       <View
         className="absolute left-0 right-0 top-0 bg-coral"
         style={{ height: insets.top }}

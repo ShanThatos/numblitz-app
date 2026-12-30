@@ -14,6 +14,7 @@ import { SearchLink } from "~/components/screens/home/SearchLink";
 import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
 import { Topics, Twin } from "~/components/screens/home/Topics";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
+import { ScrollsUp } from "~/components/screens/sections/ScrollsUp";
 import { BandPage } from "~/components/ui/BandPage";
 import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
@@ -25,7 +26,6 @@ import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { loadPageData } from "~/lib/site/pageData";
 import { useColors } from "~/lib/theme";
-import { useScrollToTop } from "expo-router";
 import {
   ScrollView,
   ScrollViewInstance,
@@ -55,9 +55,7 @@ export default function HomeScreen() {
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
   const scroll = useRef<ScrollViewInstance>(null);
-  // Pressing Learn again goes back to the top. The bar finds the only list of a narrow page itself.
   const topics = useRef<ScrollViewInstance>(null);
-  useScrollToTop(topics);
   const top = useRef<ViewInstance>(null);
   const drawers = useRef(new Map<string, ViewInstance>());
   const [picked, setPicked] = useState<LearnTab>("mental");
@@ -113,6 +111,7 @@ export default function HomeScreen() {
       families?.find(({ name }) => name === open[tab]) ?? families?.[0];
     return (
       <View className="flex-1 bg-page">
+        <ScrollsUp scroll={topics} />
         <View
           className="bg-coral"
           style={{ paddingTop: hasTopBar ? 0 : insets.top }}

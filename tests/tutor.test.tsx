@@ -116,6 +116,7 @@ let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
 jest.mock("expo-router", () => ({
   usePathname: () => "/tutor",
+  useScrollToTop: jest.fn(),
   Redirect: ({ href }: { href: string }) => {
     mockRedirect(href);
     return null;
