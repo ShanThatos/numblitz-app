@@ -137,6 +137,12 @@ Type a problem or a topic, and see how to solve it.
 COMPETE EVERY WEEK
 For members: take virtual competitions at home in number sense and general math. See your score right away, and your rank after the competition ends. Then go over every question and its solution.
 
+ASK THE MATH TUTOR
+For members: type a problem or add a photo of it. An AI tutor guides you to the answer with small questions and drawings, and explains the ideas along the way. A parent gives permission first.
+
+PRINT TESTS AND QUIZZES
+For members: print number sense and general math tests with answer keys, or custom quizzes on the topics you pick.
+
 SEE YOUR PROGRESS
 Know which topics are done and which come next.
 
