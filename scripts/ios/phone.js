@@ -122,11 +122,8 @@ class Phone {
     );
   }
 
-  async launch(...options) {
-    simctl(
-      ...["launch", "--terminate-running-process", this.udid, BUNDLE],
-      ...options,
-    );
+  async launch() {
+    simctl("launch", "--terminate-running-process", this.udid, BUNDLE);
     await sleep(1500);
     // On a busy Mac the driver can still see the closed app for a while.
     const end = Date.now() + 60_000;

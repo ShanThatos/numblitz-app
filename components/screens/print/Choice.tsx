@@ -1,6 +1,4 @@
-import { SegmentedControl } from "@expo/ui/community/segmented-control";
 import { Text } from "~/components/ui/Text";
-import { HAS_APPLE_SWITCHES } from "~/lib/look";
 import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Pressable, useWindowDimensions, View } from "react-native";
@@ -26,17 +24,6 @@ export const Choice = <T extends string>({
   // Three barely fit on a phone, so each gets the room of its words.
   const isTight = options.length > 2;
   const isNarrow = useWindowDimensions().width < 375;
-  if (HAS_APPLE_SWITCHES)
-    return (
-      <SegmentedControl
-        accessibilityLabel={label}
-        values={options.map(([, name]) => name)}
-        selectedIndex={options.findIndex(([key]) => key === value)}
-        onChange={({ nativeEvent }) => {
-          onChange(options[nativeEvent.selectedSegmentIndex][0]);
-        }}
-      />
-    );
   return (
     <View
       role="radiogroup"
