@@ -63,5 +63,5 @@ test("an answer that got lost is fetched, and nobody types it again", async () =
 test("a message that didn't arrive or has no answer is a problem", async () => {
   expect(await say(LOST, EARLIER)).toBe(false);
   expect(await say(LOST, [...EARLIER, { ...SAID, failed: true }])).toBe(false);
-  expect(await say(new TournamentRefusal(400, "no"), EARLIER)).toBe(false);
+  expect(await say(new TournamentRefusal("no", 400), EARLIER)).toBe(false);
 });
