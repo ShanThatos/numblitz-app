@@ -363,6 +363,43 @@ table Memorize the Multiples of 143 : 2 × 143 > 286 ; 3 × 143 > 429 ; 4 × 143
 - 78 × 1001 = 78078
 why 63 × 286 is 9 × 7 × 2 × 143. The 7 and the 143 make 1001, so 9 × 2 is left.
 
+# multiplying_by_10101
+> 10101 writes a 2-digit number three times. Watch for it when 3, 7, 13 and 37 are multiplied.
+find times 10101, 3 × 7 × 13 × 37, 91 × 111, 3367, 1443, 777, 481, 273, 259
+## By 10101
+= $ab \times 10101 = ababab$
+when One number is 10101
+? 24 × 10101 ==> 242424
+1. Write the number.
+- w 24
+2. Write it two more times.
+- w 2424
++ A digit is 0 : 10101 × 50 ==> 505050
+- w 50
+- w 5050
++ One digit: think of 7 as 07 : 7 × 10101 ==> 70707
+- w 7
+- w 0707
+why 10101 is 10000 + 100 + 1, so three copies are added, each two places over: 240000 + 2400 + 24 = 242424
+## Making 10101
+= 3 × 7 × 13 × 37 = 10101
+when The numbers together have the factors 3, 7, 13 and 37
+? 91 × 111 ==> 10101
+1. Factor the numbers. Look for 3, 7, 13 and 37.
+- 91 = 7 × 13 ; 111 = 3 × 37
+2. Multiplied together, those four make 10101. Then multiply by what is left.
+- 91 × 111 = 10101
++ A 2 is left : 74 × 273 ==> 20202
+- 74 = 2 × 37 ; 273 = 3 × 7 × 13
+- 2 × 10101 = 20202
++ A 3 is left : 39 × 777 ==> 30303
+- 39 = 3 × 13 ; 777 = 3 × 7 × 37
+- 3 × 10101 = 30303
++ Three numbers : 42 × 13 × 37 ==> 20202
+- 42 = 2 × 3 × 7
+- 2 × 10101 = 20202
+table Memorize These : 3 × 37 > 111 ; 7 × 13 > 91 ; 91 × 111 > 10101
+
 # 2_digit_multiplication_foil
 > FOIL means First, Outer, Inner, Last: the four small products in a 2-digit multiplication. Use it when no faster trick fits.
 find first outer inner last, multiplying, multiplication, 2-digit times 2-digit
@@ -779,7 +816,7 @@ why So 35 × 95 = 2700 + 600 + 25 = 3325. When the sum is odd, the half hundred 
 
 # multiplying_by_37
 > 3 × 37 = 111. So divide the other number by 3, and multiply by 111.
-find times 37, times 74, 111, 27, 10101
+find times 37, times 74, 111
 ## By 37
 = a × 37 = {a/3} × 111
 when One number is 37, and 3 divides the other
@@ -799,42 +836,6 @@ when One number is 37, and 3 divides the other
 - 36 ÷ 3 = 12 ; 12 × 2 = 24
 - 24 × 111 = 2400 + 240 + 24 = 2664
 why 3 × 37 = 111, so three times as much of one number and a third of the other give the same answer. Memorize it.
-tip It helps with dividing too: 111 ÷ 37 = 3, so 444 ÷ 37 = 4 × 3 = 12
-## Denominator 37 or 27
-find 27 × 37, 999, over 37, over 27
-= 27 × 37 = 999
-when The denominator of a fraction is 37 or 27
-? Write {5/37} as a decimal. ==> {.~135}
-check 5/37
-1. Multiply the numerator and the denominator, to make 999.
-- 37 × 27 = 999 ; 5 × 27 = 135
-2. With 999 as the denominator, the 3 digits of the numerator repeat. Write 74 as 074.
-- {135/999} = {.~135}
-+ Over 27 : Write {2/27} as a decimal. ==> {.~074}
-check 2/27
-- 27 × 37 = 999 ; 2 × 37 = 74
-- {74/999} = {.~074}
-+ Two digits : Write {14/37} as a decimal. ==> {.~378}
-check 14/37
-- 37 × 27 = 999 ; 14 × 27 = 378
-- {378/999} = {.~378}
-tip Memorize 27 × 37 = 999. It helps with multiplying too: 999 × {5/37} = 27 × 5 = 135
-why {1/999} = {.~001}, so {135/999} is 135 times that: {.~135}
-## Making 10101
-= 3 × 7 × 13 × 37 = 10101
-when The two numbers together have the factors 3, 7, 13 and 37
-? 91 × 111 ==> 10101
-1. Factor the numbers. Look for 3, 7, 13 and 37.
-- 91 = 7 × 13 ; 111 = 3 × 37
-2. Multiplied together, those four make 10101. Then multiply by what is left.
-- 91 × 111 = 10101
-+ Twice as much : 74 × 273 ==> 20202
-- 74 = 2 × 37 ; 273 = 3 × 7 × 13
-- 2 × 10101 = 20202
-+ Three times as much : 39 × 777 ==> 30303
-- 39 = 3 × 13 ; 777 = 3 × 7 × 37
-- 3 × 10101 = 30303
-tip 10101 copies any 2-digit number: 10101 × 24 = 242424
 
 # digit_by_digit
 > Multiply the easy number by one digit at a time, from right to left. Write one digit, and carry the rest.
@@ -926,3 +927,57 @@ rtl
 - w 4
 - 9 − 4 = 5 ; w 5
 - The answer has 2 digits, so stop
+
+# dividing_by_27_37
+> 37 goes into 111, and 27 goes into 999. So look for those numbers.
+find divide by 27, divide by 37, over 27, over 37, denominator 27, denominator 37, 27 × 37, 999
+## Whole Numbers
+= 111 ÷ 37 = 3
+= 999 ÷ 27 = 37
+when You divide a multiple of 111 by 37, or a multiple of 999 by 27
+? 444 ÷ 37 ==> 12
+1. Write the number as a multiple of 111. For 27, use 999.
+- 444 = 4 × 111
+2. Multiply by 3, because 111 ÷ 37 = 3. For 27, multiply by 37.
+- 4 × 3 = 12
++ By 27 : 999 ÷ 27 ==> 37
+- 999 = 1 × 999
+- 1 × 37 = 37
++ A larger multiple of 999 : 1998 ÷ 27 ==> 74
+- 1998 = 2000 − 2 = 2 × 999
+- 2 × 37 = 74
+why 3 × 37 = 111 and 27 × 37 = 999. Memorize both.
+## Fractions
+= $\frac{a}{37} \times 111 = 3a$
+= $\frac{a}{27} \times 999 = 37a$
+when You multiply a fraction over 37 by a multiple of 111, or a fraction over 27 by 999
+? {5/37} × 444 ==> 60
+1. Divide the whole number by the denominator.
+- 444 ÷ 37 = 12
+2. Multiply by the numerator.
+- 12 × 5 = 60
++ Over 27 : 999 × {2/27} ==> 74
+- 999 ÷ 27 = 37
+- 37 × 2 = 74
++ 999 over 37 : {4/37} × 999 ==> 108
+- 999 ÷ 37 = 27
+- 27 × 4 = 108
+## Repeating Decimals
+find three digits repeat, first three digits
+= 27 × 37 = 999
+when A smaller number is divided by 37 or 27, so the decimal never ends
+? What are the first three digits after the decimal point in {5/37}? ==> 135
+check 5*27
+1. Multiply the numerator and the denominator, to make 999.
+- 37 × 27 = 999 ; 5 × 27 = 135
+2. With 999 as the denominator, the 3 digits of the numerator repeat. Write 74 as 074.
+- {135/999} = {.~135}
++ Over 27 : What are the first three digits after the decimal point in {7/27}? ==> 259
+check 7*37
+- 27 × 37 = 999 ; 7 × 37 = 259
+- {259/999} = {.~259}
++ The whole decimal : Write {2/27} as a decimal. ==> {.~074}
+check 2/27
+- 27 × 37 = 999 ; 2 × 37 = 74
+- {74/999} = {.~074}
+why {1/999} = {.~001}, so {135/999} is 135 times that: {.~135}

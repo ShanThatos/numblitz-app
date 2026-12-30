@@ -619,11 +619,11 @@ check .4242
 - {14/33} = {42/99}
 - {42/99} = {.~42}
 - .4242
-+ Over 999 : Write {17/27} as a decimal. Stop after four decimal places, and don’t round. ==> .6296
-check .6296
-- {17/27} = {629/999}
-- {629/999} = {.~629}
-- .6296
++ Over 999 : Write {41/333} as a decimal. Stop after four decimal places, and don’t round. ==> .1231
+check .1231
+- {41/333} = {123/999}
+- {123/999} = {.~123}
+- .1231
 
 # ratios_rates
 > A ratio such as 3:5 compares two amounts in equal parts.
