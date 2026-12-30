@@ -499,7 +499,43 @@ const FactorTree = () => {
   );
 };
 
+/** Boxes of 3 and 5: each number is one box of 3 more than the one above it. */
+const Nuggets = () => (
+  <View className="gap-3">
+    <Picture
+      width={174}
+      height={168}
+      label="The numbers 1 to 12 in rows of three. You can’t buy 1, 2, 4 and 7, and you can buy all others."
+    >
+      {Array.from({ length: 12 }, (_, i) => {
+        const number = i + 1;
+        const canBuy = ![1, 2, 4, 7].includes(number);
+        const x = (i % 3) * 58 + 2;
+        const y = Math.floor(i / 3) * 42 + 2;
+        return (
+          <Fragment key={number}>
+            <Rect
+              x={x}
+              y={y}
+              width={54}
+              height={38}
+              rx={9}
+              fill={canBuy ? DEEP : WHITE}
+              {...(number === 7 && { stroke: INK, strokeWidth: 3 })}
+            />
+            <Label x={x + 27} y={y + 26} size={20} color={canBuy ? WHITE : INK}>
+              {number}
+            </Label>
+          </Fragment>
+        );
+      })}
+    </Picture>
+    <Caption>With 3 and 5, you can buy the dark ones</Caption>
+  </View>
+);
+
 export const PICTURES: Record<string, ReactNode> = {
+  nuggets: <Nuggets />,
   ...GEOMETRY,
   ...MONEY,
   eleven: <NeighborSums />,
