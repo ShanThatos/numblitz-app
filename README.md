@@ -11,15 +11,17 @@
 <table>
   <tr>
     <td><img src="docs/home.png" alt="Learn, with tabs for mental math, concepts and problem solving, and example problems in a drawer"></td>
-    <td><img src="docs/topic.png" alt="Right Triangles, with a square drawn on each side"></td>
+    <td><img src="docs/topic.png" alt="Multiplying by 11, with a drawing of how the digits add up"></td>
     <td><img src="docs/quiz.png" alt="Quiz question with a clock and keys for the answer"></td>
     <td><img src="docs/compete.png" alt="The next weekly competition, with its dates and tests"></td>
+    <td><img src="docs/tutor.png" alt="The math tutor asking a small question about a rectangle, with a drawing"></td>
   </tr>
   <tr align="center">
     <td>Pick a topic</td>
-    <td>See the idea</td>
+    <td>Learn it step by step</td>
     <td>Beat the clock</td>
     <td>Compete every week</td>
+    <td>Ask the tutor</td>
   </tr>
 </table>
 
@@ -29,10 +31,12 @@ NumBlitz is for students in grades 3 to 8 who are getting ready for math competi
 
 - **More than 100 topics** in three parts: mental math tricks, concepts such as fractions and probability, and strategies for solving problems. Each has pictures and worked examples.
 - **Search by problem.** Type 32 × 25 to see every trick that works on it, best first, and why. Typing a topic, such as GCF, works too.
-- **Endless practice.** Every quiz has new problems, generated to fit the topic: 20 in 5 minutes for mental math, and 10 without a clock where speed isn’t the point. Practice goes on for as long as you like, shows how to solve any problem, and brings back the kinds you missed.
+- **Endless practice.** Every quiz has new problems, generated to fit the topic: 20 in 5 minutes for mental math, and 10 without a clock where speed isn’t the point. Practice goes on for as long as you like, shows how to solve any problem, and brings back the kinds you missed. Practice on the harder half of the topics is for members, and every explanation is free.
 - **Weekly competitions** for members, taken at home and ranked by grade: number sense (80 questions in 10 minutes) and general math (50 questions in 40 minutes, some with drawings).
+- **An AI math tutor** for members. Type a problem or add a photo, and it guides the student to the answer with small questions and drawings, and explains the ideas along the way. A parent gives permission first.
+- **Practice tests and custom quizzes** for members: whole timed tests, or up to 20 problems on the topics they pick.
 - **Solutions for the exact problem**, step by step, after a quiz or a test.
-- **Tests to print**, with answer keys and solutions, drawn as PDFs in the browser.
+- **Tests and quizzes to print**, drawn as PDFs in the browser. Tests have an answer key and solutions. Samples are free, and new ones are for members.
 - **Keys made for math**, with separate boxes for whole numbers, numerators and denominators. For tricks that work from right to left, so does typing. A physical keyboard works too.
 
 ![Concepts on the website](docs/website.png)
