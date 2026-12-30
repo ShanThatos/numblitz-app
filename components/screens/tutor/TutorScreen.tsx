@@ -42,6 +42,9 @@ import type { Photo } from "~/lib/photo";
 
 const isIos = Platform.OS === "ios";
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
+/** The room below the newest message (`py-6`), and what stays in sight above it. */
+const BELOW = 24;
+const ABOVE = 16;
 
 const Conversation = ({
   chat,
@@ -84,6 +87,8 @@ const Conversation = ({
     if (!chat && isOpen.current) onBegin(id);
   });
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  const newestAnswer = useRef<ComponentRef<typeof View>>(null);
+  const heights = useRef({ page: 0, words: 0 });
   const waiting = isWaiting(chat);
   const last = chat?.messages.at(-1);
   const failed = last?.failed ? last : null;
@@ -92,6 +97,22 @@ const Conversation = ({
   const shown = useRef("");
   const shownAt = useRef(0);
   const settling = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const showNewest = (animated: boolean) => {
+    const end = () => scroller.current?.scrollToEnd({ animated });
+    const answer = newestAnswer.current;
+    if (!answer || waiting || failed || say.error) {
+      end();
+      return;
+    }
+    answer.measure((_x, _y, _width, height) => {
+      const { page, words } = heights.current;
+      const start = words - BELOW - height - ABOVE;
+      // One that is longer than the page is read from its start, where it names the topic.
+      if (page && start < words - page)
+        scroller.current?.scrollTo({ y: Math.max(0, start), animated });
+      else end();
+    });
+  };
   // Before the box below sends what a new conversation starts with, or the page stays empty until the answer.
   useLayoutEffect(() => {
     isOpen.current = true;
@@ -178,21 +199,25 @@ const Conversation = ({
         onScrollBeginDrag={() => {
           clearTimeout(settling.current);
         }}
-        onContentSizeChange={() => {
+        onLayout={({ nativeEvent }) => {
+          heights.current.page = nativeEvent.layout.height;
+        }}
+        onContentSizeChange={(_width, height) => {
+          heights.current.words = height;
           // A photo or drawing may come a little later and push the end down.
           if (shown.current === newest && Date.now() - shownAt.current > 1500)
             return;
           if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
-          // An earlier conversation opens at its end. Only new words move it there.
+          // An earlier conversation opens at its newest words. Only new ones move it there.
           const animated = say.status !== "idle";
-          scroller.current?.scrollToEnd({ animated });
+          showNewest(animated);
           if (!isIos) return;
           // Once more when nothing moves. The first can go too far, because the box below and the
           // words that wait for an answer are still about to change their height.
           clearTimeout(settling.current);
           settling.current = setTimeout(() => {
-            scroller.current?.scrollToEnd({ animated });
+            showNewest(animated);
           }, 600);
         }}
       >
@@ -222,19 +247,28 @@ const Conversation = ({
                       photoId={message.photo}
                     />
                   ) : (
-                    <TutorSaid
+                    <View
                       key={index}
-                      message={message}
-                      photo={
+                      ref={
                         index === chat.messages.length - 1
-                          ? say.variables?.photo
+                          ? newestAnswer
                           : undefined
                       }
-                      isNew={
-                        say.isSuccess && index === chat.messages.length - 1
-                      }
-                      onNewChat={onNew}
-                    />
+                      collapsable={false}
+                    >
+                      <TutorSaid
+                        message={message}
+                        photo={
+                          index === chat.messages.length - 1
+                            ? say.variables?.photo
+                            : undefined
+                        }
+                        isNew={
+                          say.isSuccess && index === chat.messages.length - 1
+                        }
+                        onNewChat={onNew}
+                      />
+                    </View>
                   ),
                 )}
               </View>
