@@ -8,6 +8,7 @@ import { MathProblem } from "~/api/types";
 import { Button } from "~/components/ui/Button";
 import { Notice } from "~/components/ui/Notice";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { ACCOUNT } from "~/lib/account";
 import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
@@ -139,7 +140,7 @@ export default function QuizResults({
   const signIn = () => {
     void (async () => {
       if (Platform.OS === "web") await keepScoreForSignIn(scoreToSave);
-      router.push(isWaiting ? "/parent/ask" : "/profile");
+      router.push(isWaiting ? "/parent/ask" : ACCOUNT);
     })();
   };
 

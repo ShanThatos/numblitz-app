@@ -4,7 +4,7 @@ import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
-import { Drawer, Sheet, Turn } from "~/components/ui/motion";
+import { Drawer, Sheet, Turn, useSheetInsets } from "~/components/ui/motion";
 import { PageScroll } from "~/components/ui/PageScroll";
 import { Text } from "~/components/ui/Text";
 import useBackCloses from "~/hooks/use-back-closes";
@@ -13,7 +13,6 @@ import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { detailsOf, FileButtons, nameOf } from "./PrintInfo";
 
 /** How many show at first, and with each press of the button below them. */
@@ -96,7 +95,7 @@ export const AllPrints = ({
   onClose: () => void;
   prints: PrintSummary[];
 }) => {
-  const insets = useSafeAreaInsets();
+  const insets = useSheetInsets();
   const wide = useWideScreen();
   const [shown, setShown] = useState(STEP);
   const [opened, setOpened] = useState<string>();
@@ -131,7 +130,7 @@ export const AllPrints = ({
       <View
         className={cn(
           "flex-1 bg-page",
-          wide && "rounded-[22px] border border-line",
+          wide && "web:rounded-[22px] web:border web:border-line",
         )}
         style={{ paddingTop: insets.top }}
       >

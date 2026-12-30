@@ -1,4 +1,5 @@
 import { useSession } from "~/components/contexts/session";
+import useKnownAccess from "~/hooks/use-known-access";
 import { Platform } from "react-native";
 import { useMaySell } from "./membership";
 import { useTutor } from "./tutor";
@@ -12,6 +13,8 @@ const isWeb = Platform.OS === "web";
 export const useHasTutor = () => {
   const { session } = useSession();
   const { data: tutor } = useTutor(undefined, { enabled: !isWeb && !!session });
+  // The iPhone's bar starts all pages again when it gets another tab, so it shouldn't wait for the server.
+  const access = useKnownAccess(tutor?.access);
   const maySell = useMaySell();
-  return isWeb || maySell || (!!tutor && tutor.access !== "member");
+  return isWeb || maySell || (!!access && access !== "member");
 };

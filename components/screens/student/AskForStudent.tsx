@@ -2,11 +2,12 @@ import { useEffect, useRef } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useParentsYes } from "~/api/parent";
 import { useProfile } from "~/api/profile";
+import { ACCOUNT } from "~/lib/account";
 import { usePathname, useRouter } from "expo-router";
 
 const KEY = "student-not-now";
 /** The name and grade are asked for here, never in the middle of something else. */
-const ASKS_ON = ["/", "/tests", "/tournament", "/progress", "/profile"];
+const ASKS_ON = ["/", "/tests", "/tournament", "/progress", ACCOUNT];
 /**
  * What stays open while a parent hasn't said yes. The two tests are here because an older account may be
  * in the middle of one, and the server decides who can start one.

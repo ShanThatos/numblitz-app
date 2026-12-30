@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { ACCOUNT } from "~/lib/account";
 import ParentEmailScreen from "../app/profile/parent";
 
 const mockSend = jest.fn((_email: string) =>
@@ -67,12 +68,12 @@ test("changes the parent's email with a code from each address", async () => {
   await fireEvent.changeText(screen.getByLabelText("Code"), "654321");
   await fireEvent.press(screen.getByText("Change Email"));
   expect(mockFinish).toHaveBeenCalledWith("2", "654321");
-  expect(mockDismissTo).toHaveBeenCalledWith("/profile");
+  expect(mockDismissTo).toHaveBeenCalledWith(ACCOUNT);
 });
 
 test("asks for no parent's email where there is none", async () => {
   mockCurrent = null;
   await show();
   expect(screen.queryByLabelText("New Email")).toBeNull();
-  expect(mockRedirect).toHaveBeenCalledWith("/profile");
+  expect(mockRedirect).toHaveBeenCalledWith(ACCOUNT);
 });

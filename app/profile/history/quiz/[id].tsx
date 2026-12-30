@@ -7,6 +7,7 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { ACCOUNT } from "~/lib/account";
 import { trickPath } from "~/lib/trickPage";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { DateTime } from "luxon";
@@ -21,7 +22,7 @@ export default function PastQuizScreen() {
   const { data, isError, refetch } = usePracticeQuizScore(id);
   const { data: tricks } = useTricks();
 
-  if (!loading && !session) return <Redirect href="/profile" />;
+  if (!loading && !session) return <Redirect href={ACCOUNT} />;
   if (!data) {
     return (
       <View className="flex-1 bg-page">

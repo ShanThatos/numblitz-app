@@ -282,6 +282,14 @@ jobs:
           UDID="$(xcrun simctl create store "iPhone 17" "$runtime")"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$UDID" -b > boot.log
+          # A simulator that has just started is so busy that Apple's test tool gives up on it, before the
+          # app does anything.
+          for _ in {1..18}; do
+            load="$(sysctl -n vm.loadavg | awk '{ print int($2) }')"
+            echo "Load $load"
+            if ((load < 20)); then break; fi
+            sleep 10
+          done
       - name: Buy it
         timeout-minutes: 15
         run: |

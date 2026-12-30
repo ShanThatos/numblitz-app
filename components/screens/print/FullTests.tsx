@@ -41,7 +41,7 @@ export const FullTests = ({
     mutationFn: async () => {
       const { default: test } = await SAMPLES[subject][level]();
       const pdf = await drawFile("all", test as unknown as PrintedTest);
-      download(`${kindName({ subject, level })}-sample`, pdf);
+      await download(`${kindName({ subject, level })}-sample`, pdf);
     },
   });
   return (

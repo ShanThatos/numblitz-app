@@ -19,6 +19,7 @@ import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import { ACCOUNT } from "~/lib/account";
 import { membershipDay, TERMS_VERSION } from "~/lib/membership";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -428,7 +429,7 @@ export default function MembershipScreen() {
   });
   const queryClient = useQueryClient();
   return (
-    <PlainPage title="NumBlitz Membership" parent="/profile">
+    <PlainPage title="NumBlitz Membership" parent={ACCOUNT}>
       {data ? (
         <>
           {data.is_test && data.is_on && (

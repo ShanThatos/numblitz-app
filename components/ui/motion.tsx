@@ -381,19 +381,38 @@ export function SidePanel({
   );
 }
 
-/** Comes up over the page to pick something: all of a phone, and a window on a laptop. */
-export function Sheet({
-  open,
-  onClose,
-  closeLabel,
-  children,
-}: {
+interface SheetProps {
   open: boolean;
   onClose: () => void;
   /** What a screen reader calls the page behind it, which closes it. */
   closeLabel: string;
   children: ReactNode;
-}) {
+}
+
+/** What to keep free inside a `Sheet`. The iPhone's own begins below the clock. */
+export const useSheetInsets = () => {
+  const { top, bottom } = useSafeAreaInsets();
+  return { top: Platform.OS === "web" ? top : 8, bottom };
+};
+
+/** The iPhone's own, which closes with a swipe down too. An iPad shows it as a window. */
+function AppSheet({ open, onClose, children }: SheetProps) {
+  return (
+    <Modal
+      visible={open}
+      animationType="slide"
+      presentationStyle="pageSheet"
+      onRequestClose={onClose}
+    >
+      {children}
+    </Modal>
+  );
+}
+
+/** Comes up over the page to pick something: all of a phone, and a window on a laptop. */
+export const Sheet = Platform.OS === "web" ? WebSheet : AppSheet;
+
+function WebSheet({ open, onClose, closeLabel, children }: SheetProps) {
   const { isThere, isIn, moves } = useOverPage(open);
   const wide = useWideScreen();
   return (

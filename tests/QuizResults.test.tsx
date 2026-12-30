@@ -5,6 +5,7 @@ import { useNextTrick } from "~/api/nextTrick";
 import { useScoreUser } from "~/api/parent";
 import { TrickSummary } from "~/api/tricks";
 import QuizResults from "~/components/screens/results/QuizResults";
+import { ACCOUNT } from "~/lib/account";
 import { getDeviceScores } from "~/lib/quiz/deviceScores";
 import { makeProblem } from "./problems";
 
@@ -170,7 +171,7 @@ test("asks a signed-out user to sign in instead of saving", async () => {
   const insert = mockInsert(() => Promise.resolve());
   await render(resultsPage(["$5$"]));
   await fireEvent.press(screen.getByText("Sign In"));
-  expect(mockPush).toHaveBeenCalledWith("/profile");
+  expect(mockPush).toHaveBeenCalledWith(ACCOUNT);
   expect(insert).not.toHaveBeenCalled();
 });
 

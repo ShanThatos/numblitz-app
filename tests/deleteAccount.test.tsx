@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { ACCOUNT } from "~/lib/account";
 import DeleteAccountScreen from "../app/profile/delete";
 
 const mockSend = jest.fn(() =>
@@ -87,5 +88,5 @@ test("asks for a new code when the last one was too long ago", async () => {
 test("is not for accounts without a parent's email", async () => {
   mockEmail = null;
   await render(<DeleteAccountScreen />);
-  expect(mockRedirect).toHaveBeenCalledWith("/profile");
+  expect(mockRedirect).toHaveBeenCalledWith(ACCOUNT);
 });

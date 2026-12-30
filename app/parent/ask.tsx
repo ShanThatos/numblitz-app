@@ -16,6 +16,7 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import useGoBack from "~/hooks/use-go-back";
+import { ACCOUNT } from "~/lib/account";
 import { supabase } from "~/lib/clients";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Link, Redirect } from "expo-router";
@@ -50,7 +51,7 @@ const WayOut = ({
     <View className="flex-row flex-wrap items-center gap-x-6">
       <TextLink onPress={onSignOut}>Sign Out</TextLink>
       {isOlder && (
-        <Link href="/profile">
+        <Link href={ACCOUNT}>
           <Text className="text-[15px] text-soft underline">
             Account Settings
           </Text>
@@ -148,7 +149,7 @@ export default function AskParentScreen() {
   };
 
   if (!session && !loading)
-    return <Redirect href={isLeaving ? "/" : "/profile"} />;
+    return <Redirect href={isLeaving ? "/" : ACCOUNT} />;
   if (!yes.data || !profile.data) {
     return (
       <View className="flex-1 bg-page">

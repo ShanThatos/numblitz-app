@@ -6,6 +6,7 @@ import { useSession } from "~/components/contexts/session";
 import { TrickPlaceholder } from "~/components/screens/trick/TrickPlaceholder";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
+import { ACCOUNT } from "~/lib/account";
 import { loadPageData } from "~/lib/site/pageData";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -69,7 +70,7 @@ export default function TrickRoute() {
         session
           ? undefined
           : () => {
-              router.push("/profile");
+              router.push(ACCOUNT);
             }
       }
       onSeeMembership={() => {

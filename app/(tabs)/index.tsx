@@ -14,6 +14,7 @@ import { SearchLink } from "~/components/screens/home/SearchLink";
 import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
 import { Topics, Twin } from "~/components/screens/home/Topics";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
+import { ScrollsUp } from "~/components/screens/sections/ScrollsUp";
 import { BandPage } from "~/components/ui/BandPage";
 import { Loading } from "~/components/ui/Loading";
 import { Logo } from "~/components/ui/Logo";
@@ -21,8 +22,10 @@ import { Appear } from "~/components/ui/motion";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
+import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { loadPageData } from "~/lib/site/pageData";
+import { useColors } from "~/lib/theme";
 import {
   ScrollView,
   ScrollViewInstance,
@@ -30,6 +33,7 @@ import {
   View,
   ViewInstance,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { GenerateMetadataFunction } from "expo-router/server";
 
@@ -42,12 +46,16 @@ export const generateMetadata: GenerateMetadataFunction = async () => {
 export default function HomeScreen() {
   useStatusBar("coral");
   const wide = useWideScreen();
+  const hasTopBar = useTopBar();
+  const insets = useSafeAreaInsets();
+  const colors = useColors();
   const { width } = useWindowDimensions();
   const { families: all, best, failed, refresh } = useFamilies();
   // At most one drawer of each tab is open (the owner's wish).
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
   const scroll = useRef<ScrollViewInstance>(null);
+  const topics = useRef<ScrollViewInstance>(null);
   const top = useRef<ViewInstance>(null);
   const drawers = useRef(new Map<string, ViewInstance>());
   const [picked, setPicked] = useState<LearnTab>("mental");
@@ -103,7 +111,25 @@ export default function HomeScreen() {
       families?.find(({ name }) => name === open[tab]) ?? families?.[0];
     return (
       <View className="flex-1 bg-page">
-        <View className="bg-coral">
+        <ScrollsUp scroll={topics} />
+        <View
+          className="bg-coral"
+          style={{ paddingTop: hasTopBar ? 0 : insets.top }}
+        >
+          {!hasTopBar && (
+            <View className="mx-auto w-full max-w-[1280px] flex-row items-center gap-3 px-9 pb-4 pt-2">
+              <Logo size={36} />
+              <Text
+                role="heading"
+                aria-level={1}
+                className="flex-1 text-[28px] leading-9 tracking-tight text-ink font-bold"
+              >
+                Learn
+              </Text>
+              <SearchLink className="h-[50px] w-[320px]" />
+              <AccountButton color={colors.ink} className="-mr-2.5" />
+            </View>
+          )}
           <View className="mx-auto w-full max-w-[1280px] flex-row items-end justify-between px-9">
             <LearnTabs wide tabs={tabs} selected={tab} onSelect={setPicked} />
             <View className="pb-2">
@@ -116,7 +142,8 @@ export default function HomeScreen() {
             <View className="flex-1 flex-row gap-8">
               <ScrollView
                 className="max-w-[310px] flex-1"
-                contentContainerClassName="gap-1 pb-8 pt-7"
+                contentContainerClassName="gap-1 pt-7"
+                contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
                 showsVerticalScrollIndicator={false}
               >
                 {suggestion && <SuggestionCard large suggestion={suggestion} />}
@@ -132,9 +159,11 @@ export default function HomeScreen() {
                 ))}
               </ScrollView>
               <ScrollView
+                ref={topics}
                 key={selected.name}
                 className="flex-1"
-                contentContainerClassName="pb-8 pt-7"
+                contentContainerClassName="pt-7"
+                contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
               >
                 <View className="gap-4 rounded-[24px] bg-pale p-6">
                   <Text

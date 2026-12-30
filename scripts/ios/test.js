@@ -253,7 +253,7 @@ const scrollTo = async (wanted) => {
     const elements = await phone.elements();
     const found = phone.pick(elements, wanted);
     const bar = elements.find(
-      (x) => x.type === "Link" && x.label === "Compete",
+      (x) => x.type === "Button" && x.label === "Compete",
     );
     const end = bar && bar.y > phone.screen.height / 2 ? bar.y : Infinity;
     if (found && found.y + found.height < end) return;
@@ -402,7 +402,9 @@ const main = async () => {
       // A short page ends just above the bar, and doesn't hide its last line.
       const policy = await phone.find("Privacy Policy");
       const bar = await phone.find("Compete");
-      expect(policy.y + policy.height <= bar.y, "the bar covers the footer");
+      // On an iPad the bar is on top.
+      const end = bar.y > phone.screen.height / 2 ? bar.y : Infinity;
+      expect(policy.y + policy.height <= end, "the bar covers the footer");
     }
     await phone.tap("Learn");
     await phone.tapWhenStill("Concepts");
@@ -748,7 +750,9 @@ const main = async () => {
     await phone.find("Test Learner");
     await sleep(500);
     phone.shot("account");
-    await phone.tap("Progress");
+    // It covers the bar.
+    await phone.tap("Back");
+    await phone.tapWhenStill("Progress");
     await scrollTo(/^Quizzes/);
     await phone.tapWhenStill(/^Quizzes/);
     await scrollTo(/^85%/);
@@ -766,7 +770,7 @@ const main = async () => {
     await phone.tap("Dark");
     await sleep(800);
     phone.shot("dark account");
-    await phone.tap("Learn");
+    await phone.tap("Back");
     await phone.find(HOME);
     await openFirstDrawer(`${ELEVEN}, done`);
     phone.shot("dark home");
@@ -1109,6 +1113,107 @@ const main = async () => {
     phone.shot("account of a member");
     await phone.waitGone("See More");
   });
+
+  await check("print a test and share it", async () => {
+    await phone.tap("Tests");
+    await scrollTo("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print a New Test");
+    await until("the test", () => contest.state.prints.length === 1);
+    const [{ id }] = contest.state.prints;
+    const code = id.slice(0, 5).toUpperCase();
+    // The app stores the PDFs once they are drawn, and never opens one by itself.
+    await until("the PDFs", () => contest.state.printFiles[id]?.test);
+    await sleep(1000);
+    phone.shot("a new print");
+    await phone.saveTree("a new print");
+    await scrollTo(`Test, ${code}`);
+    await phone.tapWhenStill(`Test, ${code}`);
+    await phone.find(/^Print$/);
+    await phone.find("Save to Files");
+    await sleep(1000);
+    phone.shot("share screen");
+    await phone.saveTree("share screen");
+    await phone.launch();
+    await phone.tap("Tests");
+    await scrollTo("Print Tests and Quizzes");
+    await phone.tapWhenStill("Print Tests and Quizzes");
+    await scrollTo(`Delete test ${code}`);
+    await phone.tapWhenStill(`Delete test ${code}`);
+    await phone.find("Delete this test and its PDFs?");
+    await sleep(500);
+    phone.shot("delete a print");
+    await phone.tap("Delete");
+    await until("deleting", () => contest.state.prints.length === 0);
+    await phone.waitGone("Your Prints");
+  });
+
+  // Lying down, an iPad has other layouts, such as the topics in a list of their own.
+  const lyingDown = async (run) => {
+    const turn = async (orientation) => {
+      if (!phone.isTablet()) return;
+      await phone.call("POST", `${phone.session}/orientation`, { orientation });
+      await sleep(1500);
+    };
+    await turn("LANDSCAPE");
+    try {
+      await run();
+    } catch (error) {
+      // The picture of a failure is taken after turning back.
+      phone.shot("FAIL lying down");
+      await phone.saveTree("FAIL lying down");
+      throw error;
+    } finally {
+      await turn("PORTRAIT");
+    }
+  };
+
+  await check("a section goes back to its top", () =>
+    lyingDown(async () => {
+      await phone.tap("Concepts");
+      await sleep(800);
+      const placeOf = async () => {
+        const all = await phone.elements();
+        return all.find((x) => x.label === "Place Value & Rounding")?.y;
+      };
+      if (!phone.isTablet()) await phone.tap(/^Arithmetic/);
+      await sleep(800);
+      const before = await placeOf();
+      await phone.scroll();
+      await sleep(800);
+      const scrolled = await placeOf();
+      expect(before !== scrolled, "the page didn't scroll");
+      await phone.tap("Learn");
+      await sleep(1500);
+      phone.shot("back at the top");
+      const after = await placeOf();
+      expect(after === before, `it was at ${before} and is at ${after}`);
+    }),
+  );
+
+  await check("the keyboard doesn't cover the tutor's box", () =>
+    lyingDown(async () => {
+      await phone.tap("Tutor");
+      await phone.find("What are you working on?");
+      await sleep(800);
+      const boxIn = (all) => all.find(({ type }) => type === "TextView");
+      await phone.tapElement(boxIn(await phone.elements()));
+      await phone.waitUntil("the box above the keyboard", (all) => {
+        const keys = all.filter(({ type }) => type === "Key");
+        const box = boxIn(all);
+        // The driver doesn't turn the keyboard with the iPad: there its x counts from the bottom.
+        const { height } = all[0];
+        const tops = keys.map((key) =>
+          phone.isTablet() ? height - key.x - key.width : key.y,
+        );
+        return (
+          box && keys.length > 0 && box.y + box.height <= Math.min(...tops)
+        );
+      });
+      await sleep(800);
+      phone.shot("tutor with the keyboard");
+    }),
+  );
 
   await check("math tutor of a member", async () => {
     const sentPhoto = () => tutor.state.sentPhoto;

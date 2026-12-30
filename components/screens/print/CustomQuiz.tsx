@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useMaySell } from "~/api/membership";
 import { MOST_QUIZ_TOPICS, NewPrint, PrintedQuiz } from "~/api/prints";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
@@ -54,6 +55,8 @@ export const CustomQuiz = ({
 
 /** For everyone else: one ready-made quiz, the same for all. */
 export const SampleQuiz = () => {
+  // An app that can't sell the membership doesn't speak of it.
+  const maySell = useMaySell();
   const save = useMutation({
     mutationFn: async () => {
       const { default: sample } = await import("~/lib/print/samples/quiz.json");
@@ -63,13 +66,13 @@ export const SampleQuiz = () => {
         { ...quiz, topics } as unknown as PrintedQuiz,
         sample.topics as unknown as PaperTopic[],
       );
-      download("quiz-sample", pdf);
+      await download("quiz-sample", pdf);
     },
   });
   return (
     <View className="gap-3">
       <Text className="text-lg leading-7">
-        {`Members pick up to ${MOST_QUIZ_TOPICS.toString()} topics and how many problems of each. The quiz comes with their explanations and an answer key.`}
+        {`${maySell ? `Members pick up to ${MOST_QUIZ_TOPICS.toString()} topics and how many problems of each. ` : ""}The quiz comes with explanations of its topics and an answer key.`}
       </Text>
       <Button
         loading={save.isPending}

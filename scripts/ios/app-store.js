@@ -111,12 +111,8 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- Learn has three parts now: mental math, concepts and problem solving, with more than 100 topics.
-- For members: weekly competitions in number sense and general math, for grades 3 to 8.
-- General math questions can have drawings, such as triangles, clocks and graphs.
-- After a test, go over every question and see how to solve it.
-- For members: an AI math tutor. Type a problem or take a photo of it, and it guides you to the answer.
-- A new look, and an easier keypad.`;
+const WHATS_NEW = `- The app feels more at home on your iPhone and iPad, with a new tab bar.
+- For members: make tests and custom quizzes to print, save or AirDrop.`;
 
 // Apple changes the name, subtitle, description and keywords only with a new version.
 const NAME = "NumBlitz: Competition Math";

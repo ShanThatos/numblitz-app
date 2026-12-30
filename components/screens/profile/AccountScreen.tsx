@@ -1,0 +1,63 @@
+import { useSession } from "~/components/contexts/session";
+import { SectionPage } from "~/components/screens/sections/SectionPage";
+import { IconButton } from "~/components/ui/IconButton";
+import { PrivacyLink } from "~/components/ui/PrivacyLink";
+import { Text } from "~/components/ui/Text";
+import useGoBack from "~/hooks/use-go-back";
+import { useRouter } from "expo-router";
+import { ChevronLeft } from "lucide-react-native";
+import { View } from "react-native";
+import { AccountSettings } from "./AccountSettings";
+import { SignInChoices } from "./SignInChoices";
+
+const SignIn = () => (
+  <View className="gap-4 rounded-[18px] bg-pale p-5">
+    <View className="gap-1">
+      <Text
+        role="heading"
+        aria-level={2}
+        className="text-center text-xl leading-7 font-bold"
+      >
+        Sign Up or Sign In
+      </Text>
+      <Text className="text-center leading-[22px]">
+        New here? A parent’s permission comes next.
+      </Text>
+    </View>
+    <SignInChoices />
+    <PrivacyLink className="self-center" />
+  </View>
+);
+
+/** Who the account is for, and its settings. Scores are under Progress. */
+export function AccountScreen() {
+  const router = useRouter();
+  const { session, loading } = useSession();
+  // Back goes to the section before, or to a page such as the results of a quiz, which lead here to keep
+  // the score.
+  const goBack = useGoBack("/");
+  return (
+    <SectionPage
+      narrow
+      title="Account"
+      hasAccountButton={false}
+      before={
+        <IconButton
+          icon={ChevronLeft}
+          label="Back"
+          className="-ml-2"
+          onPress={goBack}
+        />
+      }
+    >
+      <View className="gap-7">
+        {!session && !loading && <SignIn />}
+        <AccountSettings
+          onDeleted={() => {
+            router.dismissTo("/");
+          }}
+        />
+      </View>
+    </SectionPage>
+  );
+}

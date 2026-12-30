@@ -1,6 +1,7 @@
-import { ReactNode, RefObject } from "react";
+import { ReactNode, RefObject, useRef } from "react";
+import { ScrollsUp } from "~/components/screens/sections/ScrollsUp";
 import useStatusBar from "~/hooks/use-status-bar";
-import useWideScreen from "~/hooks/use-wide-screen";
+import useTopBar from "~/hooks/use-top-bar";
 import { cn } from "~/lib/utils";
 import { RefreshControl, ScrollViewInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -39,7 +40,9 @@ export function BandPage({
   width = "max-w-[640px]",
 }: BandPageProps) {
   useStatusBar("coral");
-  const wide = useWideScreen();
+  const hasTopBar = useTopBar();
+  const own = useRef<ScrollViewInstance>(null);
+  const page = scroll ?? own;
   const insets = useSafeAreaInsets();
   const column = cn("mx-auto w-full px-4", width);
   const refreshControl = onRefresh && (
@@ -51,12 +54,13 @@ export function BandPage({
   );
   return (
     <View className="flex-1 bg-page">
-      {/* Keeps the page from sliding under the phone's clock. */}
-      <View className="bg-coral" style={{ height: insets.top }} />
+      {isSection && <ScrollsUp scroll={page} />}
       <PageScroll
-        ref={scroll}
+        ref={page}
         className="flex-1"
         contentContainerClassName="grow"
+        style={{ marginTop: insets.top }}
+        contentContainerStyle={isSection && { paddingBottom: insets.bottom }}
         refreshControl={refreshControl}
         {...FORMS}
       >
@@ -66,8 +70,15 @@ export function BandPage({
           <View className={cn(column, "pb-5 pt-2")}>{panel}</View>
         </View>
         <View className={cn(column, "pb-10 pt-5")}>{children}</View>
-        {isSection && !wide && <SmallPrint className="mt-auto px-4 pb-5" />}
+        {isSection && !hasTopBar && (
+          <SmallPrint className="mt-auto px-4 pb-5" />
+        )}
       </PageScroll>
+      {/* Keeps the page from sliding under the phone's clock. */}
+      <View
+        className="absolute left-0 right-0 top-0 bg-coral"
+        style={{ height: insets.top }}
+      />
       {footer && (
         <View
           className="border-t border-line bg-page"

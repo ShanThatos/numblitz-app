@@ -7,7 +7,7 @@ import { useTopicSearch } from "~/components/screens/search/SearchResults";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { Drawer, Sheet, Turn } from "~/components/ui/motion";
+import { Drawer, Sheet, Turn, useSheetInsets } from "~/components/ui/motion";
 import { PageScroll } from "~/components/ui/PageScroll";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { fontFamily, Text } from "~/components/ui/Text";
@@ -21,7 +21,6 @@ import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
 import { Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Choice } from "./Choice";
 
 /** Such as "30 problems". */
@@ -210,7 +209,7 @@ export const TopicPicker = ({
   ...picking
 }: Picking & { open: boolean; onClose: () => void }) => {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
+  const insets = useSheetInsets();
   const wide = useWideScreen();
   const { level, setLevel } = useLevel();
   const { families, failed, refresh } = useFamilies();
@@ -277,7 +276,7 @@ export const TopicPicker = ({
       <View
         className={cn(
           "flex-1 bg-page",
-          wide && "rounded-[22px] border border-line",
+          wide && "web:rounded-[22px] web:border web:border-line",
         )}
         style={{ paddingTop: insets.top }}
       >

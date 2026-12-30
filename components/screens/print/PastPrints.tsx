@@ -10,7 +10,7 @@ import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Trash2 } from "lucide-react-native";
-import { StyleSheet, View } from "react-native";
+import { Alert, Platform, StyleSheet, View } from "react-native";
 import { AllPrints } from "./AllPrints";
 import { detailsOf, FileButtons, kindOf, nameOf } from "./PrintInfo";
 import { NewPrintState } from "./use-new-print";
@@ -31,6 +31,23 @@ const PrintRow = ({
   const [isAsking, setIsAsking] = useState(false);
   const remove = useDeletePrints();
   const kind = kindOf(print);
+  const question = `Delete this ${kind} and its PDFs?`;
+  const askToDelete = () => {
+    if (Platform.OS === "web") {
+      setIsAsking(!isAsking);
+      return;
+    }
+    Alert.alert(question, "You can’t undo this.", [
+      { text: "Keep", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => {
+          remove.mutate([print.id]);
+        },
+      },
+    ]);
+  };
   return (
     <View className="gap-2 py-3 pl-4 pr-3">
       <View className="flex-row items-start gap-2">
@@ -48,14 +65,12 @@ const PrintRow = ({
           color={colors.soft}
           disabled={isMaking}
           className={cn("-mr-1 -mt-1.5", isMaking && "opacity-0")}
-          onPress={() => {
-            setIsAsking(!isAsking);
-          }}
+          onPress={askToDelete}
         />
       </View>
       {isAsking ? (
         <View className="gap-2">
-          <Text>{`Delete this ${kind} and its PDFs? You can’t undo this.`}</Text>
+          <Text>{`${question} You can’t undo this.`}</Text>
           <View className="flex-row gap-2">
             <Button
               small
