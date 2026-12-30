@@ -1146,6 +1146,12 @@ const main = async () => {
       "the app sent a message twice",
     );
 
+    // What was answered doesn't come back into the box.
+    await phone.waitUntil("an empty box", (elements) => {
+      const box = elements.find(({ type }) => type === "TextView");
+      return box && !/^6/.test(box.value ?? "");
+    });
+
     await write("is 91 prime");
     await phone.tap("Send");
     await phone.find("Start a New Chat");
@@ -1153,6 +1159,10 @@ const main = async () => {
     phone.shot("tutor asks for a new chat");
     await phone.tap("Start a New Chat");
     await until("the new chat", () => tutor.state.chats.length === 2);
+    expect(
+      tutor.state.chats[0].messages[0].text.toLowerCase() === "is 91 prime",
+      `the new chat began with "${tutor.state.chats[0].messages[0].text}"`,
+    );
     await phone.waitGone("Start a New Chat");
     await phone.find(tutor.RECTANGLE.about);
 

@@ -186,6 +186,11 @@ export const useSay = (onStart: (chat: string) => void) => {
     const tutor = client.getQueryData<Tutor>(keyOf(id));
     return tutor?.access === "open" ? tutor.chat : null;
   };
+  /** As the server has it, or undefined if it can't say. */
+  const saved = async (id: string) => {
+    const tutor = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
+    return tutor?.access === "open" ? tutor.chat : undefined;
+  };
   const keep = (key: string, chat: TutorChat | null) =>
     client.setQueryData(keyOf(key), {
       access: "open",
@@ -204,6 +209,14 @@ export const useSay = (onStart: (chat: string) => void) => {
         ...(isNew ? { id } : { chat: id }),
         text,
         photo,
+      }).catch(async (error: unknown) => {
+        // The message may have arrived although its answer got lost, such as when the phone went to sleep.
+        const chat =
+          error instanceof TournamentRefusal ? null : await saved(id);
+        const count = known(id)?.messages.length ?? 0;
+        if (!chat || chat.messages.length < count) throw error;
+        if (chat.messages.at(-1)?.failed) throw error;
+        return chat;
       }),
     onMutate: ({ id, text, photo }) => {
       const before = known(id);
@@ -243,8 +256,8 @@ export const useSay = (onStart: (chat: string) => void) => {
       keep("latest", chat);
     },
     onError: async (_error, { id, photo }, before) => {
-      const saved = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
-      const chat = saved?.access === "open" ? saved.chat : before;
+      const now = await saved(id);
+      const chat = now === undefined ? before : now;
       if (chat?.messages.at(-1)?.failed) keepPhoto(chat, photo);
       // Without a chat, it is as if it never began.
       keep(id, chat ?? null);
