@@ -84,6 +84,71 @@ const readStep = (source, rightToLeft) => {
   return step;
 };
 
+/** "a:4" is a number that the mark a belongs to. */
+const readPart = (source) => {
+  const [, on, text] = /^(?:([a-z]*):)?(.*)$/.exec(source);
+  return { text, ...(on && { on }) };
+};
+
+/** The problem of a pattern: "a:4 b:2/5" has one box for the fraction, "a:5/b:9" one for each half. */
+const readPattern = (source) => ({
+  numbers: source.split(" ").map((part) => {
+    if (part.startsWith("^")) return { text: part.slice(1), isRaised: true };
+    const [top, bottom] = part.split("/").map(readPart);
+    if (!bottom) return top;
+    if (/\/[a-z]*:/.test(part)) return { top, bottom };
+    const { text, on } = top;
+    return { top: { text }, bottom, ...(on && { on }) };
+  }),
+  marks: [],
+});
+
+/** "a below : Add to 10", or "b above > : 1 less" with an arrow to the last number. */
+const readMark = (source) => {
+  const [where, label] = split(source);
+  const found = /^([a-z]) (above|below)( >)?$/.exec(where);
+  if (!found) complain(`what is "mark ${source}"?`);
+  const [, name, side, arrow] = found ?? [];
+  return {
+    name,
+    label,
+    ...(side === "below" && { isBelow: true }),
+    ...(arrow && { hasArrow: true }),
+  };
+};
+
+const patternText = ({ numbers }) =>
+  numbers
+    .map(({ text, isRaised, top, bottom }) =>
+      top ? `${top.text}/${bottom.text}` : isRaised ? `^${text}` : text,
+    )
+    .join("");
+
+/** The pattern has to show the problem beside the steps, or how it starts. */
+const checkPattern = ({ pattern, picture, source = "" }) => {
+  const shown = patternText(pattern);
+  const problem = source.replace(/[{}\s]/g, "");
+  if (
+    shown.endsWith("…")
+      ? !problem.startsWith(shown.slice(0, -1))
+      : shown !== problem
+  ) {
+    complain(`the pattern shows ${shown}, not ${problem}`);
+  }
+  if (picture) complain("a pattern and a picture are too much");
+  const used = pattern.numbers
+    .flatMap(({ on = "", top, bottom }) => [
+      on,
+      top?.on ?? "",
+      bottom?.on ?? "",
+    ])
+    .join("");
+  const names = pattern.marks.map(({ name }) => name);
+  if ([...new Set(used)].sort().join() !== names.sort().join()) {
+    complain(`the marks of the pattern ${shown} don't fit its numbers`);
+  }
+};
+
 /** Fills the answer's boxes with the digits that the steps write. */
 const addTiles = (worked, rightToLeft) => {
   const steps = worked.steps.filter((step) => step.written);
@@ -152,6 +217,10 @@ const read = (source) => {
         const [name, caption] = rest.split(" : ");
         section.picture = name;
         if (caption) section.caption = words(caption);
+      } else if (key === "pattern") section.pattern = readPattern(rest);
+      else if (key === "mark") {
+        if (section.pattern) section.pattern.marks.push(readMark(rest));
+        else complain(`"${line}" needs a "pattern" line above it`);
       } else if (key === "learn") {
         (section.learn ??= []).push({ title: rest, text: [] });
       } else if (["say", "show", "box"].includes(key)) {
@@ -200,6 +269,9 @@ const read = (source) => {
         worked = start(rest);
         Object.assign(section, worked);
         worked = section;
+        Object.defineProperty(section, "source", {
+          value: split(rest, " ==> ")[0],
+        });
       } else if (key === "+") {
         const [when, example] = split(rest);
         worked = { when: words(when), ...start(example) };
@@ -542,6 +614,7 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
     if (!lesson.idea) complain("no idea");
     for (const section of lesson.sections) {
       const label = section.label ?? "";
+      if (section.pattern) checkPattern(section);
       const titles = section.learn?.map(({ title }) => title) ?? [];
       for (const title of [label, section.table?.title ?? "", ...titles]) {
         const right = titleCase(title);

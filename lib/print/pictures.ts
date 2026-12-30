@@ -305,9 +305,9 @@ const findParts = (node: ReactNode): Partial<PaperPicture> =>
     return { ...found, ...findParts(contentsOf(type, props)) };
   }, {});
 
-/** The picture of this name, or null if there is none. */
-export const paperPicture = (name: string): PaperPicture | null => {
-  const picture = PICTURES[name];
+/** The picture of this name or element, or null if there is none. */
+export const paperPicture = (name: ReactNode): PaperPicture | null => {
+  const picture = typeof name === "string" ? PICTURES[name] : name;
   if (!isValidElement(picture)) return null;
   if (picture.type === NeighborSums) return neighborSums();
   if (picture.type === PlaceValues) return placeValues();
@@ -315,6 +315,8 @@ export const paperPicture = (name: string): PaperPicture | null => {
     return columns(picture.props as Props<typeof Columns>);
   const { width, height, draw, ...rest } = findParts(picture);
   if (!width || !height || !draw)
-    throw new Error(`paper can't show the picture ${name}`);
+    throw new Error(
+      `paper can't show the picture ${typeof name === "string" ? name : "made for a page"}`,
+    );
   return { ...rest, width, height, draw };
 };

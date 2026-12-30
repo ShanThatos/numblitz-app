@@ -388,6 +388,11 @@ inside Long sums that cancel
 find series, telescoping series
 ## Sums
 find partial fractions
+pattern 1/a:2 + 1/b:6 + 1/c:12 + 1/d:20
+mark a below : 1 × 2
+mark b below : 2 × 3
+mark c below : 3 × 4
+mark d below : 4 × 5
 = $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$
 = $\frac{1}{a \times b} + \dots + \frac{1}{y \times z} = \frac{\text{how many fractions}}{a \times z}$
 when All numerators are the same, and the denominators link up in equal steps, like 1 × 2, 2 × 3, 3 × 4
@@ -523,6 +528,9 @@ tip No whole numbers fit? Use the quadratic formula. With only 1s, $x = 1 + \fra
 # fibonacci_sums
 > In a Fibonacci sequence, each number is the sum of the two before it. Add a long one without adding every number.
 find Fibonacci numbers, Lucas numbers
+pattern a:3 + ab:5 + b:8 + 13 + …
+mark a above : Add to 8
+mark b below : Add to 13
 = Sum = number two places later − second number
 when Each number is the sum of the two before it. Check that first
 ? 3 + 5 + 8 + 13 + 21 + 34 + 55 + 89 ==> 228

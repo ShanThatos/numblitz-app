@@ -28,6 +28,26 @@ export interface Lesson {
   find?: string[];
 }
 
+/** A digit, number or sign. `on` has the names of the marks that it belongs to. */
+export interface PatternPart {
+  text: string;
+  on?: string;
+}
+
+/** A problem, with marks on what makes its trick work. */
+export interface LessonPattern {
+  numbers: (
+    | (PatternPart & { isRaised?: boolean })
+    | { top: PatternPart; bottom: PatternPart; on?: string }
+  )[];
+  marks: {
+    name: string;
+    label: string;
+    isBelow?: boolean;
+    hasArrow?: boolean;
+  }[];
+}
+
 export interface LessonSection extends WorkedProblem {
   /** The name on the tab, when there are more sections. */
   label?: string;
@@ -35,6 +55,8 @@ export interface LessonSection extends WorkedProblem {
   find?: string[];
 
   // The trick at a glance.
+  /** How to recognize the problem, where that is the hard part. Above the formula. */
+  pattern?: LessonPattern;
   /** Each on a line of its own. */
   formula?: string[];
   /** The parts of the answer, from left to right. */
