@@ -41,7 +41,10 @@ const mockGoBack = jest.fn();
 jest.mock("~/hooks/use-go-back", () => () => mockGoBack);
 jest.mock("~/hooks/use-status-bar", () => jest.fn());
 jest.mock("~/components/contexts/session", () => ({
-  useSession: () => ({ session: { user: { id: "5" } }, loading: false }),
+  useSession: () => ({
+    session: { user: { id: "5", email: "me@x.test" } },
+    loading: false,
+  }),
   useUser: () => undefined,
 }));
 const mockSignOut = jest.fn(() => Promise.resolve());
@@ -106,7 +109,9 @@ test("an adult gets a code for their own email, and confirms their age with it",
   mockYes = { state: "none", email: null, waits: true };
   const page = await render(<AskParentScreen />);
   await fireEvent.press(screen.getByText("I’m Over 18 and Using It Myself"));
-  await fireEvent.changeText(screen.getByLabelText("Your Email"), "me@x.test");
+  // Only the address of the account, which nobody can change here.
+  screen.getByText("me@x.test");
+  expect(screen.queryByLabelText(/Email/)).toBeNull();
   await fireEvent.press(screen.getByText("Email the Code"));
   expect(mockAsk).toHaveBeenCalledWith("me@x.test", true);
   mockYes = {
@@ -122,6 +127,8 @@ test("an adult gets a code for their own email, and confirms their age with it",
   await fireEvent.changeText(screen.getByLabelText("Code"), "123456");
   await fireEvent.press(screen.getByText("Confirm"));
   expect(mockEnter).toHaveBeenCalledWith("7", "123456");
+  await fireEvent.press(screen.getByText("Ask a Parent Instead"));
+  screen.getByLabelText("Parent’s Email");
 });
 
 test("takes the parent's code", async () => {
