@@ -2,6 +2,8 @@
 // in numblitz-server gives. Its words are made up here, so no AI is asked.
 const crypto = require("node:crypto");
 
+const { CODE } = require("./contest");
+
 const RECTANGLE = {
   about:
     "A rectangle. Its width is w. Its length is cut into three pieces, and each is w.",
@@ -137,7 +139,7 @@ const say = ({ chat: id, id: newId, text, photo }) => {
 /** Undefined for a request that it doesn't know. */
 const handle = async (
   route,
-  { params, body, signedIn, isMember, hasPermission },
+  { params, body, signedIn, isMember, hasPermission, parentEmail },
 ) => {
   const access =
     !signedIn || !isMember ? "member" : hasPermission ? "open" : "permission";
@@ -151,6 +153,15 @@ const handle = async (
         }),
       },
     };
+  }
+  // For every account whose parent gave an address, also without the tutor.
+  if (signedIn && parentEmail) {
+    if (route === "POST /delete/code")
+      return { json: { id: "code-1", email: parentEmail } };
+    if (route === "POST /delete/enter")
+      return body.code === CODE
+        ? { json: {} }
+        : { status: 422, json: { detail: "This code isn't right" } };
   }
   if (access !== "open") return undefined;
   switch (route) {

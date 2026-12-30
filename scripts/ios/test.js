@@ -8,7 +8,7 @@
 // --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
 // --only=<words> runs the checks whose names match, such as --only="search|dark".
 // Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a family signs up" to "grade 4 student", and the last five about updates.
+// "a family signs up" to "delete the account with a parent's code", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const backend = require("./backend");
@@ -128,10 +128,11 @@ const tapKeyboard = async (digits) => {
 };
 
 // The drawer that has a trick now. Drawers get new names without a release.
-const drawerOf = async (title) => {
+const drawerOf = async (title, headers) => {
   const [[trick], drawers] = await Promise.all([
     backend.realJson(
       `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
+      { headers },
     ),
     backend.realJson("/rest/v1/trick_families?select=name,display_name"),
   ]);
@@ -612,6 +613,57 @@ const main = async () => {
     await phone.find("Get 5 in a row");
     await phone.tap("Done");
     await phone.find("5-Minute Quiz");
+  });
+
+  await check("an estimate within 5% is right", async () => {
+    const drawer = await drawerOf("Estimating Sums", {
+      "x-numblitz-estimates": "1",
+    });
+    await phone.tapWhenStill(drawer);
+    await scrollTo("Estimating Sums");
+    await phone.tapWhenStill("Estimating Sums");
+    await phone.find("Practice");
+    await sleep(1000);
+    phone.shot("page about estimating");
+    const before = state.quizzes.length;
+    await phone.tap("Practice");
+    await phone.find("Show Me How");
+    await until("the problems", () => state.quizzes.length > before);
+    const [{ exact }] = state.quizzes.at(-1).problems;
+    await pressKeys([...String(Math.round(exact * 1.04))]);
+    await phone.tap("Check");
+    await phone.find(/^Right! It is about/);
+    phone.shot("estimate");
+  });
+
+  await check("feedback with the keyboard open", async () => {
+    await phone.tap("Tests");
+    await phone.tap("Feedback");
+    await phone.find("Send Feedback");
+    let box;
+    await phone.waitUntil("the box for feedback", (all) => {
+      box = all.find(({ type }) => type === "TextView");
+      return box;
+    });
+    await phone.tapElement(box);
+    await phone.waitUntil("the button above the keyboard", (all) => {
+      const button = phone.pick(all, "Send");
+      const keys = all.filter(({ type }) => type === "Key");
+      return (
+        button &&
+        keys.length > 0 &&
+        button.y + button.height <= Math.min(...keys.map(({ y }) => y))
+      );
+    });
+    await sleep(800);
+    await phone.type("More tricks");
+    await sleep(500);
+    phone.shot("feedback with the keyboard");
+    await phone.tap("Send");
+    await phone.find("Thank you! We read all feedback.");
+    phone.shot("feedback sent");
+    expect(state.feedback.length === 1, "the feedback didn't arrive");
+    await phone.tap("Done");
   });
 
   await check("quiz with every answer right, then sign in", async () => {
@@ -1248,6 +1300,25 @@ const main = async () => {
       phone.shot(`Absolute Value question ${number}`);
       await phone.tap(/^(Enter|Skip)$/);
     }
+  });
+
+  await check("delete the account with a parent's code", async () => {
+    state.parentEmail = "parent@example.com";
+    const before = state.accountsDeleted;
+    await phone.tap("Account");
+    await scrollTo("Delete Account");
+    await phone.tap("Delete Account");
+    await phone.find("Delete Account?");
+    phone.shot("delete with a code");
+    await phone.tap("Email the Code");
+    await phone.fillBox("Code", contest.CODE);
+    phone.shot("code to delete the account");
+    // Closes the keyboard.
+    await phone.tap("Check the Parent’s Email");
+    await sleep(800);
+    await phone.tap("Delete Account");
+    await phone.find(HOME);
+    expect(state.accountsDeleted === before + 1, "the account wasn't deleted");
   });
 
   // Expo sends new code to installed apps. An app fetches it when it is opened
