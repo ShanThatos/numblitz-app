@@ -1201,10 +1201,13 @@ const main = async () => {
       await phone.waitUntil("the box above the keyboard", (all) => {
         const keys = all.filter(({ type }) => type === "Key");
         const box = boxIn(all);
+        // The driver doesn't turn the keyboard with the iPad: there its x counts from the bottom.
+        const { height } = all[0];
+        const tops = keys.map((key) =>
+          phone.isTablet() ? height - key.x - key.width : key.y,
+        );
         return (
-          box &&
-          keys.length > 0 &&
-          box.y + box.height <= Math.min(...keys.map(({ y }) => y))
+          box && keys.length > 0 && box.y + box.height <= Math.min(...tops)
         );
       });
       await sleep(800);
