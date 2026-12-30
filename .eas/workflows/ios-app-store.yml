@@ -18,9 +18,9 @@ jobs:
     name: App Store version
     runs_on: linux-medium
     env:
-      SUBMIT_VERSION: ""
-      SUBMIT_BUILD: ""
-      SUBMIT_NOTE: ""
+      SUBMIT_VERSION: "1.5.1"
+      SUBMIT_BUILD: "16"
+      SUBMIT_NOTE: "763ff460-deba-418f-ba52-0c43f5251071"
       SUBMIT_MEMBERSHIP: ""
       PROMOTE: ""
       RELEASE: ""

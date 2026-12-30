@@ -111,8 +111,9 @@ async function inspect(apple, context) {
   );
 }
 
-const WHATS_NEW = `- The app feels more at home on your iPhone and iPad, with a new tab bar.
-- For members: make tests and custom quizzes to print, save or AirDrop.`;
+const WHATS_NEW = `- Math tutor: paste a picture of a problem right into your message.
+- More topics show how to recognize a problem.
+- Long answers and new chats are easier to read, plus small fixes.`;
 
 // Apple changes the name, subtitle, description and keywords only with a new version.
 const NAME = "NumBlitz: Competition Math";
