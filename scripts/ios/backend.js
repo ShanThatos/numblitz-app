@@ -67,6 +67,10 @@ const state = {
   // Whether the app may sell the membership, and Apple's number of what it sold.
   sells: false,
   purchase: null,
+  // With one, deleting the account takes a code from there.
+  parentEmail: null,
+  // What people wrote to us.
+  feedback: [],
   // Requests the app made that this file does not know.
   unknown: [],
 };
@@ -327,16 +331,21 @@ const handle = async (request, body) => {
     return { json: state.isNewAccount };
   }
 
-  // As for an account without a parent's email, so that deleting it takes no code.
   if (
     signedIn &&
     ["my_parent_email", "my_deletion_email"].some(
       (name) => pathname === `/rest/v1/rpc/${name}`,
     )
   )
-    return { json: null };
+    return { json: state.parentEmail };
+
+  if (pathname === "/rest/v1/rpc/send_feedback") {
+    state.feedback.push(JSON.parse(body));
+    return { status: 204 };
+  }
 
   if (pathname === "/rest/v1/rpc/delete_user" && signedIn) {
+    state.parentEmail = null;
     state.accountsDeleted++;
     reset();
     Object.assign(contest.state, {
@@ -418,6 +427,7 @@ const handle = async (request, body) => {
         signedIn,
         isMember: contest.state.member,
         hasPermission: contest.state.hasAgreed,
+        parentEmail: state.parentEmail,
       },
     );
     if (answer) return answer;

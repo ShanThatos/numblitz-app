@@ -43,6 +43,9 @@ export function SectionPage({
       ref={scroll}
       className="flex-1 bg-page"
       contentContainerClassName="grow"
+      // For the feedback popup, which React counts as part of the page. Without it, the first press on
+      // Send only closes the keyboard on iPhones.
+      keyboardShouldPersistTaps="handled"
       style={{ marginTop: insets.top }}
       contentContainerStyle={{ paddingBottom: insets.bottom }}
       refreshControl={
