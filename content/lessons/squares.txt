@@ -769,16 +769,16 @@ when The difference of the numbers is easy to multiply by, such as 2, 5 or 10
 1. Subtract the two numbers.
 - 15 − 5 = 10
 2. Square both numbers, multiply them, and add all three.
-- 15^2 + 15 × 5 + 5^2 ; 225 + 75 + 25 = 325
+- 15^2 + 5^2 + 15 × 5 ; 225 + 25 + 75 = 325
 3. Multiply the two results.
 - 10 × 325 = 3250
 + The numbers are 2 apart : 13^3 − 11^3 ==> 866
 - 13 − 11 = 2
-- 169 + 143 + 121 = 433
+- 169 + 121 + 143 = 433
 - 2 × 433 = 866
 + Divided by the difference: skip the last step : (7^3 − 5^3) ÷ (7 − 5) ==> 109
 - You divide by 7 − 5, so that part is gone
-- 49 + 35 + 25 = 109
+- 49 + 25 + 35 = 109
 - Nothing left to multiply
 tip The sign between the cubes comes first. The next sign is the other one, and the last is always plus.
 why Multiply $(a - b)(a^2 + ab + b^2)$ out: $a^2b$ and $ab^2$ come once with plus and once with minus. Only $a^3 - b^3$ is left.
@@ -789,16 +789,16 @@ when The sum of the numbers is easy to multiply by, such as 10 or 20
 1. Add the two numbers.
 - 13 + 7 = 20
 2. Square both numbers. Add the squares, and subtract the product.
-- 13^2 − 13 × 7 + 7^2 ; 169 − 91 + 49 = 127
+- 13^2 + 7^2 − 13 × 7 ; 169 + 49 − 91 = 127
 3. Multiply the two results.
 - 20 × 127 = 2540
 + The sum is 30 : 16^3 + 14^3 ==> 6840
 - 16 + 14 = 30
-- 256 − 224 + 196 = 228
+- 256 + 196 − 224 = 228
 - 30 × 228 = 6840
 + Divided by the sum: skip the last step : (3^3 + 11^3) ÷ (3 + 11) ==> 97
 - You divide by 3 + 11, so that part is gone
-- 9 − 33 + 121 = 97
+- 9 + 121 − 33 = 97
 - Nothing left to multiply
 tip It is the other formula with both signs swapped: plus first, then minus.
 why Multiply $(a + b)(a^2 - ab + b^2)$ out: $a^2b$ and $ab^2$ come once with plus and once with minus. Only $a^3 + b^3$ is left.

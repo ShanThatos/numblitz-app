@@ -285,7 +285,7 @@ why 1001 is 1000 + 1, so two copies are added, three places apart: 347000 + 347 
 
 # multiplying_by_99
 > Numbers such as 99, 199, 299 and 999 are 1 less than a round number. Multiply by the round number, then subtract the other number once.
-find times 99, times 199, times 299, times 399, times 499, times 599, times 699, times 799, times 899, times 999, multiplying by 99, one less than 100
+find times 99, times 98, times 199, times 299, times 399, times 499, times 599, times 699, times 799, times 899, times 999, multiplying by 99, one less than 100
 = $n \times 99 = n \times 100 - n$
 = $n \times 299 = n \times 300 - n$
 ? 23 × 199 ==> 4577
@@ -296,6 +296,9 @@ find times 99, times 199, times 299, times 399, times 499, times 599, times 699,
 + By 99 : 46 × 99 ==> 4554
 - 46 × 100 = 4600
 - 4600 − 46 = 4554
++ Three digits : 276 × 99 ==> 27324
+- 276 × 100 = 27600
+- 27600 − 276 = 27324
 + By 299 : 299 × 34 ==> 10166
 - 34 × 3 = 102 ; 34 × 300 = 10200
 - 10200 − 34 = 10166
@@ -412,6 +415,10 @@ when The numbers together have the factors 3, 7, 13 and 37
 + Three numbers : 42 × 13 × 37 ==> 20202
 - 42 = 2 × 3 × 7
 - 2 × 10101 = 20202
++ A factor is missing : 10101 = 7 × 39 × k. What is k? ==> 37
+check 10101/(7*39)
+- 39 = 3 × 13
+- 3, 7 and 13 are there. Only 37 is missing
 table Memorize These : 3 × 37 > 111 ; 7 × 13 > 91 ; 91 × 111 > 10101
 
 # 2_digit_multiplication_foil
@@ -885,7 +892,7 @@ why It is how you multiply on paper, but 15 stays in one piece. So there is only
 tip The carry can have two digits. It stays small when the digits are small.
 
 # dividing_by_11
-> Write the last digit first. Then each new digit is a digit of the number minus the one you just wrote.
+> Go from right to left. Copy the end of the number. Then get each new digit by subtracting a digit you already wrote, or two of them for 111.
 find divide by 11, divide by 101, divide by 111, divided by 11
 ## By 11
 = $n \div 11$
@@ -935,12 +942,16 @@ rtl
 - w 4
 2. Take the next digit, and subtract what you just wrote.
 - 7 − 4 = 3 ; w 3
-3. Take the next digit, and subtract the last two digits you wrote.
+3. Take the next digit, and subtract the last two digits you wrote. Too small? Borrow 10 or 20.
 - 9 − 3 − 4 = 2 ; w 2
 + Too small: borrow 10 : 85581 ÷ 111 ==> 771
 - w 1
 - 8 − 1 = 7 ; w 7
 - 15 − 7 − 1 = 7 ; w 7
++ Borrow twice : 55167 ÷ 111 ==> 497
+- w 7
+- 16 − 7 = 9 ; w 9
+- 1 − 1 = 0 after borrowing ; borrow 20 now ; 20 − 9 − 7 = 4 ; w 4
 + A 2-digit answer : 5994 ÷ 111 ==> 54
 - w 4
 - 9 − 4 = 5 ; w 5
@@ -959,8 +970,8 @@ when You divide a multiple of 111 by 37, or a multiple of 999 by 27
 2. Multiply by 3, because 111 ÷ 37 = 3. For 27, multiply by 37.
 - 4 × 3 = 12
 + By 27 : 999 ÷ 27 ==> 37
-- 999 = 1 × 999
-- 1 × 37 = 37
+- 999 = 27 × 37
+- So the answer is 37
 + A larger multiple of 999 : 1998 ÷ 27 ==> 74
 - 1998 = 2000 − 2 = 2 × 999
 - 2 × 37 = 74
@@ -988,12 +999,12 @@ when A smaller number is divided by 37 or 27, so the decimal never ends
 check 5*27
 1. Multiply the numerator and the denominator, to make 999.
 - 37 × 27 = 999 ; 5 × 27 = 135
-2. With 999 as the denominator, the 3 digits of the numerator repeat. Write 74 as 074.
-- {135/999} = {.~135}
+2. With 999 as the denominator, the 3 digits of the numerator repeat. A shorter numerator gets a 0 in front: 74 is 074.
+- {135/999} = {.~135}, so write 135
 + Over 27 : What are the first three digits after the decimal point in {7/27}? ==> 259
 check 7*37
 - 27 × 37 = 999 ; 7 × 37 = 259
-- {259/999} = {.~259}
+- {259/999} = {.~259}, so write 259
 + The whole decimal : Write {2/27} as a decimal. ==> {.~074}
 check 2/27
 - 27 × 37 = 999 ; 2 × 37 = 74
@@ -1022,6 +1033,10 @@ when The square of the midpoint is easy, such as 50^2, 25^2 or 21^2
 - 19 + 23 = 42 ; 42 ÷ 2 = 21
 - 23 − 21 = 2
 - 21^2 − 2^2 = 441 − 4 = 437
++ You don’t know the square of the midpoint? Go 1 down and 1 up : 47 × 51 ==> 2397
+- 47 + 51 = 98 ; 98 ÷ 2 = 49
+- 51 − 49 = 2
+- 48 × 50 + 1 = 2401, so 49^2 = 2401 ; 2401 − 2^2 = 2397
 + The small square is added back: only the big one is left : 17 × 21 + 4 ==> 361
 - 17 + 21 = 38 ; 38 ÷ 2 = 19
 - 21 − 19 = 2
