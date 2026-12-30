@@ -59,7 +59,8 @@ final class StoreTests: XCTestCase {
     let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Continue"]
     XCTAssert(question.waitForExistence(timeout: 30))
     question.tap()
-    if !text("Join for").waitForExistence(timeout: 10) { openMembership() }
+    // Opening the page starts the app anew, which ends a sign-in that a busy Mac is still loading.
+    if !text("Join for").waitForExistence(timeout: 60) { openMembership() }
 
     expect(text("Join for $12.98 a Month"), "button to join")
     expect(text("You can also join at numblitz.app"), "website for buyers in the US")
