@@ -19,6 +19,6 @@ export const groupTopics = <T extends Pick<TrickSummary, "section">>(
   return [...groups].map(([section, topics]) => ({ section, topics }));
 };
 
-/** Topics such as 5, 25 and "11 & 111" are buttons with only the number. */
+/** Topics such as 5, 25 and "11, 101 & 111" are buttons with only the number. */
 export const areNumbers = (topics: Pick<TrickSummary, "title" | "short">[]) =>
-  topics.every((topic) => /^\d+( & \d+)*$/.test(labelOf(topic)));
+  topics.every((topic) => /^\d+((, | & )\d+)*$/.test(labelOf(topic)));
