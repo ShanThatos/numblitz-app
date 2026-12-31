@@ -2,11 +2,9 @@ import { useIsLocked } from "~/api/lock";
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
-import { useSession } from "~/components/contexts/session";
 import { TrickPlaceholder } from "~/components/screens/trick/TrickPlaceholder";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
-import { ACCOUNT } from "~/lib/account";
 import { loadPageData } from "~/lib/site/pageData";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -32,7 +30,6 @@ export default function TrickRoute() {
   }>();
   const { data: trick, isError, refetch } = useTrick(model);
   const { data: best, refetch: refetchBest } = useBestScores();
-  const { session } = useSession();
   const isLocked = useIsLocked([trick]);
 
   if (trick === null) return <NotFoundScreen />;
@@ -65,16 +62,6 @@ export default function TrickRoute() {
       }}
       onQuiz={() => {
         startQuiz();
-      }}
-      onSignIn={
-        session
-          ? undefined
-          : () => {
-              router.push(ACCOUNT);
-            }
-      }
-      onSeeMembership={() => {
-        router.push("/membership");
       }}
       onRefresh={() => {
         void refetch();

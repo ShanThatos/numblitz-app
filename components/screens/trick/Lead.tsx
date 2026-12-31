@@ -13,6 +13,7 @@ import { PICTURES } from "./pictures";
 const INK = "#121014";
 // Room for a formula on a small phone.
 const WIDTH = 284;
+const SMALLEST = 13;
 
 /** A size at which the formula stays on one line. A sentence may take two. */
 export const sizeOf = (line: string) =>
@@ -31,6 +32,29 @@ export const Parts = ({
     0,
   );
   const size = Math.min(17, (WIDTH - 20 * (parts.length - 1)) / total);
+  // Too small to read beside each other, so each gets a row.
+  if (size < SMALLEST) {
+    const names = parts.map(([name]) => mathWidth(name, 600) * 17 + 10);
+    const width = Math.min(124, Math.max(...names));
+    return (
+      <View className="gap-2.5 self-stretch">
+        {parts.map(([name, math], i) => (
+          <View key={i} className="flex-row items-center gap-3">
+            <View style={{ width }}>
+              <MathText size={15} weight={600} color={color}>
+                {name}
+              </MathText>
+            </View>
+            <View className="flex-1">
+              <MathText size={16} color={color}>
+                {math}
+              </MathText>
+            </View>
+          </View>
+        ))}
+      </View>
+    );
+  }
   return (
     <View className="flex-row justify-center">
       {parts.map(([name, math], i) => (

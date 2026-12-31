@@ -107,7 +107,7 @@ test.each([
   "/tournament/test",
   "/tournament/practice",
   "/tournament/join",
-  "/profile/email",
+  "/sign-in",
   "/search",
 ])("never restarts on %s", async (page) => {
   mockPage = page;

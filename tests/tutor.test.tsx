@@ -296,11 +296,15 @@ test("shows everyone but members what the tutor is", async () => {
   expect(screen.queryByText(/\$/)).toBeNull();
   await fireEvent.press(screen.getByText("See the Membership"));
   expect(mockPush).toHaveBeenLastCalledWith("/membership");
-  screen.getByText("I’m a Member. Sign In");
+  await fireEvent.press(screen.getByText("Sign In"));
+  expect(mockPush).toHaveBeenLastCalledWith({
+    pathname: "/sign-in",
+    params: { to: "/tutor" },
+  });
   await screen.unmount();
   mockSession = { user: { id: "5" } };
   await render(<TutorScreen />);
-  expect(screen.queryByText("I’m a Member. Sign In")).toBeNull();
+  expect(screen.queryByText("Sign In")).toBeNull();
 });
 
 test("asks for a parent's yes, which is one for everything", async () => {

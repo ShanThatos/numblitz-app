@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
-import { useMaySell } from "~/api/membership";
 import { Tournament, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { PastTests } from "~/components/screens/tournament/PastTests";
 import { TestCard } from "~/components/screens/tournament/TestCard";
@@ -11,6 +11,7 @@ import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import useNow from "~/hooks/use-now";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { signInFor } from "~/lib/signIn";
 import {
   datesOf,
   dayAndHour,
@@ -23,7 +24,7 @@ import {
 } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, View } from "react-native";
 
 const Heading = ({ children }: { children: string }) => (
   <Text role="heading" aria-level={2} className="text-xl font-bold">
@@ -100,56 +101,6 @@ const ForParents = ({ children }: { children: ReactNode }) => (
     {children}
   </View>
 );
-
-/** The way in for everyone who isn't a member. An app that sells nothing can't lead anywhere. */
-const ForMembers = ({ isSignedIn }: { isSignedIn: boolean }) => {
-  const maySell = useMaySell();
-  const router = useRouter();
-  const signIn = () => {
-    router.push("/tournament/sign-in");
-  };
-  return (
-    <View className="gap-3">
-      <Text className="text-[17px] leading-6 text-ink font-semibold">
-        {maySell
-          ? "Competitions come with a NumBlitz membership."
-          : "Competitions are for members."}
-      </Text>
-      {maySell ? (
-        <View>
-          <Button
-            look="deep"
-            onPress={() => {
-              router.push("/membership");
-            }}
-          >
-            See the Membership
-          </Button>
-          {!isSignedIn && (
-            <Pressable
-              role="link"
-              className="-mb-2 h-11 items-center justify-center active:opacity-60"
-              onPress={signIn}
-            >
-              <Text className="text-ink font-semibold">
-                Already a member?{" "}
-                <Text className="text-ink underline font-semibold">
-                  Sign in
-                </Text>
-              </Text>
-            </Pressable>
-          )}
-        </View>
-      ) : (
-        !isSignedIn && (
-          <Button look="deep" onPress={signIn}>
-            Sign In
-          </Button>
-        )
-      )}
-    </View>
-  );
-};
 
 /** Apple wants the rules in the app, and that they say it has no part in this (rule 5.3.2). */
 const Rules = ({ grades }: { grades: string }) => (
@@ -329,12 +280,20 @@ export default function TournamentScreen() {
           ))}
         </View>
       )}
-      {needsMembership && <ForMembers isSignedIn={!!session} />}
+      {needsMembership && (
+        <ForMembers
+          text="Competitions come with a NumBlitz membership."
+          appText="Competitions are for members."
+          to="/tournament"
+          look="coral"
+          className="font-semibold"
+        />
+      )}
       {!needsMembership && !student && !isOver && (
         <Button
           look="deep"
           onPress={() => {
-            router.push(session ? "/parent/ask" : "/tournament/sign-in");
+            router.push(session ? "/parent/ask" : signInFor("/tournament"));
           }}
         >
           {session ? "Finish Signing Up" : "Sign In"}

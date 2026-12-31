@@ -4,6 +4,7 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPagePlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
+import { signInFor } from "~/lib/signIn";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 
@@ -38,8 +39,8 @@ export function TournamentPage({
           </Text>
           <Button
             onPress={() => {
-              // Families sign in with a code by email. It leads to all their tests.
-              router.push("/tournament/sign-in");
+              // It leads to all their tests.
+              router.push(signInFor("/tournament"));
             }}
           >
             Sign In

@@ -123,7 +123,10 @@ export const searchTopics = (entries: Entry[], text: string): TopicMatch[] => {
       best.set(name, { name, part, score });
     }
   }
-  const found = [...best.values()].sort((a, b) => a.score - b.score);
+  // A page about it comes before one with a tab about it.
+  const found = [...best.values()].sort(
+    (a, b) => a.score - b.score || Number(!!a.part) - Number(!!b.part),
+  );
   // Typing mistakes count only when nothing is spelled that way.
   const isExact = found.some(({ score }) => score < 4);
   return found

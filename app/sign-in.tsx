@@ -1,6 +1,8 @@
-import { ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { messageFor, sendCode } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
+import AppleSignInButton from "~/components/screens/profile/AppleSignInButton";
+import GoogleSignInButton from "~/components/screens/profile/GoogleSignInButton";
 import { CodeStep } from "~/components/screens/tournament/CodeStep";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
@@ -9,19 +11,19 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import useSentCode from "~/hooks/use-sent-code";
+import { ACCOUNT } from "~/lib/account";
+import { pageAfterSignIn } from "~/lib/signIn";
 import { looksLikeEmail } from "~/lib/tournament";
-import { Href, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { View } from "react-native";
 
-/** Signs in with a code from an email. The first time, that makes the account. */
-export function EmailSignIn({
-  to,
-  children,
-}: {
-  /** The page that led here. */
-  to: Href;
-  /** Other ways to sign in. */
-  children?: ReactNode;
-}) {
+/**
+ * Signs in, and goes back to the page `to`. The first time, that makes the account. On the website Google
+ * leads back to this page, which then goes on by itself.
+ */
+export default function SignInScreen() {
+  const params = useLocalSearchParams<{ to?: string }>();
+  const to = pageAfterSignIn(params.to) ?? ACCOUNT;
   const router = useRouter();
   const { session } = useSession();
   const [email, setEmail] = useState("");
@@ -76,10 +78,8 @@ export function EmailSignIn({
     );
   }
   return (
-    <PlainPage title="Continue with Email" parent={to}>
-      <Text className="text-lg leading-7">
-        We’ll email you a code to sign up or sign in.
-      </Text>
+    <PlainPage title="Sign Up or Sign In" parent={to}>
+      <Text className="text-lg leading-7">We’ll email you a code.</Text>
       <TextField
         label="Email"
         defaultValue={email}
@@ -98,7 +98,10 @@ export function EmailSignIn({
       <Button loading={isSending} onPress={() => void send()}>
         Email Me a Code
       </Button>
-      {children}
+      <View className="gap-3">
+        <GoogleSignInButton />
+        <AppleSignInButton />
+      </View>
       <PrivacyLink />
     </PlainPage>
   );

@@ -47,7 +47,7 @@ const scoreNote = (score: number, total: number) => {
       : "You finished this topic!";
   }
   const needed = Math.ceil((total * DONE_SCORE) / 100);
-  return `Get ${needed.toString()} of ${total.toString()} right to finish this trick.`;
+  return `Get ${needed.toString()} of ${total.toString()} right to finish this topic.`;
 };
 
 export default function QuizResults({

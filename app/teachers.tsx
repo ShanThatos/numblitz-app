@@ -2,15 +2,14 @@ import { useState } from "react";
 import { useMaySell } from "~/api/membership";
 import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
+import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
 import { FullTests } from "~/components/screens/print/FullTests";
 import { KindPicker, PrintKind } from "~/components/screens/print/KindPicker";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { QuizChoice } from "~/components/screens/print/QuizPicker";
 import { useNewPrint } from "~/components/screens/print/use-new-print";
-import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
-import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
@@ -21,43 +20,10 @@ import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 
-/** Below the free samples, which everyone but members gets. */
-const ForMembers = () => {
-  const { session } = useSession();
-  const router = useRouter();
-  // An app that can't sell it may not say how to get it.
-  const canSay = useMaySell();
-  if (!canSay && session) return null;
-  return (
-    <View className="gap-3">
-      {canSay && (
-        <>
-          <Text className="text-lg leading-7">
-            New tests and custom quizzes come with a membership.
-          </Text>
-          <Button
-            look="outline"
-            onPress={() => {
-              router.push("/membership");
-            }}
-          >
-            See the Membership
-          </Button>
-        </>
-      )}
-      {!session && (
-        <>
-          <Text className="text-lg leading-7">Already a member? Sign in:</Text>
-          <SignInChoices to="/teachers" />
-        </>
-      )}
-    </View>
-  );
-};
-
 const Prints = ({ kind }: { kind: PrintKind }) => {
   const { session, loading } = useSession();
   const { data, isError, refetch } = usePrints();
+  const maySell = useMaySell();
   const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
   // Here, so that a look at the other kind doesn't lose it.
   const latest = useNewPrint();
@@ -82,7 +48,14 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
       ) : (
         <CustomQuiz choice={quiz} onChange={setQuiz} {...making} />
       )}
-      {isLocked && <ForMembers />}
+      {/* Below the free samples, which everyone but members gets. */}
+      {isLocked && (maySell || !session) && (
+        <ForMembers
+          text="New tests and custom quizzes come with a NumBlitz membership."
+          to={kind === "number_sense" ? "/teachers" : `/teachers?kind=${kind}`}
+          look="quiet"
+        />
+      )}
       {data && <PastPrints prints={data.prints} latest={latest} />}
     </>
   );

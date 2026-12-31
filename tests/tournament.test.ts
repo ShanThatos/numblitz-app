@@ -10,7 +10,6 @@ import {
   lastStart,
   ordinal,
   pointsText,
-  publicName,
   questionsOf,
   slowestOf,
   takenBefore,
@@ -230,14 +229,6 @@ test("writes how long something took", () => {
     "1 min",
     "2 min",
     "10 min 5 sec",
-  ]);
-});
-
-test("shows others a first name and an initial", () => {
-  expect(["Maya Patel", "Mary Ann smith", "Leo"].map(publicName)).toEqual([
-    "Maya P.",
-    "Mary S.",
-    "Leo",
   ]);
 });
 
