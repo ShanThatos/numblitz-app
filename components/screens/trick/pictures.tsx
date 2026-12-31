@@ -454,7 +454,6 @@ export const PlaceValues = () => (
   </View>
 );
 
-/** By the name in a section's `picture`. */
 /** Splits 72 until only primes are left, which are dark. */
 const FactorTree = () => {
   const nodes: [value: number, x: number, y: number, parent?: number][] = [
@@ -534,6 +533,7 @@ const Nuggets = () => (
   </View>
 );
 
+/** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
   nuggets: <Nuggets />,
   ...GEOMETRY,

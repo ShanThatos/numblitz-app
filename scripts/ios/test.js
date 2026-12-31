@@ -836,11 +836,15 @@ const main = async () => {
     await phone.find("Virtual Math Competition");
     await sleep(500);
   };
-  // Apple allows no word about paying on the website.
+  // Apple allows no word about paying on the website. The app says only these until it sells the membership.
+  const FOR_MEMBERS = "Competitions are for members.";
+  const MAY_SAY = [FOR_MEMBERS, "For members"];
   const expectNothingToBuy = async () => {
     const words = (await phone.elements()).map(({ label }) => label);
-    const bad = words.find((x) =>
-      /\$10\b|a month|membership|for members|\bpay\b|subscri/i.test(x),
+    const bad = words.find(
+      (x) =>
+        !MAY_SAY.includes(x) &&
+        /\$10\b|a month|membership|for members|\bpay\b|subscri/i.test(x),
     );
     expect(!bad, `the page speaks of paying: "${bad}"`);
   };
@@ -872,6 +876,7 @@ const main = async () => {
 
   await check("a family signs up and can compete", async () => {
     await openCompetitions();
+    await phone.find(FOR_MEMBERS);
     phone.shot("competitions");
     await phone.saveTree("competitions");
     await expectNothingToBuy();
@@ -881,12 +886,11 @@ const main = async () => {
     // Back up, where the button is.
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
-    // Nobody registers: with an account, a parent's yes and a grade, the tests are there.
     await phone.tap("Sign In");
     await signIn();
     await finishSignUp("Maya Test", "6");
-    await phone.find("Maya’s Tests");
-    await sleep(500);
+    await phone.waitGone("Sign In");
+    await phone.find(FOR_MEMBERS);
     phone.shot("competitions after signing up");
     await expectNothingToBuy();
     const { parent, student } = contest.state;
@@ -898,8 +902,12 @@ const main = async () => {
     await phone.waitGone("Tutor");
   });
 
+  contest.state.member = true;
   await check("number sense competition", async () => {
     await openCompetitions();
+    // Nobody registers: a member with a parent's yes and a grade has the tests here.
+    await phone.find("Maya’s Tests");
+    phone.shot("competitions of a member");
     await phone.tapFirst("Start");
     await phone.find("Is This You?");
     await phone.find("Maya Test");
@@ -1076,7 +1084,6 @@ const main = async () => {
     }
   });
 
-  contest.state.member = true;
   await check("practice tests of a member", async () => {
     await phone.tap("Tests");
     await phone.find("Number Sense Test");
@@ -1251,7 +1258,12 @@ const main = async () => {
     await sleep(3000);
     phone.shot("choosing a photo");
     await phone.saveTree("choosing a photo");
-    await phone.tapWhenStill(/^Photo, .*December 0?1\b/);
+    const photo = /^Photo, .*December 0?1\b/;
+    await phone.tapWhenStill(photo);
+    // On a busy Mac iOS can still be loading its photos, and then ignores a tap.
+    await sleep(5000);
+    if ((await phone.elements()).some(({ label }) => photo.test(label)))
+      await phone.tapWhenStill(photo);
     await phone.find("Remove the photo");
     await sleep(800);
     phone.shot("tutor with a photo to send");

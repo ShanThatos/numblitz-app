@@ -231,7 +231,7 @@ const contests = () => {
       opens_at: at(early - 1),
       closes_at: at(early + 3),
       results_at: at(early + 5),
-      members_only: false,
+      members_only: true,
       suits,
       entry: entry
         ? {

@@ -21,6 +21,7 @@ import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { ACCOUNT } from "~/lib/account";
 import { membershipDay, TERMS_VERSION } from "~/lib/membership";
+import { signInFor } from "~/lib/signIn";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { store } from "~/modules/store";
@@ -323,6 +324,14 @@ const Subscribe = ({
           >
             Subscribe
           </Button>
+        )}
+        {!session && !isTold && (
+          <Text className="text-center">
+            Already a member?{" "}
+            <Link href={signInFor("/membership")}>
+              <Text className="underline font-semibold">Sign in</Text>
+            </Link>
+          </Text>
         )}
         <AccessCode
           key={String(isTold)}

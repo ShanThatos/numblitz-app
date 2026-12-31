@@ -1,11 +1,7 @@
-import { useMaySell } from "~/api/membership";
-import { useSession } from "~/components/contexts/session";
+import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
-import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { ACCOUNT } from "~/lib/account";
-import { useRouter } from "expo-router";
 import { View } from "react-native";
 import { Said, TutorSaid } from "./Message";
 
@@ -109,39 +105,6 @@ const ExampleChat = () => (
   </View>
 );
 
-const GetMembership = () => {
-  const router = useRouter();
-  const { session } = useSession();
-  const maySell = useMaySell();
-  return (
-    <View className="gap-3">
-      <Text className="text-lg leading-7">
-        The tutor comes with a NumBlitz membership.
-      </Text>
-      {/* An iPhone app that can't sell it can't say how to get one either. */}
-      {maySell && (
-        <Button
-          onPress={() => {
-            router.push("/membership");
-          }}
-        >
-          See the Membership
-        </Button>
-      )}
-      {!session && (
-        <Button
-          look="outline"
-          onPress={() => {
-            router.push(ACCOUNT);
-          }}
-        >
-          I’m a Member. Sign In
-        </Button>
-      )}
-    </View>
-  );
-};
-
 /** What everyone but members sees. */
 export function TutorIntro() {
   const wide = useWideScreen();
@@ -159,7 +122,11 @@ export function TutorIntro() {
   );
   const more = (
     <>
-      <GetMembership />
+      <ForMembers
+        text="The tutor comes with a NumBlitz membership."
+        to="/tutor"
+        className="text-lg leading-7"
+      />
       <Text className="text-[15px] leading-[21px] text-soft">
         A parent gives permission before a student starts. The tutor is an AI
         and can be wrong.

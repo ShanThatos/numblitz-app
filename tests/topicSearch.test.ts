@@ -71,3 +71,17 @@ test("forgives typing mistakes only when nothing else fits", () => {
 test("needs something to look for", () => {
   expect(search(" ?! ")).toEqual([]);
 });
+
+it("puts a page about the words before pages with a tab about them", () => {
+  const cubes = topicEntries(
+    [
+      { name: "grid", title: "Paths on a Grid" },
+      { name: "cubes", title: "Sum & Difference of Cubes" },
+    ],
+    { grid: { find: null, tabs: [tab("Paths on cubes")] } },
+  );
+  expect(searchTopics(cubes, "cubes").map(({ name }) => name)).toEqual([
+    "cubes",
+    "grid",
+  ]);
+});

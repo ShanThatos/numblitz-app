@@ -4,6 +4,7 @@ import { useMaySell } from "~/api/membership";
 import { PracticeTests, useProgress } from "~/api/progress";
 import { useTricks } from "~/api/tricks";
 import { useSession } from "~/components/contexts/session";
+import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { CompetitionBanner } from "~/components/screens/tests/CompetitionBanner";
@@ -106,33 +107,6 @@ const TestCard = ({
   />
 );
 
-const ForMembers = () => {
-  const wide = useWideScreen();
-  const router = useRouter();
-  return (
-    <View
-      className={cn(
-        "gap-3 rounded-[18px] bg-pale p-4",
-        wide && "flex-row items-center justify-between px-5",
-      )}
-    >
-      <Text className="text-[17px] leading-6">
-        All three come with a membership.
-      </Text>
-      <Button
-        small
-        look="outline"
-        className="self-start"
-        onPress={() => {
-          router.push("/membership");
-        }}
-      >
-        See the Membership
-      </Button>
-    </View>
-  );
-};
-
 /** The one way to the page for printing, which has the earlier prints too. */
 const PrintLink = () => {
   const colors = useColors();
@@ -227,7 +201,22 @@ export default function TestsScreen() {
               {isUnfinished ? (
                 <FinishSignUp />
               ) : (
-                !member && maySell && <ForMembers />
+                !member &&
+                maySell && (
+                  <View
+                    className={cn("rounded-[18px] bg-pale p-4", wide && "px-5")}
+                  >
+                    <ForMembers
+                      text={
+                        isWeb
+                          ? "Practice tests and custom quizzes come with a NumBlitz membership."
+                          : "Practice tests come with a NumBlitz membership."
+                      }
+                      to="/tests"
+                      look="quiet"
+                    />
+                  </View>
+                )
               )}
               <PrintLink />
             </View>

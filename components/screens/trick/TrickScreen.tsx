@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Trick } from "~/api/tricks";
 import { MathText } from "~/components/math/MathText";
+import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
 import { Appear } from "~/components/ui/motion";
@@ -8,6 +9,7 @@ import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronLeft } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -26,9 +28,6 @@ interface TrickScreenProps {
   isLocked: boolean;
   onPractice: () => void;
   onQuiz: () => void;
-  /** For a member who isn't signed in on this device. */
-  onSignIn?: () => void;
-  onSeeMembership: () => void;
   onRefresh: () => void;
 }
 
@@ -39,11 +38,10 @@ export default function TrickScreen({
   isLocked,
   onPractice,
   onQuiz,
-  onSignIn,
-  onSeeMembership,
   onRefresh,
 }: TrickScreenProps) {
   const goBack = useGoBack("/");
+  const wide = useWideScreen();
   const { idea, sections } = trick.lesson;
   const [current, setCurrent] = useState(sections[firstTab] ? firstTab : 0);
   const section = sections[current] ?? sections[0];
@@ -106,7 +104,13 @@ export default function TrickScreen({
       }
       footer={
         isLocked ? (
-          <LockedFooter {...{ onSignIn, onSeeMembership }} />
+          // The explanation is open to everyone. Practice is not.
+          <ForMembers
+            text="Practice and quizzes on this topic come with a NumBlitz membership."
+            to={trickPath(trick)}
+            look={wide ? "coral" : "main"}
+            className="text-[15px] leading-[21px]"
+          />
         ) : (
           <Footer timed={trick.timed} onPractice={onPractice} onQuiz={onQuiz} />
         )
@@ -119,39 +123,6 @@ export default function TrickScreen({
     </SplitPage>
   );
 }
-
-/** The explanation is open to everyone. Practice is not. */
-const LockedFooter = ({
-  onSignIn,
-  onSeeMembership,
-}: Pick<TrickScreenProps, "onSignIn" | "onSeeMembership">) => {
-  const wide = useWideScreen();
-  return (
-    <View className="gap-2.5">
-      <Text className={cn("text-[15px] leading-[21px]", wide && "text-ink")}>
-        Practice and quizzes on this topic come with a NumBlitz membership.
-      </Text>
-      <View className="flex-row gap-2.5">
-        {onSignIn && (
-          <Button
-            look={wide ? "tile" : "outline"}
-            className="flex-1 px-2"
-            onPress={onSignIn}
-          >
-            Sign In
-          </Button>
-        )}
-        <Button
-          look={wide ? "deep" : "strong"}
-          className="flex-[2] px-2"
-          onPress={onSeeMembership}
-        >
-          See the Membership
-        </Button>
-      </View>
-    </View>
-  );
-};
 
 const Footer = ({
   timed,

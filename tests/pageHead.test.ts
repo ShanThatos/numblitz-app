@@ -35,7 +35,7 @@ test.each([
   "/profile/account",
   "/profile/history",
   "/tournament/join",
-  "/tournament/sign-in",
+  "/sign-in",
   "/tournament/permission",
   "/tournament/mail-stop",
   "/membership",

@@ -92,8 +92,8 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
 
 /** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {
+  "/sign-in": "Sign In",
   "/tournament/join": "Compete",
-  "/tournament/sign-in": "Sign In",
   "/tournament/permission": "Parent’s Permission",
   "/tournament/mail-stop": "Email Settings",
   "/tournament/test": "Competition Test",
@@ -106,7 +106,6 @@ const INNER_PAGES: Partial<Record<string, string>> = {
   "/parent/ask": "Parent’s Permission",
   "/parent/allow": "Parent’s Permission",
   "/profile/account": "Account",
-  "/profile/email": "Sign In",
   "/profile/student": "Student",
   "/profile/parent": "Parent’s Email",
   "/profile/history": "Quizzes",
