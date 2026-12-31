@@ -55,12 +55,12 @@ find brackets, exponents first
 - None here
 tip $-5^2$ is −25, because only the 5 is squared. $(-5)^2$ is 25.
 ## Negative Numbers
-find negatives, integers, subtracting a negative, signed numbers
+find negatives, integers, subtracting a negative, signed numbers, negative squared, squaring a negative
 = a − (−b) = a + b
 | same signs : (−) × (−) = +
 | different signs : (−) × (+) = −
 ? 14 − (−4) × 11 ==> 58
-1. Do × and ÷ first. The same signs give +, and different signs give −.
+1. Do exponents first, then × and ÷. The same signs give +, and different signs give −.
 - (−4) × 11 = −44
 2. Do + and −. Subtracting a negative is adding, and adding a negative is subtracting.
 - 14 − (−44) = 14 + 44 = 58
@@ -73,6 +73,15 @@ find negatives, integers, subtracting a negative, signed numbers
 + Divide a negative : −45 ÷ 9 − (−12) ==> 7
 - −45 ÷ 9 = −5
 - −5 + 12 = 7
++ No parentheses: only the 2 is squared : $-2^2$ ==> −4
+check -(2*2)
+- 2^2 = 4
+- Put the minus in front: −4
++ Parentheses: the minus is squared too : $(-2)^2$ ==> 4
+check (-2)*(-2)
+- (−2) × (−2) = 4
+- None here
+tip $-2^2$ means −(2 × 2). The exponent belongs only to what is right before it.
 
 # solving_for_x
 > $x$ is a number you don’t know yet. Undo what was done to it, and keep both sides equal.
