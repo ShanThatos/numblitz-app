@@ -62,8 +62,19 @@ function Screens() {
           name="practice/[category]/[model]/quiz"
           options={{ gestureEnabled: false, animation: "fade" }}
         />
-        <Stack.Screen name="tournament/test" options={{ animation: "fade" }} />
-        <Stack.Screen name="custom-quiz/take" options={{ animation: "fade" }} />
+        {/* A swipe over the keys moves the cursor, so it must not leave the test. */}
+        {[
+          "tournament/test",
+          "tournament/practice",
+          "tournament/math-practice",
+          "custom-quiz/take",
+        ].map((name) => (
+          <Stack.Screen
+            key={name}
+            name={name}
+            options={{ gestureEnabled: false, animation: "fade" }}
+          />
+        ))}
         <Stack.Screen name="search" options={{ animation: "fade" }} />
       </Stack>
       <AskForStudent />

@@ -605,6 +605,39 @@ const main = async () => {
     await phone.find("5-Minute Quiz");
   });
 
+  await check("two thumbs on the keys lose no digit", async () => {
+    await openEleven();
+    await phone.tap("Practice");
+    await phone.waitGone("5-Minute Quiz");
+    await phone.find("Show Me How");
+    await sleep(1000);
+    const elements = await phone.elements();
+    const keyFor = (label) =>
+      elements
+        .filter((x) => x.label === label && phone.isOnScreen(x))
+        .sort((a, b) => b.y - a.y)[0];
+    const typed = async () => {
+      const box = await phone.find(/^Answer: /);
+      return box.label.replace("Answer: ", "");
+    };
+    for (const pair of ["56", "12", "90", "74", "38"])
+      await phone.tapTogether(...[...pair].map(keyFor));
+    await sleep(700);
+    phone.shot("two thumbs on the keys");
+    const all = await typed();
+    // Which of two comes first is up to iOS.
+    expect(
+      [...all].sort().join("") === "0123456789",
+      `each digit once, and the page shows ${all}`,
+    );
+    // The first time it is used. Only holding it clears everything.
+    await phone.tapElement(keyFor("Backspace"));
+    await sleep(1500);
+    const left = await typed();
+    phone.shot("one digit taken back");
+    expect(left === all.slice(1), `one less than ${all}, not ${left}`);
+  });
+
   await check("an estimate within 5% is right", async () => {
     const drawer = await drawerOf("Estimating Sums", {
       "x-numblitz-estimates": "1",
@@ -912,6 +945,10 @@ const main = async () => {
       await sleep(500);
       if (i % 2) phone.shot(`number sense test after ${i + 1}`);
     }
+    // To the end of the answer, and never back out of the test.
+    await phone.swipeRight((await phone.find("Backspace")).y + 90);
+    await sleep(1500);
+    await phone.find(answered(6, 12));
     await phone.tap(/All questions$/);
     await phone.find("Question 8, no answer");
     phone.shot("all questions of a test");

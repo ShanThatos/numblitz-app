@@ -273,6 +273,29 @@ class Phone {
     return this.tapAt(x + width / 2, y + height / 2);
   }
 
+  // Two fingers that come down together. The driver can't let one land a moment after the
+  // other: it then drags them from key to key and touches some twice.
+  async tapTogether(...elements) {
+    await this.call("POST", `${this.session}/actions`, {
+      actions: elements.map(({ x, y, width, height }, i) => ({
+        type: "pointer",
+        id: `finger${i}`,
+        parameters: { pointerType: "touch" },
+        actions: [
+          {
+            type: "pointerMove",
+            duration: 0,
+            x: Math.round(x + width / 2),
+            y: Math.round(y + height / 2),
+          },
+          { type: "pointerDown", button: 0 },
+          { type: "pause", duration: 100 },
+          { type: "pointerUp", button: 0 },
+        ],
+      })),
+    });
+  }
+
   async tap(wanted, timeout) {
     await this.tapElement(await this.find(wanted, timeout));
   }
@@ -360,6 +383,16 @@ class Phone {
       duration: 0.05,
     });
     await sleep(1200);
+  }
+
+  async swipeRight(y) {
+    await this.call("POST", `${this.session}/wda/dragfromtoforduration`, {
+      fromX: 4,
+      fromY: y,
+      toX: this.screen.width * 0.8,
+      toY: y,
+      duration: 0.05,
+    });
   }
 
   shot(name) {
