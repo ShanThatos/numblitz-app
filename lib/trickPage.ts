@@ -5,7 +5,13 @@ import { parseTex } from "./latex/parse";
 export const trickPath = (trick: { category_name: string; name: string }) =>
   `/practice/${trick.category_name}/${trick.name}` as const;
 
-/** The same, opened at one of its tabs, counted from 1. */
+/** The Learn page with a topic's drawer open. */
+export const drawerPath = (trick: {
+  family: string;
+  drawer: { tab: string };
+}) => `/?tab=${trick.drawer.tab}&drawer=${trick.family}` as const;
+
+/** A topic's page, opened at one of its tabs, counted from 1. */
 export const trickPartPath = (
   trick: { category_name: string; name: string },
   part: number,

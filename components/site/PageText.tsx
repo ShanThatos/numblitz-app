@@ -1,7 +1,16 @@
+import { PrintedTest } from "~/api/prints";
+import { Subject } from "~/api/tournaments";
 import { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
 import { TAB_NAMES } from "~/components/screens/home/LearnTabs";
+import { written } from "~/components/screens/results/Review";
 import { COMPANY, COMPANY_SITE } from "~/lib/company";
 import { fromNotation, toPlainText } from "~/lib/math";
+import elementaryMath from "~/lib/print/samples/elementary-math.json";
+import elementary from "~/lib/print/samples/elementary.json";
+import middleMath from "~/lib/print/samples/math.json";
+import middle from "~/lib/print/samples/middle.json";
+import { TEST_PAGES } from "~/lib/site/testPages";
+import { LEVELS, SUBJECTS } from "~/lib/tournament";
 import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
 
 // Plain HTML with the words of a page, for search engines and link previews that
@@ -96,6 +105,18 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
     {trick.lesson.sections.map((section, i) => (
       <Section key={i} section={section} />
     ))}
+    {trick.related && (
+      <>
+        <h2>Related Topics</h2>
+        <ul>
+          {trick.related.map((topic) => (
+            <li key={topic.name}>
+              <a href={trickPath(topic)}>{topic.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
     <p>
       <a href="/">
         All mental math tricks, concepts and problem solving strategies
@@ -103,6 +124,75 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
     </p>
   </main>
 );
+
+const SAMPLES = {
+  number_sense: { elementary, middle },
+  math: { elementary: elementaryMath, middle: middleMath },
+};
+
+export const TestText = ({
+  subject,
+  tricks,
+}: {
+  subject: Subject;
+  tricks: TrickSummary[];
+}) => {
+  const { title, intro, rules, questions, other } = TEST_PAGES[subject];
+  return (
+    <main>
+      <h1>{title}</h1>
+      <Lines
+        lines={[
+          intro,
+          "Every test comes with an answer key and step-by-step solutions.",
+        ]}
+      />
+      {(["elementary", "middle"] as const).map((level) => {
+        const test = SAMPLES[subject][level] as unknown as PrintedTest;
+        return (
+          <section key={level}>
+            <h2>
+              {LEVELS[level]} {SUBJECTS[subject]} Questions
+            </h2>
+            {questions[level].map((at) => {
+              const problem = test.questions[at];
+              const { name, question, answer } = problem;
+              const topic = tricks.find((trick) => trick.name === name);
+              return (
+                <div key={at}>
+                  <Worked
+                    problem={question}
+                    steps={test.solutions?.[at]?.[0]?.steps ?? []}
+                    answer={written(
+                      { ...problem, choices: problem.choices ?? undefined },
+                      answer,
+                    )}
+                  />
+                  {topic && (
+                    <p>
+                      <a href={trickPath(topic)}>Learn {topic.title}</a>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        );
+      })}
+      <h2>How the Test Works</h2>
+      <ul>
+        {rules.map((rule) => (
+          <li key={rule}>{rule}</li>
+        ))}
+      </ul>
+      <p>
+        <a href={other.href}>{other.name}</a>,{" "}
+        <a href="/">every topic, explained step by step</a>,{" "}
+        <a href="/tournament">weekly virtual competitions</a>
+      </p>
+    </main>
+  );
+};
 
 export const HomeText = ({
   tricks,
@@ -135,9 +225,11 @@ export const HomeText = ({
       </section>
     ))}
     <p>
-      <a href="/search">Find how to solve a problem</a>,{" "}
+      <a href="/number-sense-practice-test">Number sense practice test</a>,{" "}
+      <a href="/general-math-practice-test">general math practice test</a>,{" "}
+      <a href="/search">find how to solve a problem</a>,{" "}
       <a href="/tournament">
-        Weekly competitions in number sense and general math
+        weekly competitions in number sense and general math
       </a>
       , <a href="/teachers">number sense and general math tests to print</a>,{" "}
       <a href="/support">support</a>, <a href="/privacy">privacy policy</a>

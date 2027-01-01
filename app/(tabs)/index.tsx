@@ -26,6 +26,7 @@ import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { loadPageData } from "~/lib/site/pageData";
 import { useColors } from "~/lib/theme";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ScrollView,
   ScrollViewInstance,
@@ -69,6 +70,25 @@ export default function HomeScreen() {
     families?.flatMap(({ tricks }) => tricks) ?? [],
     best,
   );
+
+  // A topic's page links to its drawer. It opens once the drawers are there.
+  const router = useRouter();
+  const asked = useLocalSearchParams<{ tab?: string; drawer?: string }>();
+  const askedTab = LEARN_TABS.find((tab) => tab === asked.tab);
+  const link = askedTab && asked.drawer && `${askedTab}/${asked.drawer}`;
+  const [opened, setOpened] = useState<string>();
+  if (all && link !== opened) {
+    setOpened(link);
+    if (askedTab && asked.drawer) {
+      setPicked(askedTab);
+      setOpen({ ...open, [askedTab]: asked.drawer });
+      setGoTo({ name: asked.drawer });
+    }
+  }
+  // So that the same link works again, and a refresh doesn't undo what people open next.
+  useEffect(() => {
+    if (opened) router.setParams({ tab: undefined, drawer: undefined });
+  }, [opened, router]);
 
   // Another subject can be anywhere on the page. A laptop has no such drawers.
   useEffect(() => {
