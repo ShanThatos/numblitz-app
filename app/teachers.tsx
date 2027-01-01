@@ -4,7 +4,7 @@ import { usePrints } from "~/api/prints";
 import { useSession } from "~/components/contexts/session";
 import { ForMembers } from "~/components/screens/membership/ForMembers";
 import { CustomQuiz, SampleQuiz } from "~/components/screens/print/CustomQuiz";
-import { FullTests } from "~/components/screens/print/FullTests";
+import { FullTests, SampleTest } from "~/components/screens/print/FullTests";
 import { KindPicker, PrintKind } from "~/components/screens/print/KindPicker";
 import { PastPrints } from "~/components/screens/print/PastPrints";
 import { QuizChoice } from "~/components/screens/print/QuizPicker";
@@ -18,7 +18,7 @@ import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 
 const Prints = ({ kind }: { kind: PrintKind }) => {
   const { session, loading } = useSession();
@@ -42,7 +42,11 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
   return (
     <>
       {kind !== "quiz" ? (
-        <FullTests key={kind} subject={kind} isSample={isLocked} {...making} />
+        isLocked ? (
+          <SampleTest key={kind} subject={kind} />
+        ) : (
+          <FullTests key={kind} subject={kind} {...making} />
+        )
       ) : isLocked ? (
         <SampleQuiz />
       ) : (
@@ -95,6 +99,20 @@ export default function TeachersScreen() {
           }}
         />
         <Prints kind={kind} />
+        {kind !== "quiz" && Platform.OS === "web" && (
+          <Text className="text-lg leading-7">
+            <Link
+              href={
+                kind === "math"
+                  ? "/general-math-practice-test"
+                  : "/number-sense-practice-test"
+              }
+              className="underline"
+            >
+              How This Test Works
+            </Link>
+          </Text>
+        )}
         <Text className="text-lg leading-7">
           There’s also a{" "}
           <Link href="/tournament" className="underline">

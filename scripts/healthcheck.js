@@ -396,6 +396,8 @@ const main = async () => {
     );
     const [blank] = await table("tricks_view?select=name&lesson=is.null");
     expect(!blank, `no explanation for ${blank?.name}`);
+    const [alone] = await table("tricks_view?select=name&related=is.null");
+    expect(!alone, `no related topics for ${alone?.name}`);
     // The last one with pages. New drawers can still be empty.
     drawer = families.findLast(({ name }) =>
       tricks.some(({ family }) => family === name),

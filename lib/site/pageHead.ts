@@ -1,6 +1,7 @@
 import { toPlainText } from "~/lib/math";
 import { trickPath } from "~/lib/trickPage";
 
+import type { Subject } from "~/api/tournaments";
 import type { Trick } from "~/api/tricks";
 
 export interface PageHead {
@@ -88,7 +89,29 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Competition math to print: number sense and general math tests with an answer key and solutions, and custom quizzes on the topics you pick. Free samples.",
     isListed: true,
   },
+  "/number-sense-practice-test": {
+    title: "Number Sense Practice Test: Free PDF with Answer Key | NumBlitz",
+    description:
+      "Print a free number sense test for elementary or middle school: 80 questions in 10 minutes, with an answer key and step-by-step solutions.",
+    isListed: true,
+  },
+  "/general-math-practice-test": {
+    title: "General Math Practice Test: Free PDF with Answer Key | NumBlitz",
+    description:
+      "Print a free competition math test for elementary or middle school: 50 multiple choice questions in 40 minutes, with an answer key and solutions.",
+    isListed: true,
+  },
 };
+
+/** The pages about one kind of test each, with its free samples. */
+const TEST_SUBJECTS: Partial<Record<string, Subject>> = {
+  "/number-sense-practice-test": "number_sense",
+  "/general-math-practice-test": "math",
+};
+
+/** The kind of test that a page is about. */
+export const testSubjectIn = (pathname: string) =>
+  TEST_SUBJECTS[pathname.replace(/\/$/, "")];
 
 /** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {
@@ -149,12 +172,10 @@ export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
       const title = trick === null ? "Page Not Found | NumBlitz" : HOME.title;
       return { ...HOME, title, path, isListed };
     }
-    const { title, lesson, inside } = trick;
+    const { title, lesson, inside, searched } = trick;
     const kind = match[2]
       ? "Quiz"
-      : inside
-        ? "Explained Step by Step"
-        : "Mental Math Trick";
+      : (searched ?? (inside ? "Explained Step by Step" : "Mental Math Trick"));
     return {
       title: `${title}: ${kind} | NumBlitz`,
       description: `${toPlainText(lesson.idea)} Learn it step by step with worked examples, then practice with unlimited problems.`,

@@ -56,6 +56,10 @@ export const loadPageData = async (trick?: string) => {
   );
 };
 
+/** What `loadTricks` read just before. */
+export const knownTricks = () =>
+  (cache.get(TRICKS)?.value as TrickSummary[] | undefined) ?? [];
+
 /** What `loadPageData` read just before. Undefined if that failed. */
 export const homeData = () => {
   const tricks = cache.get(TRICKS)?.value as TrickSummary[] | undefined;

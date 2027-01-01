@@ -3,7 +3,7 @@ import { NewPrint, PrintedTest } from "~/api/prints";
 import { Subject } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
-import { useLevel } from "~/lib/level";
+import { Level, useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import { View } from "react-native";
@@ -22,49 +22,79 @@ const SAMPLES = {
   },
 };
 
-/** New tests like those at competitions, or without a membership a ready-made one of each kind. */
+export const loadSample = async (subject: Subject, level: Level) =>
+  (await SAMPLES[subject][level]()).default as unknown as PrintedTest;
+
+const About = () => (
+  <Text className="text-lg leading-7">
+    Every test comes with an answer key and step-by-step solutions.
+  </Text>
+);
+
+const SchoolChoice = () => {
+  const { level, setLevel } = useLevel();
+  return (
+    <Choice
+      label="School"
+      options={LEVEL_OPTIONS}
+      value={level}
+      onChange={setLevel}
+    />
+  );
+};
+
+/** New tests like those at competitions, for members. */
 export const FullTests = ({
   subject,
-  isSample,
   isMaking,
   error,
   onMake,
 }: {
   subject: Subject;
-  isSample: boolean;
   isMaking: boolean;
   error: Error | null;
   onMake: (test: NewPrint) => void;
 }) => {
-  const { level, setLevel } = useLevel();
-  const sample = useMutation({
+  const { level } = useLevel();
+  return (
+    <View className="gap-3">
+      <About />
+      <SchoolChoice />
+      <Button
+        loading={isMaking}
+        onPress={() => {
+          onMake({ subject, level });
+        }}
+      >
+        Print a New Test
+      </Button>
+      <Failure error={error} />
+    </View>
+  );
+};
+
+/** A ready-made test of each kind, free for everyone. */
+export const SampleTest = ({ subject }: { subject: Subject }) => {
+  const { level } = useLevel();
+  const save = useMutation({
     mutationFn: async () => {
-      const { default: test } = await SAMPLES[subject][level]();
-      const pdf = await drawFile("all", test as unknown as PrintedTest);
+      const pdf = await drawFile("all", await loadSample(subject, level));
       await download(`${kindName({ subject, level })}-sample`, pdf);
     },
   });
   return (
     <View className="gap-3">
-      <Text className="text-lg leading-7">
-        Every test comes with an answer key and step-by-step solutions.
-      </Text>
-      <Choice
-        label="School"
-        options={LEVEL_OPTIONS}
-        value={level}
-        onChange={setLevel}
-      />
+      <About />
+      <SchoolChoice />
       <Button
-        loading={isSample ? sample.isPending : isMaking}
+        loading={save.isPending}
         onPress={() => {
-          if (isSample) sample.mutate();
-          else onMake({ subject, level });
+          save.mutate();
         }}
       >
-        {isSample ? "Print a Free Sample" : "Print a New Test"}
+        Print a Free Sample
       </Button>
-      <Failure error={isSample ? sample.error : error} />
+      <Failure error={save.error} />
     </View>
   );
 };

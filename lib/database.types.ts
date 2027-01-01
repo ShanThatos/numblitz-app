@@ -233,6 +233,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          related: string[];
+          searched: string | null;
           section: string | null;
           short: string | null;
           timed: boolean;
@@ -246,6 +248,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          related?: string[];
+          searched?: string | null;
           section?: string | null;
           short?: string | null;
           timed?: boolean;
@@ -259,6 +263,8 @@ export type Database = {
           order?: number;
           lesson?: Json | null;
           page?: Json;
+          related?: string[];
+          searched?: string | null;
           section?: string | null;
           short?: string | null;
           timed?: boolean;
@@ -376,6 +382,7 @@ export type Database = {
       tricks_view: {
         Row: {
           category_name: string;
+          drawer: Json;
           elementary: string | null;
           example: string;
           family: string;
@@ -386,6 +393,8 @@ export type Database = {
           order: number;
           lesson: Json | null;
           page: Json;
+          related: Json | null;
+          searched: string | null;
           section: string | null;
           short: string | null;
           timed: boolean;
