@@ -274,36 +274,27 @@ class Phone {
   }
 
   // Two thumbs take turns, and each comes down while the other is still on the glass.
+  // Each tap is a finger of its own, which waits before it moves: the driver puts a
+  // finger down at its first move, and mixes up the places of one that taps again.
   async tapWithTwoThumbs(elements, { every = 80, hold = 120 } = {}) {
-    const thumb = (first) => {
-      const actions = [];
-      let now = 0;
-      const waitUntil = (time) => {
-        if (time > now) actions.push({ type: "pause", duration: time - now });
-        now = time;
-      };
-      elements.forEach(({ x, y, width, height }, i) => {
-        if (i % 2 !== first) return;
-        actions.push({
-          type: "pointerMove",
-          duration: 0,
-          x: Math.round(x + width / 2),
-          y: Math.round(y + height / 2),
-        });
-        waitUntil(i * every);
-        actions.push({ type: "pointerDown", button: 0 });
-        waitUntil(i * every + hold);
-        actions.push({ type: "pointerUp", button: 0 });
-      });
-      return {
-        type: "pointer",
-        id: `thumb${first}`,
-        parameters: { pointerType: "touch" },
-        actions,
-      };
-    };
     await this.call("POST", `${this.session}/actions`, {
-      actions: [thumb(0), thumb(1)],
+      actions: elements.map(({ x, y, width, height }, i) => ({
+        type: "pointer",
+        id: `tap${i}`,
+        parameters: { pointerType: "touch" },
+        actions: [
+          { type: "pause", duration: i * every },
+          {
+            type: "pointerMove",
+            duration: 0,
+            x: Math.round(x + width / 2),
+            y: Math.round(y + height / 2),
+          },
+          { type: "pointerDown", button: 0 },
+          { type: "pause", duration: hold },
+          { type: "pointerUp", button: 0 },
+        ],
+      })),
     });
   }
 
