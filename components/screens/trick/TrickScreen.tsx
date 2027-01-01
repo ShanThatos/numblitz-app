@@ -15,6 +15,7 @@ import { ChevronLeft } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Explanation } from "./Explanation";
 import { Lead } from "./Lead";
+import { Related } from "./Related";
 import { TrickTitle } from "./TrickTitle";
 
 const INK = "#121014";
@@ -120,6 +121,7 @@ export default function TrickScreen({
       <Appear key={current}>
         <Explanation section={section} />
       </Appear>
+      <Related trick={trick} />
     </SplitPage>
   );
 }
