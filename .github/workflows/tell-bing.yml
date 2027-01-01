@@ -1,0 +1,32 @@
+name: Tell Bing
+
+# Once a day, tells Bing which pages of the live website changed since the last run,
+# whether through a release or in the database.
+on:
+  schedule:
+    - cron: "40 11 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tell-bing
+
+jobs:
+  tell:
+    name: Tell Bing about changed pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # What each page said last time. If it is lost, every page is sent once more.
+      - uses: actions/cache@v5
+        with:
+          path: seen.json
+          key: seen-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: seen-pages-
+      - run: node scripts/tell-bing.js seen.json
