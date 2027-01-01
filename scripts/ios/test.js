@@ -616,7 +616,7 @@ const main = async () => {
       elements
         .filter((x) => x.label === label && phone.isOnScreen(x))
         .sort((a, b) => b.y - a.y)[0];
-    for (const digits of ["1234567890", "4915073826", "7070313195"]) {
+    for (const digits of ["5656565656", "1234567890", "4915073826"]) {
       await phone.tapWithTwoThumbs([...digits].map(keyFor));
       await sleep(700);
       const labels = (await phone.elements()).map(({ label }) => label);

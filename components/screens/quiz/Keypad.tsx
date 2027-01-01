@@ -43,11 +43,11 @@ const Key = ({
   // Pressable doesn't notice a second finger, so the app looks at the touches itself.
   const [isDown, setIsDown] = useState(false);
   const press = useInstantPress(() => {
+    onPress();
     if (Platform.OS !== "web") {
       setIsDown(true);
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid);
     }
-    onPress();
     hold.start();
   });
   const release = () => {
