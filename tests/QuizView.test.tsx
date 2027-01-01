@@ -10,7 +10,7 @@ beforeEach(() => jest.useFakeTimers({ now: NOW }));
 afterEach(() => jest.useRealTimers());
 
 const press = (label: string) =>
-  fireEvent(screen.getByRole("button", { name: label }), "touchStart");
+  fireEvent(screen.getByRole("button", { name: label }), "pressIn");
 const type = async (digits: string) => {
   for (const digit of digits) await press(digit);
 };
@@ -67,7 +67,7 @@ test("submits the letter of the selected choice, or nothing", async () => {
     answer: "B",
   });
   const onFinish = await open([problem, problem]);
-  await fireEvent(screen.getAllByRole("radio")[1], "touchStart");
+  await fireEvent(screen.getAllByRole("radio")[1], "pressIn");
   await fireEvent.press(screen.getByText("Enter"));
   await fireEvent.press(screen.getByText("Skip"));
   expect(onFinish).toHaveBeenCalledWith(
@@ -122,7 +122,7 @@ test("keeps a direction that was chosen for the rest of the quiz", async () => {
 test("holding backspace clears the answer, a short press takes one digit", async () => {
   const onFinish = await open([makeProblem(), makeProblem()]);
   const release = () =>
-    fireEvent(screen.getByRole("button", { name: "Backspace" }), "touchEnd");
+    fireEvent(screen.getByRole("button", { name: "Backspace" }), "pressOut");
   const wait = () =>
     act(() => {
       jest.advanceTimersByTime(600);

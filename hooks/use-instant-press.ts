@@ -25,18 +25,17 @@ const ignoreClickOutside = (pressed: Element) => {
 /**
  * Props that make a Pressable act the moment it is touched.
  *
- * React Native's own presses are for one finger at a time: while one key is held, a
- * touch on another never becomes a press. Someone typing with two thumbs would lose
- * digits, so this takes the touches themselves, which every key gets.
- *
- * On the web, `onPress` then only serves presses without a pointer, such as the space
- * bar or a screen reader. On iPhones, VoiceOver sends a touch.
+ * On the web, React Native handles one touch at a time and waits 50 ms before
+ * `onPressIn`. Someone typing with two thumbs would lose digits, so the browser's
+ * own pointer events are used there. `onPress` then only serves presses without a
+ * pointer, such as the space bar or a screen reader.
  */
 export default function useInstantPress(
   action: () => void,
-): Pick<PressableProps, "onPress" | "onTouchStart" | "onPointerDown"> {
+  nativeEvent: "onPress" | "onPressIn" = "onPressIn",
+): Pick<PressableProps, "onPress" | "onPressIn" | "onPointerDown"> {
   const handled = useRef(false);
-  if (Platform.OS !== "web") return { onTouchStart: action };
+  if (Platform.OS !== "web") return { [nativeEvent]: action };
   return {
     onPointerDown: (event) => {
       if (event.nativeEvent.button !== 0) return;

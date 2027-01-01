@@ -109,7 +109,7 @@ test("with two choices there is no second try", () => {
 });
 
 const press = (label: string) =>
-  fireEvent(screen.getByRole("button", { name: label }), "touchStart");
+  fireEvent(screen.getByRole("button", { name: label }), "pressIn");
 const open = async (problems: MathProblem[]) => {
   const props = {
     getMore: jest.fn(() => Promise.resolve(null)),

@@ -70,7 +70,7 @@ const open = async (
   await wait(0);
 };
 const type = (key: string) =>
-  fireEvent(screen.getByRole("button", { name: key }), "touchStart");
+  fireEvent(screen.getByRole("button", { name: key }), "pressIn");
 const answer = async (key = "5") => {
   await type(key);
   await type("Enter");
