@@ -1,4 +1,4 @@
-import { ComponentProps, ReactNode, useRef } from "react";
+import { ComponentProps, ReactNode, useRef, useState } from "react";
 import { MathProblem } from "~/api/types";
 import { Text } from "~/components/ui/Text";
 import useHold from "~/hooks/use-hold";
@@ -40,24 +40,34 @@ const Key = ({
   onHold,
 }: KeyProps) => {
   const hold = useHold(onHold);
+  // Pressable doesn't notice a second finger, so the app looks at the touches itself.
+  const [isDown, setIsDown] = useState(false);
   const press = useInstantPress(() => {
+    onPress();
     if (Platform.OS !== "web") {
+      setIsDown(true);
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid);
     }
-    onPress();
     hold.start();
   });
+  const release = () => {
+    setIsDown(false);
+    hold.stop();
+  };
   return (
     <Pressable
       role="button"
       aria-label={label}
       className={cn(
-        "flex-1 items-center justify-center rounded-[15px] bg-tile active:scale-95 active:opacity-60 web:touch-none web:select-none web:transition web:duration-75",
+        "flex-1 items-center justify-center rounded-[15px] bg-tile web:touch-none web:select-none web:transition web:duration-75 web:active:scale-95 web:active:opacity-60",
         className,
+        isDown && "scale-95 opacity-60",
       )}
       style={{ height }}
       {...press}
-      onPressOut={hold.stop}
+      {...(Platform.OS === "web"
+        ? { onPressOut: hold.stop }
+        : { onTouchEnd: release, onTouchCancel: release })}
     >
       {children ?? (
         <Text
