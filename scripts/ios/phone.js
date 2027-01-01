@@ -276,17 +276,17 @@ class Phone {
   // Two thumbs take turns, and each comes down while the other is still on the glass.
   // Each tap is a finger of its own, which waits before it moves: the driver puts a
   // finger down at its first move, and mixes up the places of one that taps again.
-  async tapWithTwoThumbs(elements, { every = 80, hold = 120 } = {}) {
+  async tapWithTwoThumbs(elements, { every = 80, hold = 120, pauses = false } = {}) {
     await this.call("POST", `${this.session}/actions`, {
       actions: elements.map(({ x, y, width, height }, i) => ({
         type: "pointer",
         id: `tap${i}`,
         parameters: { pointerType: "touch" },
         actions: [
-          { type: "pause", duration: i * every },
+          ...(pauses ? [{ type: "pause", duration: i * every }] : []),
           {
             type: "pointerMove",
-            duration: 0,
+            duration: pauses ? 0 : i * every,
             x: Math.round(x + width / 2),
             y: Math.round(y + height / 2),
           },

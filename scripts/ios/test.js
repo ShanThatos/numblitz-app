@@ -616,6 +616,21 @@ const main = async () => {
       elements
         .filter((x) => x.label === label && phone.isOnScreen(x))
         .sort((a, b) => b.y - a.y)[0];
+    // EXPERIMENT: does the driver tap twice?
+    for (const options of [
+      { pauses: true, every: 250, hold: 60 },
+      { pauses: true, every: 80, hold: 120 },
+      { pauses: false, every: 250, hold: 60 },
+      { pauses: false, every: 80, hold: 120 },
+    ]) {
+      await phone.tapWithTwoThumbs([..."56565"].map(keyFor), options);
+      await sleep(1500);
+      const labels = (await phone.elements()).map(({ label }) => label);
+      console.log(
+        `EXPERIMENT ${JSON.stringify(options)} ${labels.find((x) => x.startsWith("Answer"))}`,
+      );
+      for (let i = 0; i < 12; i++) await phone.tapElement(keyFor("Backspace"));
+    }
     for (const digits of ["5656565656", "1234567890", "4915073826"]) {
       await phone.tapWithTwoThumbs([...digits].map(keyFor));
       await sleep(700);
