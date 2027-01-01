@@ -605,6 +605,32 @@ const main = async () => {
     await phone.find("5-Minute Quiz");
   });
 
+  await check("two thumbs typing fast lose no digit", async () => {
+    await openEleven();
+    await phone.tap("Practice");
+    await phone.waitGone("5-Minute Quiz");
+    await phone.find("Show Me How");
+    await sleep(1000);
+    const elements = await phone.elements();
+    const keyFor = (label) =>
+      elements
+        .filter((x) => x.label === label && phone.isOnScreen(x))
+        .sort((a, b) => b.y - a.y)[0];
+    for (const digits of ["1234567890", "4915073826", "7070313195"]) {
+      await phone.tapWithTwoThumbs([...digits].map(keyFor));
+      await sleep(700);
+      const labels = (await phone.elements()).map(({ label }) => label);
+      // This trick is typed from right to left.
+      const typed = [...digits].reverse().join("");
+      phone.shot(`two thumbs typed ${digits}`);
+      expect(
+        labels.some((label) => label.replace(/\D/g, "") === typed),
+        `typed ${digits}, and the page shows ${JSON.stringify(labels.filter((x) => /\d{2}/.test(x)))}`,
+      );
+      for (const _ of digits) await phone.tapElement(keyFor("Backspace"));
+    }
+  });
+
   await check("an estimate within 5% is right", async () => {
     const drawer = await drawerOf("Estimating Sums", {
       "x-numblitz-estimates": "1",
@@ -912,6 +938,10 @@ const main = async () => {
       await sleep(500);
       if (i % 2) phone.shot(`number sense test after ${i + 1}`);
     }
+    // To the end of the answer, and never back out of the test.
+    await phone.swipeRight((await phone.find("Backspace")).y + 90);
+    await sleep(1500);
+    await phone.find(answered(6, 12));
     await phone.tap(/All questions$/);
     await phone.find("Question 8, no answer");
     phone.shot("all questions of a test");
