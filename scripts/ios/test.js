@@ -605,7 +605,7 @@ const main = async () => {
     await phone.find("5-Minute Quiz");
   });
 
-  await check("two thumbs typing fast lose no digit", async () => {
+  await check("two thumbs on the keys lose no digit", async () => {
     await openEleven();
     await phone.tap("Practice");
     await phone.waitGone("5-Minute Quiz");
@@ -616,41 +616,26 @@ const main = async () => {
       elements
         .filter((x) => x.label === label && phone.isOnScreen(x))
         .sort((a, b) => b.y - a.y)[0];
-    let seen = "";
-    const read = async (name) => {
-      await sleep(1500);
-      const labels = (await phone.elements()).map(({ label }) => label);
-      const log = labels.find((x) => x.startsWith("LOG")) ?? "no log";
-      console.log(
-        `EXPERIMENT ${name} ${labels.find((x) => x.startsWith("Answer"))} ${log.startsWith(seen) ? log.slice(seen.length) : log}`,
-      );
-      seen = log;
+    const typed = async () => {
+      const box = await phone.find(/^Answer: /);
+      return box.label.replace("Answer: ", "");
     };
-    for (const digit of "56565") await phone.tapElement(keyFor(digit));
-    await read("one by one");
-    for (const options of [
-      { every: 250, hold: 60 },
-      { every: 80, hold: 120 },
-      { every: 700, hold: 100 },
-    ]) {
-      for (let i = 0; i < 10; i++) await phone.tapElement(keyFor("Backspace"));
-      await read("cleared");
-      await phone.tapWithTwoThumbs([..."56565"].map(keyFor), options);
-      await read(JSON.stringify(options));
-    }
-    for (const digits of ["5656565656", "1234567890", "4915073826"]) {
-      await phone.tapWithTwoThumbs([...digits].map(keyFor));
-      await sleep(700);
-      const labels = (await phone.elements()).map(({ label }) => label);
-      // This trick is typed from right to left.
-      const typed = [...digits].reverse().join("");
-      phone.shot(`two thumbs typed ${digits}`);
-      expect(
-        labels.some((label) => label.replace(/\D/g, "") === typed),
-        `typed ${digits}, and the page shows ${JSON.stringify(labels.filter((x) => /\d{2}/.test(x)))}`,
-      );
-      for (const _ of digits) await phone.tapElement(keyFor("Backspace"));
-    }
+    for (const pair of ["56", "12", "90", "74", "38"])
+      await phone.tapTogether(...[...pair].map(keyFor));
+    await sleep(700);
+    phone.shot("two thumbs on the keys");
+    const all = await typed();
+    // Which of two comes first is up to iOS.
+    expect(
+      [...all].sort().join("") === "0123456789",
+      `each digit once, and the page shows ${all}`,
+    );
+    // The first time it is used. Only holding it clears everything.
+    await phone.tapElement(keyFor("Backspace"));
+    await sleep(1500);
+    const left = await typed();
+    phone.shot("one digit taken back");
+    expect(left === all.slice(1), `one less than ${all}, not ${left}`);
   });
 
   await check("an estimate within 5% is right", async () => {
