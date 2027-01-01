@@ -19,6 +19,7 @@ jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
 jest.mock("~/hooks/use-go-back", () => () => jest.fn());
 jest.mock("expo-router", () => ({
   usePathname: () => "/tutor",
+  useIsFocused: () => true,
   useScrollToTop: jest.fn(),
   Link: ({ children }: { children: unknown }) => children,
   useRouter: () => ({

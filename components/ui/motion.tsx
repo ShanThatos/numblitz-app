@@ -285,7 +285,7 @@ export function Placeholder({
 }
 
 /** Something over the page: there while it can be seen, and in its place a moment later, so that it moves. */
-const useOverPage = (open: boolean) => {
+export const useOverPage = (open: boolean) => {
   const isStill = useReducedMotion();
   const [isThere, setIsThere] = useState(open);
   const [isIn, setIsIn] = useState(false);
@@ -314,21 +314,24 @@ const useOverPage = (open: boolean) => {
 };
 
 /** The page behind it, darker. A press closes what is over it. */
-const Backdrop = ({
+export const Backdrop = ({
   isIn,
   moves,
   label,
   onPress,
+  opacity = isIn ? 1 : 0,
 }: {
   isIn: boolean;
   moves: ReturnType<typeof useOverPage>["moves"];
   label: string;
   onPress: () => void;
+  /** Only where a finger moves it. */
+  opacity?: number;
 }) => (
   <Animated.View
     style={{
       ...StyleSheet.absoluteFill,
-      opacity: isIn ? 1 : 0,
+      opacity,
       transitionProperty: "opacity",
       ...moves,
     }}
@@ -340,46 +343,6 @@ const Backdrop = ({
     />
   </Animated.View>
 );
-
-/** Slides in from the left over the page, and out again, such as a menu. */
-export function SidePanel({
-  open,
-  onClose,
-  closeLabel,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  /** What a screen reader calls the page beside it, which closes it. */
-  closeLabel: string;
-  children: ReactNode;
-}) {
-  const { isThere, isIn, moves } = useOverPage(open);
-  return (
-    <Modal transparent visible={isThere} onRequestClose={onClose}>
-      <View className="flex-1">
-        <Backdrop
-          isIn={isIn}
-          moves={moves}
-          label={closeLabel}
-          onPress={onClose}
-        />
-        <Animated.View
-          style={{
-            width: "82%",
-            maxWidth: 340,
-            height: "100%",
-            transform: [{ translateX: isIn ? 0 : -340 }],
-            transitionProperty: "transform",
-            ...moves,
-          }}
-        >
-          {children}
-        </Animated.View>
-      </View>
-    </Modal>
-  );
-}
 
 interface SheetProps {
   open: boolean;

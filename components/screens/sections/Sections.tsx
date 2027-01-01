@@ -1,4 +1,5 @@
 import { useHasTutor } from "~/api/sections";
+import { SidePanelHost } from "~/components/ui/SidePanel";
 import { fontFamily } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { NativeTabs } from "expo-router/native-tabs";
@@ -26,32 +27,34 @@ export function Sections() {
   const colors = useColors();
   const sections = useHasTutor() ? [...SECTIONS, TUTOR] : SECTIONS;
   return (
-    <NativeTabs
-      backBehavior="history"
-      tintColor={colors.tick}
-      iconColor={{ default: colors.soft, selected: colors.tick }}
-      labelStyle={{
-        default: { fontFamily: fontFamily(500), color: colors.soft },
-        selected: { fontFamily: fontFamily(600), color: colors.fg },
-      }}
-      // These two only count before iOS 26, which draws the bar as glass.
-      backgroundColor={colors.card}
-      disableTransparentOnScrollEdge
-    >
-      {sections.map(({ name, title, icon }) => (
-        <NativeTabs.Trigger
-          key={name}
-          name={name}
-          // Each page keeps clear of the bar itself, with `useSafeAreaInsets`.
-          disableAutomaticContentInsets
-          contentStyle={{ backgroundColor: colors.page }}
-        >
-          <NativeTabs.Trigger.Icon
-            sf={{ default: icon, selected: `${icon}.fill` as SFSymbol }}
-          />
-          <NativeTabs.Trigger.Label>{title}</NativeTabs.Trigger.Label>
-        </NativeTabs.Trigger>
-      ))}
-    </NativeTabs>
+    <SidePanelHost>
+      <NativeTabs
+        backBehavior="history"
+        tintColor={colors.tick}
+        iconColor={{ default: colors.soft, selected: colors.tick }}
+        labelStyle={{
+          default: { fontFamily: fontFamily(500), color: colors.soft },
+          selected: { fontFamily: fontFamily(600), color: colors.fg },
+        }}
+        // These two only count before iOS 26, which draws the bar as glass.
+        backgroundColor={colors.card}
+        disableTransparentOnScrollEdge
+      >
+        {sections.map(({ name, title, icon }) => (
+          <NativeTabs.Trigger
+            key={name}
+            name={name}
+            // Each page keeps clear of the bar itself, with `useSafeAreaInsets`.
+            disableAutomaticContentInsets
+            contentStyle={{ backgroundColor: colors.page }}
+          >
+            <NativeTabs.Trigger.Icon
+              sf={{ default: icon, selected: `${icon}.fill` as SFSymbol }}
+            />
+            <NativeTabs.Trigger.Label>{title}</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+        ))}
+      </NativeTabs>
+    </SidePanelHost>
   );
 }
