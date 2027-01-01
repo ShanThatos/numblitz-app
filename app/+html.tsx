@@ -1,7 +1,18 @@
-import { HomeText, TrickText } from "~/components/site/PageText";
+import { HomeText, TestText, TrickText } from "~/components/site/PageText";
 import { SHAPE } from "~/components/ui/Logo";
-import { homeData, PageData, trickData } from "~/lib/site/pageData";
-import { pageHead, siteUrl, trickNameIn } from "~/lib/site/pageHead";
+import {
+  homeData,
+  knownTricks,
+  PageData,
+  trickData,
+} from "~/lib/site/pageData";
+import {
+  pageHead,
+  siteUrl,
+  testSubjectIn,
+  trickNameIn,
+} from "~/lib/site/pageHead";
+import { searchLabels } from "~/lib/site/searchLabels";
 import {
   ScrollViewStyleReset,
   useServerDocumentContext,
@@ -26,6 +37,8 @@ export default function Root({
   const trick = trickName === undefined ? undefined : trickData(trickName);
   const home = pathname === "/" ? homeData() : undefined;
   const { title, description, path, isListed } = pageHead(pathname, trick);
+  const test = testSubjectIn(pathname);
+  const labels = searchLabels(path, trick);
   const data: PageData = [];
   if (trickName && trick) data.push([["trick", trick.name], trick]);
   if (home) {
@@ -60,6 +73,14 @@ export default function Root({
         />
         <meta name="twitter:card" content="summary_large_image" />
 
+        {/* Tells Google what the site is called, and where a topic stands. */}
+        {labels && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: inScript(labels) }}
+          />
+        )}
+
         {/* 
           Disable body scrolling on web. This makes ScrollView components work closer to how they do on native. 
           However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
@@ -87,11 +108,12 @@ export default function Root({
             <path d={SHAPE} fill="#E49D8E" />
           </svg>
         </div>
-        {(!!trick || home) && (
+        {(trick ?? home ?? test) && (
           <>
             <div id="page-text">
               {trick && <TrickText trick={trick} />}
               {home && <HomeText {...home} description={description} />}
+              {test && <TestText subject={test} tricks={knownTricks()} />}
             </div>
             <script dangerouslySetInnerHTML={{ __html: removePageText }} />
           </>
@@ -128,9 +150,13 @@ if (location.hash.indexOf("access_token=") > 0) {
 }
 `;
 
-// lib/clients.ts reads it. "<" could end the script.
+// "<" could end the script.
+const inScript = (value: unknown) =>
+  JSON.stringify(value).replaceAll("<", "\\u003c");
+
+// lib/clients.ts reads it.
 const pageDataScript = (data: PageData) =>
-  `window.pageData = ${JSON.stringify(data).replaceAll("<", "\\u003c")};`;
+  `window.pageData = ${inScript(data)};`;
 
 // The words of the page are for whoever reads it without running the app, such
 // as search engines. In a browser the app draws them, so they go at once.

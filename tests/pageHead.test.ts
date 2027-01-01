@@ -1,7 +1,10 @@
-import { readdirSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
 import { toPlainText } from "~/lib/math";
 import { LISTED_PATHS, pageHead, trickNameIn } from "~/lib/site/pageHead";
+import { searchLabels } from "~/lib/site/searchLabels";
+import { TEST_PAGES } from "~/lib/site/testPages";
 
+import type { PrintedTest } from "~/api/prints";
 import type { Trick } from "~/api/tricks";
 
 const trick = {
@@ -86,4 +89,41 @@ test.each([
   ["It costs \\$5, a $90^\\circ$ turn", "It costs $5, a 90° turn"],
 ])("writes %s as plain text", (source, expected) => {
   expect(toPlainText(source)).toBe(expected);
+});
+
+test("a title can say what families search for", () => {
+  const { title } = pageHead("/practice/misc/made_up", {
+    ...trick,
+    searched: "Formula & Trick",
+  });
+  expect(title).toBe("Made Up: Formula & Trick | NumBlitz");
+});
+
+test("search engines learn where a topic stands", () => {
+  const labels = searchLabels("/practice/misc/made_up", {
+    ...trick,
+    family: "multiplying",
+    drawer: { title: "Multiplying", tab: "mental" },
+  });
+  expect(JSON.stringify(labels)).toContain("Mental Math: Multiplying");
+  expect(searchLabels("/tests")).toBeUndefined();
+});
+
+test("each question on the pages about tests has steps, a topic and no drawing", () => {
+  for (const [subject, { questions }] of Object.entries(TEST_PAGES)) {
+    for (const [level, places] of Object.entries(questions)) {
+      const file =
+        subject === "math"
+          ? { elementary: "elementary-math", middle: "math" }[level]
+          : level;
+      const sample = JSON.parse(
+        readFileSync(`lib/print/samples/${file ?? ""}.json`, "utf8"),
+      ) as PrintedTest;
+      for (const at of places) {
+        expect(sample.solutions?.[at]?.[0]?.name).toBeTruthy();
+        expect(sample.questions[at].name).not.toBe("warmup");
+        expect(sample.questions[at].figure).toBeUndefined();
+      }
+    }
+  }
 });

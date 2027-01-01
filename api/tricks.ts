@@ -34,6 +34,12 @@ export interface Trick extends TrickSummary {
   /** Whether its quiz has a clock. Only where being fast is the point. */
   timed: boolean;
   lesson: Lesson;
+  /** What follows the name in the browser's title, in words that families search for. */
+  searched: string | null;
+  /** Topics that belong to this one. */
+  related: Pick<TrickSummary, "name" | "category_name" | "title">[] | null;
+  /** The name and tab of its drawer. */
+  drawer: { title: string; tab: LearnTab };
 }
 
 /** The parts of Learn. */
