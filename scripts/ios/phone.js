@@ -405,6 +405,17 @@ class Phone {
     return file;
   }
 
+  // With one finger, such as for a panel at the side.
+  async swipeAcross(from, to, y = this.screen.height * 0.45) {
+    await this.call("POST", `${this.session}/wda/dragfromtoforduration`, {
+      fromX: from * this.screen.width,
+      fromY: y,
+      toX: to * this.screen.width,
+      toY: y,
+      duration: 0.05,
+    });
+  }
+
   async saveTree(name) {
     const rows = (await this.elements()).map(
       ({ type, label, x, y, width, height }) =>

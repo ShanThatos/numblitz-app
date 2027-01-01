@@ -9,11 +9,12 @@ import { TournamentRefusal } from "~/api/tournaments";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
+import { SidePanelHost } from "~/components/ui/SidePanel";
 import { pageHead } from "~/lib/site/pageHead";
 import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
-import TutorScreen from "../app/(tabs)/tutor";
+import Tutor from "../app/(tabs)/tutor";
 import ClearTutorScreen from "../app/tutor/clear";
 
 import type { TutorChat } from "~/api/tutor";
@@ -115,6 +116,7 @@ jest.mock("~/api/tournaments", () => ({
 let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
 jest.mock("expo-router", () => ({
+  useIsFocused: () => true,
   usePathname: () => "/tutor",
   useScrollToTop: jest.fn(),
   Redirect: ({ href }: { href: string }) => {
@@ -134,6 +136,12 @@ jest.mock("~/hooks/use-go-back", () => () => jest.fn());
 jest.mock("~/components/contexts/session", () => ({
   useSession: () => ({ session: mockSession, loading: false }),
 }));
+
+const TutorScreen = () => (
+  <SidePanelHost>
+    <Tutor />
+  </SidePanelHost>
+);
 
 beforeEach(() => {
   mockParams = { chat: CHAT.id };

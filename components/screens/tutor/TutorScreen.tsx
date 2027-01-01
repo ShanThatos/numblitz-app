@@ -410,6 +410,7 @@ export function TutorScreen() {
         if (id !== chat) router.setParams({ chat: id });
       }}
       onPastChats={() => {
+        Keyboard.dismiss();
         setIsListOpen(true);
       }}
       top={wide ? headerHeight : 0}
@@ -417,16 +418,17 @@ export function TutorScreen() {
   );
   if (!wide) {
     return (
-      <>
-        {conversation}
-        <ChatDrawer
-          {...names}
-          open={isListOpen}
-          onClose={() => {
-            setIsListOpen(false);
-          }}
-        />
-      </>
+      <ChatDrawer
+        {...names}
+        open={isListOpen}
+        onOpen={() => {
+          setIsListOpen(true);
+        }}
+        onClose={() => {
+          setIsListOpen(false);
+        }}
+        conversation={conversation}
+      />
     );
   }
   return (

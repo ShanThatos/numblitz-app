@@ -1,3 +1,6 @@
+import type { ComponentProps } from "react";
+import type { Drawer } from "react-native-drawer-layout";
+
 // Animations need native code, so tests use the mock that Worklets ships.
 jest.mock("react-native-worklets", () =>
   jest.requireActual<object>("react-native-worklets/src/mock"),
@@ -31,3 +34,17 @@ jest.mock("~/components/ui/PageScroll", () => ({
   ...jest.requireActual<object>("~/components/ui/PageScroll"),
   useStayInPlace: () => () => undefined,
 }));
+
+// It slides on the phone's own side, so here it is just open or shut.
+jest.mock("react-native-drawer-layout", () => {
+  const { createElement, Fragment } =
+    jest.requireActual<typeof import("react")>("react");
+  return {
+    Drawer: ({
+      open,
+      children,
+      renderDrawerContent,
+    }: ComponentProps<typeof Drawer>) =>
+      createElement(Fragment, null, children, open && renderDrawerContent()),
+  };
+});

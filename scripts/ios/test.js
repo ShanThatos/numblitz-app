@@ -1381,8 +1381,22 @@ const main = async () => {
     await phone.find(tutor.RECTANGLE.about);
 
     // On a wide iPad they stand beside the chat.
-    if (!isWide) await phone.tap("Past Chats");
     const older = "Area of a rectangle";
+    if (!isWide) {
+      for (const from of [0.02, 0.3]) {
+        await phone.swipeAcross(from, from + 0.5);
+        await phone.find(older);
+        await sleep(800);
+        phone.shot(`past chats after a swipe from ${from}`);
+        await phone.swipeAcross(0.7, 0.1);
+        await phone.waitGone(older);
+      }
+      // Only the left part of the page opens it.
+      await phone.swipeAcross(0.55, 0.95);
+      await sleep(1000);
+      expect(!(await hasNow(older)), "a swipe on the right opened past chats");
+      await phone.tap("Past Chats");
+    }
     await phone.find(older);
     await sleep(800);
     phone.shot("past chats");
