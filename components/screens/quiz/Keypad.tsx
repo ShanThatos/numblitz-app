@@ -214,6 +214,13 @@ export function Keypad({
 }: KeypadProps) {
   const gap = keyHeight >= 50 ? 8 : 6;
   const { handlers, isSwiped, press } = useSwipe(state, onInput);
+  const [log, setLog] = useState("");
+  const note = (kind: string) => (event: any) => {
+    const { identifier, pageX, pageY, timestamp, touches, changedTouches } =
+      event.nativeEvent;
+    const line = `${kind}${identifier}@${Math.round(pageX)},${Math.round(pageY)} t${Math.round(timestamp) % 100000} n${touches.length} c${changedTouches.length};`;
+    setLog((old) => (old + line).slice(-3000));
+  };
   const typed = state.boxes[state.box];
   const isAtFront = !!typed && !state.selected && state.cursor === 0;
 
@@ -345,7 +352,29 @@ export function Keypad({
   ];
 
   return (
-    <View style={{ gap }} className="web:touch-none" {...handlers}>
+    <View
+      style={{ gap }}
+      className="web:touch-none"
+      onTouchStart={(e) => {
+        note("S")(e);
+        handlers.onTouchStart?.(e);
+      }}
+      onTouchMove={(e) => {
+        note("M")(e);
+        handlers.onTouchMove?.(e);
+      }}
+      onTouchEnd={(e) => {
+        note("E")(e);
+        handlers.onTouchEnd?.(e);
+      }}
+      onTouchCancel={(e) => {
+        note("C")(e);
+        handlers.onTouchCancel?.(e);
+      }}
+    >
+      <Text style={{ fontSize: 4, lineHeight: 5, height: 5 }} numberOfLines={1}>
+        {`LOG ${log}`}
+      </Text>
       {rows.map((row, i) => (
         <View key={i} className="flex-row" style={{ gap }}>
           {row}

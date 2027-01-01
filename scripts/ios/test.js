@@ -616,20 +616,27 @@ const main = async () => {
       elements
         .filter((x) => x.label === label && phone.isOnScreen(x))
         .sort((a, b) => b.y - a.y)[0];
-    // EXPERIMENT: does the driver tap twice?
-    for (const options of [
-      { pauses: true, every: 250, hold: 60 },
-      { pauses: true, every: 80, hold: 120 },
-      { pauses: false, every: 250, hold: 60 },
-      { pauses: false, every: 80, hold: 120 },
-    ]) {
-      await phone.tapWithTwoThumbs([..."56565"].map(keyFor), options);
+    let seen = "";
+    const read = async (name) => {
       await sleep(1500);
       const labels = (await phone.elements()).map(({ label }) => label);
+      const log = labels.find((x) => x.startsWith("LOG")) ?? "no log";
       console.log(
-        `EXPERIMENT ${JSON.stringify(options)} ${labels.find((x) => x.startsWith("Answer"))}`,
+        `EXPERIMENT ${name} ${labels.find((x) => x.startsWith("Answer"))} ${log.startsWith(seen) ? log.slice(seen.length) : log}`,
       );
-      for (let i = 0; i < 12; i++) await phone.tapElement(keyFor("Backspace"));
+      seen = log;
+    };
+    for (const digit of "56565") await phone.tapElement(keyFor(digit));
+    await read("one by one");
+    for (const options of [
+      { every: 250, hold: 60 },
+      { every: 80, hold: 120 },
+      { every: 700, hold: 100 },
+    ]) {
+      for (let i = 0; i < 10; i++) await phone.tapElement(keyFor("Backspace"));
+      await read("cleared");
+      await phone.tapWithTwoThumbs([..."56565"].map(keyFor), options);
+      await read(JSON.stringify(options));
     }
     for (const digits of ["5656565656", "1234567890", "4915073826"]) {
       await phone.tapWithTwoThumbs([...digits].map(keyFor));
