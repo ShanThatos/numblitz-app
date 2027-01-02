@@ -2,6 +2,7 @@ const js = require("@eslint/js");
 const query = require("@tanstack/eslint-plugin-query");
 const typescript = require("@typescript-eslint/eslint-plugin");
 const expo = require("eslint-config-expo/flat");
+const tailwind = require("eslint-plugin-better-tailwindcss");
 const prettierConfig = require("eslint-config-prettier");
 const prettier = require("eslint-plugin-prettier");
 const { defineConfig, globalIgnores } = require("eslint/config");
@@ -28,6 +29,36 @@ module.exports = defineConfig([
   typescript.configs["flat/stylistic-type-checked"],
   query.configs["flat/recommended"],
   prettierConfig,
+  {
+    plugins: { tailwind },
+    settings: {
+      "better-tailwindcss": {
+        entryPoint: "global.css",
+        selectors: [
+          { kind: "attribute", name: "^(\\w+C|c)lassName$" },
+          {
+            kind: "attribute",
+            name: "^(\\w+C|c)lassName$",
+            match: [{ type: "strings" }],
+          },
+          { kind: "callee", name: "^cn$", match: [{ type: "strings" }] },
+        ],
+      },
+    },
+    rules: {
+      "tailwind/no-conflicting-classes": "error",
+      "tailwind/no-unknown-classes": [
+        "error",
+        { ignore: ["^will-change-animation$"] },
+      ],
+      // TypeScript finds these mistakes too, and here they took a third of the time.
+      "import/export": "off",
+      "import/namespace": "off",
+      "import/no-named-as-default": "off",
+      "import/no-named-as-default-member": "off",
+      "import/no-unresolved": "off",
+    },
+  },
   {
     languageOptions: {
       parserOptions: {

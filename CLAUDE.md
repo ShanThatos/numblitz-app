@@ -71,7 +71,7 @@ npm test
 npx expo start --web
 ```
 
-ESLint and Prettier check everything, also `scripts/`, on each pull request. In Claude Code a hook (`.claude/`) formats each file right after an edit.
+ESLint and Prettier check everything, also `scripts/`, on each pull request. `npm run lint` also refuses class names that don't exist, classes on one element that cancel each other out, and files, exports and packages that nothing uses (Knip, `knip.json`). In Claude Code a hook (`.claude/`) formats each file right after an edit.
 
 The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never put a secret there. The website needs that file when it is built and also on the server.
 

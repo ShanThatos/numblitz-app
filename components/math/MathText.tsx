@@ -17,7 +17,7 @@ export interface MathTextProps {
   isOneLine?: boolean;
 }
 
-export const Formula = ({
+const Formula = ({
   box,
   size,
   color,

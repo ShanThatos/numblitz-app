@@ -6,7 +6,7 @@ import { Block, draw, typeset } from "./typeset";
 
 export type Question = PrintedTest["questions"][number];
 
-export const LETTERS = "ABCDEFG";
+const LETTERS = "ABCDEFG";
 const FORMS: Partial<Record<Question["format"], string>> = {
   decimal: "(decimal)",
   fraction: "(fraction)",

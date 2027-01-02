@@ -10,7 +10,7 @@ import { Figure, FigureColor } from ".";
 
 type Point = [x: number, y: number];
 
-export interface Stroke {
+interface Stroke {
   path: string;
   width: number;
   dash?: number;
@@ -18,7 +18,7 @@ export interface Stroke {
   color?: FigureColor;
 }
 
-export interface Label {
+interface Label {
   box: Box;
   x: number;
   y: number;
