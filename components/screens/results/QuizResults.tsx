@@ -30,6 +30,8 @@ interface QuizResultsProps {
   timeRanOut: boolean;
   /** On other pages nothing says how long it took. */
   timed: boolean;
+  /** Not when somebody comes back to it, such as after signing in. */
+  isNew: boolean;
   /** Whether the account has it already. */
   isSaved: boolean;
   onSaved: () => void;
@@ -59,6 +61,7 @@ export default function QuizResults({
   time,
   timeRanOut,
   timed,
+  isNew,
   isSaved,
   onSaved,
   onPractice,
@@ -176,6 +179,7 @@ export default function QuizResults({
   const showTrick = score < 70 || !missed.length;
   return (
     <ResultsView
+      isNew={isNew}
       title={trick.title}
       trick={trick.name}
       problems={problems}

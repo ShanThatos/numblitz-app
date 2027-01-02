@@ -202,6 +202,7 @@ function QuizScreen({ category, model }: Address) {
       time={result.time}
       timeRanOut={result.reason === "time"}
       timed={quiz.timed}
+      isNew={result !== kept?.result}
       isSaved={isSaved}
       onSaved={() => {
         setIsSaved(true);
