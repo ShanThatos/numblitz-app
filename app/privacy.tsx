@@ -258,6 +258,7 @@ export default function PrivacyScreen() {
               "Cloudflare also counts visits to the website for us. It doesn’t keep the internet address with the count.",
               "Cloudflare also passes on emails that you send to our address.",
               "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
+              "If something breaks in version 1.6.0 of the iPhone app or a newer one, Expo also receives what went wrong in our code, the kind of device, its system and the country, with the same number. We don’t send who it happened to, or anything they typed. Expo deletes these reports after 90 days.",
             ],
             [
               "Google or Apple",
