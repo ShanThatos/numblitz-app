@@ -527,6 +527,7 @@ const main = async () => {
     await phone.find(ELEVEN);
     await sleep(500);
     phone.shot("back to the drawer");
+    await phone.scroll(-0.6);
     await phone.tapWhenStill("Concepts");
     const fractions = await drawerOf("Fractions, Decimals & Percents");
     await scrollTo(fractions);
