@@ -40,7 +40,6 @@ export const useProgress = ({ enabled = true } = {}) => {
     queryKey: ["progress", user],
     queryFn: () => ask<Progress>("/progress"),
     enabled: enabled && !!user,
-    retry: false,
   });
 };
 

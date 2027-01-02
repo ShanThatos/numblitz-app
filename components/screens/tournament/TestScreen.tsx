@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  finishTest,
-  RunningTest,
-  saveTest,
-  TournamentRefusal,
-} from "~/api/tournaments";
+import { finishTest, RunningTest, saveTest } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
 import { Button } from "~/components/ui/Button";
@@ -13,6 +8,7 @@ import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import { useBusy } from "~/lib/busy";
+import { Refusal } from "~/lib/requests";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Href, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -74,8 +70,7 @@ const makeSaver = (
             ),
           );
         } catch (error) {
-          if (error instanceof TournamentRefusal && error.status === 409)
-            onOver();
+          if (error instanceof Refusal && error.status === 409) onOver();
           // The next answer sends these again.
           else console.error(error);
         }
@@ -202,7 +197,7 @@ export function TestScreen({
         saver,
       });
     } catch (error) {
-      if (error instanceof TournamentRefusal) setRefusal(error.message);
+      if (error instanceof Refusal) setRefusal(error.message);
       else setProblem("offline");
     }
   }, [keeper, request, send]);

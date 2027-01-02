@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { finishTest, saveTest, TournamentRefusal } from "~/api/tournaments";
+import { finishTest, saveTest } from "~/api/tournaments";
 import { TestScreen } from "~/components/screens/tournament/TestScreen";
+import { Refusal } from "~/lib/requests";
 import { makeProblem } from "./problems";
 
 jest.mock("expo-haptics");
@@ -96,7 +97,7 @@ test("sends the last answers by itself once the connection is back", async () =>
 
 test("leads to the results when the test ended on another device", async () => {
   await open();
-  save.mockRejectedValueOnce(new TournamentRefusal("This test is over", 409));
+  save.mockRejectedValueOnce(new Refusal("This test is over", 409));
   await answer();
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });

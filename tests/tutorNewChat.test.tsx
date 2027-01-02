@@ -12,7 +12,6 @@ jest.mock("~/components/contexts/session", () => ({
 jest.mock("~/api/tournaments", () => ({
   askTutor: jest.fn(),
   messageFor: () => "",
-  TournamentRefusal: class extends Error {},
 }));
 jest.mock("~/api/membership", () => ({ useMaySell: () => true }));
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));

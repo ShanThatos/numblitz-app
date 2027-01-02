@@ -18,7 +18,9 @@ jest.mock("~/api/profile", () => ({
     mockEnter(id, code, email),
   finishParentChange: (id: string, code: string) => mockFinish(id, code),
 }));
-jest.mock("~/api/tournaments", () => ({ messageFor: () => "No" }));
+jest.mock("~/api/tournaments", () => ({
+  messageFor: (error: unknown) => (error ? "No" : ""),
+}));
 const mockDismissTo = jest.fn();
 const mockRedirect = jest.fn();
 jest.mock("expo-router", () => ({

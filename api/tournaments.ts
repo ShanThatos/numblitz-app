@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
-import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { FIGURES } from "~/lib/figure";
+import { NoAnswer, Refusal, request } from "~/lib/requests";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Solution } from "~/lib/trickPage";
 import { store } from "~/modules/store";
@@ -106,30 +106,21 @@ export interface Ranking {
   }[];
 }
 
-/** The server said no, such as when a tournament has closed. */
-export class TournamentRefusal extends Error {
-  constructor(
-    message: string | undefined,
-    readonly status: number,
-  ) {
-    super(message);
-  }
-}
-
 export const messageFor = (error: unknown) =>
-  error instanceof TournamentRefusal
-    ? `${error.message}.`
-    : "That didn’t work. Check your internet connection and try again.";
+  !error
+    ? ""
+    : error instanceof Refusal
+      ? `${error.message}.`
+      : "That didn’t work. Check your internet connection and try again.";
 
 const askFunction = async <T>(
   name: "contest" | "membership" | "tutor",
   path: string,
   body?: unknown,
-  waits?: number[],
 ): Promise<T> => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
-  const response = await fetchWithRetry(
+  const response = await request(
     `${process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? ""}/functions/v1/${name}${path}`,
     {
       method: body ? "POST" : "GET",
@@ -143,10 +134,9 @@ const askFunction = async <T>(
       },
       body: body ? JSON.stringify(body) : undefined,
     },
-    waits,
   );
   const answer = (await response.json()) as T & { detail?: string };
-  if (!response.ok) throw new TournamentRefusal(answer.detail, response.status);
+  if (!response.ok) throw new Refusal(answer.detail, response.status);
   return answer;
 };
 
@@ -157,9 +147,16 @@ export const ask = <T>(path: string, body?: unknown) =>
 export const askMembership = <T>(path: string, body?: unknown) =>
   askFunction<T>("membership", path, body);
 
-/** Never tried again by itself, because the tutor would answer twice. */
-export const askTutor = <T>(path: string, body?: unknown) =>
-  askFunction<T>("tutor", path, body, body ? [] : undefined);
+export const askTutor = async <T>(path: string, body?: unknown) => {
+  try {
+    return await askFunction<T>("tutor", path, body);
+  } catch (error) {
+    // Sent twice, the tutor would answer twice.
+    if (body && error instanceof NoAnswer)
+      throw new Error(error.message, { cause: error });
+    throw error;
+  }
+};
 
 /** Emails a code that signs in, also for the first time. */
 export const sendCode = (to: { email: string }) =>
@@ -196,7 +193,6 @@ export const useMail = (token: string) => {
   const stopped = useQuery({
     queryKey,
     queryFn: () => setMail(token, true),
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
     // Asking again would stop emails that were just allowed.
     staleTime: Infinity,
     gcTime: Infinity,

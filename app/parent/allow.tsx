@@ -1,12 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { allow, useParentsRequest } from "~/api/parent";
-import { messageFor, TournamentRefusal } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import { Refusal } from "~/lib/requests";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
@@ -26,7 +27,7 @@ export default function AllowScreen() {
       </PlainPage>
     );
   }
-  if (error instanceof TournamentRefusal) {
+  if (error instanceof Refusal) {
     return (
       <PlainPage title="This link doesn’t work" parent="/">
         <Text className="text-lg leading-7">
@@ -50,7 +51,7 @@ export default function AllowScreen() {
         use NumBlitz. You confirm you’re the parent or guardian and your student
         may use NumBlitz and its AI tutor.
       </Text>
-      <Problem>{say.error ? messageFor(say.error) : ""}</Problem>
+      <Problem>{messageFor(say.error)}</Problem>
       <Button
         loading={say.isPending}
         onPress={() => {

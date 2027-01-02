@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   enterParentCode,
   finishParentChange,
@@ -34,8 +34,13 @@ export default function ParentEmailScreen() {
   const { data: current, isPending, isError, refetch } = useParentEmail();
   const { sent, setSent, forget } = useSentCode<Change>("parent");
   const [email, setEmail] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
+  const [isMistyped, setIsMistyped] = useState(false);
+  const send = useMutation({
+    mutationFn: sendParentCode,
+    onSuccess: ({ id, email }, next) => {
+      setSent({ id, to: { email, next } });
+    },
+  });
 
   if (!session && !loading) return <Redirect href={ACCOUNT} />;
   if (isPending || isError) {
@@ -51,21 +56,10 @@ export default function ParentEmailScreen() {
   }
   if (!current) return <Redirect href={ACCOUNT} />;
 
-  const send = async () => {
+  const submit = () => {
     const next = email.trim();
-    if (!looksLikeEmail(next)) {
-      setProblem("Check the email address.");
-      return;
-    }
-    setIsSending(true);
-    setProblem("");
-    try {
-      const { id, email } = await sendParentCode(next);
-      setSent({ id, to: { email, next } });
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
+    setIsMistyped(!looksLikeEmail(next));
+    if (looksLikeEmail(next)) send.mutate(next);
   };
 
   if (sent) {
@@ -132,17 +126,20 @@ export default function ParentEmailScreen() {
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
-          setProblem("");
+          setIsMistyped(false);
+          send.reset();
         }}
-        onSubmitEditing={() => void send()}
+        onSubmitEditing={submit}
         maxLength={200}
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="email"
       />
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Problem>
+        {isMistyped ? "Check the email address." : messageFor(send.error)}
+      </Problem>
+      <Button loading={send.isPending} onPress={submit}>
         Email the Code
       </Button>
     </PlainPage>

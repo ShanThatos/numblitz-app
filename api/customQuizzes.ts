@@ -5,7 +5,7 @@ import { Level } from "~/lib/level";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Platform } from "react-native";
 import { QuizTopic } from "./prints";
-import { ask, RunningTest, TestReview, TournamentRefusal } from "./tournaments";
+import { ask, RunningTest, TestReview } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 export const MOST_SCREEN_PROBLEMS = 20;
@@ -26,9 +26,6 @@ export interface CustomQuiz {
   taken: TakenQuiz[];
 }
 
-const canTryAgain = (count: number, error: Error) =>
-  count < 2 && !(error instanceof TournamentRefusal);
-
 const QUERY_KEY = "custom-quizzes";
 
 export const useCustomQuizzes = () => {
@@ -38,7 +35,6 @@ export const useCustomQuizzes = () => {
     queryFn: async () =>
       (await ask<{ quizzes: CustomQuiz[] }>("/quizzes")).quizzes,
     enabled: !!user && Platform.OS === "web",
-    retry: canTryAgain,
   });
 };
 
@@ -92,6 +88,5 @@ export const useCustomQuizReview = (entry: string) => {
     queryFn: () => ask<CustomQuizReview>(`/quizzes/review?entry=${entry}`),
     enabled: !!user && Platform.OS === "web",
     staleTime: Infinity,
-    retry: canTryAgain,
   });
 };

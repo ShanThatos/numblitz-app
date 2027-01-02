@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
 import { store } from "~/modules/store";
 import { Platform } from "react-native";
-import { askMembership, TournamentRefusal } from "./tournaments";
+import { askMembership } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 export interface Membership {
@@ -33,7 +33,6 @@ export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
         ? askMembership<Membership>("/check", {})
         : askMembership<Membership>(""),
     enabled: enabled && !loading,
-    retry: false,
   });
 };
 
@@ -68,7 +67,6 @@ export const useGiven = () => {
     queryKey: ["given", user],
     queryFn: () => askMembership<Given>("/given"),
     enabled: !!user,
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 };
 

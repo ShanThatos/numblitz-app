@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { ACCOUNT } from "~/lib/account";
 import DeleteAccountScreen from "../app/profile/delete";
@@ -13,7 +14,9 @@ jest.mock("~/api/profile", () => ({
   enterDeleteCode: (id: string, code: string) => mockEnter(id, code),
 }));
 jest.mock("~/api/membership", () => ({ useMembership: () => ({}) }));
-jest.mock("~/api/tournaments", () => ({ messageFor: () => "Wrong code" }));
+jest.mock("~/api/tournaments", () => ({
+  messageFor: (error: unknown) => (error ? "Wrong code" : ""),
+}));
 const mockRpc = jest.fn((_name: string) =>
   Promise.resolve<{ error: { code: string } | null }>({ error: null }),
 );
@@ -45,8 +48,14 @@ const press = async (name: string) => {
   await fireEvent.press(screen.getByText(name));
   await act(() => Promise.resolve());
 };
+const open = () =>
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <DeleteAccountScreen />
+    </QueryClientProvider>,
+  );
 const enterCode = async () => {
-  await render(<DeleteAccountScreen />);
+  await open();
   await press("Email the Code");
   await fireEvent.changeText(screen.getByLabelText("Code"), "123456");
   await press("Delete Account");
@@ -87,6 +96,6 @@ test("asks for a new code when the last one was too long ago", async () => {
 
 test("is not for accounts without a parent's email", async () => {
   mockEmail = null;
-  await render(<DeleteAccountScreen />);
+  await open();
   expect(mockRedirect).toHaveBeenCalledWith(ACCOUNT);
 });
