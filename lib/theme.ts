@@ -1,14 +1,17 @@
 import { useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import useIsDrawn from "~/hooks/use-is-drawn";
 import { colorScheme, useColorScheme } from "nativewind";
 import { Platform } from "react-native";
 import palettes from "./theme.json";
 
 export type Colors = typeof palettes.light;
 
-export const useColors = (): Colors =>
-  palettes[useColorScheme().colorScheme === "dark" ? "dark" : "light"];
+export const useColors = (): Colors => {
+  const { colorScheme } = useColorScheme();
+  return palettes[useIsDrawn() && colorScheme === "dark" ? "dark" : "light"];
+};
 
 export const tileColors: Colors = palettes.light;
 

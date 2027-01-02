@@ -1,7 +1,8 @@
 import { Text } from "~/components/ui/Text";
+import useWindowSize from "~/hooks/use-window-size";
 import { LEVELS } from "~/lib/tournament";
 import { cn } from "~/lib/utils";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 export const LEVEL_OPTIONS = [
   ["elementary", LEVELS.elementary],
@@ -20,7 +21,7 @@ export const Choice = <T extends string>({
   onChange: (value: T) => void;
 }) => {
   const isTight = options.length > 2;
-  const isNarrow = useWindowDimensions().width < 375;
+  const isNarrow = useWindowSize().width < 375;
   return (
     <View
       role="radiogroup"

@@ -1,7 +1,8 @@
 import { LearnTab } from "~/api/tricks";
 import { Text } from "~/components/ui/Text";
+import useWindowSize from "~/hooks/use-window-size";
 import { cn } from "~/lib/utils";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 export const LEARN_TABS: LearnTab[] = ["mental", "concepts", "problems"];
 
@@ -22,7 +23,7 @@ export const LearnTabs = ({
   onSelect: (tab: LearnTab) => void;
   wide?: boolean;
 }) => {
-  const narrow = useWindowDimensions().width < 375;
+  const narrow = useWindowSize().width < 375;
   return (
     <View role="tablist" className="flex-row items-end gap-1">
       {tabs.map((tab) => {
