@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { prefetchTrick, Trick } from "~/api/tricks";
+import { SectionLink } from "~/components/ui/SectionLink";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { drawerPath, trickPath } from "~/lib/trickPage";
@@ -9,16 +10,19 @@ import { Pressable, View } from "react-native";
 
 const Row = ({
   href,
+  isSection,
   onPressIn,
   children,
 }: {
   href: Href;
+  isSection?: boolean;
   onPressIn?: () => void;
   children: ReactNode;
 }) => {
   const colors = useColors();
+  const LinkTo = isSection ? SectionLink : Link;
   return (
-    <Link href={href} asChild>
+    <LinkTo href={href} asChild>
       <Pressable
         onPressIn={onPressIn}
         onHoverIn={onPressIn}
@@ -27,7 +31,7 @@ const Row = ({
         <Text className="flex-1 leading-5 font-medium">{children}</Text>
         <ChevronRight size={18} color={colors.soft} />
       </Pressable>
-    </Link>
+    </LinkTo>
   );
 };
 
@@ -57,7 +61,10 @@ export const Related = ({ trick }: { trick: Trick }) => {
               {topic.title}
             </Row>
           ))}
-          <Row href={drawerPath(trick)}>{`All of ${drawer.title}`}</Row>
+          <Row
+            isSection
+            href={drawerPath(trick)}
+          >{`All of ${drawer.title}`}</Row>
         </View>
       </View>
     </View>

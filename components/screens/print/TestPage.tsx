@@ -7,9 +7,10 @@ import { written } from "~/components/screens/results/Review";
 import { Solutions } from "~/components/screens/results/WorkedSteps";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { PlainPage } from "~/components/ui/PlainPage";
+import { SectionLink } from "~/components/ui/SectionLink";
 import { Text } from "~/components/ui/Text";
 import { useLevel } from "~/lib/level";
-import { TEST_PAGES } from "~/lib/site/testPages";
+import { otherTestPage, TEST_PAGES } from "~/lib/site/testPages";
 import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
@@ -112,7 +113,8 @@ const Questions = ({ subject }: { subject: Subject }) => {
 /** What one kind of test is like, with the free samples. For families who search for such a test. */
 export const TestPage = ({ subject }: { subject: Subject }) => {
   const colors = useColors();
-  const { title, intro, rules, other } = TEST_PAGES[subject];
+  const { title, intro, rules } = TEST_PAGES[subject];
+  const other = otherTestPage(subject);
   return (
     <PlainPage title={title} parent="/tests" isText>
       <View className="gap-5">
@@ -133,17 +135,21 @@ export const TestPage = ({ subject }: { subject: Subject }) => {
       </View>
       <View className="gap-3">
         <Heading>More Practice</Heading>
+        <Text className="text-lg">
+          <Link href={other.path} className="underline">
+            {other.title}
+          </Link>
+        </Text>
         {(
           [
-            [other.href, other.name],
             ["/", "Every Topic, Explained Step by Step"],
             ["/tournament", "Weekly Virtual Competitions"],
           ] as const
         ).map(([href, name]) => (
           <Text key={href} className="text-lg">
-            <Link href={href} className="underline">
+            <SectionLink href={href} className="underline">
               {name}
-            </Link>
+            </SectionLink>
           </Text>
         ))}
       </View>

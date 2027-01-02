@@ -13,9 +13,11 @@ import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
+import { SectionLink } from "~/components/ui/SectionLink";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { TEST_PAGES } from "~/lib/site/testPages";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { Platform, View } from "react-native";
@@ -101,23 +103,16 @@ export default function TeachersScreen() {
         <Prints kind={kind} />
         {kind !== "quiz" && Platform.OS === "web" && (
           <Text className="text-lg leading-7">
-            <Link
-              href={
-                kind === "math"
-                  ? "/general-math-practice-test"
-                  : "/number-sense-practice-test"
-              }
-              className="underline"
-            >
+            <Link href={TEST_PAGES[kind].path} className="underline">
               How This Test Works
             </Link>
           </Text>
         )}
         <Text className="text-lg leading-7">
           There’s also a{" "}
-          <Link href="/tournament" className="underline">
+          <SectionLink href="/tournament" className="underline">
             virtual competition
-          </Link>{" "}
+          </SectionLink>{" "}
           every week.
         </Text>
         {/* On a phone the footer has it. */}

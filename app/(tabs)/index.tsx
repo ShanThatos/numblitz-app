@@ -87,7 +87,14 @@ export default function HomeScreen() {
   }
   // So that the same link works again, and a refresh doesn't undo what people open next.
   useEffect(() => {
-    if (opened) router.setParams({ tab: undefined, drawer: undefined });
+    if (!opened) return;
+    // Right after a page loads, the router isn't ready and would put the address back.
+    const timer = setTimeout(() => {
+      router.setParams({ tab: undefined, drawer: undefined });
+    });
+    return () => {
+      clearTimeout(timer);
+    };
   }, [opened, router]);
 
   // Another subject can be anywhere on the page. A laptop has no such drawers.
