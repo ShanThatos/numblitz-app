@@ -9,7 +9,6 @@ import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { useFocusEffect } from "expo-router";
 
-/** Also loads it again when people come back to the page, unless it is still fresh (`staleTime`). */
 export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
   const firstRender = useRef(true);
   const queryClient = useQueryClient();

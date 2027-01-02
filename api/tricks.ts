@@ -57,7 +57,6 @@ export interface TrickFamily {
 }
 
 // React Query tries again already. Both together kept people waiting for half a minute.
-/** The same for everyone, and most pages need them. */
 const STALE_MS = 5 * 60_000;
 
 export const useTricks = () =>

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/unbound-method -- they are called with a date below */
-/** Until `jest.restoreAllMocks()`, dates are those of a device in this time zone. */
 export const inTimeZone = (zone: string) => {
   const { toLocaleString, toLocaleDateString } = Date.prototype;
   const part = (date: Date, options: Intl.DateTimeFormatOptions) =>
