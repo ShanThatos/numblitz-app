@@ -11,7 +11,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
-import useSentCode from "~/hooks/use-sent-code";
+import useSentCode, { ToEmail } from "~/hooks/use-sent-code";
 import { ACCOUNT } from "~/lib/account";
 import { pageAfterSignIn } from "~/lib/signIn";
 import { looksLikeEmail } from "~/lib/tournament";
@@ -24,7 +24,7 @@ export default function SignInScreen() {
   const router = useRouter();
   const { session } = useSession();
   const [email, setEmail] = useState("");
-  const { sent, setSent, forget } = useSentCode<{ email: string }>("sign-in");
+  const { sent, setSent, forget } = useSentCode("sign-in", ToEmail);
   const [isMistyped, setIsMistyped] = useState(false);
   const send = useMutation({
     mutationFn: sendCode,

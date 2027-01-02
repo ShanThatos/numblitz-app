@@ -7,14 +7,14 @@ import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
-import useSentCode from "~/hooks/use-sent-code";
+import useSentCode, { ToEmail } from "~/hooks/use-sent-code";
 import { Redirect, useRouter } from "expo-router";
 
 export default function ClearTutorScreen() {
   const { session, loading } = useSession();
   const router = useRouter();
   const client = useQueryClient();
-  const { sent, setSent, forget } = useSentCode<{ email: string }>("clear");
+  const { sent, setSent, forget } = useSentCode("clear", ToEmail);
   const send = useMutation({
     mutationFn: sendClearCode,
     onSuccess: ({ id, email }) => {

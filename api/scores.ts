@@ -1,7 +1,9 @@
 import { useSession, useUser } from "~/components/contexts/session";
+import { check } from "~/lib/check";
 import { supabase } from "~/lib/clients";
 import { BestScores, getDeviceScores } from "~/lib/quiz/deviceScores";
 import { useScoreUser } from "./parent";
+import { PracticeQuizScoreResult } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
 export const DONE_SCORE = 80;
@@ -53,15 +55,20 @@ export const usePracticeQuizScore = (quizId: number) => {
   const id = useUser()?.id ?? "";
   return useQueryFocusRefetch({
     queryKey: ["practice-quiz-score", id, quizId],
-    queryFn: async () =>
-      await supabase
+    queryFn: async () => {
+      const { data } = await supabase
         .from("scores")
         .select("*")
         .eq("user_id", id)
         .eq("type", "practice_quiz")
         .eq("id", quizId)
         .single()
-        .throwOnError(),
+        .throwOnError();
+      return {
+        ...data,
+        result: check(PracticeQuizScoreResult, data.result, "scores"),
+      };
+    },
     enabled: !!id,
   });
 };

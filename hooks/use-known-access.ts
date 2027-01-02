@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { TutorAccess } from "~/api/tutor";
 import { useSession } from "~/components/contexts/session";
-
-import type { TutorAccess } from "~/api/tutor";
+import * as z from "zod/mini";
 
 const KEY = "tutor-access";
 
@@ -20,10 +20,9 @@ export default function useKnownAccess(answered: TutorAccess | undefined) {
       .catch(() => null)
       .then((saved) => {
         const [savedUser, access] = saved?.split(" ") ?? [];
-        if (isStale || savedUser !== user) return;
-        setKept((now) =>
-          now?.user === user ? now : { user, access: access as TutorAccess },
-        );
+        const known = z.safeParse(TutorAccess, access).data;
+        if (isStale || savedUser !== user || !known) return;
+        setKept((now) => (now?.user === user ? now : { user, access: known }));
       });
     return () => {
       isStale = true;
