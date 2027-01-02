@@ -27,9 +27,7 @@ const lessons = JSON.parse(fs.readFileSync(LESSONS, "utf8"));
 // So that the app is tried with this commit's explanations, before they are
 // in the database.
 const withOwnLesson = (row) =>
-  row.lesson && lessons[row.name]
-    ? { ...row, lesson: lessons[row.name] }
-    : row;
+  row.lesson && lessons[row.name] ? { ...row, lesson: lessons[row.name] } : row;
 
 const USER = {
   id: "00000000-0000-4000-8000-000000000001",
