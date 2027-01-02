@@ -22,9 +22,6 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseKey, {
   },
   global: {
     fetch: (input, options) => patientFetch(input, options),
-    // Without it, `tricks_view` leaves out the pages about estimating, because
-    // older iPhone apps take only the exact answer.
-    headers: Platform.OS === "web" ? {} : { "x-numblitz-estimates": "yes" },
   },
 });
 
