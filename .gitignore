@@ -21,6 +21,7 @@ web-build/
 
 # Supabase command line tool
 supabase/.temp/
+supabase/.branches/
 
 # debug
 npm-debug.*

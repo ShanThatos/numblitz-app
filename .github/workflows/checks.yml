@@ -63,3 +63,18 @@ jobs:
           name: pictures
           path: /tmp/numblitz-health-*
           if-no-files-found: ignore
+
+  database:
+    name: Database builds and keeps its rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx supabase db start
+      - run: npx supabase db lint --schema public,private --fail-on error
+      - run: npx supabase test db
