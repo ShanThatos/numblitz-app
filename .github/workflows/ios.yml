@@ -109,6 +109,7 @@ jobs:
         run: |
           npx expo export --platform ios --output-dir build/update
           test -s build/update/metadata.json
+          node scripts/lessons.js build/update/lessons.json
           plist=build/NumBlitz.app/Expo.plist
           /usr/libexec/PlistBuddy -c "Print" "$plist"
           /usr/libexec/PlistBuddy -c "Set :EXUpdatesURL http://localhost:4010/updates" "$plist"
