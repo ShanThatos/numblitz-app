@@ -16,7 +16,6 @@ const ROW = 50;
 const CLIMB_FROM = 1450;
 const CLIMB_MS = 1900;
 const MOST_STEPS = 4;
-/** When the place is known. */
 export const ARRIVED = CLIMB_FROM + CLIMB_MS + 100;
 const POP_MS = 700;
 

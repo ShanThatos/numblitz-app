@@ -78,7 +78,6 @@ export const confettiPaths = (
 export const confettiLength = (bursts: Burst[]) =>
   Math.max(...bursts.map(({ delay }) => delay)) + SECONDS * 1000 + 80;
 
-/** Two bursts that cross, from the left and right edge. */
 export const fromBothSides = (
   width: number,
   y: number,

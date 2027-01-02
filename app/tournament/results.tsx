@@ -56,7 +56,6 @@ export default function TournamentResultsScreen() {
   const place = sameGrade.find((x) => x.you)?.place;
   const missed = review?.out ? review.missed : 0;
   const isFirstLook = useFirstLook(entry, !!ranking);
-  // The score and the place are one movement, so they start together.
   const isReady =
     !!review &&
     (!isOut ||
@@ -145,7 +144,6 @@ export default function TournamentResultsScreen() {
                 </Text>
               </View>
             ) : isPractice ? (
-              // Nobody else took it, so there are no places to show.
               <WholeTest review={review} />
             ) : ranking && grade !== undefined ? (
               <Places ranking={ranking} grade={grade} plays={plays} />

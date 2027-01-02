@@ -6,7 +6,6 @@ import { useColors } from "~/lib/theme";
 import { parse, Path, XmlAST } from "react-native-svg";
 import { Picture } from "./drawing";
 
-/** A text that is one formula between dollar signs becomes its drawing. */
 const withFormula = (node: XmlAST) => {
   const [text] = node.children;
   const [, tex] = /^\$(.+)\$$/.exec(typeof text === "string" ? text : "") ?? [];

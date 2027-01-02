@@ -20,7 +20,6 @@ interface Timed {
   length: number;
 }
 
-/** A large score that counts up. A good one jumps when it gets there. */
 export function CountUp({
   to,
   unit = "",
@@ -74,7 +73,6 @@ export function Confetti({ bursts }: { bursts: Burst[] }) {
 const CHECK = 17;
 const CHECK_MS = 720;
 
-/** The check mark of a finished topic, which draws itself. */
 export function DrawnCheck({
   size,
   from,
