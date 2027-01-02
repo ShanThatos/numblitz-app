@@ -100,7 +100,6 @@ export function TestScreen({
     refetch,
   } = useQuery({
     queryKey: ["running-test", id, userId],
-
     queryFn: async () => {
       const running = await start();
       return { ...running, questions: toPaper(running) };

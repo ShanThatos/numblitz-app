@@ -35,8 +35,8 @@ const fetchUpdate = async () => {
 /**
  * Starts the app again with new code from Expo Update, so that nobody has to
  * close it for that. Only right after the app is opened or comes back to the
- * front, before the first touch, and never while someone is busy
- * (`lib/busy.ts`). Otherwise the new code waits for the next such moment. Expo fetches new code when the app starts, and this also does
+ * front, and before the first touch. Otherwise the new code waits for the next
+ * such moment. Expo fetches new code when the app starts, and this also does
  * when the app comes back.
  */
 export function AppUpdates({ children }: PropsWithChildren) {

@@ -71,7 +71,6 @@ export default function QuizResults({
   onNextTrick,
   onClose,
 }: QuizResultsProps) {
-  // They just finished, and want to see how it went.
   useBusy();
   const router = useRouter();
   const queryClient = useQueryClient();

@@ -59,6 +59,12 @@ export const keepScore = (score: Score, userId: string | null) =>
     { ...score, userId, at: Date.now() },
   ]);
 
+/** As the privacy policy promises. */
+export const forgetOldScores = () => change((scores) => scores.filter(isFresh));
+
+export const forgetScoresOf = (userId: string) =>
+  change((scores) => scores.filter((score) => score.userId !== userId));
+
 export const saveKeptScores = async (userId: string) => {
   kept ??= read();
   const own = (await kept).filter(

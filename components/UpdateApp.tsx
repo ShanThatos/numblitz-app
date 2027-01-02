@@ -10,10 +10,6 @@ const APP_STORE = "https://apps.apple.com/app/id6737863219";
 /** One page may end a moment before the next one begins, such as a test and its results. */
 const SETTLE_MS = 500;
 
-/**
- * Covers an iPhone app that is too old, with no way past it but the App Store (the owner's wish, January 2,
- * 2027). It waits while someone is busy. What is under it stays as it was.
- */
 export function UpdateApp() {
   const isTooOld = useIsTooOld();
   const isBusy = useIsAppBusy();

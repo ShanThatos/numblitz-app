@@ -93,7 +93,6 @@ const Conversation = ({
   const say = useSay((id) => {
     if (!chat && isOpen.current) onBegin(id);
   });
-  // In the middle of a conversation. Sections stay there when people go to another one.
   useBusy(useIsFocused() && say.status !== "idle");
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const newestAnswer = useRef<ComponentRef<typeof View>>(null);
