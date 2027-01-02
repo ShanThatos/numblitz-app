@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" aria-label="Odd numbers fill a 4 by 4 square">
+  <rect x="1" y="1" width="33" height="33" rx="4" fill="var(--deep)"/>
+  <rect x="37" y="1" width="33" height="33" rx="4" fill="var(--tile)"/>
+  <rect x="73" y="1" width="33" height="33" rx="4" fill="var(--tick)"/>
+  <rect x="109" y="1" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="1" y="37" width="33" height="33" rx="4" fill="var(--tile)"/>
+  <rect x="37" y="37" width="33" height="33" rx="4" fill="var(--tile)"/>
+  <rect x="73" y="37" width="33" height="33" rx="4" fill="var(--tick)"/>
+  <rect x="109" y="37" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="1" y="73" width="33" height="33" rx="4" fill="var(--tick)"/>
+  <rect x="37" y="73" width="33" height="33" rx="4" fill="var(--tick)"/>
+  <rect x="73" y="73" width="33" height="33" rx="4" fill="var(--tick)"/>
+  <rect x="109" y="73" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="1" y="109" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="37" y="109" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="73" y="109" width="33" height="33" rx="4" fill="var(--key)"/>
+  <rect x="109" y="109" width="33" height="33" rx="4" fill="var(--key)"/>
+</svg>

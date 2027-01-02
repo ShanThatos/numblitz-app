@@ -5,8 +5,6 @@ import { FIGURES } from "~/lib/figure";
 import { NoAnswer, Refusal, request } from "~/lib/requests";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Solution } from "~/lib/trickPage";
-import { store } from "~/modules/store";
-import { Platform } from "react-native";
 import { Trick } from "./tricks";
 import { MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
@@ -127,10 +125,6 @@ const askFunction = async <T>(
       headers: {
         ...(token && { Authorization: `Bearer ${token}` }),
         ...(body !== undefined && { "Content-Type": "application/json" }),
-        // What was paid on the website counts only in an app that sells it too, as Apple asks.
-        ...(Platform.OS !== "web" && {
-          "x-numblitz-app": store ? "ios-store" : Platform.OS,
-        }),
       },
       body: body ? JSON.stringify(body) : undefined,
     },

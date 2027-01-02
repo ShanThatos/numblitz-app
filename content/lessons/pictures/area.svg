@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 132" aria-label="Two rectangles 11 tall, 38 and 22 wide">
+  <rect x="24" y="26" width="196" height="76" rx="10" fill="var(--tile)"/>
+  <rect x="224" y="26" width="112" height="76" rx="10" fill="var(--key)"/>
+  <text x="122" y="72" font-size="20">38 × 11</text>
+  <text x="280" y="72" font-size="20">22 × 11</text>
+  <text x="122" y="18">38</text>
+  <text x="280" y="18">22</text>
+  <text x="12" y="70">11</text>
+  <text x="180" y="125">60 wide in all, so 11 × 60</text>
+</svg>

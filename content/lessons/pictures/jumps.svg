@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 96" aria-label="Seven steps of ten from 3 to 73">
+  <path d="M10 62H334" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="20" cy="62" r="6" fill="var(--deep)"/>
+  <text x="20" y="88" font-size="15">3</text>
+  <path d="M20 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="63" cy="62" r="6" fill="var(--deep)"/>
+  <text x="63" y="88" font-size="15">13</text>
+  <path d="M63 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="106" cy="62" r="6" fill="var(--deep)"/>
+  <text x="106" y="88" font-size="15">23</text>
+  <path d="M106 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="149" cy="62" r="6" fill="var(--deep)"/>
+  <text x="149" y="88" font-size="15">33</text>
+  <path d="M149 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="192" cy="62" r="6" fill="var(--deep)"/>
+  <text x="192" y="88" font-size="15">43</text>
+  <path d="M192 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="235" cy="62" r="6" fill="var(--deep)"/>
+  <text x="235" y="88" font-size="15">53</text>
+  <path d="M235 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="278" cy="62" r="6" fill="var(--deep)"/>
+  <text x="278" y="88" font-size="15">63</text>
+  <path d="M278 52c6-28 37-28 43 0" fill="none" stroke="var(--tile)" stroke-width="4"/>
+  <circle cx="321" cy="62" r="6" fill="var(--deep)"/>
+  <text x="321" y="88" font-size="15">73</text>
+  <text x="170" y="18">7 steps of 10</text>
+</svg>

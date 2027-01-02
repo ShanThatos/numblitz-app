@@ -1,3 +1,6 @@
+// lib/print/pictures.ts calls these outside React.
+"use no memo";
+
 // SVG shapes have an x and a y. Only the ones that every React Native view has
 // are deprecated.
 /* eslint-disable @typescript-eslint/no-deprecated */

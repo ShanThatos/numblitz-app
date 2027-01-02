@@ -42,6 +42,14 @@ const split = (line, separator = " : ") => {
   return [line.slice(0, at).trim(), line.slice(at + separator.length).trim()];
 };
 
+const PICTURES = path.join(__dirname, "../content/lessons/pictures");
+const readPicture = (name) => {
+  const file = path.join(PICTURES, `${name}.svg`);
+  if (fs.existsSync(file))
+    return fs.readFileSync(file, "utf8").replace(/\s*\n\s*/g, "");
+  complain(`there is no picture "${name}"`);
+};
+
 const readStep = (source, rightToLeft) => {
   const step = { math: [] };
   for (const line of source.split(" ; ").map((line) => line.trim())) {
@@ -108,7 +116,7 @@ const patternText = ({ numbers }) =>
     )
     .join("");
 
-const checkPattern = ({ pattern, picture, source = "" }) => {
+const checkPattern = ({ pattern, svg, source = "" }) => {
   const shown = patternText(pattern);
   const problem = source.replace(/[{}\s]/g, "");
   if (
@@ -118,7 +126,7 @@ const checkPattern = ({ pattern, picture, source = "" }) => {
   ) {
     complain(`the pattern shows ${shown}, not ${problem}`);
   }
-  if (picture) complain("a pattern and a picture are too much");
+  if (svg) complain("a pattern and a picture are too much");
   const used = pattern.numbers
     .flatMap(({ on = "", top, bottom }) => [
       on,
@@ -129,6 +137,19 @@ const checkPattern = ({ pattern, picture, source = "" }) => {
   const names = pattern.marks.map(({ name }) => name);
   if ([...new Set(used)].sort().join() !== names.sort().join()) {
     complain(`the marks of the pattern ${shown} don't fit its numbers`);
+  }
+};
+
+const checkCharts = ({ charts, canCover }) => {
+  if (canCover && !charts?.[0].head)
+    complain("the first chart needs a head, for covering its columns");
+  for (const { head, looks, rows } of charts ?? []) {
+    const lengths = [head, looks, ...rows].map((row) => row?.length);
+    if (new Set(lengths.filter(Boolean)).size !== 1)
+      complain(`a chart has rows of different lengths: ${lengths.join(", ")}`);
+    if (canCover || rows[0]?.length === 2)
+      for (const row of rows)
+        checkLine(row.join(" = ").replaceAll("$ = $", " = "));
   }
 };
 
@@ -197,7 +218,7 @@ const read = (source) => {
           .map((g) => split(g, " > ").map((part) => tex(part)));
       } else if (key === "picture") {
         const [name, caption] = rest.split(" : ");
-        section.picture = name;
+        section.svg = readPicture(name);
         if (caption) section.caption = words(caption);
       } else if (key === "pattern") section.pattern = readPattern(rest);
       else if (key === "mark") {
@@ -235,8 +256,31 @@ const read = (source) => {
             complain(`the box doesn't fit its sides: "${line}"`);
           }
         }
-      } else if (key === "chart") section.chart = rest;
-      else if (key === "when") (section.useWhen ??= []).push(words(rest));
+      } else if (key === "chart") {
+        (section.charts ??= []).push({
+          ...(rest && { title: rest }),
+          rows: [],
+        });
+      } else if (key === "cover") section.canCover = true;
+      else if (["head", "looks", "folded", "row"].includes(key)) {
+        const chart = section.charts?.at(-1);
+        if (!chart) complain(`"${line}" needs a "chart" line above it`);
+        else if (key === "head") chart.head = rest.split(" > ");
+        else if (key === "looks") chart.looks = rest.split(" ");
+        else if (key === "folded") chart.isFolded = true;
+        else
+          chart.rows.push(
+            ...rest
+              .split(" ; ")
+              .map((row) => row.split(" > ").map((cell) => tex(cell)))
+              .map((row) => [
+                ...row,
+                ...Array((chart.looks?.length ?? row.length) - row.length).fill(
+                  "",
+                ),
+              ]),
+          );
+      } else if (key === "when") (section.useWhen ??= []).push(words(rest));
       else if (key === "table") {
         const [title, rows] = split(rest);
         section.table = {
@@ -588,8 +632,11 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
     for (const section of lesson.sections) {
       const label = section.label ?? "";
       if (section.pattern) checkPattern(section);
+      checkCharts(section);
       const titles = section.learn?.map(({ title }) => title) ?? [];
-      for (const title of [label, section.table?.title ?? "", ...titles]) {
+      const charts = section.charts?.map(({ title = "" }) => title) ?? [];
+      const names = [label, section.table?.title ?? "", ...titles, ...charts];
+      for (const title of names) {
         const right = titleCase(title);
         if (title !== right) complain(`"${title}" should be "${right}"`);
       }
@@ -597,7 +644,7 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
         [...text, ...math, ...after].forEach(checkLine);
       }
       if (section.problem === undefined) {
-        if (!section.chart && !section.learn)
+        if (!section.charts && !section.learn)
           complain(`${label} has no worked problem`);
       } else {
         for (const worked of [section, ...section.examples]) {
@@ -612,18 +659,6 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
         if (section.examples.length < 2) complain(`${label}: under 2 examples`);
       }
       if (!section.examples.length) delete section.examples;
-      if (section.learn && !section.steps.length) {
-        section.why = [
-          ...new Set(
-            section.learn.flatMap(({ title, text, math = [], after = [] }) => [
-              `**${title}**`,
-              ...text,
-              ...math,
-              ...after,
-            ]),
-          ),
-        ];
-      }
     }
     lessons[trick] = lesson;
   }

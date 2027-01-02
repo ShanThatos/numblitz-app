@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 186" aria-label="Three columns, one for each year. The part from interest on interest is 0, then 25, then 87.50 dollars.">
+  <rect x="14" y="116" width="46" height="40" rx="6" fill="var(--deep)"/>
+  <rect x="14" y="95" width="46" height="19" rx="6" fill="var(--tile)"/>
+  <text x="37" y="177">Year 1</text>
+  <rect x="72" y="116" width="46" height="40" rx="6" fill="var(--deep)"/>
+  <rect x="72" y="74" width="46" height="40" rx="6" fill="var(--tile)"/>
+  <rect x="72" y="63.5" width="46" height="8.5" rx="4" fill="var(--key)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="95" y="177">Year 2</text>
+  <rect x="130" y="116" width="46" height="40" rx="6" fill="var(--deep)"/>
+  <rect x="130" y="53" width="46" height="61" rx="6" fill="var(--tile)"/>
+  <rect x="130" y="16.3" width="46" height="34.8" rx="4" fill="var(--key)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="153" y="177">Year 3</text>
+  <rect x="196" y="21" width="16" height="16" rx="4" fill="var(--key)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="220" y="34" text-anchor="start">Interest</text>
+  <text x="220" y="53" text-anchor="start">on interest</text>
+  <rect x="196" y="69" width="16" height="16" rx="4" fill="var(--tile)" stroke-width="1.5"/>
+  <text x="220" y="82" text-anchor="start">Interest on</text>
+  <text x="220" y="101" text-anchor="start">the principal</text>
+  <rect x="196" y="121" width="16" height="16" rx="4" fill="var(--deep)" stroke-width="1.5"/>
+  <text x="220" y="134" text-anchor="start">Principal</text>
+</svg>

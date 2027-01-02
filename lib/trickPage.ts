@@ -1,5 +1,6 @@
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
+import { mathWidth } from "./math";
 
 /** The address of a trick's page. */
 export const trickPath = (trick: { category_name: string; name: string }) =>
@@ -73,6 +74,11 @@ export interface LessonSection extends WorkedProblem {
   groups?: [from: string, to: string][];
   /** A drawing from `components/screens/trick/pictures.tsx`. */
   picture?: string;
+  /**
+   * A drawing. Its colors are names from `lib/theme.json`, such as
+   * `var(--deep)`, and its `aria-label` says what can be seen.
+   */
+  svg?: string;
   caption?: string;
   /** The answer is written from its last digit to its first. */
   rightToLeft?: boolean;
@@ -82,16 +88,32 @@ export interface LessonSection extends WorkedProblem {
 
   /** A table to learn, from `components/screens/trick/charts.tsx`. */
   chart?: string;
+  /** Tables to memorize, above the steps. */
+  charts?: LessonChart[];
+  /** Lets people cover a column of the charts, to test themselves. */
+  canCover?: boolean;
   useWhen?: string[];
   table?: { title: string; rows: [when: string, value: string][] };
   tip?: string;
-  /**
-   * Each on a line of its own. With `learn` and no steps, it only repeats
-   * `learn` for older iPhone apps.
-   */
+  /** Each on a line of its own. */
   why?: string[];
   /** Each shows a different situation, with the same steps. */
   examples?: (WorkedProblem & { when: string })[];
+}
+
+/**
+ * Rows of two cells become cards, with the first cell above the second. Longer
+ * rows are lines of a table.
+ */
+export interface LessonChart {
+  title?: string;
+  /** What is in each column. Needed for covering them. */
+  head?: string[];
+  /** Without it, the first column is strong and the others are plain. */
+  looks?: ("strong" | "plain" | "soft")[];
+  rows: string[][];
+  /** Only its title shows until someone opens it. */
+  isFolded?: boolean;
 }
 
 /** A piece of an idea: a few sentences, and what shows it. */
@@ -164,3 +186,17 @@ export const layoutProblem = (problem: string) => {
   const nodes = parseTex(problem.replaceAll("$", ""));
   return nodes && layoutTex(nodes, 400, Infinity)[0];
 };
+
+const NARROWEST = 2.5;
+const LONG = 12;
+
+/** How a chart with more than two columns looks: column by column. */
+export const columnsOf = ({ looks, rows }: LessonChart) =>
+  rows[0].map((_, i) => {
+    const width = Math.max(...rows.map((row) => mathWidth(row[i])));
+    return {
+      look: looks?.[i] ?? (i ? "plain" : "strong"),
+      share: Math.min(Math.max(width, NARROWEST), LONG + 2),
+      isLong: width > LONG,
+    };
+  });
