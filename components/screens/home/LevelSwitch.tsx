@@ -34,7 +34,7 @@ export function LevelSwitch({ short }: { short?: boolean }) {
         >
           <Text
             numberOfLines={1}
-            className="font-semibold text-sm text-ink group-aria-checked:text-white"
+            className="font-semibold text-sm text-ink chosen:text-white"
           >
             {short ? shortName : name}
           </Text>

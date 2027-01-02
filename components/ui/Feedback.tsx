@@ -66,18 +66,16 @@ export function Feedback({ className }: { className: string }) {
           ) : (
             <>
               <View className="gap-2">
-                <View className="rounded-2xl border border-line bg-card focus-within:border-tick">
-                  <TextBox
-                    multiline
-                    autoFocus={wide}
-                    aria-label="Your feedback"
-                    placeholder="What’s wrong, or what could be better?"
-                    maxLength={MOST_LETTERS}
-                    value={text}
-                    onChangeText={setText}
-                    className="h-[122px] px-3.5 py-3 align-top font-normal text-[17px] leading-[24px] text-fg placeholder:text-soft web:outline-none"
-                  />
-                </View>
+                <TextBox
+                  multiline
+                  autoFocus={wide}
+                  aria-label="Your feedback"
+                  placeholder="What’s wrong, or what could be better?"
+                  maxLength={MOST_LETTERS}
+                  value={text}
+                  onChangeText={setText}
+                  className="h-[124px] rounded-2xl border border-line bg-card px-3.5 py-3 align-top font-normal text-[17px] leading-[24px] text-fg placeholder:text-soft focus:border-tick web:outline-none"
+                />
                 <Text className="text-[13px] leading-[18px] text-soft">
                   Please leave out names, emails and phone numbers.
                 </Text>

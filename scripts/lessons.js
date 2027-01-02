@@ -235,7 +235,14 @@ const read = (source) => {
     if (key === ">") lesson.idea = words(rest);
     else if (key === "##") newSection(tex(rest));
     else if (key === "inside") lesson.inside = rest;
-    else if (key === "find") {
+    else if (key === "id") {
+      const [id, name] = split(rest);
+      if (!section) complain(`"${line}" needs a "##" line above it`);
+      else if (!/^[a-z0-9_]+$/.test(id)) complain(`"${id}" is no id`);
+      else if (lesson.sections.some((other) => other.id === id))
+        complain(`two sections have the id "${id}"`);
+      else Object.assign(section, { id, name });
+    } else if (key === "find") {
       (section ?? lesson).find = rest.split(",").map((part) => part.trim());
     } else {
       if (!section) newSection();
@@ -672,7 +679,13 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
       checkCharts(section);
       const titles = section.learn?.map(({ title }) => title) ?? [];
       const charts = section.charts?.map(({ title = "" }) => title) ?? [];
-      const names = [label, section.table?.title ?? "", ...titles, ...charts];
+      const names = [
+        label,
+        section.name ?? "",
+        section.table?.title ?? "",
+        ...titles,
+        ...charts,
+      ];
       for (const title of names) {
         const right = titleCase(title);
         if (title !== right) complain(`"${title}" should be "${right}"`);

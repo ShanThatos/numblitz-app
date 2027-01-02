@@ -42,7 +42,7 @@ export const Choice = <T extends string>({
           <Text
             numberOfLines={1}
             className={cn(
-              "font-semibold group-aria-checked:text-onstrong",
+              "font-semibold chosen:text-onstrong",
               isTight && "text-[15px] narrow:text-[13px]",
             )}
           >

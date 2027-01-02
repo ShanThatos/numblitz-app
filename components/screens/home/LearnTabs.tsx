@@ -33,7 +33,7 @@ export const LearnTabs = ({
         >
           <Text
             numberOfLines={1}
-            className="font-semibold text-[15px] text-ink group-aria-selected:font-bold group-aria-selected:text-fg wide:text-[17px] narrow:text-[13px]"
+            className="font-semibold text-[15px] text-ink wide:text-[17px] narrow:text-[13px] chosen:font-bold chosen:text-fg"
           >
             {TAB_NAMES[tab]}
           </Text>

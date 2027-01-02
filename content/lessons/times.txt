@@ -52,6 +52,7 @@ rtl
 - w 2
 why 11 is 10 + 1, so the number is added to itself, one place over: 4320 + 432 = 4752
 ## By 111
+id by_111 : Multiplying by 111
 find times 111
 = $abc \times 111$
 | first : $a$

@@ -43,7 +43,7 @@ const Row = ({
           onPress={onPick}
           className="group w-[52px] items-center justify-center active:opacity-70 web:-outline-offset-2"
         >
-          <View className="size-6 items-center justify-center rounded-md border-2 border-soft group-aria-checked:border-strong group-aria-checked:bg-strong">
+          <View className="size-6 items-center justify-center rounded-md border-2 border-soft chosen:border-strong chosen:bg-strong">
             {isPicked && (
               <Icon
                 as={Check}

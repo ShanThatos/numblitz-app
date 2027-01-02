@@ -41,7 +41,7 @@ function Choice<T extends string | number>({
             }}
             className="group h-11 flex-1 items-center justify-center rounded-xl px-2 active:opacity-70 aria-checked:bg-strong"
           >
-            <Text className="font-semibold text-[15px] group-aria-checked:text-onstrong">
+            <Text className="font-semibold text-[15px] chosen:text-onstrong">
               {name}
             </Text>
           </Pressable>

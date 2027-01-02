@@ -91,7 +91,7 @@ export function SayBox({
             />
           </View>
         )}
-        <View className="flex-row items-end gap-1 rounded-[22px] border border-line bg-card p-1 focus-within:border-tick">
+        <View className="flex-row items-end gap-1 rounded-[22px] border border-line bg-card p-1 focus-inside:border-tick">
           <IconButton
             icon={ImagePlus}
             label="Add a photo"

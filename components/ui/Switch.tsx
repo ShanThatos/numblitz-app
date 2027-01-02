@@ -26,6 +26,6 @@ export const Switch = ({
       onChange(!isOn);
     }}
   >
-    <View className="size-6 rounded-full bg-soft group-aria-checked:bg-onstrong" />
+    <View className="size-6 rounded-full bg-soft chosen:bg-onstrong" />
   </Pressable>
 );

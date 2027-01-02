@@ -1,6 +1,5 @@
 import { MathText } from "~/components/math/MathText";
 import { Icon } from "~/components/ui/Icon";
-import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useColors } from "~/lib/theme";
@@ -11,6 +10,7 @@ import { AreaBox } from "./AreaBox";
 import { Charts } from "./Charts";
 import { Parts, sizeOf } from "./Lead";
 import { MovingPictureCard } from "./MovingPictureCard";
+import { Note } from "./Note";
 import { CHARTS } from "./oldCharts";
 import { Part } from "./Part";
 import { Table } from "./Table";
@@ -18,8 +18,7 @@ import { ExampleCard, StepsCard } from "./WorkedCard";
 
 const UseWhen = ({ reasons }: { reasons: string[] }) => {
   return (
-    <View className="gap-1.5 rounded-2xl border-2 border-coral bg-card px-3.5 py-3">
-      <Text className="font-bold">Use It When</Text>
+    <Note title="Use It When">
       {reasons.map((reason) => (
         <View key={reason} className="flex-row items-center gap-2">
           <Icon as={Check} size={18} strokeWidth={3} className="text-fg" />
@@ -28,7 +27,7 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
           </View>
         </View>
       ))}
-    </View>
+    </Note>
   );
 };
 
@@ -122,12 +121,11 @@ export function Explanation({ section }: { section: LessonSection }) {
         </Part>
       )}
       {tip && (
-        <View className="gap-1 rounded-2xl bg-pale px-4 py-3">
-          <Text className="font-bold">Tip</Text>
+        <Note title="Tip">
           <MathText size={16} lineHeight={1.45}>
             {tip}
           </MathText>
-        </View>
+        </Note>
       )}
       {!!examples?.length && (
         <Part title="More Examples">
