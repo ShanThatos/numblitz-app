@@ -23,6 +23,10 @@ node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/
 
 `node scripts/tell-bing.js seen.json` sends the pages that changed and writes what each page says now. With `--dry` it only prints them. Without the file, every page counts as new. The workflow `tell-bing.yml` runs it once a day.
 
+## Errors on the website
+
+`select message, places, page, browser, created_at from private.website_errors order by id desc` lists them. A place such as `entry-abc.js:12:345` names the built file. Check out the commit that was live then, run `npm ci`, and `node scripts/website-errors.js entry-abc.js:12:345` prints the file and line in our code.
+
 ## Expo workflows
 
 All of them run only when started by hand.

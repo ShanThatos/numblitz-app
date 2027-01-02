@@ -1,5 +1,6 @@
 import { HomeText, TestText, TrickText } from "~/components/site/PageText";
 import { SHAPE } from "~/components/ui/Logo";
+import { errorScript } from "~/lib/site/errorScript";
 import {
   homeData,
   knownTricks,
@@ -45,6 +46,8 @@ export default function Root({
           name="google-site-verification"
           content="mloEoZOcH1UpYIQGgqJHmQxQWmVSrFGwn8f7WyVA8HM"
         />
+
+        <script dangerouslySetInnerHTML={{ __html: errorScript }} />
 
         <title>{title}</title>
         <meta name="description" content={description} />
