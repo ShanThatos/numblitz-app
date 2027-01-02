@@ -1,11 +1,6 @@
-// Makes a simulated device that is quick from its first start, starts it and prints its id.
-//   node scripts/ios/simulator.js "iPhone 17" [runtime]
-//
-// iOS starts about 380 services on a new device. On GitHub's small Macs they kept every processor busy for over 7
-// minutes, in which the app stalled as it never would on a phone. Those below have nothing to do with this app.
-// How they are switched off, and what each is for: https://github.com/MobAI-App/simslim
-// Needed, so never here: sharingd (share screen), gamed and assistantd (Apple's test tool), assetsd (photos), and
-// storekitd, akd and ams… (buying).
+// GitHub's small Macs need over 7 minutes to start the 380 services of a new device, and the app stalls meanwhile.
+// Labels from https://github.com/MobAI-App/simslim. Still needed: sharingd (share screen), gamed and assistantd
+// (Apple's test tool), assetsd (photos), storekitd, akd and ams… (buying).
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -55,7 +50,7 @@ const [device, runtime = newestRuntime()] = process.argv.slice(2);
 const started = Date.now();
 const udid = simctl("create", "test", device, runtime).trim();
 
-// Where the simulator keeps what `launchctl disable` switched off. It reads this when it starts.
+// The simulator reads what `launchctl disable` switched off from here when it starts.
 const folder = `/private/var/tmp/com.apple.CoreSimulator.SimDevice.${udid}`;
 fs.mkdirSync(folder, { recursive: true, mode: 0o700 });
 const entries = OFF.map((x) => `<key>com.apple.${x}</key><true/>`).join("\n");

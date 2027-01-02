@@ -30,7 +30,6 @@ const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying, \d+ of/;
 
-// The iPad uses what has another layout there. These do the same as on the iPhone.
 const SAME_ON_TABLET = new Set([
   "a slow connection",
   "search box keeps every letter",
@@ -169,7 +168,7 @@ const startQuiz = async (button = "5-Minute Quiz", total = TOTAL) => {
   return state.quizzes.at(-1).problems;
 };
 
-// All at once, as a quick learner would: one call for each key takes the driver half a second.
+// One call for each key would take the driver half a second.
 const pressKeys = async (keys, elements) => {
   elements ??= await phone.elements();
   const pressed = keys.map((label) => {

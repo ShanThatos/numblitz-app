@@ -1,8 +1,4 @@
 #!/bin/bash
-# Builds the app for the simulated devices of .github/workflows/ios.yml.
-#   keys    prints the names under which the builds are kept
-#   native  everything but our own code, which takes a Mac 17 minutes
-#   app     puts today's code into that, on any computer
 set -euo pipefail
 
 short() { shasum -a 256 | cut -c1-20; }
@@ -41,7 +37,6 @@ case "$1" in
       --entry-file node_modules/expo-router/entry.js \
       --bundle-output build/NumBlitz.app/main.jsbundle --assets-dest build/NumBlitz.app
     test -s build/NumBlitz.app/main.jsbundle
-    # The same code once more, as an update that the test server can send.
     npx expo export --platform ios --output-dir build/update
     test -s build/update/metadata.json
     node scripts/lessons.js build/update/lessons.json

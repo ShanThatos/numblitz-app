@@ -30,6 +30,17 @@ node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/
 
 `select message, places, page, browser, created_at from private.website_errors order by id desc` lists them. A place such as `entry-abc.js:12:345` names the built file. Check out the commit that was live then, run `npm ci`, and `node scripts/website-errors.js entry-abc.js:12:345` prints the file and line in our code.
 
+## Testing the iPhone app
+
+`.github/workflows/ios.yml` runs these. `SAME_ON_TABLET` in `test.js` names the checks that the iPad leaves out.
+
+| Script                                                | What it does                                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/ios/build.sh keys`                           | Prints the names under which GitHub keeps the builds. Only a native change (Expo's fingerprint) gives `native` a new one |
+| `scripts/ios/build.sh native`                         | Builds everything but our own code, which takes a Mac about 17 minutes                                                   |
+| `scripts/ios/build.sh app`                            | Puts today's code into that, on any computer                                                                             |
+| `node scripts/ios/simulator.js "iPhone 17" [runtime]` | Makes and starts a simulated device without the iOS services that the app doesn't need, and prints its id                |
+
 ## Expo workflows
 
 All of them run only when started by hand.
