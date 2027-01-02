@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Modal, useWindowDimensions, View, ViewInstance } from "react-native";
 import { Animated } from "./animated";
 import { Backdrop, useOverPage } from "./motion";
@@ -19,10 +19,10 @@ interface Swipe {
 }
 
 const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
-  const latest = useRef(swipe);
-  useEffect(() => {
-    latest.current = swipe;
-  });
+  const canStart = useEffectEvent(swipe.canStart);
+  const onDrag = useEffectEvent(swipe.onMove);
+  const onLetGo = useEffectEvent(swipe.onEnd);
+  const { direction } = swipe;
   useEffect(() => {
     if (!view) return;
     const element = view as unknown as HTMLElement;
@@ -39,7 +39,7 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
       if (from !== null && last) {
         const first = lately[0];
         const time = last.time - first.time;
-        latest.current.onEnd(
+        onLetGo(
           isOff ? 0 : last.x - from,
           isOff || !time ? 0 : (last.x - first.x) / time,
         );
@@ -54,14 +54,14 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
         return;
       }
       const { clientX: x, clientY: y } = touches[0];
-      if (latest.current.canStart(x)) start = { x, y, time: timeStamp };
+      if (canStart(x)) start = { x, y, time: timeStamp };
     };
     const onMove = (event: TouchEvent) => {
       if (!start) return;
       const { clientX: x, clientY: y } = event.touches[0];
       const time = event.timeStamp;
       if (from === null) {
-        const across = (x - start.x) * latest.current.direction;
+        const across = (x - start.x) * direction;
         const down = Math.abs(y - start.y);
         if (down > 10 || across < -10 || time - start.time > REST_MS) {
           start = null;
@@ -73,7 +73,7 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
       // Or the page would scroll too.
       if (event.cancelable) event.preventDefault();
       lately = [...lately.filter((at) => time - at.time < 100), { x, time }];
-      latest.current.onMove(x - from);
+      onDrag(x - from);
     };
     const onEnd = ({ timeStamp }: TouchEvent) => {
       end(false, timeStamp);
@@ -91,7 +91,7 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
       element.removeEventListener("touchend", onEnd);
       element.removeEventListener("touchcancel", onCancel);
     };
-  }, [view]);
+  }, [direction, view]);
 };
 
 export function SidePanel({

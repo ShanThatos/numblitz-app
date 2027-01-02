@@ -1,4 +1,4 @@
-import { Fragment, memo } from "react";
+import { Fragment } from "react";
 import { fontFamily, FontWeight, Text } from "~/components/ui/Text";
 import { KatexWebView } from "~/components/views/katex";
 import { Box, toPath } from "~/lib/latex/layout";
@@ -77,7 +77,7 @@ const JUSTIFY = {
 const LINE = 1.25;
 const BASELINE = 1;
 
-export const MathText = memo(function MathText({
+export function MathText({
   children,
   size = 17,
   weight = 400,
@@ -205,4 +205,4 @@ export const MathText = memo(function MathText({
       })}
     </View>
   );
-});
+}

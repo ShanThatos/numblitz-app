@@ -444,6 +444,10 @@ export type Database = {
         Args: { message: string; page: string; app: string };
         Returns: undefined;
       };
+      send_website_error: {
+        Args: { message: string; stack: string; page: string; browser: string };
+        Returns: undefined;
+      };
       take_device_scores: {
         Args: { best: Json };
         Returns: boolean;
