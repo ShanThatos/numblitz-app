@@ -1568,8 +1568,9 @@ const main = async () => {
   await check("code that can't start is thrown away", async () => {
     send(backend.makeUpdate('throw new Error("broken on purpose");'));
     // It restarts with the broken code, which closes the app. The next start
-    // goes back by itself.
-    await phone.launch();
+    // goes back by itself. That can take less time than the first look at the
+    // screen, so don't wait for one.
+    phone.start();
     await fetched();
     // A busy Mac kept the closed app on the screen for 46 seconds.
     for (let i = 0; i < 150 && phone.isRunning(); i++) await sleep(500);

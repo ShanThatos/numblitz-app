@@ -122,8 +122,13 @@ class Phone {
     );
   }
 
-  async launch() {
+  // Starts the app without waiting for its screen.
+  start() {
     simctl("launch", "--terminate-running-process", this.udid, BUNDLE);
+  }
+
+  async launch() {
+    this.start();
     await sleep(1500);
     // On a busy Mac the driver can still see the closed app for a while.
     const end = Date.now() + 60_000;
