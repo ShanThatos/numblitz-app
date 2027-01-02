@@ -15,7 +15,7 @@ export const Notice = ({
 }) => (
   <View
     role={role}
-    className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pl-4 pr-2.5"
+    className="flex-row items-center gap-3 rounded-2xl bg-pale py-2.5 pr-2.5 pl-4"
   >
     <Text className="flex-1 leading-[22px]">{text}</Text>
     <Button small onPress={onPress}>

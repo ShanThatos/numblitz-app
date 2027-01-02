@@ -55,7 +55,7 @@ write LaTeX between dollar signs. `**bold**` works in words.
 new picture needs no release. The website, the iPhone app and paper all draw it.
 
 - It stands on the coral top of the page. Keep it within 340 × 270.
-- Colors are names from `lib/theme.json`, so that dark mode works: `var(--tile)`
+- Colors are names from `lib/colors.ts`, so that dark mode works: `var(--tile)`
   (white in light mode), `var(--deep)`, `var(--tick)`, `var(--key)`,
   `var(--brown)` and `var(--ink)`. On paper they become grays.
 - `aria-label` on the `<svg>` says what can be seen, for people who can’t.

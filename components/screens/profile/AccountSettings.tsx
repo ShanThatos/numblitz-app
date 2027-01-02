@@ -2,9 +2,9 @@ import { useMaySell, useMembership } from "~/api/membership";
 import { useParentEmail, useProfile } from "~/api/profile";
 import { useSession } from "~/components/contexts/session";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { LinkRows } from "~/components/ui/LinkRows";
 import { Text } from "~/components/ui/Text";
-import useWideScreen from "~/hooks/use-wide-screen";
 import { supabase } from "~/lib/clients";
 import { levelFor } from "~/lib/level";
 import { membershipNote } from "~/lib/membership";
@@ -27,7 +27,7 @@ const Colors = () => {
   const { mode, setMode } = useColorMode();
   return (
     <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-xl">
         Colors
       </Text>
       <View
@@ -44,17 +44,11 @@ const Colors = () => {
               setMode(value);
             }}
             className={cn(
-              "h-11 items-center justify-center rounded-xl px-2 active:opacity-70",
+              "group h-11 items-center justify-center rounded-xl px-2 active:opacity-70 aria-checked:bg-strong",
               value === "system" ? "flex-[1.5]" : "flex-1",
-              mode === value && "bg-strong",
             )}
           >
-            <Text
-              className={cn(
-                "text-[15px] font-semibold",
-                mode === value && "text-onstrong",
-              )}
-            >
+            <Text className="font-semibold text-[15px] chosen:text-onstrong">
               {name}
             </Text>
           </Pressable>
@@ -67,7 +61,6 @@ const Colors = () => {
 /** An iPhone app that sells nothing shows it only to those who have one. No app takes a code. */
 const MembershipRow = () => {
   const router = useRouter();
-  const wide = useWideScreen();
   const { data } = useMembership();
   const maySell = useMaySell();
   if (!data) return null;
@@ -76,11 +69,11 @@ const MembershipRow = () => {
   if (!note) return null;
   return (
     <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-xl">
         Membership
       </Text>
-      <View className={wide ? "flex-row items-center gap-3" : "gap-2.5"}>
-        <Text className={cn("text-[17px]", wide && "flex-1")}>{note}</Text>
+      <View className="gap-2.5 wide:flex-row wide:items-center wide:gap-3">
+        <Text className="text-[17px] wide:flex-1">{note}</Text>
         {(maySell || (store && data.payment)) && (
           <Button
             small
@@ -108,22 +101,22 @@ const StudentCard = () => {
   const isKnown = !!name && !!grade;
   return (
     <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-xl">
         Student
       </Text>
       <View className="gap-3.5 rounded-[20px] bg-pale p-4">
         <View className="flex-row items-center gap-3.5">
-          <View className="h-14 w-14 items-center justify-center rounded-full bg-coral">
+          <View className="size-14 items-center justify-center rounded-full bg-coral">
             {name ? (
-              <Text className="text-2xl text-ink font-bold">
+              <Text className="font-bold text-2xl text-ink">
                 {name.charAt(0).toUpperCase()}
               </Text>
             ) : (
-              <User size={28} color="#121014" />
+              <Icon as={User} size={28} className="text-ink" />
             )}
           </View>
           <View className="flex-1">
-            <Text className="text-[22px] leading-7 font-bold">
+            <Text className="font-bold text-[22px] leading-7">
               {name || "No name yet"}
             </Text>
             <Text className="text-[15px] text-soft">
@@ -158,7 +151,7 @@ const StudentCard = () => {
               Change Parent’s Email
             </Button>
             <Link href="/parent" className="self-center py-1">
-              <Text className="underline font-semibold">Parent Page</Text>
+              <Text className="font-semibold underline">Parent Page</Text>
             </Link>
           </View>
         )}

@@ -15,6 +15,7 @@ import { SignInChoices } from "~/components/screens/profile/SignInChoices";
 import { FinishSignUp } from "~/components/screens/student/FinishSignUp";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
@@ -22,8 +23,6 @@ import { Text } from "~/components/ui/Text";
 import { ACCOUNT } from "~/lib/account";
 import { membershipDay, TERMS_VERSION } from "~/lib/membership";
 import { signInFor } from "~/lib/signIn";
-import { useColors } from "~/lib/theme";
-import { cn } from "~/lib/utils";
 import { store } from "~/modules/store";
 import { Link, useLocalSearchParams } from "expo-router";
 import { Check } from "lucide-react-native";
@@ -40,7 +39,6 @@ const TermsLink = () => (
 );
 
 const Included = ({ hasPrints }: { hasPrints: boolean }) => {
-  const colors = useColors();
   const { data: topics } = useTricks();
   const hasTutor = useHasTutor();
   return (
@@ -63,7 +61,7 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           : []),
       ].map((text) => (
         <View key={text} className="flex-row gap-3">
-          <Check size={22} color={colors.fg} />
+          <Icon as={Check} size={22} className="text-fg" />
           <Text className="flex-1 leading-6">{text}</Text>
         </View>
       ))}
@@ -74,7 +72,6 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
 
 /** Whoever pays must say yes to the monthly charge first, and it can't be ticked for them. */
 const Join = () => {
-  const colors = useColors();
   const [agrees, setAgrees] = useState(false);
   const [isReminded, setIsReminded] = useState(false);
   const pay = useMutation({
@@ -94,17 +91,19 @@ const Join = () => {
           aria-checked={agrees}
           aria-label="I’m 18 or older, and I agree to the monthly charge and the terms."
           hitSlop={10}
-          className={cn(
-            "h-7 w-7 items-center justify-center rounded-lg border-2 border-soft",
-            agrees && "bg-strong",
-          )}
+          className="size-7 items-center justify-center rounded-lg border-2 border-soft aria-checked:bg-strong"
           onPress={() => {
             setAgrees(!agrees);
             setIsReminded(false);
           }}
         >
           {agrees && (
-            <Check size={18} strokeWidth={3} color={colors.onstrong} />
+            <Icon
+              as={Check}
+              size={18}
+              strokeWidth={3}
+              className="text-onstrong"
+            />
           )}
         </Pressable>
         <Text
@@ -116,7 +115,7 @@ const Join = () => {
         >
           I’m 18 or older, and I agree to the monthly charge and the{" "}
           <Link href="/terms">
-            <Text className="underline font-semibold">terms</Text>
+            <Text className="font-semibold underline">terms</Text>
           </Link>
           .
         </Text>
@@ -156,7 +155,7 @@ const PaymentCard = ({
   children: string;
 }) => (
   <View className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5">
-    <Text className="text-[19px] leading-7 font-semibold">{state}</Text>
+    <Text className="font-semibold text-[19px] leading-7">{state}</Text>
     <Paragraph>{children}</Paragraph>
   </View>
 );
@@ -301,7 +300,7 @@ const Subscribe = ({
             role="alert"
             className="gap-1 rounded-[18px] border-2 border-coral bg-pale px-4 py-3.5"
           >
-            <Text className="text-[19px] leading-7 font-semibold">
+            <Text className="font-semibold text-[19px] leading-7">
               Subscriptions open soon
             </Text>
             <Paragraph>
@@ -321,7 +320,7 @@ const Subscribe = ({
           <Text className="text-center">
             Already a member?{" "}
             <Link href={signInFor("/membership")}>
-              <Text className="underline font-semibold">Sign in</Text>
+              <Text className="font-semibold underline">Sign in</Text>
             </Link>
           </Text>
         )}
@@ -405,9 +404,9 @@ const Content = ({
   return (
     <>
       <View className="gap-1">
-        <Text className="text-[33px] leading-10 font-bold">
+        <Text className="font-bold text-[33px] leading-10">
           $10{" "}
-          <Text className="text-lg font-medium">a month for one student</Text>
+          <Text className="font-medium text-lg">a month for one student</Text>
         </Text>
         <Paragraph>Cancel anytime.</Paragraph>
       </View>
@@ -432,7 +431,7 @@ export default function MembershipScreen() {
       {data ? (
         <>
           {data.is_test && data.is_on && (
-            <Text className="self-start rounded-xl bg-deep px-3 py-1.5 text-[#fff] font-semibold">
+            <Text className="self-start rounded-xl bg-deep px-3 py-1.5 font-semibold text-white">
               Test: no real money
             </Text>
           )}
@@ -442,7 +441,7 @@ export default function MembershipScreen() {
           />
           {data.is_owner && (
             <Link href="/membership/give" className="self-start py-1">
-              <Text className="underline font-semibold">Give It for Free</Text>
+              <Text className="font-semibold underline">Give It for Free</Text>
             </Link>
           )}
           <View className="flex-row gap-5">

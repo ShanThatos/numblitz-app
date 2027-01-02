@@ -2,6 +2,7 @@ import { ReactNode, useState } from "react";
 import { AnswerTiles } from "~/components/math/AnswerTiles";
 import { ArcProblem } from "~/components/math/ArcProblem";
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
@@ -23,13 +24,11 @@ const Number = ({ number, small }: { number: number; small?: boolean }) => (
   <View
     className={cn(
       "items-center justify-center bg-coral",
-      small
-        ? "h-[26px] w-[26px] rounded-[9px]"
-        : "h-[30px] w-[30px] rounded-[10px]",
+      small ? "size-[26px] rounded-[9px]" : "size-[30px] rounded-[10px]",
     )}
   >
     <Text
-      className={cn("text-ink font-bold", small && "text-[15px] leading-5")}
+      className={cn("font-bold text-ink", small && "text-[15px] leading-5")}
     >
       {number}
     </Text>
@@ -95,7 +94,6 @@ const Card = ({
 );
 
 const How = ({ how: { name, problem, steps, topic } }: { how: Borrowed }) => {
-  const colors = useColors();
   const [isOpen, setIsOpen] = useState(false);
   return (
     <View className="overflow-hidden rounded-[14px] border border-line bg-card">
@@ -108,11 +106,11 @@ const How = ({ how: { name, problem, steps, topic } }: { how: Borrowed }) => {
         }}
       >
         <View className="shrink gap-0.5">
-          <Text className="text-[15px] leading-5 font-bold">{name}</Text>
+          <Text className="font-bold text-[15px] leading-5">{name}</Text>
           <MathText size={15}>{`How to do ${problem}`}</MathText>
         </View>
         <Turn on={isOpen}>
-          <ChevronDown size={20} color={colors.fg} />
+          <Icon as={ChevronDown} size={20} className="text-fg" />
         </Turn>
       </Pressable>
       <Drawer open={isOpen}>

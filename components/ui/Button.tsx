@@ -5,7 +5,7 @@ import { Text } from "./Text";
 
 const LOOKS = {
   strong: ["bg-strong", "text-onstrong"],
-  deep: ["bg-deep", "text-[#fff]"],
+  deep: ["bg-deep", "text-white"],
   tile: ["bg-tile", "text-ink"],
   danger: ["bg-alert", "text-page"],
   outline: ["border border-line bg-card", "text-fg"],

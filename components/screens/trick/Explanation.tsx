@@ -1,4 +1,5 @@
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useColors } from "~/lib/theme";
@@ -15,12 +16,11 @@ import { Table } from "./Table";
 import { ExampleCard, StepsCard } from "./WorkedCard";
 
 const UseWhen = ({ reasons }: { reasons: string[] }) => {
-  const colors = useColors();
   return (
     <Note title="Use It When">
       {reasons.map((reason) => (
         <View key={reason} className="flex-row items-center gap-2">
-          <Check size={18} strokeWidth={3} color={colors.fg} />
+          <Icon as={Check} size={18} strokeWidth={3} className="text-fg" />
           <View className="flex-1">
             <MathText size={16}>{reason}</MathText>
           </View>

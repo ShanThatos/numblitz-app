@@ -11,9 +11,9 @@ const path = require("node:path");
 const contest = require("./contest");
 const tutor = require("./tutor");
 
-const env = require("../../eas.json").build.production.env;
-const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
-const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
+const settings = require("../settings");
+const SUPABASE = settings.EXPO_PUBLIC_SUPABASE_API_URL;
+const KEY = settings.EXPO_PUBLIC_SUPABASE_API_KEY;
 const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
@@ -88,7 +88,6 @@ const reset = () => {
   state.profile = {
     id: USER.id,
     full_name: null,
-    avatar_url: null,
     grade: null,
   };
   state.scores = [];
@@ -406,9 +405,6 @@ const handle = async (request, body) => {
   }
 
   if (pathname.startsWith(CONTEST)) {
-    // Without it, our server can't tell this app from those that sell nothing.
-    if (request.headers["x-numblitz-app"] !== "ios-store")
-      return { status: 400, json: { detail: "the app didn't say what it is" } };
     const path = pathname.slice(CONTEST.length);
     const sent = body ? JSON.parse(body) : undefined;
     const answer = await contest.handle(`${method} ${path}`, {
@@ -429,8 +425,6 @@ const handle = async (request, body) => {
   }
 
   if (pathname.startsWith(TUTOR)) {
-    if (request.headers["x-numblitz-app"] !== "ios-store")
-      return { status: 400, json: { detail: "the app didn't say what it is" } };
     const answer = await tutor.handle(
       `${method} ${pathname.slice(TUTOR.length)}`,
       {
@@ -483,12 +477,7 @@ const handle = async (request, body) => {
   if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
-      // The database hides pages from apps that can't show them, by these.
-      headers: Object.fromEntries(
-        ["accept", "x-client-info", "x-numblitz-estimates"]
-          .filter((name) => request.headers[name])
-          .map((name) => [name, request.headers[name]]),
-      ),
+      headers: request.headers.accept ? { accept: request.headers.accept } : {},
     });
     return {
       status: response.status,

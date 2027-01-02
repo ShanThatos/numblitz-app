@@ -12,9 +12,9 @@ import { Pressable, View } from "react-native";
 export const AppPrice = () => {
   const { data: product } = useProduct();
   return product ? (
-    <Text className="text-[33px] leading-10 font-bold">
+    <Text className="font-bold text-[33px] leading-10">
       {product.price}{" "}
-      <Text className="text-lg font-medium">a month for one student</Text>
+      <Text className="font-medium text-lg">a month for one student</Text>
     </Text>
   ) : null;
 };
@@ -77,7 +77,7 @@ export const BuyInApp = () => {
           restore.mutate();
         }}
       >
-        <Text className="underline font-semibold">
+        <Text className="font-semibold underline">
           {restore.isPending ? "Looking…" : "Restore a Purchase"}
         </Text>
       </Pressable>

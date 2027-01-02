@@ -110,7 +110,7 @@ export default function DeleteAccountScreen() {
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{sent.to.email}</Text>. Entering
+            <Text className="font-bold text-lg">{sent.to.email}</Text>. Entering
             it deletes the account and everything in it. You can’t undo this.
             {asksApple(user) && " Apple will ask you to confirm."}
           </Text>
@@ -126,7 +126,7 @@ export default function DeleteAccountScreen() {
       </Text>
       <Text className="text-lg leading-7">
         A parent has to agree. We’ll email a code to{" "}
-        <Text className="text-lg font-bold">{email}</Text>. Can’t open that
+        <Text className="font-bold text-lg">{email}</Text>. Can’t open that
         email anymore?{" "}
         <Link href="/support">
           <Text className="text-lg leading-7 underline">Contact us</Text>

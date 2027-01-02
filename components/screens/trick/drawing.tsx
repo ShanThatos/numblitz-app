@@ -6,16 +6,16 @@
 /* eslint-disable @typescript-eslint/no-deprecated */
 import { ReactNode } from "react";
 import { fontFamily } from "~/components/ui/Text";
+import { COLORS, INK } from "~/lib/colors";
 import { useColors } from "~/lib/theme";
-import palettes from "~/lib/theme.json";
 import { View } from "react-native";
 import Svg, { Text as SvgText } from "react-native-svg";
 
-export const INK = "#121014";
-export const DEEP = palettes.light.deep;
+export { INK };
+export const DEEP = COLORS.deep;
 export const WHITE = "currentColor";
-export const BROWN = "#9C503E";
-export const CORAL = "#D8735A";
+export const BROWN = COLORS.brown;
+export const CORAL = COLORS.tick;
 
 export const Label = ({
   x,

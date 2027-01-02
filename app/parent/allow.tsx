@@ -47,7 +47,7 @@ export default function AllowScreen() {
   return (
     <PlainPage title="Your Permission" parent="/">
       <Text className="text-lg leading-7">
-        <Text className="text-lg font-bold">{data.account}</Text> would like to
+        <Text className="font-bold text-lg">{data.account}</Text> would like to
         use NumBlitz. You confirm you’re the parent or guardian and your student
         may use NumBlitz and its AI tutor.
       </Text>

@@ -22,7 +22,7 @@ const Section = ({
     <Text
       role="heading"
       aria-level={2}
-      className="text-xl leading-7 font-semibold"
+      className="font-semibold text-xl leading-7"
     >
       {title}
     </Text>

@@ -44,7 +44,7 @@ export default function ClearTutorScreen() {
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{sent.to.email}</Text>. Entering
+            <Text className="font-bold text-lg">{sent.to.email}</Text>. Entering
             it deletes all tutor chats and photos. You can’t undo this.
           </Text>
         </CodeStep>

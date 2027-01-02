@@ -33,8 +33,6 @@ case "$1" in
     ;;
 
   app)
-    EXPO_PUBLIC_SUPABASE_API_KEY="$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)"
-    export EXPO_PUBLIC_SUPABASE_API_KEY
     rm -rf build/NumBlitz.app build/update
     cp -R build/native/NumBlitz.app build/
     test -s build/NumBlitz.app/main.jsbundle

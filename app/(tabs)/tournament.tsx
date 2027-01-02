@@ -10,7 +10,6 @@ import { Loading } from "~/components/ui/Loading";
 import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import useNow from "~/hooks/use-now";
-import useWideScreen from "~/hooks/use-wide-screen";
 import { signInFor } from "~/lib/signIn";
 import {
   datesOf,
@@ -22,12 +21,11 @@ import {
   testsFor,
   timesOf,
 } from "~/lib/tournament";
-import { cn } from "~/lib/utils";
 import { Link, useRouter } from "expo-router";
 import { Platform, View } from "react-native";
 
 const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" aria-level={2} className="text-xl font-bold">
+  <Text role="heading" aria-level={2} className="font-bold text-xl">
     {children}
   </Text>
 );
@@ -42,11 +40,11 @@ const Step = ({
   text: string;
 }) => (
   <View className="flex-row gap-4">
-    <View className="h-9 w-9 items-center justify-center rounded-xl bg-coral">
-      <Text className="text-ink font-bold">{number}</Text>
+    <View className="size-9 items-center justify-center rounded-xl bg-coral">
+      <Text className="font-bold text-ink">{number}</Text>
     </View>
     <View className="flex-1">
-      <Text className="text-[17px] font-semibold">{title}</Text>
+      <Text className="font-semibold text-[17px]">{title}</Text>
       <Text className="text-[15px] leading-[21px] text-soft">{text}</Text>
     </View>
   </View>
@@ -86,7 +84,7 @@ const ParentNotes = () => (
       grade and score.
     </Text>
     <Link href="/support" className="self-start py-2">
-      <Text className="underline font-semibold">Contact Us</Text>
+      <Text className="font-semibold underline">Contact Us</Text>
     </Link>
   </View>
 );
@@ -183,7 +181,6 @@ const Test = ({
 
 export default function TournamentScreen() {
   const router = useRouter();
-  const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data, isError, refetch } = useTournaments();
   const now = useNow();
@@ -233,18 +230,15 @@ export default function TournamentScreen() {
   const isBetween = now < Date.parse(shown.opens_at);
 
   const card = (
-    <View className={cn("gap-3 rounded-[20px] bg-coral", wide ? "p-6" : "p-4")}>
+    <View className={"gap-3 rounded-[20px] bg-coral p-4 wide:p-6"}>
       <View className="gap-1">
-        <Text className="text-[15px] text-ink font-semibold">
+        <Text className="font-semibold text-[15px] text-ink">
           Virtual Math Competition
         </Text>
         <Text
           role="heading"
           aria-level={2}
-          className={cn(
-            "tracking-tight text-ink font-bold",
-            wide ? "text-[32px] leading-10" : "text-[25px] leading-8",
-          )}
+          className="font-bold text-[25px] leading-8 tracking-tight text-ink wide:text-[32px] wide:leading-10"
         >
           {datesOf(shown)}
         </Text>
@@ -263,7 +257,7 @@ export default function TournamentScreen() {
               key={test.id}
               className="flex-row justify-between gap-3 border-t border-[rgba(18,16,20,0.2)] py-2.5"
             >
-              <Text className="text-[17px] text-ink font-semibold">
+              <Text className="font-semibold text-[17px] text-ink">
                 {SUBJECTS[test.subject]}
               </Text>
               <Text className="text-[17px] text-ink">
@@ -293,7 +287,7 @@ export default function TournamentScreen() {
         </Button>
       )}
       {student && !needsMembership && isBetween && own.length > 0 && (
-        <Text className="text-[17px] leading-6 text-ink font-semibold">
+        <Text className="font-semibold text-[17px] leading-6 text-ink">
           {`${student.name.split(" ")[0]} is all set. Come back ${weekday(shown.opens_at)} to start.`}
         </Text>
       )}
@@ -322,15 +316,15 @@ export default function TournamentScreen() {
 
   return (
     <SectionPage title="Compete" onRefresh={() => void refetch()}>
-      <View className={wide ? "flex-row items-start gap-11" : "gap-6"}>
-        <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
+      <View className="gap-6 wide:flex-row wide:items-start wide:gap-11">
+        <View className="gap-6 wide:w-[520px]">
           {ownTests}
           {isBetween && past.length > 0 && (
             <PastTests title="Past Competitions" tests={past} shown={2} />
           )}
           {card}
         </View>
-        <View className={wide ? "max-w-[560px] flex-1 gap-7" : "gap-7"}>
+        <View className="gap-7 wide:max-w-[560px] wide:flex-1">
           {now < Date.parse(shown.results_at) && (
             <View className="gap-4">
               <Heading>How It Works</Heading>

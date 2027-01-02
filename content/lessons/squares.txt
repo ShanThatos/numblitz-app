@@ -11,7 +11,7 @@ row 19^2 > 361 ; 20^2 > 400 ; 21^2 > 441 ; 22^2 > 484 ; 23^2 > 529 ; 24^2 > 576
 row 25^2 > 625 ; 26^2 > 676 ; 27^2 > 729 ; 28^2 > 784 ; 29^2 > 841 ; 30^2 > 900
 row 31^2 > 961 ; 32^2 > 1024 ; 33^2 > 1089 ; 34^2 > 1156 ; 35^2 > 1225 ; 36^2 > 1296
 learn Memorize These
-say Memorize the squares up to 25^2 = 625. They are in the table below. Many other tricks start from them.
+say Memorize the squares up to 25^2 = 625, and three more: 26^2 = 676, 27^2 = 729 and 36^2 = 1296. They are in the table below. Many other tricks start from them.
 ? 21^2 ==> 441
 1. Forgot one? Start from the square before it.
 - 20^2 = 400

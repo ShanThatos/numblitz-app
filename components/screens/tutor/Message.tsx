@@ -3,9 +3,9 @@ import { useTutorPhoto } from "~/api/tutor";
 import { FigureView } from "~/components/math/FigureView";
 import { MathText } from "~/components/math/MathText";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { Appear, Placeholder } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { Link } from "expo-router";
 import { ChevronRight, Image as PhotoIcon } from "lucide-react-native";
@@ -85,7 +85,6 @@ export const Said = ({
   photoId?: string;
   photo?: Photo;
 }) => {
-  const colors = useColors();
   const { data, isLoading } = useTutorPhoto(photo ? undefined : photoId);
   const shown = photo ?? data;
   const isMissing = hasPhoto && !shown && !isLoading;
@@ -98,7 +97,7 @@ export const Said = ({
         <View className="ml-10 gap-2 self-end rounded-[18px] rounded-br-md bg-pale px-4 py-3">
           {isMissing && (
             <View className="flex-row items-center gap-2">
-              <PhotoIcon size={18} color={colors.soft} />
+              <Icon as={PhotoIcon} size={18} className="text-soft" />
               <Text className="text-soft">Photo</Text>
             </View>
           )}
@@ -151,7 +150,6 @@ export function TutorSaid({
   isNew?: boolean;
   onNewChat: (carried: Carried) => void;
 }) {
-  const colors = useColors();
   return (
     <Appear when={isNew}>
       <View className="mr-4 gap-3">
@@ -169,7 +167,7 @@ export function TutorSaid({
               className="min-h-12 flex-row items-center justify-between gap-3 rounded-2xl border border-line bg-card px-4 py-2 active:opacity-70"
             >
               <Text className="shrink font-semibold">{page.title}</Text>
-              <ChevronRight size={20} color={colors.fg} />
+              <Icon as={ChevronRight} size={20} className="text-fg" />
             </Pressable>
           </Link>
         )}
