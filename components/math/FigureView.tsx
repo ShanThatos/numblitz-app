@@ -1,4 +1,3 @@
-import { memo, useMemo } from "react";
 import { Colors, LIGHT } from "~/lib/colors";
 import { Figure, FigureColor } from "~/lib/figure";
 import { Drawing, layoutFigure } from "~/lib/figure/layout";
@@ -28,7 +27,7 @@ const COLORS: Record<FigureColor, [light: string, dark: string]> = {
   gray: ["#8A7B78", "#A8938E"],
 };
 
-export const FigureView = memo(function FigureView({
+export function FigureView({
   figure,
   paper,
   centered,
@@ -46,7 +45,7 @@ export const FigureView = memo(function FigureView({
   const modeColors = useColors();
   const colors = onTile ? LIGHT : modeColors;
   const isDark = useIsDark() && !onTile;
-  const drawing = useMemo(() => readFigure(figure), [figure]);
+  const drawing = readFigure(figure);
   if (!drawing) return <MathText>{figure.about}</MathText>;
   const { width, height, strokes, labels } = drawing;
   const tint = (color: FigureColor) => COLORS[color][isDark ? 1 : 0];
@@ -134,4 +133,4 @@ export const FigureView = memo(function FigureView({
       </View>
     </View>
   );
-});
+}

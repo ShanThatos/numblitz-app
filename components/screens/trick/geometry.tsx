@@ -1,3 +1,6 @@
+// lib/print calls these outside React, where compiled components fail.
+"use no memo";
+
 import { ReactNode } from "react";
 import { Circle, Path } from "react-native-svg";
 import { BROWN, CORAL, DEEP, INK, Label, Picture, WHITE } from "./drawing";

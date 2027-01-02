@@ -30,6 +30,6 @@ module.exports = function (api) {
   const isTest = api.env("test");
   return {
     presets: ["babel-preset-expo"],
-    plugins: isTest ? [] : [oneFilePerIcon],
+    plugins: isTest ? ["react-compiler"] : [oneFilePerIcon],
   };
 };

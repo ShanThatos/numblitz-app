@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { ProblemSearch } from "~/api/mathgen/search";
 import { prefetchTrick, TrickSummary, useTopics } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
@@ -22,10 +21,7 @@ export interface SearchResult {
 
 export const useTopicSearch = (tricks: TrickSummary[] | undefined) => {
   const { data: topics } = useTopics();
-  const entries = useMemo(
-    () => topicEntries(tricks ?? [], topics ?? {}),
-    [tricks, topics],
-  );
+  const entries = topicEntries(tricks ?? [], topics ?? {});
   return (text: string): SearchResult[] =>
     searchTopics(entries, text).flatMap(({ name, part }) => {
       const trick = tricks?.find((trick) => trick.name === name);

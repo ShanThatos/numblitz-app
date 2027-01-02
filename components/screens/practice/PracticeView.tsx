@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import { useSolutions } from "~/api/steps";
 import { Typing } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
@@ -142,18 +142,14 @@ export default function PracticeView({
     });
   };
   // Each new problem is another chance, should the connection have been gone.
-  const latestLoad = useRef(load);
-  const latestOnSolved = useRef(onSolved);
-  useEffect(() => {
-    latestLoad.current = load;
-    latestOnSolved.current = onSolved;
-  });
+  const loadMore = useEffectEvent(load);
+  const report = useEffectEvent(onSolved);
   const hasFew = queue.length <= FEW_LEFT;
   useEffect(() => {
-    if (hasFew) latestLoad.current();
+    if (hasFew) loadMore();
   }, [hasFew, number]);
   useEffect(() => {
-    if (solved) latestOnSolved.current(solved);
+    if (solved) report(solved);
   }, [solved]);
 
   // The next one's steps come early, so that they are there at once.
