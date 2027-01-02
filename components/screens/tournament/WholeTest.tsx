@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from "react";
+import { useState } from "react";
 import { MissedTrick, TestReview, useMissedTricks } from "~/api/tournaments";
 import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
@@ -82,7 +82,7 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
   );
 };
 
-const QuestionRow = memo(function QuestionRow({
+const QuestionRow = ({
   question,
   trick,
   isOpen,
@@ -92,7 +92,7 @@ const QuestionRow = memo(function QuestionRow({
   trick?: MissedTrick;
   isOpen: boolean;
   onToggle: (number: number) => void;
-}) {
+}) => {
   const colors = useColors();
   const { number, mark, problem, answer, exact, solutions, seconds } = question;
   const rightAnswer = written(problem, problem.answer);
@@ -184,7 +184,7 @@ const QuestionRow = memo(function QuestionRow({
       )}
     </View>
   );
-});
+};
 
 type Shown = "all" | "missed" | "slowest";
 
@@ -197,9 +197,9 @@ export function WholeTest({
 }) {
   const [shown, setShown] = useState<Shown>("all");
   const [open, setOpen] = useState<number>();
-  const toggle = useCallback((number: number) => {
-    setOpen((open) => (open === number ? undefined : number));
-  }, []);
+  const toggle = (number: number) => {
+    setOpen(open === number ? undefined : number);
+  };
   const questions = questionsOf(review);
   const { data: tricks } = useMissedTricks(trickNamesOf(questions));
   const lists: Record<Shown, ReviewedQuestion[]> = {

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { askTutor } from "~/api/tournaments";
-import TutorScreen from "../app/(tabs)/tutor";
+import { TutorScreen } from "~/components/screens/tutor/TutorScreen";
 
 const mockSession = { user: { id: "5" } };
 let mockParams: { chat?: string } = {};
