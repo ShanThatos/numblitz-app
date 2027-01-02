@@ -5,7 +5,8 @@ let file = fs.readFileSync("./lib/database.types.ts").toString();
 function fixFieldsForInstance(instance) {
   const instanceIndex = file.indexOf(instance);
 
-  let start = (current = file.indexOf("{", instanceIndex));
+  const start = file.indexOf("{", instanceIndex);
+  let current = start;
   let bracketCount = 1;
   while (bracketCount > 0) {
     current++;
