@@ -5,6 +5,7 @@ import { prefetchTrick, TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { DoneMark } from "~/components/ui/DoneMark";
 import { Text } from "~/components/ui/Text";
+import useWindowSize from "~/hooks/use-window-size";
 import { fromNotation, mathWidth } from "~/lib/math";
 import { BestScores } from "~/lib/quiz/deviceScores";
 import { useColors } from "~/lib/theme";
@@ -13,7 +14,7 @@ import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 interface TopicProps {
   topic: TrickSummary;
@@ -107,7 +108,7 @@ const Rows = ({
 );
 
 const TrickRow = ({ topic, score }: TopicProps) => {
-  const room = Math.min(useWindowDimensions().width, 640) - 80;
+  const room = Math.min(useWindowSize().width, 640) - 80;
   return (
     <TopicLink
       topic={topic}
@@ -127,7 +128,7 @@ const TrickRow = ({ topic, score }: TopicProps) => {
 };
 
 const TrickTiles = ({ topics, best }: TopicsProps) => {
-  const { width } = useWindowDimensions();
+  const { width } = useWindowSize();
   const columns = width >= 1150 ? 4 : 3;
   const room = (Math.min(width, 1280) - 458) / columns - 41;
   return (
@@ -181,7 +182,7 @@ const ConceptRow = ({
   large,
 }: TopicProps & { large?: boolean }) => {
   const colors = useColors();
-  const { width } = useWindowDimensions();
+  const { width } = useWindowSize();
   const room = large ? Math.min(width, 1280) - 557 : 0;
   return (
     <TopicLink

@@ -24,13 +24,13 @@ import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import useWindowSize from "~/hooks/use-window-size";
 import { loadPageData } from "~/lib/site/pageData";
 import { useColors } from "~/lib/theme";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ScrollView,
   ScrollViewInstance,
-  useWindowDimensions,
   View,
   ViewInstance,
 } from "react-native";
@@ -49,7 +49,7 @@ export default function HomeScreen() {
   const hasTopBar = useTopBar();
   const insets = useSafeAreaInsets();
   const colors = useColors();
-  const { width } = useWindowDimensions();
+  const { width } = useWindowSize();
   const { families: all, best, failed, refresh } = useFamilies();
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();

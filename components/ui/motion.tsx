@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import useIsDrawn from "~/hooks/use-is-drawn";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
@@ -53,7 +54,8 @@ export function Appear({
   duration = 260,
   style,
 }: AppearProps) {
-  const isStill = useReducedMotion();
+  const [isFirst] = useState(!useIsDrawn());
+  const isStill = useReducedMotion() || isFirst;
   const start = STARTS[from];
   const animation: CSSAnimationProperties = {
     animationName: {
@@ -432,6 +434,9 @@ export function Popup({
 }
 
 export function PageFade({ children }: { children: ReactNode }) {
+  const [isFirst] = useState(!useIsDrawn());
   if (Platform.OS !== "web") return children;
-  return <View className="page-fade flex-1">{children}</View>;
+  return (
+    <View className={isFirst ? "flex-1" : "page-fade flex-1"}>{children}</View>
+  );
 }
