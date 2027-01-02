@@ -72,8 +72,6 @@ export interface LessonSection extends WorkedProblem {
   letters?: string[];
   /** Digits that turn into other digits, group by group. */
   groups?: [from: string, to: string][];
-  /** A drawing from `components/screens/trick/pictures.tsx`. */
-  picture?: string;
   /**
    * A drawing. Its colors are names from `lib/theme.json`, such as
    * `var(--deep)`, and its `aria-label` says what can be seen.
@@ -86,8 +84,6 @@ export interface LessonSection extends WorkedProblem {
   /** Teaches the idea behind the steps, above them. */
   learn?: LessonIdea[];
 
-  /** A table to learn, from `components/screens/trick/charts.tsx`. */
-  chart?: string;
   /** Tables to memorize, above the steps. */
   charts?: LessonChart[];
   /** Lets people cover a column of the charts, to test themselves. */

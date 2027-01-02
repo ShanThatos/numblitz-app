@@ -1,28 +1,9 @@
-import { Children, Fragment, isValidElement, ReactNode } from "react";
-import { Picture } from "~/components/screens/trick/drawing";
-import {
-  Caption,
-  Columns,
-  NeighborSums,
-  PICTURES,
-  PLACES,
-  PLACES_CAPTION,
-  PlaceValues,
-} from "~/components/screens/trick/pictures";
-import { readSvg } from "~/components/screens/trick/SvgPicture";
-import { fromNotation } from "~/lib/math";
+import { readSvg } from "~/lib/svg";
 import { tileColors } from "~/lib/theme";
-import { Circle, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
+import { XmlAST } from "react-native-svg";
 import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
 import { draw, SANS, typeset } from "./typeset";
-
-export interface PaperPicture {
-  width: number;
-  height: number;
-  caption?: string;
-  draw: (pdf: Pdf, x: number, y: number, scale: number) => void;
-}
 
 type Piece = (pdf: Pdf, x: number, y: number, scale: number) => void;
 
@@ -36,7 +17,6 @@ const GRAYS: Partial<Record<string, number>> = {
   "#fbddd6": 0.88,
   "#fff": 1,
   "#ffffff": 1,
-  currentcolor: 1,
 };
 
 const grayOf = (color: string) => {
@@ -105,226 +85,84 @@ const text =
     );
   };
 
-type Props<T extends (props: never) => unknown> = Parameters<T>[0];
+type Nodes = XmlAST["children"];
 
-interface LabelProps {
-  x: number;
-  y: number;
-  fontSize: number | string;
-  fill?: string;
-  textAnchor?: keyof typeof ALIGN;
-  children: string | string[];
-}
+const readMove = (transform = "") => {
+  const found = /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)$/.exec(transform);
+  if (transform && !found) throw new Error(`no ${transform} on paper`);
+  return found ? [Number(found[1]), Number(found[2])] : [0, 0];
+};
 
-const readPieces = (node: ReactNode, isOnGray = false): Piece[] =>
-  Children.toArray(node).flatMap((child): Piece[] => {
-    if (!isValidElement(child)) return [];
-    const { type, props } = child;
-    if (type === Fragment)
-      return readPieces((props as { children?: ReactNode }).children, isOnGray);
-    if (type === SvgText) {
-      const { x, y, fontSize, fill, textAnchor, children } =
-        props as LabelProps;
-      const words = [children].flat().join("");
-      const gray = fill ? grayOf(fill) : 0;
-      return [text(words, x, y, Number(fontSize), gray, textAnchor)];
+const readPieces = (nodes: Nodes, isOnGray: boolean): Piece[] =>
+  nodes.flatMap((node): Piece[] => {
+    if (typeof node === "string") return [];
+    const props = node.props as Record<string, string>;
+    const number = (name: string) => Number(props[name] ?? 0);
+    const look = {
+      ...props,
+      strokeWidth: props.strokeWidth ? number("strokeWidth") : undefined,
+    };
+    switch (node.tag) {
+      case "g": {
+        const [right, down] = readMove(props.transform);
+        const pieces = readPieces(node.children, isOnGray);
+        return pieces.map((piece) => (pdf, x, y, scale) => {
+          piece(pdf, x + right * scale, y + down * scale, scale);
+        });
+      }
+      case "text":
+        return [
+          text(
+            node.children.filter((x) => typeof x === "string").join(""),
+            number("x"),
+            number("y"),
+            number("fontSize"),
+            props.fill ? grayOf(props.fill) : 0,
+            props.textAnchor as keyof typeof ALIGN,
+          ),
+        ];
+      case "rect": {
+        const [width, height] = [number("width"), number("height")];
+        return [
+          shape(
+            rectPath(number("x"), number("y"), width, height, number("rx")),
+            look,
+          ),
+        ];
+      }
+      case "circle":
+        return [
+          shape(circlePath(number("cx"), number("cy"), number("r")), look),
+        ];
+      case "path":
+        return [shape(toCurves(props.d), look, isOnGray)];
+      case "polygon": {
+        const corners = props.points
+          .split(" ")
+          .map((point) => point.replace(",", " "));
+        return [shape(`M${corners.join("L")}Z`, look)];
+      }
+      default:
+        throw new Error(`paper doesn't know <${node.tag}>`);
     }
-    const numbers = props as Record<string, number>;
-    if (type === Rect) {
-      const { x, y, width, height, rx = 0 } = numbers;
-      return [shape(rectPath(x, y, width, height, rx), props as ShapeProps)];
-    }
-    if (type === Circle)
-      return [
-        shape(
-          circlePath(numbers.cx, numbers.cy, numbers.r),
-          props as ShapeProps,
-        ),
-      ];
-    if (type === Path)
-      return [
-        shape(
-          toCurves((props as { d: string }).d),
-          props as ShapeProps,
-          isOnGray,
-        ),
-      ];
-    if (type === Polygon) {
-      const { points } = props as { points: string };
-      const corners = points.split(" ").map((point) => point.replace(",", " "));
-      return [shape(`M${corners.join("L")}Z`, props as ShapeProps)];
-    }
-    if (typeof type === "function")
-      return readPieces(
-        (type as (props: unknown) => ReactNode)(props),
-        isOnGray,
+  });
+
+const hasGrayCircle = (nodes: Nodes): boolean =>
+  nodes.some((node) => {
+    if (typeof node === "string") return false;
+    const { fill, r } = node.props as { fill?: string; r?: string };
+    if (node.tag === "circle")
+      return (
+        Number(r) > 20 && !!fill && fill !== "none" && grayOf(fill) === 0.68
       );
-    throw new Error("a picture has a part that paper doesn't know");
+    return hasGrayCircle(node.children);
   });
 
-const hasGrayCircle = (node: ReactNode): boolean =>
-  Children.toArray(node).some((child) => {
-    if (!isValidElement(child)) return false;
-    const { type, props } = child;
-    if (type === Circle) {
-      const { fill, r } = props as { fill?: string; r: number };
-      return r > 20 && !!fill && fill !== "none" && grayOf(fill) === 0.68;
-    }
-    return (
-      typeof type === "function" &&
-      !(type.prototype as { isReactComponent?: unknown } | undefined)
-        ?.isReactComponent &&
-      hasGrayCircle((type as (props: unknown) => ReactNode)(props))
-    );
-  });
-
-const box = (
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  words: string,
-  isDark = false,
-  size = height * 0.5,
-): Piece[] => [
-  shape(rectPath(x, y, width, height, Math.min(width, height) * 0.2), {
-    fill: isDark ? "#54261C" : "#fff",
-  }),
-  text(
-    fromNotation(words),
-    x + width / 2,
-    y + height / 2 + size * 0.34,
-    size,
-    isDark ? 1 : 0,
-  ),
-];
-
-const all =
-  (pieces: Piece[]): Piece =>
-  (...at) => {
-    pieces.forEach((piece) => {
-      piece(...at);
-    });
+export const paperSvg = (svg: string) => {
+  const { width, height, nodes } = readSvg(svg, tileColors);
+  const pieces = readPieces(nodes, hasGrayCircle(nodes));
+  const drawAll: Piece = (...at) => {
+    for (const piece of pieces) piece(...at);
   };
-
-const neighborSums = (): PaperPicture => {
-  const line = (from: number, to: number) =>
-    shape(
-      `M${(59 + from * 64).toString()} 58L${(27 + to * 64).toString()} 80`,
-      { fill: "none", stroke: "#121014", strokeWidth: 2 },
-    );
-  return {
-    width: 246,
-    height: 158,
-    draw: all([
-      ...["4", "3", "2"].flatMap((digit, i) =>
-        box(32 + i * 64, 0, 54, 54, digit),
-      ),
-      ...[0, 1, 2].flatMap((from) => [line(from, from), line(from, from + 1)]),
-      ...[
-        ["4", "4"],
-        ["7", "4 + 3"],
-        ["5", "3 + 2"],
-        ["2", "2"],
-      ].flatMap(([digit, sum], i) => [
-        ...box(i * 64, 84, 54, 54, digit, true),
-        text(fromNotation(sum), 27 + i * 64, 154, 14),
-      ]),
-    ]),
-  };
-};
-
-const columns = ({
-  carries,
-  rows,
-  answer,
-}: Props<typeof Columns>): PaperPicture => {
-  const step = 50;
-  const width = step * carries.length - 6;
-  const middle = (i: number) => i * step + 22;
-  const lineY = 36 + rows.length * 42;
-  return {
-    width,
-    height: lineY + 60,
-    draw: all([
-      ...carries.flatMap((carry, i) =>
-        carry
-          ? box(i * step, 0, 44, 28, carry, false, carry.length > 1 ? 15 : 18)
-          : [],
-      ),
-      ...rows.flatMap((row, j) =>
-        row.flatMap((digit, i) =>
-          digit ? [text(fromNotation(digit), middle(i), 66 + j * 42, 34)] : [],
-        ),
-      ),
-      shape(`M0 ${lineY.toString()}L${width.toString()} ${lineY.toString()}`, {
-        fill: "none",
-        stroke: "#121014",
-        strokeWidth: 2.5,
-      }),
-      ...answer.flatMap((digit, i) =>
-        digit ? box(i * step, lineY + 8, 44, 50, digit, true) : [],
-      ),
-    ]),
-  };
-};
-
-const placeValues = (): PaperPicture => ({
-  width: 240,
-  height: 156,
-  caption: PLACES_CAPTION,
-  draw: all(
-    PLACES.flatMap(([place, digit, value], i) => [
-      text(fromNotation(place), 36 + i * 84, 14, 16),
-      ...box(i * 84, 24, 72, 72, digit),
-      ...box(i * 84, 102, 72, 50, value, true),
-    ]),
-  ),
-});
-
-/** React Native's own views are classes in tests. Only what is in them matters. */
-const contentsOf = (type: unknown, props: unknown) =>
-  typeof type === "function" &&
-  !(type.prototype as { isReactComponent?: unknown } | undefined)
-    ?.isReactComponent
-    ? (type as (props: unknown) => ReactNode)(props)
-    : (props as { children?: ReactNode }).children;
-
-const findParts = (node: ReactNode): Partial<PaperPicture> =>
-  Children.toArray(node).reduce<Partial<PaperPicture>>((found, child) => {
-    if (!isValidElement(child)) return found;
-    const { type, props } = child;
-    if (type === Picture) {
-      const { width, height, children } = props as Props<typeof Picture>;
-      return {
-        ...found,
-        width,
-        height,
-        draw: all(readPieces(children, hasGrayCircle(children))),
-      };
-    }
-    if (type === Caption)
-      return { ...found, caption: (props as Props<typeof Caption>).children };
-    return { ...found, ...findParts(contentsOf(type, props)) };
-  }, {});
-
-export const paperSvg = (svg: string): PaperPicture => {
-  const { width, height, children } = readSvg(svg, tileColors);
-  const pieces = readPieces(children, hasGrayCircle(children));
-  return { width, height, draw: all(pieces) };
-};
-
-export const paperPicture = (name: ReactNode): PaperPicture | null => {
-  const picture = typeof name === "string" ? PICTURES[name] : name;
-  if (!isValidElement(picture)) return null;
-  if (picture.type === NeighborSums) return neighborSums();
-  if (picture.type === PlaceValues) return placeValues();
-  if (picture.type === Columns)
-    return columns(picture.props as Props<typeof Columns>);
-  const { width, height, draw, ...rest } = findParts(picture);
-  if (!width || !height || !draw)
-    throw new Error(
-      `paper can't show the picture ${typeof name === "string" ? name : "made for a page"}`,
-    );
-  return { ...rest, width, height, draw };
+  return { width, height, draw: drawAll };
 };

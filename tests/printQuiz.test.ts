@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import { PrintedQuiz } from "~/api/prints";
-import { PICTURES } from "~/components/screens/trick/pictures";
 import { Pdf } from "~/lib/print/pdf";
 import {
   nextCount,
@@ -11,7 +10,7 @@ import {
   toggleTopic,
   totalOf,
 } from "~/lib/print/pick";
-import { paperPicture, paperSvg } from "~/lib/print/pictures";
+import { paperSvg } from "~/lib/print/pictures";
 import {
   PaperTopic,
   printExplanations,
@@ -84,16 +83,6 @@ test("still prints a quiz whose topic is gone or says something new", () => {
   };
   const some = new Map([odd, ...others.slice(1)].map((x) => [x.name, x]));
   expect(printQuizAll(quiz, some)).toMatch(/^%PDF/);
-});
-
-test("can print every picture of the pages", () => {
-  for (const name of Object.keys(PICTURES)) {
-    const picture = paperPicture(name);
-    expect(picture?.width).toBeGreaterThan(0);
-    const pdf = new Pdf("picture");
-    pdf.addPage();
-    picture?.draw(pdf, 0, 0, 0.5);
-  }
 });
 
 const SVGS = "content/lessons/pictures";

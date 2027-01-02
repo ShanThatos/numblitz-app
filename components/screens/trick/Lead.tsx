@@ -1,13 +1,12 @@
 import { MathText } from "~/components/math/MathText";
 import { Text } from "~/components/ui/Text";
 import { mathWidth } from "~/lib/math";
+import { patternSvg } from "~/lib/patternSvg";
 import { useColors } from "~/lib/theme";
 import { LessonSection } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
-import { Pattern } from "./Pattern";
-import { PICTURES } from "./pictures";
 import { SvgPicture } from "./SvgPicture";
 
 const INK = "#121014";
@@ -99,12 +98,11 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
 
 export function Lead({ section }: { section: LessonSection }) {
   const { formula, parts, letters, groups, svg, caption } = section;
-  const { pattern, rightToLeft, picture } = section;
+  const { pattern, rightToLeft } = section;
   const smallest = Math.min(...(formula ?? []).map(sizeOf));
-  const drawing = svg ? <SvgPicture svg={svg} /> : picture && PICTURES[picture];
   return (
     <View className="gap-4">
-      {pattern && <Pattern pattern={pattern} />}
+      {pattern && <SvgPicture svg={patternSvg(pattern)} />}
       {(formula ?? parts) && (
         <View className="items-center gap-4 rounded-[18px] bg-tile px-3 py-4">
           {formula?.map((line) => (
@@ -130,7 +128,7 @@ export function Lead({ section }: { section: LessonSection }) {
         </View>
       )}
       {groups && <Groups groups={groups} />}
-      {drawing}
+      {svg && <SvgPicture svg={svg} />}
       {caption && (
         <MathText size={16} color={INK} align="center">
           {caption}

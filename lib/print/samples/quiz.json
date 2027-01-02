@@ -5,9 +5,18 @@
     "level": null,
     "created_at": "2026-12-28T14:00:00Z",
     "topics": [
-      { "name": "squaring_ending_in_5", "count": 8 },
-      { "name": "multiplying_by_11", "count": 6 },
-      { "name": "working_together", "count": 6 }
+      {
+        "name": "squaring_ending_in_5",
+        "count": 8
+      },
+      {
+        "name": "multiplying_by_11",
+        "count": 6
+      },
+      {
+        "name": "working_together",
+        "count": 6
+      }
     ],
     "shuffled": false,
     "questions": [
@@ -219,20 +228,10 @@
       "category_name": "multiplying",
       "title": "Multiplying by 11",
       "lesson": {
-        "find": ["times 11"],
         "idea": "Write the last digit, add each pair of neighbors, then write the first digit.",
         "sections": [
           {
-            "why": [
-              "11 is $10 + 1$, so the number is added to itself, one place over: $4320 + 432 = 4752$"
-            ],
             "label": "By $11$",
-            "parts": [
-              ["first", "$a$"],
-              ["add", "$a + b$"],
-              ["add", "$b + c$"],
-              ["last", "$c$"]
-            ],
             "steps": [
               {
                 "do": "Write the last digit.",
@@ -255,15 +254,16 @@
                 "soFar": "[4]752"
               }
             ],
-            "answer": "$4752$",
-            "formula": ["$abc \\times 11$"],
-            "picture": "eleven",
-            "problem": "$432 × 11$",
             "examples": [
               {
                 "when": "A 2-digit number with a carry",
+                "problem": "$11 × 78$",
+                "answer": "$858$",
                 "steps": [
-                  { "math": ["Write $\\underline{8}$"], "soFar": "__[8]" },
+                  {
+                    "math": ["Write $\\underline{8}$"],
+                    "soFar": "__[8]"
+                  },
                   {
                     "math": [
                       "$7 + 8 = 15$",
@@ -271,19 +271,24 @@
                     ],
                     "soFar": "_[5]8"
                   },
-                  { "math": ["No more pairs"] },
+                  {
+                    "math": ["No more pairs"]
+                  },
                   {
                     "math": ["$7 + \\boxed{1} = 8$", "Write $\\underline{8}$"],
                     "soFar": "[8]58"
                   }
-                ],
-                "answer": "$858$",
-                "problem": "$11 × 78$"
+                ]
               },
               {
                 "when": "Four digits, carry at the end",
+                "problem": "$8425 × 11$",
+                "answer": "$92675$",
                 "steps": [
-                  { "math": ["Write $\\underline{5}$"], "soFar": "____[5]" },
+                  {
+                    "math": ["Write $\\underline{5}$"],
+                    "soFar": "____[5]"
+                  },
                   {
                     "math": ["$2 + 5 = 7$", "Write $\\underline{7}$"],
                     "soFar": "___[7]5"
@@ -301,14 +306,17 @@
                     "math": ["$8 + \\boxed{1} = 9$", "Write $\\underline{9}$"],
                     "soFar": "[9]2675"
                   }
-                ],
-                "answer": "$92675$",
-                "problem": "$8425 × 11$"
+                ]
               },
               {
                 "when": "Carry again and again",
+                "problem": "$2398 × 11$",
+                "answer": "$26378$",
                 "steps": [
-                  { "math": ["Write $\\underline{8}$"], "soFar": "____[8]" },
+                  {
+                    "math": ["Write $\\underline{8}$"],
+                    "soFar": "____[8]"
+                  },
                   {
                     "math": [
                       "$9 + 8 = 17$",
@@ -325,27 +333,30 @@
                     ],
                     "soFar": "_[63]78"
                   },
-                  { "math": ["Write $\\underline{2}$"], "soFar": "[2]6378" }
-                ],
-                "answer": "$26378$",
-                "problem": "$2398 × 11$"
+                  {
+                    "math": ["Write $\\underline{2}$"],
+                    "soFar": "[2]6378"
+                  }
+                ]
               }
             ],
-            "rightToLeft": true
-          },
-          {
-            "why": [
-              "111 is $100 + 10 + 1$, so three shifted copies are added: $23400 + 2340 + 234 = 25974$"
-            ],
-            "find": ["times 111"],
-            "label": "By $111$",
+            "formula": ["$abc \\times 11$"],
             "parts": [
               ["first", "$a$"],
               ["add", "$a + b$"],
-              ["add all", "$a + b + c$"],
               ["add", "$b + c$"],
               ["last", "$c$"]
             ],
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 168\" aria-label=\"432 × 11: 4, then 4 + 3 = 7, 3 + 2 = 5, and 2, so 4752\"><rect x=\"42\" y=\"0\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--tile)\"/><text x=\"69\" y=\"36.6\" font-size=\"27\">4</text><rect x=\"106\" y=\"0\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--tile)\"/><text x=\"133\" y=\"36.6\" font-size=\"27\">3</text><rect x=\"170\" y=\"0\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--tile)\"/><text x=\"197\" y=\"36.6\" font-size=\"27\">2</text><path d=\"M69 62L37 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M69 62L101 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M133 62L101 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M133 62L165 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M197 62L165 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M197 62L229 81\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"90\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--deep)\"/><text x=\"37\" y=\"126.6\" font-size=\"27\" fill=\"var(--tile)\">4</text><text x=\"37\" y=\"163\" font-size=\"14\">4</text><rect x=\"74\" y=\"90\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--deep)\"/><text x=\"101\" y=\"126.6\" font-size=\"27\" fill=\"var(--tile)\">7</text><text x=\"101\" y=\"163\" font-size=\"14\">4 + 3</text><rect x=\"138\" y=\"90\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--deep)\"/><text x=\"165\" y=\"126.6\" font-size=\"27\" fill=\"var(--tile)\">5</text><text x=\"165\" y=\"163\" font-size=\"14\">3 + 2</text><rect x=\"202\" y=\"90\" width=\"54\" height=\"54\" rx=\"13\" fill=\"var(--deep)\"/><text x=\"229\" y=\"126.6\" font-size=\"27\" fill=\"var(--tile)\">2</text><text x=\"229\" y=\"163\" font-size=\"14\">2</text></svg>",
+            "rightToLeft": true,
+            "problem": "$432 × 11$",
+            "answer": "$4752$",
+            "why": [
+              "11 is $10 + 1$, so the number is added to itself, one place over: $4320 + 432 = 4752$"
+            ]
+          },
+          {
+            "label": "By $111$",
             "steps": [
               {
                 "do": "Write the last digit.",
@@ -358,7 +369,7 @@
                 "soFar": "___[7]4"
               },
               {
-                "do": "Add all three digits, plus any carry.",
+                "do": "Add three digits in a row, plus any carry. A 4-digit number has two such groups.",
                 "math": ["$2 + 3 + 4 = 9$", "Write $\\underline{9}$"],
                 "soFar": "__[9]74"
               },
@@ -373,14 +384,16 @@
                 "soFar": "[2]5974"
               }
             ],
-            "answer": "$25974$",
-            "formula": ["$abc \\times 111$"],
-            "problem": "$234 × 111$",
             "examples": [
               {
                 "when": "Carry in every step",
+                "problem": "$687 × 111$",
+                "answer": "$76257$",
                 "steps": [
-                  { "math": ["Write $\\underline{7}$"], "soFar": "____[7]" },
+                  {
+                    "math": ["Write $\\underline{7}$"],
+                    "soFar": "____[7]"
+                  },
                   {
                     "math": [
                       "$8 + 7 = 15$",
@@ -406,14 +419,17 @@
                     "math": ["$6 + \\boxed{1} = 7$", "Write $\\underline{7}$"],
                     "soFar": "[7]6257"
                   }
-                ],
-                "answer": "$76257$",
-                "problem": "$687 × 111$"
+                ]
               },
               {
                 "when": "A 2-digit number: think of 45 as 045",
+                "problem": "$111 × 45$",
+                "answer": "$4995$",
                 "steps": [
-                  { "math": ["Write $\\underline{5}$"], "soFar": "___[5]" },
+                  {
+                    "math": ["Write $\\underline{5}$"],
+                    "soFar": "___[5]"
+                  },
                   {
                     "math": ["$4 + 5 = 9$", "Write $\\underline{9}$"],
                     "soFar": "__[9]5"
@@ -426,15 +442,63 @@
                     "math": ["$0 + 4 = 4$", "Write $\\underline{4}$"],
                     "soFar": "[4]995"
                   },
-                  { "math": ["Nothing left to write"] }
-                ],
-                "answer": "$4995$",
-                "problem": "$111 × 45$"
+                  {
+                    "math": ["Nothing left to write"]
+                  }
+                ]
+              },
+              {
+                "when": "Four digits: two groups of three",
+                "problem": "$2314 × 111$",
+                "answer": "$256854$",
+                "steps": [
+                  {
+                    "math": ["Write $\\underline{4}$"],
+                    "soFar": "_____[4]"
+                  },
+                  {
+                    "math": ["$1 + 4 = 5$", "Write $\\underline{5}$"],
+                    "soFar": "____[5]4"
+                  },
+                  {
+                    "math": [
+                      "$3 + 1 + 4 = 8$",
+                      "Write $\\underline{8}$",
+                      "$2 + 3 + 1 = 6$",
+                      "Write $\\underline{6}$"
+                    ],
+                    "soFar": "__[68]54"
+                  },
+                  {
+                    "math": ["$2 + 3 = 5$", "Write $\\underline{5}$"],
+                    "soFar": "_[5]6854"
+                  },
+                  {
+                    "math": ["Write $\\underline{2}$"],
+                    "soFar": "[2]56854"
+                  }
+                ]
               }
             ],
-            "rightToLeft": true
+            "find": ["times 111"],
+            "formula": ["$abc \\times 111$"],
+            "parts": [
+              ["first", "$a$"],
+              ["add", "$a + b$"],
+              ["add all", "$a + b + c$"],
+              ["add", "$b + c$"],
+              ["last", "$c$"]
+            ],
+            "rightToLeft": true,
+            "problem": "$234 × 111$",
+            "answer": "$25974$",
+            "tip": "1111 is $11 × 101$. So for $45 × 1111$, multiply by 11, then by 101: $45 × 11 = 495$, and $495 × 101 = 49995$",
+            "why": [
+              "111 is $100 + 10 + 1$, so three shifted copies are added: $23400 + 2340 + 234 = 25974$"
+            ]
           }
-        ]
+        ],
+        "find": ["times 11"]
       },
       "tab": "mental"
     },
@@ -443,19 +507,9 @@
       "category_name": "strategies",
       "title": "Squaring Numbers Ending in 5",
       "lesson": {
-        "find": ["squaring"],
         "idea": "The answer always ends in 25.",
         "sections": [
           {
-            "why": [
-              "$(10a + 5)^2$",
-              "$= 100a^2 + 100a + 25$",
-              "$= 100a(a + 1) + 25$"
-            ],
-            "parts": [
-              ["Left", "$a \\times (a + 1)$"],
-              ["Right", "$25$"]
-            ],
             "steps": [
               {
                 "do": "Write 25.",
@@ -468,26 +522,31 @@
                 "soFar": "[42]25"
               }
             ],
-            "answer": "$4225$",
-            "formula": ["$a5^2$"],
-            "problem": "$65^{2}$",
             "examples": [
               {
                 "when": "A small number",
+                "problem": "$15^{2}$",
+                "answer": "$225$",
                 "steps": [
-                  { "math": ["Write $\\underline{25}$"], "soFar": "_[25]" },
+                  {
+                    "math": ["Write $\\underline{25}$"],
+                    "soFar": "_[25]"
+                  },
                   {
                     "math": ["$1 × (1 + 1) = 2$", "Write $\\underline{2}$"],
                     "soFar": "[2]25"
                   }
-                ],
-                "answer": "$225$",
-                "problem": "$15^{2}$"
+                ]
               },
               {
                 "when": "Three digits: 20 is left",
+                "problem": "$205^{2}$",
+                "answer": "$42025$",
                 "steps": [
-                  { "math": ["Write $\\underline{25}$"], "soFar": "___[25]" },
+                  {
+                    "math": ["Write $\\underline{25}$"],
+                    "soFar": "___[25]"
+                  },
                   {
                     "math": [
                       "$20 × (20 + 1) = 420$",
@@ -495,14 +554,25 @@
                     ],
                     "soFar": "[420]25"
                   }
-                ],
-                "answer": "$42025$",
-                "problem": "$205^{2}$"
+                ]
               }
             ],
-            "rightToLeft": true
+            "formula": ["$a5^2$"],
+            "parts": [
+              ["Left", "$a \\times (a + 1)$"],
+              ["Right", "$25$"]
+            ],
+            "rightToLeft": true,
+            "problem": "$65^{2}$",
+            "answer": "$4225$",
+            "why": [
+              "$(10a + 5)^2$",
+              "$= 100a^2 + 100a + 25$",
+              "$= 100a(a + 1) + 25$"
+            ]
           }
-        ]
+        ],
+        "find": ["squaring"]
       },
       "tab": "mental"
     },
@@ -566,9 +636,15 @@
               {
                 "when": "One is three times the other",
                 "steps": [
-                  { "math": ["$8 ÷ 8 = 1$", "$24 ÷ 8 = 3$"] },
-                  { "math": ["$\\dfrac{1 × 3}{1 + 3} = \\frac{3}{4}$"] },
-                  { "math": ["$8 × \\frac{3}{4} = 6$"] }
+                  {
+                    "math": ["$8 ÷ 8 = 1$", "$24 ÷ 8 = 3$"]
+                  },
+                  {
+                    "math": ["$\\dfrac{1 × 3}{1 + 3} = \\frac{3}{4}$"]
+                  },
+                  {
+                    "math": ["$8 × \\frac{3}{4} = 6$"]
+                  }
                 ],
                 "answer": "$6$",
                 "problem": "One pump fills a pool in $8$ hours, and another in $24$ hours. How many hours do both need together?"
@@ -576,9 +652,15 @@
               {
                 "when": "They share a smaller number",
                 "steps": [
-                  { "math": ["$15 ÷ 5 = 3$", "$10 ÷ 5 = 2$"] },
-                  { "math": ["$\\dfrac{3 × 2}{3 + 2} = \\frac{6}{5}$"] },
-                  { "math": ["$5 × \\frac{6}{5} = 6$"] }
+                  {
+                    "math": ["$15 ÷ 5 = 3$", "$10 ÷ 5 = 2$"]
+                  },
+                  {
+                    "math": ["$\\dfrac{3 × 2}{3 + 2} = \\frac{6}{5}$"]
+                  },
+                  {
+                    "math": ["$5 × \\frac{6}{5} = 6$"]
+                  }
                 ],
                 "answer": "$6$",
                 "problem": "One printer needs $15$ hours for a job, and another needs $10$ hours. How many hours do both need together?"
@@ -607,8 +689,12 @@
               {
                 "when": "More workers need fewer days",
                 "steps": [
-                  { "math": ["$10x = 5 \\times 12 = 60$"] },
-                  { "math": ["$x = 60 \\div 10 = 6$"] }
+                  {
+                    "math": ["$10x = 5 \\times 12 = 60$"]
+                  },
+                  {
+                    "math": ["$x = 60 \\div 10 = 6$"]
+                  }
                 ],
                 "answer": "$6$",
                 "problem": "$5$ painters paint a bridge in $12$ days. At the same speed, how many days do $10$ painters need?"
@@ -616,8 +702,12 @@
               {
                 "when": "Machines, the same way",
                 "steps": [
-                  { "math": ["$6x = 8 \\times 9 = 72$"] },
-                  { "math": ["$x = 72 \\div 6 = 12$"] }
+                  {
+                    "math": ["$6x = 8 \\times 9 = 72$"]
+                  },
+                  {
+                    "math": ["$x = 72 \\div 6 = 12$"]
+                  }
                 ],
                 "answer": "$12$",
                 "problem": "$8$ machines pack the boxes in $9$ days. At the same speed, how many days do $6$ machines need?"

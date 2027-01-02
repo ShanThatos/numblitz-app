@@ -9,7 +9,6 @@ import { View } from "react-native";
 import { AreaBox } from "./AreaBox";
 import { Charts } from "./Charts";
 import { Parts, sizeOf } from "./Lead";
-import { CHARTS } from "./oldCharts";
 import { Part } from "./Part";
 import { Table } from "./Table";
 import { ExampleCard, StepsCard } from "./WorkedCard";
@@ -90,7 +89,6 @@ export function Explanation({ section }: { section: LessonSection }) {
   const roomy = useRoomyCards();
   const wide = useWideScreen();
   const { learn, charts, table, tip, examples, why, useWhen } = section;
-  const Chart = !charts && section.chart ? CHARTS[section.chart] : undefined;
 
   const formula = !!(section.formula ?? section.parts) && (
     <Formula {...section} />
@@ -105,9 +103,8 @@ export function Explanation({ section }: { section: LessonSection }) {
       {!wide && learn && !!section.steps.length && formula}
       {useWhen && <UseWhen reasons={useWhen} />}
       {charts && <Charts charts={charts} canCover={section.canCover} />}
-      {Chart && <Chart />}
       {!!section.steps.length && (
-        <Part title={(charts ?? Chart) ? "How to Use It" : "Steps"}>
+        <Part title={charts ? "How to Use It" : "Steps"}>
           <StepsCard worked={section} />
         </Part>
       )}
