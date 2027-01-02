@@ -91,7 +91,9 @@ const mockRedirect = jest.fn();
 const mockSetParams = jest.fn();
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
 const mockIsKept = jest.fn(() => false);
+jest.mock("~/lib/clients", () => ({ supabase: {} }));
 jest.mock("~/api/tutor", () => ({
+  ...jest.requireActual<object>("~/api/tutor"),
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
@@ -113,6 +115,7 @@ jest.mock("~/api/contact", () => ({
   useContact: () => ({ data: { email: "help@x.test" } }),
 }));
 jest.mock("~/api/tournaments", () => ({
+  ...jest.requireActual<object>("~/api/tournaments"),
   messageFor: () => "",
 }));
 let mockWide = false;

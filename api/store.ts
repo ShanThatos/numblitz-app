@@ -4,6 +4,7 @@ import { useUser } from "~/components/contexts/session";
 import { Refusal } from "~/lib/requests";
 import { store } from "~/modules/store";
 import { AppState } from "react-native";
+import * as z from "zod/mini";
 import { askMembership } from "./tournaments";
 
 import type { QueryClient } from "@tanstack/react-query";
@@ -27,7 +28,7 @@ const claim = (client: QueryClient, transaction: string) =>
 
 const tellServer = async (client: QueryClient, transaction: string) => {
   try {
-    await askMembership("/apple", { transaction });
+    await askMembership("/apple", z.unknown(), { transaction });
   } catch (error) {
     // It belongs to another account, which has it already.
     if (error instanceof Refusal && error.status === 409)

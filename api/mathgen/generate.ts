@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "~/lib/clients";
 import { FIGURES } from "~/lib/figure";
 import { findLevel } from "~/lib/level";
+import * as z from "zod/mini";
 import { MathProblem } from "../types";
 import { askMathgen } from "./server";
 
@@ -10,6 +11,8 @@ const signedIn = async () => {
   const token = data.session?.access_token;
   return token && { headers: { Authorization: `Bearer ${token}` } };
 };
+
+const Problems = z.object({ problems: z.array(MathProblem) });
 
 interface Batch {
   use: "quiz" | "practice";
@@ -32,7 +35,7 @@ export const problemsQuery = (
       number,
     ],
     queryFn: async ({ client, signal }) => {
-      const { problems } = (await askMathgen(client, {
+      const { problems } = await askMathgen(client, Problems, {
         path: `/generate/model/${trick?.name ?? ""}`,
         params: {
           amount: amount.toString(),
@@ -41,8 +44,8 @@ export const problemsQuery = (
         },
         signal,
         ...(trick?.for_members && (await signedIn())),
-      })) as { problems?: MathProblem[] };
-      if (!problems?.length) throw new Error("the server sent no problems");
+      });
+      if (!problems.length) throw new Error("the server sent no problems");
       return problems;
     },
     staleTime: "static",

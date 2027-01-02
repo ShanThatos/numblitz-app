@@ -44,7 +44,8 @@ jest.mock("~/hooks/use-go-back", () => () => jest.fn());
 jest.mock("~/lib/clients", () => ({ supabase: {} }));
 jest.mock("~/api/tournaments", () => ({
   ...jest.requireActual<object>("~/api/tournaments"),
-  askMembership: (...sent: unknown[]) => mockAsk(...sent) as unknown,
+  askMembership: (path: string, _schema: unknown, body: unknown) =>
+    mockAsk(path, body) as unknown,
 }));
 jest.mock("~/components/contexts/session", () => ({
   useUser: () => ({ id: ACCOUNT }),
