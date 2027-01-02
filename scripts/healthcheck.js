@@ -291,9 +291,8 @@ const main = async () => {
     channel: process.env.BROWSER_CHANNEL,
     proxy: proxy ? { server: proxy, bypass: "localhost" } : undefined,
   });
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-  });
+  const laptop = { viewport: { width: 1280, height: 900 } };
+  const context = await browser.newContext(laptop);
   const getJson = async (url, options) => {
     const response = await context.request.fetch(url, {
       timeout: TIMEOUT,
@@ -445,146 +444,158 @@ const main = async () => {
     return `version ${results[0].version}`;
   });
 
-  // What Google and link previews get, before the app runs.
-  await check("search engines", async () => {
-    const getText = async (url) => {
-      const response = await context.request.get(SITE + url, {
-        timeout: TIMEOUT,
+  const askForPages = async () => {
+    // What Google and link previews get, before the app runs.
+    await check("search engines", async () => {
+      const getText = async (url) => {
+        const response = await context.request.get(SITE + url, {
+          timeout: TIMEOUT,
+        });
+        expectOk(response);
+        return response.text();
+      };
+      const sitemap = await getText("/sitemap.xml");
+      const missing = tricks.filter(
+        ({ category_name, name }) =>
+          !sitemap.includes(`/practice/${category_name}/${name}<`),
+      );
+      expect(
+        !missing.length,
+        `not in the sitemap: ${missing.map(({ name }) => name)}`,
+      );
+      expect(
+        !/tournament\/|profile|progress|tests/.test(sitemap),
+        "a private page is listed",
+      );
+      expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
+      // Three at a time, to go easy on the server.
+      const queue = [...tricks];
+      const work = async () => {
+        for (let trick; (trick = queue.shift());) {
+          const html = await getText(
+            `/practice/${trick.category_name}/${trick.name}`,
+          );
+          const title = trick.title.replaceAll("&", "&amp;");
+          expect(
+            html.includes(`<title>${title}:`) &&
+              html.includes(`<h1>${title}</h1>`) &&
+              html.split('id="root"')[1]?.includes(`>${title}</`) &&
+              !html.includes("noindex"),
+            `${trick.name} arrives without its title or words`,
+          );
+        }
+      };
+      await Promise.all([work(), work(), work()]);
+      for (const url of ["/parent", "/parent/ask", "/profile"]) {
+        expect((await getText(url)).includes("noindex"), `${url} is listed`);
+      }
+      return `${tricks.length} trick pages`;
+    });
+
+    await checkLive("links to the old address", async () => {
+      const page = "/practice/multiplying/multiplying_by_25?from=old";
+      const response = await context.request.get(OLD_SITE + page, {
+        maxRedirects: 0,
       });
-      expectOk(response);
-      return response.text();
-    };
-    const sitemap = await getText("/sitemap.xml");
-    const missing = tricks.filter(
-      ({ category_name, name }) =>
-        !sitemap.includes(`/practice/${category_name}/${name}<`),
-    );
-    expect(
-      !missing.length,
-      `not in the sitemap: ${missing.map(({ name }) => name)}`,
-    );
-    expect(
-      !/tournament\/|profile|progress|tests/.test(sitemap),
-      "a private page is listed",
-    );
-    expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
-    // Three at a time, to go easy on the server.
-    const queue = [...tricks];
-    const work = async () => {
-      for (let trick; (trick = queue.shift());) {
-        const html = await getText(
-          `/practice/${trick.category_name}/${trick.name}`,
-        );
-        const title = trick.title.replaceAll("&", "&amp;");
-        expect(
-          html.includes(`<title>${title}:`) &&
-            html.includes(`<h1>${title}</h1>`) &&
-            html.split('id="root"')[1]?.includes(`>${title}</`) &&
-            !html.includes("noindex"),
-          `${trick.name} arrives without its title or words`,
-        );
-      }
-    };
-    await Promise.all([work(), work(), work()]);
-    for (const url of ["/parent", "/parent/ask", "/profile"]) {
-      expect((await getText(url)).includes("noindex"), `${url} is listed`);
-    }
-    return `${tricks.length} trick pages`;
-  });
-
-  await checkLive("links to the old address", async () => {
-    const page = "/practice/multiplying/multiplying_by_25?from=old";
-    const response = await context.request.get(OLD_SITE + page, {
-      maxRedirects: 0,
+      expect(response.status() === 301, `HTTP ${response.status()}, not 301`);
+      const { location } = response.headers();
+      expect(location === LIVE_SITE + page, `they lead to ${location}`);
     });
-    expect(response.status() === 301, `HTTP ${response.status()}, not 301`);
-    const { location } = response.headers();
-    expect(location === LIVE_SITE + page, `they lead to ${location}`);
-  });
 
-  // Knowing which tricks fit a problem is what the search is for.
-  await checkLive("problem search", async () => {
-    const search = async (text) =>
-      (
-        await getJson(
-          `${PROBLEM_SERVER}/search?text=${encodeURIComponent(text)}`,
-        )
-      ).tricks.map(({ name }) => name);
-    const found = await search("32x25");
-    expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);
-    const none = await search("237 × 29");
-    expect(!none.length, `237 × 29 finds ${none}`);
-  });
+    // Knowing which tricks fit a problem is what the search is for.
+    await checkLive("problem search", async () => {
+      const search = async (text) =>
+        (
+          await getJson(
+            `${PROBLEM_SERVER}/search?text=${encodeURIComponent(text)}`,
+          )
+        ).tricks.map(({ name }) => name);
+      const found = await search("32x25");
+      expect(found[0] === "multiplying_by_25", `32x25 finds ${found}`);
+      const none = await search("237 × 29");
+      expect(!none.length, `237 × 29 finds ${none}`);
+    });
+  };
 
-  await checkPage(context, "home page", "/", async (page) => {
-    await page.getByRole("tab", { name: TABS[drawer.tab] }).click();
-    await page
-      .getByRole("button", { name: `${drawer.display_name}, 0 of` })
-      .click();
-    await page.getByRole("link", { name: firstInDrawer, exact: true }).click();
-    await page.getByRole("heading", { name: firstInDrawer }).first().waitFor();
-  });
-  await checkPage(context, "search page", "/", async (page) => {
-    await page.getByText("Type a problem or a topic").click();
-    const input = page.getByRole("textbox");
-    await input.fill("32x25");
-    await page.getByRole("img", { name: /tricks work on/ }).waitFor();
-    await input.fill("roman");
-    await page.getByRole("link", { name: "Roman Numerals" }).click();
-    await page.getByRole("button", { name: "5-Minute Quiz" }).waitFor();
-  });
-  await checkPage(context, "sections", "/", async (page) => {
-    for (const name of ["Tests", "Compete", "Progress"]) {
-      await page.getByRole("link", { name, exact: true }).click();
+  const visitPages = async () => {
+    await checkPage(context, "home page", "/", async (page) => {
+      await page.getByRole("tab", { name: TABS[drawer.tab] }).click();
       await page
-        .getByRole("heading", { name, exact: true, level: 1 })
+        .getByRole("button", { name: `${drawer.display_name}, 0 of` })
+        .click();
+      await page
+        .getByRole("link", { name: firstInDrawer, exact: true })
+        .click();
+      await page
+        .getByRole("heading", { name: firstInDrawer })
+        .first()
         .waitFor();
-    }
-    // Every trick is on one of the tabs.
-    await page.getByRole("link", { name: "Learn", exact: true }).click();
-    const countTab = async () => {
-      const drawers = page.getByRole("button", { name: / of \d+ done$/ });
-      const names = await drawers.evaluateAll((all) =>
-        all.map((x) => x.getAttribute("aria-label")),
-      );
-      return names.reduce(
-        (sum, x) => sum + Number(/(\d+) done$/.exec(x)[1]),
-        0,
-      );
-    };
-    const count = async () => {
-      let sum = 0;
-      for (const tab of await page.getByRole("tab").all()) {
-        await tab.click();
-        sum += await countTab();
-      }
-      return sum;
-    };
-    expect(
-      (await count()) === tricks.length,
-      `it lists ${await count()} tricks`,
-    );
-    await page.getByRole("radio", { name: "Elementary" }).click();
-    await page.waitForTimeout(500);
-    const easy = await count();
-    expect(easy > 0 && easy < tricks.length, `elementary lists ${easy} tricks`);
-    return `${easy} elementary tricks`;
-  });
-  await checkPage(context, "sign-in page", "/profile", async (page) => {
-    await page.getByText("Continue with Google").waitFor();
-  });
-  // The law asks for both, with a way to reach the owner.
-  for (const [name, title] of [
-    ["privacy", "Privacy Policy"],
-    ["support", "Help"],
-  ]) {
-    await checkPage(context, `${name} page`, `/${name}`, async (page) => {
-      await page.getByRole("heading", { name: title }).waitFor();
-      for (const kind of ["mailto", "tel"]) {
-        await page.locator(`a[href^="${kind}:"]`).waitFor();
-      }
     });
-  }
+    await checkPage(context, "search page", "/", async (page) => {
+      await page.getByText("Type a problem or a topic").click();
+      const input = page.getByRole("textbox");
+      await input.fill("32x25");
+      await page.getByRole("img", { name: /tricks work on/ }).waitFor();
+      await input.fill("roman");
+      await page.getByRole("link", { name: "Roman Numerals" }).click();
+      await page.getByRole("button", { name: "5-Minute Quiz" }).waitFor();
+    });
+    await checkPage(context, "sections", "/", async (page) => {
+      for (const name of ["Tests", "Compete", "Progress"]) {
+        await page.getByRole("link", { name, exact: true }).click();
+        await page
+          .getByRole("heading", { name, exact: true, level: 1 })
+          .waitFor();
+      }
+      // Every trick is on one of the tabs.
+      await page.getByRole("link", { name: "Learn", exact: true }).click();
+      const countTab = async () => {
+        const drawers = page.getByRole("button", { name: / of \d+ done$/ });
+        const names = await drawers.evaluateAll((all) =>
+          all.map((x) => x.getAttribute("aria-label")),
+        );
+        return names.reduce(
+          (sum, x) => sum + Number(/(\d+) done$/.exec(x)[1]),
+          0,
+        );
+      };
+      const count = async () => {
+        let sum = 0;
+        for (const tab of await page.getByRole("tab").all()) {
+          await tab.click();
+          sum += await countTab();
+        }
+        return sum;
+      };
+      expect(
+        (await count()) === tricks.length,
+        `it lists ${await count()} tricks`,
+      );
+      await page.getByRole("radio", { name: "Elementary" }).click();
+      await page.waitForTimeout(500);
+      const easy = await count();
+      expect(
+        easy > 0 && easy < tricks.length,
+        `elementary lists ${easy} tricks`,
+      );
+      return `${easy} elementary tricks`;
+    });
+    await checkPage(context, "sign-in page", "/profile", async (page) => {
+      await page.getByText("Continue with Google").waitFor();
+    });
+    // The law asks for both, with a way to reach the owner.
+    for (const [name, title] of [
+      ["privacy", "Privacy Policy"],
+      ["support", "Help"],
+    ]) {
+      await checkPage(context, `${name} page`, `/${name}`, async (page) => {
+        await page.getByRole("heading", { name: title }).waitFor();
+        for (const kind of ["mailto", "tel"]) {
+          await page.locator(`a[href^="${kind}:"]`).waitFor();
+        }
+      });
+    }
+  };
 
   // One typed quiz and one multiple choice quiz, different ones each day.
   const isChoice = (trick) =>
@@ -594,24 +605,35 @@ const main = async () => {
   const open = tricks.filter(
     (trick) => samples[trick.name] && !trick.for_members,
   );
-  for (const list of [
-    open.filter((trick) => !isChoice(trick)),
-    open.filter(isChoice),
-  ]) {
-    if (list.length) await takeQuiz(context, list[day % list.length]);
-  }
+  const takeQuizzes = async () => {
+    const student = await browser.newContext(laptop);
+    for (const list of [
+      open.filter((trick) => !isChoice(trick)),
+      open.filter(isChoice),
+    ]) {
+      if (list.length) await takeQuiz(student, list[day % list.length]);
+    }
+
+    const locked = tricks.filter((trick) => trick.for_members);
+    if (locked.length) await checkLock(student, locked[day % locked.length]);
+  };
 
   // A small Android phone, with the browser's own bars taken off its height.
-  const phone = await browser.newContext({
-    viewport: { width: 360, height: 560 },
-    isMobile: true,
-    hasTouch: true,
-  });
-  if (open.length) await takeQuiz(phone, open[day % open.length], true);
+  const takeQuizOnPhone = async () => {
+    const phone = await browser.newContext({
+      viewport: { width: 360, height: 560 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    if (open.length) await takeQuiz(phone, open[day % open.length], true);
+  };
 
-  const locked = tricks.filter((trick) => trick.for_members);
-  if (locked.length) await checkLock(context, locked[day % locked.length]);
-
+  await Promise.all([
+    askForPages(),
+    visitPages(),
+    takeQuizzes(),
+    takeQuizOnPhone(),
+  ]);
   await browser.close();
 
   console.log(`\nWork out these answers (group ${group}):`);

@@ -1,7 +1,20 @@
 name: Deploy website
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "!.github/**"
+      - "!scripts/ios/**"
+      - "!supabase/**"
+      - "!tests/**"
   workflow_dispatch: {}
+
+concurrency:
+  group: website
+  cancel_in_progress: false
 
 jobs:
   deploy:
@@ -12,21 +25,20 @@ jobs:
       deployment: ${{ steps.upload.outputs.deployment }}
     steps:
       - uses: eas/checkout
-      - name: Only a commit that passed its checks goes live
-        if: ${{ github.ref_name == 'main' }}
-        run: |
-          commit=$(git rev-parse HEAD)
-          runs="https://api.github.com/repos/ShanThatos/numblitz-app/actions/workflows/checks.yml/runs?status=success&head_sha=$commit"
-          passed=$(curl -sSf --retry 3 --retry-all-errors "$runs" | node -p 'JSON.parse(require("fs").readFileSync(0)).total_count')
-          if [ "$passed" = 0 ]; then
-            echo "The checks of $commit on GitHub haven't passed yet. Run this again once they have."
-            exit 1
-          fi
       - uses: eas/install_node_modules
+      - uses: eas/restore_cache
+        with:
+          key: web-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore_keys: web-${{ hashFiles('package-lock.json') }}-
+          path: /tmp/metro-cache
       - name: Make the website
         run: |
           git rev-parse HEAD > public/commit.txt
           npx expo export -p web
+      - uses: eas/save_cache
+        with:
+          key: web-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          path: /tmp/metro-cache
       - name: Upload it without showing it to anyone
         id: upload
         outputs: [deployment]
@@ -36,6 +48,9 @@ jobs:
           set-output deployment "$(node -p 'require("./deployment.json").identifier')"
       - name: Ask its pages many times
         run: node scripts/check-pages.js "$(node -p 'require("./deployment.json").url')"
+      - name: Wait until its checks on GitHub have passed
+        if: ${{ success() && github.ref_name == 'main' }}
+        run: node scripts/wait-for-checks.js "$(git rev-parse HEAD)"
       - name: Go live
         if: ${{ success() && github.ref_name == 'main' }}
         run: npx eas-cli@28.5.0 deploy:alias --prod --id=${{ steps.upload.outputs.deployment }} --non-interactive
