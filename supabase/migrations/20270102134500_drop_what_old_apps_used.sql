@@ -1,10 +1,6 @@
--- Drops what only iPhone apps before 1.5.1 used. Apply it after the function `contest` stopped
--- reading `name` and `grade` of `tournament_codes` (numblitz-server, pull request 149).
---
 -- To undo: add the columns and views again, as in earlier migrations. What they held is in
--- /mnt/project-files/backups/old-app-columns-2027-01-02.
+-- /mnt/project-files/backups/old-app-columns-2027-01-02. `recently_viewed` was deleted for good.
 
--- Deleting an account where a parent gave an email takes their code in every app now.
 create or replace function public.delete_user() returns void
 language plpgsql security definer set search_path = ''
 as $$
@@ -29,7 +25,6 @@ drop function if exists private.old_explanation(jsonb);
 drop function if exists private.old_lines(jsonb, jsonb);
 drop function if exists private.old_line(text, jsonb);
 
--- As before, without `page`, and with the pages about estimating for every app.
 drop view public.tricks_view;
 create view public.tricks_view as
 select
@@ -84,8 +79,7 @@ revoke all on public.tricks_view from anon, authenticated;
 grant select on public.tricks_view to anon, authenticated;
 grant all on public.tricks_view to service_role;
 
--- Ideas without steps were also repeated in `why`, which no app shows. The printed explanations stay
--- the same, so they needn't be drawn again.
+-- The printed explanations stay the same, so they needn't be drawn again.
 alter table public.trick_pages disable trigger forget_printed_lessons;
 update public.trick_pages
 set lesson = jsonb_set(lesson, '{sections}', (
@@ -108,16 +102,12 @@ alter table public.mathgen_models
   drop column explanation;
 drop table public.mathgen_categories;
 
--- Only the function `contest` writes profiles.
 drop policy "Users can insert their own profile." on public.profiles;
 drop policy "Users can update own profile." on public.profiles;
 revoke all on public.profiles from authenticated;
 grant select on public.profiles to authenticated;
 drop trigger keep_typed_profile on public.profiles;
 drop function private.keep_typed_profile();
--- `recently_viewed` has the topics that 5 accounts opened in version 1.1.0. The owner said to delete
--- them (January 2, 2027), so no copy is kept. `avatar_url` is empty.
 alter table public.profiles drop column avatar_url, drop column recently_viewed;
 
--- Nobody registers any more.
 alter table public.tournament_codes drop column name, drop column grade;
