@@ -839,8 +839,6 @@ interface Part {
 const readSection = (section: LessonSection, width: number): Part => {
   const { label, learn, useWhen, chart, steps, examples, tip, why } = section;
   const chartRows = chart ? CHARTS[chart]?.(width) : undefined;
-  // With ideas and no steps, it only repeats the ideas.
-  const reasons = why && !(learn && !steps.length) ? why : undefined;
   const half = (name: string, lines: string[]) => (own: number) =>
     stack([
       title(name, own),
@@ -848,7 +846,7 @@ const readSection = (section: LessonSection, width: number): Part => {
     ]);
   const notes = [
     ...(tip ? [half("Tip", [tip])] : []),
-    ...(reasons ? [half("Why It Works", reasons)] : []),
+    ...(why ? [half("Why It Works", why)] : []),
   ];
   const isLong = examples?.some(({ problem, steps: own }) =>
     [problem, ...own.flatMap(({ math }) => math)].some(

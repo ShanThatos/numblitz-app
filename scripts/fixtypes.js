@@ -18,19 +18,13 @@ function fixFieldsForInstance(instance) {
   let end = current;
 
   const fields = [
-    "created_at",
     "category_name",
-    "difficulty",
-    "display_image",
-    "display_name",
     "example",
-    "explanation",
     "family",
     "name",
     "order",
     "id",
     "lesson",
-    "page",
     "title",
     "typing",
   ];
@@ -67,8 +61,6 @@ function fixFieldsForInstance(instance) {
   }
 }
 
-fixFieldsForInstance("mathgen_models_view:");
 fixFieldsForInstance("tricks_view:");
-fixFieldsForInstance("get_trick_of_the_day:");
 
 fs.writeFileSync("./lib/database.types.ts", file);

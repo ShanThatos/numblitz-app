@@ -89,7 +89,7 @@ const Section = ({ section }: { section: LessonSection }) => (
         <Worked {...example} />
       </div>
     ))}
-    {section.why && !(section.learn && !section.steps.length) && (
+    {section.why && (
       <>
         <h3>Why It Works</h3>
         <Lines lines={section.why} />

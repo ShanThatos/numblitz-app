@@ -17,7 +17,7 @@ const { chromium } = require("playwright");
 
 const LIVE_SITE = "https://numblitz.app";
 const SITE = process.env.SITE ?? LIVE_SITE;
-// Its links are in emails, search results and older apps, so they must keep working.
+// Its links are in emails, and search results, so they must keep working.
 const OLD_SITE = "https://numblitz.shanthatos.dev";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
 const FORMATS = [
@@ -373,12 +373,11 @@ const main = async () => {
   let drawer;
   let firstInDrawer;
   await check("trick list", async () => {
-    const [visible, families, all] = await Promise.all([
+    const [visible, families] = await Promise.all([
       table(
         "tricks_view?select=name,category_name,title,family,typing,timed,for_members",
       ),
       table("trick_families?select=name,display_name,tab&order=order"),
-      table("mathgen_models_view?select=name"),
     ]);
     tricks = visible
       .map((trick) => ({
@@ -387,13 +386,6 @@ const main = async () => {
       }))
       .sort((a, b) => (a.name < b.name ? -1 : 1));
     expect(tricks.length, "there are no visible tricks");
-    const missing = all.filter(
-      ({ name }) => !tricks.some((trick) => trick.name === name),
-    );
-    expect(
-      !missing.length,
-      `no trick page for ${missing.map(({ name }) => name)}`,
-    );
     const [blank] = await table("tricks_view?select=name&lesson=is.null");
     expect(!blank, `no explanation for ${blank?.name}`);
     const [alone] = await table("tricks_view?select=name&related=is.null");
