@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { messageFor } from "~/api/tournaments";
 import { enterClearCode, forgetTutor, sendClearCode } from "~/api/tutor";
 import { useSession } from "~/components/contexts/session";
@@ -16,22 +15,14 @@ export default function ClearTutorScreen() {
   const router = useRouter();
   const client = useQueryClient();
   const { sent, setSent, forget } = useSentCode<{ email: string }>("clear");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
+  const send = useMutation({
+    mutationFn: sendClearCode,
+    onSuccess: ({ id, email }) => {
+      setSent({ id, to: { email } });
+    },
+  });
   if (loading) return null;
   if (!session) return <Redirect href="/tutor" />;
-
-  const send = async () => {
-    setIsSending(true);
-    setProblem("");
-    try {
-      const { id, email } = await sendClearCode();
-      setSent({ id, to: { email } });
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
-  };
 
   if (sent) {
     return (
@@ -70,8 +61,13 @@ export default function ClearTutorScreen() {
         A parent has to agree. We’ll email a code to the parent who gave
         permission for the tutor.
       </Text>
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Problem>{messageFor(send.error)}</Problem>
+      <Button
+        loading={send.isPending}
+        onPress={() => {
+          send.mutate();
+        }}
+      >
         Email the Code
       </Button>
     </PlainPage>

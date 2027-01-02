@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { enterCode, messageFor, sendCode } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
@@ -40,13 +41,38 @@ export const CodeStep = ({
 }: CodeStepProps) => {
   useBusy();
   const [code, setCode] = useState("");
-  const [busy, setBusy] = useState<"entering" | "sending">();
-  const [result, setResult] = useState("");
+  const [isShort, setIsShort] = useState(false);
+  const enter = useMutation({
+    mutationFn: () => onEnter(id, code),
+    onSuccess: onEntered,
+  });
+  const resend = useMutation({
+    mutationFn: onSend,
+    onSuccess: ({ id }) => {
+      onNewCode(id);
+    },
+  });
+  const forgetResult = () => {
+    setIsShort(false);
+    enter.reset();
+    resend.reset();
+  };
+  const submit = () => {
+    if (enter.isPending || resend.isPending) return;
+    forgetResult();
+    setIsShort(code.length < 6);
+    if (code.length >= 6) enter.mutate();
+  };
+  const result = isShort
+    ? "Type all 6 digits of the code."
+    : resend.isSuccess
+      ? "We sent a new code. The old one no longer works here."
+      : messageFor(enter.error ?? resend.error);
 
   // When a whole class signs in from one connection, some have to wait.
   const [isSlow, setIsSlow] = useState(false);
   useEffect(() => {
-    if (busy !== "entering") return;
+    if (!enter.isPending) return;
     const timer = setTimeout(() => {
       setIsSlow(true);
     }, 5000);
@@ -54,29 +80,7 @@ export const CodeStep = ({
       clearTimeout(timer);
       setIsSlow(false);
     };
-  }, [busy]);
-
-  const run = async (what: typeof busy, work: () => Promise<void>) => {
-    setBusy(what);
-    setResult("");
-    try {
-      await work();
-    } catch (error) {
-      setResult(messageFor(error));
-    }
-    setBusy(undefined);
-  };
-  const enter = () => {
-    if (busy) return;
-    if (code.length < 6) {
-      setResult("Type all 6 digits of the code.");
-      return;
-    }
-    void run("entering", async () => {
-      await onEnter(id, code);
-      onEntered();
-    });
-  };
+  }, [enter.isPending]);
 
   return (
     <>
@@ -86,9 +90,9 @@ export const CodeStep = ({
         autoFocus
         onChangeText={(text) => {
           setCode(text.replace(/\D/g, ""));
-          setResult("");
+          forgetResult();
         }}
-        onSubmitEditing={enter}
+        onSubmitEditing={submit}
         // Room for a space in the middle.
         maxLength={8}
         keyboardType="number-pad"
@@ -104,20 +108,16 @@ export const CodeStep = ({
         </Text>
       )}
       <View className="gap-3">
-        <Button loading={busy === "entering"} onPress={enter}>
+        <Button loading={enter.isPending} onPress={submit}>
           {action}
         </Button>
         <Button
           look="outline"
-          loading={busy === "sending"}
-          onPress={() =>
-            void run("sending", async () => {
-              onNewCode((await onSend()).id);
-              setResult(
-                "We sent a new code. The old one no longer works here.",
-              );
-            })
-          }
+          loading={resend.isPending}
+          onPress={() => {
+            forgetResult();
+            resend.mutate();
+          }}
         >
           Send a New Code
         </Button>

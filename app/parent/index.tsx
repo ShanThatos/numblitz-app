@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { sendParentsLink, useParentsPage } from "~/api/parent";
-import { messageFor, TournamentRefusal } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { ParentPage } from "~/components/screens/parent/ParentPage";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
@@ -9,6 +9,7 @@ import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
+import { Refusal } from "~/lib/requests";
 import { looksLikeEmail } from "~/lib/tournament";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
@@ -31,7 +32,7 @@ const OldLink = ({ link }: { link: string }) => {
         To keep your parent page private, each link works for 48 hours. We’ll
         send a new one to the same email address.
       </Text>
-      <Problem>{send.error ? messageFor(send.error) : ""}</Problem>
+      <Problem>{messageFor(send.error)}</Problem>
       <Button
         loading={send.isPending}
         onPress={() => {
@@ -93,7 +94,7 @@ export default function ParentScreen() {
   const { data, error, refetch } = useParentsPage(link);
   if (!link) return <AskForLink />;
   if (data) return <ParentPage link={link} page={data} />;
-  if (error instanceof TournamentRefusal)
+  if (error instanceof Refusal)
     return error.status === 410 ? <OldLink link={link} /> : <AskForLink />;
   return (
     <View className="flex-1 bg-page">

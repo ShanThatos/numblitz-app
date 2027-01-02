@@ -25,7 +25,9 @@ jest.mock("~/api/prints", () => {
     useDeletePrints: () => query.useMutation({ mutationFn: mockDelete }),
   };
 });
-jest.mock("~/api/tournaments", () => ({ messageFor: () => "Try tomorrow" }));
+jest.mock("~/api/tournaments", () => ({
+  messageFor: (error: unknown) => (error ? "Try tomorrow" : ""),
+}));
 jest.mock("~/api/tricks", () => ({ useTricks: () => ({ data: [] }) }));
 const mockGetFile = jest.fn(() => Promise.resolve("pdf"));
 jest.mock("~/lib/print/files", () => ({

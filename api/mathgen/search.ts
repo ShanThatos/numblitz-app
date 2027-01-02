@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useMathgenFetchJson } from "../utils";
+import { askMathgen } from "./server";
 
 export interface ProblemSearch {
   problem: string | null;
@@ -10,21 +10,19 @@ export interface ProblemSearch {
   }[];
 }
 
-export const useProblemSearch = (text: string) => {
-  const fetchJson = useMathgenFetchJson();
-  return useQuery({
+export const useProblemSearch = (text: string) =>
+  useQuery({
     queryKey: ["problem-search", text],
-    queryFn: async () => {
-      const answer = (await fetchJson({
+    queryFn: async ({ client, signal }) => {
+      const answer = (await askMathgen(client, {
         path: "/search",
         params: { text },
+        signal,
       })) as Partial<ProblemSearch>;
       if (!answer.tricks) throw new Error("the server sent no tricks");
       return answer as ProblemSearch;
     },
     enabled: !!text,
-    retry: false,
     staleTime: Infinity,
     placeholderData: keepPreviousData,
   });
-};

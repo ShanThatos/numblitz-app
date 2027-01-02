@@ -11,11 +11,11 @@ import {
   waitFor,
 } from "@testing-library/react-native";
 import { useLatePurchases } from "~/api/store";
-import { TournamentRefusal } from "~/api/tournaments";
 import {
   BuyInApp,
   ManageInApp,
 } from "~/components/screens/membership/BuyInApp";
+import { Refusal } from "~/lib/requests";
 import { AppState } from "react-native";
 
 const ACCOUNT = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
@@ -132,9 +132,7 @@ test("restoring says so when there is nothing, or when it is another account's",
   });
 
   mockStore.restore.mockResolvedValueOnce(["42"]);
-  mockAsk.mockRejectedValue(
-    new TournamentRefusal("It belongs to another account", 409),
-  );
+  mockAsk.mockRejectedValue(new Refusal("It belongs to another account", 409));
   await fireEvent.press(await screen.findByRole("button", { name }));
   expect(await screen.findByText(/another account/)).toBeTruthy();
 });

@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Solution } from "~/lib/trickPage";
+import { askMathgen } from "./mathgen/server";
 import { MathProblem } from "./types";
-import { useMathgenFetchJson } from "./utils";
 
 export const useSolutions = (
   trick: string | undefined,
   problems: MathProblem[],
 ) => {
-  const mathgenFetchJson = useMathgenFetchJson();
   const solved = problems.map(({ question, units, answer, choices, made }) => ({
     question,
     units,
@@ -17,8 +16,8 @@ export const useSolutions = (
   }));
   const { data } = useQuery({
     queryKey: ["steps", trick, solved],
-    queryFn: async () => {
-      const { solutions } = (await mathgenFetchJson({
+    queryFn: async ({ client }) => {
+      const { solutions } = (await askMathgen(client, {
         path: "/steps",
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -30,7 +29,6 @@ export const useSolutions = (
     },
     enabled: !!trick && !!solved.length,
     staleTime: Infinity,
-    retry: false,
   });
   return data ?? [];
 };

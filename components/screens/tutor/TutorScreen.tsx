@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { messageFor, TournamentRefusal } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { isWaiting, TutorChat, useSay, useTutor } from "~/api/tutor";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { Button } from "~/components/ui/Button";
@@ -19,6 +19,7 @@ import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { useBusy } from "~/lib/busy";
+import { Refusal } from "~/lib/requests";
 import { randomId } from "~/lib/tutorChats";
 import {
   Redirect,
@@ -361,8 +362,7 @@ export function TutorScreen() {
   const { data, error, refetch } = useTutor(shown);
   const access = useKnownAccess(data?.access);
   // Such as an address of someone else's chat.
-  if (chat && error instanceof TournamentRefusal)
-    return <Redirect href="/tutor" />;
+  if (chat && error instanceof Refusal) return <Redirect href="/tutor" />;
   if (access === "member" && !error) return <TutorIntro />;
   if (data?.access === "permission")
     return data.is_off ? <TurnedOff /> : <AskParent name={data.name} />;

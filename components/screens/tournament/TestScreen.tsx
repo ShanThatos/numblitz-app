@@ -1,29 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import {
-  finishTest,
-  RunningTest,
-  saveTest,
-  TournamentRefusal,
-} from "~/api/tournaments";
+import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { finishTest, RunningTest, saveTest } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { QuizPlaceholder } from "~/components/screens/quiz/QuizPlaceholder";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
+import useAnswerSaver, { LastAnswers } from "~/hooks/use-answer-saver";
 import useGoBack from "~/hooks/use-go-back";
 import { useBusy } from "~/lib/busy";
-import { AnswerChanges } from "~/lib/tournament/paper";
+import { Refusal } from "~/lib/requests";
 import { Href, useRouter } from "expo-router";
 import { View } from "react-native";
-import { PaperProblem } from "./PaperQuestion";
 import { TestPaper } from "./TestPaper";
 import { TournamentPage } from "./TournamentPage";
 
 /** The server takes answers for 10 seconds after the end, so this can't wait for a tap. */
-const TRY_AGAIN_MS = 2000;
+const TRY_AGAIN_MS = 1000;
 /** After this many tries it is too late anyway, so they get rarer. */
-const QUICK_TRIES = 10;
+const QUICK_TRIES = 20;
 const TRY_LATER_MS = 30_000;
 
 /** A test has points and a clock, and a custom quiz has neither. */
@@ -40,50 +35,6 @@ const TEST: AnswerKeeper = {
   save: saveTest,
   finish: finishTest,
   results: (entry) => `/tournament/results?entry=${entry}`,
-};
-
-/** Sends one request at a time, so that an older answer never arrives last. */
-const makeSaver = (
-  saveAnswers: AnswerKeeper["save"],
-  entry: string,
-  /** Spent on each question so far. */
-  firstSeconds: number[],
-  /** The test has ended, such as on a second device. */
-  onOver: () => void,
-) => {
-  /** What the server doesn't have yet. */
-  let unsaved: AnswerChanges = {};
-  let seconds = firstSeconds;
-  let isBusy = false;
-  let isWaiting = false;
-  const save = (changes: AnswerChanges, soFar: number[]) => {
-    seconds = soFar;
-    unsaved = { ...unsaved, ...changes };
-    isWaiting = true;
-    if (isBusy) return;
-    isBusy = true;
-    void (async () => {
-      while (isWaiting) {
-        isWaiting = false;
-        const sent = unsaved;
-        try {
-          await saveAnswers(entry, sent, seconds);
-          unsaved = Object.fromEntries(
-            Object.entries(unsaved).filter(
-              ([index, answer]) => sent[Number(index)] !== answer,
-            ),
-          );
-        } catch (error) {
-          if (error instanceof TournamentRefusal && error.status === 409)
-            onOver();
-          // The next answer sends these again.
-          else console.error(error);
-        }
-      }
-      isBusy = false;
-    })();
-  };
-  return { save, unsaved: () => unsaved, seconds: () => seconds };
 };
 
 /** The browser gets no names, because they would give the tricks away. */
@@ -118,10 +69,12 @@ const Message = ({
 );
 
 interface TestScreenProps {
+  /** Tells this test from others. */
+  id: string;
   title: string;
-  /** Starts the test, or goes on with it. It must stay the same function. */
+  /** Starts the test, or goes on with it. */
   start: () => Promise<Started>;
-  /** Also always the same. A custom quiz has its own. */
+  /** A custom quiz has its own. */
   keeper?: AnswerKeeper;
   /** The page that leads here. */
   parent: Href;
@@ -129,128 +82,98 @@ interface TestScreenProps {
 
 /** A test for a competition or for practice, or a custom quiz. */
 export function TestScreen({
+  id,
   title,
-  start: request,
+  start,
   keeper = TEST,
   parent,
 }: TestScreenProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const goBack = useGoBack(parent);
-  const { session } = useSession();
-  const userId = session?.user.id;
+  const userId = useSession().session?.user.id;
 
-  const [test, setTest] = useState<
-    | (Pick<RunningTest, "entry" | "answers" | "seconds"> & {
-        points?: RunningTest["points"];
-        questions: PaperProblem[];
-        endsAt?: number;
-        saver: ReturnType<typeof makeSaver>;
-      })
-    | null
-  >(null);
-  const [problem, setProblem] = useState<"" | "offline" | "unsent">("");
-  const [refusal, setRefusal] = useState("");
-  const [failedTries, setFailedTries] = useState(0);
-  const [isSending, setIsSending] = useState(false);
+  const {
+    data: test,
+    dataUpdatedAt: startedAt,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["running-test", id, userId],
+    queryFn: async () => {
+      const running = await start();
+      return { ...running, questions: toPaper(running) };
+    },
+    enabled: !!userId,
+    staleTime: "static",
+    gcTime: 0,
+  });
+  const refusal = error instanceof Refusal ? error.message : "";
+  // From the start until the last answers have arrived.
   useBusy(!!userId && !refusal);
 
-  const send = useCallback(
-    async (entry: string, changes: AnswerChanges, seconds: number[]) => {
-      setIsSending(true);
-      try {
-        await keeper.finish(entry, changes, seconds);
-        void queryClient.invalidateQueries({ queryKey: ["tournaments"] });
-        void queryClient.invalidateQueries({ queryKey: ["progress"] });
-        void queryClient.invalidateQueries({ queryKey: ["custom-quizzes"] });
-        router.replace(keeper.results(entry));
-      } catch (error) {
-        console.error(error);
-        setIsSending(false);
-        setFailedTries((tries) => tries + 1);
-        setProblem("unsent");
-      }
+  const [failedTries, setFailedTries] = useState(0);
+  const {
+    mutate: finish,
+    isIdle,
+    isPending,
+    isError,
+    variables: last,
+  } = useMutation({
+    mutationFn: ({ entry, changes, seconds }: LastAnswers) =>
+      keeper.finish(entry, changes, seconds),
+    // Tried again below, because these tries must go on while the page is hidden.
+    retry: false,
+    onSuccess: (_answer, { entry }) => {
+      for (const key of ["tournaments", "progress", "custom-quizzes"])
+        void queryClient.invalidateQueries({ queryKey: [key] });
+      router.replace(keeper.results(entry));
     },
-    [keeper, queryClient, router],
-  );
+    onError: (error) => {
+      console.error(error);
+      setFailedTries((tries) => tries + 1);
+    },
+  });
+  const { save, unsaved } = useAnswerSaver(keeper.save, (last) => {
+    if (isIdle) finish(last);
+  });
 
-  const start = useCallback(async () => {
-    try {
-      const running = await request();
-      setProblem("");
-      const {
-        entry,
-        answers,
-        seconds = [],
-        points,
-        milliseconds_left: left,
-      } = running;
-      const saver = makeSaver(
-        keeper.save,
-        entry,
-        seconds,
-        () => void send(entry, saver.unsaved(), saver.seconds()),
-      );
-      setTest({
-        entry,
-        answers,
-        seconds,
-        points,
-        questions: toPaper(running),
-        endsAt: left === undefined ? undefined : Date.now() + left,
-        saver,
-      });
-    } catch (error) {
-      if (error instanceof TournamentRefusal) setRefusal(error.message);
-      else setProblem("offline");
-    }
-  }, [keeper, request, send]);
-
-  const isStarted = useRef(false);
   useEffect(() => {
-    if (!userId || isStarted.current) return;
-    isStarted.current = true;
-    void start();
-  }, [start, userId]);
-
-  const unsent = problem === "unsent" ? test : null;
-  useEffect(() => {
-    if (!unsent || isSending) return;
-    const wait = failedTries <= QUICK_TRIES ? TRY_AGAIN_MS : TRY_LATER_MS;
+    if (!isError) return;
     const timer = setTimeout(
-      () => void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds),
-      wait,
+      () => {
+        finish(last);
+      },
+      failedTries <= QUICK_TRIES ? TRY_AGAIN_MS : TRY_LATER_MS,
     );
     return () => {
       clearTimeout(timer);
     };
-  }, [unsent, isSending, failedTries, send]);
+  }, [failedTries, finish, isError, last]);
 
   if (refusal)
     return <Message text={`${refusal}.`} action="Back" onPress={goBack} />;
-  if (unsent) {
+  // Most of the time the second try works, so the first failure is no news.
+  if (last && failedTries > 1) {
     return (
       <Message
         text="Your last answers were not sent yet. Check your internet connection and stay on this page."
         action="Send Again"
-        loading={isSending}
-        onPress={() =>
-          void send(unsent.entry, unsent.saver.unsaved(), unsent.seconds)
-        }
+        loading={isPending}
+        onPress={() => {
+          finish(last);
+        }}
       />
     );
   }
   return (
     <TournamentPage
       ready={!!test}
-      failed={problem === "offline"}
+      failed={!!error}
       placeholder={<QuizPlaceholder onLeave={goBack} />}
-      onRetry={() => {
-        setProblem("");
-        void start();
-      }}
+      onRetry={() => void refetch()}
     >
-      {isSending ? (
+      {!isIdle ? (
         <View className="flex-1 bg-page">
           <Loading />
         </View>
@@ -260,14 +183,18 @@ export function TestScreen({
             title={title}
             problems={test.questions}
             points={test.points}
-            endsAt={test.endsAt}
+            endsAt={
+              test.milliseconds_left === undefined
+                ? undefined
+                : startedAt + test.milliseconds_left
+            }
             firstAnswers={test.answers}
-            onAnswer={test.saver.save}
-            firstSeconds={test.seconds}
+            onAnswer={(changes, seconds) => {
+              save(test.entry, changes, seconds);
+            }}
+            firstSeconds={test.seconds ?? []}
             onFinish={(seconds) => {
-              // Kept for another try, if this one fails.
-              setTest({ ...test, seconds });
-              void send(test.entry, test.saver.unsaved(), seconds);
+              finish({ entry: test.entry, changes: unsaved(), seconds });
             }}
             onLeave={goBack}
           />

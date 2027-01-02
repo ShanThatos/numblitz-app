@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { handOverNow, useHandOver } from "~/api/handOver";
 import { useNextTrick } from "~/api/nextTrick";
 import { useScoreUser } from "~/api/parent";
 import { DONE_SCORE } from "~/api/scores";
@@ -13,7 +14,7 @@ import { useBusy } from "~/lib/busy";
 import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
-import { keepScoreForSignIn, saveScore } from "~/lib/quiz/pendingScore";
+import { keepScore } from "~/lib/quiz/pendingScore";
 import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
 import { useRouter } from "expo-router";
 import { Platform, View } from "react-native";
@@ -23,6 +24,7 @@ interface QuizResultsProps {
   trick: { id: number; name: string; title: string };
   /** The best score before this quiz. */
   oldBest?: number;
+  startedAt: number;
   problems: MathProblem[];
   answers: string[];
   times: number[];
@@ -54,6 +56,7 @@ const scoreNote = (score: number, total: number) => {
 export default function QuizResults({
   trick,
   oldBest,
+  startedAt,
   problems,
   answers,
   times,
@@ -76,13 +79,12 @@ export default function QuizResults({
   const { marks, right, score } = gradeQuiz(problems, answers);
   const missed = problems.filter((_, i) => marks[i] !== "right");
 
-  const [saveState, setSaveState] = useState<"idle" | "saving" | "failed">(
-    "idle",
-  );
+  const handOver = useHandOver();
   // An untouched quiz was most likely left alone, so its 0% is not worth keeping.
   const isWorthSaving = !answers.every(isSkipped);
   const scoreToSave = {
     modelId: trick.id,
+    startedAt,
     result: {
       score,
       correct: right,
@@ -101,27 +103,15 @@ export default function QuizResults({
     latestOnSaved.current = onSaved;
   });
 
-  const save = useCallback(async () => {
-    if (!userId) return;
-    setSaveState("saving");
-    try {
-      await saveScore(userId, latestScore.current);
-      setSaveState("idle");
-      latestOnSaved.current();
-      void refreshBestScores(queryClient);
-      void queryClient.invalidateQueries({ queryKey: ["progress"] });
-    } catch (error) {
-      console.error(error);
-      setSaveState("failed");
-    }
-  }, [queryClient, userId]);
-
   const triedToSave = useRef(isSaved);
   useEffect(() => {
     if (!userId || !isWorthSaving || triedToSave.current) return;
     triedToSave.current = true;
-    void save();
-  }, [isWorthSaving, save, userId]);
+    void keepScore(latestScore.current, userId).then(() => {
+      latestOnSaved.current();
+      return handOverNow(queryClient);
+    });
+  }, [isWorthSaving, queryClient, userId]);
 
   // Without an account, or before a parent agreed, the device remembers the best score.
   const keptOnDevice = useRef(false);
@@ -141,7 +131,7 @@ export default function QuizResults({
 
   const signIn = () => {
     void (async () => {
-      if (Platform.OS === "web") await keepScoreForSignIn(scoreToSave);
+      if (Platform.OS === "web") await keepScore(scoreToSave, null);
       router.push(isWaiting ? "/parent/ask" : ACCOUNT);
     })();
   };
@@ -154,12 +144,12 @@ export default function QuizResults({
         : ` Your best is ${oldBest.toFixed(0)}%.`;
 
   const notice =
-    saveState === "failed" ? (
+    userId && isWorthSaving && handOver.isError ? (
       <Notice
         role="alert"
-        text="This score wasn’t saved. Check your internet connection."
+        text="This score isn’t in your account yet. We’ll keep trying once you’re online."
         action="Try Again"
-        onPress={() => void save()}
+        onPress={() => void handOver.refetch()}
       />
     ) : isWorthSaving && !sessionLoading && !userId ? (
       <Notice

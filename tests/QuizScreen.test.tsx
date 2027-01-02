@@ -13,7 +13,13 @@ jest.mock("expo-router", () => ({
 jest.mock("expo-haptics");
 jest.mock("~/api/tricks", () => ({
   useTrick: () => ({
-    data: { id: 7, title: "Times 11", typing: {}, timed: mockTimed },
+    data: {
+      id: 7,
+      name: mockParams.model,
+      title: "Times 11",
+      typing: {},
+      timed: mockTimed,
+    },
   }),
 }));
 jest.mock("~/api/scores", () => ({ useBestScores: () => ({}) }));
@@ -56,7 +62,10 @@ beforeEach(() => {
           url: url as string,
           answer: (question) => {
             const problems = [makeProblem({ question })];
-            resolve({ json: () => Promise.resolve({ problems }) } as never);
+            resolve({
+              ok: true,
+              json: () => Promise.resolve({ problems }),
+            } as never);
           },
         });
       }),
@@ -74,9 +83,7 @@ test("asks for problems once, even if the server address changes", async () => {
   screen.getByText("first");
 
   await act(() => {
-    client.setQueryData(["mathgen-api-url"], {
-      data: "https://two.example.com",
-    });
+    client.setQueryData(["mathgen-api-url"], "https://two.example.com");
   });
   await wait();
   expect(requests).toHaveLength(1);

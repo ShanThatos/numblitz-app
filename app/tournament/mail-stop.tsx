@@ -1,10 +1,11 @@
-import { messageFor, TournamentRefusal, useMail } from "~/api/tournaments";
+import { messageFor, useMail } from "~/api/tournaments";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
+import { Refusal } from "~/lib/requests";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
@@ -12,7 +13,7 @@ export default function TournamentMailStopScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const { stopped, change } = useMail(token);
 
-  if (stopped.error instanceof TournamentRefusal) {
+  if (stopped.error instanceof Refusal) {
     return (
       <PlainPage title="This link doesn’t work">
         <Text className="text-lg leading-7">
@@ -41,7 +42,7 @@ export default function TournamentMailStopScreen() {
           ? "We won’t email you about competitions or results. Your child can still compete."
           : "We’ll email you before a competition and when results are out."}
       </Text>
-      <Problem>{change.error ? messageFor(change.error) : ""}</Problem>
+      <Problem>{messageFor(change.error)}</Problem>
       <Button
         look="outline"
         loading={change.isPending}
