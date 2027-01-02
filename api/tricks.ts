@@ -29,7 +29,7 @@ export interface TrickSummary {
   for_members: boolean;
 }
 
-export type TopicLink = Pick<TrickSummary, "name" | "category_name" | "title">;
+type TopicLink = Pick<TrickSummary, "name" | "category_name" | "title">;
 
 export interface Trick extends TrickSummary {
   /** By the name of the kind of problem, with "*" for all others. */

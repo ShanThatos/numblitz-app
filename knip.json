@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["**/*.web.{ts,tsx}", "scripts/**/*.js", "fingerprint.config.js"],
+  "ignore": ["lib/database.types.ts"],
+  "ignoreDependencies": ["expo-image", "expo-status-bar"],
+  "exclude": ["unlisted", "binaries"]
+}
