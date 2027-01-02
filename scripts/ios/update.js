@@ -41,10 +41,14 @@ const send = () => {
 
   // The same settings as the App Store build. `eas update` ignores them, and
   // .env too, which would send an app that can't find its database.
-  run("npx", ["expo", "export", "--platform", "ios", "--clear"], {
-    env: { ...process.env, ...env, EXPO_NO_DOTENV: "1" },
-    stdio: ["ignore", "inherit", "inherit"],
-  });
+  run(
+    "npx",
+    ["expo", "export", "--platform", "ios", "--clear", "--source-maps"],
+    {
+      env: { ...process.env, ...env, EXPO_NO_DOTENV: "1" },
+      stdio: ["ignore", "inherit", "inherit"],
+    },
+  );
   const code = files(path.join(root, "dist/_expo/static/js/ios"));
   for (const [name, value] of Object.entries(env)) {
     if (!code.some((file) => fs.readFileSync(file).includes(value)))
@@ -72,7 +76,7 @@ const send = () => {
   const updates = eas(
     ...["update", "--channel", CHANNEL, "--platform", "ios"],
     ...["--environment", "production", "--message", message],
-    ...["--skip-bundler", "--input-dir", "dist"],
+    ...["--skip-bundler", "--input-dir", "dist", "--upload-source-maps"],
   );
   console.log(`Sent "${message}": ${updates.map(({ id }) => id).join(", ")}`);
 };
