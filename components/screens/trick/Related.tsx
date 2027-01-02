@@ -42,6 +42,9 @@ const Row = ({
 export const Related = ({ trick }: { trick: Trick }) => {
   const { related, drawer } = trick;
   if (!related?.length) return null;
+  const others = related.filter(
+    ({ name }) => !trick.builds_on?.some((topic) => topic.name === name),
+  );
   return (
     <View className="gap-3 pt-6">
       <Text role="heading" aria-level={2} className="text-xl font-bold">
@@ -49,7 +52,7 @@ export const Related = ({ trick }: { trick: Trick }) => {
       </Text>
       <View className="overflow-hidden rounded-[14px] border-[1.5px] border-line bg-card">
         <View className="-mt-px">
-          {related.map((topic) => (
+          {others.map((topic) => (
             <Row
               key={topic.name}
               href={trickPath(topic)}
