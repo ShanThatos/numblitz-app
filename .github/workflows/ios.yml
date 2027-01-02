@@ -165,16 +165,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # GitHub gives this account 5 Macs at a time, for all runs together. The
-        # iPad has not found a bug yet that the iPhone missed, so a pull request
-        # uses only the iPhone.
+        # All that only the iPad has found were faults of its layout, so it uses only what looks different there
+        # (SAME_ON_TABLET in test.js), and a pull request leaves it out.
         include:
           ${{ fromJSON(inputs.only && inputs.tablet && '[{"device":"iPad (A16)","part":0}]'
           || inputs.only && '[{"device":"iPhone 17","part":0}]' || github.event_name == 'pull_request' && '[
           {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2}
           ]' || '[
-          {"device":"iPhone 17","part":1}, {"device":"iPhone 17","part":2},
-          {"device":"iPad (A16)","part":1,"options":"--time-limit"}, {"device":"iPad (A16)","part":2}
+          {"device":"iPhone 17","part":1,"options":"--time-limit"}, {"device":"iPhone 17","part":2},
+          {"device":"iPad (A16)","part":0}
           ]') }}
     steps:
       - uses: actions/checkout@v7
@@ -192,11 +191,10 @@ jobs:
           fail-on-cache-miss: true
       - name: Start the simulator with the app
         run: |
-          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"
-          UDID="$(xcrun simctl create test "${{ matrix.device }}" "$runtime")"
+          # Or the Mac looks through every file of the new device.
+          sudo mdutil -a -i off > /dev/null
+          UDID="$(node scripts/ios/simulator.js "${{ matrix.device }}")"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-          echo "$runtime"
-          xcrun simctl bootstatus "$UDID" -b > boot.log
           xcrun simctl install "$UDID" build/NumBlitz.app
       # For the tutor's test. On some simulators this hangs until they start again.
       - if: matrix.part != 1
@@ -205,7 +203,7 @@ jobs:
           for try in 1 2 3 4; do
             perl -e 'alarm 60; exec @ARGV' xcrun simctl addmedia "$UDID" scripts/ios/problem.jpg && exit
             xcrun simctl shutdown "$UDID"
-            xcrun simctl bootstatus "$UDID" -b >> boot.log
+            xcrun simctl bootstatus "$UDID" -b > /dev/null
           done
           exit 1
       # Started by itself, the tool needs no Xcode beside it, which is slow. That
@@ -301,9 +299,9 @@ jobs:
           # The pretend store fails on 26.3 to 26.5, and the app then asks the real one:
           # https://developer.apple.com/forums/thread/826971
           runtime="$(xcrun simctl list runtimes -j | jq -er '[.runtimes[] | select(.platform == "iOS" and .isAvailable and (.version | split(".") | map(tonumber)) < [26, 3])] | last.identifier')"
-          UDID="$(xcrun simctl create store "iPhone 17" "$runtime")"
+          sudo mdutil -a -i off > /dev/null
+          UDID="$(node scripts/ios/simulator.js "iPhone 17" "$runtime")"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl bootstatus "$UDID" -b > boot.log
           # A simulator that has just started is so busy that Apple's test tool gives up on it, before the
           # app does anything.
           for _ in {1..18}; do
