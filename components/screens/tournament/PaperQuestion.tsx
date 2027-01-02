@@ -57,8 +57,8 @@ const PaperChoices = ({
             className="group min-h-11 flex-row items-center gap-1.5 rounded-xl border-2 border-blank px-1 py-1 active:opacity-60 aria-checked:border-tick"
             style={{ width: Math.floor(width / inRow - GAP) }}
           >
-            <View className="size-7 items-center justify-center rounded-lg bg-blank group-aria-checked:bg-strong">
-              <Text className="font-semibold text-[15px] group-aria-checked:text-onstrong web:select-none">
+            <View className="size-7 items-center justify-center rounded-lg bg-blank chosen:bg-strong">
+              <Text className="font-semibold text-[15px] web:select-none chosen:text-onstrong">
                 {letter}
               </Text>
             </View>

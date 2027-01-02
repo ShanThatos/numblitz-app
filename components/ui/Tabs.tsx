@@ -21,9 +21,7 @@ export const Tabs = <T extends string>({
         }}
         className="group h-11 justify-center rounded-xl border border-line bg-card px-4 active:opacity-70 aria-selected:border-strong aria-selected:bg-strong"
       >
-        <Text className="font-semibold group-aria-selected:text-onstrong">
-          {label}
-        </Text>
+        <Text className="font-semibold chosen:text-onstrong">{label}</Text>
       </Pressable>
     ))}
   </View>

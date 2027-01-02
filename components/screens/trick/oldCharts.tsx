@@ -82,7 +82,7 @@ function FractionChart() {
             }}
             className="group h-11 flex-1 items-center justify-center rounded-xl border-[1.5px] border-line bg-card active:opacity-70 aria-pressed:border-strong aria-pressed:bg-strong"
           >
-            <Text className="text-center font-medium text-sm leading-[15px] group-aria-pressed:text-onstrong">
+            <Text className="text-center font-medium text-sm leading-[15px] chosen:text-onstrong">
               {`Cover\n${column}`}
             </Text>
           </Pressable>

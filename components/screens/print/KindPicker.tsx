@@ -39,7 +39,7 @@ export const KindPicker = ({
               "group min-h-[62px] flex-row items-center gap-3 rounded-[18px] border-2 border-line bg-card px-3.5 py-2.5 active:opacity-70 aria-checked:border-strong aria-checked:bg-pale wide:flex-1",
             )}
           >
-            <View className="size-6 items-center justify-center rounded-full border-2 border-soft group-aria-checked:border-strong group-aria-checked:bg-strong">
+            <View className="size-6 items-center justify-center rounded-full border-2 border-soft chosen:border-strong chosen:bg-strong">
               {isPicked && (
                 <Icon
                   as={Check}

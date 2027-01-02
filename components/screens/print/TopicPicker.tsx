@@ -58,7 +58,7 @@ const TopicRows = ({
           isOff && "opacity-50",
         )}
       >
-        <View className="size-6 items-center justify-center rounded-md border-2 border-soft group-aria-checked:border-strong group-aria-checked:bg-strong">
+        <View className="size-6 items-center justify-center rounded-md border-2 border-soft chosen:border-strong chosen:bg-strong">
           {isPicked && (
             <Icon
               as={Check}
@@ -107,7 +107,7 @@ const NumberKeys = ({
                 isOff && "opacity-50",
               )}
             >
-              <Text className="font-bold text-[19px] leading-6 group-aria-checked:text-onstrong">
+              <Text className="font-bold text-[19px] leading-6 chosen:text-onstrong">
                 {label}
               </Text>
             </Pressable>
@@ -274,7 +274,7 @@ export const TopicPicker = ({
               Done
             </Button>
           </View>
-          <View className="h-[50px] flex-row items-center gap-2.5 rounded-2xl border border-line bg-card pl-3.5 focus-within:border-tick">
+          <View className="h-[50px] flex-row items-center gap-2.5 rounded-2xl border border-line bg-card pl-3.5 focus-inside:border-tick">
             <Icon as={Search} size={20} className="text-soft" />
             <TextBox
               aria-label="Find a topic"

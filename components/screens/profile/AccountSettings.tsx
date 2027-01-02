@@ -48,7 +48,7 @@ const Colors = () => {
               value === "system" ? "flex-[1.5]" : "flex-1",
             )}
           >
-            <Text className="font-semibold text-[15px] group-aria-checked:text-onstrong">
+            <Text className="font-semibold text-[15px] chosen:text-onstrong">
               {name}
             </Text>
           </Pressable>
