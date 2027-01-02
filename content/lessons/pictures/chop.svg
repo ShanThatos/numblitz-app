@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" aria-label="A 45 by 20 rectangle cut into squares of 20, then squares of 5">
+  <rect x="18" y="8" width="132" height="132" rx="10" fill="var(--tile)"/>
+  <text x="84" y="82" font-size="26">20</text>
+  <rect x="154" y="8" width="132" height="132" rx="10" fill="var(--tile)"/>
+  <text x="220" y="82" font-size="26">20</text>
+  <rect x="290" y="8" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <text x="305.5" y="29" fill="var(--tile)">5</text>
+  <rect x="290" y="41.5" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <text x="305.5" y="62.5" fill="var(--tile)">5</text>
+  <rect x="290" y="75" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <text x="305.5" y="96" fill="var(--tile)">5</text>
+  <rect x="290" y="108.5" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <text x="305.5" y="129.5" fill="var(--tile)">5</text>
+  <text x="170" y="157" font-size="14">45 by 20: the smallest square fits everywhere</text>
+</svg>

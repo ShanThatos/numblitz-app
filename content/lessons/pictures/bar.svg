@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" aria-label="48 split in four parts of 12">
+  <rect x="2" y="8" width="81" height="54" rx="12" fill="var(--deep)"/>
+  <text x="42" y="43" font-size="22" fill="var(--tile)">12</text>
+  <rect x="87" y="8" width="81" height="54" rx="12" fill="var(--deep)"/>
+  <text x="127" y="43" font-size="22" fill="var(--tile)">12</text>
+  <rect x="172" y="8" width="81" height="54" rx="12" fill="var(--deep)"/>
+  <text x="212" y="43" font-size="22" fill="var(--tile)">12</text>
+  <rect x="257" y="8" width="81" height="54" rx="12" fill="var(--tile)"/>
+  <text x="297" y="43" font-size="22">12</text>
+  <text x="127" y="88">three quarters is 36</text>
+</svg>

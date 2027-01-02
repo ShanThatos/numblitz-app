@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154" aria-label="The places of 125 in base 6: 1 is worth 36, 2 is worth 12 and 5 is worth 5">
+  <text x="36" y="16">36s</text>
+  <rect x="0" y="26" width="72" height="72" rx="17" fill="var(--tile)"/>
+  <text x="36" y="74.8" font-size="36">1</text>
+  <rect x="0" y="104" width="72" height="50" rx="12" fill="var(--deep)"/>
+  <text x="36" y="137.9" font-size="25" fill="var(--tile)">36</text>
+  <text x="120" y="16">6s</text>
+  <rect x="84" y="26" width="72" height="72" rx="17" fill="var(--tile)"/>
+  <text x="120" y="74.8" font-size="36">2</text>
+  <rect x="84" y="104" width="72" height="50" rx="12" fill="var(--deep)"/>
+  <text x="120" y="137.9" font-size="25" fill="var(--tile)">12</text>
+  <text x="204" y="16">1s</text>
+  <rect x="168" y="26" width="72" height="72" rx="17" fill="var(--tile)"/>
+  <text x="204" y="74.8" font-size="36">5</text>
+  <rect x="168" y="104" width="72" height="50" rx="12" fill="var(--deep)"/>
+  <text x="204" y="137.9" font-size="25" fill="var(--tile)">5</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 86" aria-label="80% net income and 20% taxes">
+  <rect x="11.5" y="8" width="247" height="46" rx="9" fill="var(--tile)"/>
+  <text x="135" y="38" font-size="18">80%</text>
+  <text x="135" y="76">Net income</text>
+  <rect x="261.5" y="8" width="67" height="46" rx="9" fill="var(--tick)"/>
+  <text x="295" y="38" font-size="18">20%</text>
+  <text x="295" y="76">Taxes</text>
+</svg>

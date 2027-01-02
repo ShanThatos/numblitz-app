@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 126" aria-label="8, 14, 20, 26, 32. Pairs from the two ends each make 40.">
+  <rect x="6" y="72" width="56" height="48" rx="12" fill="var(--tile)"/>
+  <text x="34" y="103" font-size="20">8</text>
+  <rect x="74" y="72" width="56" height="48" rx="12" fill="var(--tile)"/>
+  <text x="102" y="103" font-size="20">14</text>
+  <rect x="142" y="72" width="56" height="48" rx="12" fill="var(--tile)"/>
+  <text x="170" y="103" font-size="20">20</text>
+  <rect x="210" y="72" width="56" height="48" rx="12" fill="var(--tile)"/>
+  <text x="238" y="103" font-size="20">26</text>
+  <rect x="278" y="72" width="56" height="48" rx="12" fill="var(--tile)"/>
+  <text x="306" y="103" font-size="20">32</text>
+  <path d="M34 66C34 6 306 6 306 66M102 66C102 36 238 36 238 66" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="146" y="6" width="48" height="26" rx="8" fill="var(--deep)"/>
+  <text x="170" y="25" fill="var(--tile)">40</text>
+  <rect x="146" y="38" width="48" height="26" rx="8" fill="var(--deep)"/>
+  <text x="170" y="57" fill="var(--tile)">40</text>
+</svg>

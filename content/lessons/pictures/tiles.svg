@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 132" aria-label="3 rows of 5 squares">
+  <rect x="28" y="26" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <rect x="62" y="26" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <rect x="96" y="26" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <rect x="130" y="26" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <rect x="164" y="26" width="31" height="31" rx="7" fill="var(--deep)"/>
+  <rect x="28" y="60" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="62" y="60" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="96" y="60" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="130" y="60" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="164" y="60" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="28" y="94" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="62" y="94" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="96" y="94" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="130" y="94" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <rect x="164" y="94" width="31" height="31" rx="7" fill="var(--tile)"/>
+  <text x="111" y="18">5</text>
+  <text x="14" y="82">3</text>
+</svg>

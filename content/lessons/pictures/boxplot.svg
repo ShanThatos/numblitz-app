@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 124" aria-label="A box from 19 to 35 with a line at 26. Its whiskers end at 13 and 45">
+  <path d="M41.2 40L79.6 40" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 40L246 40" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.2 26L41.2 54" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 26L246 54" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M79.6 14L182 14L182 66L79.6 66Z" fill="var(--tile)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M124.4 14L124.4 66" fill="none" stroke="var(--deep)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 92L278 92" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.2 87L41.2 97" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M79.6 87L79.6 97" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124.4 87L124.4 97" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 87L182 97" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 87L246 97" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="41.2" y="116">13</text>
+  <text x="79.6" y="116">19</text>
+  <text x="124.4" y="116">26</text>
+  <text x="182" y="116">35</text>
+  <text x="246" y="116">45</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 214" aria-label="A circle around the point 3, 2 with a radius of 5. From its center, 3 across and 4 up lead to a point of the circle">
+  <path d="M14 203L14 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 203L33 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 203L52 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 203L71 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 203L90 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 203L109 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 203L128 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M147 203L147 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166 203L166 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 203L185 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M204 203L204 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 203L204 203" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 184L204 184" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 165L204 165" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 146L204 146" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 127L204 127" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 108L204 108" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 89L204 89" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 70L204 70" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 51L204 51" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 32L204 32" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 13L204 13" fill="none" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 146L204 146" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 203L52 13" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="109" cy="108" r="95" fill="none" stroke="var(--deep)" stroke-width="5"/>
+  <path d="M109 108L166 108L166 32" fill="none" stroke="var(--tile)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109 108L166 32" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="109" cy="108" r="6" fill="var(--deep)"/>
+  <circle cx="166" cy="32" r="6" fill="var(--deep)"/>
+  <text x="137" y="125" font-size="17">3</text>
+  <text x="177" y="76" font-size="17">4</text>
+  <text x="128" y="66" font-size="17">5</text>
+</svg>
