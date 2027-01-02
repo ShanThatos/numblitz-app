@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 208" aria-label="Two chords that cross in a circle. One is cut into 3 and 8, the other into 4 and 6">
+  <circle cx="131" cy="113.7" r="83.9" fill="var(--tick)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M67 59.5L209.9 142" fill="none" stroke="var(--tile)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 30L61 159.9" fill="none" stroke="var(--deep)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="82" r="6" fill="var(--ink)"/>
+  <text x="82" y="89" font-size="18">3</text>
+  <text x="166" y="106" font-size="18">8</text>
+  <text x="133" y="60" font-size="18">4</text>
+  <text x="69" y="120" font-size="18">6</text>
+</svg>

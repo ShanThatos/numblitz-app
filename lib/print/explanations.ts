@@ -13,7 +13,9 @@ import {
 import { DECIMAL_FAMILIES, decimalOf, percentOf } from "~/lib/decimals";
 import { fromNotation, mathWidth } from "~/lib/math";
 import {
+  columnsOf,
   layoutProblem,
+  LessonChart,
   LessonIdea,
   LessonSection,
   LessonStep,
@@ -34,7 +36,7 @@ import {
   WIDTH,
 } from "./page";
 import { Pdf } from "./pdf";
-import { paperPicture } from "./pictures";
+import { paperPicture, paperSvg } from "./pictures";
 import { Block, draw, Item, SANS, typeset } from "./typeset";
 
 import type { Trick } from "~/api/tricks";
@@ -420,14 +422,16 @@ const formulaPiece = (section: LessonSection, width: number) => {
 const TALLEST_PICTURE = 108;
 
 const picturePiece = (
-  { pattern, picture, caption }: LessonSection,
+  { pattern, svg, picture, caption }: LessonSection,
   width: number,
 ): Piece | null => {
   const drawing = pattern
     ? paperPicture(createElement(Pattern, { pattern }))
-    : picture
-      ? paperPicture(picture)
-      : null;
+    : svg
+      ? paperSvg(svg)
+      : picture
+        ? paperPicture(picture)
+        : null;
   const words = [
     ...(drawing?.caption ? [fromNotation(drawing.caption)] : []),
     ...(caption ? [caption] : []),
@@ -454,7 +458,7 @@ const picturePiece = (
 const lead = (section: LessonSection, width: number): Piece[] => {
   const inset = 9;
   const { pattern } = section;
-  const hasPicture = !!(pattern ?? section.picture);
+  const hasPicture = !!(pattern ?? section.svg ?? section.picture);
   if (section.rightToLeft && !section.formula && !hasPicture)
     return [
       textPiece(RIGHT_TO_LEFT, width, { gray: SOFT, gap: 10, keep: true }),
@@ -762,7 +766,7 @@ const bullets = (lines: string[], width: number) =>
   });
 
 const table = (
-  { title: name, rows: list }: NonNullable<LessonSection["table"]>,
+  { title: name, rows: list }: Pick<LessonChart, "title" | "rows">,
   width: number,
 ) => {
   const size = 9.5;
@@ -795,7 +799,54 @@ const table = (
       { gap: 0 },
     ),
   );
-  return titled(name, lines, width);
+  return name ? titled(name, lines, width) : stack(lines);
+};
+
+const MANY_CHARTS = 3;
+
+const chartRows = (chart: LessonChart, width: number) => {
+  const columns = columnsOf(chart);
+  const all = columns.reduce((sum, { share }) => sum + share, 0);
+  const lines = [...(chart.head ? [chart.head] : []), ...chart.rows];
+  return rows(
+    lines.map((row, i) => {
+      const isHead = !!chart.head && !i;
+      let left = 0;
+      const blocks = row.map((cell, j) => {
+        const { look, share, isLong } = columns[j];
+        const own = (width * share) / all;
+        const x = left + (isLong ? 0 : own / 2);
+        left += own;
+        const isStrong = isHead || look === "strong";
+        const isSoft = look === "soft" && !isHead;
+        const size = isHead || isSoft ? 9.5 : 10.5;
+        const weight = isStrong ? 600 : 400;
+        const block = write(cell, own - 4, { size, weight });
+        return { block, x, align: isLong ? "left" : "center", isSoft } as const;
+      });
+      const tallest = Math.max(16, ...blocks.map((x) => x.block.height + 4));
+      return piece(tallest, (pdf, x, y) => {
+        for (const { block, x: own, align, isSoft } of blocks) {
+          const top = y + (tallest - block.height) / 2;
+          draw(pdf, block, x + own, top, align, isSoft ? SOFT : 0);
+        }
+      });
+    }),
+    width,
+  );
+};
+
+const chartPieces = (charts: LessonChart[], width: number): Piece[] => {
+  const make = (chart: LessonChart, own: number): Piece[] =>
+    chart.rows[0].length === 2
+      ? [{ ...table(chart, own), gap: 14 }]
+      : [
+          ...(chart.title ? [title(chart.title, own)] : []),
+          ...chartRows(chart, own),
+        ];
+  return charts.length > MANY_CHARTS
+    ? grid(charts, 2, width, (chart, own) => stack(make(chart, own)))
+    : charts.flatMap((chart) => make(chart, width));
 };
 
 const LONG_PROBLEM = 15;
@@ -807,8 +858,9 @@ interface Part {
 }
 
 const readSection = (section: LessonSection, width: number): Part => {
-  const { label, learn, useWhen, chart, steps, examples, tip, why } = section;
-  const chartRows = chart ? CHARTS[chart]?.(width) : undefined;
+  const { label, learn, useWhen, steps, examples, tip, why } = section;
+  const { chart, charts } = section;
+  const old = chart ? CHARTS[chart]?.(width) : undefined;
   const half = (name: string, lines: string[]) => (own: number) =>
     stack([
       title(name, own),
@@ -837,7 +889,7 @@ const readSection = (section: LessonSection, width: number): Part => {
         ]
       : []),
     ...(learn ? grid(learn, learn.length > 1 ? 2 : 1, width, idea, 16) : []),
-    ...(chartRows ?? []),
+    ...(charts ? chartPieces(charts, width) : (old ?? [])),
     ...(steps.length ? worked(section, width) : []),
     ...(section.table ? [{ ...table(section.table, width), gap: 16 }] : []),
     ...(notes.length

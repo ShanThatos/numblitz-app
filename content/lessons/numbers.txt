@@ -15,7 +15,10 @@ say These are 1 to 9. The tens work the same way with X, L and C, and the hundre
 show I, II, III, IV, V ; VI, VII, VIII, IX
 learn Memorize These Letters
 say The other numbers are made from them.
-chart roman
+chart
+row 1 > I ; 5 > V ; 10 > X ; 50 > L ; 100 > C ; 500 > D ; 1000 > M
+chart Fours and Nines
+row 4 > IV ; 9 > IX ; 40 > XL ; 90 > XC ; 400 > CD ; 900 > CM
 ## To Roman
 ? 2849 ==> MMDCCCXLIX
 check roman(2849)
@@ -87,7 +90,18 @@ learn What Is a Prime Number?
 say 7 is prime, because only 1 and 7 divide it. 6 is not, because 2 and 3 divide it too. A number like 6 is called **composite**.
 learn Memorize These 25
 say 1 is not prime, because it has only one divisor. 2 is the only even prime, because 2 divides every other even number.
-chart primes
+chart
+looks soft strong strong strong strong
+row 0s > 2 > 3 > 5 > 7
+row 10s > 11 > 13 > 17 > 19
+row 20s > 23 > 29
+row 30s > 31 > 37
+row 40s > 41 > 43 > 47
+row 50s > 53 > 59
+row 60s > 61 > 67
+row 70s > 71 > 73 > 79
+row 80s > 83 > 89
+row 90s > 97
 ## Is It Prime?
 find test for primes, primality, square root
 = Test only the primes up to $\sqrt{n}$
@@ -138,8 +152,20 @@ show 700 = 7 × 99 + 7
 learn Why the Signs Change for 11
 say 1 and 100 are 1 more than a multiple of 11, but 10 and 1000 are 1 less. So, from the right, you add one digit and subtract the next.
 learn Memorize These Rules
-say They show if a number is divisible, without dividing the whole number.
-chart div
+say They show if a number is divisible, without dividing the whole number. Where it says “remainder”, the rule also finds what is left over.
+chart
+looks strong plain soft
+row 2 > The last digit is even
+row 3 > Add the digits, divide by 3 > remainder
+row 4 > Divide the last two digits by 4 > remainder
+row 5 > Divide the last digit by 5 > remainder
+row 6 > 2 and 3 both divide it
+row 7 > Double the last digit, take it from the rest. See if 7 divides that.
+row 8 > Divide the last three digits by 8 > remainder
+row 9 > Add the digits, divide by 9 > remainder
+row 10 > The last digit is 0 > remainder
+row 11 > From the right: add, subtract, add, … Divide by 11 > remainder
+row 12 > 3 and 4 both divide it
 ## Is It Divisible?
 ? Does 9 divide 38547? ==> Yes
 check 38547%9===0?'Yes':'No'
@@ -783,7 +809,7 @@ find Chicken McNugget, Frobenius, largest number you cannot make, coin problem
 ## Largest Number
 = $\text{largest number} = a \times b - a - b$
 @ $a$ and $b$ are the two box sizes
-picture nuggets
+picture nuggets : With 3 and 5, you can buy the dark ones
 learn What Does the Question Mean?
 say A restaurant sells nuggets only in boxes of 3 and boxes of 5. You can buy as many boxes as you like. Which numbers of nuggets can you get?
 show 3 ; 5 ; 6 = 3 + 3 ; 8 = 3 + 5 ; 9 = 3 + 3 + 3 ; 10 = 5 + 5

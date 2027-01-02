@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 158" aria-label="A small square, and one with sides 3 times as long, which holds 9 of them">
+  <rect x="14" y="82" width="42" height="42" rx="6" fill="var(--tile)"/>
+  <text x="35" y="148">1</text>
+  <rect x="110" y="0" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="152" y="0" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="194" y="0" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="110" y="42" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="152" y="42" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="194" y="42" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="110" y="84" width="39" height="39" rx="6" fill="var(--tile)"/>
+  <rect x="152" y="84" width="39" height="39" rx="6" fill="var(--key)"/>
+  <rect x="194" y="84" width="39" height="39" rx="6" fill="var(--key)"/>
+  <text x="172" y="148">3</text>
+  <text x="248" y="68">3</text>
+</svg>

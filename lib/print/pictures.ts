@@ -1,5 +1,5 @@
 import { Children, Fragment, isValidElement, ReactNode } from "react";
-import { Label, Picture } from "~/components/screens/trick/drawing";
+import { Picture } from "~/components/screens/trick/drawing";
 import {
   Caption,
   Columns,
@@ -9,8 +9,10 @@ import {
   PLACES_CAPTION,
   PlaceValues,
 } from "~/components/screens/trick/pictures";
+import { readSvg } from "~/components/screens/trick/SvgPicture";
 import { fromNotation } from "~/lib/math";
-import { Circle, Path, Polygon, Rect } from "react-native-svg";
+import { tileColors } from "~/lib/theme";
+import { Circle, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
 import { draw, SANS, typeset } from "./typeset";
@@ -30,8 +32,10 @@ const GRAYS: Partial<Record<string, number>> = {
   "#54261c": 0.3,
   "#9c503e": 0.5,
   "#d8735a": 0.68,
+  "#e49d8e": 0.88,
   "#fbddd6": 0.88,
   "#fff": 1,
+  "#ffffff": 1,
   currentcolor: 1,
 };
 
@@ -103,16 +107,27 @@ const text =
 
 type Props<T extends (props: never) => unknown> = Parameters<T>[0];
 
+interface LabelProps {
+  x: number;
+  y: number;
+  fontSize: number | string;
+  fill?: string;
+  textAnchor?: keyof typeof ALIGN;
+  children: string | string[];
+}
+
 const readPieces = (node: ReactNode, isOnGray = false): Piece[] =>
   Children.toArray(node).flatMap((child): Piece[] => {
     if (!isValidElement(child)) return [];
     const { type, props } = child;
     if (type === Fragment)
       return readPieces((props as { children?: ReactNode }).children, isOnGray);
-    if (type === Label) {
-      const label = props as Props<typeof Label>;
-      const { x, y, size = 16, color = "#121014", anchor, children } = label;
-      return [text(String(children), x, y, size, grayOf(color), anchor)];
+    if (type === SvgText) {
+      const { x, y, fontSize, fill, textAnchor, children } =
+        props as LabelProps;
+      const words = [children].flat().join("");
+      const gray = fill ? grayOf(fill) : 0;
+      return [text(words, x, y, Number(fontSize), gray, textAnchor)];
     }
     const numbers = props as Record<string, number>;
     if (type === Rect) {
@@ -157,7 +172,6 @@ const hasGrayCircle = (node: ReactNode): boolean =>
     }
     return (
       typeof type === "function" &&
-      type !== Label &&
       !(type.prototype as { isReactComponent?: unknown } | undefined)
         ?.isReactComponent &&
       hasGrayCircle((type as (props: unknown) => ReactNode)(props))
@@ -293,6 +307,12 @@ const findParts = (node: ReactNode): Partial<PaperPicture> =>
       return { ...found, caption: (props as Props<typeof Caption>).children };
     return { ...found, ...findParts(contentsOf(type, props)) };
   }, {});
+
+export const paperSvg = (svg: string): PaperPicture => {
+  const { width, height, children } = readSvg(svg, tileColors);
+  const pieces = readPieces(children, hasGrayCircle(children));
+  return { width, height, draw: all(pieces) };
+};
 
 export const paperPicture = (name: ReactNode): PaperPicture | null => {
   const picture = typeof name === "string" ? PICTURES[name] : name;
