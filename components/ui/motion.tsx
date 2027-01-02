@@ -6,35 +6,43 @@ import {
   useRef,
   useState,
 } from "react";
+import useIsDrawn from "~/hooks/use-is-drawn";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
+  AccessibilityInfo,
   Modal,
   Platform,
   Pressable,
   StyleProp,
-  StyleSheet,
   View,
   ViewInstance,
   ViewProps,
   ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Animated, cubicBezier, useReducedMotion } from "./animated";
 import { useStayInPlace } from "./PageScroll";
 
-import type { CSSAnimationProperties } from "react-native-reanimated";
+/** How long a `move` takes, as in `global.css`. */
+const MOVE_MS = 220;
 
-const EASE_OUT = cubicBezier(0.2, 0.8, 0.2, 1);
-const TURN_MS = 220;
+// The website's router hides pages with `display: none`, and a browser would run
+// their animations again each time somebody comes back.
+if (Platform.OS === "web" && typeof document !== "undefined") {
+  document.addEventListener("animationend", ({ animationName, target }) => {
+    if (animationName === "page-fade") return;
+    (target as HTMLElement).style.animationName = "none";
+  });
+}
 
 const STARTS = {
-  below: [{ translateX: 0 }, { translateY: 10 }, { scale: 1 }],
-  right: [{ translateX: 16 }, { translateY: 0 }, { scale: 1 }],
-  small: [{ translateX: 0 }, { translateY: 0 }, { scale: 0.94 }],
-  still: undefined,
+  below: "animate-appear-below",
+  right: "animate-appear-right",
+  small: "animate-appear-small",
+  still: "animate-appear",
 };
-const AT_REST = [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
+
+const inMs = (time: number) => `${time.toString()}ms`;
 
 interface AppearProps {
   children: ReactNode;
@@ -42,83 +50,35 @@ interface AppearProps {
   from?: keyof typeof STARTS;
   delay?: number;
   duration?: number;
-  style?: StyleProp<ViewStyle>;
+  className?: string;
 }
 
 export function Appear({
   children,
   when = true,
   from = "below",
-  delay = 0,
-  duration = 260,
-  style,
+  delay,
+  duration,
+  className,
 }: AppearProps) {
-  const isStill = useReducedMotion();
-  const start = STARTS[from];
-  const animation: CSSAnimationProperties = {
-    animationName: {
-      from: { opacity: 0, ...(start && { transform: start }) },
-      to: { opacity: 1, ...(start && { transform: AT_REST }) },
-    },
-    animationDuration: duration,
-    animationDelay: delay,
-    animationTimingFunction: EASE_OUT,
-    animationFillMode: "backwards",
-  };
+  const [isFirst] = useState(!useIsDrawn());
   return (
-    <Animated.View style={[style, when && !isStill && animation]}>
+    <View
+      // Without `will-change-animation`, iOS would draw the children anew
+      // whenever `when` changes.
+      className={cn(
+        "will-change-animation",
+        when && !isFirst && STARTS[from],
+        "motion-reduce:animate-none",
+        className,
+      )}
+      style={{
+        ...(delay && { animationDelay: inMs(delay) }),
+        ...(duration && { animationDuration: inMs(duration) }),
+      }}
+    >
       {children}
-    </Animated.View>
-  );
-}
-
-export function Grow({
-  side,
-  size,
-  delay = 0,
-  style,
-  children,
-}: {
-  side: "width" | "height";
-  size: number | `${number}%`;
-  delay?: number;
-  style?: StyleProp<ViewStyle>;
-  children?: ReactNode;
-}) {
-  const isStill = useReducedMotion();
-  const none = typeof size === "number" ? 0 : ("0%" as const);
-  const animation: CSSAnimationProperties = {
-    animationName: { from: { [side]: none }, to: { [side]: size } },
-    animationDuration: 600,
-    animationDelay: delay,
-    animationTimingFunction: EASE_OUT,
-    animationFillMode: "backwards",
-  };
-  return (
-    <Animated.View style={[style, { [side]: size }, !isStill && animation]}>
-      {children}
-    </Animated.View>
-  );
-}
-
-export function Tint({
-  color,
-  style,
-}: {
-  color: string;
-  style?: StyleProp<ViewStyle>;
-}) {
-  return (
-    <Animated.View
-      style={[
-        style,
-        {
-          backgroundColor: color,
-          transitionProperty: "backgroundColor",
-          transitionDuration: 250,
-        },
-      ]}
-    />
+    </View>
   );
 }
 
@@ -129,15 +89,17 @@ export function ComeIntoView({
   when?: boolean;
   children: ReactNode;
 }) {
-  const isStill = useReducedMotion();
   const view = useRef<ViewInstance>(null);
   useEffect(() => {
     if (!when || Platform.OS !== "web") return;
-    (view.current as unknown as HTMLElement).scrollIntoView({
-      block: "nearest",
-      behavior: isStill ? "auto" : "smooth",
+    const element = view.current as unknown as HTMLElement;
+    void AccessibilityInfo.isReduceMotionEnabled().then((isStill) => {
+      element.scrollIntoView({
+        block: "nearest",
+        behavior: isStill ? "auto" : "smooth",
+      });
     });
-  }, [isStill, when]);
+  }, [when]);
   return (
     <View ref={view} className="web:scroll-my-6">
       {children}
@@ -145,21 +107,19 @@ export function ComeIntoView({
   );
 }
 
-export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
-  const isStill = useReducedMotion();
-  return (
-    <Animated.View
-      style={{
-        transform: [{ rotate: on ? "180deg" : "0deg" }],
-        transitionProperty: "transform",
-        transitionDuration: isStill ? 0 : TURN_MS,
-        transitionTimingFunction: EASE_OUT,
-      }}
-    >
-      {children}
-    </Animated.View>
-  );
-}
+export const Turn = ({
+  on,
+  children,
+}: {
+  on: boolean;
+  children: ReactNode;
+}) => (
+  <View
+    className={cn("transition-transform move", on ? "rotate-180" : "rotate-0")}
+  >
+    {children}
+  </View>
+);
 
 export function Drawer({
   open,
@@ -168,7 +128,6 @@ export function Drawer({
   open: boolean;
   children: ReactNode;
 }) {
-  const isStill = useReducedMotion();
   const [wasOpen, setWasOpen] = useState(open);
   const [isShown, setIsShown] = useState(open);
   // What is open from the start doesn't slide.
@@ -179,12 +138,12 @@ export function Drawer({
   const stayInPlace = useStayInPlace();
   if (open !== wasOpen) {
     setWasOpen(open);
-    setSlides(!isStill);
+    setSlides(true);
     if (open) setIsShown(true);
   }
 
   const keepPlace = useEffectEvent(() =>
-    stayInPlace(view.current, TURN_MS + 100),
+    stayInPlace(view.current, MOVE_MS + 100),
   );
   useLayoutEffect(() => {
     if (open === wasOpenBefore.current) return;
@@ -194,31 +153,25 @@ export function Drawer({
 
   useEffect(() => {
     if (open || !isShown) return;
-    const timer = setTimeout(
-      () => {
-        setIsShown(false);
-        setHeight(undefined);
-      },
-      isStill ? 0 : TURN_MS,
-    );
+    const timer = setTimeout(() => {
+      setIsShown(false);
+      setHeight(undefined);
+    }, MOVE_MS);
     return () => {
       clearTimeout(timer);
     };
-  }, [isShown, isStill, open]);
+  }, [isShown, open]);
 
   const shownHeight = open ? (height ?? (slides ? 0 : "auto")) : 0;
   return (
     <View ref={view} collapsable={false}>
-      <Animated.View
+      <View
         aria-hidden={!open}
-        style={[
-          { overflow: "hidden", height: shownHeight },
-          slides && {
-            transitionProperty: "height",
-            transitionDuration: TURN_MS,
-            transitionTimingFunction: EASE_OUT,
-          },
-        ]}
+        className={cn(
+          "overflow-hidden move",
+          slides ? "transition-[height]" : "transition-none",
+        )}
+        style={{ height: shownHeight }}
       >
         {isShown && (
           <View
@@ -227,7 +180,7 @@ export function Drawer({
             className={
               shownHeight === "auto"
                 ? undefined
-                : "absolute left-0 right-0 top-0"
+                : "absolute top-0 right-0 left-0"
             }
             onLayout={({ nativeEvent: { layout } }) => {
               // A page of the website that isn't on top is hidden, which makes it 0.
@@ -237,41 +190,38 @@ export function Drawer({
             {children}
           </View>
         )}
-      </Animated.View>
+      </View>
     </View>
   );
 }
 
-export function Pulse({ style, ...props }: ViewProps) {
-  const isStill = useReducedMotion();
-  const pulse: CSSAnimationProperties = {
-    animationName: { from: { opacity: 1 }, to: { opacity: 0.45 } },
-    animationDuration: 800,
-    animationIterationCount: "infinite",
-    animationDirection: "alternate",
-    animationTimingFunction: "ease-in-out",
-  };
-  return <Animated.View {...props} style={[style, !isStill && pulse]} />;
-}
+export const Pulse = ({ className, ...props }: ViewProps) => (
+  <View
+    {...props}
+    className={cn("animate-pulse motion-reduce:animate-none", className)}
+  />
+);
 
-export function Placeholder({
+export const Placeholder = ({
   children,
-  style,
+  className,
 }: {
   children: ReactNode;
-  style?: StyleProp<ViewStyle>;
-}) {
-  return (
-    <Appear from="still" delay={150} style={style}>
-      <Pulse accessible role="progressbar" aria-label="Loading" style={style}>
-        {children}
-      </Pulse>
-    </Appear>
-  );
-}
+  className?: string;
+}) => (
+  <Appear from="still" delay={150} className={className}>
+    <Pulse
+      accessible
+      role="progressbar"
+      aria-label="Loading"
+      className={className}
+    >
+      {children}
+    </Pulse>
+  </Appear>
+);
 
 export const useOverPage = (open: boolean) => {
-  const isStill = useReducedMotion();
   const [isThere, setIsThere] = useState(open);
   const [isIn, setIsIn] = useState(false);
   if (open && !isThere) setIsThere(true);
@@ -284,47 +234,43 @@ export const useOverPage = (open: boolean) => {
         if (open) setIsIn(true);
         else setIsThere(false);
       },
-      open ? 20 : isStill ? 0 : TURN_MS,
+      open ? 20 : MOVE_MS,
     );
     return () => {
       clearTimeout(timer);
     };
-  }, [isStill, isThere, open]);
+  }, [isThere, open]);
 
-  const moves = {
-    transitionDuration: isStill ? 0 : TURN_MS,
-    transitionTimingFunction: EASE_OUT,
-  };
-  return { isThere, isIn, moves };
+  return { isThere, isIn };
 };
 
 export const Backdrop = ({
   isIn,
-  moves,
   label,
   onPress,
-  opacity = isIn ? 1 : 0,
+  className,
+  style,
 }: {
   isIn: boolean;
-  moves: ReturnType<typeof useOverPage>["moves"];
   label: string;
   onPress: () => void;
-  opacity?: number;
+  className?: string;
+  style?: StyleProp<ViewStyle>;
 }) => (
-  <Animated.View
-    style={{
-      ...StyleSheet.absoluteFill,
-      opacity,
-      transitionProperty: "opacity",
-      ...moves,
-    }}
+  <View
+    className={cn(
+      "absolute inset-0 transition-opacity move",
+      isIn ? "opacity-100" : "opacity-0",
+      className,
+    )}
+    style={style}
   >
     <Pressable
       aria-label={label}
       className="flex-1 bg-[rgba(18,16,20,0.45)] web:cursor-auto"
       onPress={onPress}
     />
-  </Animated.View>
+  </View>
 );
 
 interface SheetProps {
@@ -355,33 +301,19 @@ function AppSheet({ open, onClose, children }: SheetProps) {
 export const Sheet = Platform.OS === "web" ? WebSheet : AppSheet;
 
 function WebSheet({ open, onClose, closeLabel, children }: SheetProps) {
-  const { isThere, isIn, moves } = useOverPage(open);
-  const wide = useWideScreen();
+  const { isThere, isIn } = useOverPage(open);
   return (
     <Modal transparent visible={isThere} onRequestClose={onClose}>
-      <View className={wide ? "flex-1 items-center justify-center" : "flex-1"}>
-        <Backdrop
-          isIn={isIn}
-          moves={moves}
-          label={closeLabel}
-          onPress={onClose}
-        />
-        <Animated.View
-          style={{
-            width: "100%",
-            height: wide ? "86%" : "100%",
-            maxWidth: wide ? 600 : undefined,
-            maxHeight: wide ? 820 : undefined,
-            borderRadius: wide ? 22 : 0,
-            overflow: "hidden",
-            opacity: isIn ? 1 : 0,
-            transform: [{ translateY: isIn ? 0 : 60 }],
-            transitionProperty: ["opacity", "transform"],
-            ...moves,
-          }}
+      <View className="flex-1 wide:items-center wide:justify-center">
+        <Backdrop isIn={isIn} label={closeLabel} onPress={onClose} />
+        <View
+          className={cn(
+            "h-full w-full overflow-hidden transition move wide:h-[86%] wide:max-h-[820px] wide:max-w-[600px] wide:rounded-[22px]",
+            isIn ? "translate-y-0 opacity-100" : "translate-y-[60px] opacity-0",
+          )}
         >
           {children}
-        </Animated.View>
+        </View>
       </View>
     </Modal>
   );
@@ -398,40 +330,40 @@ export function Popup({
   closeLabel: string;
   children: ReactNode;
 }) {
-  const { isThere, isIn, moves } = useOverPage(open);
+  const { isThere, isIn } = useOverPage(open);
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
   return (
     <Modal transparent visible={isThere} onRequestClose={onClose}>
       <View
-        className={cn("flex-1 items-center px-4", wide && "justify-center")}
+        className="flex-1 items-center px-4 wide:justify-center"
         style={wide ? undefined : { paddingTop: insets.top + 24 }}
       >
-        <Backdrop
-          isIn={isIn}
-          moves={moves}
-          label={closeLabel}
-          onPress={onClose}
-        />
-        <Animated.View
-          style={{
-            width: "100%",
-            maxWidth: 440,
-            maxHeight: "92%",
-            opacity: isIn ? 1 : 0,
-            transform: [{ translateY: isIn ? 0 : 24 }],
-            transitionProperty: ["opacity", "transform"],
-            ...moves,
-          }}
+        <Backdrop isIn={isIn} label={closeLabel} onPress={onClose} />
+        <View
+          className={cn(
+            "max-h-[92%] w-full max-w-[440px] transition move",
+            isIn ? "translate-y-0 opacity-100" : "translate-y-[24px] opacity-0",
+          )}
         >
           {children}
-        </Animated.View>
+        </View>
       </View>
     </Modal>
   );
 }
 
 export function PageFade({ children }: { children: ReactNode }) {
+  const [isFirst] = useState(!useIsDrawn());
   if (Platform.OS !== "web") return children;
-  return <View className="page-fade flex-1">{children}</View>;
+  return (
+    <View
+      className={cn(
+        "flex-1",
+        !isFirst && "animate-page-fade motion-reduce:animate-none",
+      )}
+    >
+      {children}
+    </View>
+  );
 }

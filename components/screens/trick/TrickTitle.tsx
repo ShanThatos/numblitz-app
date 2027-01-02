@@ -6,7 +6,7 @@ export const TrickTitle = ({ children }: { children: string }) => (
     role="heading"
     aria-level={1}
     className={cn(
-      "tracking-tight text-ink font-bold",
+      "font-bold tracking-tight text-ink",
       children.length > 30
         ? "text-[27px] leading-[30px]"
         : "text-[31px] leading-[34px]",

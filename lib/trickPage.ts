@@ -13,11 +13,25 @@ export const drawerPath = (trick: {
   drawer: { tab: string };
 }) => `/?tab=${trick.drawer.tab}&drawer=${trick.family}` as const;
 
-/** A topic's page, opened at one of its tabs, counted from 1. */
+/** A topic's page, opened at one of its tabs, by its id or counted from 1. */
 export const trickPartPath = (
   trick: { category_name: string; name: string },
-  part: number,
+  part: number | string,
 ) => `${trickPath(trick)}?part=${part.toString()}` as const;
+
+export const skillPath = ({
+  section,
+  ...trick
+}: {
+  category_name: string;
+  name: string;
+  section?: string | null;
+}) => (section ? trickPartPath(trick, section) : trickPath(trick));
+
+export const findPart = (sections: LessonSection[], part = "1") => {
+  const at = sections.findIndex(({ id }) => id === part);
+  return at < 0 ? Number(part) - 1 : at;
+};
 
 /**
  * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
@@ -57,6 +71,10 @@ export interface LessonPattern {
 }
 
 export interface LessonSection extends WorkedProblem {
+  /** Never changes, because links from other topics use it. */
+  id?: string;
+  /** Its full name, which makes sense without the topic's title. */
+  name?: string;
   /** The name on the tab, when there are more sections. */
   label?: string;
   /** Other words that the search finds this tab by. */
@@ -76,7 +94,7 @@ export interface LessonSection extends WorkedProblem {
   /** A drawing from `components/screens/trick/pictures.tsx`. */
   picture?: string;
   /**
-   * A drawing. Its colors are names from `lib/theme.json`, such as
+   * A drawing. Its colors are names from `lib/colors.ts`, such as
    * `var(--deep)`, and its `aria-label` says what can be seen.
    */
   svg?: string;
@@ -138,7 +156,7 @@ export interface WorkedProblem {
 }
 
 const Place = z.number();
-export const LessonStep = z.object({
+const PlainStep = z.object({
   /** In words. Examples leave it out: their steps are the same. */
   do: z.optional(z.string()),
   math: z.array(z.string()),
@@ -148,6 +166,21 @@ export const LessonStep = z.object({
   arcs: z.optional(z.array(z.tuple([Place, Place]))),
   /** The same for parts with more than one digit. Apps before 2027 don't show them. */
   pairs: z.optional(z.array(z.tuple([z.array(Place), z.array(Place)]))),
+});
+const Borrowed = z.object({
+  name: z.string(),
+  problem: z.string(),
+  steps: z.array(PlainStep),
+  topic: z.object({
+    name: z.string(),
+    category_name: z.string(),
+    section: z.optional(z.string()),
+  }),
+});
+export type Borrowed = z.infer<typeof Borrowed>;
+export const LessonStep = z.extend(PlainStep, {
+  /** How another topic works out the math of this step, one level deep. */
+  how: z.optional(Borrowed),
 });
 export type LessonStep = z.infer<typeof LessonStep>;
 

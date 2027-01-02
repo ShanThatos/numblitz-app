@@ -16,7 +16,7 @@ import { written } from "~/components/screens/results/Review";
 import { Solutions } from "~/components/screens/results/WorkedSteps";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
-import { Appear, Tint } from "~/components/ui/motion";
+import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useQuestionSize from "~/hooks/use-question-size";
@@ -29,7 +29,6 @@ import {
   READY_STREAK,
   startPractice,
 } from "~/lib/quiz/practice";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -38,15 +37,16 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const FEW_LEFT = 5;
 
 const Streak = ({ streak }: { streak: number }) => {
-  const colors = useColors();
   return (
     <View className="flex-row items-center gap-2.5">
       <View className="flex-row gap-1.5" aria-hidden>
         {Array.from({ length: READY_STREAK }, (_, i) => (
-          <Tint
+          <View
             key={i}
-            color={i < streak ? colors.coral : colors.pale}
-            style={{ width: 12, height: 12, borderRadius: 6 }}
+            className={cn(
+              "size-[12px] rounded-full transition-colors duration-250",
+              i < streak ? "bg-coral" : "bg-pale",
+            )}
           />
         ))}
       </View>
@@ -296,9 +296,9 @@ export default function PracticeView({
       <Appear key="right" from="small" duration={180}>
         <View
           role="status"
-          className="min-h-12 flex-row items-center justify-between gap-3 rounded-2xl bg-good py-0.5 pl-4 pr-0.5"
+          className="min-h-12 flex-row items-center justify-between gap-3 rounded-2xl bg-good py-0.5 pr-0.5 pl-4"
         >
-          <Text className="shrink py-1 text-lg font-semibold">
+          <Text className="shrink py-1 font-semibold text-lg">
             {exact === undefined
               ? "Right!"
               : `Right! It is about ${problem.answer.replace(/\$/g, "")}.`}
@@ -332,7 +332,7 @@ export default function PracticeView({
     <View className="gap-4">
       <View role="status" className="gap-1 rounded-[18px] bg-pale px-4 py-3">
         <View className="min-h-9 flex-row items-center justify-between gap-3">
-          <Text className="shrink text-lg font-semibold">
+          <Text className="shrink font-semibold text-lg">
             {exact === undefined ? "The answer is" : "It is about"}
           </Text>
           <View className="shrink">
@@ -396,7 +396,7 @@ export default function PracticeView({
             key={`${number.toString()} ${isShown.toString()}`}
             className="flex-1"
             contentContainerClassName={cn(
-              "mx-auto w-full max-w-[720px] grow gap-4 px-4 pb-3 pt-2",
+              "mx-auto w-full max-w-[720px] grow gap-4 px-4 pt-2 pb-3",
               !isShown && "justify-center",
             )}
           >
@@ -410,7 +410,7 @@ export default function PracticeView({
                 <Text
                   role="heading"
                   aria-level={2}
-                  className="text-center text-2xl font-bold"
+                  className="text-center font-bold text-2xl"
                 >
                   Right! {READY_STREAK} in a row.
                 </Text>
@@ -468,7 +468,7 @@ export default function PracticeView({
         )}
       </View>
       {hasKeyboard && !isReady && (
-        <View className="px-8 pb-8 pt-4">
+        <View className="px-8 pt-4 pb-8">
           <KeyHints hints={hintsFor(state)} onPage />
         </View>
       )}

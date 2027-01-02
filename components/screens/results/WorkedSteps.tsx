@@ -1,7 +1,7 @@
 import { StepRow } from "~/components/screens/trick/WorkedCard";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { Solution } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
@@ -21,7 +21,7 @@ export const Solutions = ({
         className={cn("gap-4", at > 0 && "border-t border-line pt-4")}
       >
         {name && (
-          <Text role="heading" aria-level={3} className="text-[17px] font-bold">
+          <Text role="heading" aria-level={3} className="font-bold text-[17px]">
             {name}
           </Text>
         )}
@@ -44,7 +44,6 @@ export function WorkedSteps({
   isOpen: boolean;
   onToggle: () => void;
 }) {
-  const colors = useColors();
   return (
     <View className="border-t border-line">
       <Pressable
@@ -53,15 +52,15 @@ export function WorkedSteps({
         className="h-11 flex-row items-center justify-between active:opacity-70"
         onPress={onToggle}
       >
-        <Text className="text-[15px] font-semibold">
+        <Text className="font-semibold text-[15px]">
           {isOpen ? "Hide the Steps" : "Show the Steps"}
         </Text>
         <Turn on={isOpen}>
-          <ChevronDown size={20} color={colors.fg} />
+          <Icon as={ChevronDown} size={20} className="text-fg" />
         </Turn>
       </Pressable>
       <Drawer open={isOpen}>
-        <View className="pb-2 pt-1">
+        <View className="pt-1 pb-2">
           <Solutions solutions={solutions} problem={problem} />
         </View>
       </Drawer>

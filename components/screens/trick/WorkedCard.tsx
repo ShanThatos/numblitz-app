@@ -1,31 +1,34 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { AnswerTiles } from "~/components/math/AnswerTiles";
 import { ArcProblem } from "~/components/math/ArcProblem";
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
+import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import {
+  Borrowed,
   LessonStep,
   pairsOf,
   parseSoFar,
   WorkedProblem,
 } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
-import { View } from "react-native";
+import { ChevronDown } from "lucide-react-native";
+import { Pressable, View } from "react-native";
+import { SkillLink } from "./SkillLink";
 
 const Number = ({ number, small }: { number: number; small?: boolean }) => (
   <View
     className={cn(
       "items-center justify-center bg-coral",
-      small
-        ? "h-[26px] w-[26px] rounded-[9px]"
-        : "h-[30px] w-[30px] rounded-[10px]",
+      small ? "size-[26px] rounded-[9px]" : "size-[30px] rounded-[10px]",
     )}
   >
     <Text
-      className={cn("text-ink font-bold", small && "text-[15px] leading-5")}
+      className={cn("font-bold text-ink", small && "text-[15px] leading-5")}
     >
       {number}
     </Text>
@@ -90,22 +93,62 @@ const Card = ({
   </View>
 );
 
+const How = ({ how: { name, problem, steps, topic } }: { how: Borrowed }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <View className="overflow-hidden rounded-[14px] border border-line bg-card">
+      <Pressable
+        role="button"
+        aria-expanded={isOpen}
+        className="min-h-11 flex-row items-center justify-between gap-2 bg-pale px-3 py-2 active:opacity-70"
+        onPress={() => {
+          setIsOpen(!isOpen);
+        }}
+      >
+        <View className="shrink gap-0.5">
+          <Text className="font-bold text-[15px] leading-5">{name}</Text>
+          <MathText size={15}>{`How to do ${problem}`}</MathText>
+        </View>
+        <Turn on={isOpen}>
+          <Icon as={ChevronDown} size={20} className="text-fg" />
+        </Turn>
+      </Pressable>
+      <Drawer open={isOpen}>
+        <View className="gap-4 px-3 py-3.5">
+          {steps.map((step, i) => (
+            <StepRow
+              key={i}
+              small
+              number={i + 1}
+              step={step}
+              problem={problem}
+            />
+          ))}
+          <SkillLink topic={topic}>{`Learn ${name}`}</SkillLink>
+        </View>
+      </Drawer>
+    </View>
+  );
+};
+
 export const StepRow = ({
   number,
   step,
   problem,
   wide,
+  small,
 }: {
   number: number;
   step: LessonStep;
   problem: string;
   wide?: boolean;
+  small?: boolean;
 }) => (
   <View className="flex-row gap-3">
-    <Number number={number} />
+    <Number small={small} number={number} />
     <View className={cn("flex-1 gap-2.5", wide && "flex-row gap-5")}>
-      <View className={cn("pt-[3px]", wide && "flex-1")}>
-        <MathText size={17}>{step.do ?? ""}</MathText>
+      <View className={cn(!small && "pt-[3px]", wide && "flex-1")}>
+        <MathText size={small ? 16 : 17}>{step.do ?? ""}</MathText>
       </View>
       {!!step.math.length && (
         <View
@@ -117,6 +160,7 @@ export const StepRow = ({
           <Work step={step} problem={problem} />
         </View>
       )}
+      {step.how && <How how={step.how} />}
     </View>
   </View>
 );

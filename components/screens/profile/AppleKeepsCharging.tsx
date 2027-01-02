@@ -8,6 +8,6 @@ export const AppleKeepsCharging = () => {
   const payment = useMembership().data?.payment;
   if (payment?.by !== "apple" || payment.ends_at) return null;
   return (
-    <Text className="leading-[22px] font-semibold">{APPLE_KEEPS_CHARGING}</Text>
+    <Text className="font-semibold leading-[22px]">{APPLE_KEEPS_CHARGING}</Text>
   );
 };

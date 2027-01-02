@@ -78,6 +78,7 @@ check (8+15)/2
 tip The height always makes a right angle with the base. A trapezoid’s bases are its two parallel sides, and a rhombus has four equal sides.
 why Two copies of a trapezoid, one upside down, make a parallelogram. In the first example it is 8 + 14 long and 5 high, so half of it is one trapezoid.
 ## Circles
+id circles : Area & Circumference of a Circle
 find circumference, radius, diameter, pi, area of a circle, ring, semicircle
 = $\text{area} = \pi r^2$
 = $\text{circumference} = \pi d = 2\pi r$

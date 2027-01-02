@@ -26,10 +26,15 @@ export function QuizPlaceholder({ onLeave }: { onLeave: () => void }) {
         className="flex-row px-2"
         style={{ paddingVertical: sideways ? 0 : 6 }}
       >
-        <IconButton icon={X} label="Leave" color="#121014" onPress={onLeave} />
+        <IconButton
+          icon={X}
+          label="Leave"
+          iconClassName="text-ink"
+          onPress={onLeave}
+        />
       </View>
-      <Placeholder style={{ flex: 1 }}>
-        <View className="mx-4 h-2.5 rounded bg-[rgba(18,16,20,0.18)]" />
+      <Placeholder className="flex-1">
+        <View className="mx-4 h-2.5 rounded-sm bg-[rgba(18,16,20,0.18)]" />
         <View className={cn("flex-1", sideways && "flex-row")}>
           <View className="flex-1 items-center justify-center gap-5">
             <View className={cn("h-11 w-44 rounded-2xl", WHITE)} />

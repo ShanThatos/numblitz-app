@@ -5,13 +5,13 @@ import { useTricks } from "~/api/tricks";
 import { ProblemText } from "~/components/math/ProblemText";
 import { written } from "~/components/screens/results/Review";
 import { Solutions } from "~/components/screens/results/WorkedSteps";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { SectionLink } from "~/components/ui/SectionLink";
 import { Text } from "~/components/ui/Text";
 import { useLevel } from "~/lib/level";
 import { otherTestPage, TEST_PAGES } from "~/lib/site/testPages";
-import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
@@ -20,14 +20,13 @@ import { Pressable, View } from "react-native";
 import { loadSample, SampleTest } from "./FullTests";
 
 const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" aria-level={2} className="text-xl font-bold">
+  <Text role="heading" aria-level={2} className="font-bold text-xl">
     {children}
   </Text>
 );
 
 const Questions = ({ subject }: { subject: Subject }) => {
   const { level } = useLevel();
-  const colors = useColors();
   const { data: tricks } = useTricks();
   const { data: sample } = useQuery({
     queryKey: ["sample-test", subject, level],
@@ -67,11 +66,11 @@ const Questions = ({ subject }: { subject: Subject }) => {
                   </ProblemText>
                 </View>
                 <Turn on={isOpen}>
-                  <ChevronDown size={20} color={colors.fg} />
+                  <Icon as={ChevronDown} size={20} className="text-fg" />
                 </Turn>
               </Pressable>
               <Drawer open={isOpen}>
-                <View className="gap-4 pb-4 pt-1">
+                <View className="gap-4 pt-1 pb-4">
                   {solutions && (
                     <Solutions
                       solutions={solutions}
@@ -110,7 +109,6 @@ const Questions = ({ subject }: { subject: Subject }) => {
 };
 
 export const TestPage = ({ subject }: { subject: Subject }) => {
-  const colors = useColors();
   const { title, intro, rules } = TEST_PAGES[subject];
   const other = otherTestPage(subject);
   return (
@@ -125,7 +123,7 @@ export const TestPage = ({ subject }: { subject: Subject }) => {
         {rules.map((rule) => (
           <View key={rule} className="flex-row gap-2.5">
             <View className="pt-[3px]">
-              <Check size={18} strokeWidth={3} color={colors.fg} />
+              <Icon as={Check} size={18} strokeWidth={3} className="text-fg" />
             </View>
             <Text className="flex-1 leading-6">{rule}</Text>
           </View>

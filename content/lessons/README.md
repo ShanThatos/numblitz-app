@@ -18,6 +18,7 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `# name`                             | The trick's name in `mathgen_models`                                                                                                                                                                               |
 | `> …`                                | What the trick is for                                                                                                                                                                                              |
 | `## …`                               | A new tab, for tricks with kinds that work differently                                                                                                                                                             |
+| `id by_111 : Multiplying by 111`     | Under `##`: what links from other topics call that section, and its full name. The id never changes.                                                                                                               |
 | `inside …`                           | What the page has, in up to about 35 letters, for its row under Concepts or Problem solving. Tricks under Mental math have none.                                                                                   |
 | `find …, …`                          | Other words that the search finds it by, such as `find GCF, greatest common factor`. Under `>` for the whole page, under `##` for a tab, which then opens. Titles and tabs are found already.                      |
 | `= …`                                | A formula, at the top                                                                                                                                                                                              |
@@ -54,7 +55,7 @@ write LaTeX between dollar signs. `**bold**` works in words.
 new picture needs no release. The website, the iPhone app and paper all draw it.
 
 - It stands on the coral top of the page. Keep it within 340 × 270.
-- Colors are names from `lib/theme.json`, so that dark mode works: `var(--tile)`
+- Colors are names from `lib/colors.ts`, so that dark mode works: `var(--tile)`
   (white in light mode), `var(--deep)`, `var(--tick)`, `var(--key)`,
   `var(--brown)` and `var(--ink)`. On paper they become grays.
 - `aria-label` on the `<svg>` says what can be seen, for people who can’t.

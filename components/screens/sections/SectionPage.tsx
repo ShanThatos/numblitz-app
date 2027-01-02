@@ -3,7 +3,6 @@ import { SmallPrint } from "~/components/ui/SmallPrint";
 import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
-import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
   RefreshControl,
@@ -30,7 +29,6 @@ export function SectionPage({
   onRefresh?: () => void;
   children: ReactNode;
 }) {
-  const wide = useWideScreen();
   const hasTopBar = useTopBar();
   useStatusBar("page");
   const insets = useSafeAreaInsets();
@@ -52,11 +50,8 @@ export function SectionPage({
       <ScrollsUp scroll={scroll} />
       <View
         className={cn(
-          "mx-auto w-full",
-          wide
-            ? cn("gap-5 px-9 pt-7", narrow ? "max-w-[712px]" : "max-w-[1280px]")
-            : "max-w-[640px] gap-3 px-4 pt-2",
-          "pb-10",
+          "mx-auto w-full max-w-[640px] gap-3 px-4 pt-2 pb-10 wide:gap-5 wide:px-9 wide:pt-7",
+          narrow ? "wide:max-w-[712px]" : "wide:max-w-[1280px]",
         )}
       >
         <View className="min-h-11 flex-row items-center gap-1">
@@ -64,10 +59,7 @@ export function SectionPage({
           <Text
             role="heading"
             aria-level={1}
-            className={cn(
-              "flex-1 tracking-tight font-bold",
-              wide ? "text-3xl" : "text-[25px] leading-8",
-            )}
+            className="flex-1 font-bold text-[25px] leading-8 tracking-tight wide:text-3xl wide:leading-9"
           >
             {title}
           </Text>

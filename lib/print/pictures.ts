@@ -10,8 +10,8 @@ import {
   PlaceValues,
 } from "~/components/screens/trick/pictures";
 import { readSvg } from "~/components/screens/trick/SvgPicture";
+import { LIGHT } from "~/lib/colors";
 import { fromNotation } from "~/lib/math";
-import { tileColors } from "~/lib/theme";
 import { Circle, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
 import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
@@ -309,7 +309,7 @@ const findParts = (node: ReactNode): Partial<PaperPicture> =>
   }, {});
 
 export const paperSvg = (svg: string): PaperPicture => {
-  const { width, height, children } = readSvg(svg, tileColors);
+  const { width, height, children } = readSvg(svg, LIGHT);
   const pieces = readPieces(children, hasGrayCircle(children));
   return { width, height, draw: all(pieces) };
 };

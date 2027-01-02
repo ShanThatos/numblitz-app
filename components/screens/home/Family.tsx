@@ -1,9 +1,9 @@
 import { ReactNode, Ref } from "react";
 import { FamilyWithTricks } from "~/api/families";
 import { DoneMark } from "~/components/ui/DoneMark";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View, ViewInstance } from "react-native";
@@ -34,7 +34,6 @@ export function Family({
   isDrawer,
   ref,
 }: FamilyProps) {
-  const colors = useColors();
   const { title, about, tricks, done } = family;
   const count = tricks.length;
   return (
@@ -84,7 +83,7 @@ export function Family({
             )}
             {isDrawer && (
               <Turn on={selected}>
-                <ChevronDown size={20} color={colors.soft} />
+                <Icon as={ChevronDown} size={20} className="text-soft" />
               </Turn>
             )}
           </View>

@@ -1,0 +1,17 @@
+name: Put back an older website
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  undo:
+    name: Put back an older website
+    runs_on: linux-medium
+    environment: production
+    env:
+      DEPLOYMENT: ""
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Show it again
+        run: npx eas-cli@28.5.0 deploy:alias --prod --id="$DEPLOYMENT" --non-interactive

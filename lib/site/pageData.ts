@@ -1,3 +1,4 @@
+import { queryClient } from "~/lib/queryClient";
 import { TRICK, TRICK_FAMILY, TRICK_SUMMARY } from "~/lib/trickColumns";
 
 import type { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
@@ -46,6 +47,15 @@ export const loadPageData = async (trick?: string) => {
   await Promise.all(
     (trick === undefined ? [TRICKS, FAMILIES] : [trickQuery(trick)]).map(read),
   );
+  if (trick === undefined) {
+    const home = homeData();
+    if (!home) return;
+    queryClient.setQueryData(["tricks"], home.tricks);
+    queryClient.setQueryData(["trick-families"], home.families);
+  } else {
+    const data = trickData(trick);
+    if (data) queryClient.setQueryData(["trick", trick], data);
+  }
 };
 
 export const knownTricks = () =>

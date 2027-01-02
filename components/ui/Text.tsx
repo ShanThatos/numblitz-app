@@ -14,7 +14,7 @@ export const fontFamily = (weight: FontWeight = 400) => FAMILIES[weight];
 export function Text({ className, ...props }: TextProps) {
   return (
     <NativeText
-      className={cn("text-base text-fg font-normal", className)}
+      className={cn("font-normal text-base text-fg", className)}
       {...props}
     />
   );

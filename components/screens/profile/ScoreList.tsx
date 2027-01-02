@@ -2,10 +2,10 @@ import { useState } from "react";
 import { DONE_SCORE, usePracticeQuizScores } from "~/api/scores";
 import { useTricks } from "~/api/tricks";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { Loading } from "~/components/ui/Loading";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
@@ -15,7 +15,6 @@ import { Pressable, View } from "react-native";
 const PAGE = 20;
 
 export function ScoreList({ latest }: { latest?: number }) {
-  const colors = useColors();
   const { data, isError, refetch } = usePracticeQuizScores();
   const { data: tricks } = useTricks();
   const [shown, setShown] = useState(PAGE);
@@ -52,7 +51,7 @@ export function ScoreList({ latest }: { latest?: number }) {
               >
                 <Pressable
                   className={cn(
-                    "min-h-[62px] flex-row items-center gap-3 py-2 pl-2.5 pr-3 active:opacity-70",
+                    "min-h-[62px] flex-row items-center gap-3 py-2 pr-3 pl-2.5 active:opacity-70",
                     i && "border-t border-line",
                   )}
                 >
@@ -72,7 +71,7 @@ export function ScoreList({ latest }: { latest?: number }) {
                     </Text>
                   </View>
                   <View className="flex-1">
-                    <Text className="leading-5 font-semibold">
+                    <Text className="font-semibold leading-5">
                       {tricks
                         ? (tricks.find((trick) => trick.id === trickId)
                             ?.title ?? "Quiz")
@@ -88,18 +87,18 @@ export function ScoreList({ latest }: { latest?: number }) {
                       })}
                     </Text>
                   </View>
-                  <ChevronRight size={22} color={colors.soft} />
+                  <Icon as={ChevronRight} size={22} className="text-soft" />
                 </Pressable>
               </Link>
             );
           })}
         {latest && scores.length > latest && (
           <Link href="/profile/history" asChild>
-            <Pressable className="min-h-[50px] flex-row items-center gap-3 border-t border-line pl-4 pr-3 active:opacity-70">
+            <Pressable className="min-h-[50px] flex-row items-center gap-3 border-t border-line pr-3 pl-4 active:opacity-70">
               <Text className="flex-1 font-semibold">
                 See All {scores.length} Quizzes
               </Text>
-              <ChevronRight size={22} color={colors.soft} />
+              <Icon as={ChevronRight} size={22} className="text-soft" />
             </Pressable>
           </Link>
         )}

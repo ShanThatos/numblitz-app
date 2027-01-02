@@ -1,6 +1,5 @@
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
-import { cn } from "~/lib/utils";
 import { Image, ImageSourcePropType, Pressable } from "react-native";
 
 interface SignInButtonProps {
@@ -22,10 +21,7 @@ export const SignInButton = ({
   return (
     <Pressable
       role="button"
-      className={cn(
-        "h-14 flex-row items-center justify-center gap-3 rounded-2xl border-[1.5px] border-line bg-card px-5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
-        loading && "opacity-60",
-      )}
+      className="h-14 flex-row items-center justify-center gap-3 rounded-2xl border-[1.5px] border-line bg-card px-5 active:scale-[0.98] active:opacity-70 disabled:opacity-60 web:transition web:duration-150"
       disabled={loading}
       onPress={onPress}
     >
@@ -34,7 +30,7 @@ export const SignInButton = ({
         source={logo}
         tintColor={isPlainLogo ? colors.fg : undefined}
       />
-      <Text className="text-[17px] font-semibold">Continue with {name}</Text>
+      <Text className="font-semibold text-[17px]">Continue with {name}</Text>
     </Pressable>
   );
 };

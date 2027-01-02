@@ -26,7 +26,7 @@ export const KeyHints = ({
     {hints.map(([key, action]) => (
       <View key={key} className="flex-row items-center gap-2">
         <View className="rounded-lg bg-tile px-2.5 py-1">
-          <Text className="text-[15px] text-ink font-semibold">{key}</Text>
+          <Text className="font-semibold text-[15px] text-ink">{key}</Text>
         </View>
         <Text className={onPage ? "text-fg" : "text-ink"}>{action}</Text>
       </View>

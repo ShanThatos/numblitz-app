@@ -24,13 +24,12 @@ import { Text } from "~/components/ui/Text";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import useWindowSize from "~/hooks/use-window-size";
 import { loadPageData } from "~/lib/site/pageData";
-import { useColors } from "~/lib/theme";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ScrollView,
   ScrollViewInstance,
-  useWindowDimensions,
   View,
   ViewInstance,
 } from "react-native";
@@ -48,8 +47,7 @@ export default function HomeScreen() {
   const wide = useWideScreen();
   const hasTopBar = useTopBar();
   const insets = useSafeAreaInsets();
-  const colors = useColors();
-  const { width } = useWindowDimensions();
+  const { width } = useWindowSize();
   const { families: all, best, failed, refresh } = useFamilies();
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
@@ -137,21 +135,21 @@ export default function HomeScreen() {
           style={{ paddingTop: hasTopBar ? 0 : insets.top }}
         >
           {!hasTopBar && (
-            <View className="mx-auto w-full max-w-[1280px] flex-row items-center gap-3 px-9 pb-4 pt-2">
+            <View className="mx-auto w-full max-w-[1280px] flex-row items-center gap-3 px-9 pt-2 pb-4">
               <Logo size={36} />
               <Text
                 role="heading"
                 aria-level={1}
-                className="flex-1 text-[28px] leading-9 tracking-tight text-ink font-bold"
+                className="flex-1 font-bold text-[28px] leading-9 tracking-tight text-ink"
               >
                 Learn
               </Text>
               <SearchLink className="h-[50px] w-[320px]" />
-              <AccountButton color={colors.ink} className="-mr-2.5" />
+              <AccountButton iconClassName="text-ink" className="-mr-2.5" />
             </View>
           )}
           <View className="mx-auto w-full max-w-[1280px] flex-row items-end justify-between px-9">
-            <LearnTabs wide tabs={tabs} selected={tab} onSelect={setPicked} />
+            <LearnTabs tabs={tabs} selected={tab} onSelect={setPicked} />
             <View className="pb-2">
               <LevelSwitch />
             </View>
@@ -189,7 +187,7 @@ export default function HomeScreen() {
                   <Text
                     role="heading"
                     aria-level={1}
-                    className="text-[28px] leading-9 tracking-tight font-bold"
+                    className="font-bold text-[28px] leading-9 tracking-tight"
                   >
                     {selected.title}
                   </Text>
@@ -228,14 +226,14 @@ export default function HomeScreen() {
             <Text
               role="heading"
               aria-level={1}
-              className="flex-1 text-2xl leading-8 tracking-tight text-ink font-bold"
+              className="flex-1 font-bold text-2xl leading-8 tracking-tight text-ink"
             >
               Learn
             </Text>
             <LevelSwitch short />
-            <AccountButton color="#121014" className="-ml-1 -mr-2.5" />
+            <AccountButton iconClassName="text-ink" className="-mr-2.5 -ml-1" />
           </View>
-          <Text className="pb-2.5 pt-1.5 text-[15px] leading-5 text-ink">
+          <Text className="pt-1.5 pb-2.5 text-[15px] leading-5 text-ink">
             Competition math for grades 3 to 8
           </Text>
           <SearchLink className="h-[50px]" />

@@ -20,7 +20,7 @@ const Section = ({
     <Text
       role="heading"
       aria-level={2}
-      className="text-xl leading-7 font-semibold"
+      className="font-semibold text-xl leading-7"
     >
       {title}
     </Text>
@@ -33,7 +33,7 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
   <View className="border-t border-line">
     {rows.map(([name, ...texts]) => (
       <View key={name} className="gap-1 border-b border-line py-3">
-        <Text className="leading-6 font-semibold">{name}</Text>
+        <Text className="font-semibold leading-6">{name}</Text>
         {texts.map((text) => (
           <Paragraph key={text}>{text}</Paragraph>
         ))}

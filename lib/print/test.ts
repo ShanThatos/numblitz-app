@@ -1,7 +1,7 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { layoutFigure } from "~/lib/figure/layout";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
-import { Solution } from "~/lib/trickPage";
+import { Borrowed, Solution } from "~/lib/trickPage";
 import { drawAnswers } from "./answers";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
 import {
@@ -223,14 +223,21 @@ const solvedQuestion = (question: Question): Item[] => {
   ];
 };
 
+const borrowed = ({ name, problem, steps }: Borrowed) =>
+  [
+    `${name}, ${problem}:`,
+    ...steps.flatMap(({ do: words = "", math }) => [words, ...math]),
+  ].filter(Boolean);
+
 const readSolutions = (solutions: Solution[], question: Question) => {
   const style = { size: SOLUTION_TEXT - 0.5, width: COLUMN - INDENT };
   try {
     return solutions.flatMap(({ name, steps }) => [
       ...(name ? [typeset(name, { ...style, weight: 600 })] : []),
-      ...steps.map(({ do: words = "", math }) =>
+      ...steps.flatMap(({ do: words = "", math, how }) => [
         typeset([[words, ...math].filter(Boolean)], style),
-      ),
+        ...(how ? [typeset([borrowed(how)], { ...style, size: 8.5 })] : []),
+      ]),
     ]);
   } catch (error) {
     console.error(`no steps for ${question.question}`, error);

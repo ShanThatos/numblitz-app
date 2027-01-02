@@ -24,7 +24,7 @@ export const PastTests = ({
   const shown = isAll ? tests : tests.slice(0, first);
   return (
     <View className="gap-2.5">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-xl">
         {title}
       </Text>
       <LinkRows

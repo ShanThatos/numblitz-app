@@ -744,6 +744,7 @@ check 7
 - 16 = 4^2, so $x - 3 = 4$ or $x - 3 = -4$
 - $x = 7$ or $x = -1$, so the larger is 7
 ## Completing the Square
+id complete_square : Completing the Square
 find complete the square, perfect square
 = $x^2 + bx + \left(\frac{b}{2}\right)^2 = \left(x + \frac{b}{2}\right)^2$
 when The equation doesn’t factor, and the number in front of $x$ is even
@@ -1013,6 +1014,7 @@ check 12*131===1000+500+70+2?'x^3 + 5x^2 + 7x + 2':''
 - 2 × 1 = 2
 tip The sign belongs to the number after it. In $x - 5$, the second term is −5.
 ## Factor
+id factor : Factoring
 find factoring trinomials, common factor, factor by grouping
 = $x^2 + (m + n)x + mn = (x + m)(x + n)$
 learn Common Factor First
@@ -1044,6 +1046,7 @@ check expand(1,5,2,-3)==='2x^2 + 7x - 15'?'(x + 5)(2x - 3)':''
 - Split the middle: $2x^2 + 10x - 3x - 15$ ; Take out what each half shares: $2x(x + 5) - 3(x + 5)$ ; $x + 5$ is in both: $(x + 5)(2x - 3)$
 tip Expand your answer to check it. You should get back what you started with.
 ## Special Products
+id special_products : Special Products
 find difference of squares, difference of cubes, sum of cubes, square of a binomial
 = $(a + b)^2 = a^2 + 2ab + b^2$
 = $(a - b)^2 = a^2 - 2ab + b^2$

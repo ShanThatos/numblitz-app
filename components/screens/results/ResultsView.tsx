@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { DONE_SCORE } from "~/api/scores";
 import { MathProblem } from "~/api/types";
 import { IconButton } from "~/components/ui/IconButton";
-import { Appear, Grow } from "~/components/ui/motion";
+import { Appear } from "~/components/ui/motion";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import { gradeQuiz } from "~/lib/quiz/grade";
@@ -13,8 +13,6 @@ import { View } from "react-native";
 import { Review } from "./Review";
 import { TimeChart } from "./TimeChart";
 
-const INK = "#121014";
-
 const ScoreBar = ({ score }: { score: number }) => {
   const colors = useColors();
   return (
@@ -23,17 +21,12 @@ const ScoreBar = ({ score }: { score: number }) => {
       aria-label={`${score.toFixed(0)} percent, ${DONE_SCORE.toString()} needed`}
       className="h-[18px] rounded-[9px] bg-[rgba(255,255,255,0.55)]"
     >
-      <Grow
-        side="width"
-        size={`${score.toString()}%` as `${number}%`}
-        style={{
-          height: "100%",
-          borderRadius: 9,
-          backgroundColor: colors.deep,
-        }}
+      <View
+        className="h-full animate-grow-right rounded-[9px] bg-deep motion-reduce:animate-none"
+        style={{ width: `${score.toString()}%` as `${number}%` }}
       />
       <View
-        className="absolute -bottom-[5px] -top-[5px] w-1 rounded-sm"
+        className="absolute -top-[5px] -bottom-[5px] w-1 rounded-xs"
         style={{
           left: `${DONE_SCORE.toString()}%` as `${number}%`,
           backgroundColor: score > DONE_SCORE ? colors.tile : colors.deep,
@@ -87,10 +80,15 @@ export default function ResultsView({
       panel={
         <View className="gap-3">
           <View className="-mx-2 flex-row items-center justify-between gap-3">
-            <IconButton icon={X} label="Close" color={INK} onPress={onClose} />
+            <IconButton
+              icon={X}
+              label="Close"
+              iconClassName="text-ink"
+              onPress={onClose}
+            />
             <Text
               numberOfLines={2}
-              className="shrink pr-2.5 text-right text-ink font-semibold"
+              className="shrink pr-2.5 text-right font-semibold text-ink"
             >
               {title}
             </Text>
@@ -100,15 +98,15 @@ export default function ResultsView({
               <Text
                 role="heading"
                 aria-level={1}
-                className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
+                className="font-bold text-[80px] leading-[84px] tracking-tighter text-ink"
               >
                 {score.toFixed(0)}%
               </Text>
               <View className="pb-2">
-                <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                <Text className="font-medium text-[17px] leading-[23px] text-ink">
                   {right} right
                 </Text>
-                <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                <Text className="font-medium text-[17px] leading-[23px] text-ink">
                   {missed.join(", ") || "Every one!"}
                 </Text>
               </View>
@@ -117,7 +115,7 @@ export default function ResultsView({
           <View className="py-1">
             <ScoreBar score={score} />
           </View>
-          <Text className="text-ink font-medium">{note}</Text>
+          <Text className="font-medium text-ink">{note}</Text>
         </View>
       }
     >
@@ -126,7 +124,7 @@ export default function ResultsView({
         {time !== undefined && (
           <View className="gap-2.5">
             <View className="flex-row items-baseline justify-between">
-              <Text role="heading" aria-level={2} className="text-xl font-bold">
+              <Text role="heading" aria-level={2} className="font-bold text-xl">
                 {timeRanOut ? "Time Ran Out" : `${clock(time)} Total`}
               </Text>
               <Text className="text-[15px] text-soft">
