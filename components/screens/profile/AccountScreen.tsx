@@ -16,7 +16,7 @@ const SignIn = () => (
       <Text
         role="heading"
         aria-level={2}
-        className="text-center text-xl leading-7 font-bold"
+        className="text-center font-bold text-xl leading-7"
       >
         Sign Up or Sign In
       </Text>

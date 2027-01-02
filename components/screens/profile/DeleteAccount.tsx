@@ -58,7 +58,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           setState("asking");
         }}
       >
-        <Text className="text-alert font-medium">Delete Account</Text>
+        <Text className="font-medium text-alert">Delete Account</Text>
       </Pressable>
     );
   }
@@ -68,7 +68,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
       role="alert"
       className="gap-3 rounded-[18px] border-2 border-alert bg-card p-4"
     >
-      <Text className="text-lg font-bold">Delete Your Account?</Text>
+      <Text className="font-bold text-lg">Delete Your Account?</Text>
       <Text className="leading-[22px]">
         {state === "failed" || state === "not-confirmed"
           ? NOT_DELETED[state]

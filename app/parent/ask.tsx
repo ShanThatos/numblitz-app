@@ -213,7 +213,7 @@ export default function AskParentScreen() {
           changeAction={isSelf ? "Ask a Parent Instead" : undefined}
         >
           <Text className="text-lg leading-7">
-            Sent to <Text className="text-lg font-bold">{to}</Text>. By entering
+            Sent to <Text className="font-bold text-lg">{to}</Text>. By entering
             the code, you confirm you’re{" "}
             {isSelf
               ? "18 or older and the only one using this account."
@@ -239,7 +239,7 @@ export default function AskParentScreen() {
         We’ll email{" "}
         {known ? (
           <>
-            a code to <Text className="text-lg font-bold">{known}</Text>
+            a code to <Text className="font-bold text-lg">{known}</Text>
           </>
         ) : (
           "a parent a code"

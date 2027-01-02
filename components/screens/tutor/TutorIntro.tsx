@@ -92,7 +92,7 @@ const ExampleChat = () => (
     aria-label="An example chat with the tutor"
     className="gap-5 rounded-[22px] border border-line bg-page p-4"
   >
-    <Text className="text-[15px] text-soft font-semibold">Example</Text>
+    <Text className="font-semibold text-[15px] text-soft">Example</Text>
     {EXAMPLE.map((message, i) =>
       message.who === "student" ? (
         <Said key={i} text={message.text} />

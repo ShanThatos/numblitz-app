@@ -1,5 +1,6 @@
 import { fontFamily } from "~/components/ui/Text";
-import { Colors, useColors } from "~/lib/theme";
+import { Colors } from "~/lib/colors";
+import { useColors } from "~/lib/theme";
 import { parse, XmlAST } from "react-native-svg";
 import { Picture } from "./drawing";
 

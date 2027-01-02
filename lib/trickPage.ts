@@ -94,7 +94,7 @@ export interface LessonSection extends WorkedProblem {
   /** A drawing from `components/screens/trick/pictures.tsx`. */
   picture?: string;
   /**
-   * A drawing. Its colors are names from `lib/theme.json`, such as
+   * A drawing. Its colors are names from `lib/colors.ts`, such as
    * `var(--deep)`, and its `aria-label` says what can be seen.
    */
   svg?: string;

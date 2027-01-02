@@ -38,8 +38,8 @@ const Choice = ({
     >
       <Text
         className={cn(
-          "text-lg text-ink font-semibold web:select-none",
-          selected && "text-[#fff]",
+          "font-semibold text-lg text-ink web:select-none",
+          selected && "text-white",
         )}
       >
         {letter}

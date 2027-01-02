@@ -17,7 +17,7 @@ module.exports = defineConfig([
     "fingerprint.config.js",
     "babel.config.js",
     "metro.config.js",
-    "tailwind.config.js",
+    "postcss.config.mjs",
     "lib/database.types.ts",
     "scripts/splash/",
     "supabase/functions/*/index.ts",

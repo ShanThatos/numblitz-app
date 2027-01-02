@@ -21,7 +21,7 @@ export function ContactDetails({ hasName = true }: { hasName?: boolean }) {
       {hasName && (
         <>
           {contact.company && (
-            <Text className="text-lg leading-7 font-semibold">
+            <Text className="font-semibold text-lg leading-7">
               {contact.company}
             </Text>
           )}

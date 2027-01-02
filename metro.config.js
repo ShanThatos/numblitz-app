@@ -1,5 +1,5 @@
 const { getDefaultConfig } = require("expo/metro-config");
-const { withNativeWind } = require("nativewind/metro");
+const { withNativewind } = require("nativewind/metro");
 
 const config = getDefaultConfig(__dirname);
 
@@ -11,4 +11,4 @@ config.resolver.resolveRequest = (context, name, platform) =>
     ? { type: "empty" }
     : (resolveRequest ?? context.resolveRequest)(context, name, platform);
 
-module.exports = withNativeWind(config, { input: "./global.css" });
+module.exports = withNativewind(config);

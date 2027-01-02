@@ -14,8 +14,8 @@ import {
 } from "~/components/screens/quiz/KeyHints";
 import { Keypad } from "~/components/screens/quiz/Keypad";
 import { TimeLeft } from "~/components/screens/quiz/TimeLeft";
-import { useReducedMotion } from "~/components/ui/animated";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
@@ -35,11 +35,10 @@ import {
 } from "~/lib/tournament/paper";
 import { cn } from "~/lib/utils";
 import { LayoutGrid, X } from "lucide-react-native";
-import { Pressable, ScrollView, View } from "react-native";
+import { AccessibilityInfo, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PaperProblem, PaperQuestion } from "./PaperQuestion";
 
-const INK = "#121014";
 const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
 
@@ -96,8 +95,8 @@ const Numbers = ({
         >
           <Text
             className={cn(
-              "text-[13px] text-ink font-semibold web:select-none",
-              answer && "text-[#fff]",
+              "font-semibold text-[13px] text-ink web:select-none",
+              answer && "text-white",
             )}
           >
             {i + 1}
@@ -121,7 +120,6 @@ const Finish = ({
   onAsk: (asking: boolean) => void;
   onFinish: () => void;
 }) => {
-  const wide = useWideScreen();
   if (open && !asking) {
     return (
       <Button
@@ -136,18 +134,18 @@ const Finish = ({
   }
   return (
     <View role="alert" className="gap-3">
-      <Text className="text-center text-[17px] text-ink font-semibold">
+      <Text className="text-center font-semibold text-[17px] text-ink">
         {open === 0
           ? "Every question has an answer."
           : open === 1
             ? "1 question has no answer.\nFinish now?"
             : `${open.toString()} questions have no answer.\nFinish now?`}
       </Text>
-      <View className={wide ? "gap-2" : "flex-row gap-2"}>
+      <View className="flex-row gap-2 wide:flex-col">
         {open > 0 && (
           <Button
             look="tile"
-            className={wide ? undefined : "flex-1"}
+            className="flex-1 wide:flex-none"
             onPress={() => {
               onAsk(false);
             }}
@@ -157,7 +155,7 @@ const Finish = ({
         )}
         <Button
           look="deep"
-          className={wide ? undefined : "flex-1"}
+          className="flex-1 wide:flex-none"
           onPress={onFinish}
         >
           {`Finish ${kind}`}
@@ -192,7 +190,6 @@ export function TestPaper({
 }: TestPaperProps) {
   useStatusBar("coral");
   const insets = useSafeAreaInsets();
-  const isStill = useReducedMotion();
   const isQuiz = !points;
   const wide = useWideScreen();
   const { width, space, sideways, hasKeyboard } = useQuizSpace();
@@ -242,7 +239,9 @@ export function TestPaper({
       const isInView = y >= top + 8 && y + height <= top + room - 8;
       if (isInView && !always) return;
       const y0 = Math.max(0, y - Math.min(room / 5, 120));
-      list.current?.scrollTo({ y: y0, animated: moves && !isStill });
+      void AccessibilityInfo.isReduceMotionEnabled().then((isStill) => {
+        list.current?.scrollTo({ y: y0, animated: moves && !isStill });
+      });
     });
   };
   const revealActive = useEffectEvent(reveal);
@@ -439,10 +438,15 @@ export function TestPaper({
       style={{ paddingVertical: sideways ? 0 : 6 }}
     >
       <View className="w-24">
-        <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
+        <IconButton
+          icon={X}
+          label="Leave"
+          iconClassName="text-ink"
+          onPress={onLeave}
+        />
       </View>
       {wide ? (
-        <Text className="text-[17px] text-ink font-semibold">
+        <Text className="font-semibold text-[17px] text-ink">
           {title}, {count} answered
         </Text>
       ) : (
@@ -456,8 +460,13 @@ export function TestPaper({
           }}
           className="h-10 flex-row items-center gap-2 rounded-xl bg-key px-3.5 active:opacity-60"
         >
-          <LayoutGrid size={18} strokeWidth={2.4} color={INK} />
-          <Text className="text-ink font-semibold">{count}</Text>
+          <Icon
+            as={LayoutGrid}
+            size={18}
+            strokeWidth={2.4}
+            className="text-ink"
+          />
+          <Text className="font-semibold text-ink">{count}</Text>
         </Pressable>
       )}
       <View className="w-24 items-end pr-2.5">

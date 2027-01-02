@@ -24,7 +24,7 @@ import { TricksToFix } from "./TricksToFix";
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <View className="gap-2.5">
-    <Text role="heading" aria-level={2} className="text-xl font-bold">
+    <Text role="heading" aria-level={2} className="font-bold text-xl">
       {title}
     </Text>
     {children}
@@ -95,7 +95,7 @@ const TopicsDone = ({ families }: { families: FamilyWithTricks[] }) => (
       if (!count) return null;
       return (
         <View key={tab} className="min-h-10 flex-row items-center gap-3">
-          <Text className="w-[136px] leading-5 font-semibold">
+          <Text className="w-[136px] font-semibold leading-5">
             {TAB_NAMES[tab]}
           </Text>
           <View className="flex-1">
@@ -157,14 +157,14 @@ export function ProgressView({
             <Text
               role="heading"
               aria-level={1}
-              className="flex-1 text-[25px] leading-8 tracking-tight text-ink font-bold"
+              className="flex-1 font-bold text-[25px] leading-8 tracking-tight text-ink"
             >
               {progress
                 ? `${progress.name.split(" ")[0]}’s Progress`
                 : "Progress"}
             </Text>
             {!hasTopBar && (
-              <AccountButton color="#121014" className="-mr-2.5" />
+              <AccountButton iconClassName="text-ink" className="-mr-2.5" />
             )}
           </View>
           <BigCount

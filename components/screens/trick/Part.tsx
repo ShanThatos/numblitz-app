@@ -10,7 +10,7 @@ export const Part = ({
   children: ReactNode;
 }) => (
   <View className="gap-3">
-    <Text role="heading" aria-level={2} className="text-xl font-bold">
+    <Text role="heading" aria-level={2} className="font-bold text-xl">
       {title}
     </Text>
     {children}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
@@ -18,7 +19,7 @@ const Covered = () => (
     aria-label="Covered. Press to look."
     className="h-9 w-[70%] items-center justify-center rounded-lg bg-pale"
   >
-    <Text className="text-soft font-bold">?</Text>
+    <Text className="font-bold text-soft">?</Text>
   </View>
 );
 
@@ -32,7 +33,7 @@ const Rows = ({ chart, covered }: { chart: LessonChart; covered?: number }) => {
         <View className="flex-row items-center gap-1 border-b border-line px-2 py-2.5">
           {chart.head.map((name, i) => (
             <View key={i} style={{ flex: columns[i].share }}>
-              <Text className="text-center text-[15px] font-medium">
+              <Text className="text-center font-medium text-[15px]">
                 {name}
               </Text>
             </View>
@@ -93,7 +94,6 @@ const Folded = ({
   isOpen: boolean;
   onPress: () => void;
 }) => {
-  const colors = useColors();
   return (
     <Pressable
       role="button"
@@ -101,11 +101,11 @@ const Folded = ({
       onPress={onPress}
       className="h-14 flex-row items-center justify-between rounded-2xl border border-line bg-card px-4 active:opacity-70"
     >
-      <Text role="heading" aria-level={2} className="text-lg font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-lg">
         {title}
       </Text>
       <Turn on={isOpen}>
-        <ChevronDown size={22} color={colors.fg} />
+        <Icon as={ChevronDown} size={22} className="text-fg" />
       </Turn>
     </Pressable>
   );
@@ -129,17 +129,9 @@ const CoverButtons = ({
         onPress={() => {
           onCover(covered === i ? undefined : i);
         }}
-        className={cn(
-          "h-11 flex-1 items-center justify-center rounded-xl border-[1.5px] border-line bg-card active:opacity-70",
-          covered === i && "border-strong bg-strong",
-        )}
+        className="group h-11 flex-1 items-center justify-center rounded-xl border-[1.5px] border-line bg-card active:opacity-70 aria-pressed:border-strong aria-pressed:bg-strong"
       >
-        <Text
-          className={cn(
-            "text-center text-sm leading-[15px] font-medium",
-            covered === i && "text-onstrong",
-          )}
-        >
+        <Text className="text-center font-medium text-sm leading-[15px] chosen:text-onstrong">
           {`Cover\n${name}`}
         </Text>
       </Pressable>

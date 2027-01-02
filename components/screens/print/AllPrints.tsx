@@ -4,13 +4,11 @@ import { messageFor } from "~/api/tournaments";
 import { useTricks } from "~/api/tricks";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Sheet, Turn, useSheetInsets } from "~/components/ui/motion";
 import { PageScroll } from "~/components/ui/PageScroll";
 import { Text } from "~/components/ui/Text";
 import useBackCloses from "~/hooks/use-back-closes";
-import useWideScreen from "~/hooks/use-wide-screen";
-import { useColors } from "~/lib/theme";
-import { cn } from "~/lib/utils";
 import { Check, ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { detailsOf, FileButtons, nameOf } from "./PrintInfo";
@@ -33,7 +31,6 @@ const Row = ({
   isOpen: boolean;
   onOpen: () => void;
 }) => {
-  const colors = useColors();
   const { data: tricks } = useTricks();
   const name = nameOf(print, tricks);
   return (
@@ -44,16 +41,16 @@ const Row = ({
           aria-checked={isPicked}
           aria-label={`Select ${name}, ${testCode(print)}`}
           onPress={onPick}
-          className="w-[52px] items-center justify-center active:opacity-70 web:-outline-offset-2"
+          className="group w-[52px] items-center justify-center active:opacity-70 web:-outline-offset-2"
         >
-          <View
-            className={cn(
-              "h-6 w-6 items-center justify-center rounded-md border-2",
-              isPicked ? "border-strong bg-strong" : "border-soft",
-            )}
-          >
+          <View className="size-6 items-center justify-center rounded-md border-2 border-soft chosen:border-strong chosen:bg-strong">
             {isPicked && (
-              <Check size={16} strokeWidth={3.5} color={colors.onstrong} />
+              <Icon
+                as={Check}
+                size={16}
+                strokeWidth={3.5}
+                className="text-onstrong"
+              />
             )}
           </View>
         </Pressable>
@@ -64,18 +61,18 @@ const Row = ({
           className="min-h-[60px] flex-1 flex-row items-center gap-2 py-2 pr-3.5 active:opacity-70 web:-outline-offset-2"
         >
           <View className="flex-1">
-            <Text className="text-[17px] leading-6 font-semibold">{name}</Text>
+            <Text className="font-semibold text-[17px] leading-6">{name}</Text>
             <Text className="text-[15px] leading-5 text-soft">
               {detailsOf(print)}
             </Text>
           </View>
           <Turn on={isOpen}>
-            <ChevronDown size={22} color={colors.fg} />
+            <Icon as={ChevronDown} size={22} className="text-fg" />
           </Turn>
         </Pressable>
       </View>
       <Drawer open={isOpen}>
-        <View className="pb-3 pl-[52px] pr-3 pt-1">
+        <View className="pt-1 pr-3 pb-3 pl-[52px]">
           <FileButtons print={print} />
         </View>
       </Drawer>
@@ -93,7 +90,6 @@ export const AllPrints = ({
   prints: PrintSummary[];
 }) => {
   const insets = useSheetInsets();
-  const wide = useWideScreen();
   const [shown, setShown] = useState(STEP);
   const [opened, setOpened] = useState<string>();
   const [picked, setPicked] = useState<string[]>([]);
@@ -124,15 +120,12 @@ export const AllPrints = ({
   return (
     <Sheet open={open} onClose={close} closeLabel="Close your prints">
       <View
-        className={cn(
-          "flex-1 bg-page",
-          wide && "web:rounded-[22px] web:border web:border-line",
-        )}
+        className="flex-1 bg-page web:wide:rounded-[22px] web:wide:border web:wide:border-line"
         style={{ paddingTop: insets.top }}
       >
         <View className="min-h-[74px] flex-row items-center gap-3 border-b border-line px-4 py-3">
           <View className="flex-1">
-            <Text role="heading" aria-level={2} className="text-xl font-bold">
+            <Text role="heading" aria-level={2} className="font-bold text-xl">
               Your Prints
             </Text>
             <Text aria-live="polite" className="text-[15px] text-soft">
@@ -157,7 +150,7 @@ export const AllPrints = ({
               pick(isAll ? [] : prints.map(({ id }) => id));
             }}
           >
-            <Text className="underline font-semibold">
+            <Text className="font-semibold underline">
               {isAll ? "Select None" : "Select All"}
             </Text>
           </Pressable>
