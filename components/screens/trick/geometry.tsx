@@ -1,23 +1,19 @@
-// The drawings of circles, triangles and angles.
 import { ReactNode } from "react";
 import { Circle, Path } from "react-native-svg";
 import { BROWN, CORAL, DEEP, INK, Label, Picture, WHITE } from "./drawing";
 
 type Point = [number, number];
 
-/** The point of a circle at an angle, counted from the right and going up. */
 const on = ([x, y]: Point, r: number, degrees: number): Point => {
   const angle = (degrees * Math.PI) / 180;
   return [x + r * Math.cos(angle), y - r * Math.sin(angle)];
 };
 
-/** The part of the way from one point to another. */
 const along = (a: Point, b: Point, part: number): Point => [
   a[0] + (b[0] - a[0]) * part,
   a[1] + (b[1] - a[1]) * part,
 ];
 
-/** Where the line from `p` meets the line through `a` and `b` at a right angle. */
 const foot = (p: Point, a: Point, b: Point) => {
   const [x, y] = [b[0] - a[0], b[1] - a[1]];
   const part = ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y);
@@ -27,13 +23,11 @@ const foot = (p: Point, a: Point, b: Point) => {
 const written = ([x, y]: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 const line = (...points: Point[]) => `M${points.map(written).join("L")}`;
 
-/** The arc of a circle from one angle up to another. */
 const arc = (center: Point, r: number, from: number, to: number) =>
   `${written(on(center, r, from))}A${r.toString()} ${r.toString()} 0 ${
     to - from > 180 ? "1" : "0"
   } 0 ${written(on(center, r, to))}`;
 
-/** The slice between two sides of an angle. */
 const slice = (center: Point, r: number, from: number, to: number) =>
   `M${written(center)}L${arc(center, r, from, to)}Z`;
 
@@ -98,7 +92,6 @@ const Round = ({ at, r }: { at: Point; r: number }) => (
   />
 );
 
-/** The small square that marks a right angle at `at`. */
 const Corner = ({ at, a, b }: { at: Point; a: Point; b: Point }) => {
   const step = (to: Point): Point => {
     const long = Math.hypot(to[0] - at[0], to[1] - at[1]);
@@ -117,7 +110,6 @@ const Corner = ({ at, a, b }: { at: Point; a: Point; b: Point }) => {
   );
 };
 
-// One triangle for all four centers.
 const A: Point = [16, 166];
 const B: Point = [236, 166];
 const C: Point = [150, 14];
@@ -149,7 +141,6 @@ const incenter = (): { at: Point; r: number } => {
 };
 
 const circumcenter = (): { at: Point; r: number } => {
-  // A and B are level, so it is above the middle of AB.
   const x = (A[0] + B[0]) / 2;
   const up =
     ((C[0] - x) ** 2 + (A[1] - C[1]) ** 2 - (A[0] - x) ** 2) /
@@ -181,7 +172,6 @@ const Medians = () => (
 );
 
 const Altitudes = () => {
-  // C is straight above the point on AB, so the center is on that line.
   const [from, to] = [A, foot(A, B, C)];
   const part = (C[0] - from[0]) / (to[0] - from[0]);
   return (
@@ -448,7 +438,6 @@ const LineAngles = () => {
     [72, 84],
     [258, 84],
   ];
-  // Inside: arcs of 80 and 50. Outside: arcs of 100 and 30.
   const inside = [
     [on(left, r, 40), on(left, r, 205)],
     [on(left, r, -40), on(left, r, 155)],
@@ -457,7 +446,6 @@ const LineAngles = () => {
     [on(right, r, 50), on(right, r, 165)],
     [on(right, r, -50), on(right, r, 195)],
   ];
-  // Both pairs are mirror images, so they meet halfway up.
   const meet = ([[p, q]]: Point[][]) =>
     along(p, q, (left[1] - p[1]) / (q[1] - p[1]));
   const [crossing, tip] = [meet(inside), meet(outside)];
@@ -492,7 +480,6 @@ const LineAngles = () => {
 };
 
 const LineLengths = () => {
-  // Chords of 11 and 10 that cross at 3 and 4, at an angle of 60 degrees.
   const step = 15;
   const at: Point = [106, 82];
   const ends = [
@@ -502,7 +489,6 @@ const LineLengths = () => {
     on(at, 6 * step, 240),
   ];
   const [p, q, s] = ends;
-  // The center of the circle through three of the ends. The fourth is on it, too.
   const [ax, ay] = [q[0] - p[0], q[1] - p[1]];
   const [bx, by] = [s[0] - p[0], s[1] - p[1]];
   const d = 2 * (ax * by - ay * bx);

@@ -7,19 +7,15 @@ import {
   typeInto,
 } from "./input";
 
-/** One time through a list of problems. */
 export interface QuizState {
   problems: MathProblem[];
-  /** Whether each problem's answer starts from right to left. */
   rightToLeft: boolean[];
 
   index: number;
   input: InputState;
-  /** The letter picked in a multiple choice problem. */
   choice: string | null;
 
   answers: string[];
-  /** Seconds spent on each answered problem. */
   times: number[];
   shownAt: number;
   finished: boolean;
@@ -87,7 +83,6 @@ export const quizReducer = (state: QuizState, event: QuizEvent): QuizState => {
   return {
     ...state,
     input,
-    // A quiz is about one trick, so a direction that was chosen stays.
     rightToLeft:
       input.rightToLeft !== state.input.rightToLeft
         ? state.rightToLeft.map(() => input.rightToLeft)

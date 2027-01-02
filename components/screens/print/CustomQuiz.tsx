@@ -13,7 +13,6 @@ import { QuizChoice, QuizPicker } from "./QuizPicker";
 
 import type { PaperTopic } from "~/lib/print/quiz";
 
-/** For members: problems of the topics they pick. */
 export const CustomQuiz = ({
   choice,
   onChange,
@@ -21,7 +20,6 @@ export const CustomQuiz = ({
   error,
   onMake,
 }: {
-  /** Kept by the page, so that a look at the tests doesn't lose it. */
   choice: QuizChoice;
   onChange: (change: (now: QuizChoice) => QuizChoice) => void;
   isMaking: boolean;
@@ -53,9 +51,7 @@ export const CustomQuiz = ({
   );
 };
 
-/** For everyone else: one ready-made quiz, the same for all. */
 export const SampleQuiz = () => {
-  // An app that can't sell the membership doesn't speak of it.
   const maySell = useMaySell();
   const save = useMutation({
     mutationFn: async () => {

@@ -52,7 +52,6 @@ const Step = ({
   </View>
 );
 
-/** The grades that take a test, whichever level it is for. */
 const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
   gradesOf(
     competition.filter((x) => x.subject === subject).map((x) => x.level),
@@ -61,10 +60,8 @@ const gradesFor = ({ subject }: Tournament, competition: Tournament[]) =>
 const weekday = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { weekday: "long" });
 
-/** A name as the first word of a sentence. */
 const sentence = (name: string) => name[0] + name.slice(1).toLowerCase();
 
-/** "Number sense takes 10 minutes, and general math 40." */
 const howLong = (tests: Tournament[]) => {
   const [first, second] = tests.map(({ subject, minutes }) => ({
     name: SUBJECTS[subject],
@@ -78,7 +75,6 @@ const howLong = (tests: Tournament[]) => {
     : `It takes ${first.minutes}\u00A0minutes.`;
 };
 
-/** What a parent wants to know, until the account has a student. */
 const ParentNotes = () => (
   <View className="gap-2">
     <Text className="leading-6">
@@ -102,7 +98,10 @@ const ForParents = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** Apple wants the rules in the app, and that they say it has no part in this (rule 5.3.2). */
+/**
+ * Apple's rule 5.3.2: the app must have the rules, and say that Apple has no
+ * part in this.
+ */
 const Rules = ({ grades }: { grades: string }) => (
   <View className="gap-3">
     <Heading>Rules</Heading>
@@ -118,7 +117,6 @@ const Rules = ({ grades }: { grades: string }) => (
   </View>
 );
 
-/** One tournament of the student's, with what to do next. */
 const Test = ({
   tournament,
   title,
@@ -127,7 +125,6 @@ const Test = ({
 }: {
   tournament: Tournament;
   title: string;
-  /** Stands below the title while the test can be started. */
   about: string;
   member: boolean;
 }) => {
@@ -161,7 +158,6 @@ const Test = ({
       {isStarted ? "Continue" : "Start"}
     </Button>
   ) : (
-    // The day it opens is too long to stand beside the title, so it is the note.
     !isAhead && <Text className="text-[15px] text-soft">Not taken</Text>
   );
 
@@ -202,7 +198,6 @@ export default function TournamentScreen() {
     );
   }
 
-  // The one to show is the next to end, or else the newest that has ended.
   const byTime = [...data.contests].sort(
     (a, b) => Date.parse(a.closes_at) - Date.parse(b.closes_at),
   );
@@ -211,7 +206,6 @@ export default function TournamentScreen() {
   const current = byTime.filter((x) => x.opens_at === shown?.opens_at);
   const { student } = data;
   const own = testsFor(current);
-  // Everyone else reads about one test of each subject: the levels differ only in their questions.
   const tests = own.length
     ? own
     : testsFor(current.map((x) => ({ ...x, entry: null, suits: true })));
@@ -236,7 +230,6 @@ export default function TournamentScreen() {
     date: datesOf(x),
     score: x.entry.score ?? 0,
   }));
-  // The email about the results leads here, so they are near the top until the next one opens.
   const isBetween = now < Date.parse(shown.opens_at);
 
   const card = (
@@ -307,7 +300,6 @@ export default function TournamentScreen() {
     </View>
   );
 
-  // Before it opens, the coral card says all there is to say.
   const ownTests = student && (!isBetween || !own.length) && (
     <View className="gap-3">
       <Heading>{`${student.name.split(" ")[0]}’s Tests`}</Heading>
@@ -332,7 +324,6 @@ export default function TournamentScreen() {
     <SectionPage title="Compete" onRefresh={() => void refetch()}>
       <View className={wide ? "flex-row items-start gap-11" : "gap-6"}>
         <View className={wide ? "w-[520px] gap-6" : "gap-6"}>
-          {/* While it is open, the student's own tests come first. */}
           {ownTests}
           {isBetween && past.length > 0 && (
             <PastTests title="Past Competitions" tests={past} shown={2} />

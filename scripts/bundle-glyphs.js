@@ -8,13 +8,6 @@
 //   Inc., and 2010 Google Corporation), which has the shapes and widths of Times
 //   New Roman, the font of real number sense tests. The rest comes from STIX Two
 //   Math (copyright 2001-2021 The STIX Fonts Project Authors).
-//
-// Run it after adding a character below, on a computer with Liberation 2:
-//
-//   curl -LO https://mirrors.ctan.org/fonts/firamath/FiraMath-Regular.otf
-//   curl -LO https://mirrors.ctan.org/fonts/stix2-otf/STIXTwoMath-Regular.otf
-//   npm install --no-save opentype.js
-//   node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/share/fonts/truetype/liberation
 const fs = require("node:fs");
 const path = require("node:path");
 const { parse } = require("opentype.js");
@@ -34,7 +27,6 @@ const SERIF = {
 const CHARACTERS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+−=<>()[],.:;?!/'’\"“”|%$&-–×÷·…≈≤≥±°π*";
 const LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-// Lexend's are narrower than TeX's, so they get some space on both sides.
 const WIDER = "+−=<>×÷≈≤≥±";
 const SPACE = 70;
 const SIGNS = "√⋅⋯→←⇒∘∠θ≡≠{}∪∩∅∈⊂";
@@ -54,7 +46,6 @@ const STIX_TALL = [1, 2, 4, 6].map((n, i) => ({
 
 const load = (file) => parse(new Uint8Array(fs.readFileSync(file)).buffer);
 
-/** Numbers are thousandths of the font size, and y points up. */
 const outline = (font, glyph, space = 0) => {
   const scale = 1000 / font.unitsPerEm;
   const { y1, y2 } = glyph.getBoundingBox();

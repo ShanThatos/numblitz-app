@@ -1,4 +1,3 @@
-/** Such as "Squares", or "Squares, FOIL and 2 more". */
 export const topicsLine = (titles: string[], most = 3) => {
   const shown = titles.length > most ? titles.slice(0, most - 1) : titles;
   const rest = titles.length - shown.length;

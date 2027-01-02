@@ -8,7 +8,6 @@ import { Redirect } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 
-/** A page about custom quizzes, for whoever is signed in. */
 export const QuizPage = ({
   title,
   children,

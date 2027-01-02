@@ -10,10 +10,6 @@ import { AppleKeepsCharging } from "./AppleKeepsCharging";
 
 const WAIT_SECONDS = 5;
 
-/**
- * Asks twice, and makes people wait before the second answer counts. Where a parent gave us an email
- * address, it leads to the page that asks for a code from there.
- */
 export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   const [state, setState] = useState<
     "closed" | "asking" | "deleting" | "failed" | "not-confirmed"
@@ -54,7 +50,6 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
         role="button"
         className="self-center p-3 active:opacity-60"
         onPress={() => {
-          // Not known yet: that page finds out.
           if (email !== null) {
             askParent();
             return;

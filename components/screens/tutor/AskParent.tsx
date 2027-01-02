@@ -4,13 +4,7 @@ import { Text } from "~/components/ui/Text";
 import { useRouter } from "expo-router";
 import { AboutAi } from "./AboutAi";
 
-/** The tutor needs a parent's yes, which is one for everything: see app/parent/ask.tsx. */
-export function AskParent({
-  name,
-}: {
-  /** The student's first name. */
-  name: string | null;
-}) {
+export function AskParent({ name }: { name: string | null }) {
   const router = useRouter();
   return (
     <PlainPage title="A Parent’s Permission" parent="/">

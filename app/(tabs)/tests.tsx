@@ -22,7 +22,6 @@ import { Platform, Pressable, View } from "react-native";
 
 const CARD = "rounded-[18px] border border-line bg-card";
 
-/** Something to take on screen. Without a membership it leads to what that is. */
 const Card = ({
   title,
   note,
@@ -80,13 +79,11 @@ const Card = ({
   );
 };
 
-/** Where a member goes first who hasn't finished signing up. */
 const FINISH = "/parent/ask";
 
 const NUMBER_SENSE = { questions: 80, minutes: 10, running: false };
 const MATH = { questions: 50, minutes: 40, running: false };
 
-/** A practice test, made like the ones in competitions. */
 const TestCard = ({
   test: { questions, minutes, running },
   ...props
@@ -107,7 +104,6 @@ const TestCard = ({
   />
 );
 
-/** The one way to the page for printing, which has the earlier prints too. */
 const PrintLink = () => {
   const colors = useColors();
   return (
@@ -128,7 +124,6 @@ const PrintLink = () => {
   );
 };
 
-/** Beside each other on a laptop, where one alone takes half. */
 const Lists = ({ children }: { children: ReactNode[] }) => {
   const wide = useWideScreen();
   const lists = children.filter(Boolean);
@@ -144,7 +139,6 @@ const Lists = ({ children }: { children: ReactNode[] }) => {
   );
 };
 
-/** The weekly competition, what to take on screen, printing, and what was taken before. */
 export default function TestsScreen() {
   const wide = useWideScreen();
   const { session, loading } = useSession();
@@ -153,14 +147,12 @@ export default function TestsScreen() {
   const { data: tricks } = useTricks();
 
   const member = session && progress?.member ? progress : undefined;
-  // A member too, but the tests need a parent's yes and a grade.
   const isUnfinished =
     !!session && progress?.member === false && !!progress.needs_student;
   const isWaiting = loading || (!!session && !progress && !isError);
   const isWeb = Platform.OS === "web";
   const maySell = useMaySell();
   const past = practiceRows(member);
-  // The app needs a new version for them.
   const saved = member && isWeb ? quizRows(quizzes, tricks) : [];
 
   return (
@@ -172,7 +164,6 @@ export default function TestsScreen() {
         ) : (
           <>
             <View className={wide ? "gap-5" : "gap-3"}>
-              {/* Without the membership to sell, the iPhone app can't speak of it. */}
               {(member ?? maySell) && (
                 <View className={wide ? "flex-row gap-5" : "gap-3"}>
                   <TestCard

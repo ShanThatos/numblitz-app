@@ -13,7 +13,6 @@ import { savePdf } from "./save";
 export const kindOf = ({ subject }: PrintSummary) =>
   subject === "worksheet" ? "quiz" : "test";
 
-/** Short enough for all to stand on one line of a phone (the owner's wish). */
 const FILE_NAMES = {
   test: { test: "Test", key: "Key & Solutions", all: "All" },
   quiz: { lessons: "Topics", test: "Quiz", key: "Answers", all: "All" },
@@ -21,7 +20,6 @@ const FILE_NAMES = {
 
 const FULL_LENGTHS = { number_sense: 80, math: 50 };
 
-/** Such as "Middle School Number Sense". */
 export const nameOf = (
   print: PrintSummary,
   tricks: TrickSummary[] | undefined,
@@ -34,19 +32,16 @@ export const nameOf = (
   return topicsLine(titles) || "Custom Quiz";
 };
 
-/** Such as "40 problems", or nothing for a whole test. */
 const lengthOf = ({ subject, length }: PrintSummary) =>
   !length || (subject !== "worksheet" && length === FULL_LENGTHS[subject])
     ? ""
     : `${length.toString()} ${length === 1 ? "problem" : "problems"}`;
 
-/** Such as "Monday, December 28, 40 problems, 1A2B3". */
 export const detailsOf = (print: PrintSummary) =>
   [day(print.created_at), lengthOf(print), testCode(print)]
     .filter(Boolean)
     .join(", ");
 
-/** A button for each PDF. */
 export const FileButtons = ({
   print,
   disabled = false,

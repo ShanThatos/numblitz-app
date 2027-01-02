@@ -30,24 +30,15 @@ import {
 import { Block, draw, Item, SERIF, typeset } from "./typeset";
 
 const COLUMN_GAP = 22;
-/** The columns on both sides of a sheet. */
 const SHEET = 4;
 const COLUMN = (WIDTH - COLUMN_GAP) / 2;
 
-/** How a test with many long questions still fits on one sheet. */
 interface Fit {
-  /** Of the text. */
   size: number;
-  /** How much wider each column is, because the margins are narrower. */
   wider: number;
-  /** Room to write on the blank, and above a question. */
   writing: number;
   rowTop: number;
 }
-/**
- * First the room between the questions shrinks (`arrange`), then the margins, and then the text. A
- * number sense test never has more than two pages (the owner's wish, December 28, 2026).
- */
 const FITS: Fit[] = [
   { size: TEXT, wider: 0, writing: 17, rowTop: 5 },
   { size: TEXT, wider: 0, writing: 15, rowTop: 3 },
@@ -69,9 +60,7 @@ interface Row {
   text: Block;
   below: Block | null;
   labels: ReturnType<typeof blankLabels>;
-  /** Of the text's top, from the top of the row. */
   textTop: number;
-  /** Of the line to write on, which is level with the end of the question. */
   baseline: number;
   height: number;
 }
@@ -109,7 +98,6 @@ const readRow = (
   };
 };
 
-/** How many rows each column gets, or null if they don't all fit. */
 const fill = (rows: Row[], columns: number[], gap: number) => {
   const counts = columns.map(() => 0);
   let column = 0;
@@ -126,7 +114,6 @@ const fill = (rows: Row[], columns: number[], gap: number) => {
   return counts;
 };
 
-/** As few pages as possible, and then as much room between rows as fits. Null if it takes over two. */
 const arrange = (rows: Row[], top: number) => {
   for (let pages = 1; 2 * pages <= SHEET; pages++) {
     const columns = Array.from(
@@ -147,7 +134,6 @@ const arrange = (rows: Row[], top: number) => {
   return null;
 };
 
-/** The first layout with at most two pages. */
 export const fitOnSheet = (questions: Question[], top: number) => {
   for (const fit of FITS) {
     const rows = questions.map((question, i) => readRow(question, i, fit));
@@ -172,7 +158,6 @@ const drawTest = (pdf: Pdf, test: PrintedTest) => {
     directions: DIRECTIONS,
   });
   const best = fitOnSheet(test.questions, top);
-  // Better none than one that nobody can copy onto one sheet.
   if (!best) throw new Error("this test doesn't fit on two pages");
   const { fit, rows, counts, gap } = best;
   const width = COLUMN + fit.wider;
@@ -220,7 +205,6 @@ const SOLUTION_TEXT = 10;
 const SOLUTION_GAP = 9;
 const INDENT = 25;
 
-/** The question and its answer, such as "25 × 36 = 900", or "900 (C)" with choices. */
 const solvedQuestion = (question: Question): Item[] => {
   if (question.choices) {
     const right = question.choices[answerIndex(question)];
@@ -231,7 +215,6 @@ const solvedQuestion = (question: Question): Item[] => {
   }
   const { units, exact } = question;
   const { after } = blankLabels(question);
-  // How to write the answer can be seen, but not what base it is in.
   const isUnit = units !== after && !NAMES_FORM.test(units);
   const answer = [`${keyAnswer(question)}${after}`, isUnit ? units : ""];
   return [
@@ -240,7 +223,6 @@ const solvedQuestion = (question: Question): Item[] => {
   ];
 };
 
-/** Every way to work out a question, each below its name. */
 const readSolutions = (solutions: Solution[], question: Question) => {
   const style = { size: SOLUTION_TEXT - 0.5, width: COLUMN - INDENT };
   try {
@@ -251,19 +233,15 @@ const readSolutions = (solutions: Solution[], question: Question) => {
       ),
     ]);
   } catch (error) {
-    // The other solutions are still worth printing.
     console.error(`no steps for ${question.question}`, error);
     return [];
   }
 };
 
 const LINE_GAP = 2.5;
-/** The size of the text in a drawing, which is smaller here than on the test. */
 const FIGURE_TEXT = 7.5;
-/** Above and below a drawing. */
 const AROUND = 5;
 
-/** Leaves out questions without steps, because the key has their answers. */
 const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
   const solutions = test.questions.flatMap((question, i) => {
     const steps = readSolutions(test.solutions?.[i] ?? [], question);
@@ -272,7 +250,6 @@ const drawSolutions = (pdf: Pdf, test: PrintedTest) => {
       typeset([solvedQuestion(question)], {
         size: SOLUTION_TEXT + 1,
         width: COLUMN - INDENT,
-        // The answer belongs right after "=".
         gap: 0.5,
       }),
       ...steps,
@@ -342,18 +319,15 @@ const PARTS = {
   math: { drawTest: drawMathTest, drawKey: drawMathKey },
 };
 
-/** "Elementary Number Sense Test 7F3A0", for the window that shows the file. */
 const titleOf = (test: PrintedTest) =>
   `${LEVELS[test.level]} ${SUBJECTS[test.subject]} Test ${testCode(test)}`;
 
-/** The test, ready to copy. */
 export const printTest = (test: PrintedTest) => {
   const pdf = new Pdf(titleOf(test));
   PARTS[test.subject].drawTest(pdf, test);
   return pdf.toString();
 };
 
-/** One page of answers for quick grading, and then the solutions. */
 export const printKey = (test: PrintedTest) => {
   const pdf = new Pdf(`Answer Key and Solutions, ${titleOf(test)}`);
   PARTS[test.subject].drawKey(pdf, test);
@@ -361,7 +335,6 @@ export const printKey = (test: PrintedTest) => {
   return pdf.toString();
 };
 
-/** The test, its key and the solutions in one file. */
 export const printAll = (test: PrintedTest) => {
   const pdf = new Pdf(`${titleOf(test)} with solutions`);
   PARTS[test.subject].drawTest(pdf, test);

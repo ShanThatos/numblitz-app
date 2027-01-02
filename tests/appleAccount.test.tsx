@@ -40,7 +40,6 @@ const useAccountFrom = (...providers: string[]) =>
   jest.mocked(useUser).mockReturnValue({
     id: "user-1",
     app_metadata: { providers },
-    // What Supabase answers right after joining Apple to a Google account.
     identities: [{ provider: providers[0] }],
   } as never);
 

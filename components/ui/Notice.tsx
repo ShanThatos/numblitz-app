@@ -2,7 +2,6 @@ import { View } from "react-native";
 import { Button } from "./Button";
 import { Text } from "./Text";
 
-/** What to do next, with its button. */
 export const Notice = ({
   role,
   text,

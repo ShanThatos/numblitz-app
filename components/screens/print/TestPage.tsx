@@ -25,7 +25,6 @@ const Heading = ({ children }: { children: string }) => (
   </Text>
 );
 
-/** A few questions of the free sample. Each opens to show its answer and steps. */
 const Questions = ({ subject }: { subject: Subject }) => {
   const { level } = useLevel();
   const colors = useColors();
@@ -110,7 +109,6 @@ const Questions = ({ subject }: { subject: Subject }) => {
   );
 };
 
-/** What one kind of test is like, with the free samples. For families who search for such a test. */
 export const TestPage = ({ subject }: { subject: Subject }) => {
   const colors = useColors();
   const { title, intro, rules } = TEST_PAGES[subject];

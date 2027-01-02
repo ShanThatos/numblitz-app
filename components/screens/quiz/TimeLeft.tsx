@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Text } from "~/components/ui/Text";
 
-/** The clock of a quiz or a test. */
 export const TimeLeft = ({
   endsAt,
   onTimeUp,

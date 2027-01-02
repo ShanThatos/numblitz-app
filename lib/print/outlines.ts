@@ -1,10 +1,7 @@
-// Turns the shapes of SVG into outlines with only M, L, Q, C and Z, which are all that `pdf.ts` reads.
-
 const write = (command: string, ...numbers: number[]) =>
   command +
   numbers.map((x) => (Math.round(x * 1000) / 1000).toString()).join(" ");
 
-/** How far the control points of a quarter circle are from its ends, for a radius of 1. */
 const ROUND = 0.5523;
 
 export const rectPath = (
@@ -34,7 +31,6 @@ export const rectPath = (
 export const circlePath = (x: number, y: number, radius: number) =>
   rectPath(x - radius, y - radius, 2 * radius, 2 * radius, radius);
 
-/** Part of a circle, as SVG's command A describes it, in curves of at most a quarter circle. */
 const arc = (
   [x1, y1]: [number, number],
   [x2, y2]: [number, number],
@@ -71,7 +67,6 @@ const arc = (
   }).join("");
 };
 
-/** How many numbers each command takes. */
 const TAKES: Partial<Record<string, number>> = {
   M: 2,
   L: 2,
@@ -82,7 +77,6 @@ const TAKES: Partial<Record<string, number>> = {
   A: 7,
 };
 
-/** For any SVG path whose arcs are parts of circles. */
 export const toCurves = (path: string) => {
   let [x, y] = [0, 0];
   let start = [0, 0];
@@ -115,7 +109,6 @@ export const toCurves = (path: string) => {
       } else if (command === "H" || command === "V") {
         result.push(write("L", x, y));
       } else {
-        // After the first point, M goes on with lines.
         result.push(write(command === "M" && i ? "L" : command, ...points));
       }
       if (command === "M" && !i) start = [x, y];

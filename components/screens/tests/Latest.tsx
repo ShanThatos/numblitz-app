@@ -7,16 +7,13 @@ import { View } from "react-native";
 
 const SHOWN = 3;
 
-/** The rest has a page of its own, so that this one stays short (the owner's wish). */
 export const Latest = ({
   title,
   rows,
   all,
 }: {
   title: string;
-  /** Newest first. */
   rows: ComponentProps<typeof LinkRows>["rows"];
-  /** The page with all of them. */
   all: Href;
 }) => {
   const router = useRouter();

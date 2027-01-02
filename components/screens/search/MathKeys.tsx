@@ -12,7 +12,6 @@ const KEYS: { shows: string; types: string; label: string; size?: number }[] = [
   { shows: "%", types: "%", label: "Percent" },
 ];
 
-/** Signs that are hard to find on a phone's keyboard. */
 export function MathKeys({ onType }: { onType: (text: string) => void }) {
   return (
     <View className="flex-row gap-1.5">

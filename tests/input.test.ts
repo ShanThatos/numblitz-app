@@ -21,7 +21,6 @@ const KEYS: Record<string, InputEvent["type"] | undefined> = {
   t: "turn-around",
 };
 
-/** Presses one key per character, and returns the answer that is submitted. */
 const typeAnswer = (
   format: MathProblem["format"],
   keys: string,

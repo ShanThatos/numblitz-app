@@ -4,10 +4,8 @@ import { useProgress } from "~/api/progress";
 import { useSession } from "~/components/contexts/session";
 import { savePractice } from "~/lib/quiz/pendingScore";
 
-/** Practice has no end, so this many right answers count as one. */
 const DONE_AT = 5;
 
-/** A practice that counts takes the topic off a member's list of topics they missed lately. */
 export default function usePracticeDone(
   trick: { id: number; name: string } | null | undefined,
 ) {
@@ -24,7 +22,6 @@ export default function usePracticeDone(
     setSolved(solved);
     if (solved < DONE_AT || isSaved.current) return;
     if (!trick || !userId || !progress?.member) return;
-    // Saving takes it off the list, so this has to be known before.
     const wasOnList = progress.to_fix.some((x) => x.trick === trick.name);
     isSaved.current = true;
     savePractice(userId, trick.id)
@@ -33,7 +30,6 @@ export default function usePracticeDone(
         return queryClient.invalidateQueries({ queryKey: ["progress"] });
       })
       .catch((error: unknown) => {
-        // The next right answer tries again.
         isSaved.current = false;
         console.error(error);
       });

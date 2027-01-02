@@ -6,18 +6,15 @@ import { SplitPage } from "./SplitPage";
 
 const times = (count: number) => Array.from({ length: count }, (_, i) => i);
 
-/** A line of text that isn't there yet. */
 export const Bar = ({ className }: { className?: string }) => (
   <View className={cn("h-4 rounded-lg bg-pale", className)} />
 );
 
-/** A list of cards, such as the drawers of tricks. */
 export const CardsPlaceholder = ({
   count = 6,
   className = "h-[68px]",
 }: {
   count?: number;
-  /** The height of a card. */
   className?: string;
 }) => (
   <Placeholder>
@@ -38,7 +35,6 @@ export const CardsPlaceholder = ({
   </Placeholder>
 );
 
-/** A titled card with rows, such as the steps of a trick. */
 export const StepsPlaceholder = () => (
   <Placeholder>
     <View className="gap-3">
@@ -62,7 +58,6 @@ export const StepsPlaceholder = () => (
   </Placeholder>
 );
 
-/** A page with a coral part, such as a competition or its results. */
 export const SplitPagePlaceholder = ({
   page: Page = SplitPage,
 }: {

@@ -9,7 +9,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const WHITE = "bg-[rgba(255,255,255,0.55)]";
 
-/** The quiz while its problems are on their way: the same places, still empty. */
 export function QuizPlaceholder({ onLeave }: { onLeave: () => void }) {
   useStatusBar("coral");
   const insets = useSafeAreaInsets();

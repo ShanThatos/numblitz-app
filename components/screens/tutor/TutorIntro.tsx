@@ -8,7 +8,6 @@ import { Said, TutorSaid } from "./Message";
 import type { TutorMessage } from "~/api/tutor";
 import type { Figure } from "~/lib/figure";
 
-/** A rectangle, with its length cut into three pieces like its width. */
 const RECTANGLE: Figure = {
   about:
     "A rectangle. Its width is w. Its length is cut into three pieces, and each is w.",
@@ -63,7 +62,6 @@ const RECTANGLE: Figure = {
   ],
 };
 
-/** Made up for this page. It shows how the tutor teaches, with the parts that a real chat has. */
 const EXAMPLE: TutorMessage[] = [
   {
     who: "student",
@@ -105,7 +103,6 @@ const ExampleChat = () => (
   </View>
 );
 
-/** What everyone but members sees. */
 export function TutorIntro() {
   const wide = useWideScreen();
   const words = (

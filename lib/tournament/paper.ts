@@ -10,22 +10,12 @@ import {
   typeInto,
 } from "~/lib/quiz/input";
 
-/**
- * A test taken as on paper: the questions can be answered in any order.
- *
- * Typed answers are for number sense, which is written with a pen: an answer stays once it is
- * entered. Choices are for general math, where any answer can still change, as in a custom quiz. The
- * server has the same rule (`withChanges` in handler.ts).
- */
+/** The server has the same rule (`withChanges` in handler.ts). */
 export interface PaperState {
   problems: MathProblem[];
-  /** Whether typed answers can change too, as in a custom quiz. */
   canChange: boolean;
-  /** One for each question, empty without an answer. */
   answers: string[];
-  /** Typed, but not entered yet. */
   drafts: Record<number, InputState | undefined>;
-  /** The question that the keys are for. Null once nothing is left to type. */
   active: number | null;
 }
 
@@ -34,7 +24,6 @@ export type PaperEvent =
   | { type: "choose"; index: number; letter: string }
   | { type: "enter" }
   | { type: "go"; index: number; box?: number }
-  /** To the next question (1) or the one before (-1) that can still be answered. */
   | { type: "move"; step: 1 | -1 };
 
 export const isChoice = ({ format }: MathProblem) =>
@@ -45,7 +34,6 @@ const canAnswer = (
   index: number,
 ) => canChange || isChoice(problems[index]) || !answers[index];
 
-/** The first question after this one that has no answer. After the last one it starts over. */
 const nextOpen = ({ answers }: PaperState, after: number) => {
   const later = answers.findIndex((answer, i) => i > after && !answer);
   const next = later < 0 ? answers.findIndex((answer) => !answer) : later;
@@ -54,7 +42,6 @@ const nextOpen = ({ answers }: PaperState, after: number) => {
 
 export const startPaper = (
   problems: MathProblem[],
-  /** From before, such as after leaving the page. */
   earlier: string[] = [],
   canChange = false,
 ): PaperState => {
@@ -74,7 +61,6 @@ export const startPaper = (
   };
 };
 
-/** Every answer starts from left to right. Turning around is for one question only. */
 export const draftOf = (
   { problems, drafts, answers }: PaperState,
   index: number,
@@ -89,12 +75,10 @@ const withAnswer = (state: PaperState, index: number, answer: string) => ({
   answers: state.answers.map((old, i) => (i === index ? answer : old)),
 });
 
-/** Enters what is typed, as if written with a pen. Half a fraction isn't an answer yet. */
 const settle = (state: PaperState): PaperState => {
   const { active, drafts, answers } = state;
   const draft = active === null ? undefined : drafts[active];
   if (active === null || !draft) return state;
-  // Only an answer that can change can be there already, and now it was wiped out.
   if (missingBox(draft) >= 0)
     return answers[active] ? withAnswer(state, active, "") : state;
   return {
@@ -132,7 +116,6 @@ export const paperReducer = (
       const isThere =
         "ABCDEFG".indexOf(letter) < (problems[index].choices?.length ?? 0);
       if (!isThere) return state;
-      // The same choice again takes it back, because skipping can be better than a guess.
       const answer = answers[index] === letter ? "" : letter;
       return { ...withAnswer(state, index, answer), active: index };
     }
@@ -165,7 +148,6 @@ export const paperReducer = (
   }
 };
 
-/** By question, counting from 0. */
 export type AnswerChanges = Record<number, string>;
 
 export const changesBetween = (
@@ -177,8 +159,8 @@ export const changesBetween = (
   );
 
 /**
- * The question that the time since the last step went to, or null if that can't be told yet: after
- * a choice, a student reads on, and the next choice says which question that was.
+ * After a choice, a student reads on, and only the next choice says which
+ * question that was.
  */
 export const workedOn = (before: PaperState, after: PaperState) => {
   const changed = after.answers.findIndex((x, i) => x !== before.answers[i]);

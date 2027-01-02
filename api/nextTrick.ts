@@ -4,7 +4,6 @@ import { useIsLocked } from "./lock";
 import { isDone, useBestScores } from "./scores";
 import { TrickSummary, useTricks } from "./tricks";
 
-/** The next one in the same drawer that isn't done, starting over at its end. */
 export const findNextTrick = (
   tricks: TrickSummary[],
   best: BestScores,
@@ -19,7 +18,6 @@ export const findNextTrick = (
   ].find(({ id }) => !isDone(best, id));
 };
 
-/** Undefined until the scores are known, and once the whole drawer is done. */
 export const useNextTrick = (trickId: number) => {
   const { data: tricks } = useTricks();
   const { data: best } = useBestScores();

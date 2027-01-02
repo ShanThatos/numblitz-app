@@ -1,5 +1,4 @@
-// What the pages read of a trick and of a drawer. In one place, because the app reads them
-// (api/tricks.ts) and the website's server reads them for it (lib/site/pageData.ts).
+// In one place, because the app and the website's server must read the same.
 
 export const TRICK_SUMMARY =
   "id,name,category_name,title,family,example,elementary,inside,section,short,for_members" as const;

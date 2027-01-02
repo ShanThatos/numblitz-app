@@ -29,12 +29,9 @@ const SignIn = () => (
   </View>
 );
 
-/** Who the account is for, and its settings. Scores are under Progress. */
 export function AccountScreen() {
   const router = useRouter();
   const { session, loading } = useSession();
-  // Back goes to the section before, or to a page such as the results of a quiz, which lead here to keep
-  // the score.
   const goBack = useGoBack("/");
   return (
     <SectionPage

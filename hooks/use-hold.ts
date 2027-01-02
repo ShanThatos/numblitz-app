@@ -3,7 +3,6 @@ import { Platform } from "react-native";
 
 const HOLD_TIME = 500;
 
-/** Runs `action` once a key was held down for a while. */
 export default function useHold(action?: () => void) {
   const latest = useRef(action);
   useEffect(() => {

@@ -15,16 +15,12 @@ import { Pressable, View } from "react-native";
 
 export interface SearchResult {
   trick: TrickSummary;
-  /** Why the trick fits, or nothing when only its name does. */
   why?: string;
   start?: string;
-  /** The tab that teaches it. */
   tab?: { part: number; label: string | null; problem: string | null };
 }
 
-/** The pages that teach what was typed, best first. */
 export const useTopicSearch = (tricks: TrickSummary[] | undefined) => {
-  // Until they are here, titles are found without them.
   const { data: topics } = useTopics();
   const entries = useMemo(
     () => topicEntries(tricks ?? [], topics ?? {}),

@@ -5,11 +5,10 @@ import type { PageData } from "./site/pageData";
 
 export const queryClient = new QueryClient();
 
-// The website's pages arrive with the tricks they show, so nobody waits for
-// them. They are loaded again in the background, in case they changed since.
+// `app/+html.tsx` writes it into the website's pages.
 if (Platform.OS === "web" && typeof window !== "undefined") {
   const { pageData } = window as { pageData?: PageData };
   for (const [key, value] of pageData ?? []) {
-    queryClient.setQueryData(key, value, { updatedAt: 0 });
+    queryClient.setQueryData(key, value);
   }
 }

@@ -60,7 +60,6 @@ const Row = ({
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric" });
 
-/** What can't be undone, so it asks once more in the same place. */
 const Danger = ({
   action,
   question,
@@ -232,7 +231,6 @@ const Student = ({
   );
 };
 
-/** What a parent can see and decide, without an account. */
 export function ParentPage({
   link,
   page: { until, students },

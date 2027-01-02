@@ -13,9 +13,6 @@ import { otherTestPage, TEST_PAGES, WITH_ANSWERS } from "~/lib/site/testPages";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
 import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
 
-// Plain HTML with the words of a page, for search engines and link previews that
-// don't run the app. Only `app/+html.tsx` uses it, on the server.
-
 const Lines = ({ lines = [] }: { lines?: string[] }) =>
   lines.map((line, i) => <p key={i}>{toPlainText(line)}</p>);
 

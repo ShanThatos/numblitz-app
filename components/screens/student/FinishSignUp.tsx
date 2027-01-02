@@ -5,7 +5,6 @@ import { Text } from "~/components/ui/Text";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 
-/** For a member whose parent hasn't said yes, or who has no name and grade yet. Tests need both. */
 export const FinishSignUp = () => {
   const router = useRouter();
   const { data } = useTournaments();

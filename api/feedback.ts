@@ -3,10 +3,8 @@ import { supabase } from "~/lib/clients";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-/** The longest the server keeps. */
 export const MOST_LETTERS = 1000;
 
-/** It is saved without the account, see the migration `add_feedback`. */
 export const useSendFeedback = () =>
   useMutation({
     mutationFn: async ({

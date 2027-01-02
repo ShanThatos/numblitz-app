@@ -54,13 +54,11 @@ const test80: PrintedTest = {
   subject: "number_sense",
   level: "middle",
   created_at: "2026-12-25T14:00:00Z",
-  // Most questions of a real test are one formula.
   questions: Array.from({ length: 80 }, (_, i) => KINDS[i % 10] ?? question()),
 };
 
 test.each([
   [{ format: "fraction", units: "" }, ["(fraction)"]],
-  // The question can take any form in the app, but paper asks for one.
   [
     { format: "mixed", units: "miles", any_form: true },
     ["miles", "(mixed number)"],
@@ -140,7 +138,6 @@ test("prints the steps after the key, or only the key without them", () => {
   const long = pagesOf(printKey(withSteps("$25 \\times 4 = 100$")));
   expect(long).toBeGreaterThan(short);
   expect(pagesOf(printAll(withSteps("$25 \\times 4 = 100$")))).toBe(long + 2);
-  // A step that can't be drawn doesn't cost the teacher the rest.
   const log = jest.spyOn(console, "error").mockImplementation();
   expect(pagesOf(printKey(withSteps("5 €")))).toBe(short);
   expect(log).toHaveBeenCalledTimes(80);
@@ -165,7 +162,6 @@ test("leaves questions without steps out of the solutions, and says so", () => {
   );
   expect(some.match(/Dothis/g)).toHaveLength(2);
   expect(some).toContain("Theotheranswersareintheanswerkey.");
-  // They keep the numbers they have on the test.
   expect(some).toMatch(/5\..*37\./);
   const all = textOf(test80.questions.map(() => [{ steps: [step] }]));
   expect(all).not.toContain("Theotheranswers");
@@ -193,7 +189,6 @@ test("refuses what it can't draw, rather than leave it out", () => {
 test("fits a test on one sheet", () => {
   expect(printTest(test80)).toContain("/Count 2 ");
   expect(testCode(test80)).toBe("7F3A0");
-  // Smaller print makes room for more long questions.
   const long = Array.from({ length: 80 }, (_, i) =>
     question(i < 25 ? KINDS[3] : {}),
   );
@@ -201,7 +196,6 @@ test("fits a test on one sheet", () => {
 });
 
 test("never prints a number sense test on more than two pages", () => {
-  // Far more than any real test: every question has four lines.
   const longest = Array.from({ length: 80 }, () =>
     question({
       question:
@@ -211,7 +205,6 @@ test("never prints a number sense test on more than two pages", () => {
     }),
   );
   expect(printTest({ ...test80, questions: longest })).toContain("/Count 2 ");
-  // It starts with the normal text, and gets smaller only if it has to.
   const sizes = [0, 20, 50, 80].map((count) => {
     const questions = longest.map((x, i) => (i < count ? x : question()));
     return fitOnSheet(questions, 190)?.fit.size ?? 0;
@@ -223,7 +216,6 @@ test("never prints a number sense test on more than two pages", () => {
 
 test("says exactly where each part of the file is", () => {
   for (const file of [printTest(test80), printAll(test80)]) {
-    // One byte for each character, or the numbers would be wrong.
     // eslint-disable-next-line no-control-regex
     expect(file).toMatch(/^[\x00-\x7f]*$/);
     const start = Number(/startxref\n(\d+)/.exec(file)?.[1]);
@@ -254,7 +246,6 @@ test.each([
   const paper = sample as unknown as PrintedTest;
   expect(new Set(paper.questions.map((q) => q.question)).size).toBe(size);
   expect(paper.solutions?.filter((x) => x?.length)).toHaveLength(solved);
-  // It would say here which steps can't be drawn.
   const log = jest.spyOn(console, "error").mockImplementation();
   expect(printAll(paper)).toMatch(/\/Count [78] /);
   expect(log).not.toHaveBeenCalled();
@@ -273,12 +264,10 @@ const mathTest = (changes: Partial<Question> = {}): PrintedTest => ({
 test("prints a general math test on both sides of two sheets", () => {
   const file = printTest(mathTest());
   expect(file).toContain("/Count 4 ");
-  // Long choices take more lines, but none is left out.
   const long = choices.map(
     (x) => `${x} square centimeters in all of the boxes`,
   );
   expect(() => printTest(mathTest({ choices: long }))).not.toThrow();
-  // One page of letters, and no solutions, because these have no steps.
   expect(printKey(mathTest())).toMatch(/\/Count 1 /);
   expect(printAll(mathTest())).toMatch(/\/Count 5 /);
 });
@@ -312,7 +301,6 @@ test("prints a drawing on the test and in the solutions", () => {
   const solved = (test: PrintedTest) =>
     printAll({ ...test, solutions: test.questions.map(() => [{ steps }]) });
   expect(solved(drawn).length).toBeGreaterThan(solved(mathTest()).length + 200);
-  // A drawing that nobody can print must not be left out silently.
   drawn.questions[0].figure = {
     about: "?",
     items: [{ type: "text", at: [0, 0], text: "$\\unknown$" }],
@@ -350,7 +338,6 @@ test.each([
     .join(" ");
   box.mockRestore();
   expect(drawn).toContain(`Answer Key ${school} ${kind} Test Score`);
-  // Whoever finds the paper knows where it is from.
   expect(drawn).toContain("NumBlitz");
   expect(drawn.match(/numblitz\.app/g)?.length).toBeGreaterThan(1);
   expect(drawn).toContain(`${footer} 7F3A0, created`);

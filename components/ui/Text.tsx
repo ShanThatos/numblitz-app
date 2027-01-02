@@ -9,7 +9,6 @@ const FAMILIES = {
 };
 export type FontWeight = keyof typeof FAMILIES;
 
-/** For what cannot take a class name such as `font-bold`. */
 export const fontFamily = (weight: FontWeight = 400) => FAMILIES[weight];
 
 export function Text({ className, ...props }: TextProps) {

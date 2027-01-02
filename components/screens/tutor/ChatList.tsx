@@ -8,15 +8,12 @@ import { Pressable, ScrollView, View } from "react-native";
 import { NamesPlaceholder } from "./ChatPlaceholder";
 
 export interface ChatNamesProps {
-  /** The id of the conversation beside it, or null for a new one. */
   shown: string | null;
   onNew: () => void;
   onChoose: (id: string) => void;
-  /** Opens the page that asks whether to delete everything. */
   onClear: () => void;
 }
 
-/** A button for a new one, and all conversations, the newest first. */
 export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
   const { data, error } = useTutorChats();
   return (
@@ -80,7 +77,6 @@ export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
   );
 }
 
-/** Beside the conversation on a laptop. */
 export const ChatList = (props: ChatNamesProps) => (
   <ScrollView className="w-[288px] grow-0 border-r border-line bg-card">
     <ChatNames {...props} />

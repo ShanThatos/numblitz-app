@@ -1,6 +1,6 @@
 import { isCorrectAnswer } from "~/lib/answers";
 
-// The contest function in numblitz-server has the same cases.
+// Must match the cases of the contest function in numblitz-server.
 test.each([
   ["$.5$", "$.5$", true],
   ["$0.5$", "$.5$", false],
@@ -94,7 +94,6 @@ test.each([
 
 test.each([
   ["$24000$", true],
-  // 5% below and above 23,994.
   ["$22795$", true],
   ["$25193$", true],
   ["$22794$", false],

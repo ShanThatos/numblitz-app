@@ -1,11 +1,3 @@
-// Turns the explanations in content/lessons into the JSON that the app reads
-// from trick_pages.lesson, after checking the arithmetic in every line.
-//
-//   node scripts/lessons.js                       checks all of them
-//   node scripts/lessons.js lessons.json          also writes the JSON
-//   node scripts/lessons.js new.sql name name     writes a migration for these
-//
-// The form is described in content/lessons/README.md.
 const fs = require("node:fs");
 const path = require("node:path");
 require("sucrase/register/ts");
@@ -17,9 +9,6 @@ const problems = [];
 let trick = "";
 const complain = (message) => problems.push(`${trick}: ${message}`);
 
-// --- Reading ---------------------------------------------------------------
-
-/** Notation to LaTeX. [1] is a carried number, and $…$ is LaTeX already. */
 const tex = (source, prose = false) => {
   const result = source
     .split(/(\$[^$]+\$)/)
@@ -37,7 +26,6 @@ const tex = (source, prose = false) => {
     .join("")
     .replace(/⟦/g, "\\boxed{")
     .replace(/⟧/g, "}")
-    // Fractions with work in them are drawn large.
     .replace(/\\frac(?=\{[^{}]*[×+−])/g, "\\dfrac");
   if (!parseMathText(result)) complain(`can't draw "${source}"`);
   return result;
@@ -54,7 +42,6 @@ const split = (line, separator = " : ") => {
   return [line.slice(0, at).trim(), line.slice(at + separator.length).trim()];
 };
 
-/** The worked math of one step: "3 × 4 = 12 ; w 2 1 ; arcs 0-2" or "pairs 12-45". */
 const readStep = (source, rightToLeft) => {
   const step = { math: [] };
   for (const line of source.split(" ; ").map((line) => line.trim())) {
@@ -84,13 +71,11 @@ const readStep = (source, rightToLeft) => {
   return step;
 };
 
-/** "a:4" is a number that the mark a belongs to. */
 const readPart = (source) => {
   const [, on, text] = /^(?:([a-z]*):)?(.*)$/.exec(source);
   return { text, ...(on && { on }) };
 };
 
-/** The problem of a pattern: "a:4 b:2/5" has one box for the fraction, "a:5/b:9" one for each half. */
 const readPattern = (source) => ({
   numbers: source.split(" ").map((part) => {
     if (part.startsWith("^")) return { text: part.slice(1), isRaised: true };
@@ -103,7 +88,6 @@ const readPattern = (source) => ({
   marks: [],
 });
 
-/** "a below : Add to 10", or "b above > : 1 less" with an arrow to the last number. */
 const readMark = (source) => {
   const [where, label] = split(source);
   const found = /^([a-z]) (above|below)( >)?$/.exec(where);
@@ -124,7 +108,6 @@ const patternText = ({ numbers }) =>
     )
     .join("");
 
-/** The pattern has to show the problem beside the steps, or how it starts. */
 const checkPattern = ({ pattern, picture, source = "" }) => {
   const shown = patternText(pattern);
   const problem = source.replace(/[{}\s]/g, "");
@@ -149,7 +132,6 @@ const checkPattern = ({ pattern, picture, source = "" }) => {
   }
 };
 
-/** Fills the answer's boxes with the digits that the steps write. */
 const addTiles = (worked, rightToLeft) => {
   const steps = worked.steps.filter((step) => step.written);
   const all = steps.map((step) => step.written);
@@ -284,7 +266,6 @@ const read = (source) => {
       else if (key === "-") {
         const step = readStep(rest, section.rightToLeft);
         const last = worked.steps.at(-1);
-        // The first "-" after a step in words belongs to it.
         if (worked === section) {
           Object.assign(last, step, { math: [...last.math, ...step.math] });
         } else worked.steps.push(step);
@@ -294,11 +275,8 @@ const read = (source) => {
   return lesson;
 };
 
-// --- Checking --------------------------------------------------------------
-
 class CannotTell extends Error {}
 
-/** The number that a formula stands for. */
 const evaluate = (nodes) => {
   let at = 0;
   const peek = () => nodes[at];
@@ -313,7 +291,6 @@ const evaluate = (nodes) => {
   };
 
   const number = () => {
-    // Digits, perhaps with an exponent, a base or repeating digits at the end.
     let digits = "";
     while (at < nodes.length) {
       const node = peek();
@@ -408,7 +385,6 @@ const evaluate = (nodes) => {
         return evaluate([node.base]) ** evaluate(node.sup);
       default: {
         const value = number();
-        // A mixed number, such as 3 1/2.
         if (peek()?.type === "frac") return value + single();
         return value;
       }
@@ -540,7 +516,6 @@ const HELPERS = {
     }, ""),
   polygonal: (s, n) => ((n * (n - 1)) / 2) * (s - 2) + n,
   mixed: (a, b, c) => a + b / c,
-  /** (ax + b)(cx + d) without brackets. */
   expand: (a, b, c, d) =>
     [
       [a * c, "x^2"],
@@ -562,7 +537,6 @@ const checkWorked = (worked) => {
   const { problem, steps } = worked;
   for (const step of steps) step.math.forEach(checkLine);
   const name = plain(problem);
-  // An estimate, such as ≈ 24000, only has to be as close as contests ask.
   const isEstimate = worked.answer.includes("≈");
   const answer = worked.answer.replace(/≈\s*/, "");
   const isAnswer = (value, given) =>
@@ -575,7 +549,6 @@ const checkWorked = (worked) => {
       ? valueOf(parseTex(answerFormula[0]))
       : undefined;
   if (worked.check) {
-    // A check gives a number or a text.
     const names = Object.keys(HELPERS);
     const value = new Function(...names, `return (${worked.check});`)(
       ...Object.values(HELPERS),

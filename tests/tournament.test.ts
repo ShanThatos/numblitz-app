@@ -210,7 +210,6 @@ test("goes over every question, with the misses and the slowest ones", () => {
   const all = questionsOf(review);
   expect(all.map(({ mark }) => mark)).toEqual(review.marks);
   expect(slowestOf(all).map(({ number }) => number)).toEqual([4, 2, 1, 5]);
-  // Tests from before we counted the time.
   expect(slowestOf(questionsOf({ ...review, seconds: [] }))).toEqual([]);
   const misses = all.filter(isMiss);
   expect(misses.map(({ number, trick }) => [number, trick])).toEqual([

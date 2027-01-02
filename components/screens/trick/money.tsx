@@ -13,7 +13,6 @@ interface Share {
   fill?: string;
 }
 
-/** A whole amount of money, cut into parts, with the name of each part below. */
 const Shares = ({ shares }: { shares: Share[] }) =>
   shares.map(({ width, amount, name, fill = WHITE }, i) => {
     const x = shares.slice(0, i).reduce((sum, part) => sum + part.width, 10);
@@ -42,7 +41,6 @@ const Shares = ({ shares }: { shares: Share[] }) =>
     );
   });
 
-/** What 100 dollars at 50% are after 1, 2 and 3 years: simple interest, and what compound adds. */
 const YEARS = [
   { simple: 50, extra: 0 },
   { simple: 100, extra: 25 },

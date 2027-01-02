@@ -11,7 +11,6 @@ import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-/** A competition test, once the results are out. The results page itself has the ranks. */
 export default function TournamentReviewScreen() {
   useStatusBar("page");
   const { entry } = useLocalSearchParams<{ entry: string }>();

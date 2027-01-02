@@ -38,7 +38,6 @@ const app = () => (
   </QueryClientProvider>
 );
 
-/** Each request for problems waits here until the test answers it. */
 let requests: { url: string; answer: (question: string) => void }[] = [];
 
 beforeEach(() => {

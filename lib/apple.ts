@@ -13,10 +13,6 @@ export const isCanceled = (error: unknown) =>
 export const usesApple = (user?: User) =>
   user?.app_metadata.providers?.includes("apple") ?? false;
 
-/**
- * Has Apple confirm the person, then ends their link to NumBlitz, so that Apple
- * treats their next account as new. Only "canceled" is the person's own choice.
- */
 export const disconnectApple = async (): Promise<
   "disconnected" | "canceled" | "failed"
 > => {

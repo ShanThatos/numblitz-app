@@ -8,11 +8,8 @@ import { DEEP, INK, Label, Picture, WHITE } from "./drawing";
 const SIZE = 28;
 const FRACTION_SIZE = 23;
 const LABEL_SIZE = 17;
-/** From the numbers to the line that joins some of them. */
 const STEM = 16;
-/** For a label and the space around it. */
 const LABEL_ROOM = 25;
-/** Of half a fraction. */
 const HALF = 40;
 const BAR = 13;
 
@@ -27,7 +24,6 @@ interface Placed extends PatternPart {
 const isSign = (text: string) => /^[^\d]+$/.test(text);
 const widthOf = (text: string, size: number) => text.length * size * 0.62;
 
-/** Puts the numbers in a row whose middle is at a height of 0. */
 const placeNumbers = ({ numbers }: LessonPattern) => {
   const parts: Placed[] = [];
   const bars: { x: number; y: number; width: number; isOnDark: boolean }[] = [];
@@ -39,7 +35,6 @@ const placeNumbers = ({ numbers }: LessonPattern) => {
         ...[top, bottom].map(({ text }) => widthOf(text, FRACTION_SIZE)),
       );
       const width = Math.max(on ? 46 : 42, inner + 18);
-      // A fraction in one box is closer together than one with a box for each half.
       const height = on ? 30 : HALF;
       const middle = on ? 18 : (HALF + BAR) / 2;
       if (on) parts.push({ text: "", on, x, y: 0, width, height: 80, size: 0 });
@@ -68,10 +63,6 @@ const placeNumbers = ({ numbers }: LessonPattern) => {
   return { parts, bars, width: x - 5 };
 };
 
-/**
- * How to recognize a problem that a trick works on: the problem, with lines between the digits or
- * numbers that belong together. Those with a line above them are dark.
- */
 export const Pattern = ({ pattern }: { pattern: LessonPattern }) => {
   const { parts, bars, width } = placeNumbers(pattern);
   const rowTop = Math.min(...parts.map(({ y, height }) => y - height / 2));
@@ -132,7 +123,6 @@ export const Pattern = ({ pattern }: { pattern: LessonPattern }) => {
     >
       {parts.map((part, i) => {
         const { x, y, width: w, height: h, size, text, on } = part;
-        // The numbers of a fraction in one box have the color for that box.
         const box = on
           ? part
           : parts.find(

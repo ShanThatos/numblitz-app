@@ -8,10 +8,6 @@ import { Text } from "~/components/ui/Text";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
-/**
- * Where "Stop these emails" leads. Opening it is enough to stop them, so that one press does it.
- * Nobody needs to be signed in here.
- */
 export default function TournamentMailStopScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const { stopped, change } = useMail(token);

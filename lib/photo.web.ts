@@ -8,7 +8,6 @@ const QUALITY = 0.85;
 
 type Picture = ImageBitmap | HTMLImageElement;
 
-/** Makes it smaller. It also leaves out where and when the photo was taken. */
 const drawAnew = (image: Picture): Photo => {
   const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
@@ -72,7 +71,6 @@ export const choosePhoto = () =>
     input.click();
   });
 
-/** Calls back with each picture that is pasted. Returns how to stop. */
 export const onPastedPhoto = (take: (photo: Promise<Photo>) => void) => {
   const paste = (event: ClipboardEvent) => {
     const file = [...(event.clipboardData?.files ?? [])].find((x) =>

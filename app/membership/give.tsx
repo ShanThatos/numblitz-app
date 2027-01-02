@@ -193,7 +193,6 @@ const Give = () => {
   );
 };
 
-/** For the owner: the full membership for free, for anyone and for as long as wanted. */
 export default function GiveScreen() {
   const { session, loading } = useSession();
   return (

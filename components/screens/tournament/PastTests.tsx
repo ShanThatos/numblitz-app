@@ -11,16 +11,13 @@ interface PastTest {
   score: number;
 }
 
-/** The latest tests. Each opens its questions, answers and solutions. */
 export const PastTests = ({
   title,
   tests,
   shown: first = 5,
 }: {
   title: string;
-  /** Newest first. */
   tests: PastTest[];
-  /** More would push the rest of the page out of sight. */
   shown?: number;
 }) => {
   const [isAll, setIsAll] = useState(false);

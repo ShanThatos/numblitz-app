@@ -6,15 +6,10 @@ import type { Trick } from "~/api/tricks";
 export interface PageHead {
   title: string;
   description: string;
-  /** The one address of this page, for search engines. */
   path: string;
-  /** Whether search engines may list it. */
   isListed: boolean;
 }
 
-// Every title is "Name: what it is | NumBlitz", or only "Name | NumBlitz". The
-// name comes first, because a tab shows little more, and it is the one that the
-// bar, the links and the page itself use. What follows the colon is for searches.
 const HOME: PageHead = {
   title: "Learn: Competition Math, Number Sense & Mental Math | NumBlitz",
   description:
@@ -53,7 +48,6 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
       "Type a competition math problem or add a photo. The AI tutor guides students to the answer with small questions and drawings, and explains the ideas.",
     isListed: true,
   },
-  // Unlisted until people can pay.
   "/membership": {
     title: "Membership | NumBlitz",
     description:
@@ -65,7 +59,6 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     description: "The terms of the NumBlitz membership.",
     isListed: false,
   },
-  // Both are about whoever uses this device.
   "/tests": {
     title: "Tests | NumBlitz",
     description:
@@ -102,7 +95,6 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
   },
 };
 
-/** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {
   "/sign-in": "Sign In",
   "/tournament/join": "Compete",
@@ -137,7 +129,6 @@ const innerPageName = (path: string) =>
     ? "Quiz Results"
     : (INNER_PAGES[path] ?? "Page Not Found");
 
-/** The addresses that search engines may list, apart from the tricks. */
 export const LISTED_PATHS = [
   HOME.path,
   ...Object.keys(PAGES).filter((path) => PAGES[path]?.isListed),
@@ -148,10 +139,8 @@ export const siteUrl = (path: string) =>
 
 const TRICK = /^\/practice\/[^/]+\/([\w-]+)(\/quiz)?$/;
 
-/** The name of the trick that a page is about. */
 export const trickNameIn = (pathname: string) => TRICK.exec(pathname)?.[1];
 
-/** `trick` is null when there is no such trick, and undefined until it is known. */
 export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
   const path = pathname.replace(/(.)\/$/, "$1");
   const match = TRICK.exec(path);
@@ -172,7 +161,6 @@ export const pageHead = (pathname: string, trick?: Trick | null): PageHead => {
       isListed,
     };
   }
-  // The lists of categories were here. They lead to the home page now.
   if (path === "/" || /^\/practice(\/[^/]+)?$/.test(path)) return HOME;
   const page = PAGES[path];
   if (page) return { ...page, path };

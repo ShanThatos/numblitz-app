@@ -22,17 +22,11 @@ import { Link, Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
 
 interface Change {
-  /** The address until now. */
   email: string;
   next: string;
-  /** The code from that address, once it was right. The page then waits for the one from the new address. */
   first?: { id: string; code: string };
 }
 
-/**
- * Changes the parent's email, for competitions and the tutor. The code from the current address keeps a
- * student from doing it alone. The one from the new address keeps our emails about a child from strangers.
- */
 export default function ParentEmailScreen() {
   const router = useRouter();
   const client = useQueryClient();
@@ -82,7 +76,6 @@ export default function ParentEmailScreen() {
         parent={ACCOUNT}
       >
         <CodeStep
-          // The second code starts with an empty box.
           key={first ? "new" : "current"}
           to={{ email: first ? next : email }}
           id={sent.id}

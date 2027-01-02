@@ -90,7 +90,6 @@ const Card = ({
   </View>
 );
 
-/** A step in words, with what it does to one problem. */
 export const StepRow = ({
   number,
   step,
@@ -100,7 +99,6 @@ export const StepRow = ({
   number: number;
   step: LessonStep;
   problem: string;
-  /** Puts the words and the work side by side. */
   wide?: boolean;
 }) => (
   <View className="flex-row gap-3">
@@ -123,7 +121,6 @@ export const StepRow = ({
   </View>
 );
 
-/** Each step in words, beside what it does to one problem. */
 export function StepsCard({ worked }: { worked: WorkedProblem }) {
   const { problem, given, steps, answer } = worked;
   const roomy = useRoomyCards();
@@ -160,7 +157,6 @@ export function StepsCard({ worked }: { worked: WorkedProblem }) {
   );
 }
 
-/** Another problem, worked out with the same steps. */
 export function ExampleCard({
   worked,
 }: {

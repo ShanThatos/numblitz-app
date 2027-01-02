@@ -8,16 +8,11 @@ import {
 import { parseMathText } from "~/lib/math";
 import { Figure, FigureColor } from ".";
 
-// Places everything in a drawing, for the screen and for paper. Lengths are in em, so 1 is the size of
-// the text. x goes to the right and y down, both from the top left corner.
-
 type Point = [x: number, y: number];
 
 export interface Stroke {
   path: string;
-  /** Of the line. 0 for a shape that is filled. */
   width: number;
-  /** How long the dashes and the gaps between them are. */
   dash?: number;
   ink: "line" | "faint" | "shade";
   color?: FigureColor;
@@ -25,7 +20,6 @@ export interface Stroke {
 
 export interface Label {
   box: Box;
-  /** Where it starts, and its baseline. */
   x: number;
   y: number;
   color?: FigureColor;
@@ -34,7 +28,6 @@ export interface Label {
 export interface Drawing {
   width: number;
   height: number;
-  /** In the order to draw them. All labels come on top. */
   strokes: Stroke[];
   labels: Label[];
 }
@@ -44,16 +37,13 @@ const LINE = 0.09;
 const THIN = 0.05;
 const THICK = 0.17;
 const DOT = 0.26;
-/** Between a line and its label. */
 const GAP = 0.3;
 const CORNER = 0.7;
 const ANGLE = 1.25;
 const MARK = 0.32;
 const ARROW = 0.6;
 const EDGE = 0.12;
-/** The shortest piece of a grid line that stays beside a label. */
 const STUB = 0.5;
-/** How high the letters without a tail are, on average. */
 const LETTERS = 0.7;
 
 const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]];
@@ -70,7 +60,6 @@ const middle = (a: Point, b: Point): Point => [
   (a[0] + b[0]) / 2,
   (a[1] + b[1]) / 2,
 ];
-/** In degrees, counterclockwise from the right. y goes down. */
 const toward = (degrees: number): Point => [
   Math.cos((degrees * Math.PI) / 180),
   -Math.sin((degrees * Math.PI) / 180),
@@ -105,7 +94,6 @@ const arcPath = (center: Point, radius: number, from: number, to: number) => {
 const circlePath = (center: Point, radius: number) =>
   `M${arcPath(center, radius, 0, 360)}Z`;
 
-/** Text and formulas on one line. */
 const textBox = (source: string, weight: MathWeight, font: MathFont): Box => {
   const line = parseMathText(source, weight, font);
   if (!line) throw new Error(`can't draw "${source}"`);
@@ -138,7 +126,6 @@ const textBox = (source: string, weight: MathWeight, font: MathFont): Box => {
   };
 };
 
-/** The pieces of a line that are outside of these circles, so that empty dots stay empty. */
 const cutOut = (a: Point, b: Point, holes: Point[]): [Point, Point][] => {
   const whole = length(minus(b, a));
   const way = unit(minus(b, a));
@@ -158,7 +145,6 @@ const cutOut = (a: Point, b: Point, holes: Point[]): [Point, Point][] => {
   return pieces.map(([from, to]) => [moved(a, way, from), moved(a, way, to)]);
 };
 
-/** The pieces of a line that aren't behind this label, so that a grid doesn't run through letters. */
 const cutBehind = (
   a: Point,
   b: Point,
@@ -191,7 +177,6 @@ const pointsIn = (item: Figure["items"][number]): Point[] => {
     [x - r, y - r],
     [x + r, y + r],
   ];
-  /** The ends, and where it is highest, lowest and so on. */
   const alongArc = (center: Point, r: number, from: number, to: number) =>
     [from, to, ...[-360, -270, -180, -90, 0, 90, 180, 270, 360, 450, 540]]
       .filter((x) => x >= Math.min(from, to) && x <= Math.max(from, to))
@@ -227,7 +212,6 @@ const pointsIn = (item: Figure["items"][number]): Point[] => {
   }
 };
 
-/** Fails if something in it can't be drawn. */
 export const layoutFigure = (
   { items, size = MOST }: Figure,
   weight: MathWeight = 500,
@@ -246,7 +230,6 @@ export const layoutFigure = (
     ((right - left) * scale) / 2,
     ((top - bottom) * scale) / 2,
   ];
-  /** The arcs that are drawn so far. Those side by side get different sizes, to look like two angles. */
   const arcs: { corner: Point; radius: number; ways: number[] }[] = [];
   const holes = items.flatMap((item) =>
     item.type === "dot" && item.open ? [at(item.at)] : [],
@@ -256,7 +239,6 @@ export const layoutFigure = (
   const labels: Label[] = [];
   const thinLines: { stroke: Stroke; pieces: [Point, Point][] }[] = [];
   let corners: Point[] = [];
-  /** Of the item that is being drawn. */
   let color: FigureColor | undefined;
   const cover = (...points: Point[]) => {
     corners = [...corners, ...points];
@@ -272,14 +254,12 @@ export const layoutFigure = (
   };
   const label = (source: string, place: (box: Box) => Point) => {
     const box = textBox(source, weight, font);
-    // The middle of the label.
     const [x, y] = place(box);
     const start = x - box.width / 2;
     const base = y + (box.height - box.depth) / 2;
     labels.push({ box, x: start, y: base, ...(color && { color }) });
     cover([start, base - box.height], [start + box.width, base + box.depth]);
   };
-  /** How far the middle of a label must be from a point in this direction, to stay clear of it. */
   const reach = ({ width, height, depth }: Box, [x, y]: Point) =>
     (Math.abs(x) * width + Math.abs(y) * (height + depth)) / 2;
   const arrow = (from: Point, to: Point, width: number) => {
@@ -303,7 +283,6 @@ export const layoutFigure = (
         const width =
           item.look === "thick" ? THICK : item.look === "thin" ? THIN : LINE;
         const last = points.length - 1;
-        // The line ends inside its arrow, so that the tip is sharp.
         if (item.arrows)
           points[last] = arrow(points[last - 1], points[last], width);
         if (item.arrows === "both")
@@ -376,7 +355,6 @@ export const layoutFigure = (
         const [p, q, r] = item.points.map(at);
         const [a, b] = [minus(p, q), minus(r, q)];
         const from = degreesOf(a);
-        // The angle that is below 180°.
         const turn = ((((degreesOf(b) - from + 180) % 360) + 360) % 360) - 180;
         const ways = [a, b].map((x) => Math.round(degreesOf(x) + 360) % 360);
         const beside = arcs.filter(
@@ -396,7 +374,6 @@ export const layoutFigure = (
         draw(`M${arcPath(q, radius, from, from + turn)}`, { width: 0.07 });
         const way = toward(from + turn / 2);
         label(item.text, (box) => {
-          // In a narrow angle the text needs to be further out, where there is room for it.
           const half = (Math.abs(turn) / 2) * (Math.PI / 180);
           const across =
             Math.max(
@@ -432,7 +409,6 @@ export const layoutFigure = (
       case "side": {
         const [p, q] = item.points.map(at);
         const [x, y] = unit(minus(q, p));
-        // On the right of the way. y goes down here.
         const out: Point = [-y, x];
         label(item.text, (box) =>
           moved(middle(p, q), out, GAP + reach(box, out)),

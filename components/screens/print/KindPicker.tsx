@@ -13,7 +13,6 @@ const KINDS: { key: PrintKind; title: string; note: string }[] = [
   { key: "quiz", title: "Custom Quiz", note: "Up to 5 topics" },
 ];
 
-/** What to print: the same three things as on the Tests page. */
 export const KindPicker = ({
   value,
   onChange,

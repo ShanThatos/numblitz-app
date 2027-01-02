@@ -38,12 +38,10 @@ const TextLink = ({
   </Pressable>
 );
 
-/** Under each step before the yes, which has no other way out. */
 const WayOut = ({
   isOlder,
   onSignOut,
 }: {
-  /** An older account has something to delete, which its settings can do. */
   isOlder: boolean;
   onSignOut: () => void;
 }) => (
@@ -59,12 +57,11 @@ const WayOut = ({
       )}
       <PrivacyLink />
     </View>
-    {/* The settings stay closed to a new account, and Apple wants this in the app (rule 5.1.1). */}
+    {/* Apple's rule 5.1.1 asks for this in the app. */}
     {!isOlder && <DeleteAccount onDeleted={onSignOut} />}
   </View>
 );
 
-/** A parent who just signed in with their own address has no second code to type. */
 const SameAddress = ({
   id,
   onAgreed,
@@ -106,10 +103,6 @@ const SameAddress = ({
   );
 };
 
-/**
- * Opens by itself after the first sign-in. The law lets us save nothing about a child before the yes but
- * what it takes to ask for it, so the name and grade come last.
- */
 export default function AskParentScreen() {
   const goBack = useGoBack("/");
   const client = useQueryClient();
@@ -117,19 +110,13 @@ export default function AskParentScreen() {
   const profile = useProfile();
   const yes = useParentsYes({ isWatching: true });
   const [email, setEmail] = useState("");
-  /**
-   * An adult who uses the account alone gets the same email and code, always at the account's own address
-   * (the owner's wishes). The server sends it nowhere else.
-   */
   const [isAdult, setIsAdult] = useState(false);
-  /** To send it to another address. */
   const [isChanging, setIsChanging] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState("");
   const [isLeaving, setIsLeaving] = useState(false);
 
   const refresh = () => client.invalidateQueries({ queryKey: ["parents-yes"] });
-  /** The tutor, tests and competitions open with it too. */
   const onAgreed = () => void client.invalidateQueries();
   const parent = yes.data?.state === "none" ? yes.data.email : null;
   const known = parent ?? (isAdult ? session?.user.email : null);
@@ -216,7 +203,6 @@ export default function AskParentScreen() {
         hasBack={false}
       >
         <CodeStep
-          // A new code starts with an empty box.
           key={id}
           to={{ email: to }}
           id={id}

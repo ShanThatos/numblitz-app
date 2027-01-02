@@ -39,22 +39,15 @@ import { Block, draw, Item, SANS, typeset } from "./typeset";
 
 import type { Trick } from "~/api/tricks";
 
-// The explanations of topics, made for paper: each topic starts a page and is read straight down, across
-// the whole width. A part has its formula, one example worked out step by step with the words beside the
-// math, and below that a row of shorter examples. A topic is drawn as large as its pages allow.
-
 const TEXT = 10;
 const PALE = 0.94;
-/** Words that matter less. */
 const SOFT = 0.35;
 const HAIR = 0.8;
 const COLUMN_GAP = 26;
 
 interface Piece {
   height: number;
-  /** Room below it, unless its page ends there. */
   gap: number;
-  /** Whether the next piece must be on the same page. */
   keep?: boolean;
   draw: (pdf: Pdf, x: number, y: number) => void;
 }
@@ -100,7 +93,6 @@ const textPiece = (
   );
 };
 
-/** Small headings, such as "Tip". */
 const title = (text: string, width: number) =>
   textPiece(text, width, { size: 10.5, weight: 600, gap: 4, keep: true });
 
@@ -110,7 +102,6 @@ const heightOf = (pieces: Piece[]) =>
     0,
   );
 
-/** Pieces, one below another, that stay together. */
 const stack = (pieces: Piece[], options: { gap?: number } = {}) =>
   piece(
     heightOf(pieces),
@@ -124,7 +115,6 @@ const stack = (pieces: Piece[], options: { gap?: number } = {}) =>
     options,
   );
 
-/** Side by side, from the same height or around the same middle. */
 const beside = (
   parts: { piece: Piece; x: number }[],
   { gap = 8, isMiddle = false } = {},
@@ -147,7 +137,6 @@ const beside = (
 const columnWidth = (width: number, columns: number) =>
   (width - COLUMN_GAP * (columns - 1)) / columns;
 
-/** Rows of things that start at the same height. */
 const grid = <T>(
   items: T[],
   columns: number,
@@ -178,7 +167,6 @@ const onPale = (inner: Piece, width: number, inset: number, gap = 12) =>
     { gap },
   );
 
-/** The largest size, up to `most`, at which text stays on one line. */
 const fitting = (text: string, width: number, most: number, least = 7) => {
   let size = most;
   while (size > least && write(text, 9999, { size }).width > width) size -= 0.5;
@@ -198,7 +186,6 @@ const centered = (
     ...style,
   });
 
-/** Cells beside each other, each with its middle in its share of the width. */
 const cells = (
   texts: string[],
   width: number,
@@ -243,7 +230,6 @@ const cells = (
   );
 };
 
-/** Rows with a thin line between them. */
 const rows = (list: Piece[], width: number): Piece[] =>
   list.map((row, i) =>
     piece(
@@ -355,7 +341,6 @@ const CHARTS: Partial<Record<string, (width: number) => Piece[]>> = {
     ),
 };
 
-/** One below each digit that turns into another. */
 const arrows = (count: number, width: number) =>
   piece(
     13,
@@ -373,11 +358,9 @@ const arrows = (count: number, width: number) =>
 const MOST_FORMULA = 330;
 const RIGHT_TO_LEFT = "Write the answer from right to left.";
 
-/** What the letters, parts and digits of a formula are, below it. */
 const formulaPiece = (section: LessonSection, width: number) => {
   const { formula, parts, letters, groups, rightToLeft } = section;
   const narrow = Math.min(width, MOST_FORMULA);
-  // Two stand evenly around the middle of the formula.
   const shares = parts?.map(([name, math]) =>
     parts.length === 2 ? 1 : Math.max(mathWidth(name), mathWidth(math), 2),
   );
@@ -468,7 +451,6 @@ const picturePiece = (
   return pieces.length ? stack(pieces) : null;
 };
 
-/** What the trick looks like at a glance: the formula, and a picture beside it. A pattern comes first. */
 const lead = (section: LessonSection, width: number): Piece[] => {
   const inset = 9;
   const { pattern } = section;
@@ -507,7 +489,6 @@ const lead = (section: LessonSection, width: number): Piece[] => {
 
 const CELL = 24;
 
-/** A rectangle cut into pieces, each its row times its column. */
 const areaBox = (
   { top, left, cells: inner }: NonNullable<LessonIdea["box"]>,
   width: number,
@@ -569,7 +550,6 @@ const idea = (
 
 const TILE = 14;
 
-/** The digits of the answer so far. The new ones are dark. */
 const tiles = (soFar: string) => {
   const list = parseSoFar(soFar).map(({ text, isNew }) => {
     const block = text
@@ -607,7 +587,6 @@ const tiles = (soFar: string) => {
 
 const ARC_SIZE = 12.5;
 
-/** The problem with arcs between the digits, or parts, that a step multiplies. */
 const arcProblem = (problem: string, pairs: [number[], number[]][]) => {
   const box = layoutProblem(problem);
   if (!box) return null;
@@ -627,7 +606,6 @@ const arcProblem = (problem: string, pairs: [number[], number[]][]) => {
       pdf.box({ ...box, shapes: others }, x, y + above, ARC_SIZE, 0.6);
       pdf.box({ ...box, shapes: used }, x, y + above, ARC_SIZE);
       pairs.forEach(([from, to], i) => {
-        // The second arc goes below, so that they don't cross.
         const start = above + (i ? 0.13 : -0.78) * ARC_SIZE;
         const bend = start + (i ? 0.65 : -0.8) * ARC_SIZE;
         const [a, b] = [middle(from), middle(to)];
@@ -642,7 +620,6 @@ const arcProblem = (problem: string, pairs: [number[], number[]][]) => {
 };
 
 const BADGE = 15;
-/** Where the words of a step start. */
 const INDENT = 24;
 
 const badge = (pdf: Pdf, number: number, x: number, middle: number) => {
@@ -654,7 +631,6 @@ const badge = (pdf: Pdf, number: number, x: number, middle: number) => {
   draw(pdf, block, x + BADGE / 2, top, "center", 1);
 };
 
-/** A step: its number, its words, what to write, and what that does to the answer. */
 const stepPiece = (
   step: LessonStep,
   number: number,
@@ -678,7 +654,6 @@ const stepPiece = (
       )
     : null;
   const asideHeight = asides.reduce((sum, x) => sum + x.height + 3, -3);
-  // Words and math share their first baseline.
   const texts = [words, math].filter((x) => x !== null);
   const first = Math.max(11, ...texts.map((x) => x.lines[0].baseline));
   const inner = Math.max(
@@ -709,7 +684,6 @@ const answerItems = (answer: string): Item[][] => [
   ["Answer:", { text: answer, weight: 700 }],
 ];
 
-/** The example that has every step in words. */
 const worked = (example: WorkedProblem, width: number): Piece[] => {
   const { problem, given, steps, answer } = example;
   const lines = steps.map((step, i) => stepPiece(step, i + 1, problem, width));
@@ -732,7 +706,6 @@ const worked = (example: WorkedProblem, width: number): Piece[] => {
   ];
 };
 
-/** Another problem of the same kind, whose steps are the same. */
 const shortExample = (
   { when, problem, given, steps, answer }: WorkedProblem & { when: string },
   width: number,
@@ -800,9 +773,7 @@ const table = (
   const columns = [4, 3, 2].find((n) => columnWidth(width, n) > widest) ?? 1;
   const own = columnWidth(width, columns);
   const fits = own > widest;
-  // The second part stands close to the first, so that the eye finds it.
   const middle = (fits ? first : Math.min(first, own * 0.6)) + 14;
-  // One below another in each column, as on the screen.
   const height = Math.ceil(list.length / columns);
   const lines = Array.from({ length: height }, (_, i) =>
     beside(
@@ -831,7 +802,6 @@ const LONG_PROBLEM = 15;
 
 interface Part {
   main: Piece[];
-  /** Can go on the next page, where the heading says what they belong to. */
   more: Piece[];
   heading: (isApart: boolean) => Piece;
 }
@@ -887,7 +857,6 @@ const readSection = (section: LessonSection, width: number): Part => {
   };
 };
 
-/** A page can say something new that paper can't show yet. The rest is still worth printing. */
 const readSafely = (section: LessonSection, width: number): Part[] => {
   try {
     return [readSection(section, width)];
@@ -902,7 +871,6 @@ const sectionName = (label: string, width: number) =>
 
 const BETWEEN_SECTIONS = 10;
 
-/** Where each piece goes. Everything of a part up to its worked example stays on one page if it can. */
 const paginate = (parts: Part[], first: number, others: number) => {
   const pages: { piece: Piece; y: number }[][] = [[]];
   let room = first;
@@ -925,7 +893,6 @@ const paginate = (parts: Part[], first: number, others: number) => {
     if (!fits(main) && !isEmpty() && heightOf(main) <= others) nextPage();
     if (fits(main)) place(main);
     else {
-      // Too long for any page, so it breaks between groups that belong together.
       const groups: Piece[][] = [[]];
       main.forEach((one, i) => {
         if (i && !main[i - 1].keep) groups.push([]);
@@ -949,12 +916,9 @@ const paginate = (parts: Part[], first: number, others: number) => {
   return pages;
 };
 
-/** From large print to the smallest that is still easy to read. */
 const SCALES = [1.12, 1.06, 1, 0.96, 0.92];
 const CODE_SIZE = 46;
-/** Where pages end, with some room above the footer. */
 const LAST = BOTTOM - 11;
-/** Where a topic that needs more pages goes on, below its name. */
 const GO_ON = NEXT_TOP + 24;
 
 type Topic = Pick<Trick, "name" | "category_name" | "title" | "lesson">;

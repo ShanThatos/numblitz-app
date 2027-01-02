@@ -62,7 +62,6 @@ test("changes the parent's email with a code from each address", async () => {
 
   screen.getByText("new@x.test");
   expect(mockFinish).not.toHaveBeenCalled();
-  // The box is empty again.
   await fireEvent.press(screen.getByText("Change Email"));
   expect(mockFinish).not.toHaveBeenCalled();
   await fireEvent.changeText(screen.getByLabelText("Code"), "654321");

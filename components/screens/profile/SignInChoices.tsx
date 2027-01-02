@@ -6,13 +6,7 @@ import { View } from "react-native";
 import AppleSignInButton from "./AppleSignInButton";
 import GoogleSignInButton from "./GoogleSignInButton";
 
-/** The same email address opens the same account, whichever one people choose. */
-export const SignInChoices = ({
-  to = ACCOUNT,
-}: {
-  /** Where the email code leads back to. */
-  to?: string;
-}) => (
+export const SignInChoices = ({ to = ACCOUNT }: { to?: string }) => (
   <View className="mx-auto w-full gap-3 sm:max-w-[340px]">
     <GoogleSignInButton />
     <AppleSignInButton />

@@ -44,7 +44,6 @@ const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
 
 const SIDE_WIDTH = 324;
-/** The number and the space around a question. */
 const AROUND_QUESTION = 58;
 
 const pointsFor = (points: Points) => [
@@ -70,7 +69,6 @@ const rulesFor = (
     ...(hasStars ? ["A star (*) means estimate: within 5% is right."] : []),
   ].join(" ");
 
-/** All question numbers, dark where there is an answer. */
 const Numbers = ({
   answers,
   active,
@@ -118,7 +116,6 @@ const Finish = ({
   onFinish,
 }: {
   kind: "Test" | "Quiz";
-  /** How many questions have no answer. */
   open: number;
   asking: boolean;
   onAsk: (asking: boolean) => void;
@@ -173,21 +170,15 @@ const Finish = ({
 interface TestPaperProps {
   title: string;
   problems: PaperProblem[];
-  /** Without them it's a custom quiz, where any answer can change. */
   points?: Points;
-  /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
-  /** Given before, to go on with them. */
   firstAnswers: string[];
-  /** Spent on each question before. */
   firstSeconds: number[];
   onAnswer: (changes: AnswerChanges, seconds: number[]) => void;
-  /** Called once. */
   onFinish: (seconds: number[]) => void;
   onLeave: () => void;
 }
 
-/** A test or custom quiz like one on paper: many questions at once, answered in any order. */
 export function TestPaper({
   title,
   problems,
@@ -216,7 +207,6 @@ export function TestPaper({
   const isAllChoices = problems.every(isChoice);
   const open = answers.filter((answer) => !answer).length;
 
-  /** Whether the numbers cover the questions. On a wide screen they stand beside them. */
   const [showsNumbers, setShowsNumbers] = useState(false);
   const [isAsking, setIsAsking] = useState(false);
 
@@ -247,7 +237,6 @@ export function TestPaper({
   const paper = useRef<ComponentRef<typeof View>>(null);
   const rows = useRef<(ComponentRef<typeof View> | null)[]>([]);
   const view = useRef({ top: 0, height: 0 });
-  /** Scrolls only when the question isn't in view, or when it was picked by its number. */
   const reveal = useCallback(
     (index: number, always = false, moves = true) => {
       if (!paper.current) return;
@@ -257,7 +246,6 @@ export function TestPaper({
         if (!room) return;
         const isInView = y >= top + 8 && y + height <= top + room - 8;
         if (isInView && !always) return;
-        // Leaves the questions that follow in view.
         const y0 = Math.max(0, y - Math.min(room / 5, 120));
         list.current?.scrollTo({ y: y0, animated: moves && !isStill });
       });
@@ -311,7 +299,6 @@ export function TestPaper({
   const columns = wide && listWidth >= 700 ? 2 : 1;
   const paperWidth = Math.min(listWidth - 16, columns === 2 ? 1080 : 700);
   const questionWidth = (paperWidth - 16) / columns - AROUND_QUESTION;
-  // Like the pages of a test: down the left side first, then down the right.
   const inColumn = columns === 1 ? problems.length : isAllChoices ? 5 : 10;
   const starts = (from: number, to: number, step: number) =>
     Array.from(
@@ -330,7 +317,6 @@ export function TestPaper({
       onLayout={({ nativeEvent }) => {
         const isFirst = !view.current.height;
         view.current.height = nativeEvent.layout.height;
-        // A test that goes on opens at the right place, without scrolling there.
         if (isFirst && active !== null) reveal(active, false, false);
       }}
       contentContainerClassName="items-center px-2 pb-3"
@@ -371,7 +357,6 @@ export function TestPaper({
                       <PaperQuestion
                         index={index}
                         problem={question}
-                        // One that is being changed is back in its boxes.
                         answer={
                           index === active && !isChoice(question)
                             ? ""

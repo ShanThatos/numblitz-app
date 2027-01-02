@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Platform } from "react-native";
 
-/**
- * On the website, "back" closes what covers the whole page, as people expect on
- * a phone, instead of leaving the page behind it. Gives what closes it by a
- * button, which goes back too, so that no extra step stays in the history.
- */
 export default function useBackCloses(open: boolean, onClose: () => void) {
   const close = useRef(onClose);
   useEffect(() => {
