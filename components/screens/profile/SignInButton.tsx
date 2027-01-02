@@ -1,12 +1,11 @@
 import { Text } from "~/components/ui/Text";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
-import { Image, ImageSource } from "expo-image";
-import { Pressable } from "react-native";
+import { Image, ImageSourcePropType, Pressable } from "react-native";
 
 interface SignInButtonProps {
   name: string;
-  logo: ImageSource;
+  logo: ImageSourcePropType;
   isPlainLogo?: boolean;
   loading: boolean;
   onPress: () => void;

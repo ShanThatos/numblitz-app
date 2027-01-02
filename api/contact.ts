@@ -4,6 +4,7 @@ import { supabase } from "~/lib/clients";
 export const useContact = () =>
   useQuery({
     queryKey: ["contact"],
+    staleTime: 60 * 60_000,
     queryFn: async () =>
       (
         await supabase
