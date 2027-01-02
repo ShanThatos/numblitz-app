@@ -92,7 +92,6 @@ test("asks for the parent's email, and nothing about the student before the yes"
   );
   await fireEvent.press(screen.getByText("Email the Code"));
   expect(mockAsk).toHaveBeenCalledWith("p@x.test", false);
-  // There is no way past it but signing out.
   expect(screen.queryByLabelText("Back")).toBeNull();
   expect(screen.queryByText("Account Settings")).toBeNull();
   await fireEvent.press(screen.getByText("Sign Out"));
@@ -113,7 +112,6 @@ test("an adult gets a code for their own email, and confirms their age with it",
   mockYes = { state: "none", email: null, waits: true };
   const page = await render(<AskParentScreen />);
   await fireEvent.press(screen.getByText("I’m Over 18 and Using It Myself"));
-  // Only the address of the account, which nobody can change here.
   screen.getByText("me@x.test");
   expect(screen.queryByLabelText(/Email/)).toBeNull();
   await fireEvent.press(screen.getByText("Email the Code"));
@@ -192,7 +190,6 @@ test("a parent turns the tutor off, and confirms before anything is deleted", as
   await render(<ParentPage link="l" page={PAGE} />);
   await fireEvent.press(screen.getByLabelText("AI math tutor"));
   expect(mockChange).toHaveBeenLastCalledWith({ tutor: false });
-  // There is nobody yet who could compete.
   expect(screen.queryByText("Emails About Competitions")).toBeNull();
   await fireEvent.press(screen.getByText("Delete Maya’s Account"));
   expect(mockChange).toHaveBeenCalledTimes(1);
@@ -216,7 +213,6 @@ test("the parent page says what a switch there can't do", async () => {
     ],
   };
   await render(<ParentPage link="l" page={page} />);
-  // An older yes was only to competitions.
   screen.getByText(/It needs your permission first/);
   expect(screen.queryByLabelText("AI math tutor")).toBeNull();
   await fireEvent.press(screen.getByText("Delete Maya’s Account"));

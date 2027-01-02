@@ -1,11 +1,3 @@
-// Sends today's code to iPhone apps that are already installed, or undoes that.
-//
-//   node scripts/ios/update.js send   (by .eas/workflows/update-app.yml)
-//   node scripts/ios/update.js undo   (by .eas/workflows/undo-app-update.yml)
-//
-// Both need a signed-in eas-cli, which Expo's workflows have. update-app.yml sends only main: from any
-// other branch it does everything except the last step. update-app-from-branch.yml sends the branch
-// that it runs on, for a tested commit that main has moved on from.
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");

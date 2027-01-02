@@ -9,24 +9,18 @@ import { View } from "react-native";
 import { Problem } from "./Problem";
 
 interface CodeStepProps {
-  /** Whom the code was sent to. */
   to: { email: string };
-  /** Of the code. */
   id: string;
-  /** What the button says. */
   action: string;
   onEntered: () => void;
   onNewCode: (id: string) => void;
-  /** Without it the code can go to no other address. */
   onChangeEmail?: () => void;
   changeAction?: string;
-  /** Sends another code. Without these two it is a code that signs in. */
   onSend?: () => Promise<{ id: string }>;
   onEnter?: (id: string, code: string) => Promise<unknown>;
   children: ReactNode;
 }
 
-/** Asks for the code from the email. */
 export const CodeStep = ({
   to,
   id,
@@ -93,7 +87,6 @@ export const CodeStep = ({
           forgetResult();
         }}
         onSubmitEditing={submit}
-        // Room for a space in the middle.
         maxLength={8}
         keyboardType="number-pad"
         inputMode="numeric"

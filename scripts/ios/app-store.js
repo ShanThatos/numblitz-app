@@ -1,11 +1,5 @@
-// Preloaded into eas-cli 28.5.0 by .eas/workflows/ios-app-store.yml.
-//
-// Expo can upload a build but can't send a version to Apple's review. This
-// signs in to Apple with the App Store Connect key saved in the Expo account
-// and prints what App Store Connect holds. With SUBMIT_VERSION and SUBMIT_BUILD
-// set, it first sends that build to review. SUBMIT_NOTE is the id of our note to
-// the reviewers: the migration let_apples_reviewers_sign_in explains it. With
-// SUBMIT_MEMBERSHIP the subscription goes to review with it. It prints no secrets.
+// It prints no secrets: the library's objects carry the private key they were
+// fetched with.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -15,15 +9,11 @@ const root = process.env.EAS_CLI_ROOT;
 const APP_ID = "6737863219";
 const SITE = "https://numblitz.app";
 
-// One folder for each screen size, named as Apple names it.
 const PICTURES = path.join(__dirname, "../../store/pictures");
 
-// The monthly membership, and the picture of its page that only reviewers see.
 const MEMBERSHIP_GROUP = "22764872";
 const MEMBERSHIP_PICTURE = path.join(__dirname, "../../store/membership.jpg");
 
-// The library's objects carry the private key they were fetched with, also when
-// nested inside another object's attributes. Print none of them.
 const withoutModels = (_, value) =>
   value && typeof value === "object" && "context" in value
     ? "(not shown)"
@@ -150,7 +140,6 @@ No ads. Topics and quizzes need no account.
 
 Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`;
 
-// Apple lets this one, above the description, change at any time.
 const PROMOTIONAL_TEXT =
   "Competition math for grades 3 to 8: mental math, concepts and endless new problems. For members: an AI math tutor, weekly competitions, and tests and quizzes to print.";
 
@@ -170,10 +159,8 @@ const NEW_AGE_RATING_ANSWERS = {
   userGeneratedContent: false,
 };
 
-// The weekly competitions, which are a small part of the app.
 const CONTESTS = "INFREQUENT_OR_MILD";
 
-// For what the library doesn't know, and to change one text without the others.
 async function send(context, method, path, data) {
   const response = await fetch(
     `https://api.appstoreconnect.apple.com/v1/${path}`,
@@ -310,7 +297,6 @@ async function withdrawWaiting(app) {
 }
 
 const PICTURE_TYPE = "subscriptionAppStoreReviewScreenshots";
-// The last three are for another try.
 const CAN_BE_SENT = [
   "PREPARE_FOR_SUBMISSION",
   "READY_FOR_REVIEW",
@@ -318,7 +304,6 @@ const CAN_BE_SENT = [
   "DEVELOPER_REJECTED",
 ];
 
-/** The subscription as Apple has it now. */
 async function readMembership(context) {
   const group = `subscriptionGroups/${MEMBERSHIP_GROUP}`;
   const products = await get(context, `${group}/subscriptions`);
@@ -340,7 +325,6 @@ async function readMembership(context) {
   };
 }
 
-// Where people can buy the subscription, for each way to pay.
 async function readSale(context, product) {
   const plans = await get(
     context,
@@ -361,7 +345,6 @@ async function readSale(context, product) {
   );
 }
 
-// Can't be undone.
 async function release(apple, context, versionString) {
   const app = await apple.App.infoAsync(context, { id: APP_ID });
   const version = (await app.getAppStoreVersionsAsync()).find(
@@ -383,13 +366,10 @@ async function release(apple, context, versionString) {
 const stateOf = (thing) =>
   thing?.attributes.state ?? thing?.attributes.assetDeliveryState?.state;
 
-/** Gives what has to be in the submission beside the app version. */
 async function prepareMembership(context) {
   const found = await readMembership(context);
   const { id } = found.product;
 
-  // Without a picture it can't be reviewed. One that isn't complete is from a
-  // try that broke off.
   if (stateOf(found.picture) !== "COMPLETE") {
     const bytes = fs.readFileSync(MEMBERSHIP_PICTURE);
     const type = PICTURE_TYPE;
@@ -441,10 +421,6 @@ async function prepareMembership(context) {
   });
 }
 
-/**
- * Makes the submission hold exactly these parts, whatever an earlier try left
- * there. Stops before anything is sent if Apple refuses one.
- */
 async function fillReview(context, review, parts) {
   const names = "appStoreVersion,subscriptionGroupVersion,subscriptionVersion";
   const isOf = (item, [name, { id }]) =>
@@ -528,7 +504,6 @@ async function submit(
   if (version.attributes.appStoreState === "READY_FOR_SALE") {
     throw new Error(`${versionString} is already live.`);
   }
-  // With the subscription someone releases it by hand, to look at everything first.
   await version.updateAsync({
     versionString,
     releaseType: SUBMIT_MEMBERSHIP ? "MANUAL" : "AFTER_APPROVAL",

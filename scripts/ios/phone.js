@@ -1,4 +1,3 @@
-// Drives an iPhone or iPad simulator through WebDriverAgent, the way a finger does.
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
@@ -19,12 +18,10 @@ class Phone {
     this.udid = udid;
     this.outDir = outDir;
     this.shots = 0;
-    // What was on the screen when it was last read.
     this.seen = [];
     this.spent = {};
   }
 
-  // Adds up where the time goes, by kind of request.
   async timed(kind, run) {
     const started = Date.now();
     try {
@@ -73,7 +70,6 @@ class Phone {
     return value;
   }
 
-  // The workflow starts WebDriverAgent on the simulator before this runs.
   async connect() {
     // The first start after a new simulator boots can take minutes.
     const started = Date.now();
@@ -122,7 +118,6 @@ class Phone {
     );
   }
 
-  // Starts the app without waiting for its screen.
   start() {
     simctl("launch", "--terminate-running-process", this.udid, BUNDLE);
   }
@@ -147,7 +142,6 @@ class Phone {
     }
   }
 
-  // Leaves the app for the home screen and opens it again, still running.
   async leaveAndReturn() {
     await this.call("POST", "/wda/homescreen", {});
     await sleep(3000);
@@ -159,7 +153,6 @@ class Phone {
     return simctl("spawn", this.udid, "launchctl", "list").includes(BUNDLE);
   }
 
-  // Everything on the screen as a flat list, in drawing order.
   async elements() {
     const read = () =>
       this.call(
@@ -219,7 +212,6 @@ class Phone {
     );
   }
 
-  // The smallest match is the text itself, not a box around it.
   pick(elements, wanted) {
     return elements
       .filter(
@@ -301,7 +293,6 @@ class Phone {
     });
   }
 
-  // As fast as two thumbs: a touch starts every `every` ms and lasts `lasting` ms, which must be less.
   async typeFast(elements, every, lasting) {
     await this.call("POST", `${this.session}/numblitz/touches`, {
       touches: elements.map(({ x, y, width, height }, i) => ({
@@ -317,7 +308,6 @@ class Phone {
     await this.tapElement(await this.find(wanted, timeout));
   }
 
-  // Copies a picture or text (`plaintext`) and pastes it with the menu that iOS shows.
   async paste(box, content, contentType) {
     await this.call("POST", `${this.session}/wda/setPasteboard`, {
       content: Buffer.from(content).toString("base64"),
@@ -331,7 +321,6 @@ class Phone {
     await this.tap("Paste", 15_000);
   }
 
-  // Of several with the same name, the one at the top.
   async tapFirst(wanted) {
     await this.find(wanted);
     const [first] = (await this.elements())
@@ -422,7 +411,6 @@ class Phone {
     return file;
   }
 
-  // With one finger, such as for a panel at the side.
   async swipeAcross(from, to, y = this.screen.height * 0.45) {
     await this.call("POST", `${this.session}/wda/dragfromtoforduration`, {
       fromX: from * this.screen.width,

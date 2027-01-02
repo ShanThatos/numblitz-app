@@ -1,9 +1,7 @@
 import { NativeModule, requireOptionalNativeModule } from "expo";
 
 type Sale =
-  | { state: "bought"; transaction: string }
-  // A parent still has to say yes on their own device.
-  | { state: "pending" | "canceled" };
+  { state: "bought"; transaction: string } | { state: "pending" | "canceled" };
 
 declare class StoreModule extends NativeModule<{
   onPurchase: (event: { transaction: string }) => void;

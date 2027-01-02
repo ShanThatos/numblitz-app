@@ -21,7 +21,6 @@ import { AppState, Platform } from "react-native";
 
 export { ErrorScreen as ErrorBoundary } from "~/components/screens/ErrorScreen";
 
-// Keeps the splash screen until the first page can be drawn.
 void SplashScreen.preventAutoHideAsync();
 
 function Screens() {
@@ -41,7 +40,6 @@ function Screens() {
     if (fontError) console.error(fontError);
     if (!isReady) return;
     void SplashScreen.hideAsync();
-    // The website's own, from app/+html.tsx.
     if (Platform.OS === "web") {
       document.getElementById("starting")?.remove();
       document.documentElement.classList.add("is-ready");

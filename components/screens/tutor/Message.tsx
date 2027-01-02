@@ -73,7 +73,6 @@ const SentPhoto = ({ photo: { type, data } }: { photo: Photo }) => {
   );
 };
 
-/** The words as typed: a lone $ or * is only that. */
 export const Said = ({
   text,
   hasPhoto,

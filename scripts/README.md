@@ -22,6 +22,30 @@ node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/
 
 `npm run lint` also runs `node scripts/check-styles.js`. NativeWind leaves out some of Tailwind's variants in the app without an error, such as `group-aria-checked:`, and this names them. `chosen:` and `focus-inside:` in `global.css` work in both.
 
+## Checking the live site
+
+`node scripts/healthcheck.js [group 0-4]` uses the site the way a visitor would, and never signs in or saves. It needs Playwright with Chromium, which isn't a dependency of this repo. `SITE=http://localhost:8081` in front checks a build before its release. It prints one line for each check and exits 1 if anything failed. BLOCKED means that this machine's network refused the address, so nothing was learned.
+
+The tricks are in 5 groups, one for each day. The problems of today's group are printed so that someone can work out their answers independently.
+
+## The iPhone test
+
+`node scripts/ios/test.js <simulator id> <folder for pictures>` uses the app on a simulator the way a learner would. The workflow `ios.yml` builds the app with `EXPO_PUBLIC_SUPABASE_API_URL=http://localhost:4010` and runs it. `backend.js` answers there: it passes tricks and problems through from production, and makes up everything about accounts.
+
+- `--part=1` or `--part=2` runs half of the checks, so that two Macs can share them.
+- `--only="search|dark"` runs the checks whose names match. Some need what an earlier one did: from "sign in" to "delete the account", from "a family signs up" to "delete the account with a parent's code", and the last five about updates.
+- `--only="every topic"` opens each page, which takes about 30 minutes.
+- `--time-limit` also lets a quiz run out of time, which takes 5 minutes.
+
+## The free samples
+
+`lib/print/samples/*.json` are the same for everyone, and their solutions don't follow later corrections of a trick, so make them again after a large change:
+
+1. A member's `POST /contest/prints` with `{ "subject": "math", "level": "elementary" }` makes a test, and with `{ "topics": [{ "name": "squares", "count": 5 }] }` a custom quiz.
+2. `GET /contest/prints?id=…` gives it with its solutions. Save that as `answer.json`.
+3. `node scripts/print-sample.js answer.json` writes the sample and prints a number for `tests/print.test.ts`.
+4. Read the whole PDF, and choose the questions in `lib/site/testPages.ts` again.
+
 ## Telling Bing
 
 `node scripts/tell-bing.js seen.json` sends the pages that changed and writes what each page says now. With `--dry` it only prints them. Without the file, every page counts as new. The workflow `tell-bing.yml` runs it once a day.

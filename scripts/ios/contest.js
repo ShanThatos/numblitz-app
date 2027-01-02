@@ -1,5 +1,3 @@
-// Competitions and practice tests for the app under test, in the shapes that
-// the function `contest` in numblitz-server gives. The student is made up.
 const crypto = require("node:crypto");
 
 const { ANGLES, BAR_GRAPH, CLOCK } = require("./figures");
@@ -62,8 +60,6 @@ const TRIANGLE = {
   ],
 };
 
-// Made up for this file, with choices of every width. No choice is used twice,
-// so that each can be found by its name.
 const MATH_QUESTIONS = [
   choice(
     "What is $15\\%$ of $80$?",
@@ -173,7 +169,6 @@ const ELEMENTARY_MATH_QUESTIONS = [
   },
 ];
 
-// What the server gives for a new one is one of our free samples.
 const SAMPLES = {
   number_sense: {
     elementary: require("../../lib/print/samples/elementary.json"),
@@ -193,18 +188,14 @@ const makePrint = ({ subject, level, topics, shuffled }) => ({
 });
 
 const state = {
-  // Newest last, and the files that the app stored for them.
   prints: [],
   printFiles: {},
-  // Whom we asked for the parent's yes, and whether it came.
   parent: null,
   hasAgreed: false,
-  // Set by saving the name and grade after the yes, as in the real one.
   student: null,
   member: false,
   areResultsOut: false,
   numberSense: [],
-  // By id.
   entries: {},
 };
 
@@ -276,7 +267,6 @@ const grade = ({ subject, questions, answers }) => {
   };
 };
 
-// Goes on with a test that was started, as the real one does.
 const start = (contest, subject) => {
   let entry = Object.values(state.entries).find(
     (x) => x.contest === contest && x.subject === subject && !x.isFinished,
@@ -313,7 +303,6 @@ const save = ({ entry: id, changes, seconds = [] }) => {
   const entry = state.entries[id];
   entry.seconds = seconds;
   for (const [index, answer] of Object.entries(changes)) {
-    // Number sense is written with a pen.
     if (entry.subject === "math" || !entry.answers[index])
       entry.answers[index] = answer;
   }
@@ -321,7 +310,6 @@ const save = ({ entry: id, changes, seconds = [] }) => {
   return entry;
 };
 
-// `getSolutions` asks the real server how to work out a problem.
 const review = async (entry, getSolutions) => {
   const isOut = !entry.contest || state.areResultsOut;
   const { score, ...rest } = grade(entry);
@@ -388,7 +376,6 @@ const progress = () => {
   };
 };
 
-/** Answers a request below /functions/v1/contest, or gives null. */
 const handle = async (
   route,
   { params, body, signedIn, token, getSolutions },

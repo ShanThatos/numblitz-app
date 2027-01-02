@@ -1,8 +1,4 @@
-// Stands between the app under test and the real services.
-//
-// Public reads (tricks, problems) pass through to production, so the app is
-// tested with what customers get. Everything about an account is made up here:
-// nothing in this file can write to production or read anyone's data.
+// Nothing in this file can write to production or read anyone's data.
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -24,8 +20,6 @@ const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 const LESSONS = path.join(__dirname, "../../build/update/lessons.json");
 const lessons = JSON.parse(fs.readFileSync(LESSONS, "utf8"));
 
-// So that the app is tried with this commit's explanations, before they are
-// in the database.
 const withOwnLesson = (row) =>
   row.lesson && lessons[row.name] ? { ...row, lesson: lessons[row.name] } : row;
 
@@ -51,36 +45,22 @@ const TOKEN = [
 const state = {
   profile: null,
   scores: [],
-  // Whether the next sign-in is the first one of its account.
   isNewAccount: true,
-  // The best scores that the account took over from the device, by trick id.
   deviceScores: {},
   accountsDeleted: 0,
-  // Every set of problems given to the app, newest last.
   quizzes: [],
-  // Everything the app searched for.
   searches: [],
-  // Set to a list of problems to give the app those for its next quiz.
   nextProblems: null,
-  // Milliseconds to hold back lists of tricks, as a slow connection would.
   delay: 0,
-  // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
   oldestApp: null,
-  // What Expo would answer when the app asks for a new version of its code:
-  // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
   update: null,
-  // The versions of the code that the app says it runs and was built with.
   runningUpdate: null,
   builtInUpdate: null,
-  // Whether the app may sell the membership, and Apple's number of what it sold.
   sells: false,
   purchase: null,
-  // With one, deleting the account takes a code from there.
   parentEmail: null,
-  // What people wrote to us.
   feedback: [],
-  // Requests the app made that this file does not know.
   unknown: [],
 };
 
@@ -112,7 +92,6 @@ const realJson = async (path, options) => {
   return response.json();
 };
 
-/** The drawers of Learn and their pages, in the order of the app. */
 const learnPages = async () => ({
   tricks: await realJson(
     "/rest/v1/tricks_view?select=name,title,family,elementary&order=order",
@@ -150,7 +129,6 @@ const getSolutions = async (problem) => {
   return response.ok ? ((await response.json()).solutions?.[0] ?? null) : null;
 };
 
-// The parts of the database that belong to one account.
 const accountRows = (table, params) => {
   const equals = (name) => params.get(name)?.replace(/^eq\./, "");
   switch (table) {
@@ -181,11 +159,8 @@ const accountRows = (table, params) => {
   return null;
 };
 
-// Made by `expo export` in .github/workflows/ios.yml.
 const UPDATE_DIR = path.join(__dirname, "../../build/update");
 
-// The same answer as Expo's update service gives. With `code`, the update has
-// that instead of the app's real code.
 const makeUpdate = (code) => {
   const { bundle, assets } = JSON.parse(
     fs.readFileSync(path.join(UPDATE_DIR, "metadata.json"), "utf8"),
@@ -296,7 +271,6 @@ const handle = async (request, body) => {
     return { status: response.status, json: await response.json() };
   }
 
-  // How to work out each missed problem. The server saves nothing.
   if (pathname === "/api/steps" && method === "POST") {
     const response = await fromProblemServer("/steps", {
       method,
@@ -306,7 +280,6 @@ const handle = async (request, body) => {
     return { status: response.status, json: await response.json() };
   }
 
-  // Google's own page is skipped: the browser goes straight back to the app.
   if (pathname === "/auth/v1/authorize") {
     const back = searchParams.get("redirect_to");
     if (!back?.startsWith("numblitz://")) return { status: 400, json: {} };
@@ -318,7 +291,6 @@ const handle = async (request, body) => {
     };
   }
   if (pathname === "/auth/v1/user" && signedIn) return { json: USER };
-  // The second one takes the code from the email.
   if (pathname === "/auth/v1/token" || pathname === "/auth/v1/verify") {
     return {
       json: {
@@ -333,7 +305,6 @@ const handle = async (request, body) => {
   }
   if (pathname === "/auth/v1/logout") return { status: 204 };
 
-  // The real one is in the migration take_device_scores.
   if (pathname === "/rest/v1/rpc/take_device_scores" && signedIn) {
     if (state.isNewAccount) state.deviceScores = JSON.parse(body).best;
     return { json: state.isNewAccount };
@@ -372,7 +343,6 @@ const handle = async (request, body) => {
     return { json: {} };
   }
 
-  // The real one asks Apple. Buying is only tried in `scripts/ios/store`.
   if (pathname === "/functions/v1/membership/apple" && signedIn && state.sells)
     state.purchase = JSON.parse(body).transaction;
   if (
@@ -382,7 +352,6 @@ const handle = async (request, body) => {
     const renews = new Date(Date.now() + 30 * 24 * 3600_000).toISOString();
     return {
       json: {
-        // Off, as in the real one for nearly everyone.
         is_on: state.sells,
         is_owner: false,
         prints_locked: true,

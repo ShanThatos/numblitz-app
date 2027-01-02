@@ -29,7 +29,6 @@ export const useNewPrint = () => {
     mutationFn: async (print: NewPrint) => {
       const made = await ask(print);
       setMarked(made);
-      // It's saved already, so if this fails its buttons draw the files again.
       await makeFiles(made.id).catch(console.warn);
     },
     onError: () => {

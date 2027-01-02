@@ -4,10 +4,6 @@ import { saveKeptScores } from "~/lib/quiz/pendingScore";
 import { refreshBestScores } from "~/lib/quiz/refreshBestScores";
 import { useScoreUser } from "./parent";
 
-/**
- * Sends the scores on this device to the account. As a query it tries again by
- * itself when the connection is back or someone returns to the app.
- */
 export const useHandOver = () => {
   const { userId, loading } = useScoreUser();
   return useQuery({
@@ -26,7 +22,6 @@ export const useHandOver = () => {
     },
     enabled: !!userId && !loading,
     staleTime: 0,
-    // The results page starts it by itself, once the new score is there.
     refetchOnMount: false,
   });
 };

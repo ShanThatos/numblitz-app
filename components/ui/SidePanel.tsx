@@ -45,8 +45,7 @@ export function SidePanelHost({ children }: { children: ReactNode }) {
         configureGestureHandler={(gesture) =>
           open || !isOnBottom
             ? gesture
-            : // A finger on the bar moves between the sections.
-              gesture.hitSlop({
+            : gesture.hitSlop({
                 left: 0,
                 width: width * SWIPE_PART,
                 bottom: -BAR_HEIGHT - bottom,

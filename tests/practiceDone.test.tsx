@@ -27,7 +27,6 @@ const open = async () => {
   const solve = (count: number) =>
     act(async () => {
       result.current.onSolved(count);
-      // A mutation tells its component a moment later.
       await new Promise((done) => setTimeout(done));
     });
   return { result, solve };

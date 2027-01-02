@@ -12,7 +12,6 @@ const columnsFor = (rows: string[][]) => {
   return Math.min(rows.length, rows.length > MANY_ROWS && widest < 3.5 ? 4 : 3);
 };
 
-/** Cards with two cells each: what it is above, its value below. */
 export const Table = ({
   rows,
   isStrong,

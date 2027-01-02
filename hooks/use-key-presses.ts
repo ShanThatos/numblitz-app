@@ -39,7 +39,6 @@ export default function useKeyPresses({
     if (off || event.ctrlKey || event.metaKey || event.altKey) return;
     const type = KEYS[event.key];
     if (event.key === "Enter") {
-      // Holding Enter down must not submit the questions that follow.
       if (!event.repeat) onEnter();
     } else if (onHelp && /^h$/i.test(event.key)) {
       onHelp();

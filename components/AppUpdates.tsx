@@ -15,13 +15,11 @@ import { AppState, View } from "react-native";
 import * as z from "zod/mini";
 
 const KEY = "last-restart";
-/** Later than this, a restart would surprise someone who is reading. */
 const FRESH_FOR_MS = 10_000;
 const COME_BACK_WITHIN_MS = 30_000;
 
 const Restart = z.object({
   update: z.string(),
-  /** Where to go after it, until the app has gone there. */
   page: z.optional(z.string()),
   at: z.number(),
 });
@@ -35,13 +33,6 @@ const fetchUpdate = async () => {
   if (isAvailable || isRollBackToEmbedded) await fetchUpdateAsync();
 };
 
-/**
- * Starts the app again with new code from Expo Update, so that nobody has to
- * close it for that. Only right after the app is opened or comes back to the
- * front, and before the first touch. Otherwise the new code waits for the next
- * such moment. Expo fetches new code when the app starts, and this also does
- * when the app comes back.
- */
 export function AppUpdates({ children }: PropsWithChildren) {
   const router = useRouter();
   const colors = useColors();
@@ -74,7 +65,6 @@ export function AppUpdates({ children }: PropsWithChildren) {
       if (status !== "active" || !wasAway.current) return;
       wasAway.current = false;
       setIsFresh(true);
-      // Without internet there is nothing to do: the next time is soon enough.
       if (isEnabled) fetchUpdate().catch(() => undefined);
     });
     return () => {

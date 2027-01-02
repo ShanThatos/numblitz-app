@@ -16,7 +16,6 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 
-/** The score of a custom quiz, how each topic went, and every question with its solution. */
 export default function CustomQuizResultsScreen() {
   useBusy();
   const { entry } = useLocalSearchParams<{ entry: string }>();

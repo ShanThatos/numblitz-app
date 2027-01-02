@@ -1,4 +1,3 @@
-/** The server said no, so asking again gives the same answer. */
 export class Refusal extends Error {
   constructor(
     message: string | undefined,

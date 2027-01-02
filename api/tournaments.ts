@@ -20,7 +20,6 @@ export type TournamentStudent = z.infer<typeof TournamentStudent>;
 export const Subject = z.enum(["number_sense", "math"]);
 export type Subject = z.infer<typeof Subject>;
 
-/** One test of a competition. All tests of a competition open at the same time. */
 export const Tournament = z.object({
   id: z.string(),
   title: z.string(),
@@ -29,13 +28,10 @@ export const Tournament = z.object({
   questions: z.number(),
   minutes: z.number(),
   opens_at: z.string(),
-  /** The last moment to start. */
   closes_at: z.string(),
   results_at: z.string(),
   members_only: z.boolean(),
-  /** Whether it is for the student's grade. */
   suits: z.boolean(),
-  /** The student's test, once started. */
   entry: z.nullable(
     z.object({
       id: z.string(),
@@ -51,7 +47,6 @@ const SentProblem = z.extend(
   { choices: z.nullable(z.array(z.string())) },
 );
 
-/** What each answer adds. General math takes nothing off for a skipped question. */
 const Points = z.object({
   right: z.number(),
   wrong: z.number(),
@@ -62,9 +57,7 @@ export type Points = z.infer<typeof Points>;
 export const RunningTest = z.object({
   entry: z.string(),
   milliseconds_left: z.number(),
-  /** Up to the last question with an answer. The ones before it can be empty. */
   answers: z.array(z.string()),
-  /** Spent on each question so far. Empty at the start. */
   seconds: z.array(z.number()),
   points: Points,
   questions: z.array(z.extend(SentProblem, { estimate: z.boolean() })),
@@ -75,22 +68,18 @@ const TestMark = z.enum(["right", "wrong", "skipped", "not reached"]);
 export type TestMark = z.infer<typeof TestMark>;
 
 const Score = z.object({
-  /** Null for a practice test. */
   contest: z.nullable(z.string()),
   title: z.string(),
   score: z.number(),
   points: Points,
 });
 
-/** What a student gets once the results are out. */
 export const TestReview = z.extend(Score, {
   out: z.literal(true),
   right: z.number(),
-  /** Wrong or skipped. */
   missed: z.number(),
   reached: z.number(),
   marks: z.array(TestMark),
-  /** The trick for each question, "estimate" or "warmup". */
   tricks: z.array(z.string()),
   questions: z.array(
     z.extend(SentProblem, {
@@ -100,15 +89,12 @@ export const TestReview = z.extend(Score, {
     }),
   ),
   answers: z.array(z.string()),
-  /** In seconds, from start to finish. */
   time: z.optional(z.number()),
-  /** For each question. Empty for tests from before December 27, 2026. */
   seconds: z.optional(z.array(z.number())),
   solutions: z.optional(Solutions),
 });
 export type TestReview = z.infer<typeof TestReview>;
 
-/** Until the results are out, there is only the score. */
 const MaybeReview = z.discriminatedUnion("out", [
   TestReview,
   z.extend(Score, { out: z.literal(false), results_at: z.string() }),
@@ -117,14 +103,11 @@ const MaybeReview = z.discriminatedUnion("out", [
 const Ranking = z.object({
   title: z.string(),
   level: Level,
-  /** Best first. */
   entries: z.array(
     z.object({
-      /** Only the first name and an initial. */
       name: z.string(),
       grade: z.number(),
       score: z.number(),
-      /** What breaks a tie. In general math only wrong answers count, not skipped ones. */
       missed: z.number(),
       you: z.boolean(),
     }),
@@ -177,7 +160,6 @@ export const ask = <S extends z.core.$ZodType>(
   body?: unknown,
 ) => askFunction("contest", path, schema, body);
 
-/** For a request whose answer only says that it worked. */
 export const tell = (path: string, body: unknown) =>
   ask(path, z.unknown(), body);
 
@@ -204,13 +186,10 @@ export const askTutor = async <S extends z.core.$ZodType>(
 
 const SentId = z.object({ id: z.string() });
 
-/** Emails a code that signs in, also for the first time. */
 export const sendCode = (to: { email: string }) => ask("/code", SentId, to);
 
-/** Null if the browser was signed in already. */
 const Entered = z.object({ token: z.nullable(z.string()) });
 
-/** Signs in. */
 export const enterCode = async (id: string, code: string) => {
   const { token } = await ask("/enter", Entered, { id, code });
   if (token) {
@@ -222,7 +201,6 @@ export const enterCode = async (id: string, code: string) => {
   }
 };
 
-/** Gives the account the membership for free, until a date. */
 export const redeemAccessCode = (code: string) => tell("/access", { code });
 
 const setMail = (token: string, stop: boolean) =>
@@ -232,7 +210,6 @@ const setMail = (token: string, stop: boolean) =>
     {},
   );
 
-/** Stops the emails about competitions at once, and can allow them again. */
 export const useMail = (token: string) => {
   const client = useQueryClient();
   const queryKey = ["mail-stop", token];
@@ -255,11 +232,9 @@ export const useMail = (token: string) => {
 export const startTest = (contest: string) =>
   ask("/start", RunningTest, { contest, figures: FIGURES });
 
-/** For members. Goes on with the one that is running, if there is one. */
 export const startPracticeTest = () =>
   ask("/practice", RunningTest, { figures: FIGURES });
 
-/** The same in general math. */
 export const startMathPracticeTest = () =>
   ask("/practice", RunningTest, { subject: "math", figures: FIGURES });
 
@@ -267,7 +242,6 @@ export const startMathPracticeTest = () =>
 export const saveTest = (
   entry: string,
   changes: AnswerChanges,
-  /** Spent on each question so far. */
   seconds: number[],
 ) => tell("/save", { entry, changes, seconds });
 
@@ -279,7 +253,6 @@ export const finishTest = (
 
 const TournamentList = z.object({
   member: z.boolean(),
-  /** When free access ends. Null without free access. */
   free_until: z.nullable(z.string()),
   student: z.nullable(TournamentStudent),
   contests: z.array(Tournament),
@@ -303,7 +276,6 @@ export const useTestReview = (entry: string) => {
     queryKey: ["test-review", entry, user?.id],
     queryFn: () => ask(`/review?entry=${entry}`, MaybeReview),
     enabled: !!user,
-    // Nothing changes once the results are out.
     staleTime: ({ state }) => (state.data?.out ? Infinity : 0),
     refetchInterval: ({ state }) =>
       state.data?.out === false ? 30_000 : false,
@@ -327,7 +299,6 @@ export type MissedTrick = Pick<
   "name" | "category_name" | "title" | "typing"
 >;
 
-/** The pages of the tricks behind some questions. */
 export const useMissedTricks = (names: string[]) =>
   useQuery({
     queryKey: ["missed-tricks", names],

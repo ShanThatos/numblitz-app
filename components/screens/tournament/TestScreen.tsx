@@ -17,15 +17,12 @@ import { TournamentPage } from "./TournamentPage";
 
 /** The server takes answers for 10 seconds after the end, so this can't wait for a tap. */
 const TRY_AGAIN_MS = 1000;
-/** After this many tries it is too late anyway, so they get rarer. */
 const QUICK_TRIES = 20;
 const TRY_LATER_MS = 30_000;
 
-/** A test has points and a clock, and a custom quiz has neither. */
 type Started = Pick<RunningTest, "entry" | "answers" | "questions"> &
   Partial<RunningTest>;
 
-/** What happens to the answers. */
 export interface AnswerKeeper {
   save: typeof saveTest;
   finish: typeof finishTest;
@@ -68,18 +65,13 @@ const Message = ({
 );
 
 interface TestScreenProps {
-  /** Tells this test from others. */
   id: string;
   title: string;
-  /** Starts the test, or goes on with it. */
   start: () => Promise<Started>;
-  /** A custom quiz has its own. */
   keeper?: AnswerKeeper;
-  /** The page that leads here. */
   parent: Href;
 }
 
-/** A test for a competition or for practice, or a custom quiz. */
 export function TestScreen({
   id,
   title,
@@ -108,7 +100,6 @@ export function TestScreen({
     gcTime: 0,
   });
   const refusal = error instanceof Refusal ? error.message : "";
-  // From the start until the last answers have arrived.
   useBusy(!!userId && !refusal);
 
   const [failedTries, setFailedTries] = useState(0);
@@ -152,7 +143,6 @@ export function TestScreen({
 
   if (refusal)
     return <Message text={`${refusal}.`} action="Back" onPress={goBack} />;
-  // Most of the time the second try works, so the first failure is no news.
   if (last && failedTries > 1) {
     return (
       <Message

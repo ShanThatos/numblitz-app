@@ -28,7 +28,6 @@ const Section = ({
   </View>
 );
 
-/** A row is a short name and what there is to say about it. */
 const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
   <View className="border-t border-line">
     {rows.map(([name, ...texts]) => (
@@ -43,8 +42,8 @@ const Rows = ({ rows }: { rows: [name: string, ...texts: string[]][] }) => (
 );
 
 /**
- * The law asks for this page, so it must stay true. Change it, with its date,
- * whenever we save, share or delete something in another way.
+ * The law asks for this page. Change it, with its date, whenever we save, share
+ * or delete something in another way.
  */
 export default function PrivacyScreen() {
   return (

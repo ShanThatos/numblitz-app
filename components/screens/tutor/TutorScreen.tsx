@@ -49,7 +49,6 @@ import type { Photo } from "~/lib/photo";
 
 const isIos = Platform.OS === "ios";
 const COLUMN = "mx-auto w-full max-w-[640px] px-4";
-/** The room below the newest message (`py-6`), and what stays in sight above it. */
 const BELOW = 24;
 const ABOVE = 16;
 
@@ -65,27 +64,19 @@ const Conversation = ({
   onPastChats,
   top,
 }: {
-  /** Null for a new one. */
   chat: TutorChat | null;
-  /** While an earlier one is on its way. */
   isLoading: boolean;
   isReady: boolean;
-  /** Not before the server has answered for the first time. */
   canSend: boolean;
-  /** What a new one starts with. */
   takeCarried: () => Carried | null;
   onNew: (carried?: Carried) => void;
-  /** With the id of a new conversation, or undefined if it couldn't begin. */
   onBegin: (id: string | undefined) => void;
-  /** With the id of the conversation, once it has an answer. */
   onSaid: (id: string) => void;
   onPastChats: () => void;
-  /** How far it begins below the top of the screen. */
   top: number;
 }) => {
   const wide = useWideScreen();
   const insets = useSafeAreaInsets();
-  // The keyboard covers the bar of sections.
   const isKeyboardOpen = useKeyboardOpen();
   // Its name stays the same when it is sent again, so that it never begins twice.
   const [newId] = useState(randomId);
@@ -100,7 +91,6 @@ const Conversation = ({
   const waiting = isWaiting(chat);
   const last = chat?.messages.at(-1);
   const failed = last?.failed ? last : null;
-  // Scrolls only to what is new.
   const newest = [chat?.id, chat?.messages.length, waiting, say.status].join();
   const shown = useRef("");
   const shownAt = useRef(0);
@@ -115,13 +105,11 @@ const Conversation = ({
     answer.measure((_x, _y, _width, height) => {
       const { page, words } = heights.current;
       const start = words - BELOW - height - ABOVE;
-      // One that is longer than the page is read from its start, where it names the topic.
       if (page && start < words - page)
         scroller.current?.scrollTo({ y: Math.max(0, start), animated });
       else end();
     });
   };
-  // Before the box below sends what a new conversation starts with, or the page stays empty until the answer.
   useLayoutEffect(() => {
     isOpen.current = true;
     return () => {
@@ -149,7 +137,6 @@ const Conversation = ({
         () => true,
         () => say.isKept(id),
       );
-    // Someone may have gone to another problem before the answer came.
     if (isOpen.current) {
       if (isKept) onSaid(id);
       else if (!chat) onBegin(undefined);
@@ -217,7 +204,6 @@ const Conversation = ({
             return;
           if (shown.current !== newest) shownAt.current = Date.now();
           shown.current = newest;
-          // An earlier conversation opens at its newest words. Only new ones move it there.
           const animated = say.status !== "idle";
           showNewest(animated);
           if (!isIos) return;
@@ -331,9 +317,6 @@ const Conversation = ({
   );
 };
 
-/**
- * Its address without a chat is always a new one (the owner's wish, December 2026).
- */
 export function TutorScreen() {
   const hasTopBar = useTopBar();
   const insets = useSafeAreaInsets();
@@ -342,11 +325,8 @@ export function TutorScreen() {
   const wide = useWideScreen();
   useStatusBar("coral");
   const [isListOpen, setIsListOpen] = useState(false);
-  // On a wide iPad the conversation begins below it.
   const [headerHeight, setHeaderHeight] = useState(0);
-  // A new number starts the conversation's part of the page afresh.
   const [visit, setVisit] = useState(0);
-  // The one that began here. It gets its address with the first answer, and just goes on.
   const [begun, setBegun] = useState<string>();
   const [before, setBefore] = useState(chat);
   const startVisit = () => {
@@ -361,7 +341,6 @@ export function TutorScreen() {
   const carried = useRef<Carried | null>(null);
   const { data, error, refetch } = useTutor(shown);
   const access = useKnownAccess(data?.access);
-  // Such as an address of someone else's chat.
   if (chat && error instanceof Refusal) return <Redirect href="/tutor" />;
   if (access === "member" && !error) return <TutorIntro />;
   if (data?.access === "permission")
@@ -404,7 +383,6 @@ export function TutorScreen() {
       isReady={open?.is_ready ?? true}
       canSend={!!open?.is_ready}
       takeCarried={() => {
-        // It is for the new one, not for the one that is about to go.
         if (chat) return null;
         const taken = carried.current;
         // The page is made anew when the window gets narrow, and must not send it again.
