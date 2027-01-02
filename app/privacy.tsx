@@ -134,6 +134,11 @@ export default function PrivacyScreen() {
               "Why: to sign you in, keep the account safe and keep your progress.",
             ],
             [
+              "You ask for an email from us, such as a sign-in code",
+              "A scrambled form of your internet address, which is different each day and can’t be read as the address, and how many emails it asked for that day.",
+              "Why: to stop one person from using up the emails that we can send in a day.",
+            ],
+            [
               "You tell us about your student",
               "The student’s name and grade.",
               "Why: to show whose account it is and choose the right topics and tests.",
@@ -328,6 +333,10 @@ export default function PrivacyScreen() {
             [
               "Other codes we emailed",
               "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
+            ],
+            [
+              "How many emails an internet connection asked for",
+              "Kept to stop misuse. Deleted the next day.",
             ],
             [
               "Account: email, the student’s name and grade, and sign-in details",
