@@ -266,6 +266,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      get_oldest_app: {
+        Args: Record<PropertyKey, never>;
+        Returns: { version: string; ios: string }[];
+      };
       health: {
         Args: Record<PropertyKey, never>;
         Returns: string;

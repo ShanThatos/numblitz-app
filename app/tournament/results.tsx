@@ -15,6 +15,7 @@ import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { useBusy } from "~/lib/busy";
 import {
   datesOf,
   dayAndHour,
@@ -79,6 +80,7 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
 };
 
 export default function TournamentResultsScreen() {
+  useBusy();
   const { entry } = useLocalSearchParams<{ entry: string }>();
   const router = useRouter();
   const wide = useWideScreen();

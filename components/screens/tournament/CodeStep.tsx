@@ -3,6 +3,7 @@ import { enterCode, messageFor, sendCode } from "~/api/tournaments";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
+import { useBusy } from "~/lib/busy";
 import { View } from "react-native";
 import { Problem } from "./Problem";
 
@@ -37,6 +38,7 @@ export const CodeStep = ({
   onEnter = enterCode,
   children,
 }: CodeStepProps) => {
+  useBusy();
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<"entering" | "sending">();
   const [result, setResult] = useState("");

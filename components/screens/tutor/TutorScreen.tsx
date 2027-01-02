@@ -18,8 +18,14 @@ import useKnownAccess from "~/hooks/use-known-access";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { useBusy } from "~/lib/busy";
 import { randomId } from "~/lib/tutorChats";
-import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import {
+  Redirect,
+  useIsFocused,
+  useLocalSearchParams,
+  useRouter,
+} from "expo-router";
 import { Menu } from "lucide-react-native";
 import {
   Keyboard,
@@ -86,6 +92,7 @@ const Conversation = ({
   const say = useSay((id) => {
     if (!chat && isOpen.current) onBegin(id);
   });
+  useBusy(useIsFocused() && say.status !== "idle");
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const newestAnswer = useRef<ComponentRef<typeof View>>(null);
   const heights = useRef({ page: 0, words: 0 });
