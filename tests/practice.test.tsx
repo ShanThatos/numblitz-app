@@ -10,6 +10,7 @@ import {
 import { makeProblem } from "./problems";
 
 jest.mock("expo-haptics");
+jest.mock("~/lib/clients", () => ({ supabase: {} }));
 jest.mock("expo-router", () => ({
   useFocusEffect: jest.fn(),
   useNavigation: () => ({}),
