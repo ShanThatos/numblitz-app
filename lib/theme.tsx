@@ -1,6 +1,7 @@
 import { createContext, PropsWithChildren, useContext, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import useIsDrawn from "~/hooks/use-is-drawn";
 import { Appearance, Platform, useColorScheme } from "react-native";
 import { DARK, LIGHT } from "./colors";
 
@@ -35,7 +36,9 @@ const ShownMode = createContext<ColorMode | undefined>(undefined);
 export const useIsDark = () => {
   const mode = useContext(ShownMode);
   const device = useColorScheme();
-  return (mode === "light" || mode === "dark" ? mode : device) === "dark";
+  const isDrawn = useIsDrawn();
+  const shown = mode === "light" || mode === "dark" ? mode : device;
+  return isDrawn && shown === "dark";
 };
 
 /** For what can't take a class name, such as drawings. */

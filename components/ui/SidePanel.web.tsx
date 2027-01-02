@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
+import useWindowSize from "~/hooks/use-window-size";
 import { cn } from "~/lib/utils";
-import { Modal, useWindowDimensions, View, ViewInstance } from "react-native";
+import { Modal, View, ViewInstance } from "react-native";
 import { Backdrop, useOverPage } from "./motion";
 
 import type { SidePanelProps } from "./SidePanel";
@@ -102,7 +103,7 @@ export function SidePanel({
   page,
   children,
 }: SidePanelProps) {
-  const { width: screen } = useWindowDimensions();
+  const { width: screen } = useWindowSize();
   const width = Math.min(screen * 0.82, 340);
   const [held, setHeld] = useState<number | null>(null);
   const { isThere, isIn } = useOverPage(open || held !== null);

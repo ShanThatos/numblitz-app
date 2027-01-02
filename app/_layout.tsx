@@ -42,10 +42,13 @@ function Screens() {
     if (!isReady) return;
     void SplashScreen.hideAsync();
     // The website's own, from app/+html.tsx.
-    if (Platform.OS === "web") document.getElementById("starting")?.remove();
+    if (Platform.OS === "web") {
+      document.getElementById("starting")?.remove();
+      document.documentElement.classList.add("is-ready");
+    }
   }, [fontError, isReady]);
 
-  if (!isReady) return null;
+  if (!isReady && Platform.OS !== "web") return null;
   return (
     <AppUpdates>
       <Stack
