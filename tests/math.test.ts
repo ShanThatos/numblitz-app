@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { decimalOf, percentOf } from "~/lib/decimals";
 import { layoutTex, toPath } from "~/lib/latex/layout";
 import { parseTex } from "~/lib/latex/parse";
 import {
@@ -128,16 +127,6 @@ test("every explanation can be drawn, and its math is right", () => {
   const output = execFileSync("node", ["scripts/lessons.js"]).toString();
   expect(output).toMatch(/ 0 problems/);
 }, 60000);
-
-test.each([
-  [1, 8, ".125", "12{1/2}%"],
-  [1, 6, "{.1~6}", "16{2/3}%"],
-  [2, 7, "{.~285714}", "28{4/7}%"],
-  [3, 4, ".75", "75%"],
-])("%i/%i as a decimal and a percent", (top, bottom, decimal, percent) => {
-  expect(decimalOf(top, bottom)).toBe(decimal);
-  expect(percentOf(top, bottom)).toBe(percent);
-});
 
 test("n choose k is read and written the way people say it", () => {
   const line = "${}_{12}C_3 = \\frac{12!}{3! \\times 9!}$";

@@ -1,17 +1,5 @@
-import { createElement } from "react";
-import { Pattern } from "~/components/screens/trick/Pattern";
-import {
-  COUNTING,
-  CUBES,
-  DIVISIBILITY,
-  FOURS_AND_NINES,
-  POWERS_OF_2,
-  PRIMES,
-  ROMAN,
-  SQUARES,
-} from "~/lib/charts";
-import { DECIMAL_FAMILIES, decimalOf, percentOf } from "~/lib/decimals";
 import { fromNotation, mathWidth } from "~/lib/math";
+import { patternSvg } from "~/lib/patternSvg";
 import {
   columnsOf,
   layoutProblem,
@@ -36,7 +24,7 @@ import {
   WIDTH,
 } from "./page";
 import { Pdf } from "./pdf";
-import { paperPicture, paperSvg } from "./pictures";
+import { paperSvg } from "./pictures";
 import { Block, draw, Item, SANS, typeset } from "./typeset";
 
 import type { Trick } from "~/api/tricks";
@@ -244,104 +232,8 @@ const rows = (list: Piece[], width: number): Piece[] =>
     ),
   );
 
-const equations = (list: [string, string][], columns: number, width: number) =>
-  rows(
-    Array.from({ length: Math.ceil(list.length / columns) }, (_, i) => {
-      const row = list.slice(i * columns, (i + 1) * columns);
-      const filled = Array.from({ length: columns }, (_, j) => row.at(j));
-      return cells(
-        filled.map((x) =>
-          x ? `${fromNotation(x[0])} = **${fromNotation(x[1])}**` : "",
-        ),
-        width,
-        { height: 18 },
-      );
-    }),
-    width,
-  );
-
 const titled = (name: string, inner: Piece[], width: number) =>
   stack([title(name, width), ...inner]);
-
-const CHARTS: Partial<Record<string, (width: number) => Piece[]>> = {
-  squares: (width) => equations(SQUARES, 4, width),
-  cubes: (width) => [
-    title("Cubes", width),
-    ...equations(CUBES, 4, width),
-    title("Powers of 2", width),
-    ...equations(POWERS_OF_2, 4, width),
-  ],
-  primes: (width) =>
-    rows(
-      PRIMES.map(({ ten, primes }) =>
-        cells([ten, ...[0, 1, 2, 3].map((i) => primes.at(i) ?? "")], width, {
-          size: 11,
-          weights: [400, 600, 600, 600, 600],
-          height: 20,
-        }),
-      ),
-      width,
-    ),
-  roman: (width) => [
-    ...equations(ROMAN, 4, width),
-    title("Fours and Nines", width),
-    ...equations(FOURS_AND_NINES, 3, width),
-  ],
-  div: (width) => {
-    const list = DIVISIBILITY.map(([divisor, rule, remainder]) => {
-      const number = write(divisor.toString(), 24, { size: 12, weight: 700 });
-      const block = write(remainder ? `${rule} *` : rule, width - 34);
-      return piece(block.height + 8, (pdf, x, y) => {
-        const baseline = y + 4 + block.lines[0].baseline;
-        draw(pdf, number, x + 12, baseline - number.baseline, "center");
-        draw(pdf, block, x + 34, y + 4);
-      });
-    });
-    return [
-      ...rows(list, width),
-      textPiece("* This rule also finds the remainder.", width, {
-        size: 9,
-        gray: SOFT,
-      }),
-    ];
-  },
-  count: (width) => [
-    textPiece("Here are the same numbers in three bases.", width, {
-      keep: true,
-    }),
-    ...rows(
-      COUNTING.map((row, i) =>
-        cells(
-          row,
-          width,
-          i ? { size: 10.5 } : { weights: [600, 600, 600], height: 18 },
-        ),
-      ),
-      width,
-    ),
-  ],
-  fdp: (width) =>
-    grid(DECIMAL_FAMILIES, 2, width, ({ name, fractions }, own) =>
-      titled(
-        name,
-        rows(
-          fractions.map(([top, bottom]) =>
-            cells(
-              [
-                `{${top.toString()}/${bottom.toString()}}`,
-                decimalOf(top, bottom),
-                percentOf(top, bottom),
-              ].map((x) => fromNotation(x)),
-              own,
-              { weights: [600, 400, 400], size: 10.5 },
-            ),
-          ),
-          own,
-        ),
-        own,
-      ),
-    ),
-};
 
 const arrows = (count: number, width: number) =>
   piece(
@@ -422,22 +314,11 @@ const formulaPiece = (section: LessonSection, width: number) => {
 const TALLEST_PICTURE = 108;
 
 const picturePiece = (
-  { pattern, svg, picture, caption }: LessonSection,
+  { pattern, svg, caption }: LessonSection,
   width: number,
 ): Piece | null => {
-  const drawing = pattern
-    ? paperPicture(createElement(Pattern, { pattern }))
-    : svg
-      ? paperSvg(svg)
-      : picture
-        ? paperPicture(picture)
-        : null;
-  const words = [
-    ...(drawing?.caption ? [fromNotation(drawing.caption)] : []),
-    ...(caption ? [caption] : []),
-  ].map((line) =>
-    textPiece(line, width, { size: 9.5, align: "center", gap: 3 }),
-  );
+  const source = pattern ? patternSvg(pattern) : svg;
+  const drawing = source ? paperSvg(source) : null;
   const scale = drawing
     ? Math.min(0.62, width / drawing.width, TALLEST_PICTURE / drawing.height)
     : 1;
@@ -450,7 +331,9 @@ const picturePiece = (
           }),
         ]
       : []),
-    ...words,
+    ...(caption
+      ? [textPiece(caption, width, { size: 9.5, align: "center", gap: 3 })]
+      : []),
   ];
   return pieces.length ? stack(pieces) : null;
 };
@@ -458,7 +341,7 @@ const picturePiece = (
 const lead = (section: LessonSection, width: number): Piece[] => {
   const inset = 9;
   const { pattern } = section;
-  const hasPicture = !!(pattern ?? section.svg ?? section.picture);
+  const hasPicture = !!(pattern ?? section.svg);
   if (section.rightToLeft && !section.formula && !hasPicture)
     return [
       textPiece(RIGHT_TO_LEFT, width, { gray: SOFT, gap: 10, keep: true }),
@@ -859,8 +742,7 @@ interface Part {
 
 const readSection = (section: LessonSection, width: number): Part => {
   const { label, learn, useWhen, steps, examples, tip, why } = section;
-  const { chart, charts } = section;
-  const old = chart ? CHARTS[chart]?.(width) : undefined;
+  const { charts } = section;
   const half = (name: string, lines: string[]) => (own: number) =>
     stack([
       title(name, own),
@@ -889,7 +771,7 @@ const readSection = (section: LessonSection, width: number): Part => {
         ]
       : []),
     ...(learn ? grid(learn, learn.length > 1 ? 2 : 1, width, idea, 16) : []),
-    ...(charts ? chartPieces(charts, width) : (old ?? [])),
+    ...(charts ? chartPieces(charts, width) : []),
     ...(steps.length ? worked(section, width) : []),
     ...(section.table ? [{ ...table(section.table, width), gap: 16 }] : []),
     ...(notes.length
