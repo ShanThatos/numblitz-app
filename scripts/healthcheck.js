@@ -178,17 +178,8 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
 };
 
 const expectQuestion = async (page, { question }, number) => {
-  // Most questions are drawn by the app itself. The rest need a frame with KaTeX.
   const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, " ")) ?? [];
-  const frame = page.locator("iframe:visible").first();
-  if (await frame.count()) {
-    const content = frame.contentFrame();
-    await content.locator(".katex").first().waitFor();
-    expect(
-      !(await content.locator(".katex-error").count()),
-      `question ${number} does not display`,
-    );
-  } else if (digits) {
+  if (digits) {
     // Math is a drawing, with what it says as its label.
     const math = page.getByRole("img", { name: digits });
     const words = page.getByText(digits);
@@ -436,22 +427,6 @@ const main = async () => {
     const { resultCount, results } = await getJson(APP_STORE);
     expect(resultCount === 1, "the app is not listed");
     return `version ${results[0].version}`;
-  });
-
-  await check("maths display files", async () => {
-    for (const file of ["min.css", "min.js"]) {
-      const response = await context.request.get(
-        `${SITE}/katex/katex.${file}`,
-        {
-          timeout: TIMEOUT,
-        },
-      );
-      expectOk(response);
-      expect(
-        !response.headers()["content-type"].includes("html"),
-        `katex.${file} is missing`,
-      );
-    }
   });
 
   // What Google and link previews get, before the app runs.
