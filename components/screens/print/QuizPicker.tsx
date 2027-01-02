@@ -28,7 +28,6 @@ const ORDERS = [
   ["shuffled", "Shuffled"],
 ] as const;
 
-/** How many problems of one topic: typed, or with the buttons beside it. */
 const Count = ({
   title,
   count,
@@ -39,13 +38,11 @@ const Count = ({
 }: {
   title: string;
   count: number;
-  /** How many more fit. */
   room: number;
   step: number;
   onChange: (count: number) => void;
   onRemove: () => void;
 }) => {
-  // While someone types, the box can be empty or too high.
   const [typed, setTyped] = useState<string>();
   const move = (up: boolean) => {
     setTyped(undefined);
@@ -107,7 +104,6 @@ export interface QuizChoice {
   order: "topics" | "shuffled";
 }
 
-/** What goes into a custom quiz, on paper or on screen. */
 export const QuizPicker = ({
   choice: { topics, order },
   onChange,
@@ -117,12 +113,10 @@ export const QuizPicker = ({
   choice: QuizChoice;
   onChange: (change: (now: QuizChoice) => QuizChoice) => void;
   size: QuizSize;
-  /** Until something is picked. */
   about: string;
 }) => {
   useBusy(topics.length > 0);
   const { data: tricks } = useTricks();
-  // The same as on Learn, where it also says which topics show.
   const { level, setLevel } = useLevel();
   const setTopics = (change: (now: QuizTopic[]) => QuizTopic[]) => {
     onChange((now) => ({ ...now, topics: change(now.topics) }));

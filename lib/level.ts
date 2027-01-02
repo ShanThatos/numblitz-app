@@ -49,7 +49,6 @@ const CHOICE_QUERY = {
   gcTime: Infinity,
 };
 
-/** A request must not go out before the student's grade is known. */
 export const findLevel = async (client: QueryClient): Promise<Level> => {
   const choice = await client.query({
     ...CHOICE_QUERY,

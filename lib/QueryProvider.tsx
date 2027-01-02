@@ -9,7 +9,6 @@ import { queryClient } from "./queryClient";
 const KEEP_MS = 30 * 24 * 60 * 60_000;
 const KEPT = ["tricks", "trick-families", "topics", "trick"];
 
-// What leaves the memory leaves the device too.
 for (const key of KEPT)
   queryClient.setQueryDefaults([key], { gcTime: Infinity });
 
@@ -17,7 +16,6 @@ for (const key of KEPT)
 const isKept = ({ queryKey: [key], state: { data } }: Query) =>
   data !== undefined && data !== null && KEPT.includes(key as string);
 
-/** Keeps the topics on the device, so that they open at once and without a connection. */
 export const QueryProvider = ({ children }: PropsWithChildren) => (
   <PersistQueryClientProvider
     client={queryClient}

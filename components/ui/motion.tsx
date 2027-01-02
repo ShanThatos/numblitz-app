@@ -130,7 +130,6 @@ export function Drawer({
 }) {
   const [wasOpen, setWasOpen] = useState(open);
   const [isShown, setIsShown] = useState(open);
-  // What is open from the start doesn't slide.
   const [slides, setSlides] = useState(false);
   const [height, setHeight] = useState<number>();
   const view = useRef<ViewInstance>(null);

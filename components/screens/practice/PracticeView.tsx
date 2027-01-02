@@ -33,7 +33,6 @@ import { cn } from "~/lib/utils";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-/** More are asked for before the last ones come up. */
 const FEW_LEFT = 5;
 
 const Streak = ({ streak }: { streak: number }) => {
@@ -81,7 +80,6 @@ export const PracticeHeader = ({
   </View>
 );
 
-/** What a laptop's keys do, in place of keys on the screen. */
 const hintsFor = ({ queue, input, phase }: PracticeState): Hint[] => {
   if (phase !== "typing") return [["Enter", "next problem"]];
   const { format } = queue[0];
@@ -96,22 +94,16 @@ const hintsFor = ({ queue, input, phase }: PracticeState): Hint[] => {
 
 interface PracticeViewProps {
   title: string;
-  /** The name of the trick, for the steps. */
   trick: string;
-  /** To start with. */
   problems: MathProblem[];
   typing: Record<string, Typing | undefined>;
-  /** Gets more problems, or nothing without a connection. */
   getMore: () => Promise<MathProblem[] | null>;
-  /** After each right answer: how many there are. */
   onSolved: (solved: number) => void;
-  /** Said once, under a right answer. */
   note?: string;
   onQuiz: () => void;
   onLeave: () => void;
 }
 
-/** Problems for as long as somebody likes, with help, and without a score. */
 export default function PracticeView({
   title,
   trick,
@@ -178,7 +170,6 @@ export default function PracticeView({
     onEnter: enter,
     onLetter: isChoice ? choose : undefined,
     onHelp: show,
-    // Then there are two buttons to choose from.
     off: isReady || !problem,
   });
 
@@ -194,7 +185,6 @@ export default function PracticeView({
   } = useQuestionSize(
     problem ?? { question: "" },
     queue.some(({ figure }) => figure),
-    // The help below the question, and the card around it.
     84,
   );
 
@@ -219,7 +209,6 @@ export default function PracticeView({
   const choices = problem.choices ?? [];
   const isTyping = phase === "typing";
   const isShown = phase === "shown";
-  // Plain schoolwork has no steps, on purpose.
   const helpLabel = solutions === null ? "Show the Answer" : "Show Me How";
   const boxScale = Math.min(scale, (Math.min(questionWidth, 640) - 40) / 300);
 
@@ -290,7 +279,6 @@ export default function PracticeView({
     </View>
   );
 
-  /** Always as high, so that nothing moves from one problem to the next. */
   const underQuestion =
     isShown || isReady ? null : phase === "right" ? (
       <Appear key="right" from="small" duration={180}>
@@ -392,7 +380,6 @@ export default function PracticeView({
       <View className={cn("flex-1", sideways && "flex-row")}>
         <View className="flex-1">
           <ScrollView
-            // Steps are read from the top.
             key={`${number.toString()} ${isShown.toString()}`}
             className="flex-1"
             contentContainerClassName={cn(

@@ -12,7 +12,6 @@ export const queryClient = new QueryClient({
       staleTime: FRESH_MS,
       retry: retryLoading,
       retryDelay,
-      // Without a connection it fails and says so, instead of waiting in silence.
       networkMode: "always",
       refetchOnReconnect: true,
     },

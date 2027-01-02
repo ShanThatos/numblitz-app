@@ -1,9 +1,5 @@
-// Preloaded into eas-cli 28.5.0 by .eas/workflows/renew-ios-signing.yml.
-//
-// `eas credentials:configure-build` can only replace a missing distribution
-// certificate while someone answers its questions. This makes it do so
-// unattended, signed in to Apple with the App Store Connect key that is saved
-// in the Expo account. It never revokes a certificate and prints no secrets.
+// Preloaded into eas-cli 28.5.0, whose own command asks questions. It never
+// revokes a certificate and prints no secrets.
 
 const path = require("path");
 

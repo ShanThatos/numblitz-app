@@ -1,14 +1,3 @@
-// Uses the iOS app on a simulator the way a learner would, and keeps pictures.
-//
-//   node scripts/ios/test.js <simulator id> <folder for pictures> [options]
-//
-// The app must be built with EXPO_PUBLIC_SUPABASE_API_URL=http://localhost:4010.
-// .github/workflows/ios.yml does that and runs this. Exits 1 if anything failed.
-// --time-limit also lets a quiz run out of time, which takes 5 minutes.
-// --part=1 or --part=2 runs half of the checks, so that two Macs can share them.
-// --only=<words> runs the checks whose names match, such as --only="search|dark".
-// Some need what an earlier one did: from "sign in" to "delete the account", from
-// "a family signs up" to "delete the account with a parent's code", and the last five about updates.
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -24,7 +13,6 @@ const option = (name) =>
 const PART = Number(option("part") ?? 0);
 const ONLY = option("only") ? new RegExp(option("only"), "i") : null;
 const TOTAL = 20;
-/** A quiz without a clock is shorter. */
 const UNTIMED_TOTAL = 10;
 const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
@@ -35,7 +23,6 @@ const phone = new Phone(udid, outDir);
 const { state } = backend;
 let failures = 0;
 let ran = 0;
-// The half that the checks below belong to. Each half starts with a new app.
 let part = 1;
 
 const expect = (condition, message) => {
@@ -50,7 +37,6 @@ const until = async (what, condition, timeout = 60_000) => {
   }
 };
 
-// Each check starts the app again, so one failure does not cause the next.
 const check = async (name, run) => {
   if ((PART && part !== PART) || (ONLY && !ONLY.test(name))) return;
   ran++;
@@ -114,7 +100,6 @@ const tapKeyboard = async (digits) => {
   }
 };
 
-// The drawer that has a trick now. Drawers get new names without a release.
 const drawerOf = async (title, headers) => {
   const [[trick], drawers] = await Promise.all([
     backend.realJson(
@@ -129,7 +114,6 @@ const drawerOf = async (title, headers) => {
   return new RegExp(`^${name}, \\d+ of`, "i");
 };
 
-// On a wide iPad it is open from the start, and tapping it again changes nothing.
 const openFirstDrawer = async (trick = ELEVEN) => {
   await phone.tapWhenStill(FIRST_DRAWER);
   await phone.find(trick);
@@ -157,7 +141,6 @@ const startQuiz = async (button = "5-Minute Quiz", total = TOTAL) => {
 const pressKeys = async (keys, elements) => {
   elements ??= await phone.elements();
   for (const label of keys) {
-    // The question can hold the same digit, so take the lowest one.
     const key = elements
       .filter((x) => x.label === label && phone.isOnScreen(x))
       .sort((a, b) => b.y + b.height / 2 - (a.y + a.height / 2))[0];
@@ -166,8 +149,6 @@ const pressKeys = async (keys, elements) => {
   }
 };
 
-// Every quiz here belongs to a trick that works from right to left, so the
-// digits are typed last one first.
 const keysFor = (answer) => {
   const text = answer.replace(/^\$|\$$/g, "");
   const parts = text
@@ -184,9 +165,7 @@ const keysFor = (answer) => {
   ];
 };
 
-// On a test every answer starts from the left.
 const paperKeys = ({ answer }) => {
-  // Undo what `keysFor` turned around, part by part.
   const parts = [[]];
   for (const key of keysFor(answer)) {
     if (key.length > 1) parts.push([key], []);
@@ -195,14 +174,11 @@ const paperKeys = ({ answer }) => {
   return parts.flat();
 };
 
-// Answers every question. `mistakes` holds the question numbers to get wrong,
-// and `blanks` the ones to leave empty.
 const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
   const pictured = new Set();
   for (const [index, problem] of problems.entries()) {
     const number = index + 1;
     await phone.find(`${number} of ${TOTAL}`);
-    // The keys stay where they are, so one look at the screen is enough.
     const { seen } = phone;
     if (!blanks.includes(number)) {
       const wrong = mistakes.includes(number);
@@ -211,7 +187,6 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
         const letter = wrong
           ? [..."AB"].find((x) => x !== problem.answer)
           : problem.answer;
-        // The letter is read out with the choice, such as "B, 3 over 4".
         await phone.tap(new RegExp(`^${letter}\\b`));
       } else {
         const keys = keysFor(problem.answer);
@@ -223,7 +198,6 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
       await sleep(700);
       phone.shot(`${name} question ${number} ${problem.format}`);
     }
-    // With choices to pick from, the button says Skip until one is picked.
     const enter = phone.pick(seen, "Enter");
     await (enter ? phone.tapElement(enter) : phone.tap("Enter"));
   }
@@ -258,18 +232,15 @@ const signIn = async () => {
   await phone.tap("Continue");
 };
 
-// Opens by itself after the first sign-in: a parent's yes, then the name and grade.
 const finishSignUp = async (name, grade) => {
   // On a busy Mac the window to sign in alone can take half a minute.
   await phone.find("A Parent’s Permission", 180_000);
   await phone.fillBox("Parent’s Email", "parent@example.com");
   phone.shot("ask a parent");
-  // Closes the keyboard.
   await phone.tap("A Parent’s Permission");
   await sleep(800);
   await phone.tap("Email the Code");
   await phone.find("Check the Parent’s Email");
-  // Apple wants the app to say who gets what a child writes to the AI.
   await phone.find(/Anthropic/);
   await phone.fillBox("Code", contest.CODE);
   phone.shot("code from the parent's email");
@@ -307,7 +278,6 @@ const main = async () => {
   await phone.launch();
   await phone.settle();
 
-  // Some of every kind of answer, from tricks that are live.
   const mixedQuiz = (
     await Promise.all(
       [
@@ -320,7 +290,6 @@ const main = async () => {
     )
   ).flat();
 
-  // One of each kind of answer, four times. The last one asks for an estimate.
   const kinds = [
     "difference_of_squares",
     "adding_subtracting_fractions",
@@ -334,7 +303,6 @@ const main = async () => {
       kinds.map((trick, kind) => ({
         ...byKind[kind][i],
         name: trick,
-        // Some are typed from the right, as on real tests.
         rtl: kind === 0 && i === 0,
       })),
     )
@@ -352,7 +320,6 @@ const main = async () => {
     await sleep(1000);
     phone.shot("home");
     await phone.saveTree("home");
-    // In the same row as the title.
     const title = await phone.find("Account");
     expect(
       phone.isTablet() || title.y > 50,
@@ -387,10 +354,8 @@ const main = async () => {
       await sleep(1000);
       phone.shot(`section ${section}`);
       if (section !== "Tests") continue;
-      // A short page ends just above the bar, and doesn't hide its last line.
       const policy = await phone.find("Privacy Policy");
       const bar = await phone.find("Compete");
-      // On an iPad the bar is on top.
       const end = bar.y > phone.screen.height / 2 ? bar.y : Infinity;
       expect(policy.y + policy.height <= end, "the bar covers the footer");
     }
@@ -407,9 +372,6 @@ const main = async () => {
     await phone.tap("Middle School");
   });
 
-  // Reads the live list, as the app does, and looks for every page where a
-  // learner would, which takes 3 minutes. By hand, --only="every topic" does it
-  // for Elementary too and opens each page, in about 30.
   const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const labelOf = (title) => new RegExp(`^${escaped(title)}(, |$)`);
   const TAB_NAMES = [
@@ -444,7 +406,6 @@ const main = async () => {
 
   for (const level of ["Middle School", ...(ONLY ? ["Elementary"] : [])]) {
     await check(`every topic is in its drawer, ${level}`, async () => {
-      // The iPad shows the drawers beside their pages, from the same list.
       if (phone.isTablet()) return;
       await phone.tap(level);
       const drawers = await drawersOf(level);
@@ -455,7 +416,6 @@ const main = async () => {
         await sleep(500);
         for (const drawer of drawers.filter((x) => x.tab === tab)) {
           const label = await openDrawer(drawer);
-          // Also what is further down has a place on the page.
           const all = (await phone.elements()).filter((x) => x.height > 20);
           missing = missing.concat(
             drawer.titles
@@ -513,12 +473,10 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
-    // The link at the end goes back to Learn too, with the topic's drawer open.
     await phone.waitGone("5-Minute Quiz");
     await phone.tapWhenStill(ELEVEN);
     await phone.find("5-Minute Quiz");
     await scrollTo("All of Multiplying");
-    // Up to the end, or the bar with the quiz covers it.
     await phone.scroll();
     await sleep(500);
     phone.shot("end of a trick page");
@@ -549,7 +507,6 @@ const main = async () => {
     await openSearch();
     state.searches = [];
     await tapKeyboard("32");
-    // The next key replaces the text with what the app knows, so look first.
     await boxShows("32");
     await phone.tap("Times");
     await tapKeyboard("25");
@@ -572,7 +529,6 @@ const main = async () => {
     await phone.find(HOME);
   });
 
-  // The halves should take equally long, and the time limit is in the first.
   part = TIME_LIMIT ? 2 : 1;
   // The second letter is the one at risk, just after the app was opened.
   await check("search box keeps every letter", async () => {
@@ -640,12 +596,10 @@ const main = async () => {
     await sleep(700);
     phone.shot("two thumbs on the keys");
     const all = await typed();
-    // Which of two comes first is up to iOS.
     expect(
       [...all].sort().join("") === "0123456789",
       `each digit once, and the page shows ${all}`,
     );
-    // The first time it is used. Only holding it clears everything.
     await phone.tapElement(keyFor("Backspace"));
     await sleep(1500);
     const left = await typed();
@@ -661,7 +615,6 @@ const main = async () => {
       });
       await sleep(400);
     };
-    // This trick types from right to left.
     const backwards = (text) => [...text].reverse().join("");
     const fast = [
       ["5656565656", 150, 80],
@@ -856,7 +809,6 @@ const main = async () => {
     await phone.find("Test Learner");
     await sleep(500);
     phone.shot("account");
-    // It covers the bar.
     await phone.tap("Back");
     await phone.tapWhenStill("Progress");
     await scrollTo(/^Quizzes/);
@@ -931,8 +883,6 @@ const main = async () => {
   });
 
   part = 2;
-  // From here on a family takes part in the weekly competitions. These tests
-  // are taken as on paper: many questions at once, in any order.
   contest.state.numberSense = numberSense;
   const lastTest = () => Object.values(contest.state.entries).at(-1);
   const openCompetitions = async () => {
@@ -940,7 +890,6 @@ const main = async () => {
     await phone.find("Virtual Math Competition");
     await sleep(500);
   };
-  // Apple allows no word about paying on the website. The app says only these until it sells the membership.
   const FOR_MEMBERS = "Competitions are for members.";
   const MAY_SAY = [FOR_MEMBERS, "For members"];
   const expectNothingToBuy = async () => {
@@ -963,7 +912,6 @@ const main = async () => {
   const finishTest = async (open) => {
     await phone.tap(/All questions$/);
     await sleep(500);
-    // The page below has the same button at its end.
     const buttons = (await phone.elements()).filter(
       (x) => x.label === "Finish" && phone.isOnScreen(x),
     );
@@ -987,7 +935,6 @@ const main = async () => {
     await scrollTo(/Apple is not a sponsor/);
     phone.shot("competition rules");
     await expectNothingToBuy();
-    // Back up, where the button is.
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Sign In");
@@ -1009,7 +956,6 @@ const main = async () => {
   contest.state.member = true;
   await check("number sense competition", async () => {
     await openCompetitions();
-    // Nobody registers: a member with a parent's yes and a grade has the tests here.
     await phone.find("Maya’s Tests");
     phone.shot("competitions of a member");
     await phone.tapFirst("Start");
@@ -1018,7 +964,6 @@ const main = async () => {
     phone.shot("before a test");
     await phone.tap("Yes, Start the Test");
     await phone.find(answered(0, 12));
-    // The rules must be read before the first answer.
     await phone.find(/^Answer in any order\./);
     await sleep(1500);
     await phone.find(/^Answer in any order\./);
@@ -1030,7 +975,6 @@ const main = async () => {
       await sleep(500);
       if (i % 2) phone.shot(`number sense test after ${i + 1}`);
     }
-    // To the end of the answer, and never back out of the test.
     await phone.swipeRight((await phone.find("Backspace")).y + 90);
     await sleep(1500);
     await phone.find(answered(6, 12));
@@ -1055,7 +999,6 @@ const main = async () => {
         ),
       `saved ${JSON.stringify(answers)} for ${JSON.stringify(right)}`,
     );
-    // The clock goes on while the student is away.
     await phone.tap("Leave");
     await phone.find("The clock is running");
     phone.shot("competitions during a test");
@@ -1077,7 +1020,6 @@ const main = async () => {
     const choose = async (index, letter) => {
       const { choices } = questions[index];
       const label = new RegExp(`^${letter}\\b`);
-      // Many questions have a B, so take the one below its question's number.
       const elements = await phone.elements();
       const top = elements.find((x) => x.label === `Question ${index + 1}`)?.y;
       const found = elements
@@ -1120,14 +1062,12 @@ const main = async () => {
     await goToQuestion(6);
     await phone.find("A triangle with a base of 13 and a height of 6.");
     phone.shot("general math question with a drawing");
-    // The same choice again takes it back.
     await goToQuestion(4);
     await choose(3, "A");
     await expectAnswer(3, "A");
     await choose(3, "A");
     await expectAnswer(3, "");
     await finishTest(2);
-    // 3 right and 1 wrong. Skipping costs nothing.
     await phone.find("13");
     await phone.find(/^Results come out /);
   });
@@ -1158,7 +1098,6 @@ const main = async () => {
     await phone.tapFirst(/, (You typed|Skipped)/);
     await scrollTo(/^Learn the Trick: /);
     const link = await phone.find(/^Learn the Trick: /);
-    // The solution above it has the name of the trick.
     const name = link.label.replace("Learn the Trick: ", "");
     await phone.waitUntil(`the solution with ${name}`, (all) =>
       all.some(({ label }) => label === name),
@@ -1216,13 +1155,11 @@ const main = async () => {
     phone.shot("progress");
     await scrollTo("Missed Lately");
     phone.shot("progress scrolled");
-    // A member who got it for free may read that, but nothing about paying.
     const words = (await phone.elements()).map(({ label }) => label);
     expect(
       !words.some((x) => /\$10\b|a month|\bpay\b/i.test(x)),
       "the progress page speaks of paying",
     );
-    // The page is scrolled down, away from the button.
     await phone.tap("Tests");
     await phone.tap("Account");
     await scrollTo("Membership");
@@ -1239,7 +1176,6 @@ const main = async () => {
     await until("the test", () => contest.state.prints.length === 1);
     const [{ id }] = contest.state.prints;
     const code = id.slice(0, 5).toUpperCase();
-    // The app stores the PDFs once they are drawn, and never opens one by itself.
     await until("the PDFs", () => contest.state.printFiles[id]?.test);
     await sleep(1000);
     phone.shot("a new print");
@@ -1265,7 +1201,6 @@ const main = async () => {
     await phone.waitGone("Your Prints");
   });
 
-  // Lying down, an iPad has other layouts, such as the topics in a list of their own.
   const lyingDown = async (run) => {
     const turn = async (orientation) => {
       if (!phone.isTablet()) return;
@@ -1276,7 +1211,6 @@ const main = async () => {
     try {
       await run();
     } catch (error) {
-      // The picture of a failure is taken after turning back.
       phone.shot("FAIL lying down");
       await phone.saveTree("FAIL lying down");
       throw error;
@@ -1351,7 +1285,6 @@ const main = async () => {
     const bottomOf = (element) => element.y + element.height;
 
     await phone.tap("Tutor");
-    // The parent's yes from signing up is for the tutor too.
     await phone.find("What are you working on?");
     await sleep(800);
     phone.shot("tutor without a chat");
@@ -1380,16 +1313,13 @@ const main = async () => {
     await phone.find(tutor.RECTANGLE.about);
     await sleep(1500);
     phone.shot("tutor answers a photo");
-    // All of it fits, so nothing has to be scrolled away.
     const { y: photoTop } = await phone.find("Your photo");
-    // On a wide iPad only the bar of sections is above the chat.
     const isWide = !(await hasNow("Math Tutor"));
     const above = await phone.find(isWide ? "Compete" : "Math Tutor");
     expect(photoTop > bottomOf(above), "the photo is scrolled away");
     await phone.saveTree("tutor answers a photo");
     const { width, height, isPrivate } = sentPhoto();
     console.log(`      sent ${JSON.stringify(sentPhoto())}`);
-    // The file itself lies on its side.
     expect(
       width === 1600 && height === 1200,
       "the photo isn't upright, or has another size",
@@ -1415,7 +1345,6 @@ const main = async () => {
     await sleep(1500);
     phone.shot("tutor with equations");
 
-    // A clear background must turn white, or black words on it can't be read.
     const textBox = (await phone.elements()).find(
       ({ type }) => type === "TextView",
     );
@@ -1432,7 +1361,6 @@ const main = async () => {
     await phone.tap("Remove the photo");
     await phone.waitGone("Remove the photo");
 
-    // The answer never arrives, but the server has it.
     tutor.state.loseNextAnswer = true;
     await phone.paste(textBox, "6", "plaintext");
     await phone.waitUntil("the pasted text", (elements) =>
@@ -1445,7 +1373,6 @@ const main = async () => {
       "the app sent a message twice",
     );
 
-    // What was answered doesn't come back into the box.
     await phone.waitUntil("an empty box", (elements) => {
       const box = elements.find(({ type }) => type === "TextView");
       return box && !/^6/.test(box.value ?? "");
@@ -1465,7 +1392,6 @@ const main = async () => {
     await phone.waitGone("Start a New Chat");
     await phone.find(tutor.RECTANGLE.about);
 
-    // On a wide iPad they stand beside the chat.
     const older = "Area of a rectangle";
     if (!isWide) {
       for (const from of [0.02, 0.3]) {
@@ -1476,7 +1402,6 @@ const main = async () => {
         await phone.swipeAcross(0.7, 0.1);
         await phone.waitGone(older);
       }
-      // Only the left part of the page opens it.
       await phone.swipeAcross(0.55, 0.95);
       await sleep(1000);
       expect(!(await hasNow(older)), "a swipe on the right opened past chats");
@@ -1496,7 +1421,6 @@ const main = async () => {
     phone.shot("an older chat with its photo");
   });
 
-  // The app draws bars, cube roots and blanks itself, on every kind of page.
   contest.state.student = { name: "Maya Test", grade: 4 };
   await check("general math practice test of a grade 4 student", async () => {
     const total = contest.ELEMENTARY_MATH_QUESTIONS.length;
@@ -1544,8 +1468,6 @@ const main = async () => {
       await phone.scroll();
     }
     for (let i = 0; i < 5; i++) await phone.scroll(-0.6);
-    // On the iPad this one was once wider than its box, and the answer covered
-    // its second line.
     const [first, ...rest] = await backend.getProblems(
       "absolute_value",
       UNTIMED_TOTAL,
@@ -1574,7 +1496,6 @@ const main = async () => {
     await phone.tap("Email the Code");
     await phone.fillBox("Code", contest.CODE);
     phone.shot("code to delete the account");
-    // Closes the keyboard.
     await phone.tap("Check the Parent’s Email");
     await sleep(800);
     await phone.tap("Delete Account");
@@ -1582,9 +1503,6 @@ const main = async () => {
     expect(state.accountsDeleted === before + 1, "the account wasn't deleted");
   });
 
-  // Expo sends new code to installed apps. An app fetches it when it is opened
-  // or comes back, and starts again with it unless someone is busy. On coming
-  // back it also says which code it runs.
   const runs = async (update) => {
     state.runningUpdate = null;
     await phone.leaveAndReturn();

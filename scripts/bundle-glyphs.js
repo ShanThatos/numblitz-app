@@ -32,7 +32,6 @@ const SPACE = 70;
 const SIGNS = "√⋅⋯→←⇒∘∠θ≡≠{}∪∩∅∈⊂";
 // Fira Math has none, so it is drawn here: the outside, and the hole the other way around.
 const TRIANGLE = [800, 680, 0, "M50 0L400 680L750 0ZM150 62L650 62L400 548Z"];
-// The fonts' names for their larger versions of ( ) and √.
 const FIRA_TALL = [1, 2, 4, 6].map((n) => ({
   "(": `uni0028.size${n}`,
   ")": `uni0029.size${n}`,

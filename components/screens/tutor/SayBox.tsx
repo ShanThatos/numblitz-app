@@ -13,7 +13,6 @@ import type { Carried } from "./Message";
 
 const MOST_HEIGHT = 160;
 
-/** Where the student types, with a photo if they like. */
 export function SayBox({
   placeholder,
   disabled,
@@ -22,9 +21,7 @@ export function SayBox({
 }: {
   placeholder: string;
   disabled: boolean;
-  /** Gives, only once, what to send right away. */
   takeCarried: () => Carried | null;
-  /** Gives whether it worked. Otherwise the words stay in the box. */
   onSay: (text: string, photo: Photo | null) => Promise<boolean>;
 }) {
   const [text, setText] = useState("");
@@ -52,7 +49,6 @@ export function SayBox({
   };
   const send = async () => {
     if (!canSend) return;
-    // The page shows them at once, so the box is free again.
     setText("");
     setPhoto(null);
     setHeight(0);
@@ -107,7 +103,6 @@ export function SayBox({
             style={{ height: Math.min(MOST_HEIGHT, Math.max(44, height)) }}
             value={text}
             onChangeText={(next) => {
-              // It grows with the text, and shrinks only once it is empty.
               if (!next) setHeight(0);
               setText(next);
             }}

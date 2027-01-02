@@ -41,7 +41,6 @@ export const useIsDark = () => {
   return isDrawn && shown === "dark";
 };
 
-/** For what can't take a class name, such as drawings. */
 export const useColors = () => (useIsDark() ? DARK : LIGHT);
 
 function ShowMode() {
@@ -58,7 +57,6 @@ function ShowMode() {
   return null;
 }
 
-/** Shows the colors chosen earlier. Used once, at the root. */
 export function ColorModeProvider({ children }: PropsWithChildren) {
   const { mode } = useColorMode();
   return (

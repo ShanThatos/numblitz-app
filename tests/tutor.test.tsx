@@ -250,7 +250,6 @@ test("clears everything at once, with a code that a parent gets", async () => {
   await fireEvent.press(screen.getByLabelText("Past Chats"));
   await fireEvent.press(screen.getByText("Clear Tutor Data"));
   expect(mockPush).toHaveBeenLastCalledWith("/tutor/clear");
-  // The drawer would cover the page.
   await waitFor(() => {
     expect(screen.queryByText("Clear Tutor Data")).toBeNull();
   });
@@ -289,7 +288,6 @@ test("on a laptop, past problems stand beside the conversation", async () => {
   await fireEvent.press(screen.getByText("New Chat"));
   expect(mockSetParams).toHaveBeenLastCalledWith({ chat: undefined });
   await screen.unmount();
-  // The page has its shape at once where this device knows the account.
   mockTutor = {};
   await render(tutorPage());
   await screen.findByText("New Chat");
@@ -309,7 +307,6 @@ test("shows everyone but members what the tutor is", async () => {
   screen.getByLabelText("An example chat with the tutor");
   screen.getByLabelText(/^A rectangle/);
   screen.getByText("The tutor comes with a NumBlitz membership.");
-  // Only the membership page names the price.
   expect(screen.queryByText(/\$/)).toBeNull();
   await fireEvent.press(screen.getByText("See the Membership"));
   expect(mockPush).toHaveBeenLastCalledWith("/membership");
@@ -356,7 +353,6 @@ test("everyone finds the tutor in the bar on the website, and only members in th
   await screen.unmount();
   mockSession = { user: { id: "5" } };
   const web = jest.replaceProperty(Platform, "OS", "ios");
-  // For everyone who isn't a member, only an app that sells the membership shows it.
   for (const [access, sells, isShown] of [
     ["member", false, false],
     ["member", true, true],
@@ -417,7 +413,6 @@ test("sends what was typed, and starts a new chat", async () => {
     text: "48 x 52",
     photo: null,
   });
-  // Its address, so that loading the page again shows it again.
   expect(mockSetParams).toHaveBeenLastCalledWith({
     chat: expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
   });

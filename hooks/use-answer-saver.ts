@@ -11,7 +11,6 @@ const OVER = 409;
 export interface LastAnswers {
   entry: string;
   changes: AnswerChanges;
-  /** Spent on each question. */
   seconds: number[];
 }
 

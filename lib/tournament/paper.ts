@@ -158,10 +158,6 @@ export const changesBetween = (
     after.flatMap((answer, i) => (answer === before[i] ? [] : [[i, answer]])),
   );
 
-/**
- * After a choice, a student reads on, and only the next choice says which
- * question that was.
- */
 export const workedOn = (before: PaperState, after: PaperState) => {
   const changed = after.answers.findIndex((x, i) => x !== before.answers[i]);
   if (changed >= 0) return changed;

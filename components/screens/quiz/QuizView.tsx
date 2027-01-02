@@ -28,7 +28,6 @@ const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
 
 const TRACK = "bg-[rgba(18,16,20,0.18)]";
-/** With more problems, a piece for each would be too thin to see. */
 const MOST_PIECES = 30;
 
 const Progress = ({ index, count }: { index: number; count: number }) => {
@@ -58,7 +57,6 @@ const Progress = ({ index, count }: { index: number; count: number }) => {
   );
 };
 
-/** What a laptop's keys do, in place of keys on the screen. */
 const hintsFor = (format: MathProblem["format"], input: InputState): Hint[] =>
   format === "multiplechoice"
     ? [
@@ -75,7 +73,6 @@ const hintsFor = (format: MathProblem["format"], input: InputState): Hint[] =>
 
 export interface QuizResult {
   answers: string[];
-  /** Seconds spent on each answered problem. */
   times: number[];
   reason: "end" | "time";
 }
@@ -84,7 +81,6 @@ interface QuizViewProps {
   title: string;
   problems: MathProblem[];
   typing: Record<string, Typing | undefined>;
-  /** When the clock runs out, in milliseconds. Without it there is no clock. */
   endsAt?: number;
   onFinish: (result: QuizResult) => void;
   onLeave: () => void;

@@ -9,7 +9,6 @@ import type { SFSymbol } from "sf-symbols-typescript";
 const SECTIONS: { name: string; title: string; icon: SFSymbol }[] = [
   { name: "index", title: "Learn", icon: "book" },
   { name: "tests", title: "Tests", icon: "doc.text" },
-  // Its address is older than the bar, and emails and Google lead there.
   { name: "tournament", title: "Compete", icon: "trophy" },
   { name: "progress", title: "Progress", icon: "chart.bar" },
 ];

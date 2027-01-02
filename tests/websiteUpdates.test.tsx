@@ -42,7 +42,6 @@ const comeBack = async () => {
   await wait();
 };
 
-/** A tab with version "a" that was opened a minute ago, in a pretend browser. */
 beforeEach(async () => {
   jest.useFakeTimers();
   jest.resetAllMocks();
@@ -74,7 +73,6 @@ beforeEach(async () => {
     },
   });
   Object.assign(performance, { getEntriesByType: () => [] });
-  // Each test starts like a page that was just loaded.
   jest.isolateModules(() => {
     jest.doMock("react", () => React);
     updates = jest.requireActual("~/components/AppUpdates.web");

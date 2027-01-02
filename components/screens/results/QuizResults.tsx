@@ -22,18 +22,14 @@ import ResultsView from "./ResultsView";
 
 interface QuizResultsProps {
   trick: { id: number; name: string; title: string };
-  /** The best score before this quiz. */
   oldBest?: number;
   startedAt: number;
   problems: MathProblem[];
   answers: string[];
   times: number[];
-  /** In seconds. */
   time: number;
   timeRanOut: boolean;
-  /** On other pages nothing says how long it took. */
   timed: boolean;
-  /** Whether the account has it already. */
   isSaved: boolean;
   onSaved: () => void;
   onPractice: (problems: MathProblem[]) => void;
@@ -80,7 +76,6 @@ export default function QuizResults({
   const missed = problems.filter((_, i) => marks[i] !== "right");
 
   const handOver = useHandOver();
-  // An untouched quiz was most likely left alone, so its 0% is not worth keeping.
   const isWorthSaving = !answers.every(isSkipped);
   const scoreToSave = {
     modelId: trick.id,
@@ -113,7 +108,6 @@ export default function QuizResults({
     });
   }, [isWorthSaving, queryClient, userId]);
 
-  // Without an account, or before a parent agreed, the device remembers the best score.
   const keptOnDevice = useRef(false);
   useEffect(() => {
     if (sessionLoading || userId || !isWorthSaving) return;
@@ -164,7 +158,6 @@ export default function QuizResults({
       />
     ) : undefined;
 
-  // After a low score the trick helps more than the same problems again.
   const showTrick = score < 70 || !missed.length;
   return (
     <ResultsView

@@ -21,7 +21,6 @@ const Score = z.object({
 export type Score = z.infer<typeof Score>;
 
 const KeptScore = z.extend(Score, {
-  /** Null for whoever signs in next. */
   userId: z.nullable(z.string()),
   at: z.number(),
 });
@@ -55,7 +54,6 @@ const change = async (to: (scores: KeptScore[]) => KeptScore[]) => {
 const isSameQuiz = (a: Score, b: Score) =>
   a.modelId === b.modelId && a.startedAt === b.startedAt;
 
-/** On the device until the account has it, so that closing the app loses nothing. */
 export const keepScore = (score: Score, userId: string | null) =>
   change((scores) => [
     ...scores.filter((other) => !isSameQuiz(other, score)),

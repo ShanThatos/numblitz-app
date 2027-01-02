@@ -30,7 +30,6 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 
-/** After these, only the student's own place is shown. */
 const SHOWN = 25;
 
 const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
@@ -124,8 +123,7 @@ export default function TournamentResultsScreen() {
                   <Text className="shrink pr-2.5 text-right font-semibold text-ink">
                     {contest
                       ? `${SUBJECTS[contest.subject]}, ${datesOf(contest)}`
-                      : // The server writes "Number sense practice test".
-                        review.title.replace(/\b[a-z]/g, (x) =>
+                      : review.title.replace(/\b[a-z]/g, (x) =>
                           x.toUpperCase(),
                         )}
                   </Text>
@@ -184,7 +182,6 @@ export default function TournamentResultsScreen() {
               </Text>
             </View>
           ) : isPractice ? (
-            // Nobody else took it, so there are no places to show.
             <WholeTest review={review} />
           ) : ranking && grade !== undefined ? (
             <Places ranking={ranking} grade={grade} />

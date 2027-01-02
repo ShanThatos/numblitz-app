@@ -9,15 +9,12 @@ import { askMembership } from "./tournaments";
 
 import type { QueryClient } from "@tanstack/react-query";
 
-/** The number that App Store Connect and the server know it by. */
 const PRODUCT = "com.shanthatos.numblitz.membership.month";
 
-/** The payment is safe with Apple. We ask again each time the app opens. */
 export class NotOpenedYet extends Error {
   readonly isPaid = true;
 }
 
-/** Tells our server about a purchase, once at a time. It asks Apple itself. */
 const claim = (client: QueryClient, transaction: string) =>
   client.query({
     queryKey: ["claim", transaction],
@@ -40,7 +37,6 @@ const tellServer = async (client: QueryClient, transaction: string) => {
   return null;
 };
 
-/** Takes in what was bought without us noticing, such as when a parent said yes later. */
 export const useLatePurchases = () => {
   const user = useUser()?.id;
   const client = useQueryClient();
@@ -72,7 +68,6 @@ export const useLatePurchases = () => {
   }, [user, client]);
 };
 
-/** The price in the buyer's own money. */
 export const useProduct = () =>
   useQuery({
     queryKey: ["store-product"],
@@ -99,7 +94,6 @@ export const useBuy = () => {
   });
 };
 
-/** For a new iPhone, or after the app was deleted. True if there was a membership, null if they changed their mind. */
 export const useRestore = () => {
   const client = useQueryClient();
   return useMutation({

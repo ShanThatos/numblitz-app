@@ -1,15 +1,3 @@
-// Checks the live NumBlitz site the way a user would. Read-only: never signs in or saves.
-//
-//   node scripts/healthcheck.js [group 0-4]
-//   SITE=http://localhost:8081 node scripts/healthcheck.js   # check a build before release
-//
-// Needs Playwright with Chromium (not a dependency of this repo).
-// Prints one line per check and exits 1 if anything failed:
-//   OK       passed
-//   FAIL     broken
-//   BLOCKED  this machine's network refused the address, so nothing was learned
-// Tricks split into 5 groups, one per day. The problems of today's group are
-// printed so that their answers can be worked out independently.
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -31,7 +19,6 @@ const FORMATS = [
 ];
 const GROUPS = 5;
 const QUIZ_LENGTH = 20;
-/** A quiz without a clock is shorter. */
 const UNTIMED_QUIZ_LENGTH = 10;
 const TIMEOUT = 30_000;
 const TABS = {
@@ -65,7 +52,6 @@ const report = (status, name, detail = "") => {
   console.log(`${status.padEnd(8)}${name}${detail ? `: ${detail}` : ""}`);
 };
 
-// A build before its release has nothing to do with these.
 const checkLive = async (name, run) => (IS_LIVE ? check(name, run) : undefined);
 
 const check = async (name, run) => {
@@ -121,7 +107,6 @@ const openPage = async (context, url) => {
   return page;
 };
 
-// Runs a check on a page and keeps a screenshot when it fails.
 const checkPage = (context, name, url, run) =>
   check(name, async () => {
     const page = await openPage(context, url);
@@ -140,7 +125,6 @@ const checkPage = (context, name, url, run) =>
     }
   });
 
-// The digits of a trick that works from right to left are typed last one first.
 const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
   if (format === "multiplechoice") {
     const choice = page.getByRole("radio").nth("ABCDEFG".indexOf(answer));
@@ -158,7 +142,6 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
     .replace(/\\frac\{(.+)\}\{(.+)\}/, " $1 $2")
     .trim()
     .split(" ");
-  // On a phone, tap the keys on the screen.
   const press = (key, label = key) =>
     isPhone
       ? page.getByRole("button", { name: label, exact: true }).tap()
@@ -184,7 +167,6 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
 const expectQuestion = async (page, { question }, number) => {
   const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, " ")) ?? [];
   if (digits) {
-    // Math is a drawing, with what it says as its label.
     const math = page.getByRole("img", { name: digits });
     const words = page.getByText(digits);
     await math
@@ -198,7 +180,6 @@ const expectQuestion = async (page, { question }, number) => {
   }
 };
 
-// A topic for members explains everything, but has no quiz for a visitor.
 const checkLock = (context, trick) =>
   checkPage(
     context,
@@ -217,7 +198,6 @@ const checkLock = (context, trick) =>
     },
   );
 
-// Takes a whole quiz, answers everything correctly and expects 100%.
 const takeQuiz = (context, trick, isPhone = false) =>
   checkPage(
     context,
@@ -267,7 +247,6 @@ const takeQuiz = (context, trick, isPhone = false) =>
       }
       await page.getByRole("heading", { name: "100%" }).waitFor();
       await page.getByText("Sign in to keep this score").waitFor();
-      // The device remembers it without an account.
       await page.goto(SITE);
       await page.getByRole("radio", { name: /^Middle/ }).click();
       await page.getByRole("tab", { name: TABS[trick.tab] }).click();
@@ -318,7 +297,6 @@ const main = async () => {
   await check("database", async () => {
     expect((await table("rpc/health")) === "OK", "health() is not OK");
   });
-  // The app asks the database where to get problems.
   await check("problem server address", async () => {
     const url = await table("rpc/get_numblitz_server");
     expect(url === PROBLEM_SERVER, `the database gives "${url}"`);
@@ -342,8 +320,6 @@ const main = async () => {
       Array.isArray(contests) && Array.isArray(math_contests),
       "unexpected answer",
     );
-    // Each competition shows only after someone has read its questions, so this
-    // tells in time when nobody has.
     const days = 14 * 24 * 3_600_000;
     const tests = [
       ...contests.map((x) => ({ ...x, name: `${x.level} number sense` })),
@@ -403,7 +379,6 @@ const main = async () => {
     expect(!blank, `no explanation for ${blank?.name}`);
     const [alone] = await table("tricks_view?select=name&related=is.null");
     expect(!alone, `no related topics for ${alone?.name}`);
-    // The last one with pages. New drawers can still be empty.
     drawer = families.findLast(({ name }) =>
       tricks.some(({ family }) => family === name),
     );
@@ -414,7 +389,6 @@ const main = async () => {
   const today = tricks.filter((_, index) => index % GROUPS === group);
   const samples = {};
   if (serverUp) {
-    // Two at a time, to go easy on the server.
     const queue = IS_LIVE ? [...tricks] : [...today];
     const total = queue.length;
     const broken = [];
@@ -444,7 +418,6 @@ const main = async () => {
     return `version ${results[0].version}`;
   });
 
-  // What Google and link previews get, before the app runs.
   await check("search engines", async () => {
     const getText = async (url) => {
       const response = await context.request.get(SITE + url, {
@@ -467,7 +440,6 @@ const main = async () => {
       "a private page is listed",
     );
     expect((await getText("/robots.txt")).includes("Sitemap:"), "robots.txt");
-    // Three at a time, to go easy on the server.
     const queue = [...tricks];
     const work = async () => {
       for (let trick; (trick = queue.shift());) {
@@ -501,7 +473,6 @@ const main = async () => {
     expect(location === LIVE_SITE + page, `they lead to ${location}`);
   });
 
-  // Knowing which tricks fit a problem is what the search is for.
   await checkLive("problem search", async () => {
     const search = async (text) =>
       (
@@ -539,7 +510,6 @@ const main = async () => {
         .getByRole("heading", { name, exact: true, level: 1 })
         .waitFor();
     }
-    // Every trick is on one of the tabs.
     await page.getByRole("link", { name: "Learn", exact: true }).click();
     const countTab = async () => {
       const drawers = page.getByRole("button", { name: / of \d+ done$/ });
@@ -572,7 +542,6 @@ const main = async () => {
   await checkPage(context, "sign-in page", "/profile", async (page) => {
     await page.getByText("Continue with Google").waitFor();
   });
-  // The law asks for both, with a way to reach the owner.
   for (const [name, title] of [
     ["privacy", "Privacy Policy"],
     ["support", "Help"],
@@ -585,11 +554,9 @@ const main = async () => {
     });
   }
 
-  // One typed quiz and one multiple choice quiz, different ones each day.
   const isChoice = (trick) =>
     samples[trick.name]?.every(({ format }) => format === "multiplechoice");
   const day = centralDay();
-  // The others are for members.
   const open = tricks.filter(
     (trick) => samples[trick.name] && !trick.for_members,
   );
@@ -600,7 +567,6 @@ const main = async () => {
     if (list.length) await takeQuiz(context, list[day % list.length]);
   }
 
-  // A small Android phone, with the browser's own bars taken off its height.
   const phone = await browser.newContext({
     viewport: { width: 360, height: 560 },
     isMobile: true,

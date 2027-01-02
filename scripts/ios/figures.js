@@ -1,7 +1,3 @@
-// Drawings for the general math tests of the app under test: every kind of thing
-// that the function `problems` can draw and the app must show. Made up, like the
-// questions beside them. The simulated iPhone draws them with other code than a
-// browser does.
 const line = (points, more) => ({ type: "line", points, ...more });
 const text = (at, words) => ({ type: "text", at, text: words });
 const beside = (at, words, toward) => ({

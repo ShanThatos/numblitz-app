@@ -1,7 +1,5 @@
-// Teaches the tool that taps the screen to type as fast as two thumbs: the next touch starts right as the
-// last one ends. Its own taps are too slow for that. Touches must not overlap, because Apple's side then
-// makes two of some. For two fingers at the same moment there is `tapTogether` in phone.js.
-// Usage: node driver.js <folder of appium-webdriveragent>
+// The tool's own taps are slower than two thumbs. Touches must not overlap,
+// because Apple's side then makes two of some.
 const fs = require("fs");
 const path = require("path");
 

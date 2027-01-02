@@ -58,7 +58,6 @@ const Colors = () => {
   );
 };
 
-/** An iPhone app that sells nothing shows it only to those who have one. No app takes a code. */
 const MembershipRow = () => {
   const router = useRouter();
   const { data } = useMembership();
@@ -160,7 +159,6 @@ const StudentCard = () => {
   );
 };
 
-/** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
   const { session } = useSession();
   return (
@@ -173,7 +171,6 @@ export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {
         <View className="gap-3">
           <Button
             look="outline"
-            // Only here: the student may be taking a test on another device.
             onPress={() => void supabase.auth.signOut({ scope: "local" })}
           >
             Sign Out

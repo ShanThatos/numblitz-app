@@ -1,5 +1,3 @@
-// The math tutor for the app under test, in the shapes that the function `tutor`
-// in numblitz-server gives. Its words are made up here, so no AI is asked.
 const crypto = require("node:crypto");
 
 const { CODE } = require("./contest");
@@ -59,17 +57,12 @@ const RECTANGLE = {
 };
 
 const state = {
-  // Newest first.
   chats: [],
   photos: {},
-  // About the newest photo that the app sent.
   sentPhoto: null,
-  // Set to true to save the next answer but never send it, as when an iPhone
-  // puts the app to sleep.
   loseNextAnswer: false,
 };
 
-/** The size in a JPEG, and whether it still says where it was taken. */
 const readJpeg = ({ type, data }) => {
   const bytes = Buffer.from(data, "base64");
   let at = 2;
@@ -111,7 +104,6 @@ const answerTo = (chat, text) => {
   ][Math.min(told, 2)];
 };
 
-// The app chooses the id of a new chat.
 const say = ({ chat: id, id: newId, text, photo }) => {
   let chat = state.chats.find((x) => x.id === id);
   if (!chat) {
@@ -136,7 +128,6 @@ const say = ({ chat: id, id: newId, text, photo }) => {
   return chat;
 };
 
-/** Undefined for a request that it doesn't know. */
 const handle = async (
   route,
   { params, body, signedIn, isMember, hasPermission, parentEmail },
@@ -154,7 +145,6 @@ const handle = async (
       },
     };
   }
-  // For every account whose parent gave an address, also without the tutor.
   if (signedIn && parentEmail) {
     if (route === "POST /delete/code")
       return { json: { id: "code-1", email: parentEmail } };

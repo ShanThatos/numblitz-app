@@ -5,7 +5,6 @@ import { usePathname } from "expo-router";
 
 const KEY = "last-reload";
 const CHECK_EVERY_MS = 60_000;
-/** Later than this, loading the page again would surprise someone who is reading. */
 const FRESH_FOR_MS = 5000;
 /** Any page has the same code. This one is quick, because it needs no data. */
 const ANY_PAGE = "/support";
@@ -14,7 +13,6 @@ const TOUCHES = ["pointerdown", "keydown", "wheel"];
 const canReload = (page: string) =>
   isQuietSection(page) || (!!trickNameIn(page) && !page.endsWith("/quiz"));
 
-/** The code of the newest version that this tab didn't start with, or "". */
 let newCode = "";
 let checkedAt = 0;
 let lastCheck = Promise.resolve();
@@ -32,7 +30,6 @@ const look = async () => {
   // "no-store" also skips the copies that Expo's servers keep for a minute.
   const response = await fetch(ANY_PAGE, { cache: "no-store" });
   if (!response.ok) return;
-  // Every file has its own name, which changes with what is in it.
   const files = (await response.text()).match(/\/_expo\/static\/[^"]+/g) ?? [];
   newCode = [...new Set(files)]
     .filter(
@@ -60,13 +57,6 @@ const reload = () => {
   window.location.reload();
 };
 
-/**
- * An open tab keeps the code it started with, however often people move between
- * pages. This loads the page again when the website has a new version, right
- * after they come to a page or back to the tab, and before the first touch.
- * Otherwise it waits for the next such moment. `AppUpdates.tsx` does the same
- * for the iPhone app.
- */
 export function AppUpdates({ children }: PropsWithChildren) {
   const page = usePathname();
 
@@ -77,7 +67,6 @@ export function AppUpdates({ children }: PropsWithChildren) {
     };
     const arrive = async (pages: (page: string) => boolean) => {
       arrivedAt = Date.now();
-      // Without internet there is nothing to do: the next time is soon enough.
       await check().catch(() => undefined);
       if (
         newCode &&
@@ -90,7 +79,6 @@ export function AppUpdates({ children }: PropsWithChildren) {
         reload();
     };
     const comeBack = () => {
-      // Someone may be in the middle of a trick's explanation.
       if (document.visibilityState === "visible") void arrive(isQuietSection);
     };
     const showAgain = ({ persisted }: PageTransitionEvent) => {

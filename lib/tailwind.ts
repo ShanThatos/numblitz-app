@@ -3,7 +3,6 @@ import { COLORS, Colors, DARK, LIGHT } from "./colors";
 
 const names = Object.keys(COLORS) as (keyof Colors)[];
 
-/** What `dark` changes of `light`, as CSS variables. */
 const variables = (colors: Colors, before?: Colors) =>
   Object.fromEntries(
     names
