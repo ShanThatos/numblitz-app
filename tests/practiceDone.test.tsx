@@ -12,7 +12,10 @@ jest.mock("~/api/progress", () => ({
   useProgress: () => ({ data: mockProgress() as unknown }),
 }));
 
-const client = new QueryClient();
+// Without its timers for forgetting, which would keep the tests waiting.
+const client = new QueryClient({
+  defaultOptions: { mutations: { gcTime: Infinity } },
+});
 const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={client}>{children}</QueryClientProvider>
 );
@@ -24,7 +27,8 @@ const open = async () => {
   const solve = (count: number) =>
     act(async () => {
       result.current.onSolved(count);
-      await Promise.resolve();
+      // A mutation tells its component a moment later.
+      await new Promise((done) => setTimeout(done));
     });
   return { result, solve };
 };

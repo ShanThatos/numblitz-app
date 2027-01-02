@@ -1,33 +1,33 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
-import { Level } from "~/lib/level";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Platform } from "react-native";
+import * as z from "zod/mini";
 import { QuizTopic } from "./prints";
-import { ask, RunningTest, TestReview, TournamentRefusal } from "./tournaments";
+import { ask, RunningTest, tell, TestReview } from "./tournaments";
+import { Level } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
 export const MOST_SCREEN_PROBLEMS = 20;
 
-export interface TakenQuiz {
-  entry: string;
-  started_at: string;
-  finished: boolean;
-  correct: number | null;
-  length: number;
-}
+const TakenQuiz = z.object({
+  entry: z.string(),
+  started_at: z.string(),
+  finished: z.boolean(),
+  correct: z.nullable(z.number()),
+  length: z.number(),
+});
+export type TakenQuiz = z.infer<typeof TakenQuiz>;
 
-export interface CustomQuiz {
-  id: string;
-  topics: QuizTopic[];
-  level: Level;
-  shuffled: boolean;
-  taken: TakenQuiz[];
-}
-
-const canTryAgain = (count: number, error: Error) =>
-  count < 2 && !(error instanceof TournamentRefusal);
+const CustomQuiz = z.object({
+  id: z.string(),
+  topics: z.array(QuizTopic),
+  level: Level,
+  shuffled: z.boolean(),
+  taken: z.array(TakenQuiz),
+});
+export type CustomQuiz = z.infer<typeof CustomQuiz>;
 
 const QUERY_KEY = "custom-quizzes";
 
@@ -36,9 +36,9 @@ export const useCustomQuizzes = () => {
   return useQueryFocusRefetch({
     queryKey: [QUERY_KEY, user],
     queryFn: async () =>
-      (await ask<{ quizzes: CustomQuiz[] }>("/quizzes")).quizzes,
+      (await ask("/quizzes", z.object({ quizzes: z.array(CustomQuiz) })))
+        .quizzes,
     enabled: !!user && Platform.OS === "web",
-    retry: canTryAgain,
   });
 };
 
@@ -46,7 +46,7 @@ export const useSaveCustomQuiz = () => {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (quiz: Pick<CustomQuiz, "topics" | "level" | "shuffled">) =>
-      ask<{ id: string }>("/quizzes", quiz),
+      ask("/quizzes", z.object({ id: z.string() }), quiz),
     onSettled: () => client.invalidateQueries({ queryKey: [QUERY_KEY] }),
   });
 };
@@ -54,44 +54,49 @@ export const useSaveCustomQuiz = () => {
 export const useDeleteCustomQuiz = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => ask("/quizzes/delete", { id }),
+    mutationFn: (id: string) => tell("/quizzes/delete", { id }),
     onSuccess: () => client.invalidateQueries({ queryKey: [QUERY_KEY] }),
   });
 };
 
+const StartedQuiz = z.pick(RunningTest, {
+  entry: true,
+  answers: true,
+  questions: true,
+});
+
 export const startCustomQuiz = (id: string) =>
-  ask<Pick<RunningTest, "entry" | "answers" | "questions">>("/quizzes/start", {
+  ask("/quizzes/start", StartedQuiz, {
     id,
     figures: FIGURES,
   });
 
 export const saveCustomQuiz = (entry: string, changes: AnswerChanges) =>
-  ask("/quizzes/save", { entry, changes });
+  tell("/quizzes/save", { entry, changes });
 
 export const finishCustomQuiz = (entry: string, changes: AnswerChanges) =>
-  ask("/quizzes/finish", { entry, changes });
+  tell("/quizzes/finish", { entry, changes });
 
-export type CustomQuizReview = Pick<
-  TestReview,
-  | "right"
-  | "missed"
-  | "marks"
-  | "tricks"
-  | "questions"
-  | "answers"
-  | "solutions"
-> & {
-  quiz: string;
-  topics: QuizTopic[];
-};
+const CustomQuizReview = z.extend(
+  z.pick(TestReview, {
+    right: true,
+    missed: true,
+    marks: true,
+    tricks: true,
+    questions: true,
+    answers: true,
+    solutions: true,
+  }),
+  { quiz: z.string(), topics: z.array(QuizTopic) },
+);
+export type CustomQuizReview = z.infer<typeof CustomQuizReview>;
 
 export const useCustomQuizReview = (entry: string) => {
   const user = useUser()?.id;
   return useQuery({
     queryKey: ["custom-quiz-review", entry, user],
-    queryFn: () => ask<CustomQuizReview>(`/quizzes/review?entry=${entry}`),
+    queryFn: () => ask(`/quizzes/review?entry=${entry}`, CustomQuizReview),
     enabled: !!user && Platform.OS === "web",
     staleTime: Infinity,
-    retry: canTryAgain,
   });
 };

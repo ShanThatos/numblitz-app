@@ -82,7 +82,7 @@ export default function Root({
         <script dangerouslySetInnerHTML={{ __html: runsApp }} />
 
         {/* Runs before the first page is drawn, so that dark mode never flashes white. */}
-        <script dangerouslySetInnerHTML={{ __html: showSavedColors }} />
+        <script dangerouslySetInnerHTML={{ __html: showSavedChoices }} />
         <script dangerouslySetInnerHTML={{ __html: hideSession }} />
         {data.length > 0 && (
           <script dangerouslySetInnerHTML={{ __html: pageDataScript(data) }} />
@@ -115,12 +115,15 @@ export default function Root({
   );
 }
 
-// Must match lib/theme.ts.
-const showSavedColors = `
+// Must match lib/theme.ts and lib/level.ts.
+const showSavedChoices = `
 try {
   var mode = localStorage.getItem("color-mode");
   if (mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.add("dark", "waits");
+  }
+  if ((localStorage.getItem("level") || "").indexOf("elementary") > 0) {
+    document.documentElement.classList.add("waits");
   }
 } catch (error) {}
 `;
@@ -158,9 +161,17 @@ html:not(.runs-app) #root { display: none; }
 #page-text { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
 `;
 
+// One saved copy of each page goes to everyone: light, for middle school and as
+// wide as a phone. Where the app would change that, the start screen stays.
 const startingStyle = `
 #starting { display: none; }
-.runs-app #starting { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: starting 300ms 400ms ease-out backwards; }
+.runs-app.waits:not(.is-ready) #root { visibility: hidden; }
+.runs-app.waits #starting { display: flex; }
+@media (min-width: 900px) and (min-height: 500px) {
+  .runs-app:not(.is-ready) #root { visibility: hidden; }
+  .runs-app #starting { display: flex; }
+}
+.runs-app #starting { position: fixed; inset: 0; align-items: center; justify-content: center; pointer-events: none; animation: starting 300ms 400ms ease-out backwards; }
 #starting svg { animation: beat 900ms 700ms ease-in-out infinite alternate; }
 @keyframes starting { from { opacity: 0; } }
 @keyframes beat { to { transform: scale(0.88); opacity: 0.6; } }

@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useProgress } from "~/api/progress";
 import { useSession } from "~/components/contexts/session";
 import { savePractice } from "~/lib/quiz/pendingScore";
@@ -13,26 +13,29 @@ export default function usePracticeDone(
   const userId = useSession().session?.user.id;
   const [hasStarted, setHasStarted] = useState(false);
   const { data: progress } = useProgress({ enabled: hasStarted });
-  const isSaved = useRef(false);
   const [offListAt, setOffListAt] = useState<number>();
   const [solved, setSolved] = useState(0);
+  const save = useMutation({
+    mutationFn: ({ user, id }: { user: string; id: number }) =>
+      savePractice(user, id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["progress"] }),
+    onError: console.error,
+  });
 
   const onSolved = (solved: number) => {
     setHasStarted(true);
     setSolved(solved);
-    if (solved < DONE_AT || isSaved.current) return;
+    if (solved < DONE_AT || save.isPending || save.isSuccess) return;
     if (!trick || !userId || !progress?.member) return;
     const wasOnList = progress.to_fix.some((x) => x.trick === trick.name);
-    isSaved.current = true;
-    savePractice(userId, trick.id)
-      .then(() => {
-        if (wasOnList) setOffListAt(solved);
-        return queryClient.invalidateQueries({ queryKey: ["progress"] });
-      })
-      .catch((error: unknown) => {
-        isSaved.current = false;
-        console.error(error);
-      });
+    save.mutate(
+      { user: userId, id: trick.id },
+      {
+        onSuccess: () => {
+          if (wasOnList) setOffListAt(solved);
+        },
+      },
+    );
   };
   return { onSolved, isOffList: offListAt === solved && solved > 0 };
 }

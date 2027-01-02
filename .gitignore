@@ -21,6 +21,7 @@ web-build/
 
 # Supabase command line tool
 supabase/.temp/
+supabase/.branches/
 
 # debug
 npm-debug.*
@@ -46,3 +47,6 @@ expo-env.d.ts
 /ios
 /android
 /build
+
+public/commit.txt
+deployment.json

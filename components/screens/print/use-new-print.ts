@@ -24,6 +24,8 @@ export const useNewPrint = () => {
     onMutate: (print: NewPrint) => {
       setMarked(draftOf(print));
     },
+    // Asked for twice, there would be two of them.
+    retry: false,
     mutationFn: async (print: NewPrint) => {
       const made = await ask(print);
       setMarked(made);

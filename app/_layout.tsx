@@ -5,15 +5,16 @@ import "~/lib/interops";
 import "~/lib/quiz/keptResults";
 
 import { useEffect } from "react";
-import { focusManager, QueryClientProvider } from "@tanstack/react-query";
+import { focusManager } from "@tanstack/react-query";
 import { useLatePurchases } from "~/api/store";
 import { AppUpdates } from "~/components/AppUpdates";
 import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import { HandOverScores } from "~/components/screens/student/HandOverScores";
 import { PageFade } from "~/components/ui/motion";
+import { UpdateApp } from "~/components/UpdateApp";
 import usePageHead from "~/hooks/use-page-head";
-import { queryClient } from "~/lib/clients";
+import { QueryProvider } from "~/lib/QueryProvider";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
@@ -42,10 +43,13 @@ function Screens() {
     if (!isReady) return;
     void SplashScreen.hideAsync();
     // The website's own, from app/+html.tsx.
-    if (Platform.OS === "web") document.getElementById("starting")?.remove();
+    if (Platform.OS === "web") {
+      document.getElementById("starting")?.remove();
+      document.documentElement.classList.add("is-ready");
+    }
   }, [fontError, isReady]);
 
-  if (!isReady) return null;
+  if (!isReady && Platform.OS !== "web") return null;
   return (
     <AppUpdates>
       <Stack
@@ -76,6 +80,7 @@ function Screens() {
       </Stack>
       <AskForStudent />
       <HandOverScores />
+      <UpdateApp />
     </AppUpdates>
   );
 }
@@ -92,10 +97,10 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryProvider>
       <SessionProvider>
         <Screens />
       </SessionProvider>
-    </QueryClientProvider>
+    </QueryProvider>
   );
 }

@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
+import { Refusal } from "~/lib/requests";
 import { store } from "~/modules/store";
 import { AppState } from "react-native";
-import { askMembership, TournamentRefusal } from "./tournaments";
+import * as z from "zod/mini";
+import { askMembership } from "./tournaments";
 
 import type { QueryClient } from "@tanstack/react-query";
 
@@ -15,30 +17,27 @@ export class NotOpenedYet extends Error {
   readonly isPaid = true;
 }
 
-const claiming = new Map<string, Promise<void>>();
-
 /** Tells our server about a purchase, once at a time. It asks Apple itself. */
-const claim = (client: QueryClient, transaction: string) => {
-  const current =
-    claiming.get(transaction) ??
-    tellServer(client, transaction).finally(() => {
-      claiming.delete(transaction);
-    });
-  claiming.set(transaction, current);
-  return current;
-};
+const claim = (client: QueryClient, transaction: string) =>
+  client.query({
+    queryKey: ["claim", transaction],
+    queryFn: ({ client }) => tellServer(client, transaction),
+    staleTime: 0,
+    gcTime: 0,
+  });
 
 const tellServer = async (client: QueryClient, transaction: string) => {
   try {
-    await askMembership("/apple", { transaction });
+    await askMembership("/apple", z.unknown(), { transaction });
   } catch (error) {
     // It belongs to another account, which has it already.
-    if (error instanceof TournamentRefusal && error.status === 409)
+    if (error instanceof Refusal && error.status === 409)
       await store?.finish(transaction);
     throw error;
   }
   await store?.finish(transaction);
   await client.invalidateQueries();
+  return null;
 };
 
 /** Takes in what was bought without us noticing, such as when a parent said yes later. */
@@ -91,7 +90,7 @@ export const useBuy = () => {
       if (sale.state === "bought")
         await claim(client, sale.transaction).catch((error: unknown) => {
           console.warn(error);
-          throw error instanceof TournamentRefusal && error.status === 409
+          throw error instanceof Refusal && error.status === 409
             ? error
             : new NotOpenedYet();
         });

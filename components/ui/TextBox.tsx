@@ -1,5 +1,16 @@
-import { ComponentProps, useEffect, useState } from "react";
+import {
+  ComponentProps,
+  ComponentRef,
+  useEffect,
+  useEffectEvent,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
+import { useBusy } from "~/lib/busy";
 import { Platform, TextInput } from "react-native";
+
+type Box = ComponentRef<typeof TextInput>;
 
 /**
  * A box to type in. Use it instead of `TextInput`, which can lose the second
@@ -12,12 +23,18 @@ import { Platform, TextInput } from "react-native";
  * https://github.com/react/react-native/issues/58904
  */
 export function TextBox({
+  ref,
   value,
   defaultValue,
   onContentSizeChange,
   onFocus,
+  onChangeText,
   ...props
 }: ComponentProps<typeof TextInput>) {
+  const box = useRef<Box>(null);
+  useImperativeHandle<Box | null, Box | null>(ref, () => box.current);
+  const [typed, setTyped] = useState("");
+  useBusy(!!(value ?? typed).trim());
   const [isSpace, setIsSpace] = useState(
     Platform.OS === "ios" && !(value ?? defaultValue),
   );
@@ -33,9 +50,22 @@ export function TextBox({
     };
   }, [isSpace]);
 
+  // React doesn't tell us what was typed on the website before the app was there.
+  const takeEarlyText = useEffectEvent(() => {
+    if (Platform.OS !== "web") return;
+    const text = (box.current as unknown as HTMLInputElement | null)?.value;
+    if (!text || text === (value ?? defaultValue ?? "")) return;
+    setTyped(text);
+    onChangeText?.(text);
+  });
+  useEffect(() => {
+    takeEarlyText();
+  }, []);
+
   return (
     <TextInput
       {...props}
+      ref={box}
       value={isSpace ? undefined : value}
       // On iOS, no text at all would leave the space there.
       defaultValue={
@@ -44,6 +74,10 @@ export function TextBox({
       onContentSizeChange={(event) => {
         setIsSpace(false);
         onContentSizeChange?.(event);
+      }}
+      onChangeText={(text) => {
+        setTyped(text);
+        onChangeText?.(text);
       }}
       onFocus={(event) => {
         setIsSpace(false);

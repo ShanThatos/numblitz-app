@@ -31,11 +31,12 @@ interface QuestionProps {
 
 const PaperChoices = ({
   index,
-  problem: { choices = [] },
+  problem,
   answer,
   width,
   dispatch,
 }: QuestionProps) => {
+  const choices = problem.choices ?? [];
   const longest = Math.max(...choices.map((text) => mathWidth(text)));
   const needed = longest * CHOICE_SIZE + 48;
   const inRow = [5, 3, 2].find((n) => needed <= width / n - GAP) ?? 1;

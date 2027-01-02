@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { startTest, useTournaments } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { ConfirmStudent } from "~/components/screens/tournament/ConfirmStudent";
@@ -9,7 +9,6 @@ import { View } from "react-native";
 
 export default function TournamentTestScreen() {
   const { contest } = useLocalSearchParams<{ contest: string }>();
-  const start = useCallback(() => startTest(contest), [contest]);
   const { session, loading } = useSession();
   const { data, isError, refetch } = useTournaments();
   const [isConfirmed, setIsConfirmed] = useState(false);
@@ -47,8 +46,9 @@ export default function TournamentTestScreen() {
   if (loading) return <View className="flex-1 bg-page" />;
   return (
     <TestScreen
+      id={contest}
       title={isMath ? "General Math" : "Number Sense"}
-      start={start}
+      start={() => startTest(contest)}
       parent="/tournament"
     />
   );

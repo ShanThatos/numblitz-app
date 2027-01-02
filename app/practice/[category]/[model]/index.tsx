@@ -1,4 +1,6 @@
+import { usePrefetchQuery } from "@tanstack/react-query";
 import { useIsLocked } from "~/api/lock";
+import { serverAddressQuery } from "~/api/mathgen/server";
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import NotFoundScreen from "~/app/+not-found";
@@ -27,6 +29,7 @@ export default function TrickRoute() {
     part?: string;
   }>();
   const { data: trick, isError, refetch } = useTrick(model);
+  usePrefetchQuery(serverAddressQuery);
   const { data: best, refetch: refetchBest } = useBestScores();
   const isLocked = useIsLocked([trick]);
 

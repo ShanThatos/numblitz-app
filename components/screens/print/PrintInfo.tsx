@@ -78,7 +78,7 @@ export const FileButtons = ({
           </Button>
         ))}
       </View>
-      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+      <Problem>{messageFor(save.error)}</Problem>
     </View>
   );
 };
