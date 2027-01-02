@@ -89,7 +89,6 @@ const CustomQuizReview = z.extend(
   }),
   { quiz: z.string(), topics: z.array(QuizTopic) },
 );
-export type CustomQuizReview = z.infer<typeof CustomQuizReview>;
 
 export const useCustomQuizReview = (entry: string) => {
   const user = useUser()?.id;
