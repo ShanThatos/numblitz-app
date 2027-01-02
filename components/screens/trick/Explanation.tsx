@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { MathText } from "~/components/math/MathText";
+import { MovingPictureView } from "~/components/math/MovingPictureView";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -86,7 +87,11 @@ const Sentences = ({ lines }: { lines: string[] }) => (
 const Idea = ({ idea }: { idea: LessonIdea }) => (
   <Part title={idea.title}>
     <Sentences lines={idea.text} />
-    {idea.box && <AreaBox {...idea.box} />}
+    {idea.moving ? (
+      <MovingPictureView picture={idea.moving} />
+    ) : (
+      idea.box && <AreaBox {...idea.box} />
+    )}
     {idea.math && (
       <View className="items-center gap-2 rounded-2xl bg-pale px-4 py-3">
         {idea.math.map((line) => (
@@ -180,10 +185,11 @@ export function Explanation({ section }: { section: LessonSection }) {
           </View>
         </Part>
       )}
-      {why && !(learn && !section.steps.length) && (
+      {(why ?? section.moving) && !(learn && !section.steps.length) && (
         <Part title="Why It Works">
-          <View className="gap-1">
-            {why.map((line) => (
+          {section.moving && <MovingPictureView picture={section.moving} />}
+          <View className={cn("gap-1", section.moving && "hidden")}>
+            {why?.map((line) => (
               <MathText key={line} size={16} lineHeight={1.5}>
                 {line}
               </MathText>

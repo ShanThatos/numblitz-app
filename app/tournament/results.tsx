@@ -8,6 +8,14 @@ import {
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
 import { WholeTest } from "~/components/screens/tournament/WholeTest";
 import { Button } from "~/components/ui/Button";
+import {
+  Confetti,
+  easeInOut,
+  Medal,
+  part,
+  spring,
+  useElapsed,
+} from "~/components/ui/celebrate";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
@@ -27,18 +35,42 @@ import {
 import { cn } from "~/lib/utils";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 
 const INK = "#121014";
 /** After these, only the student's own place is shown. */
 const SHOWN = 25;
 
-const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
+const ROW = 50;
+const COUNTED = 1300;
+const CLIMB = 1900;
+const ARRIVED = COUNTED + CLIMB + 250;
+
+const Places = ({
+  ranking,
+  grade,
+  elapsed,
+}: {
+  ranking: Ranking;
+  grade: number;
+  elapsed: number;
+}) => {
   const [byGrade, setByGrade] = useState(true);
   const entries = withPlaces(
     ranking.entries.filter((entry) => !byGrade || entry.grade === grade),
   );
   const shown = entries.filter((entry, i) => i < SHOWN || entry.you);
+  const mine = shown.findIndex((entry) => entry.you);
+  const from = Math.min(shown.length - 1, mine + 4);
+  const slot =
+    from - (from - mine) * easeInOut(part(elapsed, COUNTED + 150, CLIMB));
+  const lift = Math.sin(part(elapsed, COUNTED, CLIMB + 300) * Math.PI);
+  const slotOf = (i: number) =>
+    i === mine
+      ? slot
+      : i < mine || i > from
+        ? i
+        : i - 1 + easeInOut(Math.min(1, Math.max(0, i - slot)));
   return (
     <View className="gap-3">
       <Tabs
@@ -51,19 +83,32 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
           setByGrade(key === "grade");
         }}
       />
-      <View className="overflow-hidden rounded-[18px] border border-line bg-card">
+      <View
+        className="rounded-[18px] border border-line bg-card"
+        style={{ height: shown.length * ROW + 2 }}
+      >
         {shown.map((entry, i) => {
           const weight = entry.you ? "font-bold" : "font-normal";
           return (
             <View
               key={i}
               className={cn(
-                "min-h-[50px] flex-row items-center gap-3 px-4",
+                "absolute left-0 right-0 flex-row items-center gap-3 px-4",
                 entry.you && "bg-pale",
               )}
+              style={{
+                height: ROW,
+                top: slotOf(i) * ROW,
+                ...(entry.you && {
+                  zIndex: 2,
+                  borderRadius: 12 * lift,
+                  transform: [{ scale: 1 + 0.035 * lift }],
+                  boxShadow: `0 ${(6 * lift).toFixed(1)}px ${(18 * lift).toFixed(1)}px rgba(18,16,20,${(0.28 * lift).toFixed(2)})`,
+                }),
+              }}
             >
               <Text className="min-w-[28px] text-[17px] font-bold">
-                {entry.place}
+                {shown[Math.round(slotOf(i))].place}
               </Text>
               <Text className={cn("flex-1 text-[17px]", weight)}>
                 {entry.name}
@@ -101,6 +146,9 @@ export default function TournamentResultsScreen() {
   );
   const place = sameGrade.find((x) => x.you)?.place;
   const missed = review?.out ? review.missed : 0;
+  const elapsed = useElapsed(9000, !!ranking);
+  const popped = part(elapsed, ARRIVED, 700);
+  const { width, height } = useWindowDimensions();
 
   return (
     <TournamentPage
@@ -136,19 +184,34 @@ export default function TournamentResultsScreen() {
                   aria-level={1}
                   className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
                 >
-                  {review.score}
+                  {place === undefined
+                    ? review.score
+                    : Math.round(
+                        review.score *
+                          easeInOut(part(elapsed, 200, COUNTED - 300)),
+                      )}
                 </Text>
                 <View className="pb-2">
                   <Text className="text-[17px] leading-[23px] text-ink font-medium">
                     points
                   </Text>
-                  {place !== undefined && grade !== undefined && (
-                    <Text className="text-[17px] leading-[23px] text-ink font-medium">
-                      {ordinal(place)} of {sameGrade.length} in grade {grade}
-                    </Text>
-                  )}
                 </View>
               </View>
+              {place !== undefined && grade !== undefined && (
+                <View
+                  className="flex-row items-center gap-3 self-start rounded-2xl bg-deep px-4 py-2.5"
+                  style={{
+                    opacity: Math.min(1, popped * 5),
+                    transform: [{ scale: 0.6 + 0.4 * spring(popped) }],
+                    transformOrigin: "left center",
+                  }}
+                >
+                  <Medal place={place} />
+                  <Text className="text-[22px] leading-[28px] text-[#fff] font-bold">
+                    {ordinal(place)} of {sameGrade.length} in grade {grade}
+                  </Text>
+                </View>
+              )}
               <Text className="leading-[23px] text-ink">
                 {review.out &&
                   (review.reached
@@ -186,7 +249,7 @@ export default function TournamentResultsScreen() {
             // Nobody else took it, so there are no places to show.
             <WholeTest review={review} />
           ) : ranking && grade !== undefined ? (
-            <Places ranking={ranking} grade={grade} />
+            <Places ranking={ranking} grade={grade} elapsed={elapsed} />
           ) : (
             <Loading
               failed={rankingFailed}
@@ -194,6 +257,31 @@ export default function TournamentResultsScreen() {
             />
           )}
         </SplitPage>
+      )}
+      {place !== undefined && place <= 3 && (
+        <Confetti
+          elapsed={elapsed}
+          bursts={[
+            {
+              x: -10,
+              y: height * 0.62,
+              angle: 66,
+              spread: 40,
+              power: 1750,
+              count: 75,
+              delay: ARRIVED + 150,
+            },
+            {
+              x: width + 10,
+              y: height * 0.62,
+              angle: 114,
+              spread: 40,
+              power: 1750,
+              count: 75,
+              delay: ARRIVED + 150,
+            },
+          ]}
+        />
       )}
     </TournamentPage>
   );
