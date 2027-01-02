@@ -371,6 +371,17 @@ const main = async () => {
     return `${tests.length} shown`;
   });
 
+  await checkLive("making tests", async () => {
+    const kinds = ["elementary", "middle", "elementary_math", "math", "quiz"];
+    for (const kind of kinds) {
+      const { questions } = await getJson(
+        `${SUPABASE}/functions/v1/contest/check?kind=${kind}`,
+      );
+      expect(questions >= 50, `${kind} has ${questions} questions`);
+    }
+    return kinds.join(", ");
+  });
+
   let tricks = [];
   let drawer;
   let firstInDrawer;
