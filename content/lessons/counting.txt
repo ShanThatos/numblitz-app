@@ -139,6 +139,7 @@ check 900
 - 9, 10 and 10
 - 9 × 10 × 10 = 900
 ## Combinations
+id combinations : Combinations
 find combinations, n choose k, nCr
 = $\dbinom{n}{k} = \dfrac{n!}{k! \times (n - k)!}$
 @ $\binom{n}{k}$ is read **n choose k**: how many ways you can choose $k$ of $n$ things

@@ -17,7 +17,8 @@ jobs:
         run: |
           commit=$(git rev-parse HEAD)
           runs="https://api.github.com/repos/ShanThatos/numblitz-app/actions/workflows/checks.yml/runs?status=success&head_sha=$commit"
-          if ! curl -sf --retry 3 --retry-all-errors "$runs" | grep -q '"total_count": *[1-9]'; then
+          passed=$(curl -sSf --retry 3 --retry-all-errors "$runs" | node -p 'JSON.parse(require("fs").readFileSync(0)).total_count')
+          if [ "$passed" = 0 ]; then
             echo "The checks of $commit on GitHub haven't passed yet. Run this again once they have."
             exit 1
           fi
@@ -36,5 +37,5 @@ jobs:
       - name: Ask its pages many times
         run: node scripts/check-pages.js "$(node -p 'require("./deployment.json").url')"
       - name: Go live
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ success() && github.ref_name == 'main' }}
         run: npx eas-cli@28.5.0 deploy:alias --prod --id=${{ steps.upload.outputs.deployment }} --non-interactive
