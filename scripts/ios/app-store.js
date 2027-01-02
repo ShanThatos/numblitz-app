@@ -190,13 +190,13 @@ const patch = (context, type, id, attributes) =>
 
 /** What the reviewers need to try everything. It works once, so ask for it only when it is used. */
 async function takeNote(id) {
-  const env = require("../../eas.json").build.production.env;
+  const settings = require("../settings");
   const response = await fetch(
-    `${env.EXPO_PUBLIC_SUPABASE_API_URL}/rest/v1/rpc/take_review_note`,
+    `${settings.EXPO_PUBLIC_SUPABASE_API_URL}/rest/v1/rpc/take_review_note`,
     {
       method: "POST",
       headers: {
-        apikey: env.EXPO_PUBLIC_SUPABASE_API_KEY,
+        apikey: settings.EXPO_PUBLIC_SUPABASE_API_KEY,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ note_id: id }),

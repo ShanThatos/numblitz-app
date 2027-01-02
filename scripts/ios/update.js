@@ -4,7 +4,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "../..");
 const CHANNEL = "production";
-const { env } = require("../../eas.json").build.production;
+const settings = require("../settings");
 
 const run = (command, args, options = {}) =>
   execFileSync(command, args, {
@@ -31,15 +31,17 @@ const send = () => {
   );
   console.log(`This code needs an app with runtime version ${runtimeVersion}.`);
 
-  // The same settings as the App Store build. `eas update` ignores them, and
-  // .env too, which would send an app that can't find its database.
+  // `eas update` ignores .env, which would send an app that can't find its database.
   run("npx", ["expo", "export", "--platform", "ios", "--clear"], {
-    env: { ...process.env, ...env, EXPO_NO_DOTENV: "1" },
+    env: { ...process.env, ...settings },
     stdio: ["ignore", "inherit", "inherit"],
   });
   const code = files(path.join(root, "dist/_expo/static/js/ios"));
-  for (const [name, value] of Object.entries(env)) {
-    if (!code.some((file) => fs.readFileSync(file).includes(value)))
+  for (const name of [
+    "EXPO_PUBLIC_SUPABASE_API_URL",
+    "EXPO_PUBLIC_SUPABASE_API_KEY",
+  ]) {
+    if (!code.some((file) => fs.readFileSync(file).includes(settings[name])))
       throw new Error(`${name} is missing from the update.`);
   }
 
