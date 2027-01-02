@@ -12,8 +12,9 @@ import { SessionProvider } from "~/components/contexts/session";
 import { AskForStudent } from "~/components/screens/student/AskForStudent";
 import { HandOverScores } from "~/components/screens/student/HandOverScores";
 import { PageFade } from "~/components/ui/motion";
+import { UpdateApp } from "~/components/UpdateApp";
 import usePageHead from "~/hooks/use-page-head";
-import { queryClient } from "~/lib/clients";
+import { queryClient } from "~/lib/queryClient";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
@@ -79,6 +80,7 @@ function Screens() {
       </Stack>
       <AskForStudent />
       <HandOverScores />
+      <UpdateApp />
     </AppUpdates>
   );
 }

@@ -69,6 +69,7 @@ const CHAT: TutorChat = {
 
 const mockInvalidate = jest.fn();
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
+jest.mock("~/lib/queryClient", () => ({ queryClient: {} }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
