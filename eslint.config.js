@@ -19,7 +19,7 @@ module.exports = defineConfig([
     "metro.config.js",
     "tailwind.config.js",
     "lib/database.types.ts",
-    "scripts/",
+    "scripts/splash/",
     "supabase/functions/*/index.ts",
   ]),
   expo,
@@ -55,6 +55,25 @@ module.exports = defineConfig([
           format: ["PascalCase"],
         },
       ],
+    },
+  },
+  {
+    files: ["scripts/**/*.js"],
+    ...typescript.configs["flat/disable-type-checked"],
+  },
+  {
+    files: ["scripts/**/*.js"],
+    languageOptions: {
+      globals: { __dirname: "readonly", Buffer: "readonly" },
+      parserOptions: { project: null },
+    },
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { ignoreRestSiblings: true },
+      ],
+      "expo/no-env-var-destructuring": "off",
     },
   },
 ]);
