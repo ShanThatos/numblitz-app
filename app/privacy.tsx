@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy Policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 29, 2026</Text>
+        <Text className="text-soft">Last updated: January 2, 2027</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -194,6 +194,11 @@ export default function PrivacyScreen() {
               "You send feedback",
               "What you write, the page you were on, the date, and whether you use the website or the iPhone app. We don’t save who sent it, and our server takes out email addresses and phone numbers. Please leave out names.",
               "Why: to fix problems and make NumBlitz better.",
+            ],
+            [
+              "Something breaks on the website",
+              "What went wrong in our code, the page, the date, and the kind of browser and device, such as Safari on an iPhone. We don’t save who it happened to, or anything they typed.",
+              "Why: to find the mistake and fix it.",
             ],
             [
               "You print a new test or quiz while signed in",
@@ -389,6 +394,10 @@ export default function PrivacyScreen() {
               "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
             ["Feedback", "Kept to act on it. Deleted after 90 days."],
+            [
+              "Reports of what broke on the website",
+              "Kept to fix it. Deleted after 30 days.",
+            ],
             [
               "Copies of emails we sent",
               "Kept to find out why an email didn’t arrive. Deleted by Resend after 30 days.",
