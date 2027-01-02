@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { AnswerTiles } from "~/components/math/AnswerTiles";
 import { ArcProblem } from "~/components/math/ArcProblem";
 import { MathText } from "~/components/math/MathText";
+import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
@@ -10,10 +11,12 @@ import {
   LessonStep,
   pairsOf,
   parseSoFar,
+  Solution,
   WorkedProblem,
 } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
-import { View } from "react-native";
+import { ChevronDown } from "lucide-react-native";
+import { Pressable, View } from "react-native";
 
 const Number = ({ number, small }: { number: number; small?: boolean }) => (
   <View
@@ -90,22 +93,67 @@ const Card = ({
   </View>
 );
 
+const How = ({
+  how: { name = "", steps },
+  problem,
+}: {
+  how: Solution;
+  problem: string;
+}) => {
+  const colors = useColors();
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <View className="rounded-xl bg-pale px-3">
+      <Pressable
+        role="button"
+        aria-expanded={isOpen}
+        className="min-h-11 flex-row items-center justify-between gap-2 py-1.5 active:opacity-70"
+        onPress={() => {
+          setIsOpen(!isOpen);
+        }}
+      >
+        <Text className="shrink text-[15px] leading-5">
+          How? <Text className="text-[15px] leading-5 font-bold">{name}</Text>
+        </Text>
+        <Turn on={isOpen}>
+          <ChevronDown size={20} color={colors.fg} />
+        </Turn>
+      </Pressable>
+      <Drawer open={isOpen}>
+        <View className="gap-4 pb-3.5 pt-1">
+          {steps.map((step, i) => (
+            <StepRow
+              key={i}
+              small
+              number={i + 1}
+              step={step}
+              problem={problem}
+            />
+          ))}
+        </View>
+      </Drawer>
+    </View>
+  );
+};
+
 export const StepRow = ({
   number,
   step,
   problem,
   wide,
+  small,
 }: {
   number: number;
   step: LessonStep;
   problem: string;
   wide?: boolean;
+  small?: boolean;
 }) => (
   <View className="flex-row gap-3">
-    <Number number={number} />
+    <Number small={small} number={number} />
     <View className={cn("flex-1 gap-2.5", wide && "flex-row gap-5")}>
-      <View className={cn("pt-[3px]", wide && "flex-1")}>
-        <MathText size={17}>{step.do ?? ""}</MathText>
+      <View className={cn(!small && "pt-[3px]", wide && "flex-1")}>
+        <MathText size={small ? 16 : 17}>{step.do ?? ""}</MathText>
       </View>
       {!!step.math.length && (
         <View
@@ -117,6 +165,7 @@ export const StepRow = ({
           <Work step={step} problem={problem} />
         </View>
       )}
+      {step.how && <How how={step.how} problem={problem} />}
     </View>
   </View>
 );

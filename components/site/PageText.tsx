@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { PrintedTest } from "~/api/prints";
 import { Subject } from "~/api/tournaments";
 import { Trick, TrickFamily, TrickSummary } from "~/api/tricks";
@@ -99,6 +100,17 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
   <main>
     <h1>{trick.title}</h1>
     <Lines lines={[trick.lesson.idea]} />
+    {trick.builds_on && (
+      <p>
+        Know this first:{" "}
+        {trick.builds_on.map((topic, i) => (
+          <Fragment key={topic.name}>
+            {i > 0 && ", "}
+            <a href={trickPath(topic)}>{topic.title}</a>
+          </Fragment>
+        ))}
+      </p>
+    )}
     {trick.lesson.sections.map((section, i) => (
       <Section key={i} section={section} />
     ))}

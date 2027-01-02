@@ -28,6 +28,8 @@ export interface TrickSummary {
   for_members: boolean;
 }
 
+export type TopicLink = Pick<TrickSummary, "name" | "category_name" | "title">;
+
 export interface Trick extends TrickSummary {
   /** By the name of the kind of problem, with "*" for all others. */
   typing: Record<string, Typing | undefined>;
@@ -37,7 +39,9 @@ export interface Trick extends TrickSummary {
   /** What follows the name in the browser's title, in words that families search for. */
   searched: string | null;
   /** Topics that belong to this one. */
-  related: Pick<TrickSummary, "name" | "category_name" | "title">[] | null;
+  related: TopicLink[] | null;
+  /** Topics whose method this one uses. */
+  builds_on: TopicLink[] | null;
   /** The name and tab of its drawer. */
   drawer: { title: string; tab: LearnTab };
 }

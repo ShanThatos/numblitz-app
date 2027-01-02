@@ -223,14 +223,21 @@ const solvedQuestion = (question: Question): Item[] => {
   ];
 };
 
+const borrowed = ({ name = "", steps }: Solution) =>
+  [
+    `${name}:`,
+    ...steps.flatMap(({ do: words = "", math }) => [words, ...math]),
+  ].filter(Boolean);
+
 const readSolutions = (solutions: Solution[], question: Question) => {
   const style = { size: SOLUTION_TEXT - 0.5, width: COLUMN - INDENT };
   try {
     return solutions.flatMap(({ name, steps }) => [
       ...(name ? [typeset(name, { ...style, weight: 600 })] : []),
-      ...steps.map(({ do: words = "", math }) =>
+      ...steps.flatMap(({ do: words = "", math, how }) => [
         typeset([[words, ...math].filter(Boolean)], style),
-      ),
+        ...(how ? [typeset([borrowed(how)], { ...style, size: 8.5 })] : []),
+      ]),
     ]);
   } catch (error) {
     console.error(`no steps for ${question.question}`, error);

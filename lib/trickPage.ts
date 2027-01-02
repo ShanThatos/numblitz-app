@@ -121,6 +121,8 @@ export interface LessonStep {
   arcs?: [number, number][];
   /** The same for parts with more than one digit. Apps before 2027 don't show them. */
   pairs?: [number[], number[]][];
+  /** How another topic works out the math of this step. */
+  how?: Solution;
 }
 
 /** What the arcs of a step join. */
