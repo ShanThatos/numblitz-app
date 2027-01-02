@@ -1,3 +1,6 @@
+// lib/print/pictures.ts calls these outside React.
+"use no memo";
+
 // SVG shapes have an x and a y. Only the ones that every React Native view has
 // are deprecated.
 /* eslint-disable @typescript-eslint/no-deprecated */
@@ -11,7 +14,7 @@ import Svg, { Text as SvgText } from "react-native-svg";
 export { INK };
 export const DEEP = COLORS.deep;
 export const WHITE = "currentColor";
-export const BROWN = "#9C503E";
+export const BROWN = COLORS.brown;
 export const CORAL = COLORS.tick;
 
 export const Label = ({

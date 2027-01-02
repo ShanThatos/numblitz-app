@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 182" aria-label="A triangle with a line from each corner to the middle of the other side. They meet at one point">
+  <path d="M16 166L236 166L150 14Z" fill="var(--tile)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 166L193 90" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 166L83 90" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 14L126 166" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="193" cy="90" r="4.5" fill="var(--ink)"/>
+  <circle cx="83" cy="90" r="4.5" fill="var(--ink)"/>
+  <circle cx="126" cy="166" r="4.5" fill="var(--ink)"/>
+  <circle cx="134" cy="115.3" r="6" fill="var(--deep)"/>
+</svg>

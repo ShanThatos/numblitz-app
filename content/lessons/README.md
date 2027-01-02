@@ -24,14 +24,19 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `\| name : math`                     | A part of the answer, under the formula                                                                                                                                                                            |
 | `@ …`                                | What a letter in the formula stands for                                                                                                                                                                            |
 | `groups 11 > 3 , 01 > 1`             | Digits that turn into others                                                                                                                                                                                       |
-| `picture name : caption`             | A drawing from `components/screens/trick/pictures.tsx`                                                                                                                                                             |
+| `picture name : caption`             | The drawing `pictures/<name>.svg`. See below.                                                                                                                                                                      |
 | `pattern a:4 b:2/5 × a:4 b:3/5`      | How to recognize the problem, above the formula. See below.                                                                                                                                                        |
 | `mark a above : Same`                | What the numbers with that letter have in common                                                                                                                                                                   |
 | `learn title`                        | A piece of the idea behind the steps, for tricks that are concepts. The three lines below belong to it.                                                                                                            |
 | `say …`                              | A sentence of it, above or below its box and math                                                                                                                                                                  |
 | `box x , 3 by x , 5 > a , b ; c , d` | A rectangle cut into pieces: left sides, top sides, then each row of pieces                                                                                                                                        |
 | `show … ; …`                         | Large math, with `;` between lines                                                                                                                                                                                 |
-| `chart name`                         | A table from `components/screens/trick/charts.tsx`                                                                                                                                                                 |
+| `chart title`                        | A table to memorize, above the steps. The title can be left out. The lines below belong to it.                                                                                                                     |
+| `row … > … ; …`                      | Its rows. Rows of two cells become cards, and longer ones lines of a table. Cells left out at the end are empty, if there is a `looks` line.                                                                       |
+| `head … > …`                         | What is in each column                                                                                                                                                                                             |
+| `looks strong plain soft`            | How each column looks. Without it, the first one is strong.                                                                                                                                                        |
+| `folded`                             | Only the title of that chart shows until someone opens it                                                                                                                                                          |
+| `cover`                              | Buttons that cover a column of the charts. The first chart needs a `head`.                                                                                                                                         |
 | `rtl`                                | The answer is written from right to left                                                                                                                                                                           |
 | `when …`                             | A reason to use the trick                                                                                                                                                                                          |
 | `? problem ==> answer`               | The example beside the steps                                                                                                                                                                                       |
@@ -42,6 +47,20 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `check …`                            | JavaScript that gives the answer, when the problem is not plain arithmetic                                                                                                                                         |
 | `table title : a > b ; c > d`        | A small table                                                                                                                                                                                                      |
 | `tip …`, `why …`                     | A tip, and lines of why it works                                                                                                                                                                                   |
+
+## Pictures
+
+`pictures/<name>.svg` is an ordinary SVG, and its text goes into the lesson, so a
+new picture needs no release. The website, the iPhone app and paper all draw it.
+
+- It stands on the coral top of the page. Keep it within 340 × 270.
+- Colors are names from `lib/colors.ts`, so that dark mode works: `var(--tile)`
+  (white in light mode), `var(--deep)`, `var(--tick)`, `var(--key)`,
+  `var(--brown)` and `var(--ink)`. On paper they become grays.
+- `aria-label` on the `<svg>` says what can be seen, for people who can’t.
+- Use `rect`, `circle`, `path`, `polygon` and `text`. Paper knows no others.
+- A text is bold, 16 high, black and centered on its `x`, unless it says
+  otherwise.
 
 ## The pattern to recognize
 

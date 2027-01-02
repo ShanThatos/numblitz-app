@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-label="A triangle with a circle around it, through all three corners. The perpendicular bisectors meet at its center">
+  <circle cx="120" cy="119.9" r="116.4" fill="var(--tick)" stroke="var(--deep)" stroke-width="4"/>
+  <path d="M10 158L230 158L144 6Z" fill="var(--tile)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M187 82L120 119.9" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 82L120 119.9" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 158L120 119.9" fill="none" stroke="var(--tick)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M177.4 87.4L182.8 97L192.4 91.6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M85.3 89.3L92.5 81L84.3 73.7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 147L109 147L109 158" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="119.9" r="6" fill="var(--deep)"/>
+</svg>

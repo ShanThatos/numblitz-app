@@ -1,28 +1,19 @@
-import { ReactNode } from "react";
 import { MathText } from "~/components/math/MathText";
 import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { LessonIdea, LessonSection } from "~/lib/trickPage";
-import { cn } from "~/lib/utils";
 import { Check } from "lucide-react-native";
 import { View } from "react-native";
 import { AreaBox } from "./AreaBox";
-import { CHARTS } from "./charts";
+import { Charts } from "./Charts";
 import { Parts, sizeOf } from "./Lead";
+import { CHARTS } from "./oldCharts";
+import { Part } from "./Part";
+import { Table } from "./Table";
 import { ExampleCard, StepsCard } from "./WorkedCard";
-
-const Part = ({ title, children }: { title: string; children: ReactNode }) => (
-  <View className="gap-3">
-    <Text role="heading" aria-level={2} className="font-bold text-xl">
-      {title}
-    </Text>
-    {children}
-  </View>
-);
 
 const UseWhen = ({ reasons }: { reasons: string[] }) => {
   return (
@@ -36,39 +27,6 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
           </View>
         </View>
       ))}
-    </View>
-  );
-};
-
-const Table = ({ rows }: { rows: [string, string][] }) => {
-  const widest = Math.max(...rows.flat().map((cell) => mathWidth(cell)));
-  const columns = widest > 9 ? 1 : widest > 6.5 ? 2 : Math.min(rows.length, 3);
-  return (
-    <View className="rounded-[18px] border border-line bg-card p-3">
-      <View className="-m-1 flex-row flex-wrap">
-        {rows.map(([when, value]) => (
-          <View
-            key={when}
-            className="p-1"
-            style={{ width: `${(100 / columns).toString()}%` as `${number}%` }}
-          >
-            <View
-              className={cn(
-                "grow items-center justify-center gap-1 rounded-[10px] bg-pale px-2 py-1.5",
-                columns === 1 &&
-                  "flex-row flex-wrap justify-between gap-x-3 px-3",
-              )}
-            >
-              <MathText size={15} align={columns === 1 ? "left" : "center"}>
-                {when}
-              </MathText>
-              <MathText size={18} align={columns === 1 ? "right" : "center"}>
-                {value}
-              </MathText>
-            </View>
-          </View>
-        ))}
-      </View>
     </View>
   );
 };
@@ -131,8 +89,8 @@ const Formula = ({ formula, parts, letters }: LessonSection) => {
 export function Explanation({ section }: { section: LessonSection }) {
   const roomy = useRoomyCards();
   const wide = useWideScreen();
-  const { learn, table, tip, examples, why, useWhen } = section;
-  const Chart = section.chart ? CHARTS[section.chart] : undefined;
+  const { learn, charts, table, tip, examples, why, useWhen } = section;
+  const Chart = !charts && section.chart ? CHARTS[section.chart] : undefined;
 
   const formula = !!(section.formula ?? section.parts) && (
     <Formula {...section} />
@@ -146,9 +104,10 @@ export function Explanation({ section }: { section: LessonSection }) {
       ))}
       {!wide && learn && !!section.steps.length && formula}
       {useWhen && <UseWhen reasons={useWhen} />}
+      {charts && <Charts charts={charts} canCover={section.canCover} />}
       {Chart && <Chart />}
       {!!section.steps.length && (
-        <Part title={Chart ? "How to Use It" : "Steps"}>
+        <Part title={(charts ?? Chart) ? "How to Use It" : "Steps"}>
           <StepsCard worked={section} />
         </Part>
       )}
@@ -180,7 +139,7 @@ export function Explanation({ section }: { section: LessonSection }) {
           </View>
         </Part>
       )}
-      {why && !(learn && !section.steps.length) && (
+      {why && (
         <Part title="Why It Works">
           <View className="gap-1">
             {why.map((line) => (

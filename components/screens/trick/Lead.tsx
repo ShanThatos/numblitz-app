@@ -10,6 +10,7 @@ import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { Pattern } from "./Pattern";
 import { PICTURES } from "./pictures";
+import { SvgPicture } from "./SvgPicture";
 
 const WIDTH = 284;
 const SMALLEST = 13;
@@ -98,10 +99,10 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
 };
 
 export function Lead({ section }: { section: LessonSection }) {
-  const { formula, parts, letters, groups, picture, caption } = section;
-  const { pattern, rightToLeft } = section;
+  const { formula, parts, letters, groups, svg, caption } = section;
+  const { pattern, rightToLeft, picture } = section;
   const smallest = Math.min(...(formula ?? []).map(sizeOf));
-  const drawing = picture && PICTURES[picture];
+  const drawing = svg ? <SvgPicture svg={svg} /> : picture && PICTURES[picture];
   return (
     <View className="gap-4">
       {pattern && <Pattern pattern={pattern} />}

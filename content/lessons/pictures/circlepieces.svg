@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 184" aria-label="Two circles: one with a slice from the center, a sector, and one with a cap cut off by a chord, a segment">
+  <circle cx="80" cy="82" r="64" fill="var(--tick)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M80 82L140.1 60.1A64 64 0 0 0 68.9 19Z" fill="var(--tile)"/>
+  <path d="M140.1 60.1L80 82L68.9 19" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140.1 60.1A64 64 0 0 0 68.9 19" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="80" cy="82" r="5" fill="var(--ink)"/>
+  <circle cx="230" cy="82" r="64" fill="var(--tick)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M288 55A64 64 0 0 0 172 55Z" fill="var(--tile)"/>
+  <path d="M288 55L172 55" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M288 55A64 64 0 0 0 172 55" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="230" cy="82" r="5" fill="var(--ink)"/>
+  <text x="80" y="174">sector</text>
+  <text x="230" y="174">segment</text>
+</svg>

@@ -96,7 +96,6 @@ const StudentCard = () => {
   const { data: parentEmail } = useParentEmail();
   if (!profile) return null;
   const { full_name: fullName, grade } = profile.data;
-  // Older versions of the app could save a blank one.
   const name = fullName?.trim() ?? "";
   const level = levelFor(null, grade);
   const isKnown = !!name && !!grade;

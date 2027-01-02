@@ -11,6 +11,7 @@ export const COLORS = {
   line: ["#EDB9AD", "#5C4039"],
   pale: ["#FBDDD6", "#46302B"],
   tick: "#D8735A",
+  brown: "#9C503E",
 
   /** The main button of a page, what is selected, and an answer. */
   strong: "#E49D8E",

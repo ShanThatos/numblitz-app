@@ -102,11 +102,10 @@ export default function PrivacyScreen() {
           one only to the parent’s own address.
         </Paragraph>
         <Paragraph>
-          Accounts from before this rule, and those made in older versions of
-          the iPhone app, go on without a new permission until they ask for one.
-          In those, a parent agrees to competitions and to the tutor separately,
-          by email. If your child has such an account and you don’t want that,
-          contact us, and we will delete it.
+          Accounts from before this rule go on without a new permission until
+          they ask for one. In those, a parent agreed to competitions and to the
+          tutor separately, by email. If your child has such an account and you
+          don’t want that, contact us, and we will delete it.
         </Paragraph>
         <Paragraph>
           We may email the parent before a competition and when its results are
@@ -153,11 +152,6 @@ export default function PrivacyScreen() {
               "You solve five problems in practice as a member",
               "Which trick, and when.",
               "Why: to update the list of tricks to practice.",
-            ],
-            [
-              "You open a trick in version 1.1.0 of the iPhone app while signed in",
-              "Which tricks you opened last. Newer versions don’t save this.",
-              "Why: that version showed them again on its first page.",
             ],
             [
               "A student takes a competition test",
@@ -250,23 +244,19 @@ export default function PrivacyScreen() {
             ],
             [
               "Resend",
-              "Sends our emails, such as sign-in codes. It receives the parent’s and the student’s email addresses and, in emails to the parent, the child’s first name. Older versions of the iPhone app also send the full name and grade in the email that asks a parent.",
+              "Sends our emails, such as sign-in codes. It receives the parent’s and the student’s email addresses and, in emails to the parent, the child’s first name.",
             ],
             [
               "Cloudflare and Expo",
               "Deliver the website. They receive internet addresses and the pages asked for.",
               "Cloudflare also counts visits to the website for us. It doesn’t keep the internet address with the count.",
               "Cloudflare also passes on emails that you send to our address.",
-              "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
+              "Expo also sends improvements to the iPhone app. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
             ],
             [
               "Google or Apple",
               "Sign you in, if you choose it. They learn that you use NumBlitz, and your internet address.",
               "Google’s Gmail also holds the emails that you send us, and our answers.",
-            ],
-            [
-              "UI Avatars",
-              "Only in iPhone app versions 1.1.0 and 1.2.0: draws a picture with your initials after your first sign-in with Apple. It receives your name and internet address.",
             ],
             [
               "Anthropic",
@@ -294,7 +284,7 @@ export default function PrivacyScreen() {
             [
               "Delete it",
               "On your parent page, delete the account with everything in it, or only what the tutor has: all its chats, photos and note.",
-              "“Delete Account” in NumBlitz does the same as the first. If you gave us your email address, it takes a code that we send there, on our website and in newer versions of the app. “Clear tutor data” below the past chats does the second, also with a code from your email.",
+              "“Delete Account” in NumBlitz does the same as the first. If you gave us your email address, it takes a code that we send there. “Clear tutor data” below the past chats does the second, also with a code from your email.",
             ],
             [
               "Stop it",
