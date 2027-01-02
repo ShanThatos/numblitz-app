@@ -27,106 +27,121 @@ on:
       - api/store.ts
       - scripts/ios/**
       - .github/workflows/ios.yml
+  # Only builds, because every branch can use what main has built.
+  push:
+    branches: [main]
+    paths-ignore: ["supabase/**", "tests/**", "**.md"]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}${{ inputs.tablet && '-tablet' }}
-  cancel-in-progress: true
+  group: ios-${{ github.event_name == 'push' && 'build' || github.ref }}${{ inputs.tablet && '-tablet' }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 env:
   WDA_VERSION: 17.6.1
   EXPO_PUBLIC_SUPABASE_API_URL: http://localhost:4010
   EXPO_NO_TELEMETRY: 1
 
+# GitHub gives this account 5 Macs at a time, for all runs together, so a Mac does only what nothing else can.
 jobs:
   app:
-    name: Build the app
-    runs-on: macos-26
-    timeout-minutes: 60
+    name: Put today's code in the app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
-      key: ${{ steps.key.outputs.key }}
+      app: ${{ steps.keys.outputs.app }}
+      native: ${{ steps.keys.outputs.native }}
+      driver: ${{ steps.keys.outputs.driver }}
+      needs-native: ${{ steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true' }}
+      needs-driver: ${{ steps.driver.outputs.cache-hit != 'true' }}
+      store: ${{ steps.store.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
-      # The same app code, built the same way, gives the same build, so test changes don't rebuild it.
-      - id: key
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: keys
         run: |
-          hash="$({
-            git ls-files -s -- . ':!scripts' ':!tests' ':!.github' ':!supabase' ':!*.md' ':!todo.txt'
-            git ls-files -s .github/workflows/ios.yml
-          } | shasum -a 256 | cut -c1-20)"
-          echo "key=ios-app-$hash" >> "$GITHUB_OUTPUT"
+          scripts/ios/build.sh keys | tee -a "$GITHUB_OUTPUT"
+          echo "driver=wda-products-$WDA_VERSION-${{ hashFiles('scripts/ios/driver.js') }}" >> "$GITHUB_OUTPUT"
+      - id: store
+        run: |
+          changed=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- \
+            package-lock.json app.json modules api/store.ts scripts/ios/store scripts/ios/backend.js .github/workflows/ios.yml
+          then changed=false; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - id: driver
+        uses: actions/cache/restore@v5
+        with:
+          path: wda/products
+          key: ${{ steps.keys.outputs.driver }}
+          lookup-only: true
       - id: app
-        uses: actions/cache@v5
+        uses: actions/cache/restore@v5
         with:
           path: |
             build/NumBlitz.app
             build/update
-          key: ${{ steps.key.outputs.key }}
-      - if: steps.app.outputs.cache-hit != 'true'
-        uses: actions/setup-node@v7
+          key: ${{ steps.keys.outputs.app }}
+          lookup-only: true
+      - id: native
+        if: steps.app.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: build/native/NumBlitz.app
+          key: ${{ steps.keys.outputs.native }}
+      - if: steps.native.outputs.cache-hit == 'true'
+        run: scripts/ios/build.sh app
+      - if: steps.native.outputs.cache-hit == 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            build/NumBlitz.app
+            build/update
+          key: ${{ steps.keys.outputs.app }}
+
+  native:
+    name: Build the app
+    needs: app
+    if: needs.app.outputs.needs-native == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - if: steps.app.outputs.cache-hit != 'true'
-        run: npm ci
-      - if: steps.app.outputs.cache-hit != 'true'
-        run: echo "EXPO_PUBLIC_SUPABASE_API_KEY=$(jq -r .build.production.env.EXPO_PUBLIC_SUPABASE_API_KEY eas.json)" >> "$GITHUB_ENV"
-      # Everything but this app's own code takes 15 minutes to build and rarely changes.
-      - id: native
-        if: steps.app.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
+      - run: npm ci
+      - run: scripts/ios/build.sh native
+      - uses: actions/cache/save@v5
         with:
           path: build/native/NumBlitz.app
-          key: ios-native-${{ hashFiles('package-lock.json', 'app.json', 'assets/**', 'patches/**', 'modules/**') }}
-      # A release build like the one in the App Store, except for its database address.
-      - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true'
-        name: Build the app
-        run: |
-          npx expo prebuild --platform ios
-          xcodebuild -workspace ios/NumBlitz.xcworkspace -scheme NumBlitz \
-            -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
-            build > build.log 2>&1 || { grep -E "error:|error " build.log | head -40; tail -60 build.log; exit 1; }
-          mkdir -p build/native
-          mv build/derived/Build/Products/Release-iphonesimulator/NumBlitz.app build/native/
-          cp -R build/native/NumBlitz.app build/
-      - if: steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit == 'true'
-        name: Put today's code in the app built earlier
-        run: |
-          cp -R build/native/NumBlitz.app build/
-          test -s build/NumBlitz.app/main.jsbundle
-          rm build/NumBlitz.app/main.jsbundle
-          npx expo export:embed --platform ios --dev false --minify false --bytecode --reset-cache \
-            --entry-file node_modules/expo-router/entry.js \
-            --bundle-output build/NumBlitz.app/main.jsbundle --assets-dest build/NumBlitz.app
-          test -s build/NumBlitz.app/main.jsbundle
-      # The same code once more, as an update that the test server can send.
-      - if: steps.app.outputs.cache-hit != 'true'
-        name: Make an update and let the app ask this Mac for it
-        run: |
-          npx expo export --platform ios --output-dir build/update
-          test -s build/update/metadata.json
-          node scripts/lessons.js build/update/lessons.json
-          plist=build/NumBlitz.app/Expo.plist
-          /usr/libexec/PlistBuddy -c "Print" "$plist"
-          /usr/libexec/PlistBuddy -c "Set :EXUpdatesURL http://localhost:4010/updates" "$plist"
+          key: ${{ needs.app.outputs.native }}
+      - run: scripts/ios/build.sh app
+      - uses: actions/cache/save@v5
+        with:
+          path: |
+            build/NumBlitz.app
+            build/update
+          key: ${{ needs.app.outputs.app }}
 
   driver:
     name: Build the tool that taps the screen
+    needs: app
+    if: needs.app.outputs.needs-driver == 'true'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - id: wda
-        uses: actions/cache@v5
-        with:
-          path: wda/products
-          key: wda-products-${{ env.WDA_VERSION }}-${{ hashFiles('scripts/ios/driver.js') }}
-      - if: steps.wda.outputs.cache-hit != 'true'
-        run: |
+      - run: |
           mkdir -p wda && cd wda
           npm pack "appium-webdriveragent@$WDA_VERSION" --silent
           tar -xzf ./*.tgz
@@ -136,11 +151,15 @@ jobs:
             -derivedDataPath derived ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
             build-for-testing > wda.log 2>&1 || { tail -60 wda.log; exit 1; }
           mv derived/Build/Products products
+      - uses: actions/cache/save@v5
+        with:
+          path: wda/products
+          key: ${{ needs.app.outputs.driver }}
 
   use:
     name: Use the app on ${{ matrix.device }}, part ${{ matrix.part }}
-    needs: [app, driver]
-    if: inputs.only != 'store'
+    needs: [app, native, driver]
+    if: ${{ !cancelled() && !failure() && github.event_name != 'push' && inputs.only != 'store' }}
     runs-on: macos-26
     timeout-minutes: 60
     strategy:
@@ -164,12 +183,12 @@ jobs:
           path: |
             build/NumBlitz.app
             build/update
-          key: ${{ needs.app.outputs.key }}
+          key: ${{ needs.app.outputs.app }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v5
         with:
           path: wda/products
-          key: wda-products-${{ env.WDA_VERSION }}-${{ hashFiles('scripts/ios/driver.js') }}
+          key: ${{ needs.app.outputs.driver }}
           fail-on-cache-miss: true
       - name: Start the simulator with the app
         run: |
@@ -248,8 +267,8 @@ jobs:
   # Apple's pretend store: no money moves, and it needs no Apple account.
   buy:
     name: Buy the membership
-    needs: app
-    if: ${{ !inputs.only || inputs.only == 'store' }}
+    needs: [app, native]
+    if: ${{ !cancelled() && !failure() && github.event_name != 'push' && needs.app.outputs.store == 'true' && (!inputs.only || inputs.only == 'store') }}
     runs-on: macos-26
     timeout-minutes: 40
     steps:
@@ -259,7 +278,7 @@ jobs:
           path: |
             build/NumBlitz.app
             build/update
-          key: ${{ needs.app.outputs.key }}
+          key: ${{ needs.app.outputs.app }}
           fail-on-cache-miss: true
       - name: Build the test and put the real app beside it
         env:

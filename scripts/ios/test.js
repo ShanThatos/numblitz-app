@@ -30,6 +30,21 @@ const HOME = "Type a problem or a topic";
 const ELEVEN = "Multiplying by 11";
 const FIRST_DRAWER = /^Multiplying, \d+ of/;
 
+// The iPad uses what has another layout there. These do the same as on the iPhone.
+const SAME_ON_TABLET = new Set([
+  "a slow connection",
+  "search box keeps every letter",
+  "search box takes the same text from the app twice",
+  "two thumbs on the keys lose no digit",
+  "delete the account with a parent's code",
+  "a version that is too old waits for the end of a quiz",
+  "new code is used right after opening the app",
+  "new code is used on coming back, on the same page",
+  "new code waits for the end of a quiz",
+  "code that can't start is thrown away",
+  "an update can be undone",
+]);
+
 fs.mkdirSync(outDir, { recursive: true });
 const phone = new Phone(udid, outDir);
 const { state } = backend;
@@ -53,6 +68,7 @@ const until = async (what, condition, timeout = 60_000) => {
 // Each check starts the app again, so one failure does not cause the next.
 const check = async (name, run) => {
   if ((PART && part !== PART) || (ONLY && !ONLY.test(name))) return;
+  if (!ONLY && phone.isTablet() && SAME_ON_TABLET.has(name)) return;
   ran++;
   const started = Date.now();
   const seconds = () => `${((Date.now() - started) / 1000).toFixed(0)}s`;
@@ -154,16 +170,18 @@ const startQuiz = async (button = "5-Minute Quiz", total = TOTAL) => {
   return state.quizzes.at(-1).problems;
 };
 
+// All at once, as a quick learner would: one call for each key takes the driver half a second.
 const pressKeys = async (keys, elements) => {
   elements ??= await phone.elements();
-  for (const label of keys) {
+  const pressed = keys.map((label) => {
     // The question can hold the same digit, so take the lowest one.
     const key = elements
       .filter((x) => x.label === label && phone.isOnScreen(x))
       .sort((a, b) => b.y + b.height / 2 - (a.y + a.height / 2))[0];
     expect(key, `no ${label} key`);
-    await phone.tapElement(key);
-  }
+    return key;
+  });
+  await phone.typeFast(pressed, 150, 80);
 };
 
 // Every quiz here belongs to a trick that works from right to left, so the
@@ -204,8 +222,12 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
     await phone.find(`${number} of ${TOTAL}`);
     // The keys stay where they are, so one look at the screen is enough.
     const { seen } = phone;
+    const wrong = mistakes.includes(number);
+    const isPictured = wrong || !pictured.has(problem.format);
+    // With choices to pick from, the button says Skip until one is picked.
+    const enter = phone.pick(seen, "Enter");
+    const entersAtOnce = enter && !isPictured;
     if (!blanks.includes(number)) {
-      const wrong = mistakes.includes(number);
       if (problem.format === "multiplechoice") {
         await sleep(500);
         const letter = wrong
@@ -214,17 +236,20 @@ const answerAll = async (problems, { mistakes = [], blanks = [], name }) => {
         // The letter is read out with the choice, such as "B, 3 over 4".
         await phone.tap(new RegExp(`^${letter}\\b`));
       } else {
-        const keys = keysFor(problem.answer);
-        await pressKeys(wrong ? ["7", ...keys] : keys, seen);
+        const keys = [
+          ...(wrong ? ["7"] : []),
+          ...keysFor(problem.answer),
+          ...(entersAtOnce ? ["Enter"] : []),
+        ];
+        await pressKeys(keys, seen);
+        if (entersAtOnce) continue;
       }
     }
-    if (!pictured.has(problem.format) || mistakes.includes(number)) {
+    if (isPictured) {
       pictured.add(problem.format);
       await sleep(700);
       phone.shot(`${name} question ${number} ${problem.format}`);
     }
-    // With choices to pick from, the button says Skip until one is picked.
-    const enter = phone.pick(seen, "Enter");
     await (enter ? phone.tapElement(enter) : phone.tap("Enter"));
   }
 };
