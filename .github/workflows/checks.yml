@@ -48,3 +48,18 @@ jobs:
           test -s dist/server/_expo/server/render.js
           test -s dist/client/favicon.ico
           ls dist/client/_expo/static/js/web/entry-*.js
+
+  database:
+    name: Database builds and keeps its rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx supabase db start
+      - run: npx supabase db lint --schema public,private --fail-on error
+      - run: npx supabase test db
