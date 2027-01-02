@@ -518,6 +518,10 @@ const main = async () => {
     await phone.tapWhenStill(ELEVEN);
     await phone.find("5-Minute Quiz");
     await scrollTo("All of Multiplying");
+    // Up to the end, or the bar with the quiz covers it.
+    await phone.scroll();
+    await sleep(500);
+    phone.shot("end of a trick page");
     await phone.tapWhenStill("All of Multiplying");
     await phone.waitGone("5-Minute Quiz");
     await phone.find(ELEVEN);
