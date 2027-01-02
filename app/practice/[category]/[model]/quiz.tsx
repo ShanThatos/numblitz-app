@@ -163,6 +163,7 @@ function QuizScreen({ category, model }: Address) {
       key={quiz.number}
       trick={trick}
       oldBest={quiz.oldBest}
+      startedAt={quiz.startedAt}
       problems={quiz.problems}
       answers={result.answers}
       times={result.times}

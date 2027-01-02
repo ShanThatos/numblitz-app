@@ -65,7 +65,12 @@ const open = async (
     });
   await render(
     <QueryClientProvider client={new QueryClient()}>
-      <TestScreen title="Competition" start={start} parent="/tournament" />
+      <TestScreen
+        id="c1"
+        title="Competition"
+        start={start}
+        parent="/tournament"
+      />
     </QueryClientProvider>,
   );
   await wait(0);
@@ -86,11 +91,14 @@ test("sends the last answers by itself once the connection is back", async () =>
   await open();
   save.mockRejectedValueOnce(new Error("offline"));
   await answer();
-  finish.mockRejectedValueOnce(new Error("offline"));
+  save.mockRejectedValue(new Error("offline"));
+  finish.mockRejectedValue(new Error("offline"));
   await wait(61_000);
+  await wait(1000);
   screen.getByText(/were not sent yet/);
   expect(mockRouter.replace).not.toHaveBeenCalled();
-  await wait(2500);
+  finish.mockResolvedValue({});
+  await wait(1000);
   expect(finish).toHaveBeenLastCalledWith("e1", { 0: "$5$" }, [0, 60, 0]);
   expect(mockRouter.replace).toHaveBeenCalledWith(RESULTS);
 });
@@ -131,6 +139,7 @@ test("sends each answer once, and again only when it wasn't saved", async () => 
   save.mockRejectedValueOnce(new Error("offline"));
   await answer("6");
   await answer("7");
+  await wait(500);
   expect(finish).not.toHaveBeenCalled();
   expect(save.mock.calls.map(([, changes]) => changes)).toEqual([
     { 0: "$5$" },
