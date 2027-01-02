@@ -455,6 +455,7 @@ const main = async () => {
         expect(
           html.includes(`<title>${title}:`) &&
             html.includes(`<h1>${title}</h1>`) &&
+            html.split('id="root"')[1]?.includes(`>${title}</`) &&
             !html.includes("noindex"),
           `${trick.name} arrives without its title or words`,
         );
