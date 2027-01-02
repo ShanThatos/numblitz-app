@@ -25,7 +25,36 @@ jobs:
       deployment: ${{ steps.upload.outputs.deployment }}
     steps:
       - uses: eas/checkout
-      - uses: eas/install_node_modules
+      - uses: eas/restore_cache
+        with:
+          key: packages-${{ hashFiles('package-lock.json') }}
+          path: node_modules
+      - uses: eas/restore_cache
+        with:
+          key: eas-cli-28.5.0
+          path: /home/expo/.npm/_npx
+      - name: Install what the cache doesn't have
+        id: install
+        outputs: [packages, cli]
+        run: |
+          if [ ! -d node_modules ]; then
+            npm ci
+            set-output packages new
+          fi
+          if [ ! -d ~/.npm/_npx ]; then
+            npx --yes eas-cli@28.5.0 --version
+            set-output cli new
+          fi
+      - uses: eas/save_cache
+        if: ${{ success() && steps.install.outputs.packages == 'new' }}
+        with:
+          key: packages-${{ hashFiles('package-lock.json') }}
+          path: node_modules
+      - uses: eas/save_cache
+        if: ${{ success() && steps.install.outputs.cli == 'new' }}
+        with:
+          key: eas-cli-28.5.0
+          path: /home/expo/.npm/_npx
       - uses: eas/restore_cache
         with:
           key: web-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
