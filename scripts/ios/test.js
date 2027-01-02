@@ -768,7 +768,6 @@ const main = async () => {
       } finally {
         state.oldestApp = null;
       }
-      // It looks again on coming back, in case the number was wrong.
       await phone.leaveAndReturn();
       await phone.find(HOME);
       await phone.waitGone(TITLE);

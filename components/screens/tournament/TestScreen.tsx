@@ -153,7 +153,6 @@ export function TestScreen({
   const [refusal, setRefusal] = useState("");
   const [failedTries, setFailedTries] = useState(0);
   const [isSending, setIsSending] = useState(false);
-  // From the start until the last answers have arrived.
   useBusy(!!userId && !refusal);
 
   const send = useCallback(
