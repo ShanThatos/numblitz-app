@@ -1,0 +1,38 @@
+name: Measure simulators
+on:
+  push:
+    branches: [claude/project-thread-eynglm-measure]
+permissions:
+  contents: read
+concurrency:
+  group: measure
+  cancel-in-progress: true
+jobs:
+  boot:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Boot new, then boot again
+        run: |
+          look() { echo "=== $1 t=$SECONDS"; top -l 2 -s 3 -n 22 -o cpu -stats command,cpu,mem,state | awk '/^Processes/{n++} n==2' | cut -c1-110; }
+          brief() { echo "--- $1 t=$SECONDS $(top -l 2 -s 2 -n 0 | grep -E 'Load|CPU usage|PhysMem' | tail -3 | tr '\n' ' ')"; }
+          sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string; df -h / | tail -1
+          brief idle; look idle
+          runtime="$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last.identifier')"; echo "$runtime"
+          U="$(xcrun simctl create test "iPhone 17" "$runtime")"
+          D=~/Library/Developer/CoreSimulator/Devices/$U
+          SECONDS=0; xcrun simctl bootstatus "$U" -b | tail -3; echo "BOOT new $SECONDS"
+          look new
+          for i in 1 2 3 4 5 6; do sleep 20; brief new; done
+          look "new later"
+          for i in 1 2 3 4 5; do sleep 20; brief new; done
+          look "new at end"
+          xcrun simctl spawn "$U" launchctl print user/501 2>/dev/null | head -5 || true
+          xcrun simctl spawn "$U" launchctl list | sort > list.txt; wc -l list.txt; cut -f3 list.txt | tr '\n' ' '
+          SECONDS=0; xcrun simctl shutdown "$U"; echo "SHUTDOWN $SECONDS"
+          du -sh "$D"; du -sh "$D"/data/* "$D"/data/Library/* 2>/dev/null | sort -h | tail -12
+          SECONDS=0; tar -cf - -C ~/Library/Developer/CoreSimulator/Devices "$U" | zstd -T0 -3 > sim.tzst; echo "PACK $SECONDS"; ls -lh sim.tzst
+          SECONDS=0; xcrun simctl bootstatus "$U" -b | tail -3; echo "BOOT again $SECONDS"
+          look again
+          for i in 1 2 3; do sleep 15; brief again; done
+          look "again later"
