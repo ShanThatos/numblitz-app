@@ -39,11 +39,10 @@ const TEST: AnswerKeeper = {
 
 /** The browser gets no names, because they would give the tricks away. */
 const toPaper = ({ questions }: Started) =>
-  questions.map(({ choices, ...question }) => ({
+  questions.map((question) => ({
     ...question,
     name: "",
     answer: "",
-    choices: choices ?? undefined,
   }));
 
 const Message = ({

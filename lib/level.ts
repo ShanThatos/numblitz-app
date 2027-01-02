@@ -1,19 +1,23 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { profileQuery, useProfile } from "~/api/profile";
+import { readJson } from "~/lib/check";
 import { supabase } from "~/lib/clients";
+import * as z from "zod/mini";
 
 import type { TrickSummary } from "~/api/tricks";
 
-export type Level = "elementary" | "middle";
+export const Level = z.enum(["elementary", "middle"]);
+export type Level = z.infer<typeof Level>;
 
 /** Must match `GRADES` in lib/tournament. */
 const HIGHEST_ELEMENTARY = 5;
 
-interface Choice {
-  level: Level;
-  grade: number | null;
-}
+const Choice = z.object({
+  level: Level,
+  grade: z.nullable(z.number()),
+});
+type Choice = z.infer<typeof Choice>;
 
 export const levelFor = (
   choice: Choice | null | undefined,
@@ -36,9 +40,7 @@ const CHOICE_QUERY = {
   queryKey: QUERY_KEY,
   queryFn: async (): Promise<Choice | null> => {
     try {
-      return JSON.parse(
-        (await AsyncStorage.getItem(KEY)) ?? "null",
-      ) as Choice | null;
+      return readJson(Choice, await AsyncStorage.getItem(KEY));
     } catch (error) {
       // The browser may refuse to store anything.
       console.error(error);

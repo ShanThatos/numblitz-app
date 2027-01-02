@@ -5,7 +5,7 @@ import "~/lib/interops";
 import "~/lib/quiz/keptResults";
 
 import { useEffect } from "react";
-import { focusManager, QueryClientProvider } from "@tanstack/react-query";
+import { focusManager } from "@tanstack/react-query";
 import { useLatePurchases } from "~/api/store";
 import { AppUpdates } from "~/components/AppUpdates";
 import { SessionProvider } from "~/components/contexts/session";
@@ -14,7 +14,7 @@ import { HandOverScores } from "~/components/screens/student/HandOverScores";
 import { PageFade } from "~/components/ui/motion";
 import { UpdateApp } from "~/components/UpdateApp";
 import usePageHead from "~/hooks/use-page-head";
-import { queryClient } from "~/lib/queryClient";
+import { QueryProvider } from "~/lib/QueryProvider";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
@@ -94,10 +94,10 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryProvider>
       <SessionProvider>
         <Screens />
       </SessionProvider>
-    </QueryClientProvider>
+    </QueryProvider>
   );
 }

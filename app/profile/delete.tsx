@@ -14,7 +14,7 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
-import useSentCode from "~/hooks/use-sent-code";
+import useSentCode, { ToEmail } from "~/hooks/use-sent-code";
 import { ACCOUNT } from "~/lib/account";
 import {
   asksApple,
@@ -30,7 +30,7 @@ export default function DeleteAccountScreen() {
   const user = useUser();
   const { session, loading } = useSession();
   const { data: email, isPending, isError, refetch } = useDeletionEmail();
-  const { sent, setSent, forget } = useSentCode<{ email: string }>("delete");
+  const { sent, setSent, forget } = useSentCode("delete", ToEmail);
   const [result, setResult] = useState<NotDeleted>();
   const send = useMutation({
     mutationFn: sendDeleteCode,

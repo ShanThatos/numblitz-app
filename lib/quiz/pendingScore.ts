@@ -1,7 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PracticeQuizScoreResult } from "~/api/types";
+import { readJson } from "~/lib/check";
 import { supabase } from "~/lib/clients";
 import { Json } from "~/lib/database.types";
+import * as z from "zod/mini";
 
 const KEY = "scores-to-save";
 const MINUTE_MS = 60_000;
@@ -9,28 +11,29 @@ const KEEP_FOR_SIGN_IN_MS = 30 * MINUTE_MS;
 const KEEP_MS = 7 * 24 * 60 * MINUTE_MS;
 const SAVED_ALREADY = "23505";
 
-export interface Score {
-  modelId: number;
+const Score = z.object({
+  modelId: z.number(),
   /** When the quiz started. The database takes each quiz only once. */
-  startedAt: number;
-  result: PracticeQuizScoreResult;
-}
+  startedAt: z.number(),
+  // Unchecked, because a detail must not lose someone's score.
+  result: z.custom<PracticeQuizScoreResult>(),
+});
+export type Score = z.infer<typeof Score>;
 
-interface KeptScore extends Score {
+const KeptScore = z.extend(Score, {
   /** Null for whoever signs in next. */
-  userId: string | null;
-  at: number;
-}
+  userId: z.nullable(z.string()),
+  at: z.number(),
+});
+type KeptScore = z.infer<typeof KeptScore>;
 
 const isFresh = ({ userId, at }: KeptScore) =>
   Date.now() - at < (userId ? KEEP_MS : KEEP_FOR_SIGN_IN_MS);
 
 const read = async () => {
   try {
-    const kept = JSON.parse(
-      (await AsyncStorage.getItem(KEY)) ?? "[]",
-    ) as KeptScore[];
-    return kept.filter(isFresh);
+    const scores = await AsyncStorage.getItem(KEY);
+    return (readJson(z.array(KeptScore), scores) ?? []).filter(isFresh);
   } catch (error) {
     // The browser may refuse to store anything.
     console.error(error);
