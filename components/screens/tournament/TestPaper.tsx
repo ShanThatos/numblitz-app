@@ -1,7 +1,7 @@
 import {
   ComponentRef,
-  useCallback,
   useEffect,
+  useEffectEvent,
   useReducer,
   useRef,
   useState,
@@ -212,19 +212,15 @@ export function TestPaper({
 
   // Before the answers are reported, so that their time is counted.
   const secondsSoFar = useQuestionTimes(state, firstSeconds);
-  const latestOnAnswer = useRef(onAnswer);
-  useEffect(() => {
-    latestOnAnswer.current = onAnswer;
-  });
   const reported = useRef(answers);
-  useEffect(() => {
+  const report = useEffectEvent(() => {
     if (reported.current === answers) return;
-    latestOnAnswer.current(
-      changesBetween(reported.current, answers),
-      secondsSoFar(),
-    );
+    onAnswer(changesBetween(reported.current, answers), secondsSoFar());
     reported.current = answers;
-  }, [answers, secondsSoFar]);
+  });
+  useEffect(() => {
+    report();
+  }, [answers]);
 
   const isFinished = useRef(false);
   const finish = () => {
@@ -237,33 +233,27 @@ export function TestPaper({
   const paper = useRef<ComponentRef<typeof View>>(null);
   const rows = useRef<(ComponentRef<typeof View> | null)[]>([]);
   const view = useRef({ top: 0, height: 0 });
-  const reveal = useCallback(
-    (index: number, always = false, moves = true) => {
-      if (!paper.current) return;
-      rows.current[index]?.measureLayout(paper.current, (_x, y, _w, height) => {
-        const { top, height: room } = view.current;
-        // Not laid out yet. `onLayout` asks again.
-        if (!room) return;
-        const isInView = y >= top + 8 && y + height <= top + room - 8;
-        if (isInView && !always) return;
-        const y0 = Math.max(0, y - Math.min(room / 5, 120));
-        list.current?.scrollTo({ y: y0, animated: moves && !isStill });
-      });
-    },
-    [isStill],
-  );
+  const reveal = (index: number, always = false, moves = true) => {
+    if (!paper.current) return;
+    rows.current[index]?.measureLayout(paper.current, (_x, y, _w, height) => {
+      const { top, height: room } = view.current;
+      // Not laid out yet. `onLayout` asks again.
+      if (!room) return;
+      const isInView = y >= top + 8 && y + height <= top + room - 8;
+      if (isInView && !always) return;
+      const y0 = Math.max(0, y - Math.min(room / 5, 120));
+      list.current?.scrollTo({ y: y0, animated: moves && !isStill });
+    });
+  };
+  const revealActive = useEffectEvent(reveal);
   useEffect(() => {
-    if (active !== null) reveal(active);
-  }, [active, reveal]);
+    if (active !== null) revealActive(active);
+  }, [active]);
 
-  // The same function every time, so that only the questions that change are drawn again.
-  const act = useCallback(
-    (event: PaperEvent) => {
-      setIsAsking(false);
-      dispatch(event);
-    },
-    [setIsAsking],
-  );
+  const act = (event: PaperEvent) => {
+    setIsAsking(false);
+    dispatch(event);
+  };
   const enter = () => {
     act({ type: "enter" });
   };

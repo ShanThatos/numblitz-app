@@ -33,6 +33,6 @@ module.exports = function (api) {
       ["babel-preset-expo", { jsxImportSource: "nativewind" }],
       "nativewind/babel",
     ],
-    plugins: isTest ? [] : [oneFilePerIcon],
+    plugins: isTest ? ["react-compiler"] : [oneFilePerIcon],
   };
 };

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Platform } from "react-native";
 
 const KEY = "sent-code";
@@ -39,15 +39,12 @@ const write = (page: string, sent: SentCode<unknown> | null) => {
  */
 export default function useSentCode<To>(page: string) {
   const [sent, setSent] = useState(() => read<To>(page));
-  const change = useCallback(
-    (next: SentCode<To> | null) => {
-      write(page, next);
-      setSent(next);
-    },
-    [page],
-  );
-  const forget = useCallback(() => {
+  const change = (next: SentCode<To> | null) => {
+    write(page, next);
+    setSent(next);
+  };
+  const forget = () => {
     write(page, null);
-  }, [page]);
+  };
   return { sent, setSent: change, forget };
 }
