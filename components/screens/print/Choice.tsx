@@ -8,20 +8,17 @@ export const LEVEL_OPTIONS = [
   ["middle", LEVELS.middle],
 ] as const;
 
-/** Two or three things side by side, of which one is picked. */
 export const Choice = <T extends string>({
   label,
   options,
   value,
   onChange,
 }: {
-  /** For screen readers, because the options say it themselves. */
   label: string;
   options: readonly (readonly [T, string])[];
   value: T;
   onChange: (value: T) => void;
 }) => {
-  // Three barely fit on a phone, so each gets the room of its words.
   const isTight = options.length > 2;
   const isNarrow = useWindowDimensions().width < 375;
   return (

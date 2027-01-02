@@ -1,16 +1,9 @@
 import GLYPHS from "./glyphs.json";
 import { Kind, TexNode } from "./parse";
 
-/**
- * Places the characters of a formula the way TeX does, and returns outlines to
- * draw. Lengths are in em: 1 is the font size. y is the distance above the
- * baseline.
- */
 export interface Box {
   width: number;
-  /** Above the baseline. */
   height: number;
-  /** Below the baseline. */
   depth: number;
   shapes: Shape[];
 }
@@ -19,31 +12,22 @@ interface Shape {
   x: number;
   y: number;
   scale: number;
-  /** An outline in thousandths of an em. */
   path: string;
-  /** The character it draws, and its size. Lines have none. */
   char?: string;
   width: number;
   height: number;
-  /** Part of what the step is about. */
   marked?: boolean;
-  /** Letters that stand for numbers lean to the right. */
   slanted?: boolean;
-  /** Comes in one weight only, so it needs help to look bold. */
   thin?: boolean;
 }
 
-/** The app's font, Lexend, comes in these weights. */
 export type MathWeight = 400 | 500 | 600 | 700;
 type Glyph = [width: number, height: number, depth: number, path: string];
 type Glyphs = Record<string, Glyph | undefined>;
 
-/** Outlines that `scripts/bundle-glyphs.js` wrote, and what goes with them. */
 export interface MathFont {
   outlines: Record<string, Glyphs | undefined>;
-  /** Halfway up a plus sign. */
   axis: number;
-  /** How thick lines are. */
   rules: Record<MathWeight, number>;
 }
 
@@ -56,7 +40,6 @@ export const LEXEND: MathFont = {
 interface Style {
   weight: MathWeight;
   font: MathFont;
-  /** Inside a small fraction, a power or a base. */
   small: boolean;
 }
 
@@ -90,7 +73,6 @@ const character = (
     italic = false,
   }: { size?: (typeof SIZES)[number]; italic?: boolean } = {},
 ): Box => {
-  // A font without letters that lean gets them by leaning its others.
   const leaning = italic
     ? outlines[`italic${weight.toString()}`]?.[char]
     : undefined;
@@ -140,7 +122,6 @@ const overlay = (width: number, ...boxes: Box[]): Box => ({
   shapes: boxes.flatMap((box) => box.shapes),
 });
 
-/** The smallest version of a bracket or root sign that is tall enough. */
 const tallEnough = (char: string, tall: number, style: Style) => {
   const boxes = [undefined, ...SIZES].map((size) =>
     character(char, style, { size }),
@@ -179,10 +160,6 @@ const kindOf = (node: TexNode): Kind => {
   }
 };
 
-/**
- * What a blank between two numbers stands for: <, > or = in 1 + 4 □ 7, and
- * an operation in 8 □ 2 = 4. Any other blank is a number.
- */
 const kindOfBlank = (nodes: TexNode[], at: number): Kind => {
   const near = [nodes.slice(0, at).reverse(), nodes.slice(at + 1)].map((side) =>
     side.find(({ type }) => type !== "space"),
@@ -197,7 +174,6 @@ const kindOfBlank = (nodes: TexNode[], at: number): Kind => {
   return nodes.some((node) => kindOf(node) === "rel") ? "bin" : "rel";
 };
 
-/** The kinds of a row. A sign with nothing before it is not an operation. */
 const kindsOf = (nodes: TexNode[]) => {
   const kinds: Kind[] = [];
   for (const [i, node] of nodes.entries()) {
@@ -213,7 +189,6 @@ const kindsOf = (nodes: TexNode[]) => {
   return kinds;
 };
 
-/** Puts parentheses around a box, as tall as it needs. */
 const fenced = (
   open: string,
   close: string,
@@ -254,7 +229,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     case "space":
       return { ...EMPTY, width: node.width };
     case "blank": {
-      // As tall as a digit with some room around it.
       const [side, bottom, width, height] = [0.1, -0.09, 0.8, 0.84];
       const line = rule * 0.75;
       return {
@@ -279,7 +253,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       };
     }
     case "frac": {
-      // A little larger than in TeX, so that it stays readable on a phone.
       const scale = node.large ? 1 : 0.8;
       const inside = { ...style, small: !node.large };
       const gap = node.large ? 0.2 : 0.13;
@@ -332,7 +305,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
       const [gap, side] = [0.8, 0.12];
       const width =
         widths.reduce((sum, w) => sum + w, 0) + gap * (widths.length - 1);
-      // Rows of numbers are 1.15 apart, and more where something is taller.
       const heights = rows.map((row) =>
         Math.max(0.7, ...row.map(({ height }) => height)),
       );
@@ -390,7 +362,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
     case "delimited": {
       const body = rowBox(node.body, style);
       if (node.open === "|") {
-        // Bars around a fraction are plain lines, as tall as it.
         const bar = character("|", style);
         const height = Math.max(bar.height, body.height + 0.05);
         const depth = Math.max(bar.depth, body.depth + 0.05);
@@ -430,7 +401,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
         },
       );
       if (!node.index) return root;
-      // The 3 of a cube root sits on the short arm of the sign.
       const index = place(
         rowBox(node.index, { ...style, small: true }),
         0,
@@ -501,7 +471,6 @@ const nodeBox = (node: TexNode, style: Style): Box => {
   }
 };
 
-/** How wide the part before the first =, < and so on is. 0 without one. */
 export const widthBeforeRelation = (nodes: TexNode[], weight: MathWeight) => {
   const at = kindsOf(nodes).indexOf("rel");
   const style = { weight, font: LEXEND, small: false };
@@ -523,10 +492,6 @@ const rowBox = (nodes: TexNode[], style: Style): Box => {
   return overlay(width, ...boxes);
 };
 
-/**
- * The formula in one piece, or in several when it is long, so that it can
- * continue on the next line after a sign.
- */
 export const layoutTex = (
   nodes: TexNode[],
   weight: MathWeight = 400,
@@ -550,7 +515,6 @@ export const layoutTex = (
     const isLast = i === pieces.length - 1;
     const body: TexNode[] = [...piece];
     const sign = piece.at(-1);
-    // The space that TeX puts around the sign.
     const space = (node?: TexNode): TexNode => ({
       type: "space",
       width:
@@ -568,12 +532,10 @@ export const layoutTex = (
   });
 };
 
-/** One outline for all shapes, `top` em above the baseline being y = 0. */
 export const toPath = (shapes: Shape[], top: number) =>
   shapes
     .map(({ path, x, y, scale, slanted }) =>
       path.replace(/(-?\d+) (-?\d+)/g, (_, across: string, up: string) => {
-        // Leans around the middle of a small letter, so that it stays centered.
         const lean = slanted ? (Number(up) - 260) * SLANT : 0;
         return [
           x * 1000 + (Number(across) + lean) * scale,

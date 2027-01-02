@@ -1,7 +1,6 @@
 import { Text } from "~/components/ui/Text";
 import { View } from "react-native";
 
-/** A big number on coral, with two short lines beside it. */
 export const BigCount = ({
   count,
   lines,

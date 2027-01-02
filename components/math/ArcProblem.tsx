@@ -7,7 +7,6 @@ import Svg, { Path } from "react-native-svg";
 const TOP = 1.35;
 const BOTTOM = 0.62;
 
-/** A problem with an arc between the digits, or parts, that a step multiplies. */
 export function ArcProblem({
   problem,
   pairs,
@@ -43,7 +42,6 @@ export function ArcProblem({
         />
         <Path d={toPath(used, TOP)} fill={colors.fg} />
         {pairs.map(([from, to], i) => {
-          // The second arc goes below, so that they don't cross.
           const y = 1000 * (i ? TOP + 0.13 : TOP - 0.78);
           const bend = i ? 650 : -800;
           return (

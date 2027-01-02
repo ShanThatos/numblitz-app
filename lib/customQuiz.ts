@@ -3,7 +3,6 @@ import { QuizTopic } from "~/api/prints";
 import { TrickSummary } from "~/api/tricks";
 import { topicsLine } from "~/lib/print/topicsLine";
 
-/** Such as "Squares, FOIL and 2 more". */
 export const quizName = (
   topics: QuizTopic[],
   tricks: TrickSummary[] | undefined,
@@ -17,11 +16,9 @@ export const quizName = (
 const percent = (right: number, all: number) =>
   Math.round((right * 100) / Math.max(all, 1));
 
-/** Such as "85%", or nothing before it is finished. */
 export const scoreOf = ({ correct, length }: TakenQuiz) =>
   correct === null ? undefined : `${percent(correct, length).toString()}%`;
 
-/** For each topic, how many of its problems are right. */
 export const byTopic = (
   topics: QuizTopic[],
   tricks: string[],

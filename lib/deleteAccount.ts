@@ -9,7 +9,6 @@ export const asksApple = (user?: User) =>
 
 export type NotDeleted = "failed" | "not-confirmed" | "needs-code";
 
-/** What to say after it. "needs-code" leads to the page for the code instead. */
 export const NOT_DELETED: Record<NotDeleted, string> = {
   failed: "It was not deleted. Check your internet connection and try again.",
   "not-confirmed":
@@ -17,10 +16,8 @@ export const NOT_DELETED: Record<NotDeleted, string> = {
   "needs-code": "It was not deleted. A parent has to enter a new code.",
 };
 
-/** Deletes the account that is signed in, and signs out. Null if it worked. */
 export const deleteAccount = async (
   user: User | undefined,
-  /** Someone who can't or won't confirm with Apple can still delete. */
   { withoutApple }: { withoutApple: boolean },
 ): Promise<NotDeleted | null> => {
   if (

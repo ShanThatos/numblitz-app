@@ -14,13 +14,7 @@ import { Pressable, View } from "react-native";
 
 const PAGE = 20;
 
-/** The quizzes that were taken, the newest first. */
-export function ScoreList({
-  latest,
-}: {
-  /** Shows only so many, and a link to all of them. */
-  latest?: number;
-}) {
+export function ScoreList({ latest }: { latest?: number }) {
   const colors = useColors();
   const { data, isError, refetch } = usePracticeQuizScores();
   const { data: tricks } = useTricks();

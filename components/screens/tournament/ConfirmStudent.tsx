@@ -6,7 +6,6 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { View } from "react-native";
 
-/** The last page before the clock starts. */
 export function ConfirmStudent({
   student,
   tournament: { minutes, subject },

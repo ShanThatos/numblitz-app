@@ -12,16 +12,13 @@ import { askTutor, TournamentRefusal } from "./tournaments";
 import type { Figure } from "~/lib/figure";
 import type { Photo } from "~/lib/photo";
 
-/** The first kind of drawing, which older conversations still have. */
 export interface Drawing {
   width: number;
   height: number;
-  /** What it shows, for screen readers. */
   about: string;
   shapes: {
     kind: "line" | "polygon" | "circle" | "dot" | "text";
     look: "plain" | "dashed" | "filled" | "strong";
-    /** x and y in turn, from the top left. */
     points: number[];
     radius?: number;
     text?: string;
@@ -32,16 +29,12 @@ export interface TutorMessage {
   who: "student" | "tutor";
   text: string;
   has_photo?: boolean;
-  /** Its id. Older photos have none. */
   photo?: string;
   figure?: Figure;
   drawing?: Drawing;
   page?: { name: string; title: string; category_name: string };
-  /** What to ask in a new conversation, because this one is about something else. */
   new_chat?: { text: string; has_photo?: boolean; photo?: string };
-  /** On the last one, while the tutor thinks about it. */
   waiting?: boolean;
-  /** On the last one, when no answer came. */
   failed?: boolean;
 }
 
@@ -51,16 +44,13 @@ export interface TutorChat {
   messages: TutorMessage[];
 }
 
-/** What this account may do. `member` is for everyone without the membership. */
 type Tutor =
   | OpenTutor
   | { access: "member" }
   | {
       access: "permission";
-      /** The address of the parent who signed up the student. */
       parent_email: string | null;
       name: string | null;
-      /** A parent asked us to turn the tutor off, so no code opens it. */
       is_off?: boolean;
     };
 
@@ -68,33 +58,25 @@ export type TutorAccess = Tutor["access"];
 
 interface OpenTutor {
   access: "open";
-  /** Whether the server has a key for its AI model. */
   is_ready: boolean;
   chat: TutorChat | null;
 }
 
 const SAY = ["tutor-say"];
 
-/** Whether an answer is on its way, also if someone left the page meanwhile. */
 export const isWaiting = (chat: TutorChat | null | undefined) =>
   !!chat?.messages.at(-1)?.waiting;
 
 const isWorthRepeating = (count: number, error: Error) =>
   count < 1 && !(error instanceof TournamentRefusal);
 
-/**
- * The conversation with this id, or the latest. An error while there is no
- * tutor for this account.
- */
 export const useTutor = (chat?: string, { enabled = true } = {}) => {
   const { session, loading } = useSession();
-  // This page gets the answer by itself, unless it was loaded again meanwhile.
   const isSaying = useIsMutating({ mutationKey: SAY }) > 0;
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
     queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
     enabled: enabled && !loading,
-    // The conversation on the screen is always the newest.
     staleTime: Infinity,
     refetchInterval: ({ state: { data } }) =>
       !isSaying && data?.access === "open" && isWaiting(data.chat) && 3000,
@@ -108,21 +90,18 @@ interface ChatName {
   updated_at: string;
 }
 
-/** The names of all conversations, the newest first. */
 export const useTutorChats = () => {
   const { session } = useSession();
   return useQuery({
     queryKey: ["tutor-chats", session?.user.id],
     queryFn: () => askTutor<ChatName[]>("/chats"),
     enabled: !!session,
-    // One gets its name with the tutor's first answer.
     refetchInterval: ({ state: { data } }) =>
       !!data?.some((chat) => isUnnamed(chat)) && 5000,
     retry: isWorthRepeating,
   });
 };
 
-/** Emails the parent who gave permission a code to delete all that the tutor has, and gives their address. */
 export const sendClearCode = () =>
   askTutor<{ id: string; email: string }>("/clear/code", {});
 
@@ -131,7 +110,6 @@ export const enterClearCode = async (id: string, code: string) => {
   return null;
 };
 
-/** After everything was deleted. */
 export const forgetTutor = (client: QueryClient) => {
   client.removeQueries({ queryKey: ["tutor-photo"] });
   void client.resetQueries({ queryKey: ["tutor-chats"] });
@@ -144,7 +122,6 @@ const photoKey = (user: string | undefined, id: string | undefined) => [
   id,
 ];
 
-/** A photo in a conversation. */
 export const useTutorPhoto = (id: string | undefined) => {
   const user = useUser()?.id;
   return useQuery({
@@ -156,10 +133,6 @@ export const useTutorPhoto = (id: string | undefined) => {
   });
 };
 
-/**
- * The message is in the conversation at once, and stays there if someone leaves
- * before the answer comes. If it fails, the conversation is as the server has it.
- */
 export const useSay = (onStart: (chat: string) => void) => {
   const user = useUser()?.id;
   const client = useQueryClient();
@@ -169,7 +142,6 @@ export const useSay = (onStart: (chat: string) => void) => {
     const tutor = client.getQueryData<Tutor>(keyOf(id));
     return tutor?.access === "open" ? tutor.chat : null;
   };
-  /** As the server has it, or undefined if it can't say. */
   const saved = async (id: string) => {
     const tutor = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
     return tutor?.access === "open" ? tutor.chat : undefined;
@@ -193,7 +165,6 @@ export const useSay = (onStart: (chat: string) => void) => {
         text,
         photo,
       }).catch(async (error: unknown) => {
-        // The message may have arrived although its answer got lost, such as when the phone went to sleep.
         const chat =
           error instanceof TournamentRefusal ? null : await saved(id);
         const count = known(id)?.messages.length ?? 0;
@@ -242,17 +213,14 @@ export const useSay = (onStart: (chat: string) => void) => {
       const now = await saved(id);
       const chat = now === undefined ? before : now;
       if (chat?.messages.at(-1)?.failed) keepPhoto(chat, photo);
-      // Without a chat, it is as if it never began.
       keep(id, chat ?? null);
     },
     onSettled: () => {
-      // Nobody has to wait for the names.
       void client.invalidateQueries({ queryKey: names });
     },
   });
   return {
     ...say,
-    /** Whether the conversation has a message that wasn't answered, so that nobody types it again. */
     isKept: (id: string) => {
       const last = known(id)?.messages.at(-1);
       return !!last?.waiting || !!last?.failed;
@@ -261,7 +229,6 @@ export const useSay = (onStart: (chat: string) => void) => {
 };
 
 interface Saying {
-  /** The conversation, or what a new one is to be called by. */
   id: string;
   isNew: boolean;
   text: string;

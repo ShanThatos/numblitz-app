@@ -1,4 +1,3 @@
-/** How long to wait for a turn. By then, 60 more have signed in. */
 const LONGEST_MS = 10 * 60_000;
 
 const waitABit = () =>
@@ -8,9 +7,8 @@ const waitABit = () =>
   );
 
 /**
- * A fetch for Supabase. One internet connection can sign in 30 times at once,
- * and then once every 10 seconds, so that nobody can guess codes. A class in
- * one room shares a connection, so this waits for its turn instead of failing.
+ * One internet connection can sign in 30 times at once, and then once every 10
+ * seconds. A class in one room shares a connection, so this waits for its turn.
  * Without it, renewing a session would even sign the student out.
  */
 export const patientFetch = async (

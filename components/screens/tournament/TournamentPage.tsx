@@ -8,7 +8,6 @@ import { signInFor } from "~/lib/signIn";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 
-/** Shows a student's own page once it is loaded, to people who are signed in. */
 export function TournamentPage({
   ready,
   failed,
@@ -19,7 +18,6 @@ export function TournamentPage({
   ready: boolean;
   failed: boolean;
   onRetry: () => void;
-  /** Shown while it loads. */
   placeholder?: ReactNode;
   children: ReactNode;
 }) {
@@ -39,7 +37,6 @@ export function TournamentPage({
           </Text>
           <Button
             onPress={() => {
-              // It leads to all their tests.
               router.push(signInFor("/tournament"));
             }}
           >

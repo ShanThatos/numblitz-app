@@ -3,7 +3,6 @@ import { View } from "react-native";
 
 import type NativeKeyTouches from "./KeyTouches";
 
-/** Browsers see every finger: `useInstantPress` is enough there. */
 export default function KeyTouches({
   children,
 }: ComponentProps<typeof NativeKeyTouches>) {

@@ -9,7 +9,6 @@ import { parseMathText } from "~/lib/math";
 import GLYPHS from "./glyphs.json";
 import { Pdf } from "./pdf";
 
-/** Looks like Times New Roman, which real number sense tests use. It has two weights. */
 export const SERIF: MathFont = {
   outlines: {
     ...GLYPHS,
@@ -22,41 +21,33 @@ export const SERIF: MathFont = {
   rules: { 400: 0.05, 500: 0.05, 600: 0.07, 700: 0.07 },
 };
 
-/** The font of the website, for explanations and our name. */
 export const SANS = LEXEND;
 
-/** Text, in its own weight if it has one. */
 export type Item = string | { text: string; weight: MathWeight };
 
-/** Text with formulas, broken into lines. Lengths are in points. */
 export interface Block {
   lines: Line[];
   size: number;
   width: number;
   height: number;
-  /** From the top to the baseline of the last line. */
   baseline: number;
 }
 
 interface Line {
   boxes: { box: Box; x: number }[];
   width: number;
-  /** From the top of the block. */
   baseline: number;
 }
 
-/** A piece that stays on one line. */
 interface Atom {
   box: Box;
   hasSpace: boolean;
   canBreak: boolean;
 }
 
-/** Units stay with the number before them. */
 const UNIT = /^(sq|cu|cm|m|in|ft|yd)\b/;
 
 const SPACE = 0.25;
-/** How much of a line is above and below its baseline, at least. */
 const ABOVE = 0.78;
 const BELOW = 0.24;
 const BETWEEN_LINES = 0.2;
@@ -64,9 +55,7 @@ const BETWEEN_LINES = 0.2;
 const textBox = (text: string, weight: MathWeight, font: MathFont): Box => {
   const [box] = layoutTex([{ type: "text", text }], weight, Infinity, font);
   if (box.shapes.length >= text.replaceAll(" ", "").length) return box;
-  // The font for paper has more letters, such as ç.
   if (font !== SERIF) return textBox(text, weight, SERIF);
-  // A test must not lack a character.
   throw new Error(`can't print "${text}"`);
 };
 
@@ -91,13 +80,11 @@ const atomsOf = (
       .map(({ box, isNext }, i) => ({
         box,
         hasSpace: i === 0,
-        // A long formula can go on after a sign.
         canBreak: i === 0 ? !isUnit : isNext,
       }));
   });
 };
 
-/** Each list starts a new line. What is in one list shares lines, but each item stays whole if it can. */
 export const typeset = (
   source: string | Item[][],
   {
@@ -110,7 +97,6 @@ export const typeset = (
     width: number;
     size: number;
     weight?: MathWeight;
-    /** How many more spaces there are between items than between words. */
     gap?: number;
     font?: MathFont;
   },
@@ -128,7 +114,6 @@ export const typeset = (
     end = 0;
   };
 
-  /** Without a space before the first one. */
   const widthOf = (atoms: Atom[]) =>
     atoms.reduce(
       (sum, { box, hasSpace }, i) =>
@@ -137,7 +122,6 @@ export const typeset = (
     );
 
   const place = (atoms: Atom[]) => {
-    // What has to stay together, such as a number and the comma after it.
     const groups: Atom[][] = [];
     for (const atom of atoms) {
       if (atom.canBreak || !groups.length) groups.push([atom]);
@@ -182,7 +166,6 @@ export const draw = (
   block: Block,
   x: number,
   y: number,
-  /** Lines end at `x`, or have their middle there. */
   align: "left" | "center" | "right" = "left",
   gray = 0,
 ) => {

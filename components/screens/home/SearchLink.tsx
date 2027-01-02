@@ -4,7 +4,6 @@ import { Link } from "expo-router";
 import { Search } from "lucide-react-native";
 import { Pressable } from "react-native";
 
-/** It always stands on coral. */
 export const SearchLink = ({ className }: { className?: string }) => {
   return (
     <Link href="/search" asChild>

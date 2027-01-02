@@ -7,7 +7,6 @@ import { BandPage } from "./BandPage";
 import { IconButton } from "./IconButton";
 import { Text } from "./Text";
 
-/** A page in one column, with only a title in its coral part. */
 export function PlainPage({
   title,
   parent = "/tournament",
@@ -16,11 +15,8 @@ export function PlainPage({
   children,
 }: {
   title: string;
-  /** Where Back leads when this page was opened from a link. */
   parent?: Href;
-  /** False where people have to finish something first. */
   hasBack?: boolean;
-  /** A long text, which needs a wider column and more room between its parts. */
   isText?: boolean;
   children: ReactNode;
 }) {

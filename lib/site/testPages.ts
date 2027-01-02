@@ -1,13 +1,11 @@
 import { Subject } from "~/api/tournaments";
 import { Level } from "~/lib/level";
 
-/** What the page about one kind of test says, in the app and to search engines. */
 export interface TestPage {
   path: "/number-sense-practice-test" | "/general-math-practice-test";
   title: string;
   intro: string;
   rules: string[];
-  /** Which questions of the free samples it shows, counted from 0. Each needs steps and a topic. */
   questions: Record<Level, number[]>;
 }
 
@@ -52,11 +50,9 @@ export const TEST_PAGES: Record<Subject, TestPage> = {
   },
 };
 
-/** The page about the other kind of test. */
 export const otherTestPage = (subject: Subject) =>
   TEST_PAGES[subject === "math" ? "number_sense" : "math"];
 
-/** The kind of test that the page at this address is about. */
 export const testSubjectIn = (pathname: string) =>
   (["number_sense", "math"] as const).find(
     (subject) => TEST_PAGES[subject].path === pathname.replace(/\/$/, ""),

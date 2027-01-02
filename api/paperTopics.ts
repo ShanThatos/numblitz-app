@@ -2,7 +2,6 @@ import { supabase } from "~/lib/clients";
 
 import type { PaperTopic } from "~/lib/print/quiz";
 
-/** Topics with their explanations, to print them. */
 export const getPaperTopics = async (names: string[]) => {
   const [{ data: tricks }, { data: families }] = await Promise.all([
     supabase

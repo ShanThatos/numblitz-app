@@ -1,11 +1,6 @@
 /**
- * Ends a person's "Sign in with Apple" link to NumBlitz.
- *
- * Apple gives a name only the first time someone connects. If the link outlives
- * a deleted account, the next account from the same person has no name. Apple
- * also asks apps to end the link when an account is deleted.
- *
- * https://developer.apple.com/documentation/technotes/tn3194-handling-account-deletions-and-revoking-tokens-for-sign-in-with-apple
+ * If the link outlives a deleted account, the next account from the same person
+ * has no name, because Apple gives it only once.
  */
 
 const APPLE = "https://appleid.apple.com";
@@ -13,11 +8,9 @@ const APPLE = "https://appleid.apple.com";
 export interface Settings {
   supabaseUrl: string;
   supabaseKey: string;
-  /** The app's bundle identifier. */
   clientId: string;
   teamId?: string;
   keyId?: string;
-  /** The contents of the .p8 file from Apple. */
   privateKey?: string;
 }
 

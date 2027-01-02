@@ -4,13 +4,11 @@ import { BestScores, getDeviceScores } from "~/lib/quiz/deviceScores";
 import { useScoreUser } from "./parent";
 import { useQueryFocusRefetch } from "./utils";
 
-/** A trick counts as done once one quiz reaches this score. */
 export const DONE_SCORE = 80;
 
 export const isDone = (best: BestScores | undefined, trickId: number) =>
   (best?.[trickId] ?? 0) >= DONE_SCORE;
 
-/** From the account, or from this device when signed out or before a parent agreed. Never from both. */
 export const useBestScores = () => {
   const { session, loading } = useSession();
   const { isWaiting } = useScoreUser();

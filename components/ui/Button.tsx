@@ -5,7 +5,6 @@ import { Text } from "./Text";
 
 const LOOKS = {
   strong: ["bg-strong", "text-onstrong"],
-  /** These two stand on coral. */
   deep: ["bg-deep", "text-[#fff]"],
   tile: ["bg-tile", "text-ink"],
   danger: ["bg-alert", "text-page"],

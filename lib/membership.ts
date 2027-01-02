@@ -5,7 +5,6 @@ import type { Membership } from "~/api/membership";
 /** The date of the terms. Change it with every change of `app/terms.tsx`: we save who agreed to which. */
 export const TERMS_VERSION = "2026-12-27";
 
-/** "February 16", with the year if it isn't this one. */
 export const membershipDay = (iso: string) => {
   const date = DateTime.fromISO(iso);
   return date.toFormat(
@@ -15,7 +14,6 @@ export const membershipDay = (iso: string) => {
   );
 };
 
-/** One line about the membership, or "" for someone who has nothing to see. */
 export const membershipNote = ({
   is_on: isOn,
   free_until: freeUntil,

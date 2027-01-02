@@ -1,4 +1,3 @@
-/** Saves a PDF from `printTest` or `printKey`. The app shares it instead: see `download.ts`. */
 // eslint-disable-next-line @typescript-eslint/require-await -- the app has to wait for its own
 export const download = async (name: string, pdf: string) => {
   const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));

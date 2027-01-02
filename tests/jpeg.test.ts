@@ -12,10 +12,8 @@ test("a photo doesn't say where, when or with what it was taken", () => {
   );
   expect(clean.includes("Exif")).toBe(false);
   expect(clean.includes("Test camera")).toBe(false);
-  // The picture itself is the same, to the last byte.
   const picture = PHOTO.subarray(PHOTO.indexOf(Buffer.from([0xff, 0xdb])));
   expect(clean.subarray(-picture.length).equals(picture)).toBe(true);
-  // Doing it again changes nothing.
   expect(withoutPrivateParts(clean.toString("base64"))).toBe(
     clean.toString("base64"),
   );

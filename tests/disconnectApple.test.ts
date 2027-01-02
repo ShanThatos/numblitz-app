@@ -31,7 +31,6 @@ beforeAll(async () => {
   };
 });
 
-/** Answers as Supabase and Apple would for this Apple account. */
 const serve = (answers: Record<string, Response>) => {
   global.fetch = mockFetch as never;
   mockFetch.mockReset().mockImplementation((url) => {

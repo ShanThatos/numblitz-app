@@ -7,7 +7,6 @@ export interface KatexPageOptions {
   textAlign?: "left" | "center" | "right";
 }
 
-/** For the formulas that `lib/math.ts` can't draw. */
 export const buildKatexHtmlPage = (
   source: string,
   options: KatexPageOptions = {},

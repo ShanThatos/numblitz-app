@@ -18,7 +18,6 @@ export const AppPrice = () => {
   ) : null;
 };
 
-/** Apple shows the price again and asks for a password before it takes any money. */
 export const BuyInApp = () => {
   const { data: product, isError, isPending, refetch } = useProduct();
   const buy = useBuy();
@@ -66,7 +65,6 @@ export const BuyInApp = () => {
       </Button>
       <Text className="text-[15px] leading-[21px] text-soft">
         Students, please ask a parent.
-        {/* Apple allows it to be said only there. */}
         {product.country === "USA" && " You can also join at numblitz.app."}
       </Text>
       <Pressable

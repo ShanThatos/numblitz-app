@@ -14,7 +14,11 @@ It costs about 1.3 cents an hour while it is on. **Pause it after testing**: ope
 2. Sign in on the website with any made-up address, such as `ann@example.com`, and an email code. No emails are sent: the code is always `000000`. Google and Apple don't work there.
 3. Pay on `/membership` with the card 4242 4242 4242 4242, any later date and any CVC. Everyone there is a tester and an owner.
 
-To let a month pass, sign in and call the function `test-clock`, before paying for the first time. `supabase/test-copy/test-clock.ts` in `numblitz-server` says how.
+To let a month pass, sign in and call the function `test-clock`, before paying for the first time. Each account changes only its own payments. `POST` one of these:
+
+- `{ "do": "start" }` before paying: the payments then follow a clock of their own.
+- `{ "do": "card", "works": false }`: the next payments are refused, or work again with `true`.
+- `{ "do": "pass", "days": 32 }`: time passes, and Stripe does what is due.
 
 To try a change:
 

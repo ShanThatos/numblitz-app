@@ -22,7 +22,6 @@ const MARK_COLORS: Record<Mark | "not reached", string> = {
   "not reached": "border border-line",
 };
 
-/** The number of a problem, colored by how it went. */
 export const MarkNumber = ({
   number,
   mark,
@@ -30,7 +29,6 @@ export const MarkNumber = ({
 }: {
   number: number;
   mark: keyof typeof MARK_COLORS;
-  /** Contests put one at each estimate. */
   star?: boolean;
 }) => (
   <View
@@ -46,7 +44,6 @@ export const MarkNumber = ({
   </View>
 );
 
-/** An answer as text: a choice stands for its letter. */
 export const written = (
   { format, choices, units }: MathProblem,
   answer: string,
@@ -55,11 +52,8 @@ export const written = (
     const index = answer ? "ABCDEFG".indexOf(answer) : -1;
     return choices?.[index] ?? answer;
   }
-  // A box that was left empty.
   const filled =
     (format === "money" ? "\\$" : "") + answer.replace(/\{\}/g, "{\\text{?}}");
-  // Units in brackets only say how to write the answer, except for a base: a
-  // number means nothing without it.
   return units && (!units.startsWith("(") || units.startsWith("(base "))
     ? `${filled}${/^[%°]/.test(units) ? "" : " "}${units}`
     : filled;
@@ -177,7 +171,6 @@ const Mistake = ({
 const SHOWN_AT_FIRST = 5;
 
 interface ReviewProps {
-  /** The name of the trick, if it still exists. */
   trick?: string;
   problems: MathProblem[];
   answers: string[];
@@ -185,7 +178,6 @@ interface ReviewProps {
   times?: number[];
 }
 
-/** The mistakes to look at, then the right answers folded away. */
 export function Review({
   trick,
   problems,
@@ -195,7 +187,6 @@ export function Review({
 }: ReviewProps) {
   const colors = useColors();
   const [showAll, setShowAll] = useState(false);
-  // The number of a mistake with its steps, or the right answers: one at a time.
   const [open, setOpen] = useState<number | "right">();
   const showRight = open === "right";
   const toggle = (what: number | "right") => {
@@ -209,7 +200,6 @@ export function Review({
     trick,
     mistakes.map((i) => problems[i]),
   );
-  // Folding away a single card would not save any room.
   const shown =
     showAll || mistakes.length <= SHOWN_AT_FIRST + 1
       ? mistakes

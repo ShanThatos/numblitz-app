@@ -21,7 +21,6 @@ module.exports = {
   darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset")],
-  // Weights are fonts here, see `fonts` below.
   corePlugins: { fontWeight: false },
   theme: {
     extend: {

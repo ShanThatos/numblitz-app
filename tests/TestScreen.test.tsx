@@ -141,13 +141,11 @@ test("sends each answer once, and again only when it wasn't saved", async () => 
 test("shows all questions, and ends only after asking", async () => {
   await open({}, ["", "$8$"]);
   expect(screen.getAllByText(/^\s*\*?\d\.$/)).toHaveLength(3);
-  // The one with an answer has no box any more.
   expect(screen.getAllByTestId("answer-box")).toHaveLength(2);
   await press("Finish");
   screen.getByText("2 questions have no answer. Finish now?");
   await press("Keep Working");
   expect(finish).not.toHaveBeenCalled();
-  // Answers the last one, and then the first, which was skipped.
   await answer();
   await answer();
   screen.getByText("Every question has an answer.");
@@ -177,12 +175,10 @@ test("counts how long each question takes", async () => {
   await wait(4000);
   await answer();
   await wait(9000);
-  // Skips it, and answers the next one.
   await type("Skip");
   await wait(2000);
   await answer();
   expect(save).toHaveBeenLastCalledWith("e1", { 2: "$5$" }, [4, 9, 2]);
-  // Back at the second one.
   await wait(3000);
   await press("Finish");
   await press("Finish Test");

@@ -58,9 +58,12 @@ export interface TrickFamily {
 }
 
 // React Query tries again already. Both together kept people waiting for half a minute.
+const STALE_MS = 5 * 60_000;
+
 export const useTricks = () =>
   useQueryFocusRefetch({
     queryKey: ["tricks"],
+    staleTime: STALE_MS,
     queryFn: async () =>
       (
         await supabase
@@ -76,6 +79,7 @@ export const useTricks = () =>
 export const useTopics = () =>
   useQueryFocusRefetch({
     queryKey: ["topics"],
+    staleTime: STALE_MS,
     queryFn: async () => {
       const { data } = await supabase
         .from("tricks_view")
@@ -91,6 +95,7 @@ export const useTopics = () =>
 export const useTrickFamilies = () =>
   useQueryFocusRefetch({
     queryKey: ["trick-families"],
+    staleTime: STALE_MS,
     queryFn: async () =>
       (
         await supabase
@@ -106,6 +111,7 @@ export const useTrickFamilies = () =>
 export const trickQuery = (name: string) =>
   queryOptions({
     queryKey: ["trick", name] as readonly unknown[],
+    staleTime: STALE_MS,
     queryFn: async () =>
       (
         await supabase
@@ -121,7 +127,7 @@ export const trickQuery = (name: string) =>
 /** Starts loading a trick that is about to be opened. */
 export const prefetchTrick = (name: string) => {
   queryClient
-    .query({ ...trickQuery(name), staleTime: 60_000 })
+    .query(trickQuery(name))
     // The trick's page tries again, and says so if that fails.
     .catch(() => undefined);
 };

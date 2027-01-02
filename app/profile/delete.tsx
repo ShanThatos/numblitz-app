@@ -24,10 +24,6 @@ import {
 import { Link, Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
 
-/**
- * Deletes an account whose parent gave us an email address. The code from there keeps a student from doing
- * it alone (the owner's wish, December 2026). Other accounts use `DeleteAccount` on the account page.
- */
 export default function DeleteAccountScreen() {
   const router = useRouter();
   const user = useUser();
@@ -36,10 +32,8 @@ export default function DeleteAccountScreen() {
   const { sent, setSent, forget } = useSentCode<{ email: string }>("delete");
   const [isBusy, setIsBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  /** After the code was right. */
   const [result, setResult] = useState<NotDeleted>();
 
-  // Also right after deleting.
   if (!session && !loading) return <Redirect href="/" />;
   if (isPending || isError) {
     return (

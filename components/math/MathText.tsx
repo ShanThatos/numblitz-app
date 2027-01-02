@@ -8,7 +8,6 @@ import { Text as NativeText, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 export interface MathTextProps {
-  /** With LaTeX between dollar signs and **bold** words. */
   children: string;
   size?: number;
   weight?: FontWeight;
@@ -19,7 +18,6 @@ export interface MathTextProps {
   isOneLine?: boolean;
 }
 
-/** Draws a formula, with its baseline `top` below its upper edge. */
 export const Formula = ({
   box,
   size,
@@ -76,11 +74,9 @@ const JUSTIFY = {
   right: "flex-end",
 } as const;
 
-// Where Lexend's baseline is in a line of 1.25 times its size.
 const LINE = 1.25;
 const BASELINE = 1;
 
-/** Words and formulas that stand on one line, and continue on the next. */
 export const MathText = memo(function MathText({
   children,
   size = 17,
@@ -144,7 +140,6 @@ export const MathText = memo(function MathText({
     );
   }
 
-  // The same for every line, so that all baselines match.
   const top = Math.max(BASELINE, ...boxes.map((box) => box.height + 0.04));
   const bottom = Math.max(
     LINE - BASELINE,
@@ -191,7 +186,6 @@ export const MathText = memo(function MathText({
       }}
     >
       {line.words.map((word, index) => {
-        // A long formula may continue on the next line after a sign.
         const isLong = word.some(
           (piece) => piece.type === "tex" && piece.boxes.length > 1,
         );

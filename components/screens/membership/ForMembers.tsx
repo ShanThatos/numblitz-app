@@ -9,12 +9,10 @@ import { View } from "react-native";
 
 const LOOKS = {
   main: ["strong", "outline"],
-  /** Where something else on the page matters more. */
   quiet: ["outline", "outline"],
   coral: ["deep", "tile"],
 } as const;
 
-/** What people without a membership see in place of something that comes with it. */
 export const ForMembers = ({
   text,
   appText = "Already a member?",
@@ -23,12 +21,9 @@ export const ForMembers = ({
   className,
 }: {
   text: string;
-  /** Instead of `text` in an iPhone app that doesn't sell it, which can't say how to get it either. */
   appText?: string;
-  /** This page, where a member goes on after signing in. */
   to: string;
   look?: keyof typeof LOOKS;
-  /** For the text. */
   className?: string;
 }) => {
   const router = useRouter();

@@ -1,5 +1,3 @@
-// What the tables to learn say, on the screen (components/screens/trick/charts.tsx) and on paper.
-
 type Cards = [top: string, bottom: string][];
 
 const countTo = (n: number, from = 1) =>
@@ -18,7 +16,6 @@ export const POWERS_OF_2 = powers(countTo(12, 4).map((n) => [2, n]));
 const isPrime = (n: number) =>
   n > 1 && countTo(n - 1, 2).every((divisor) => n % divisor !== 0);
 
-/** Ten by ten, up to 100. */
 export const PRIMES = countTo(9, 0).map((ten) => ({
   ten: `${(ten * 10).toString()}s`,
   primes: countTo(ten * 10 + 9, ten * 10)

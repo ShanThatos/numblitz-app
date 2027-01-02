@@ -45,17 +45,13 @@ const ScoreBar = ({ score }: { score: number }) => {
 
 interface ResultsViewProps {
   title: string;
-  /** The name of the trick, for the steps of each mistake. */
   trick?: string;
   problems: MathProblem[];
   answers: string[];
   times?: number[];
-  /** All of it, in seconds. Without it, nothing is said about time. */
   time?: number;
   timeRanOut?: boolean;
-  /** Under the score, such as how it compares with earlier ones. */
   note: string;
-  /** Above the times. */
   notice?: ReactNode;
   footer: ReactNode;
   onClose: () => void;

@@ -13,19 +13,11 @@ const FORMS: Partial<Record<Question["format"], string>> = {
   mixed: "(mixed number)",
   multiplechoice: "(letter)",
 };
-/** Signs such as %, ° and °C. */
 const SIGN = /^(%|°[CF]?)$/;
-/** Units in brackets say how to write the answer, except for a base. */
 export const NAMES_FORM = /^\((?!base)/;
 
-/**
- * What stands at the blank: what the answer counts and how to write it. On
- * paper only one way to write an answer is right, so that a key can have it.
- */
 export const blankLabels = ({ format, units }: Question) => {
-  // Signs such as % follow the blank. Words go below it.
   const isSign = SIGN.test(units);
-  // "(improper fraction)" already says how to write it.
   const form = NAMES_FORM.test(units) ? "" : (FORMS[format] ?? "");
   return {
     before: format === "money" ? "$" : "",
@@ -34,7 +26,6 @@ export const blankLabels = ({ format, units }: Question) => {
   };
 };
 
-/** Contests put a star at each estimate. */
 export const numberOf = ({ exact }: Question, i: number) =>
   `${exact === undefined ? "" : "*"}${(i + 1).toString()}.`;
 
@@ -45,7 +36,6 @@ export const questionLines = ({ question, choices }: Question) => [
     : []),
 ];
 
-/** The answer as the key shows it. */
 export const keyAnswer = ({ answer, format, exact }: Question) => {
   if (exact !== undefined) {
     const [low, high] = estimateRange(exact);
@@ -56,7 +46,6 @@ export const keyAnswer = ({ answer, format, exact }: Question) => {
 
 export const BLANK = 72;
 
-/** The line to write an answer on, which ends at `right`, and what stands beside and below it. */
 export const drawBlank = (
   pdf: Pdf,
   labels: ReturnType<typeof blankLabels>,

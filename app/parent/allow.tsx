@@ -10,10 +10,7 @@ import { Text } from "~/components/ui/Text";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
-/**
- * Where the link in the email to a parent leads, for one who isn't beside the student. Opening it says
- * nothing yet, because mail programs open links too.
- */
+/** Opening it says nothing yet, because mail programs open links too. */
 export default function AllowScreen() {
   const { token } = useLocalSearchParams<{ token: string }>();
   const { data, error, refetch } = useParentsRequest(token);

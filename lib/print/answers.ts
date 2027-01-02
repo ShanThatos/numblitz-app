@@ -4,10 +4,8 @@ import { keyAnswer, numberOf, Question } from "./question";
 import { draw, typeset } from "./typeset";
 
 const COLUMNS = 4;
-/** A short quiz doesn't need the whole page. */
 const TALLEST_ROW = 34;
 
-/** One page with every answer, for number sense tests and quizzes. */
 export const drawAnswers = (
   pdf: Pdf,
   print: Printed & { questions: Question[] },
@@ -39,7 +37,6 @@ export const drawAnswers = (
     const baseline = middle + 4;
     draw(pdf, number, x + 19, baseline - number.baseline, "right");
     draw(pdf, answer, x + 25, baseline - answer.lines[0].baseline);
-    // Helps the eye to stay in its row.
     if (row % 5 === 4 && row < perColumn - 1)
       pdf.line(x, top + (row + 1) * height, width - 12, 0.4);
   });

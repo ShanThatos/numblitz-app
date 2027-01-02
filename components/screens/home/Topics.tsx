@@ -17,7 +17,6 @@ import { Pressable, useWindowDimensions, View } from "react-native";
 
 interface TopicProps {
   topic: TrickSummary;
-  /** The best score so far. */
   score?: number;
 }
 
@@ -26,7 +25,6 @@ interface TopicsProps {
   best?: BestScores;
 }
 
-/** Opens a topic's page. Its name is always the whole one for screen readers. */
 const TopicLink = ({
   topic,
   score,
@@ -59,16 +57,13 @@ const TopicLink = ({
   );
 };
 
-/** How wide an example is at the size 1. */
 const widthOf = (example: string) => mathWidth(fromNotation(example), 700);
 
-/** Buttons with only a number each, so that nothing has to be read. */
 const NumberKeys = ({
   topics,
   best,
   large,
 }: TopicsProps & { large?: boolean }) => (
-  // The outer gap makes up for the half gap around each key.
   <View className="-m-1 flex-row flex-wrap">
     {topics.map((topic) => {
       const label = labelOf(topic);
@@ -95,7 +90,6 @@ const NumberKeys = ({
   </View>
 );
 
-/** One topic below another, in one box. */
 const Rows = ({
   topics,
   children,
@@ -112,9 +106,7 @@ const Rows = ({
   </View>
 );
 
-/** A trick's name, and a problem that it is for. */
 const TrickRow = ({ topic, score }: TopicProps) => {
-  // What is left beside the edges of the page, the drawer and the row.
   const room = Math.min(useWindowDimensions().width, 640) - 80;
   return (
     <TopicLink
@@ -134,11 +126,9 @@ const TrickRow = ({ topic, score }: TopicProps) => {
   );
 };
 
-/** The same on a laptop, where the problem comes first. */
 const TrickTiles = ({ topics, best }: TopicsProps) => {
   const { width } = useWindowDimensions();
   const columns = width >= 1150 ? 4 : 3;
-  // Beside the list of drawers and all edges.
   const room = (Math.min(width, 1280) - 458) / columns - 41;
   return (
     <View className="-m-1.5 flex-row flex-wrap">
@@ -174,10 +164,6 @@ const TrickTiles = ({ topics, best }: TopicsProps) => {
   );
 };
 
-/**
- * An example goes beside the title only where both fit on one line, and only if it adds something:
- * "Socks in the dark" can stand in the line below the title already.
- */
 export const hasRoomForExample = (
   {
     title,
@@ -189,7 +175,6 @@ export const hasRoomForExample = (
   !inside?.toLowerCase().includes(example.toLowerCase()) &&
   16 * (0.56 * title.length + widthOf(example)) + 16 <= room;
 
-/** A concept's name and what its page has. An example alone wouldn't say it. */
 const ConceptRow = ({
   topic,
   score,
@@ -197,7 +182,6 @@ const ConceptRow = ({
 }: TopicProps & { large?: boolean }) => {
   const colors = useColors();
   const { width } = useWindowDimensions();
-  // On a laptop: what is left beside the list of drawers, the edges, a mark and an arrow.
   const room = large ? Math.min(width, 1280) - 557 : 0;
   return (
     <TopicLink
@@ -227,7 +211,6 @@ const ConceptRow = ({
   );
 };
 
-/** Leads to the same subject on the other tab. */
 export interface Twin {
   label: string;
   count: number;
@@ -251,7 +234,6 @@ const TwinLink = ({ label, count, onPress }: Twin) => (
   </Pressable>
 );
 
-/** What is in a drawer, under headings where it has many. */
 export const Topics = ({
   family: { tab, tricks },
   best,
@@ -260,7 +242,6 @@ export const Topics = ({
 }: {
   family: FamilyWithTricks;
   best?: BestScores;
-  /** On a laptop. */
   large?: boolean;
   twin?: Twin;
 }) => (

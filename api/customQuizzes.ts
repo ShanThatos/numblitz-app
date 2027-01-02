@@ -8,27 +8,21 @@ import { QuizTopic } from "./prints";
 import { ask, RunningTest, TestReview, TournamentRefusal } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
-/** Fewer than on paper (the owner's wish). On the server too. */
 export const MOST_SCREEN_PROBLEMS = 20;
 
-/** One time that a quiz was taken. */
 export interface TakenQuiz {
   entry: string;
   started_at: string;
   finished: boolean;
-  /** Null until it is finished. */
   correct: number | null;
-  /** How many problems it had. */
   length: number;
 }
 
-/** The topics that someone picked. Each time it is taken, it has new problems. */
 export interface CustomQuiz {
   id: string;
   topics: QuizTopic[];
   level: Level;
   shuffled: boolean;
-  /** Newest first. */
   taken: TakenQuiz[];
 }
 
@@ -37,14 +31,12 @@ const canTryAgain = (count: number, error: Error) =>
 
 const QUERY_KEY = "custom-quizzes";
 
-/** What this account saved. The one that was made or taken last comes first. */
 export const useCustomQuizzes = () => {
   const user = useUser()?.id;
   return useQueryFocusRefetch({
     queryKey: [QUERY_KEY, user],
     queryFn: async () =>
       (await ask<{ quizzes: CustomQuiz[] }>("/quizzes")).quizzes,
-    // Only the website has them.
     enabled: !!user && Platform.OS === "web",
     retry: canTryAgain,
   });
@@ -59,7 +51,6 @@ export const useSaveCustomQuiz = () => {
   });
 };
 
-/** For good, with its results. */
 export const useDeleteCustomQuiz = () => {
   const client = useQueryClient();
   return useMutation({
@@ -68,7 +59,6 @@ export const useDeleteCustomQuiz = () => {
   });
 };
 
-/** With new problems, unless the student is in the middle of it. */
 export const startCustomQuiz = (id: string) =>
   ask<Pick<RunningTest, "entry" | "answers" | "questions">>("/quizzes/start", {
     id,
@@ -91,7 +81,6 @@ export type CustomQuizReview = Pick<
   | "answers"
   | "solutions"
 > & {
-  /** Its id. */
   quiz: string;
   topics: QuizTopic[];
 };
@@ -101,7 +90,6 @@ export const useCustomQuizReview = (entry: string) => {
   return useQuery({
     queryKey: ["custom-quiz-review", entry, user],
     queryFn: () => ask<CustomQuizReview>(`/quizzes/review?entry=${entry}`),
-    // Only the website has them.
     enabled: !!user && Platform.OS === "web",
     staleTime: Infinity,
     retry: canTryAgain,

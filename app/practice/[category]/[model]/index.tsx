@@ -11,7 +11,6 @@ import { View } from "react-native";
 
 import type { GenerateMetadataFunction } from "expo-router/server";
 
-/** Runs on the server. `app/+html.tsx` then writes the page with it. */
 export const generateMetadata: GenerateMetadataFunction = async (
   _,
   { model },
@@ -25,7 +24,6 @@ export default function TrickRoute() {
   const { category, model, part } = useLocalSearchParams<{
     category: string;
     model: string;
-    /** The tab to open, counted from 1. The search links to it. */
     part?: string;
   }>();
   const { data: trick, isError, refetch } = useTrick(model);

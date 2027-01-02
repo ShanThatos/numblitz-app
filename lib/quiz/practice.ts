@@ -10,29 +10,18 @@ import {
   typeInto,
 } from "./input";
 
-/** So many right in a row, without help, and somebody is ready for the quiz. */
 export const READY_STREAK = 5;
-/** A missed problem comes back after two others. */
 const COMES_BACK_AT = 2;
 
-/** Practice has no end: new problems are added while it goes on. */
 export interface PracticeState {
-  /** The first is on the screen. It is empty only while more are on their way. */
   queue: MathProblem[];
-  /** Counts the problems shown, so that each is new on the screen. */
   number: number;
   input: InputState;
-  /** The letter picked in a multiple choice problem. */
   choice: string | null;
-  /** "shown" is the answer with how to get it, after a second miss or when asked for. */
   phase: "typing" | "right" | "shown";
-  /** The wrong answer to this problem, with one try left. */
   missed: string | null;
-  /** Right at the first try, in a row. */
   streak: number;
-  /** Right at the first or second try. */
   solved: number;
-  /** A direction that was chosen stays, as in a quiz. */
   rightToLeft?: boolean;
   startsRightToLeft: (problem: MathProblem) => boolean;
 }
@@ -40,7 +29,6 @@ export interface PracticeState {
 export type PracticeEvent =
   | { type: "input"; event: InputEvent }
   | { type: "choose"; letter: string }
-  /** Checks the answer, or goes on to the next problem. */
   | { type: "enter" }
   | { type: "show" }
   | { type: "more"; problems: MathProblem[] };
@@ -80,7 +68,6 @@ export const startPractice = (
     problems,
   );
 
-/** Moves one of the same kind up, or repeats the problem itself if none is there. */
 const bringBack = (problem: MathProblem, rest: MathProblem[]) => {
   const at = rest.findIndex(
     ({ name, question }, i) =>
@@ -135,7 +122,6 @@ export const practiceReducer = (
       };
     }
     case "enter": {
-      // Pressed too early, which costs nothing.
       if (isChoice && !state.choice) return state;
       const box = isChoice ? -1 : missingBox(state.input);
       if (box >= 0) {
@@ -155,7 +141,6 @@ export const practiceReducer = (
           solved: state.solved + 1,
         };
       }
-      // With two choices, a second try would give the answer away.
       if (missed !== null || (isChoice && (choices?.length ?? 0) < 3))
         return { ...state, phase: "shown", missed: answer, streak: 0 };
       return {

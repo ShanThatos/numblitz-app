@@ -43,6 +43,7 @@ Ask the owner first only when something:
 
 ## Rules
 
+- **No comments in code by default** (the owner's wish, January 2, 2027). Clear names do that work. The one exception is a short "why" that the code can't show, such as a workaround for an iOS bug, a limit of a service or something that must match another file. Never say what the code does, and never explain a business rule there: that goes into the project's notes. How to run a script goes into `scripts/README.md`. Comments that tools read and licences stay.
 - **The problem generator never reaches customers.** Never ship its code in the app or the website. Its source is in `numblitz-server`.
 - **Trick code is secret.** Never put it in any repo. That includes migrations that change a trick's `code`: apply those directly and keep a backup outside git.
 - This repo is public. Never commit secrets. The Supabase key in `eas.json` and `.env` is the public `anon` key; the service key must never appear here.
@@ -68,12 +69,15 @@ npm test
 npx expo start --web
 ```
 
+ESLint and Prettier check everything, also `scripts/`, on each pull request. In Claude Code a hook (`.claude/`) formats each file right after an edit.
+
 The public settings (`EXPO_PUBLIC_…`) are in `.env`, which is in git: never put a secret there. The website needs that file when it is built and also on the server. `eas.json` has the same ones for iOS builds.
 
 ## Privacy
 
 - `app/privacy.tsx` is the policy families read, and US law asks for it. Whenever we save, share or delete something in another way, change it and its date in the same release.
 - An account nobody uses for 12 months is deleted by the daily database job `delete-unused-accounts`. The owner's accounts are marked `keep` in `private.account_use`.
+- Cloudflare Web Analytics counts visits to the website (`lib/site/visitCounter.ts`), only on pages that search engines may list, and only the page someone arrives on. It must never identify or follow anyone, so add no cookies, ids or other trackers.
 - The owner's address, phone and email are in the table `contact`. Never put them in git.
 - Before a copy of anyone's data is made, set the day it is deleted, within 30 days.
 

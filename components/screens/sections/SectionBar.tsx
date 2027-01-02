@@ -26,7 +26,6 @@ const SECTIONS = [
 ] as const;
 const TUTOR = { href: "/tutor", name: "Tutor", icon: MessageCircle } as const;
 
-/** Moves between the sections: at the bottom of a phone, at the top of a laptop. */
 export function SectionBar() {
   const wide = useWideScreen();
   const colors = useColors();

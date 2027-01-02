@@ -32,7 +32,6 @@ export default function TournamentTestScreen() {
     const tournament = data.contests.find(({ id }) => id === contest);
     // A test that is running goes on at once, because its clock does too.
     if (data.student && tournament && !tournament.entry) {
-      // After a new grade, another test may be the right one.
       if (!tournament.suits) return <Redirect href="/tournament" />;
       return (
         <ConfirmStudent

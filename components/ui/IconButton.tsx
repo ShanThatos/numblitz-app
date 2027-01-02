@@ -6,7 +6,6 @@ import type { LucideIcon } from "lucide-react-native";
 
 interface IconButtonProps extends PressableProps {
   icon: LucideIcon;
-  /** What a screen reader calls it. */
   label: string;
   color?: string;
 }

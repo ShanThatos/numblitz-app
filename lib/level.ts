@@ -7,16 +7,14 @@ import type { TrickSummary } from "~/api/tricks";
 
 export type Level = "elementary" | "middle";
 
-/** The same grades as on the tests (`GRADES` in lib/tournament). */
+/** Must match `GRADES` in lib/tournament. */
 const HIGHEST_ELEMENTARY = 5;
 
-/** What was picked, and the grade the account had then. */
 interface Choice {
   level: Level;
   grade: number | null;
 }
 
-/** The pick counts until the student's grade changes. Without either, all tricks show. */
 export const levelFor = (
   choice: Choice | null | undefined,
   grade: number | null,
@@ -27,7 +25,6 @@ export const levelFor = (
     : "middle";
 };
 
-/** Middle school tests ask every trick. */
 export const isForLevel = (
   { elementary }: Pick<TrickSummary, "elementary">,
   level: Level,
@@ -52,7 +49,7 @@ const CHOICE_QUERY = {
   gcTime: Infinity,
 };
 
-/** For a request, which must not go out before the student's grade is known, and only once. */
+/** A request must not go out before the student's grade is known. */
 export const findLevel = async (client: QueryClient): Promise<Level> => {
   const choice = await client.query({
     ...CHOICE_QUERY,
@@ -68,7 +65,6 @@ export const findLevel = async (client: QueryClient): Promise<Level> => {
     });
     return levelFor(choice, profile.data.grade);
   } catch (error) {
-    // Problems matter more than how hard they are.
     console.error(error);
     return choice?.level ?? "middle";
   }

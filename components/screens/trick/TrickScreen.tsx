@@ -22,10 +22,8 @@ const INK = "#121014";
 
 interface TrickScreenProps {
   trick: Trick;
-  /** Counted from 0. */
   firstTab?: number;
   bestScore?: number;
-  /** Practice and quizzes are for members, and this person isn't one. */
   isLocked: boolean;
   onPractice: () => void;
   onQuiz: () => void;
@@ -105,7 +103,6 @@ export default function TrickScreen({
       }
       footer={
         isLocked ? (
-          // The explanation is open to everyone. Practice is not.
           <ForMembers
             text="Practice and quizzes on this topic come with a NumBlitz membership."
             to={trickPath(trick)}
@@ -131,14 +128,12 @@ const Footer = ({
   onPractice,
   onQuiz,
 }: Pick<TrickScreenProps, "onPractice" | "onQuiz"> & { timed: boolean }) => {
-  // On a laptop the buttons stand on coral.
   const wide = useWideScreen();
   const main = wide ? "deep" : "strong";
   const other = wide ? "tile" : "outline";
   return (
     <View className="flex-row gap-2.5">
       <Button
-        // Without a clock, learning comes first.
         look={timed ? other : main}
         className="flex-[1.35] px-2"
         onPress={onPractice}

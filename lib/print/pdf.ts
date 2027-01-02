@@ -1,19 +1,11 @@
 import { Drawing } from "~/lib/figure/layout";
 import { Box, SLANT } from "~/lib/latex/layout";
 
-/**
- * Writes PDF files that have only text, formulas, lines and drawings, in black and gray. The
- * characters are the outlines that `lib/latex` draws, so paper looks like the
- * screen, and the text can still be searched and copied.
- *
- * Lengths are in points, 1/72 of an inch, and y is the distance from the top.
- */
 export const PAGE = { width: 612, height: 792 };
 
 /** In a PDF, a font has at most 256 characters. */
 const FONT_SIZE = 200;
 const FIRST_CODE = 32;
-/** Letters that lean do so around this height, as in `toPath`. */
 const SLANT_FROM = 0.26;
 
 const num = (value: number) => (Math.round(value * 1000) / 1000).toString();
@@ -21,10 +13,8 @@ const nums = (...values: number[]) => values.map(num).join(" ");
 const hex = (code: number, digits: number) =>
   code.toString(16).padStart(digits, "0").toUpperCase();
 
-/** How many numbers each command of an outline takes. */
 const TAKES: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
 
-/** An outline, as PDF commands, and the corners of a rectangle around it. */
 const readOutline = (path: string) => {
   const xs: number[] = [];
   const ys: number[] = [];
@@ -76,7 +66,6 @@ const readOutline = (path: string) => {
   };
 };
 
-/** 0 is black and 1 is white. Without a gray, that part isn't painted. */
 export interface Paint {
   fill?: number;
   stroke?: number;
@@ -94,7 +83,6 @@ export class Pdf {
   private pages: string[][] = [];
   private current = -1;
   private glyphs: Glyph[] = [];
-  /** Where each outline is in `glyphs`. */
   private found = new Map<string, number>();
 
   constructor(private title: string) {}
@@ -107,17 +95,14 @@ export class Pdf {
     return this.pages.length;
   }
 
-  /** Back to an earlier page, counted from 0, such as for its number. */
   goTo(page: number) {
     this.current = page;
   }
 
-  /** On the current page, as everything below. */
   private write(command: string) {
     this.pages[this.current].push(command);
   }
 
-  /** Everything that `drawIt` draws gets this much larger or smaller, and so do its places. */
   scaled(scale: number, drawIt: () => void) {
     this.write(
       `q ${nums(scale, 0, 0, scale, 0, PAGE.height * (1 - scale))} cm`,
@@ -134,7 +119,6 @@ export class Pdf {
     return this.glyphs.push(glyph) - 1;
   }
 
-  /** `y` is where the baseline is. `gray` is 0 for black and 1 for white. */
   box(box: Box, x: number, y: number, size: number, gray = 0) {
     if (gray) this.write(`q ${num(gray)} g`);
     this.shapes(box, x, y, size);
@@ -172,7 +156,6 @@ export class Pdf {
     }
   }
 
-  /** `y` is its upper edge, and `size` the size of its text. */
   drawing({ strokes, labels }: Drawing, x: number, y: number, size: number) {
     // Upside down, because y goes down in the drawing.
     const matrix = nums(size, 0, 0, -size, x, PAGE.height - y);
@@ -189,7 +172,6 @@ export class Pdf {
       this.box(box, x + left * size, y + baseline * size, size);
   }
 
-  /** An outline with only M, L, Q, C and Z. `x` and `y` are where its own 0, 0 goes. */
   path(
     path: string,
     { x, y, scale }: { x: number; y: number; scale: number },
@@ -210,7 +192,6 @@ export class Pdf {
     );
   }
 
-  /** A filled rectangle. */
   shade(x: number, y: number, width: number, height: number, gray: number) {
     const area = nums(x, PAGE.height - y, width, -height);
     this.write(`q ${num(gray)} g ${area} re f Q`);
@@ -220,7 +201,6 @@ export class Pdf {
     this.write(`${nums(x, PAGE.height - y, width, -thickness)} re f`);
   }
 
-  /** Upright. */
   rule(x: number, y: number, height: number, thickness = 0.7) {
     this.write(`${nums(x, PAGE.height - y, thickness, -height)} re f`);
   }
@@ -231,7 +211,6 @@ export class Pdf {
     );
   }
 
-  /** The whole file. It has only ASCII characters. */
   toString() {
     const objects: string[] = [];
     const add = (object: string) => objects.push(object);
@@ -239,7 +218,6 @@ export class Pdf {
       `<< /Length ${text.length.toString()} >>\nstream\n${text}\nendstream`;
     const ref = (id: number) => `${id.toString()} 0 R`;
 
-    // Filled in below, when the pages are known.
     const catalog = add("");
     const tree = add("");
     const info = add(
@@ -259,7 +237,6 @@ export class Pdf {
           `<${hex(FIRST_CODE + j, 2)}> <${hex(char.charCodeAt(0), 4)}>`,
       );
       const blocks: string[] = [];
-      // At most 100 lines for each block.
       for (let j = 0; j < characters.length; j += 100) {
         const block = characters.slice(j, j + 100);
         blocks.push(

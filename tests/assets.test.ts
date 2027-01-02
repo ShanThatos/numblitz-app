@@ -5,7 +5,6 @@ import * as zlib from "zlib";
 // Git once converted line endings inside these files and corrupted every one,
 // which broke builds from a fresh clone. Checksums inside each file catch that.
 
-// Newer than the installed Node types.
 const { crc32 } = zlib as unknown as { crc32: (data: Buffer) => number };
 
 const ROOT = path.join(__dirname, "..");

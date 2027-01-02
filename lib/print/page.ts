@@ -11,12 +11,10 @@ import { draw, SANS, SERIF, typeset } from "./typeset";
 export const MARGIN = 38;
 export const WIDTH = PAGE.width - 2 * MARGIN;
 export const BOTTOM = PAGE.height - 34;
-/** Where the pages after the first one start. */
 export const NEXT_TOP = 36;
 export const TEXT = 11.5;
 export const SMALL = 8.5;
 
-/** "25 × 36" becomes "25 × 36 =", but a question in words or an equation stays. */
 export const withEquals = (question: string) => {
   const formula = /^\$([^$]*)\$$/.exec(question.trim())?.[1];
   if (formula === undefined) return question;
@@ -40,7 +38,6 @@ const drawLogo = (pdf: Pdf, x: number, y: number, size: number) => {
   pdf.path(LOGO, { x, y, scale: size / LOGO_SIZE }, { fill: 0 });
 };
 
-/** Our logo and name. `x` is where they end, and `y` their top. */
 export const drawBrand = (pdf: Pdf, x: number, y: number) => {
   const style = { size: 14.5, width: 200, weight: 700, font: SANS } as const;
   const name = typeset("NumBlitz", style);
@@ -48,7 +45,6 @@ export const drawBrand = (pdf: Pdf, x: number, y: number) => {
   drawLogo(pdf, x - name.width - 21, y - 0.5, 16);
 };
 
-/** A code that phones open. `x` is its right edge. */
 export const drawCode = (
   pdf: Pdf,
   path: string,
@@ -71,7 +67,6 @@ export const drawCode = (
   pdf.path(squares.join(""), { x: x - size, y, scale: step }, { fill: 0 });
 };
 
-/** On every page: what it is, when it was made, and which part of it this is. */
 export const footer = (
   pdf: Pdf,
   { subject, level, ...print }: Printed,
@@ -79,7 +74,6 @@ export const footer = (
 ) => {
   const y = PAGE.height - 28;
   const isSerif = font === SERIF;
-  // Letters of the website's font are larger.
   const style = { size: isSerif ? SMALL : 7.5, width: WIDTH, font };
   const kind = level
     ? `${LEVELS[level]}${subject === "math" ? " Math" : ""} Test`
@@ -101,13 +95,11 @@ export const footer = (
 
 const CODE_SIZE = 48;
 
-/** The title of a part, with our name and the code of what was printed. */
 export const heading = (
   pdf: Pdf,
   print: Printed,
   title: string,
   note: string,
-  /** Not on what a student works on. */
   hasCode = false,
 ) => {
   const right = PAGE.width - MARGIN - (hasCode ? CODE_SIZE + 9 : 0);
@@ -135,7 +127,6 @@ const BLANKS: [string, number][] = [
   ["Score", 57],
 ];
 
-/** The top of a test's first page. Gives where the questions can start. */
 export const testTop = (
   pdf: Pdf,
   test: Printed,

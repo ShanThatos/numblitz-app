@@ -2,7 +2,6 @@ import { ReactNode } from "react";
 import { Text } from "~/components/ui/Text";
 import { View } from "react-native";
 
-/** One test, with a button for what to do next. */
 export const TestCard = ({
   title,
   note,

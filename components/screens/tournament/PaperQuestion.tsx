@@ -22,12 +22,9 @@ interface QuestionProps {
   index: number;
   problem: PaperProblem;
   answer: string;
-  /** What is typed so far. */
   draft: InputState;
   active: boolean;
-  /** Whether an answer that was typed can still change. */
   canChange?: boolean;
-  /** How wide the question can be. */
   width: number;
   dispatch: Dispatch<PaperEvent>;
 }
@@ -89,7 +86,6 @@ const PaperChoices = ({
   );
 };
 
-/** The place for the answer, or what was entered there. */
 const Blank = ({
   index,
   problem,
@@ -100,7 +96,6 @@ const Blank = ({
   dispatch,
 }: QuestionProps) => {
   const colors = useColors();
-  // As with a pen, unless it can change.
   const entered = (
     <View
       testID="entered"
@@ -151,7 +146,6 @@ const Blank = ({
   );
 };
 
-/** One question of a test, with its answer beside or below it. */
 export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
   const { index, problem, answer, active, canChange, dispatch } = props;
   const hasChoices = isChoice(problem);
@@ -170,7 +164,6 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
         aria-label={`Question ${(index + 1).toString()}`}
         className="w-9 text-right text-[15px] leading-[34px] font-semibold"
       >
-        {/* Contests put a star at the number of an estimate. */}
         {problem.estimate && "*"}
         {index + 1}.
       </Text>

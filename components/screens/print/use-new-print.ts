@@ -3,7 +3,6 @@ import { useMutation } from "@tanstack/react-query";
 import { NewPrint, PrintSummary, useMakePrint } from "~/api/prints";
 import { makeFiles } from "~/lib/print/files";
 
-/** How it stands in the list until the server has made it. It has no id yet. */
 const draftOf = (print: NewPrint): PrintSummary => ({
   id: "",
   created_at: new Date().toISOString(),
@@ -18,10 +17,6 @@ const draftOf = (print: NewPrint): PrintSummary => ({
     : { subject: print.subject, level: print.level }),
 });
 
-/**
- * Makes a test or quiz. It never opens by itself (the owner's wish): it is marked in the list
- * until someone opens one of its files, makes another or leaves the page.
- */
 export const useNewPrint = () => {
   const { mutateAsync: ask } = useMakePrint();
   const [marked, setMarked] = useState<PrintSummary>();
@@ -43,7 +38,6 @@ export const useNewPrint = () => {
     make: mutate,
     isMaking: isPending,
     error,
-    /** What was asked for last. */
     asked: variables,
     marked,
     unmark: () => {

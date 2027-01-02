@@ -203,13 +203,11 @@ test("shows how to work out a missed problem, when asked", async () => {
     ],
   ]);
   await render(resultsPage(["$5$", "$6$", "$7$", "$5$"]));
-  // Only the misses are asked for.
   expect(mockSteps).toHaveBeenCalledWith("times_11", [
     problems[1],
     problems[2],
   ]);
   expect(screen.queryByText("Count on from 2.")).toBeNull();
-  // The first miss has no steps, so there is one button.
   await fireEvent.press(screen.getByText("Show the Steps"));
   for (const text of ["Adding", "Count on from 2.", "The regular way"])
     screen.getByText(text);
@@ -242,7 +240,6 @@ test("the device keeps the score only when signed out", async () => {
   mockInsert(() => Promise.resolve());
   const view = await render(resultsPage(["$5$"]));
   await settle();
-  // Signing out here must not leave the account's score behind.
   mockSession(null);
   await view.rerender(resultsPage(["$5$"]));
   await settle();

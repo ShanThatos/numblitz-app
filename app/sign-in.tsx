@@ -17,10 +17,6 @@ import { looksLikeEmail } from "~/lib/tournament";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
-/**
- * Signs in, and goes back to the page `to`. The first time, that makes the account. On the website Google
- * leads back to this page, which then goes on by itself.
- */
 export default function SignInScreen() {
   const params = useLocalSearchParams<{ to?: string }>();
   const to = pageAfterSignIn(params.to) ?? ACCOUNT;
@@ -33,7 +29,6 @@ export default function SignInScreen() {
 
   const isSignedIn = !!session;
   useEffect(() => {
-    // Back to the page that led here, not to a second one on top of it.
     if (isSignedIn) router.dismissTo(to);
   }, [isSignedIn, router, to]);
 
@@ -60,7 +55,6 @@ export default function SignInScreen() {
           to={sent.to}
           id={sent.id}
           action="Sign In"
-          // The session then leads back.
           onEntered={forget}
           onNewCode={(id) => {
             setSent({ ...sent, id });

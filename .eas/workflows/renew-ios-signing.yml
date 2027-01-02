@@ -1,7 +1,5 @@
 name: Renew iOS signing certificate
 
-# Started by hand only. Apple's distribution certificates last one year, and
-# Expo's unattended builds don't renew them.
 on:
   workflow_dispatch: {}
 

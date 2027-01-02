@@ -11,10 +11,6 @@ import { Text } from "~/components/ui/Text";
 import useSentCode from "~/hooks/use-sent-code";
 import { Redirect, useRouter } from "expo-router";
 
-/**
- * Everything or nothing: there is no way to delete a single chat. It takes a code from an email to the
- * parent, so that no student hides chats by clearing them (the owner's wishes, December 2026).
- */
 export default function ClearTutorScreen() {
   const { session, loading } = useSession();
   const router = useRouter();
