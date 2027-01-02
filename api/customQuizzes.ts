@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
-import { Level } from "~/lib/level";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Platform } from "react-native";
 import * as z from "zod/mini";
 import { QuizTopic } from "./prints";
 import { ask, RunningTest, tell, TestReview } from "./tournaments";
+import { Level } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
 export const MOST_SCREEN_PROBLEMS = 20;
