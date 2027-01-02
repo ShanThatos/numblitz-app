@@ -3,7 +3,7 @@ name: Checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-eynglm]
 
 permissions:
   contents: read
@@ -14,22 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  code:
-    name: Types, lint and tests
+  types:
+    name: Types and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/install
+      - uses: actions/cache/restore@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+          path: /tmp/jest
+          key: jest-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: jest-${{ hashFiles('package-lock.json') }}-
       - run: npm run typecheck
+      - run: npm test -- --ci --cacheDirectory /tmp/jest
+        if: ${{ !cancelled() }}
+      - uses: actions/cache/save@v5
+        if: ${{ github.event_name == 'push' }}
+        with:
+          path: /tmp/jest
+          key: jest-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/install
       - run: npm run lint
-        if: ${{ !cancelled() }}
-      - run: npm test -- --ci
-        if: ${{ !cancelled() }}
 
   web:
     name: Website builds
@@ -37,11 +50,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/install
+      - uses: actions/cache/restore@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+          path: /tmp/metro-cache
+          key: web-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: web-${{ hashFiles('package-lock.json') }}-
       # Expo skips some asset errors, so the build also has to produce these.
       - name: Build the website
         run: |
@@ -49,10 +63,17 @@ jobs:
           test -s dist/server/_expo/server/render.js
           test -s dist/client/favicon.ico
           ls dist/client/_expo/static/js/web/entry-*.js
+      - uses: actions/cache/save@v5
+        if: ${{ github.event_name == 'push' }}
+        with:
+          path: /tmp/metro-cache
+          key: web-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
       - name: Use the website in a browser
+        env:
+          # GitHub's machines have Chrome, and installing another browser took up to 2 minutes.
+          BROWSER_CHANNEL: chrome
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps --only-shell chromium
           npx expo serve --port 8081 &
           timeout 60 bash -c "until curl -s localhost:8081 > /dev/null; do sleep 1; done"
           node scripts/check-pages.js http://localhost:8081
@@ -70,11 +91,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+          fetch-depth: 2
+      - name: See whether a pull request can change the database
+        id: database
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 -- supabase package-lock.json .github; then
+            echo "Nothing here can change the database."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: ./.github/actions/install
+        if: steps.database.outputs.changed
       - run: npx supabase db start
+        if: steps.database.outputs.changed
       - run: npx supabase db lint --schema public,private --fail-on error
+        if: steps.database.outputs.changed
       - run: npx supabase test db
+        if: steps.database.outputs.changed

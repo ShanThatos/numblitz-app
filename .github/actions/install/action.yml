@@ -1,0 +1,23 @@
+name: Install packages
+description: Node and the packages of package-lock.json, from a cache when nothing in it changed
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+        package-manager-cache: false
+    - uses: actions/cache/restore@v5
+      id: packages
+      with:
+        path: node_modules
+        key: packages-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+    - if: steps.packages.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci
+    - if: steps.packages.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v5
+      with:
+        path: node_modules
+        key: ${{ steps.packages.outputs.cache-primary-key }}

@@ -287,9 +287,10 @@ const main = async () => {
   expect(group >= 0 && group < GROUPS, `group must be 0 to ${GROUPS - 1}`);
 
   const proxy = process.env.HTTPS_PROXY;
-  const browser = await chromium.launch(
-    proxy ? { proxy: { server: proxy, bypass: "localhost" } } : {},
-  );
+  const browser = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL,
+    proxy: proxy ? { server: proxy, bypass: "localhost" } : undefined,
+  });
   const context = await browser.newContext({
     viewport: { width: 1280, height: 900 },
   });
