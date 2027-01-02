@@ -18,6 +18,15 @@ export const trickPartPath = (
   part: number,
 ) => `${trickPath(trick)}?part=${part.toString()}` as const;
 
+export const skillPath = ({
+  part,
+  ...trick
+}: {
+  category_name: string;
+  name: string;
+  part: number | null;
+}) => (part ? trickPartPath(trick, part) : trickPath(trick));
+
 /**
  * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
  * trick made of these blocks needs no release. All text can hold LaTeX between

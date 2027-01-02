@@ -12,7 +12,12 @@ import middleMath from "~/lib/print/samples/math.json";
 import middle from "~/lib/print/samples/middle.json";
 import { otherTestPage, TEST_PAGES, WITH_ANSWERS } from "~/lib/site/testPages";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
-import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
+import {
+  LessonSection,
+  skillPath,
+  trickPath,
+  WorkedProblem,
+} from "~/lib/trickPage";
 
 const Lines = ({ lines = [] }: { lines?: string[] }) =>
   lines.map((line, i) => <p key={i}>{toPlainText(line)}</p>);
@@ -106,7 +111,7 @@ export const TrickText = ({ trick }: { trick: Trick }) => (
         {trick.builds_on.map((topic, i) => (
           <Fragment key={topic.name}>
             {i > 0 && ", "}
-            <a href={trickPath(topic)}>{topic.title}</a>
+            <a href={skillPath(topic)}>{topic.title}</a>
           </Fragment>
         ))}
       </p>

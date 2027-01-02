@@ -173,7 +173,7 @@ export type Database = {
           order: number;
           lesson: Json | null;
           related: string[];
-          builds_on: string[];
+          builds_on: Json;
           searched: string | null;
           section: string | null;
           short: string | null;
@@ -188,7 +188,7 @@ export type Database = {
           order: number;
           lesson: Json | null;
           related?: string[];
-          builds_on?: string[];
+          builds_on?: Json;
           searched?: string | null;
           section?: string | null;
           short?: string | null;
@@ -203,7 +203,7 @@ export type Database = {
           order?: number;
           lesson?: Json | null;
           related?: string[];
-          builds_on?: string[];
+          builds_on?: Json;
           searched?: string | null;
           section?: string | null;
           short?: string | null;

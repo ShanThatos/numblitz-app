@@ -41,8 +41,8 @@ export interface Trick extends TrickSummary {
   searched: string | null;
   /** Topics that belong to this one. */
   related: TopicLink[] | null;
-  /** Topics whose method this one uses. */
-  builds_on: TopicLink[] | null;
+  /** What this one uses, called by the name of that skill, such as Multiplying by 111. */
+  builds_on: (TopicLink & { part: number | null })[] | null;
   /** The name and tab of its drawer. */
   drawer: { title: string; tab: LearnTab };
 }

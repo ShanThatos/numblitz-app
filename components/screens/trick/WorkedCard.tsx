@@ -112,9 +112,9 @@ const How = ({
           setIsOpen(!isOpen);
         }}
       >
-        <Text className="shrink text-[15px] leading-5">
-          How? <Text className="text-[15px] leading-5 font-bold">{name}</Text>
-        </Text>
+        <View className="shrink">
+          <MathText size={16} weight={600}>{`How to Do ${name}`}</MathText>
+        </View>
         <Turn on={isOpen}>
           <ChevronDown size={20} color={colors.fg} />
         </Turn>
