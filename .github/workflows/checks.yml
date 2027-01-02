@@ -54,7 +54,8 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps --only-shell chromium
           npx expo serve --port 8081 &
-          timeout 60 bash -c "until curl -sf localhost:8081 > /dev/null; do sleep 1; done"
+          timeout 60 bash -c "until curl -s localhost:8081 > /dev/null; do sleep 1; done"
+          node scripts/check-pages.js http://localhost:8081
           SITE=http://localhost:8081 node scripts/healthcheck.js
       - uses: actions/upload-artifact@v7
         if: failure()
