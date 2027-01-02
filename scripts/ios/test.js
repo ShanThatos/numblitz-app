@@ -636,6 +636,50 @@ const main = async () => {
     const left = await typed();
     phone.shot("one digit taken back");
     expect(left === all.slice(1), `one less than ${all}, not ${left}`);
+
+    const clear = async () => {
+      const { x, y, width, height } = keyFor("Backspace");
+      await phone.call("POST", `${phone.session}/wda/touchAndHold`, {
+        x: x + width / 2,
+        y: y + height / 2,
+        duration: 0.8,
+      });
+      await sleep(400);
+    };
+    // This trick types from right to left.
+    const backwards = (text) => [...text].reverse().join("");
+    const fast = [
+      ["5656565656", 150, 80],
+      ["5656565656", 100, 99],
+      ["1938475620", 80, 60],
+      ["1938475620", 45, 30],
+      ["5566556655", 80, 60],
+    ];
+    for (const [digits, every, lasting] of fast) {
+      await clear();
+      await phone.typeFast([...digits].map(keyFor), every, lasting);
+      await sleep(900);
+      const got = await typed();
+      expect(
+        got === backwards(digits),
+        `all of ${digits} at one every ${every} ms, not ${backwards(got)} (the other way round)`,
+      );
+    }
+
+    await clear();
+    await pressKeys("12");
+    const [four, six] = [keyFor("4"), keyFor("6")];
+    await phone.swipeAcross(
+      (four.x + four.width / 2) / phone.screen.width,
+      (six.x + six.width / 2) / phone.screen.width,
+      four.y + four.height / 2,
+    );
+    await sleep(500);
+    await pressKeys("3");
+    await sleep(500);
+    const swiped = await typed();
+    phone.shot("swiped over the keys");
+    expect(swiped === "213", `213 after a swipe to the end, not ${swiped}`);
   });
 
   await check("an estimate within 5% is right", async () => {
