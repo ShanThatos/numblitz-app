@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { PrintedQuiz } from "~/api/prints";
 import { PICTURES } from "~/components/screens/trick/pictures";
 import { Pdf } from "~/lib/print/pdf";
@@ -10,7 +11,7 @@ import {
   toggleTopic,
   totalOf,
 } from "~/lib/print/pick";
-import { paperPicture } from "~/lib/print/pictures";
+import { paperPicture, paperSvg } from "~/lib/print/pictures";
 import {
   PaperTopic,
   printExplanations,
@@ -93,6 +94,37 @@ test("can print every picture of the pages", () => {
     pdf.addPage();
     picture?.draw(pdf, 0, 0, 0.5);
   }
+});
+
+const SVGS = "content/lessons/pictures";
+
+test.each(fs.readdirSync(SVGS))("can print %s", (file) => {
+  const svg = fs.readFileSync(`${SVGS}/${file}`, "utf8");
+  expect(svg).toMatch(/aria-label="[^"]{10,}"/);
+  expect(svg).not.toMatch(/#[0-9a-f]{3}|currentColor/i);
+  const { width, height, draw } = paperSvg(svg);
+  expect(Math.min(width, height)).toBeGreaterThan(0);
+  const pdf = new Pdf("picture");
+  pdf.addPage();
+  draw(pdf, 0, 0, 0.5);
+});
+
+test("prints charts", () => {
+  const [first] = list;
+  const charts = [
+    { title: "Cubes", rows: [["$2^{3}$", "8"]] },
+    { head: ["Base 10", "Base 6", "Base 2"], rows: [["7", "11", "111"]] },
+  ];
+  const [section, ...others] = first.lesson.sections;
+  const sections = [{ ...section, charts }, ...others];
+  const some = new Map(topics).set(first.name, {
+    ...first,
+    lesson: { ...first.lesson, sections },
+  });
+  const { text } = textOf(() => printExplanations(quiz, some));
+  expect(text).toMatch(/Cubes/);
+  expect(text).toMatch(/Base ?6/);
+  expect(text).toMatch(/111/);
 });
 
 test("prints how to recognize a problem", () => {

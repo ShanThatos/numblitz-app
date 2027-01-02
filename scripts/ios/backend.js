@@ -58,6 +58,7 @@ const state = {
   delay: 0,
   // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
+  oldestApp: null,
   // What Expo would answer when the app asks for a new version of its code:
   // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
   update: null,
@@ -338,6 +339,9 @@ const handle = async (request, body) => {
     )
   )
     return { json: state.parentEmail };
+
+  if (pathname === "/rest/v1/rpc/get_oldest_app")
+    return { json: state.oldestApp ? [state.oldestApp] : [] };
 
   if (pathname === "/rest/v1/rpc/send_feedback") {
     state.feedback.push(JSON.parse(body));

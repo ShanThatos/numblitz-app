@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" aria-label="Two radii with an angle of 70 degrees at the center. The arc between them is 70 degrees">
+  <circle cx="110" cy="100" r="82" fill="var(--tick)" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M110 100L144 100A34 34 0 0 0 121.6 68.1Z" fill="var(--tile)"/>
+  <path d="M192 100L110 100L138 22.9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M192 100A82 82 0 0 0 138 22.9" fill="none" stroke="var(--deep)" stroke-width="8" stroke-linecap="round"/>
+  <text x="155" y="72" font-size="18">70°</text>
+  <text x="187" y="42" font-size="18" text-anchor="start">70°</text>
+</svg>

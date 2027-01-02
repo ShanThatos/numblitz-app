@@ -36,43 +36,11 @@ export type Database = {
         };
         Relationships: [];
       };
-      mathgen_categories: {
-        Row: {
-          display_image: string;
-          display_name: string;
-          hidden: boolean;
-          id: number;
-          name: string;
-          order: number;
-        };
-        Insert: {
-          display_image: string;
-          display_name: string;
-          hidden?: boolean;
-          id?: number;
-          name: string;
-          order?: number;
-        };
-        Update: {
-          display_image?: string;
-          display_name?: string;
-          hidden?: boolean;
-          id?: number;
-          name?: string;
-          order?: number;
-        };
-        Relationships: [];
-      };
       mathgen_models: {
         Row: {
           category_name: string;
           code: string;
           created_at: string;
-          difficulty: number;
-          display_image: string;
-          display_image_equation: string;
-          display_name: string;
-          explanation: string;
           format: string;
           hidden: boolean;
           id: number;
@@ -85,11 +53,6 @@ export type Database = {
           category_name?: string;
           code?: string;
           created_at?: string;
-          difficulty?: number;
-          display_image?: string;
-          display_image_equation?: string;
-          display_name?: string;
-          explanation?: string;
           format?: string;
           hidden?: boolean;
           id?: number;
@@ -102,11 +65,6 @@ export type Database = {
           category_name?: string;
           code?: string;
           created_at?: string;
-          difficulty?: number;
-          display_image?: string;
-          display_image_equation?: string;
-          display_name?: string;
-          explanation?: string;
           format?: string;
           hidden?: boolean;
           id?: number;
@@ -115,37 +73,23 @@ export type Database = {
           rtl?: boolean;
           units?: string;
         };
-        Relationships: [
-          {
-            foreignKeyName: "mathgen_models_category_name_fkey";
-            columns: ["category_name"];
-            isOneToOne: false;
-            referencedRelation: "mathgen_categories";
-            referencedColumns: ["name"];
-          },
-        ];
+        Relationships: [];
       };
       profiles: {
         Row: {
-          avatar_url: string | null;
           full_name: string | null;
           grade: number | null;
           id: string;
-          recently_viewed: string;
         };
         Insert: {
-          avatar_url?: string | null;
           full_name?: string | null;
           grade?: number | null;
           id: string;
-          recently_viewed?: string;
         };
         Update: {
-          avatar_url?: string | null;
           full_name?: string | null;
           grade?: number | null;
           id?: string;
-          recently_viewed?: string;
         };
         Relationships: [];
       };
@@ -180,13 +124,6 @@ export type Database = {
             columns: ["model_id"];
             isOneToOne: false;
             referencedRelation: "mathgen_models";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "scores_model_id_fkey";
-            columns: ["model_id"];
-            isOneToOne: false;
-            referencedRelation: "mathgen_models_view";
             referencedColumns: ["id"];
           },
           {
@@ -232,7 +169,6 @@ export type Database = {
           model_id: number;
           order: number;
           lesson: Json | null;
-          page: Json;
           related: string[];
           searched: string | null;
           section: string | null;
@@ -247,7 +183,6 @@ export type Database = {
           model_id: number;
           order: number;
           lesson: Json | null;
-          page: Json;
           related?: string[];
           searched?: string | null;
           section?: string | null;
@@ -262,7 +197,6 @@ export type Database = {
           model_id?: number;
           order?: number;
           lesson?: Json | null;
-          page?: Json;
           related?: string[];
           searched?: string | null;
           section?: string | null;
@@ -275,80 +209,6 @@ export type Database = {
       };
     };
     Views: {
-      dashboard_average_scores_view: {
-        Row: {
-          average: number | null;
-          user_id: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "scores_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "profiles";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      dashboard_completed_scores_view: {
-        Row: {
-          complete: number | null;
-          user_id: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "scores_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "profiles";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      mathgen_models_view: {
-        Row: {
-          category_name: string;
-          created_at: string;
-          difficulty: number;
-          display_image: string;
-          display_name: string;
-          explanation: string;
-          id: number;
-          name: string;
-          order: number;
-        };
-        Insert: {
-          category_name?: string;
-          created_at?: string;
-          difficulty?: number;
-          display_image?: string;
-          display_name?: string;
-          explanation?: string;
-          id?: number;
-          name?: string;
-          order?: number;
-        };
-        Update: {
-          category_name?: string;
-          created_at?: string;
-          difficulty?: number;
-          display_image?: string;
-          display_name?: string;
-          explanation?: string;
-          id?: number;
-          name?: string;
-          order?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "mathgen_models_category_name_fkey";
-            columns: ["category_name"];
-            isOneToOne: false;
-            referencedRelation: "mathgen_categories";
-            referencedColumns: ["name"];
-          },
-        ];
-      };
       models_top_practice_quiz_scores_view: {
         Row: {
           model_id: number | null;
@@ -361,13 +221,6 @@ export type Database = {
             columns: ["model_id"];
             isOneToOne: false;
             referencedRelation: "mathgen_models";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "scores_model_id_fkey";
-            columns: ["model_id"];
-            isOneToOne: false;
-            referencedRelation: "mathgen_models_view";
             referencedColumns: ["id"];
           },
           {
@@ -392,7 +245,6 @@ export type Database = {
           name: string;
           order: number;
           lesson: Json | null;
-          page: Json;
           related: Json | null;
           searched: string | null;
           section: string | null;
@@ -414,19 +266,9 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
-      get_trick_of_the_day: {
+      get_oldest_app: {
         Args: Record<PropertyKey, never>;
-        Returns: {
-          category_name: string;
-          created_at: string;
-          difficulty: number;
-          display_image: string;
-          display_name: string;
-          explanation: string;
-          id: number;
-          name: string;
-          order: number;
-        }[];
+        Returns: { version: string; ios: string }[];
       };
       health: {
         Args: Record<PropertyKey, never>;

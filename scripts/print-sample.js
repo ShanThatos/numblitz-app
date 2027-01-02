@@ -69,7 +69,6 @@ const write = async (source) => {
   if (subject === "worksheet") return writeQuiz(answer);
   if (questions.length !== LENGTHS[subject] || !solutions)
     throw new Error("this is not a whole test with its solutions");
-  // `steps` in the answer is for older websites, and the app reads only `solutions`.
   const sample = {
     // Its code on paper is the start of the id. The rest would only name a row in the database.
     id: id.slice(0, 5),

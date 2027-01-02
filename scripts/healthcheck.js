@@ -17,7 +17,7 @@ const { chromium } = require("playwright");
 
 const LIVE_SITE = "https://numblitz.app";
 const SITE = process.env.SITE ?? LIVE_SITE;
-// Its links are in emails, search results and older apps, so they must keep working.
+// Its links are in emails, and search results, so they must keep working.
 const OLD_SITE = "https://numblitz.shanthatos.dev";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
 const FORMATS = [
@@ -178,17 +178,8 @@ const typeAnswer = async (page, { format, answer }, isRightToLeft, isPhone) => {
 };
 
 const expectQuestion = async (page, { question }, number) => {
-  // Most questions are drawn by the app itself. The rest need a frame with KaTeX.
   const [digits] = /\d+/.exec(question.replace(/\\[a-z]+/g, " ")) ?? [];
-  const frame = page.locator("iframe:visible").first();
-  if (await frame.count()) {
-    const content = frame.contentFrame();
-    await content.locator(".katex").first().waitFor();
-    expect(
-      !(await content.locator(".katex-error").count()),
-      `question ${number} does not display`,
-    );
-  } else if (digits) {
+  if (digits) {
     // Math is a drawing, with what it says as its label.
     const math = page.getByRole("img", { name: digits });
     const words = page.getByText(digits);
@@ -373,12 +364,11 @@ const main = async () => {
   let drawer;
   let firstInDrawer;
   await check("trick list", async () => {
-    const [visible, families, all] = await Promise.all([
+    const [visible, families] = await Promise.all([
       table(
         "tricks_view?select=name,category_name,title,family,typing,timed,for_members",
       ),
       table("trick_families?select=name,display_name,tab&order=order"),
-      table("mathgen_models_view?select=name"),
     ]);
     tricks = visible
       .map((trick) => ({
@@ -387,13 +377,6 @@ const main = async () => {
       }))
       .sort((a, b) => (a.name < b.name ? -1 : 1));
     expect(tricks.length, "there are no visible tricks");
-    const missing = all.filter(
-      ({ name }) => !tricks.some((trick) => trick.name === name),
-    );
-    expect(
-      !missing.length,
-      `no trick page for ${missing.map(({ name }) => name)}`,
-    );
     const [blank] = await table("tricks_view?select=name&lesson=is.null");
     expect(!blank, `no explanation for ${blank?.name}`);
     const [alone] = await table("tricks_view?select=name&related=is.null");
@@ -436,22 +419,6 @@ const main = async () => {
     const { resultCount, results } = await getJson(APP_STORE);
     expect(resultCount === 1, "the app is not listed");
     return `version ${results[0].version}`;
-  });
-
-  await check("maths display files", async () => {
-    for (const file of ["min.css", "min.js"]) {
-      const response = await context.request.get(
-        `${SITE}/katex/katex.${file}`,
-        {
-          timeout: TIMEOUT,
-        },
-      );
-      expectOk(response);
-      expect(
-        !response.headers()["content-type"].includes("html"),
-        `katex.${file} is missing`,
-      );
-    }
   });
 
   // What Google and link previews get, before the app runs.

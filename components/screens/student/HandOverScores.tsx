@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useScoreUser } from "~/api/parent";
-import { queryClient } from "~/lib/clients";
+import { queryClient } from "~/lib/queryClient";
 import { handOverDeviceScores } from "~/lib/quiz/deviceScores";
 import { saveKeptScore } from "~/lib/quiz/pendingScore";
 import { refreshBestScores } from "~/lib/quiz/refreshBestScores";

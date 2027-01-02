@@ -27,6 +27,7 @@ jest.mock("~/api/tournaments", () => ({
   messageFor: (error: Error) => error.message,
 }));
 const mockInvalidate = jest.fn(() => Promise.resolve());
+jest.mock("~/lib/queryClient", () => ({ queryClient: {} }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
   useMutation: ({

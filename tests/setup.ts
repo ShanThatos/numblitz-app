@@ -13,12 +13,6 @@ jest.mock("@react-native-async-storage/async-storage", () =>
   ),
 );
 
-// A web view needs native code too.
-jest.mock("react-native-webview", () => ({
-  __esModule: true,
-  default: () => null,
-}));
-
 // It listens to the navigation around a screen, which single screens don't have.
 jest.mock("~/hooks/use-status-bar", () => ({
   __esModule: true,

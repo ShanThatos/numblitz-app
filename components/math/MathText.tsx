@@ -1,8 +1,7 @@
-import { Fragment, memo } from "react";
+import { Fragment } from "react";
 import { fontFamily, FontWeight, Text } from "~/components/ui/Text";
-import { KatexWebView } from "~/components/views/katex";
 import { Box, toPath } from "~/lib/latex/layout";
-import { MathPiece, parseMathText } from "~/lib/math";
+import { MathPiece, parseMathText, toPlainText } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import { Text as NativeText, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -77,7 +76,7 @@ const JUSTIFY = {
 const LINE = 1.25;
 const BASELINE = 1;
 
-export const MathText = memo(function MathText({
+export function MathText({
   children,
   size = 17,
   weight = 400,
@@ -89,28 +88,18 @@ export const MathText = memo(function MathText({
   const colors = useColors();
   const ink = color ?? colors.fg;
   const line = parseMathText(children, weight);
-  if (!line) {
-    return (
-      <View className="w-full">
-        <KatexWebView
-          source={children}
-          options={{
-            fontSize: `${(size * 1.12).toString()}px`,
-            color: ink,
-            align,
-            textAlign: align,
-          }}
-        />
-      </View>
-    );
-  }
-
   const style = {
     color: ink,
     fontFamily: fontFamily(weight),
     fontSize: size,
     textAlign: align,
   };
+  if (!line)
+    return (
+      <NativeText style={{ ...style, lineHeight: size * lineHeight }}>
+        {toPlainText(children)}
+      </NativeText>
+    );
   const boxes = line.words
     .flat()
     .flatMap((piece) => (piece.type === "tex" ? piece.boxes : []));
@@ -205,4 +194,4 @@ export const MathText = memo(function MathText({
       })}
     </View>
   );
-});
+}

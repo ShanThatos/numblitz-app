@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 176" aria-label="Two circles that overlap: 10 only soccer, 5 both, 7 only piano">
+  <circle cx="110" cy="102" r="70" fill="var(--tile)"/>
+  <circle cx="190" cy="102" r="70" fill="var(--key)"/>
+  <path d="M150 44.6a70 70 0 0 1 0 114.8a70 70 0 0 1 0-114.8z" fill="var(--tick)"/>
+  <circle cx="110" cy="102" r="70" fill="none" stroke="var(--deep)" stroke-width="4"/>
+  <circle cx="190" cy="102" r="70" fill="none" stroke="var(--deep)" stroke-width="4"/>
+  <text x="84" y="20">soccer 15</text>
+  <text x="218" y="20">piano 12</text>
+  <text x="82" y="110" font-size="26">10</text>
+  <text x="150" y="110" font-size="26">5</text>
+  <text x="218" y="110" font-size="26">7</text>
+</svg>

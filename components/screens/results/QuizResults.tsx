@@ -9,6 +9,7 @@ import { Button } from "~/components/ui/Button";
 import { Notice } from "~/components/ui/Notice";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { ACCOUNT } from "~/lib/account";
+import { useBusy } from "~/lib/busy";
 import { keepDeviceScore } from "~/lib/quiz/deviceScores";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { isSkipped } from "~/lib/quiz/input";
@@ -67,6 +68,7 @@ export default function QuizResults({
   onNextTrick,
   onClose,
 }: QuizResultsProps) {
+  useBusy();
   const router = useRouter();
   const queryClient = useQueryClient();
   const wide = useWideScreen();
