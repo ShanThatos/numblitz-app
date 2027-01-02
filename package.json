@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "expo start --https",
-    "lint": "eslint --max-warnings 0 . && knip && node scripts/check-styles.js",
+    "lint": "eslint --max-warnings 0 --concurrency auto . && knip && node scripts/check-styles.js",
     "lint:fix": "eslint --fix .",
     "typecheck": "expo customize tsconfig.json && tsc --noEmit",
     "test": "jest",

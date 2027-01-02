@@ -789,6 +789,8 @@ const main = async () => {
       } finally {
         state.oldestApp = null;
       }
+      // The app asks again only once its last answer is 10 seconds old.
+      await sleep(8000);
       await phone.leaveAndReturn();
       await phone.find(HOME);
       await phone.waitGone(TITLE);
