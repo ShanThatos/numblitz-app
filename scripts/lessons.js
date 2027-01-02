@@ -659,18 +659,6 @@ for (const file of fs.readdirSync(FOLDER).sort()) {
         if (section.examples.length < 2) complain(`${label}: under 2 examples`);
       }
       if (!section.examples.length) delete section.examples;
-      if (section.learn && !section.steps.length) {
-        section.why = [
-          ...new Set(
-            section.learn.flatMap(({ title, text, math = [], after = [] }) => [
-              `**${title}**`,
-              ...text,
-              ...math,
-              ...after,
-            ]),
-          ),
-        ];
-      }
     }
     lessons[trick] = lesson;
   }

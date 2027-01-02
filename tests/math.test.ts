@@ -47,7 +47,7 @@ test.each([
   "$|x - 3$",
   "$\\left|x\\right)$",
   "$\\begin{matrix}1\\end{matrix}$",
-])("leaves %s to KaTeX", (source) => {
+])("can't draw %s, so its text is shown", (source) => {
   expect(parseMathText(source)).toBeNull();
 });
 

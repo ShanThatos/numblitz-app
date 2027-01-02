@@ -56,7 +56,7 @@ flowchart LR
 - **Tricks are data.** Each trick is a set of database rows holding its explanation and a short program, in a small language made for NumBlitz, that describes its problems. A new trick needs no app release.
 - **Problems are generated on a server.** The app receives finished questions and answers as LaTeX. The generator, a TypeScript function, and the original Python engine are in [numblitz-server](https://github.com/ShanThatos/numblitz-server).
 - **The app looks up the generator's address** when it runs, so problems can move to another server without an update from the App Store.
-- **Math is drawn by the app itself**, from the generator's LaTeX, so it is instant and looks the same on iOS and the website. KaTeX in a web view is there for formulas the app can't draw.
+- **Math is drawn by the app itself**, from the generator's LaTeX, so it is instant and looks the same on iOS and the website.
 - **Search rules are data too.** Each trick has a private rule that says which problems it works on. The server reads what was typed and applies the rules.
 
 ## Built with
@@ -66,7 +66,7 @@ flowchart LR
 | App          | React Native, Expo, Expo Router, TypeScript                  |
 | Styling      | NativeWind (Tailwind CSS)                                    |
 | Data         | Supabase (Postgres, sign-in, Edge Functions), TanStack Query |
-| Math display | React Native views, with KaTeX as the fallback               |
+| Math display | Our own drawing of LaTeX, with React Native SVG              |
 | Quality      | Jest, React Native Testing Library, ESLint, GitHub Actions   |
 | Hosting      | EAS Hosting behind Cloudflare, App Store                     |
 

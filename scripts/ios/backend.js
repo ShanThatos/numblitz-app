@@ -21,14 +21,6 @@ const CONTEST = "/functions/v1/contest";
 const TUTOR = "/functions/v1/tutor";
 const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
-const LESSONS = path.join(__dirname, "../../build/update/lessons.json");
-const lessons = JSON.parse(fs.readFileSync(LESSONS, "utf8"));
-
-// So that the app is tried with this commit's explanations, before they are
-// in the database.
-const withOwnLesson = (row) =>
-  row.lesson && lessons[row.name] ? { ...row, lesson: lessons[row.name] } : row;
-
 const USER = {
   id: "00000000-0000-4000-8000-000000000001",
   aud: "authenticated",
@@ -489,9 +481,7 @@ const handle = async (request, body) => {
     return {
       status: response.status,
       headers: { "content-type": response.headers.get("content-type") ?? "" },
-      text: response.ok
-        ? JSON.stringify((await response.json()).map(withOwnLesson))
-        : await response.text(),
+      text: await response.text(),
     };
   }
 
