@@ -6,7 +6,35 @@ on:
 jobs:
   deploy:
     name: Deploy website
-    type: deploy
+    runs_on: linux-medium
     environment: production
-    params:
-      prod: ${{ github.ref_name == 'main' }}
+    outputs:
+      deployment: ${{ steps.upload.outputs.deployment }}
+    steps:
+      - uses: eas/checkout
+      - name: Only a commit that passed its checks goes live
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          runs="https://api.github.com/repos/ShanThatos/numblitz-app/actions/workflows/checks.yml/runs?status=success&head_sha=$commit"
+          if ! curl -sf --retry 3 --retry-all-errors "$runs" | grep -q '"total_count": *[1-9]'; then
+            echo "The checks of $commit on GitHub haven't passed yet. Run this again once they have."
+            exit 1
+          fi
+      - uses: eas/install_node_modules
+      - name: Make the website
+        run: |
+          git rev-parse HEAD > public/commit.txt
+          npx expo export -p web
+      - name: Upload it without showing it to anyone
+        id: upload
+        outputs: [deployment]
+        run: |
+          npx eas-cli@28.5.0 deploy --json --non-interactive > deployment.json
+          cat deployment.json
+          set-output deployment "$(node -p 'require("./deployment.json").identifier')"
+      - name: Ask its pages many times
+        run: node scripts/check-pages.js "$(node -p 'require("./deployment.json").url')"
+      - name: Go live
+        if: ${{ github.ref_name == 'main' }}
+        run: npx eas-cli@28.5.0 deploy:alias --prod --id=${{ steps.upload.outputs.deployment }} --non-interactive

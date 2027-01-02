@@ -47,3 +47,6 @@ expo-env.d.ts
 /ios
 /android
 /build
+
+public/commit.txt
+deployment.json
