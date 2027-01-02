@@ -24,12 +24,9 @@ export default function useQuestionTimes(state: PaperState, earlier: number[]) {
     if (index !== null) count(index);
   }, [state, count]);
 
-  return useCallback(
-    (isEnd = false) => {
-      const { active, answers } = before.current;
-      if (isEnd && active !== null && !answers[active]) count(active);
-      return times.current.map((time) => Math.round(time));
-    },
-    [count],
-  );
+  return (isEnd = false) => {
+    const { active, answers } = before.current;
+    if (isEnd && active !== null && !answers[active]) count(active);
+    return times.current.map((time) => Math.round(time));
+  };
 }

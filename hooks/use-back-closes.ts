@@ -1,18 +1,15 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 import { Platform } from "react-native";
 
 export default function useBackCloses(open: boolean, onClose: () => void) {
-  const close = useRef(onClose);
-  useEffect(() => {
-    close.current = onClose;
-  });
+  const close = useEffectEvent(onClose);
 
   useEffect(() => {
     if (Platform.OS !== "web" || !open) return;
     // The same place once more, so that the router has nothing to do.
     window.history.pushState(window.history.state, "", window.location.href);
     const onBack = () => {
-      close.current();
+      close();
     };
     window.addEventListener("popstate", onBack);
     return () => {
@@ -20,8 +17,8 @@ export default function useBackCloses(open: boolean, onClose: () => void) {
     };
   }, [open]);
 
-  return useCallback(() => {
+  return () => {
     if (Platform.OS === "web") window.history.back();
-    else close.current();
-  }, []);
+    else onClose();
+  };
 }
