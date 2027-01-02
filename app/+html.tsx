@@ -9,6 +9,7 @@ import {
 import { pageHead, siteUrl, trickNameIn } from "~/lib/site/pageHead";
 import { searchLabels } from "~/lib/site/searchLabels";
 import { testSubjectIn } from "~/lib/site/testPages";
+import { countVisit } from "~/lib/site/visitCounter";
 import {
   ScrollViewStyleReset,
   useServerDocumentContext,
@@ -103,6 +104,9 @@ export default function Root({
           </>
         )}
         {bodyNodes}
+        {isListed && (
+          <script dangerouslySetInnerHTML={{ __html: countVisit }} />
+        )}
       </body>
     </html>
   );
