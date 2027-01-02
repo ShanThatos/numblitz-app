@@ -20,10 +20,7 @@ import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
 import { AppState, Platform } from "react-native";
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from "expo-router";
+export { ErrorScreen as ErrorBoundary } from "~/components/screens/ErrorScreen";
 
 // Keeps the splash screen until the first page can be drawn.
 void SplashScreen.preventAutoHideAsync();

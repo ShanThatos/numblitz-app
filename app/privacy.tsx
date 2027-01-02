@@ -195,6 +195,11 @@ export default function PrivacyScreen() {
               "Why: to fix problems and make NumBlitz better.",
             ],
             [
+              "Something breaks on the website",
+              "What went wrong in our code, the page, the date, and the kind of browser and device, such as Safari on an iPhone. We don’t save who it happened to, or anything they typed.",
+              "Why: to find the mistake and fix it.",
+            ],
+            [
               "You print a new test or quiz while signed in",
               "Its questions, answers and PDF files, which topics or school level you picked, and when you made it.",
               "Why: so that you can print it again, and to stop misuse.",
@@ -385,6 +390,10 @@ export default function PrivacyScreen() {
               "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
             ["Feedback", "Kept to act on it. Deleted after 90 days."],
+            [
+              "Reports of what broke on the website",
+              "Kept to fix it. Deleted after 30 days.",
+            ],
             [
               "Counts of visits to the website",
               "Kept to compare over time. We can see them for 6 months, and Cloudflare follows its own rules after that.",

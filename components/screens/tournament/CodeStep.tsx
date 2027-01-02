@@ -38,7 +38,6 @@ export const CodeStep = ({
   onEnter = enterCode,
   children,
 }: CodeStepProps) => {
-  // They come back from their email with the code.
   useBusy();
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<"entering" | "sending">();
