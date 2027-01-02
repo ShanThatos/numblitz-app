@@ -301,6 +301,18 @@ class Phone {
     });
   }
 
+  // As fast as two thumbs: a touch starts every `every` ms and lasts `lasting` ms, which must be less.
+  async typeFast(elements, every, lasting) {
+    await this.call("POST", `${this.session}/numblitz/touches`, {
+      touches: elements.map(({ x, y, width, height }, i) => ({
+        x: x + width / 2,
+        y: y + height / 2,
+        from: i * every,
+        to: i * every + lasting,
+      })),
+    });
+  }
+
   async tap(wanted, timeout) {
     await this.tapElement(await this.find(wanted, timeout));
   }

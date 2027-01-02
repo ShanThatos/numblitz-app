@@ -1,3 +1,4 @@
+import type KeyTouches from "~/components/ui/KeyTouches";
 import type { ComponentProps } from "react";
 import type { Drawer } from "react-native-drawer-layout";
 
@@ -46,5 +47,18 @@ jest.mock("react-native-drawer-layout", () => {
       renderDrawerContent,
     }: ComponentProps<typeof Drawer>) =>
       createElement(Fragment, null, children, open && renderDrawerContent()),
+  };
+});
+
+// The phone's own side watches the keys. Here a key gets these events itself.
+jest.mock("~/components/ui/KeyTouches", () => {
+  const { cloneElement } = jest.requireActual<typeof import("react")>("react");
+  const { View } =
+    jest.requireActual<typeof import("react-native")>("react-native");
+  return {
+    __esModule: true,
+    KeyArea: View,
+    default: ({ onDown, onUp, children }: ComponentProps<typeof KeyTouches>) =>
+      cloneElement(children, { onTouchStart: onDown, onTouchEnd: onUp }),
   };
 });
