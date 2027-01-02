@@ -4,7 +4,9 @@ import { isOlder } from "~/lib/versions";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-export const useIsTooOld = () => {
+export type NeededUpdate = { for: "app" } | { for: "ios"; version: string };
+
+export const useNeededUpdate = (): NeededUpdate | null => {
   const { data: oldest } = useQuery({
     queryKey: ["oldest-app"],
     queryFn: async () => {
@@ -14,10 +16,8 @@ export const useIsTooOld = () => {
     enabled: Platform.OS === "ios",
   });
   const version = Constants.expoConfig?.version;
-  return (
-    !!oldest &&
-    !!version &&
-    isOlder(version, oldest.version) &&
-    !isOlder(Platform.Version.toString(), oldest.ios)
-  );
+  if (!oldest || !version || !isOlder(version, oldest.version)) return null;
+  return isOlder(Platform.Version.toString(), oldest.ios)
+    ? { for: "ios", version: oldest.ios }
+    : { for: "app" };
 };

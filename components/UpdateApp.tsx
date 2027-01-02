@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useIsTooOld } from "~/api/appVersion";
+import { useNeededUpdate } from "~/api/appVersion";
 import { Button } from "~/components/ui/Button";
 import { Logo } from "~/components/ui/Logo";
 import { Text } from "~/components/ui/Text";
@@ -7,11 +7,13 @@ import { useIsAppBusy } from "~/lib/busy";
 import { Keyboard, Linking, View } from "react-native";
 
 const APP_STORE = "https://apps.apple.com/app/id6737863219";
+const WEBSITE = "https://numblitz.app";
 /** One page may end a moment before the next one begins, such as a test and its results. */
 const SETTLE_MS = 500;
 
 export function UpdateApp() {
-  const isTooOld = useIsTooOld();
+  const needed = useNeededUpdate();
+  const isTooOld = !!needed;
   const isBusy = useIsAppBusy();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -26,7 +28,8 @@ export function UpdateApp() {
     };
   }, [isBusy, isTooOld]);
 
-  if (!isTooOld || !isOpen) return null;
+  if (!needed || !isOpen) return null;
+  const needsIos = needed.for === "ios";
   return (
     <View
       aria-modal
@@ -39,20 +42,23 @@ export function UpdateApp() {
           aria-level={1}
           className="pt-2 text-center text-[33px] leading-[38px] tracking-tight text-ink font-bold"
         >
-          Update NumBlitz
+          {needsIos ? "Update Your iPhone or iPad" : "Update NumBlitz"}
         </Text>
         <Text className="text-center text-lg leading-7 text-ink">
-          This version is too old to use. Your scores will still be here after
-          the update.
+          {needsIos
+            ? `NumBlitz now needs iOS ${needed.version.replace(/\.0$/, "")} or later. If your device can’t get it, use NumBlitz at numblitz.app. Sign in there to see your scores.`
+            : "This version is too old to use. Your scores will still be here after the update."}
         </Text>
         <Button
           look="deep"
           className="mt-2 self-stretch"
           onPress={() => {
-            Linking.openURL(APP_STORE).catch(console.error);
+            Linking.openURL(needsIos ? WEBSITE : APP_STORE).catch(
+              console.error,
+            );
           }}
         >
-          Open the App Store
+          {needsIos ? "Open the Website" : "Open the App Store"}
         </Button>
       </View>
     </View>
