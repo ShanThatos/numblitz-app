@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" aria-label="3 times 9 is 27, 5 times 5 is 25, so three fifths is bigger">
+  <path d="M212 146L108 42M108 146L212 42M118 52l-11-11 1 15M202 52l11-11-1 15" fill="none" stroke="var(--tile)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="26" font-size="26">27</text>
+  <text x="90" y="96" font-size="40">3</text>
+  <rect x="66" y="106" width="48" height="4" rx="2" fill="var(--deep)"/>
+  <text x="90" y="148" font-size="40">5</text>
+  <text x="230" y="26" font-size="26">25</text>
+  <text x="230" y="96" font-size="40">5</text>
+  <rect x="206" y="106" width="48" height="4" rx="2" fill="var(--deep)"/>
+  <text x="230" y="148" font-size="40">9</text>
+  <path d="M38 18l6 6 12-12" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="172" font-size="14">bigger</text>
+</svg>

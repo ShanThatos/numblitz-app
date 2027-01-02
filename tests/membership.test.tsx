@@ -37,6 +37,7 @@ jest.mock("~/api/tricks", () => ({
 let mockStudent: { name: string; grade: number } | null = null;
 const mockRedeem = jest.fn(() => Promise.resolve());
 jest.mock("~/api/tournaments", () => ({
+  messageFor: () => "",
   redeemAccessCode: (...code: unknown[]) => mockRedeem(...(code as [])),
   useTournaments: () => ({
     data: { open: true, student: mockStudent, contests: [] },

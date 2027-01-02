@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 136" aria-label="Even numbers fill a 4 by 5 rectangle">
+  <rect x="1" y="1" width="31" height="31" rx="4" fill="var(--deep)"/>
+  <rect x="35" y="1" width="31" height="31" rx="4" fill="var(--deep)"/>
+  <rect x="69" y="1" width="31" height="31" rx="4" fill="var(--tile)"/>
+  <rect x="103" y="1" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="137" y="1" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="1" y="35" width="31" height="31" rx="4" fill="var(--tile)"/>
+  <rect x="35" y="35" width="31" height="31" rx="4" fill="var(--tile)"/>
+  <rect x="69" y="35" width="31" height="31" rx="4" fill="var(--tile)"/>
+  <rect x="103" y="35" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="137" y="35" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="1" y="69" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="35" y="69" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="69" y="69" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="103" y="69" width="31" height="31" rx="4" fill="var(--tick)"/>
+  <rect x="137" y="69" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="1" y="103" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="35" y="103" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="69" y="103" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="103" y="103" width="31" height="31" rx="4" fill="var(--key)"/>
+  <rect x="137" y="103" width="31" height="31" rx="4" fill="var(--key)"/>
+</svg>

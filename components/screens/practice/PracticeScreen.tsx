@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useIsLocked } from "~/api/lock";
-import { useGenerateModelProblems } from "~/api/mathgen/generate";
+import { problemsQuery } from "~/api/mathgen/generate";
 import { useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
 import NotFoundScreen from "~/app/+not-found";
@@ -54,44 +55,24 @@ export default function PracticeScreen({
   const goBack = useGoBack(`/practice/${category}/${model}`);
   const { data: trick, isError: trickFailed, refetch } = useTrick(model);
   const isLocked = useIsLocked([trick]);
-  const isForMembers = !!trick?.for_members;
   const { onSolved, isOffList } = usePracticeDone(trick);
 
-  const generateProblems = useGenerateModelProblems();
-  const getMore = useCallback(async () => {
-    try {
-      const { problems } = await generateProblems(
-        model,
-        AT_A_TIME,
-        isForMembers,
-      );
-      return problems?.length ? problems : null;
-    } catch (error) {
+  const client = useQueryClient();
+  const batches = useRef(0);
+  const batchQuery = (number: number) =>
+    problemsQuery(trick, AT_A_TIME, { use: "practice", number });
+  const {
+    data: problems = first,
+    isError: problemsFailed,
+    refetch: refetchProblems,
+  } = useQuery({ ...batchQuery(0), enabled: !!trick && !first });
+  const getMore = () => {
+    batches.current += 1;
+    return client.query(batchQuery(batches.current)).catch((error: unknown) => {
       console.error(error);
       return null;
-    }
-  }, [generateProblems, isForMembers, model]);
-
-  const [problems, setProblems] = useState(first);
-  const [failed, setFailed] = useState(false);
-  // Only the newest request counts, as the page can change to another topic.
-  const latestRequest = useRef<symbol | null>(null);
-  const load = useCallback(async () => {
-    const request = Symbol();
-    latestRequest.current = request;
-    const problems = await getMore();
-    if (latestRequest.current !== request) return;
-    if (problems) setProblems(problems);
-    else setFailed(true);
-  }, [getMore]);
-  const needsProblems = !!trick && !problems;
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (needsProblems) void load();
-    return () => {
-      latestRequest.current = null;
-    };
-  }, [load, needsProblems]);
+    });
+  };
 
   if (trick === null) return <NotFoundScreen />;
   if (trick && !problems && isLocked(trick))
@@ -101,11 +82,9 @@ export default function PracticeScreen({
       <View className="flex-1 bg-page">
         <Loading
           parent="/"
-          failed={failed || (trickFailed && !trick)}
+          failed={problemsFailed || (trickFailed && !trick)}
           onRetry={() => {
-            setFailed(false);
-            if (trick) void load();
-            else void refetch();
+            void (trick ? refetchProblems() : refetch());
           }}
         >
           <PracticePlaceholder title={trick?.title ?? ""} onLeave={goBack} />

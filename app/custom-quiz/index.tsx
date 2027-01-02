@@ -63,7 +63,7 @@ const Delete = ({ id }: { id: string }) => {
           Keep
         </Button>
       </View>
-      <Problem>{remove.error ? messageFor(remove.error) : ""}</Problem>
+      <Problem>{messageFor(remove.error)}</Problem>
     </View>
   );
 };

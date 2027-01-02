@@ -30,10 +30,12 @@ export const keepDeviceScore = async (trickId: number, score: number) => {
 
 export const handOverDeviceScores = async () => {
   const best = await getDeviceScores();
-  if (Object.keys(best).length) {
+  const hasAny = Object.keys(best).length > 0;
+  if (hasAny) {
     await supabase
       .rpc("take_device_scores", { best: best as Json })
       .throwOnError();
   }
   await AsyncStorage.removeItem(KEY);
+  return hasAny;
 };

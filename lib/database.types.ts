@@ -99,6 +99,7 @@ export type Database = {
           id: number;
           model_id: number;
           result: Json;
+          started_at: string | null;
           type: string;
           user_id: string;
         };
@@ -107,6 +108,7 @@ export type Database = {
           id?: number;
           model_id: number;
           result: Json;
+          started_at?: string | null;
           type: string;
           user_id: string;
         };
@@ -115,6 +117,7 @@ export type Database = {
           id?: number;
           model_id?: number;
           result?: Json;
+          started_at?: string | null;
           type?: string;
           user_id?: string;
         };
@@ -269,6 +272,10 @@ export type Database = {
       get_numblitz_server: {
         Args: Record<PropertyKey, never>;
         Returns: string;
+      };
+      get_oldest_app: {
+        Args: Record<PropertyKey, never>;
+        Returns: { version: string; ios: string }[];
       };
       health: {
         Args: Record<PropertyKey, never>;

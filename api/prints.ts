@@ -2,13 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
 import { Solution } from "~/lib/trickPage";
-import {
-  ask,
-  Subject,
-  TestReview,
-  Tournament,
-  TournamentRefusal,
-} from "./tournaments";
+import { ask, Subject, TestReview, Tournament } from "./tournaments";
 
 interface Made {
   id: string;
@@ -66,7 +60,6 @@ export const usePrints = () => {
       return { prints, locked };
     },
     enabled: !!user,
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 };
 

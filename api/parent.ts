@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
-import { ask, TournamentRefusal } from "./tournaments";
+import { ask } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 export type ParentsYes = {
@@ -47,14 +47,10 @@ export const askParent = (email: string, isAdult = false) =>
 export const enterParentsCode = (id: string, code?: string) =>
   ask("/parent/enter", { id, code });
 
-const retry = (count: number, error: Error) =>
-  count < 2 && !(error instanceof TournamentRefusal);
-
 export const useParentsRequest = (token: string) =>
   useQuery({
     queryKey: ["parents-request", token],
     queryFn: () => ask<{ account: string }>(`/parent/allow?token=${token}`),
-    retry,
   });
 
 export const allow = (token: string) => ask("/parent/allow", { token });
@@ -81,7 +77,6 @@ export const useParentsPage = (link: string | undefined) =>
     queryKey: ["parents-page", link],
     queryFn: () => ask<ParentsPage>(`/parent/page?link=${link ?? ""}`),
     enabled: !!link,
-    retry,
   });
 
 export const sendParentsLink = (to: { link: string } | { email: string }) =>

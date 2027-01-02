@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 86" aria-label="800 for rent, 400 for food, 400 for other things and 400 to save">
+  <rect x="11.5" y="8" width="125" height="46" rx="9" fill="var(--tile)"/>
+  <text x="74" y="38" font-size="18">800</text>
+  <text x="74" y="76">Rent</text>
+  <rect x="139.5" y="8" width="61" height="46" rx="9" fill="var(--tile)"/>
+  <text x="170" y="38" font-size="18">400</text>
+  <text x="170" y="76">Food</text>
+  <rect x="203.5" y="8" width="61" height="46" rx="9" fill="var(--tile)"/>
+  <text x="234" y="38" font-size="18">400</text>
+  <text x="234" y="76">Other</text>
+  <rect x="267.5" y="8" width="61" height="46" rx="9" fill="var(--deep)"/>
+  <text x="298" y="38" font-size="18" fill="var(--tile)">400</text>
+  <text x="298" y="76">Save</text>
+</svg>

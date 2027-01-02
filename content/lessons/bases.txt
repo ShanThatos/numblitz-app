@@ -4,7 +4,18 @@ inside To and from base 10, unknown bases
 find number bases, base 2, base 3, base 4, base 5, base 6, base 7, base 8, base 9, base 12, base 16, binary, octal, hexadecimal, base ten
 ## What a Base Is
 = 25_6 = 2 × 6 + 5 = 17
-chart count
+chart The Same Numbers in Three Bases
+head Base 10 > Base 6 > Base 2
+looks strong strong strong
+row 0 > 0 > 0
+row 1 > 1 > 1
+row 2 > 2 > 10
+row 3 > 3 > 11
+row 4 > 4 > 100
+row 5 > 5 > 101
+row 6 > 10 > 110
+row 7 > 11 > 111
+row 8 > 12 > 1000
 learn Why Do We Count in Tens?
 say Probably because we have ten fingers. After 9 we write 10: one group of ten, and no ones. The **base** is the size of that group.
 learn Base 6 Counts in Sixes
@@ -17,7 +28,7 @@ learn Names to Memorize
 say Base 2 is called **binary**, base 8 is **octal**, and base 16 is **hexadecimal**. Bases above 10 need more digits, so they use letters: A is 10, B is 11, and so on. Base 16 goes up to F, which is 15.
 ## To Base 10
 = $abc_{n} = a \times n^2 + b \times n + c$
-picture places
+picture places : 36 + 12 + 5 = 53
 ? Write 125_6 in base 10 ==> 53
 check from(125,6)
 1. Number the places from the right: 0, 1, 2, …

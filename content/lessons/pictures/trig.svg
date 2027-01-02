@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" aria-label="A right triangle. The side across from angle A is the opposite, the side next to it the adjacent, and the longest side the hypotenuse">
+  <path d="M18 158L208 158L208 32Z" fill="var(--tile)"/>
+  <path d="M18 158L60 158A42 42 0 0 0 53 134.8Z" fill="var(--deep)"/>
+  <path d="M18 158L208 158L208 32Z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M197 158L197 147L208 147" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="150" font-size="18">A</text>
+  <text x="113" y="182">adjacent</text>
+  <text x="216" y="101" text-anchor="start">opposite</text>
+  <text x="104" y="82" text-anchor="end">hypotenuse</text>
+</svg>

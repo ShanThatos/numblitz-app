@@ -156,7 +156,7 @@ const Give = () => {
         value={months}
         onChange={setMonths}
       />
-      <Problem>{change.error ? messageFor(change.error) : ""}</Problem>
+      <Problem>{messageFor(change.error)}</Problem>
       <Button
         loading={change.isPending && variables?.path === "/give"}
         disabled={change.isPending}

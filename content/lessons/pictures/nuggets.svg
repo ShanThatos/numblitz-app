@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 168" aria-label="The numbers 1 to 12 in rows of three. You can’t buy 1, 2, 4 and 7, and you can buy all others.">
+  <rect x="2" y="2" width="54" height="38" rx="9" fill="var(--tile)"/>
+  <text x="29" y="28" font-size="20">1</text>
+  <rect x="60" y="2" width="54" height="38" rx="9" fill="var(--tile)"/>
+  <text x="87" y="28" font-size="20">2</text>
+  <rect x="118" y="2" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="145" y="28" font-size="20" fill="var(--tile)">3</text>
+  <rect x="2" y="44" width="54" height="38" rx="9" fill="var(--tile)"/>
+  <text x="29" y="70" font-size="20">4</text>
+  <rect x="60" y="44" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="87" y="70" font-size="20" fill="var(--tile)">5</text>
+  <rect x="118" y="44" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="145" y="70" font-size="20" fill="var(--tile)">6</text>
+  <rect x="2" y="86" width="54" height="38" rx="9" fill="var(--tile)" stroke="var(--ink)" stroke-width="3"/>
+  <text x="29" y="112" font-size="20">7</text>
+  <rect x="60" y="86" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="87" y="112" font-size="20" fill="var(--tile)">8</text>
+  <rect x="118" y="86" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="145" y="112" font-size="20" fill="var(--tile)">9</text>
+  <rect x="2" y="128" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="29" y="154" font-size="20" fill="var(--tile)">10</text>
+  <rect x="60" y="128" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="87" y="154" font-size="20" fill="var(--tile)">11</text>
+  <rect x="118" y="128" width="54" height="38" rx="9" fill="var(--deep)"/>
+  <text x="145" y="154" font-size="20" fill="var(--tile)">12</text>
+</svg>

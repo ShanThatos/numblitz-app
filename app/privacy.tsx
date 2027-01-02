@@ -145,7 +145,7 @@ export default function PrivacyScreen() {
             ],
             [
               "You finish a quiz while signed in",
-              "The problems, answers, score and time taken.",
+              "The problems, answers, score and time taken. Without a connection, they wait on your device for up to 7 days and are sent once you are back online.",
               "Why: to show your scores and what to practice.",
             ],
             [
@@ -336,6 +336,10 @@ export default function PrivacyScreen() {
             [
               "Best scores on your device, without an account",
               "Kept to show which tricks are done. When someone signs in there, they move to the account if it is new, and are deleted from the device. You can also delete them by clearing the website’s data in your browser, or by deleting the app.",
+            ],
+            [
+              "A quiz you finished without a connection, on your device",
+              "Kept to send it to your account. Deleted from the device once it is sent or when you delete the account there, and otherwise when NumBlitz is opened after 7 days.",
             ],
             [
               "Quiz scores, practice and tricks opened",

@@ -6,8 +6,9 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
+import { Refusal } from "~/lib/requests";
 import { isUnnamed } from "~/lib/tutorChats";
-import { askTutor, TournamentRefusal } from "./tournaments";
+import { askTutor } from "./tournaments";
 
 import type { Figure } from "~/lib/figure";
 import type { Photo } from "~/lib/photo";
@@ -67,9 +68,6 @@ const SAY = ["tutor-say"];
 export const isWaiting = (chat: TutorChat | null | undefined) =>
   !!chat?.messages.at(-1)?.waiting;
 
-const isWorthRepeating = (count: number, error: Error) =>
-  count < 1 && !(error instanceof TournamentRefusal);
-
 export const useTutor = (chat?: string, { enabled = true } = {}) => {
   const { session, loading } = useSession();
   const isSaying = useIsMutating({ mutationKey: SAY }) > 0;
@@ -80,7 +78,6 @@ export const useTutor = (chat?: string, { enabled = true } = {}) => {
     staleTime: Infinity,
     refetchInterval: ({ state: { data } }) =>
       !isSaying && data?.access === "open" && isWaiting(data.chat) && 3000,
-    retry: isWorthRepeating,
   });
 };
 
@@ -98,7 +95,6 @@ export const useTutorChats = () => {
     enabled: !!session,
     refetchInterval: ({ state: { data } }) =>
       !!data?.some((chat) => isUnnamed(chat)) && 5000,
-    retry: isWorthRepeating,
   });
 };
 
@@ -129,7 +125,6 @@ export const useTutorPhoto = (id: string | undefined) => {
     queryFn: () => askTutor<Photo>(`/photo?id=${id ?? ""}`),
     enabled: !!id && !!user,
     staleTime: Infinity,
-    retry: isWorthRepeating,
   });
 };
 
@@ -143,7 +138,14 @@ export const useSay = (onStart: (chat: string) => void) => {
     return tutor?.access === "open" ? tutor.chat : null;
   };
   const saved = async (id: string) => {
-    const tutor = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
+    const tutor = await client
+      .query({
+        queryKey: ["tutor-saved", id],
+        queryFn: () => askTutor<Tutor>(`?chat=${id}`),
+        staleTime: 0,
+        gcTime: 0,
+      })
+      .catch(() => null);
     return tutor?.access === "open" ? tutor.chat : undefined;
   };
   const keep = (key: string, chat: TutorChat | null) =>
@@ -165,8 +167,7 @@ export const useSay = (onStart: (chat: string) => void) => {
         text,
         photo,
       }).catch(async (error: unknown) => {
-        const chat =
-          error instanceof TournamentRefusal ? null : await saved(id);
+        const chat = error instanceof Refusal ? null : await saved(id);
         const count = known(id)?.messages.length ?? 0;
         if (!chat || chat.messages.length < count) throw error;
         if (chat.messages.at(-1)?.failed) throw error;

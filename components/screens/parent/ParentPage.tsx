@@ -225,7 +225,7 @@ const Student = ({
             />
           </View>
         </Card>
-        <Problem>{change.error ? messageFor(change.error) : ""}</Problem>
+        <Problem>{messageFor(change.error)}</Problem>
       </Part>
     </>
   );

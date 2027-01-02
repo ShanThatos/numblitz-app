@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 268" aria-label="A right triangle with a square on each side: 9, 16 and 25">
+  <path d="M78 98V170H6V98Z" fill="var(--tile)"/>
+  <path d="M78 170H174V266H78Z" fill="var(--tile)"/>
+  <path d="M78 98L174 170L246 74L150 2Z" fill="var(--deep)"/>
+  <path d="M78 98V170H174Z" fill="var(--tick)" stroke="var(--ink)" stroke-width="3"/>
+  <text x="42" y="141" font-size="22">9</text>
+  <text x="126" y="226" font-size="22">16</text>
+  <text x="162" y="94" font-size="22" fill="var(--tile)">25</text>
+</svg>
