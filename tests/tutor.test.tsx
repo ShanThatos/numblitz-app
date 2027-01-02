@@ -12,6 +12,7 @@ import { widthBefore } from "~/components/screens/tutor/Equations";
 import { SidePanelHost } from "~/components/ui/SidePanel";
 import { pageHead } from "~/lib/site/pageHead";
 import { byAge, isUnnamed } from "~/lib/tutorChats";
+import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
 import Tutor from "../app/(tabs)/tutor";
 import ClearTutorScreen from "../app/tutor/clear";
@@ -365,7 +366,7 @@ test("everyone finds the tutor in the bar on the website, and only members in th
 });
 
 test("sorts conversations by when they were used", () => {
-  const now = new Date("2026-12-28T09:00:00");
+  const now = DateTime.fromISO("2026-12-28T09:00:00");
   const at = (time: string) => ({ updated_at: `2026-12-${time}` });
   expect(
     byAge(
@@ -457,7 +458,7 @@ test("puts the words back only if the message wasn't kept", async () => {
 
 test("asks again for a chat's name only while the tutor may still give one", () => {
   const minutesAgo = (minutes: number) =>
-    new Date(Date.now() - minutes * 60_000).toISOString();
+    DateTime.now().minus({ minutes }).toISO();
   expect(isUnnamed({ title: "", updated_at: minutesAgo(1) })).toBe(true);
   expect(isUnnamed({ title: "", updated_at: minutesAgo(9) })).toBe(false);
   expect(isUnnamed({ title: "12 × 12", updated_at: minutesAgo(1) })).toBe(

@@ -1,7 +1,7 @@
 import { supabase } from "~/lib/clients";
 import * as AppleAuthentication from "expo-apple-authentication";
 
-import type { User } from "@supabase/auth-js";
+import type { User } from "@supabase/supabase-js";
 
 export const isCanceled = (error: unknown) =>
   (error as { code?: string } | null)?.code === "ERR_REQUEST_CANCELED";
@@ -18,26 +18,11 @@ export const disconnectApple = async (): Promise<
 > => {
   try {
     const { authorizationCode } = await AppleAuthentication.signInAsync();
-    const { data } = await supabase.auth.getSession();
-    const stop = new AbortController();
-    const timer = setTimeout(() => {
-      stop.abort();
-    }, 20_000);
-    const answer = await fetch(
-      `${process.env.EXPO_PUBLIC_SUPABASE_API_URL ?? ""}/functions/v1/disconnect-apple`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${data.session?.access_token ?? ""}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ code: authorizationCode }),
-        signal: stop.signal,
-      },
-    ).finally(() => {
-      clearTimeout(timer);
+    const answer = await supabase.functions.invoke<object>("disconnect-apple", {
+      body: { code: authorizationCode },
+      timeout: 20_000,
     });
-    if (!answer.ok) throw new Error(`HTTP ${answer.status.toString()}`);
+    if (answer.error) throw answer.error;
     return "disconnected";
   } catch (error) {
     if (isCanceled(error)) return "canceled";

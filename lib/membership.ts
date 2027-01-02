@@ -1,4 +1,4 @@
-import { dateOf, monthDay } from "~/lib/dates";
+import { DateTime } from "luxon";
 
 import type { Membership } from "~/api/membership";
 
@@ -6,9 +6,12 @@ import type { Membership } from "~/api/membership";
 export const TERMS_VERSION = "2026-12-27";
 
 export const membershipDay = (iso: string) => {
-  const date = dateOf(iso);
-  const year = date.getFullYear() !== new Date().getFullYear();
-  return monthDay(date, { year }).replaceAll(" ", "\u00A0");
+  const date = DateTime.fromISO(iso);
+  return date.toFormat(
+    date.hasSame(DateTime.now(), "year")
+      ? "LLLL\u00A0d"
+      : "LLLL\u00A0d,\u00A0yyyy",
+  );
 };
 
 export const membershipNote = ({

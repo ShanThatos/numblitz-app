@@ -5,11 +5,11 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
-import { localDateTime } from "~/lib/dates";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
+import { DateTime } from "luxon";
 import { Pressable, View } from "react-native";
 
 const PAGE = 20;
@@ -79,7 +79,13 @@ export function ScoreList({ latest }: { latest?: number }) {
                         : " "}
                     </Text>
                     <Text className="text-sm text-soft">
-                      {localDateTime(createdAt)}
+                      {DateTime.fromISO(createdAt).toLocaleString({
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit",
+                      })}
                     </Text>
                   </View>
                   <ChevronRight size={22} color={colors.soft} />

@@ -6,9 +6,9 @@ import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
-import { dateOf, monthDay } from "~/lib/dates";
 import { TERMS_VERSION } from "~/lib/membership";
 import { store } from "~/modules/store";
+import { DateTime } from "luxon";
 import { Platform, View } from "react-native";
 
 const Section = ({
@@ -39,7 +39,7 @@ const Terms = () => {
   return (
     <>
       <Text className="text-soft">
-        Last updated: {monthDay(dateOf(TERMS_VERSION), { year: true })}
+        Last updated: {DateTime.fromISO(TERMS_VERSION).toFormat("LLLL d, yyyy")}
       </Text>
       <Section title="Who We Are">
         <Text className="leading-6">

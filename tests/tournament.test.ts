@@ -18,7 +18,7 @@ import {
   trickNamesOf,
   withPlaces,
 } from "~/lib/tournament";
-import { inTimeZone } from "./timeZone";
+import { Settings } from "luxon";
 
 describe("a competition with several tests", () => {
   const makeTest = (
@@ -100,8 +100,9 @@ test.each([
 });
 
 describe("in Central Time and outside", () => {
+  const { defaultZone } = Settings;
   afterEach(() => {
-    jest.restoreAllMocks();
+    Settings.defaultZone = defaultZone;
   });
   const competition = {
     opens_at: "2027-02-19T15:00:00Z",
@@ -139,7 +140,7 @@ describe("in Central Time and outside", () => {
   ])(
     "writes when a competition is, in %s",
     (zone, times, last, out, short, dates) => {
-      inTimeZone(zone);
+      Settings.defaultZone = zone;
       expect(timesOf(competition)).toBe(times);
       expect(lastStart(competition)).toBe(last);
       expect(dayAndHour(results)).toBe(out);
@@ -149,7 +150,7 @@ describe("in Central Time and outside", () => {
   );
 
   test("keeps the hours in summer time", () => {
-    inTimeZone("America/Chicago");
+    Settings.defaultZone = "America/Chicago";
     const summer = {
       opens_at: "2027-04-09T14:00:00Z",
       closes_at: "2027-04-11T00:50:00Z",

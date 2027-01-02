@@ -23,14 +23,6 @@ node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/
 
 `node scripts/tell-bing.js seen.json` sends the pages that changed and writes what each page says now. With `--dry` it only prints them. Without the file, every page counts as new. The workflow `tell-bing.yml` runs it once a day.
 
-## The website's fonts
-
-The website has its own, smaller copies of the font files. After changing a ttf file, make them again in `assets/fonts/lexend`, with `pip install fonttools brotli`:
-
-```bash
-for f in *.ttf; do pyftsubset "$f" --unicodes="*" --glyphs="*" --layout-features="*" --flavor=woff2 --output-file="${f%.ttf}.woff2"; done
-```
-
 ## Expo workflows
 
 All of them run only when started by hand.
