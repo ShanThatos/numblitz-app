@@ -644,7 +644,8 @@ const main = async () => {
       );
     }
   }
-  process.exitCode = failed ? 1 : 0;
+  // Or Node waits 5 more seconds for its open connections.
+  process.exit(failed ? 1 : 0);
 };
 
 main().catch((error) => {
