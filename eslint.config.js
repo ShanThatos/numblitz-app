@@ -20,7 +20,6 @@ module.exports = defineConfig([
     "metro.config.js",
     "postcss.config.mjs",
     "lib/database.types.ts",
-    "scripts/splash/",
     "supabase/functions/*/index.ts",
   ]),
   expo,
