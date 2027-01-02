@@ -506,6 +506,7 @@ check 30/1.25
 - 6 × 4 = 24
 why 5 eighths of the number are 45. So 1 eighth is 9, and all 8 eighths are 72.
 ## Find the Percent
+id find_percent : Finding the Percent
 find what percent, is what percent of
 = $\text{percent} = \frac{\text{part}}{\text{whole}} \times 100$
 ? 27 is what percent of 90? ==> 30%
@@ -978,6 +979,7 @@ learn Dividing: How Many Fit?
 say How many halves fit into 3? Two in each whole, so 6. Dividing by {1/2} is multiplying by 2.
 show 3 ÷ {1/2} = 3 × 2 = 6
 ## Multiply
+id multiply : Multiplying Fractions
 = $\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$
 ? {4/9} × {3/8} ==> {1/6}
 1. Cancel first: divide a numerator and a denominator by the same number.

@@ -8,6 +8,7 @@ import { TrickPlaceholder } from "~/components/screens/trick/TrickPlaceholder";
 import TrickScreen from "~/components/screens/trick/TrickScreen";
 import { Loading } from "~/components/ui/Loading";
 import { loadPageData } from "~/lib/site/pageData";
+import { findPart } from "~/lib/trickPage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
@@ -55,7 +56,7 @@ export default function TrickRoute() {
     <TrickScreen
       key={trick.name}
       trick={trick}
-      firstTab={Number(part ?? 1) - 1}
+      firstTab={findPart(trick.lesson.sections, part)}
       bestScore={best?.[trick.id]}
       isLocked={isLocked(trick)}
       onPractice={() => {
