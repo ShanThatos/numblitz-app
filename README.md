@@ -89,14 +89,14 @@ npm run lint
 npm test
 ```
 
-| Folder                 | Contents                                |
-| ---------------------- | --------------------------------------- |
-| `app/`                 | Pages. Each file is a route             |
-| `components/`          | Screens, quiz parts and shared UI       |
-| `api/`                 | Database and problem generator requests |
-| `lib/`                 | Quiz logic, math drawing and helpers    |
-| `supabase/migrations/` | Database changes                        |
-| `tests/`               | Jest tests                              |
+| Folder        | Contents                                |
+| ------------- | --------------------------------------- |
+| `app/`        | Pages. Each file is a route             |
+| `components/` | Screens, quiz parts and shared UI       |
+| `api/`        | Database and problem generator requests |
+| `lib/`        | Quiz logic, math drawing and helpers    |
+| `supabase/`   | The database and its tests              |
+| `tests/`      | Jest tests                              |
 
 ## Related projects
 
