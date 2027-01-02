@@ -17,6 +17,7 @@ const { chromium } = require("playwright");
 
 const LIVE_SITE = "https://numblitz.app";
 const SITE = process.env.SITE ?? LIVE_SITE;
+const IS_LIVE = SITE === LIVE_SITE;
 // Its links are in emails, and search results, so they must keep working.
 const OLD_SITE = "https://numblitz.shanthatos.dev";
 const APP_STORE = "https://itunes.apple.com/lookup?id=6737863219&country=us";
@@ -63,6 +64,9 @@ const report = (status, name, detail = "") => {
   if (status === "FAIL") failed = true;
   console.log(`${status.padEnd(8)}${name}${detail ? `: ${detail}` : ""}`);
 };
+
+// A build before its release has nothing to do with these.
+const checkLive = async (name, run) => (IS_LIVE ? check(name, run) : undefined);
 
 const check = async (name, run) => {
   try {
@@ -304,6 +308,13 @@ const main = async () => {
       headers: { apikey: KEY },
     });
 
+  await checkLive("website", async () => {
+    const response = await context.request.get(
+      `${SITE}/commit.txt?now=${Date.now()}`,
+    );
+    expectOk(response);
+    return `commit ${(await response.text()).trim()}`;
+  });
   await check("database", async () => {
     expect((await table("rpc/health")) === "OK", "health() is not OK");
   });
@@ -323,7 +334,7 @@ const main = async () => {
 
   // Asking for the list also deletes registrations that no parent answered in 7 days,
   // even when nobody opens the page.
-  await check("tournaments", async () => {
+  await checkLive("tournaments", async () => {
     const { contests, math_contests } = await getJson(
       `${SUPABASE}/functions/v1/contest`,
     );
@@ -393,7 +404,8 @@ const main = async () => {
   const samples = {};
   if (serverUp) {
     // Two at a time, to go easy on the server.
-    const queue = [...tricks];
+    const queue = IS_LIVE ? [...tricks] : [...today];
+    const total = queue.length;
     const broken = [];
     const work = async () => {
       for (let trick; (trick = queue.shift());) {
@@ -409,13 +421,13 @@ const main = async () => {
       }
     };
     await Promise.all([work(), work()]);
-    await check("every trick makes problems", async () => {
+    await check("tricks make problems", async () => {
       expect(!broken.length, broken.join(", "));
-      return `${tricks.length} tricks`;
+      return `${total} tricks`;
     });
   }
 
-  await check("App Store listing", async () => {
+  await checkLive("App Store listing", async () => {
     const { resultCount, results } = await getJson(APP_STORE);
     expect(resultCount === 1, "the app is not listed");
     return `version ${results[0].version}`;
@@ -467,20 +479,18 @@ const main = async () => {
     return `${tricks.length} trick pages`;
   });
 
-  // Knowing which tricks fit a problem is what the search is for.
-  if (SITE === LIVE_SITE) {
-    await check("links to the old address", async () => {
-      const page = "/practice/multiplying/multiplying_by_25?from=old";
-      const response = await context.request.get(OLD_SITE + page, {
-        maxRedirects: 0,
-      });
-      expect(response.status() === 301, `HTTP ${response.status()}, not 301`);
-      const { location } = response.headers();
-      expect(location === LIVE_SITE + page, `they lead to ${location}`);
+  await checkLive("links to the old address", async () => {
+    const page = "/practice/multiplying/multiplying_by_25?from=old";
+    const response = await context.request.get(OLD_SITE + page, {
+      maxRedirects: 0,
     });
-  }
+    expect(response.status() === 301, `HTTP ${response.status()}, not 301`);
+    const { location } = response.headers();
+    expect(location === LIVE_SITE + page, `they lead to ${location}`);
+  });
 
-  await check("problem search", async () => {
+  // Knowing which tricks fit a problem is what the search is for.
+  await checkLive("problem search", async () => {
     const search = async (text) =>
       (
         await getJson(
