@@ -1,48 +1,49 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
-import { Solution } from "~/lib/trickPage";
-import {
-  ask,
-  Subject,
-  TestReview,
-  Tournament,
-  TournamentRefusal,
-} from "./tournaments";
+import { Level } from "~/lib/level";
+import { Solutions } from "~/lib/trickPage";
+import * as z from "zod/mini";
+import { ask, Subject, tell, TestReview } from "./tournaments";
 
-interface Made {
-  id: string;
-  created_at: string;
-  length?: number;
-}
+const Made = z.object({
+  id: z.string(),
+  created_at: z.string(),
+  length: z.optional(z.number()),
+});
 
-export interface TestSummary extends Made {
-  subject: Subject;
-  level: Tournament["level"];
-}
+const TestSummary = z.extend(Made, { subject: Subject, level: Level });
+export type TestSummary = z.infer<typeof TestSummary>;
 
-export interface QuizTopic {
-  name: string;
-  count: number;
-}
+export const QuizTopic = z.object({ name: z.string(), count: z.number() });
+export type QuizTopic = z.infer<typeof QuizTopic>;
 
-export interface QuizSummary extends Made {
-  subject: "worksheet";
-  level: null;
-  topics: QuizTopic[];
-  shuffled: boolean;
-}
+const QuizSummary = z.extend(Made, {
+  subject: z.literal("worksheet"),
+  level: z.null(),
+  topics: z.array(QuizTopic),
+  shuffled: z.boolean(),
+});
+export type QuizSummary = z.infer<typeof QuizSummary>;
 
 export type PrintSummary = TestSummary | QuizSummary;
 
-export interface PrintedTest extends TestSummary {
-  questions: TestReview["questions"];
-  solutions?: (Solution[] | null)[];
-}
+const { questions } = TestReview.shape;
+const PrintedTest = z.extend(TestSummary, {
+  questions,
+  solutions: z.optional(Solutions),
+});
+export type PrintedTest = z.infer<typeof PrintedTest>;
 
-export interface PrintedQuiz extends QuizSummary {
-  questions: TestReview["questions"];
-}
+const PrintedQuiz = z.extend(QuizSummary, { questions });
+export type PrintedQuiz = z.infer<typeof PrintedQuiz>;
+
+const Printed = z.union([PrintedTest, PrintedQuiz]);
+const Prints = z.object({
+  tests: z.array(TestSummary),
+  worksheets: z.array(QuizSummary),
+  locked: z.boolean(),
+});
 
 export const MOST_QUIZ_PROBLEMS = 50;
 export const MOST_QUIZ_TOPICS = 5;
@@ -55,30 +56,25 @@ export const usePrints = () => {
   return useQuery({
     queryKey: ["prints", user?.id],
     queryFn: async () => {
-      const { tests, worksheets, locked } = await ask<{
-        tests: TestSummary[];
-        worksheets: QuizSummary[];
-        locked: boolean;
-      }>("/prints");
+      const { tests, worksheets, locked } = await ask("/prints", Prints);
       const prints = [...tests, ...worksheets].sort(
         (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
       );
       return { prints, locked };
     },
     enabled: !!user,
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 };
 
 export type NewPrint =
   | Pick<TestSummary, "subject" | "level">
-  | (Pick<QuizSummary, "topics" | "shuffled"> & { level: Tournament["level"] });
+  | (Pick<QuizSummary, "topics" | "shuffled"> & { level: Level });
 
 export const useMakePrint = () => {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (print: NewPrint) =>
-      ask<PrintedTest | PrintedQuiz>("/prints", {
+      ask("/prints", Printed, {
         ...print,
         figures: FIGURES,
       }),
@@ -92,7 +88,7 @@ export const useDeletePrints = () => {
     mutationFn: async (ids: string[]) => {
       for (let i = 0; i < ids.length; i += 5)
         await Promise.all(
-          ids.slice(i, i + 5).map((id) => ask("/prints/delete", { id })),
+          ids.slice(i, i + 5).map((id) => tell("/prints/delete", { id })),
         );
     },
     onSettled: () => client.invalidateQueries({ queryKey: ["prints"] }),
@@ -100,9 +96,7 @@ export const useDeletePrints = () => {
 };
 
 export const getPrint = (id: string) =>
-  ask<PrintedTest | PrintedQuiz>(
-    `/prints?id=${id}&figures=${FIGURES.toString()}`,
-  );
+  ask(`/prints?id=${id}&figures=${FIGURES.toString()}`, Printed);
 
 export type PrintFile = "test" | "key" | "lessons" | "all";
 export const TEST_FILES = ["test", "key", "all"] as const;
@@ -110,11 +104,12 @@ export const QUIZ_FILES = ["lessons", "test", "key", "all"] as const;
 export const filesOf = ({ subject }: Pick<PrintSummary, "subject">) =>
   subject === "worksheet" ? QUIZ_FILES : TEST_FILES;
 
+const StoredFile = z.object({ pdf: z.nullish(z.string()) });
+
 export const getPrintFile = async (id: string, file: PrintFile) =>
-  (await ask<{ pdf?: string | null }>(`/prints?id=${id}&file=${file}`)).pdf ??
-  null;
+  (await ask(`/prints?id=${id}&file=${file}`, StoredFile)).pdf ?? null;
 
 export const savePrintFiles = (
   id: string,
   files: Partial<Record<PrintFile, string>>,
-) => ask("/prints/files", { id, files });
+) => tell("/prints/files", { id, files });

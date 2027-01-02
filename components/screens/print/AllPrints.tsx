@@ -196,7 +196,7 @@ export const AllPrints = ({
                 {`Delete ${countOf(ids.length)} with ${ids.length === 1 ? "its" : "their"} PDFs? You can’t undo this.`}
               </Text>
             )}
-            <Problem>{remove.error ? messageFor(remove.error) : ""}</Problem>
+            <Problem>{messageFor(remove.error)}</Problem>
             <View className="flex-row gap-2">
               <Button
                 small

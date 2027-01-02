@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import {
   enterDeleteCode,
   sendDeleteCode,
@@ -13,7 +14,7 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
-import useSentCode from "~/hooks/use-sent-code";
+import useSentCode, { ToEmail } from "~/hooks/use-sent-code";
 import { ACCOUNT } from "~/lib/account";
 import {
   asksApple,
@@ -29,10 +30,23 @@ export default function DeleteAccountScreen() {
   const user = useUser();
   const { session, loading } = useSession();
   const { data: email, isPending, isError, refetch } = useDeletionEmail();
-  const { sent, setSent, forget } = useSentCode<{ email: string }>("delete");
-  const [isBusy, setIsBusy] = useState(false);
-  const [problem, setProblem] = useState("");
+  const { sent, setSent, forget } = useSentCode("delete", ToEmail);
   const [result, setResult] = useState<NotDeleted>();
+  const send = useMutation({
+    mutationFn: sendDeleteCode,
+    onSuccess: ({ id, email }) => {
+      setSent({ id, to: { email } });
+    },
+  });
+  const remove = useMutation({
+    mutationFn: (withoutApple: boolean) =>
+      deleteAccount(user, { withoutApple }),
+    onSuccess: (problem) => {
+      if (!problem) router.dismissTo("/");
+      else if (problem === "needs-code") setSent(null);
+      setResult(problem === "needs-code" ? undefined : (problem ?? undefined));
+    },
+  });
 
   if (!session && !loading) return <Redirect href="/" />;
   if (isPending || isError) {
@@ -48,31 +62,6 @@ export default function DeleteAccountScreen() {
   }
   if (!email) return <Redirect href={ACCOUNT} />;
 
-  const send = async () => {
-    setIsBusy(true);
-    setProblem("");
-    try {
-      const { id, email } = await sendDeleteCode();
-      setSent({ id, to: { email } });
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsBusy(false);
-  };
-
-  const finish = async (withoutApple: boolean) => {
-    setIsBusy(true);
-    const problem = await deleteAccount(user, { withoutApple });
-    setIsBusy(false);
-    if (!problem) {
-      router.dismissTo("/");
-    } else if (problem === "needs-code") {
-      setResult(undefined);
-      setSent(null);
-      setProblem(NOT_DELETED[problem]);
-    } else setResult(problem);
-  };
-
   if (result) {
     return (
       <PlainPage title="Not Deleted Yet" parent={ACCOUNT}>
@@ -80,14 +69,16 @@ export default function DeleteAccountScreen() {
         <View className="gap-3">
           <Button
             look="danger"
-            loading={isBusy}
-            onPress={() => void finish(result === "not-confirmed")}
+            loading={remove.isPending}
+            onPress={() => {
+              remove.mutate(result === "not-confirmed");
+            }}
           >
             Delete Account
           </Button>
           <Button
             look="outline"
-            disabled={isBusy}
+            disabled={remove.isPending}
             onPress={() => {
               router.dismissTo(ACCOUNT);
             }}
@@ -109,7 +100,7 @@ export default function DeleteAccountScreen() {
           onEnter={async (id, code) => {
             await enterDeleteCode(id, code);
             forget();
-            await finish(false);
+            await remove.mutateAsync(false);
             return null;
           }}
           onEntered={() => undefined}
@@ -143,8 +134,18 @@ export default function DeleteAccountScreen() {
         .
       </Text>
       <AppleKeepsCharging />
-      <Problem>{problem}</Problem>
-      <Button loading={isBusy} onPress={() => void send()}>
+      <Problem>
+        {remove.data === "needs-code"
+          ? NOT_DELETED[remove.data]
+          : messageFor(send.error)}
+      </Problem>
+      <Button
+        loading={send.isPending}
+        onPress={() => {
+          remove.reset();
+          send.mutate();
+        }}
+      >
         Email the Code
       </Button>
     </PlainPage>

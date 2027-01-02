@@ -23,13 +23,16 @@ const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 
 const problems = [1, 2, 3, 4].map(() => makeProblem());
-const client = new QueryClient();
+const client = new QueryClient({
+  defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+});
 type Props = React.ComponentProps<typeof QuizResults>;
 
 const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
   <QueryClientProvider client={client}>
     <QuizResults
       trick={{ id: 7, name: "times_11", title: "Times 11" }}
+      startedAt={Date.parse("2027-01-02T12:00:00Z")}
       problems={problems}
       answers={answers}
       times={answers.map(() => 30)}
@@ -59,14 +62,16 @@ const mockSession = (
     loading,
   });
 const mockInsert = (save: () => Promise<unknown>) => {
-  const insert = jest.fn(() => ({ throwOnError: save }));
+  const insert = jest.fn(save);
   mockFrom.mockReturnValue({ insert });
   return insert;
 };
 const signedIn = { user: { id: "user-1" } };
-const settle = () => act(() => Promise.resolve());
+const settle = () =>
+  act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 
 beforeEach(async () => {
+  client.clear();
   await AsyncStorage.clear();
   jest.mocked(useNextTrick).mockReturnValue(undefined);
   mockSession(null);
@@ -92,7 +97,7 @@ test("a quiz without a clock says nothing of time, and its score counts", async 
 
 test("doesn't save results again when their page is loaded again", async () => {
   mockSession(signedIn);
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   await render(resultsPage(["$5$", "$5$"], { isSaved: true }));
   screen.getByText("50%");
   expect(insert).not.toHaveBeenCalled();
@@ -107,10 +112,11 @@ test("copes with time running out before any answer", async () => {
 
 test("saves the result by itself for a signed-in user, only once", async () => {
   mockSession(signedIn);
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   const answers = ["$5$", "$5$", "$5$", "$6$"];
   const view = await render(resultsPage(answers));
   await view.rerender(resultsPage([...answers]));
+  await settle();
 
   expect(mockFrom).toHaveBeenCalledWith("scores");
   expect(insert).toHaveBeenCalledTimes(1);
@@ -128,17 +134,19 @@ test("saves the result by itself for a signed-in user, only once", async () => {
       times: [30, 30, 30, 30],
       timed: true,
     },
+    started_at: "2027-01-02T12:00:00.000Z",
   });
 });
 
 test("saves once the session has loaded", async () => {
   mockSession(null, true);
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   const view = await render(resultsPage(["$5$"]));
   expect(insert).not.toHaveBeenCalled();
   expect(screen.queryByText("Sign In")).toBeNull();
   mockSession(signedIn);
   await view.rerender(resultsPage(["$5$"]));
+  await settle();
   expect(insert).toHaveBeenCalledTimes(1);
 });
 
@@ -147,28 +155,39 @@ test.each<[string, string[], Partial<Props>]>([
   ["a quiz with only empty answers", ["$$", "$\\frac{}{}$", ""], {}],
 ])("does not save %s", async (_name, answers, props) => {
   mockSession(signedIn);
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   await render(resultsPage(answers, props));
   expect(insert).not.toHaveBeenCalled();
 });
 
-test("lets the user try again when saving fails", async () => {
+test("keeps a score that could not be saved until the account has it", async () => {
   mockSession(signedIn);
-  const logged = jest.spyOn(console, "error").mockReturnValue(undefined);
   const insert = mockInsert(() => Promise.reject(new Error("offline")));
-  await render(resultsPage(["$5$"]));
-  await screen.findByText(/wasn’t saved/);
+  const view = await render(resultsPage(["$5$"]));
+  await screen.findByText(/isn’t in your account yet/);
+  await view.unmount();
+  expect(await AsyncStorage.getItem("scores-to-save")).toContain("user-1");
 
-  insert.mockReturnValue({ throwOnError: () => Promise.resolve() });
-  await fireEvent.press(screen.getByText("Try Again"));
+  insert.mockReset().mockResolvedValue({ error: null });
+  await client.resetQueries();
+  await render(resultsPage(["$5$", "$5$"], { isSaved: true }));
   await settle();
-  expect(insert).toHaveBeenCalledTimes(2);
-  expect(screen.queryByText(/wasn’t saved/)).toBeNull();
-  logged.mockRestore();
+  expect(insert).toHaveBeenCalledTimes(1);
+  expect(screen.queryByText(/isn’t in your account yet/)).toBeNull();
+  expect(await AsyncStorage.getItem("scores-to-save")).toBeNull();
+});
+
+test("a score that arrived without an answer counts as saved", async () => {
+  mockSession(signedIn);
+  mockInsert(() => Promise.resolve({ error: { code: "23505" } }));
+  await render(resultsPage(["$5$"]));
+  await settle();
+  expect(screen.queryByText(/isn’t in your account yet/)).toBeNull();
+  expect(await AsyncStorage.getItem("scores-to-save")).toBeNull();
 });
 
 test("asks a signed-out user to sign in instead of saving", async () => {
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   await render(resultsPage(["$5$"]));
   await fireEvent.press(screen.getByText("Sign In"));
   expect(mockPush).toHaveBeenCalledWith(ACCOUNT);
@@ -177,7 +196,7 @@ test("asks a signed-out user to sign in instead of saving", async () => {
 
 test("saves nothing in a new account until a parent agrees", async () => {
   mockSession(signedIn, false, true);
-  const insert = mockInsert(() => Promise.resolve());
+  const insert = mockInsert(() => Promise.resolve({ error: null }));
   await render(resultsPage(["$5$"]));
   await settle();
   expect(insert).not.toHaveBeenCalled();
@@ -237,7 +256,7 @@ test("the device keeps the score only when signed out", async () => {
 
   await AsyncStorage.clear();
   mockSession(signedIn);
-  mockInsert(() => Promise.resolve());
+  mockInsert(() => Promise.resolve({ error: null }));
   const view = await render(resultsPage(["$5$"]));
   await settle();
   mockSession(null);

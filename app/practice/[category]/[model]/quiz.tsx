@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useIsLocked } from "~/api/lock";
-import { useGenerateModelProblems } from "~/api/mathgen/generate";
+import { problemsQuery } from "~/api/mathgen/generate";
 import { useBestScores } from "~/api/scores";
 import { useTrick } from "~/api/tricks";
 import { MathProblem } from "~/api/types";
@@ -57,16 +58,12 @@ function QuizScreen({ category, model }: Address) {
   const goBack = useGoBack(`/practice/${category}/${model}`);
 
   const { data: trick, isError: trickFailed, refetch } = useTrick(model);
-  const isForMembers = !!trick?.for_members;
   const isLocked = useIsLocked([trick]);
   const { data: best } = useBestScores();
   const oldBest = trick ? best?.[trick.id] : undefined;
-  const latestBest = useRef(oldBest);
-  useEffect(() => {
-    latestBest.current = oldBest;
-  });
 
   const [kept] = useState(takeKeptResults);
+  const [keptModel] = useState(model);
   const [quiz, setQuiz] = useState<Quiz | null>(kept?.quiz ?? null);
   const [result, setResult] = useState<(QuizResult & { time: number }) | null>(
     kept?.result ?? null,
@@ -77,63 +74,34 @@ function QuizScreen({ category, model }: Address) {
     else forgetResults();
   }, [isSaved, quiz, result]);
   useEffect(() => forgetResults, []);
-  const [failed, setFailed] = useState(false);
   const [missed, setMissed] = useState<MathProblem[]>();
 
-  const timed = !!trick?.timed;
-  const start = useCallback(
-    (problems: MathProblem[]) => {
-      setResult(null);
-      setIsSaved(false);
-      setQuiz((previous) => ({
-        number: (previous?.number ?? 0) + 1,
-        problems,
-        timed,
-        startedAt: Date.now(),
-        oldBest: latestBest.current,
-      }));
-    },
-    [timed],
-  );
-
-  // Only the newest request may start a quiz, so that a late answer to an older
-  // one cannot replace the problems of a quiz that is under way.
-  const latestRequest = useRef<symbol | null>(null);
-  const generateProblems = useGenerateModelProblems();
-  const load = useCallback(async () => {
-    const request = Symbol();
-    latestRequest.current = request;
-    try {
-      const { problems } = await generateProblems(
-        model,
-        timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT,
-        isForMembers,
-      );
-      if (latestRequest.current !== request) return;
-      if (!problems?.length) throw new Error("the server sent no problems");
-      start(problems);
-    } catch (error) {
-      console.error(error);
-      if (latestRequest.current === request) setFailed(true);
-    }
-  }, [generateProblems, isForMembers, model, start, timed]);
-
   // A clock starts with the problems, so everything else has to be here first.
-  const isReady = !!trick;
-  const keptModel = useRef(kept ? model : null);
-  useEffect(() => {
-    if (keptModel.current === model) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (isReady) void load();
-    return () => {
-      latestRequest.current = null;
-    };
-  }, [isReady, load, model]);
+  const timed = !!trick?.timed;
+  const [number, setNumber] = useState(kept?.quiz.number ?? 1);
+  const isKept = kept?.quiz.number === number && keptModel === model;
+  const {
+    data: problems,
+    dataUpdatedAt: startedAt,
+    isError: problemsFailed,
+    refetch: refetchProblems,
+  } = useQuery({
+    ...problemsQuery(trick, timed ? PROBLEM_COUNT : UNTIMED_QUIZ_COUNT, {
+      use: "quiz",
+      number,
+    }),
+    enabled: !!trick && !isKept,
+  });
+  if (problems && quiz?.problems !== problems) {
+    setQuiz({ number, problems, timed, startedAt, oldBest });
+    setResult(null);
+  }
 
-  const loadAgain = () => {
+  const startAgain = () => {
     setQuiz(null);
-    setFailed(false);
-    void load();
+    setResult(null);
+    setIsSaved(false);
+    setNumber(number + 1);
   };
 
   if (trick === null) return <NotFoundScreen />;
@@ -144,10 +112,9 @@ function QuizScreen({ category, model }: Address) {
       <View className="flex-1 bg-page">
         <Loading
           parent="/"
-          failed={failed || (trickFailed && !trick)}
+          failed={problemsFailed || (trickFailed && !trick)}
           onRetry={() => {
-            if (trick) loadAgain();
-            else void refetch();
+            void (trick ? refetchProblems() : refetch());
           }}
         >
           <QuizPlaceholder onLeave={goBack} />
@@ -163,7 +130,7 @@ function QuizScreen({ category, model }: Address) {
         first={missed}
         onQuiz={() => {
           setMissed(undefined);
-          loadAgain();
+          startAgain();
         }}
       />
     );
@@ -196,6 +163,7 @@ function QuizScreen({ category, model }: Address) {
       key={quiz.number}
       trick={trick}
       oldBest={quiz.oldBest}
+      startedAt={quiz.startedAt}
       problems={quiz.problems}
       answers={result.answers}
       times={result.times}
@@ -209,9 +177,7 @@ function QuizScreen({ category, model }: Address) {
       onPractice={(problems) => {
         setMissed(problems);
       }}
-      onNew={() => {
-        loadAgain();
-      }}
+      onNew={startAgain}
       onSeeTrick={() => {
         router.dismissTo(trickPath(trick));
       }}

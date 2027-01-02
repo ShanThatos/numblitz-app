@@ -124,7 +124,7 @@ export default function PrivacyScreen() {
             ],
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
+              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The iPhone app also keeps the explanations you opened there, so that they open without a connection. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
@@ -145,7 +145,7 @@ export default function PrivacyScreen() {
             ],
             [
               "You finish a quiz while signed in",
-              "The problems, answers, score and time taken.",
+              "The problems, answers, score and time taken. Without a connection, they wait on your device for up to 7 days and are sent once you are back online.",
               "Why: to show your scores and what to practice.",
             ],
             [
@@ -336,6 +336,10 @@ export default function PrivacyScreen() {
             [
               "Best scores on your device, without an account",
               "Kept to show which tricks are done. When someone signs in there, they move to the account if it is new, and are deleted from the device. You can also delete them by clearing the website’s data in your browser, or by deleting the app.",
+            ],
+            [
+              "A quiz you finished without a connection, on your device",
+              "Kept to send it to your account. Deleted from the device once it is sent or when you delete the account there, and otherwise when NumBlitz is opened after 7 days.",
             ],
             [
               "Quiz scores, practice and tricks opened",

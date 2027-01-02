@@ -1,31 +1,39 @@
 import { MathProblem } from "~/api/types";
-import { QuizResult } from "~/components/screens/quiz/QuizView";
+import { readJson } from "~/lib/check";
 import { Platform } from "react-native";
+import * as z from "zod/mini";
 
 const KEY = "quiz-scores";
 const KEEP_FOR_MS = 30 * 60_000;
 
-export interface Quiz {
-  number: number;
-  problems: MathProblem[];
-  timed: boolean;
-  startedAt: number;
-  oldBest?: number;
-}
+const Quiz = z.object({
+  number: z.number(),
+  problems: z.array(MathProblem),
+  timed: z.boolean(),
+  startedAt: z.number(),
+  oldBest: z.optional(z.number()),
+});
+export type Quiz = z.infer<typeof Quiz>;
 
-export interface FinishedQuiz {
-  quiz: Quiz;
-  result: QuizResult & { time: number };
-  isSaved: boolean;
-}
+const FinishedQuiz = z.object({
+  quiz: Quiz,
+  result: z.object({
+    answers: z.array(z.string()),
+    times: z.array(z.number()),
+    reason: z.enum(["end", "time"]),
+    time: z.number(),
+  }),
+  isSaved: z.boolean(),
+});
+export type FinishedQuiz = z.infer<typeof FinishedQuiz>;
 
-type Kept = FinishedQuiz & { page: string; at: number };
+const Kept = z.extend(FinishedQuiz, { page: z.string(), at: z.number() });
 
 const isWebsite = Platform.OS === "web" && typeof window !== "undefined";
 
-const read = (): Kept | null => {
+const read = () => {
   try {
-    return JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Kept | null;
+    return readJson(Kept, sessionStorage.getItem(KEY));
   } catch {
     return null;
   }

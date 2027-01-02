@@ -21,6 +21,14 @@ const CONTEST = "/functions/v1/contest";
 const TUTOR = "/functions/v1/tutor";
 const PUBLIC_READS = /^\/rest\/v1\/(tricks_view|trick_families)$/;
 
+const LESSONS = path.join(__dirname, "../../build/update/lessons.json");
+const lessons = JSON.parse(fs.readFileSync(LESSONS, "utf8"));
+
+// So that the app is tried with this commit's explanations, before they are
+// in the database.
+const withOwnLesson = (row) =>
+  row.lesson && lessons[row.name] ? { ...row, lesson: lessons[row.name] } : row;
+
 const USER = {
   id: "00000000-0000-4000-8000-000000000001",
   aud: "authenticated",
@@ -58,6 +66,7 @@ const state = {
   delay: 0,
   // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
+  oldestApp: null,
   // What Expo would answer when the app asks for a new version of its code:
   // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
   update: null,
@@ -339,6 +348,9 @@ const handle = async (request, body) => {
   )
     return { json: state.parentEmail };
 
+  if (pathname === "/rest/v1/rpc/get_oldest_app")
+    return { json: state.oldestApp ? [state.oldestApp] : [] };
+
   if (pathname === "/rest/v1/rpc/send_feedback") {
     state.feedback.push(JSON.parse(body));
     return { status: 204 };
@@ -481,7 +493,9 @@ const handle = async (request, body) => {
     return {
       status: response.status,
       headers: { "content-type": response.headers.get("content-type") ?? "" },
-      text: await response.text(),
+      text: response.ok
+        ? JSON.stringify((await response.json()).map(withOwnLesson))
+        : await response.text(),
     };
   }
 

@@ -1,30 +1,29 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useMathgenFetchJson } from "../utils";
+import * as z from "zod/mini";
+import { askMathgen } from "./server";
 
-export interface ProblemSearch {
-  problem: string | null;
-  tricks: {
-    name: string;
-    why: string;
-    start?: string;
-  }[];
-}
+const ProblemSearch = z.object({
+  problem: z.nullable(z.string()),
+  tricks: z.array(
+    z.object({
+      name: z.string(),
+      why: z.string(),
+      start: z.optional(z.string()),
+    }),
+  ),
+});
+export type ProblemSearch = z.infer<typeof ProblemSearch>;
 
-export const useProblemSearch = (text: string) => {
-  const fetchJson = useMathgenFetchJson();
-  return useQuery({
+export const useProblemSearch = (text: string) =>
+  useQuery({
     queryKey: ["problem-search", text],
-    queryFn: async () => {
-      const answer = (await fetchJson({
+    queryFn: ({ client, signal }) =>
+      askMathgen(client, ProblemSearch, {
         path: "/search",
         params: { text },
-      })) as Partial<ProblemSearch>;
-      if (!answer.tricks) throw new Error("the server sent no tricks");
-      return answer as ProblemSearch;
-    },
+        signal,
+      }),
     enabled: !!text,
-    retry: false,
     staleTime: Infinity,
     placeholderData: keepPreviousData,
   });
-};

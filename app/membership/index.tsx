@@ -263,7 +263,7 @@ const Payment = ({
         )}
         {!endsAt && button(true, "Cancel the Membership", "outline")}
       </View>
-      <Problem>{open.error ? messageFor(open.error) : ""}</Problem>
+      <Problem>{messageFor(open.error)}</Problem>
       <Text className="text-[15px] leading-[21px] text-soft">
         Want a refund?{" "}
         <Link href="/support">

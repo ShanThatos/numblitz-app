@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   enterParentCode,
   finishParentChange,
@@ -20,22 +20,28 @@ import { ACCOUNT } from "~/lib/account";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Link, Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
+import * as z from "zod/mini";
 
-interface Change {
-  email: string;
-  next: string;
-  first?: { id: string; code: string };
-}
+const Change = z.object({
+  email: z.string(),
+  next: z.string(),
+  first: z.optional(z.object({ id: z.string(), code: z.string() })),
+});
 
 export default function ParentEmailScreen() {
   const router = useRouter();
   const client = useQueryClient();
   const { session, loading } = useSession();
   const { data: current, isPending, isError, refetch } = useParentEmail();
-  const { sent, setSent, forget } = useSentCode<Change>("parent");
+  const { sent, setSent, forget } = useSentCode("parent", Change);
   const [email, setEmail] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
+  const [isMistyped, setIsMistyped] = useState(false);
+  const send = useMutation({
+    mutationFn: sendParentCode,
+    onSuccess: ({ id, email }, next) => {
+      setSent({ id, to: { email, next } });
+    },
+  });
 
   if (!session && !loading) return <Redirect href={ACCOUNT} />;
   if (isPending || isError) {
@@ -51,21 +57,10 @@ export default function ParentEmailScreen() {
   }
   if (!current) return <Redirect href={ACCOUNT} />;
 
-  const send = async () => {
+  const submit = () => {
     const next = email.trim();
-    if (!looksLikeEmail(next)) {
-      setProblem("Check the email address.");
-      return;
-    }
-    setIsSending(true);
-    setProblem("");
-    try {
-      const { id, email } = await sendParentCode(next);
-      setSent({ id, to: { email, next } });
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
+    setIsMistyped(!looksLikeEmail(next));
+    if (looksLikeEmail(next)) send.mutate(next);
   };
 
   if (sent) {
@@ -132,17 +127,20 @@ export default function ParentEmailScreen() {
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
-          setProblem("");
+          setIsMistyped(false);
+          send.reset();
         }}
-        onSubmitEditing={() => void send()}
+        onSubmitEditing={submit}
         maxLength={200}
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="email"
       />
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Problem>
+        {isMistyped ? "Check the email address." : messageFor(send.error)}
+      </Problem>
+      <Button loading={send.isPending} onPress={submit}>
         Email the Code
       </Button>
     </PlainPage>

@@ -42,7 +42,7 @@ export function StudentForm({
           setMissing(undefined);
         }}
       />
-      <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+      <Problem>{messageFor(save.error)}</Problem>
       <Button loading={save.isPending} onPress={send}>
         Save
       </Button>

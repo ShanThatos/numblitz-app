@@ -1,6 +1,5 @@
 import { usePracticeQuizScore } from "~/api/scores";
 import { useTricks } from "~/api/tricks";
-import { PracticeQuizScoreResult } from "~/api/types";
 import { useSession } from "~/components/contexts/session";
 import ResultsView from "~/components/screens/results/ResultsView";
 import { Button } from "~/components/ui/Button";
@@ -35,14 +34,8 @@ export default function PastQuizScreen() {
     );
   }
 
-  const { created_at: createdAt, model_id: trickId, result } = data.data;
-  const {
-    problems,
-    answers,
-    time,
-    times,
-    timed = true,
-  } = result as unknown as PracticeQuizScoreResult;
+  const { created_at: createdAt, model_id: trickId, result } = data;
+  const { problems, answers, time, times, timed = true } = result;
   const trick = tricks?.find((trick) => trick.id === trickId);
   return (
     <ResultsView
