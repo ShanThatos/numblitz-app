@@ -1,3 +1,4 @@
+import * as z from "zod/mini";
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
 import { mathWidth } from "./math";
@@ -12,20 +13,25 @@ export const drawerPath = (trick: {
   drawer: { tab: string };
 }) => `/?tab=${trick.drawer.tab}&drawer=${trick.family}` as const;
 
-/** A topic's page, opened at one of its tabs, counted from 1. */
+/** A topic's page, opened at one of its tabs, by its id or counted from 1. */
 export const trickPartPath = (
   trick: { category_name: string; name: string },
-  part: number,
+  part: number | string,
 ) => `${trickPath(trick)}?part=${part.toString()}` as const;
 
 export const skillPath = ({
-  part,
+  section,
   ...trick
 }: {
   category_name: string;
   name: string;
-  part: number | null;
-}) => (part ? trickPartPath(trick, part) : trickPath(trick));
+  section?: string | null;
+}) => (section ? trickPartPath(trick, section) : trickPath(trick));
+
+export const findPart = (sections: LessonSection[], part = "1") => {
+  const at = sections.findIndex(({ id }) => id === part);
+  return at < 0 ? Number(part) - 1 : at;
+};
 
 /**
  * An explanation, made of blocks. It is stored in trick_pages.lesson, so a new
@@ -65,6 +71,10 @@ export interface LessonPattern {
 }
 
 export interface LessonSection extends WorkedProblem {
+  /** Never changes, because links from other topics use it. */
+  id?: string;
+  /** Its full name, which makes sense without the topic's title. */
+  name?: string;
   /** The name on the tab, when there are more sections. */
   label?: string;
   /** Other words that the search finds this tab by. */
@@ -145,30 +155,48 @@ export interface WorkedProblem {
   answer: string;
 }
 
-export interface LessonStep {
+const Place = z.number();
+const PlainStep = z.object({
   /** In words. Examples leave it out: their steps are the same. */
-  do?: string;
-  math: string[];
+  do: z.optional(z.string()),
+  math: z.array(z.string()),
   /** The answer so far: "_" is a digit still to come, "[7]" was just written. */
-  soFar?: string;
+  soFar: z.optional(z.string()),
   /** Pairs of digits in the problem that are multiplied, counted from 0. */
-  arcs?: [number, number][];
+  arcs: z.optional(z.array(z.tuple([Place, Place]))),
   /** The same for parts with more than one digit. Apps before 2027 don't show them. */
-  pairs?: [number[], number[]][];
-  /** How another topic works out the math of this step. */
-  how?: Solution;
-}
+  pairs: z.optional(z.array(z.tuple([z.array(Place), z.array(Place)]))),
+});
+const Borrowed = z.object({
+  name: z.string(),
+  problem: z.string(),
+  steps: z.array(PlainStep),
+  topic: z.object({
+    name: z.string(),
+    category_name: z.string(),
+    section: z.optional(z.string()),
+  }),
+});
+export type Borrowed = z.infer<typeof Borrowed>;
+export const LessonStep = z.extend(PlainStep, {
+  /** How another topic works out the math of this step, one level deep. */
+  how: z.optional(Borrowed),
+});
+export type LessonStep = z.infer<typeof LessonStep>;
 
 /** What the arcs of a step join. */
 export const pairsOf = ({ arcs, pairs }: LessonStep) =>
   pairs ?? arcs?.map(([from, to]): [number[], number[]] => [[from], [to]]);
 
 /** One way to work out a problem. */
-export interface Solution {
+export const Solution = z.object({
   /** The title of its trick, or what else it is. Without it, no trick was used. */
-  name?: string;
-  steps: LessonStep[];
-}
+  name: z.optional(z.string()),
+  steps: z.array(LessonStep),
+});
+export type Solution = z.infer<typeof Solution>;
+/** For each problem. Null where only the answer helps. */
+export const Solutions = z.array(z.nullable(z.array(Solution)));
 
 export interface AnswerTile {
   /** Empty for a digit that is still to come. */

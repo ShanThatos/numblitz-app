@@ -8,15 +8,16 @@ import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
 import { useColors } from "~/lib/theme";
 import {
+  Borrowed,
   LessonStep,
   pairsOf,
   parseSoFar,
-  Solution,
   WorkedProblem,
 } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+import { SkillLink } from "./SkillLink";
 
 const Number = ({ number, small }: { number: number; small?: boolean }) => (
   <View
@@ -93,34 +94,29 @@ const Card = ({
   </View>
 );
 
-const How = ({
-  how: { name = "", steps },
-  problem,
-}: {
-  how: Solution;
-  problem: string;
-}) => {
+const How = ({ how: { name, problem, steps, topic } }: { how: Borrowed }) => {
   const colors = useColors();
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <View className="rounded-xl bg-pale px-3">
+    <View className="overflow-hidden rounded-[14px] border border-line bg-card">
       <Pressable
         role="button"
         aria-expanded={isOpen}
-        className="min-h-11 flex-row items-center justify-between gap-2 py-1.5 active:opacity-70"
+        className="min-h-11 flex-row items-center justify-between gap-2 bg-pale px-3 py-2 active:opacity-70"
         onPress={() => {
           setIsOpen(!isOpen);
         }}
       >
-        <View className="shrink">
-          <MathText size={16} weight={600}>{`How to Do ${name}`}</MathText>
+        <View className="shrink gap-0.5">
+          <Text className="text-[15px] leading-5 font-bold">{name}</Text>
+          <MathText size={15}>{`How to do ${problem}`}</MathText>
         </View>
         <Turn on={isOpen}>
           <ChevronDown size={20} color={colors.fg} />
         </Turn>
       </Pressable>
       <Drawer open={isOpen}>
-        <View className="gap-4 pb-3.5 pt-1">
+        <View className="gap-4 px-3 py-3.5">
           {steps.map((step, i) => (
             <StepRow
               key={i}
@@ -130,6 +126,7 @@ const How = ({
               problem={problem}
             />
           ))}
+          <SkillLink topic={topic}>{`Learn ${name}`}</SkillLink>
         </View>
       </Drawer>
     </View>
@@ -165,7 +162,7 @@ export const StepRow = ({
           <Work step={step} problem={problem} />
         </View>
       )}
-      {step.how && <How how={step.how} problem={problem} />}
+      {step.how && <How how={step.how} />}
     </View>
   </View>
 );

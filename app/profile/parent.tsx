@@ -20,19 +20,20 @@ import { ACCOUNT } from "~/lib/account";
 import { looksLikeEmail } from "~/lib/tournament";
 import { Link, Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
+import * as z from "zod/mini";
 
-interface Change {
-  email: string;
-  next: string;
-  first?: { id: string; code: string };
-}
+const Change = z.object({
+  email: z.string(),
+  next: z.string(),
+  first: z.optional(z.object({ id: z.string(), code: z.string() })),
+});
 
 export default function ParentEmailScreen() {
   const router = useRouter();
   const client = useQueryClient();
   const { session, loading } = useSession();
   const { data: current, isPending, isError, refetch } = useParentEmail();
-  const { sent, setSent, forget } = useSentCode<Change>("parent");
+  const { sent, setSent, forget } = useSentCode("parent", Change);
   const [email, setEmail] = useState("");
   const [isMistyped, setIsMistyped] = useState(false);
   const send = useMutation({

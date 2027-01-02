@@ -1,86 +1,151 @@
--- To undo: make the view as in 20270102134500, then drop the column.
-alter table public.trick_pages add column builds_on jsonb not null default '[]';
+-- To undo: make the view as in 20270102134500, then drop the trigger, its function, private.topic_links and the column.
+alter table public.trick_pages add column builds_on text[] not null default '{}';
 
-update public.trick_pages pages set builds_on = new.builds_on::jsonb
+-- The printed explanations stay the same, so they needn't be drawn again.
+alter table public.trick_pages disable trigger forget_printed_lessons;
+update public.trick_pages pages
+set lesson = jsonb_set(pages.lesson, '{sections}', (
+  select jsonb_agg(case when new.id is null then parts.section
+    else parts.section || jsonb_build_object('id', new.id, 'name', new.section_name) end order by parts.place)
+  from jsonb_array_elements(pages.lesson -> 'sections') with ordinality parts (section, place)
+  left join (values
+    ('area_perimeter_volume', 4, 'circles', 'Area & Circumference of a Circle'),
+    ('counting_probability', 3, 'combinations', 'Combinations'),
+    ('divisors', 2, 'prime_factorization', 'Prime Factorization'),
+    ('divisors', 4, 'sum', 'Sum of Divisors'),
+    ('factoring_expanding', 3, 'factor', 'Factoring'),
+    ('factoring_expanding', 4, 'special_products', 'Special Products'),
+    ('multiply_divide_fractions', 2, 'multiply', 'Multiplying Fractions'),
+    ('multiplying_by_11', 2, 'by_111', 'Multiplying by 111'),
+    ('percent_of_number', 5, 'find_percent', 'Finding the Percent'),
+    ('quadratic_roots', 3, 'complete_square', 'Completing the Square')
+  ) as new (topic, place, id, section_name) on new.topic = models.name and new.place = parts.place
+))
+from public.mathgen_models models
+where models.id = pages.model_id
+  and models.name in ('area_perimeter_volume', 'counting_probability', 'divisors', 'factoring_expanding', 'multiply_divide_fractions', 'multiplying_by_11', 'percent_of_number', 'quadratic_roots');
+alter table public.trick_pages enable trigger forget_printed_lessons;
+
+create view private.topic_links as
+select
+  models.name || coalesce('/' || (parts.section ->> 'id'), '') as link,
+  models.name as topic,
+  models.category_name,
+  models.hidden,
+  coalesce(parts.section ->> 'name', pages.title) as title,
+  parts.section ->> 'id' as section
+from public.mathgen_models models
+join public.trick_pages pages on pages.model_id = models.id
+left join lateral (
+  select null::jsonb as section
+  union all
+  select sections.section
+  from jsonb_array_elements(pages.lesson -> 'sections') sections (section)
+  where sections.section ? 'id'
+) parts on true;
+
+create function private.check_topic_links() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  broken text;
+begin
+  select models.name || ' -> ' || links.link into broken
+  from public.trick_pages pages
+  join public.mathgen_models models on models.id = pages.model_id
+  cross join unnest(pages.builds_on) links (link)
+  where not exists (select from private.topic_links linked where linked.link = links.link)
+  limit 1;
+  if broken is not null then
+    raise exception 'A topic builds on a section that is not there: %', broken;
+  end if;
+  return null;
+end;
+$$;
+revoke all on function private.check_topic_links() from public;
+create trigger check_topic_links after insert or update of lesson, builds_on or delete on public.trick_pages
+for each statement execute function private.check_topic_links();
+
+update public.trick_pages pages set builds_on = new.builds_on::text[]
 from (values
-  ('multiplying_by_37', '[{"topic": "multiplying_by_11", "part": 2, "as": "Multiplying by 111"}]'),
-  ('dividing_by_11', '[{"topic": "multiplying_by_11", "as": "Multiplying by 11 & 111"}]'),
-  ('adding_squares', '[{"topic": "squares"}, {"topic": "multiplying_by_101"}]'),
-  ('midpoint_trick', '[{"topic": "squares"}]'),
-  ('large_square_roots', '[{"topic": "squaring_ending_in_5"}, {"topic": "cubes_higher_powers"}]'),
-  ('cubes_higher_powers', '[{"topic": "squares"}]'),
-  ('3_digit_multiplication', '[{"topic": "2_digit_multiplication_foil"}]'),
-  ('foil_multiplying_mixed_numbers_easy', '[{"topic": "2_digit_multiplication_foil"}, {"topic": "multiply_divide_fractions", "part": 2, "as": "Multiplying Fractions"}]'),
-  ('adding_subtracting_fractions', '[{"topic": "least_common_multiple"}, {"topic": "simplifying_fractions"}]'),
-  ('simplifying_fractions', '[{"topic": "greatest_common_divisor"}]'),
-  ('multiply_divide_fractions', '[{"topic": "simplifying_fractions"}]'),
-  ('least_common_multiple', '[{"topic": "greatest_common_divisor"}]'),
-  ('greatest_common_divisor', '[{"topic": "divisors"}]'),
-  ('divisors', '[{"topic": "prime_numbers"}]'),
-  ('prime_numbers', '[{"topic": "divisibility_rules"}]'),
-  ('relatively_prime', '[{"topic": "divisors", "part": 2, "as": "Prime Factorization"}]'),
-  ('perfect_numbers', '[{"topic": "divisors", "part": 4, "as": "Sum of Divisors"}]'),
-  ('repeating_decimals', '[{"topic": "simplifying_fractions"}]'),
-  ('percent_of_number', '[{"topic": "fractions_decimals_percents"}]'),
-  ('percent_change', '[{"topic": "percent_of_number", "part": 5, "as": "Finding the Percent"}]'),
-  ('discounts_tax_tips', '[{"topic": "percent_of_number"}]'),
-  ('profit_markup', '[{"topic": "percent_of_number"}]'),
-  ('gross_net_income', '[{"topic": "percent_of_number"}]'),
-  ('budgets_balances', '[{"topic": "percent_of_number"}]'),
-  ('simple_interest', '[{"topic": "percent_of_number"}]'),
-  ('compound_interest', '[{"topic": "simple_interest"}]'),
-  ('exponential_growth', '[{"topic": "percent_change"}]'),
-  ('whats_left', '[{"topic": "multiply_divide_fractions", "part": 2, "as": "Multiplying Fractions"}]'),
-  ('working_together', '[{"topic": "adding_subtracting_fractions", "part": 2, "as": "Adding Fractions"}]'),
-  ('proportions', '[{"topic": "simplifying_fractions"}]'),
-  ('similar_shapes', '[{"topic": "proportions"}]'),
-  ('scientific_notation', '[{"topic": "exponent_rules"}]'),
-  ('negative_fractional_exponents', '[{"topic": "exponent_rules"}]'),
-  ('logarithms', '[{"topic": "exponent_rules"}]'),
-  ('simplifying_square_roots', '[{"topic": "squares"}]'),
-  ('quadratic_roots', '[{"topic": "factoring_expanding", "part": 3, "as": "Factoring"}, {"topic": "simplifying_square_roots"}]'),
-  ('vietas_formulas', '[{"topic": "quadratic_roots"}]'),
-  ('fractions_with_x', '[{"topic": "factoring_expanding", "part": 3, "as": "Factoring"}]'),
-  ('simons_factoring_trick', '[{"topic": "factoring_expanding", "part": 3, "as": "Factoring"}, {"topic": "divisors"}]'),
-  ('squares_from_sum', '[{"topic": "factoring_expanding", "part": 4, "as": "Special Products"}]'),
-  ('equation_of_a_circle', '[{"topic": "quadratic_roots", "part": 3, "as": "Completing the Square"}]'),
-  ('endless_roots', '[{"topic": "quadratic_roots"}]'),
-  ('binomial_theorem', '[{"topic": "pascals_triangle"}, {"topic": "counting_probability", "part": 3, "as": "Combinations"}]'),
-  ('counting_probability', '[{"topic": "factorials"}]'),
-  ('arrangements', '[{"topic": "factorials"}]'),
-  ('stars_and_bars', '[{"topic": "counting_probability", "part": 3, "as": "Combinations"}]'),
-  ('grid_paths', '[{"topic": "counting_probability", "part": 3, "as": "Combinations"}]'),
-  ('probability_strategies', '[{"topic": "probability"}]'),
-  ('expected_value', '[{"topic": "probability"}]'),
-  ('geometric_probability', '[{"topic": "probability"}, {"topic": "area_perimeter_volume"}]'),
-  ('overlapping_groups', '[{"topic": "least_common_multiple"}]'),
-  ('inequalities', '[{"topic": "solving_for_x"}, {"topic": "counting_in_a_range"}]'),
-  ('absolute_value', '[{"topic": "inequalities"}]'),
-  ('triangle_inequality', '[{"topic": "counting_in_a_range"}]'),
-  ('functions', '[{"topic": "solving_for_x"}]'),
-  ('consecutive_numbers', '[{"topic": "solving_for_x"}]'),
-  ('age_problems', '[{"topic": "solving_for_x"}]'),
-  ('two_speeds', '[{"topic": "solving_for_x"}]'),
-  ('two_equations', '[{"topic": "solving_for_x"}]'),
-  ('add_all_equations', '[{"topic": "two_equations"}]'),
-  ('sum_arithmetic_sequence', '[{"topic": "counting_in_a_range"}]'),
-  ('sum_squares_cubes_1_to_n', '[{"topic": "sum_1_to_n"}]'),
-  ('addition_subtraction_bases', '[{"topic": "converting_between_bases"}]'),
-  ('multiply_divide_bases', '[{"topic": "addition_subtraction_bases"}]'),
-  ('special_base_conversions', '[{"topic": "converting_between_bases"}]'),
-  ('right_triangles', '[{"topic": "squares"}]'),
-  ('special_right_triangles', '[{"topic": "right_triangles"}, {"topic": "simplifying_square_roots"}]'),
-  ('sine_cosine_tangent', '[{"topic": "special_right_triangles"}]'),
-  ('slope_midpoint_distance', '[{"topic": "right_triangles"}]'),
-  ('parts_of_a_circle', '[{"topic": "right_triangles"}]'),
-  ('circle_line_lengths', '[{"topic": "parts_of_a_circle"}]'),
-  ('arcs_central_angles', '[{"topic": "area_perimeter_volume", "part": 4, "as": "Area & Circumference of a Circle"}]'),
-  ('inscribed_angles', '[{"topic": "arcs_central_angles"}]'),
-  ('circle_line_angles', '[{"topic": "arcs_central_angles"}]'),
-  ('surface_area_volume', '[{"topic": "area_perimeter_volume"}]'),
-  ('triangle_area_formulas', '[{"topic": "simplifying_square_roots"}]'),
-  ('median_quartiles_spread', '[{"topic": "averages"}]'),
-  ('estimating_roots', '[{"topic": "squares"}]')
+  ('multiplying_by_37', '{multiplying_by_11/by_111}'),
+  ('dividing_by_11', '{multiplying_by_11,multiplying_by_11/by_111}'),
+  ('adding_squares', '{squares,multiplying_by_101}'),
+  ('midpoint_trick', '{squares}'),
+  ('large_square_roots', '{squaring_ending_in_5,cubes_higher_powers}'),
+  ('cubes_higher_powers', '{squares}'),
+  ('3_digit_multiplication', '{2_digit_multiplication_foil}'),
+  ('foil_multiplying_mixed_numbers_easy', '{2_digit_multiplication_foil,multiply_divide_fractions/multiply}'),
+  ('adding_subtracting_fractions', '{least_common_multiple,simplifying_fractions}'),
+  ('simplifying_fractions', '{greatest_common_divisor}'),
+  ('multiply_divide_fractions', '{simplifying_fractions}'),
+  ('least_common_multiple', '{greatest_common_divisor}'),
+  ('greatest_common_divisor', '{divisors}'),
+  ('divisors', '{prime_numbers}'),
+  ('prime_numbers', '{divisibility_rules}'),
+  ('relatively_prime', '{divisors/prime_factorization}'),
+  ('perfect_numbers', '{divisors/sum}'),
+  ('repeating_decimals', '{simplifying_fractions}'),
+  ('percent_of_number', '{fractions_decimals_percents}'),
+  ('percent_change', '{percent_of_number/find_percent}'),
+  ('discounts_tax_tips', '{percent_of_number}'),
+  ('profit_markup', '{percent_of_number}'),
+  ('gross_net_income', '{percent_of_number}'),
+  ('budgets_balances', '{percent_of_number}'),
+  ('simple_interest', '{percent_of_number}'),
+  ('compound_interest', '{simple_interest}'),
+  ('exponential_growth', '{percent_change}'),
+  ('whats_left', '{multiply_divide_fractions/multiply}'),
+  ('working_together', '{adding_subtracting_fractions}'),
+  ('proportions', '{simplifying_fractions}'),
+  ('similar_shapes', '{proportions}'),
+  ('scientific_notation', '{exponent_rules}'),
+  ('negative_fractional_exponents', '{exponent_rules}'),
+  ('logarithms', '{exponent_rules}'),
+  ('simplifying_square_roots', '{squares}'),
+  ('quadratic_roots', '{factoring_expanding/factor,simplifying_square_roots}'),
+  ('vietas_formulas', '{quadratic_roots}'),
+  ('fractions_with_x', '{factoring_expanding/factor}'),
+  ('simons_factoring_trick', '{factoring_expanding/factor,divisors}'),
+  ('squares_from_sum', '{factoring_expanding/special_products}'),
+  ('equation_of_a_circle', '{quadratic_roots/complete_square}'),
+  ('endless_roots', '{quadratic_roots}'),
+  ('binomial_theorem', '{pascals_triangle,counting_probability/combinations}'),
+  ('counting_probability', '{factorials}'),
+  ('arrangements', '{factorials}'),
+  ('stars_and_bars', '{counting_probability/combinations}'),
+  ('grid_paths', '{counting_probability/combinations}'),
+  ('probability_strategies', '{probability}'),
+  ('expected_value', '{probability}'),
+  ('geometric_probability', '{probability,area_perimeter_volume}'),
+  ('overlapping_groups', '{least_common_multiple}'),
+  ('inequalities', '{solving_for_x,counting_in_a_range}'),
+  ('absolute_value', '{inequalities}'),
+  ('triangle_inequality', '{counting_in_a_range}'),
+  ('functions', '{solving_for_x}'),
+  ('consecutive_numbers', '{solving_for_x}'),
+  ('age_problems', '{solving_for_x}'),
+  ('two_speeds', '{solving_for_x}'),
+  ('two_equations', '{solving_for_x}'),
+  ('add_all_equations', '{two_equations}'),
+  ('sum_arithmetic_sequence', '{counting_in_a_range}'),
+  ('sum_squares_cubes_1_to_n', '{sum_1_to_n}'),
+  ('addition_subtraction_bases', '{converting_between_bases}'),
+  ('multiply_divide_bases', '{addition_subtraction_bases}'),
+  ('special_base_conversions', '{converting_between_bases}'),
+  ('right_triangles', '{squares}'),
+  ('special_right_triangles', '{right_triangles,simplifying_square_roots}'),
+  ('sine_cosine_tangent', '{special_right_triangles}'),
+  ('slope_midpoint_distance', '{right_triangles}'),
+  ('parts_of_a_circle', '{right_triangles}'),
+  ('circle_line_lengths', '{parts_of_a_circle}'),
+  ('arcs_central_angles', '{area_perimeter_volume/circles}'),
+  ('inscribed_angles', '{arcs_central_angles}'),
+  ('circle_line_angles', '{arcs_central_angles}'),
+  ('surface_area_volume', '{area_perimeter_volume}'),
+  ('triangle_area_formulas', '{simplifying_square_roots}'),
+  ('median_quartiles_spread', '{averages}'),
+  ('estimating_roots', '{squares}')
 ) as new (name, builds_on)
 join public.mathgen_models models on models.name = new.name
 where pages.model_id = models.id;
@@ -133,14 +198,17 @@ select
   ) as drawer,
   (
     select jsonb_agg(jsonb_build_object(
-      'name', others.name, 'category_name', others.category_name,
-      'title', coalesce(links.link ->> 'as', other_pages.title), 'part', links.link -> 'part'
+      'name', linked.topic, 'category_name', linked.category_name, 'title', linked.title, 'section', linked.section
     ) order by links.place)
-    from jsonb_array_elements(pages.builds_on) with ordinality links (link, place)
-    join public.mathgen_models others on others.name = links.link ->> 'topic'
-    join public.trick_pages other_pages on other_pages.model_id = others.id
-    where not others.hidden
-  ) as builds_on
+    from unnest(pages.builds_on) with ordinality links (link, place)
+    join private.topic_links linked on linked.link = links.link
+    where not linked.hidden
+  ) as builds_on,
+  (
+    select jsonb_object_agg(parts.section ->> 'id', parts.section ->> 'name')
+    from jsonb_array_elements(pages.lesson -> 'sections') parts (section)
+    where parts.section ? 'id'
+  ) as sections
 from public.mathgen_models models
 join public.trick_pages pages on pages.model_id = models.id
 where not models.hidden;

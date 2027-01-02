@@ -1,6 +1,8 @@
 import { QueryClient, queryOptions } from "@tanstack/react-query";
+import { check } from "~/lib/check";
 import { supabase } from "~/lib/clients";
 import { Refusal, request } from "~/lib/requests";
+import * as z from "zod/mini";
 
 export const serverAddressQuery = queryOptions({
   queryKey: ["mathgen-api-url"],
@@ -15,10 +17,11 @@ interface Question extends RequestInit {
   params?: Record<string, string>;
 }
 
-export const askMathgen = async (
+export const askMathgen = async <S extends z.core.$ZodType>(
   client: QueryClient,
+  schema: S,
   { path, params, ...options }: Question,
-): Promise<unknown> => {
+): Promise<z.output<S>> => {
   const address =
     process.env.EXPO_PUBLIC_MATHGEN_API_URL ??
     (await client.query(serverAddressQuery));
@@ -29,5 +32,5 @@ export const askMathgen = async (
     options,
   );
   if (!response.ok) throw new Refusal(undefined, response.status);
-  return response.json();
+  return check(schema, await response.json(), path);
 };

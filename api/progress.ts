@@ -1,44 +1,50 @@
 import { useUser } from "~/components/contexts/session";
+import * as z from "zod/mini";
 import { ask } from "./tournaments";
 import { TrickSummary } from "./tricks";
 import { useQueryFocusRefetch } from "./utils";
 
-export interface PracticeTests {
-  questions: number;
-  minutes: number;
-  running: boolean;
-  tests: { entry: string; started_at: string; score: number }[];
-  older: { taken_at: string; score: number }[];
-}
+const PracticeTests = z.object({
+  questions: z.number(),
+  minutes: z.number(),
+  running: z.boolean(),
+  tests: z.array(
+    z.object({ entry: z.string(), started_at: z.string(), score: z.number() }),
+  ),
+  older: z.array(z.object({ taken_at: z.string(), score: z.number() })),
+});
+export type PracticeTests = z.infer<typeof PracticeTests>;
 
-interface PastTest {
-  entry: string;
-  opens_at: string;
-  score: number;
-}
+const PastTest = z.object({
+  entry: z.string(),
+  opens_at: z.string(),
+  score: z.number(),
+});
 
-export interface MemberProgress {
-  member: true;
-  name: string;
-  to_fix: { trick: string }[];
-  tests: PastTest[];
-  math_tests: PastTest[];
-  practice: PracticeTests;
-  math_practice: PracticeTests | null;
-}
+const MemberProgress = z.object({
+  member: z.literal(true),
+  name: z.string(),
+  to_fix: z.array(z.object({ trick: z.string() })),
+  tests: z.array(PastTest),
+  math_tests: z.array(PastTest),
+  practice: PracticeTests,
+  math_practice: z.nullable(PracticeTests),
+});
+export type MemberProgress = z.infer<typeof MemberProgress>;
 
-type Progress =
-  | MemberProgress
-  | {
-      member: false;
-      needs_student?: boolean;
-    };
+const Progress = z.discriminatedUnion("member", [
+  MemberProgress,
+  z.object({
+    member: z.literal(false),
+    needs_student: z.optional(z.boolean()),
+  }),
+]);
 
 export const useProgress = ({ enabled = true } = {}) => {
   const user = useUser()?.id;
   return useQueryFocusRefetch({
     queryKey: ["progress", user],
-    queryFn: () => ask<Progress>("/progress"),
+    queryFn: () => ask("/progress", Progress),
     enabled: enabled && !!user,
   });
 };

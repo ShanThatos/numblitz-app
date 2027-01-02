@@ -1,7 +1,7 @@
 import { PrintedTest, testCode } from "~/api/prints";
 import { layoutFigure } from "~/lib/figure/layout";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
-import { Solution } from "~/lib/trickPage";
+import { Borrowed, Solution } from "~/lib/trickPage";
 import { drawAnswers } from "./answers";
 import { answerIndex, drawMathKey, drawMathTest } from "./mathTest";
 import {
@@ -223,9 +223,9 @@ const solvedQuestion = (question: Question): Item[] => {
   ];
 };
 
-const borrowed = ({ name = "", steps }: Solution) =>
+const borrowed = ({ name, problem, steps }: Borrowed) =>
   [
-    `${name}:`,
+    `${name}, ${problem}:`,
     ...steps.flatMap(({ do: words = "", math }) => [words, ...math]),
   ].filter(Boolean);
 

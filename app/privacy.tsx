@@ -124,7 +124,7 @@ export default function PrivacyScreen() {
             ],
             [
               "You use NumBlitz without an account",
-              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
+              "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The iPhone app also keeps the explanations you opened there, so that they open without a connection. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
               "Why: to show which tricks are done. Others who use the same device without an account see them too.",
             ],
             [
@@ -132,6 +132,11 @@ export default function PrivacyScreen() {
               "Your email address. For each sign-in: the time, internet address, and type of browser or device. Google and Apple can also send us a name and picture, which we don’t save.",
               "If the account is new, also the best score for each trick from this device, once a parent agrees.",
               "Why: to sign you in, keep the account safe and keep your progress.",
+            ],
+            [
+              "You ask for an email from us, such as a sign-in code",
+              "A scrambled form of your internet address, which is different each day and can’t be read as the address, and how many emails it asked for that day.",
+              "Why: to stop one person from using up the emails that we can send in a day.",
             ],
             [
               "You tell us about your student",
@@ -328,6 +333,10 @@ export default function PrivacyScreen() {
             [
               "Other codes we emailed",
               "Kept to wait for the answer. Deleted within 2 days. On the website, your browser tab also keeps it for up to 15 minutes, in case the page loads again.",
+            ],
+            [
+              "How many emails an internet connection asked for",
+              "Kept to stop misuse. Deleted the next day.",
             ],
             [
               "Account: email, the student’s name and grade, and sign-in details",
