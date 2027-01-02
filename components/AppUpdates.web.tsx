@@ -1,5 +1,5 @@
 import { PropsWithChildren, useEffect } from "react";
-import { isAppBusy, isQuietSection } from "~/lib/busy";
+import { queryClient } from "~/lib/clients";
 import { trickNameIn } from "~/lib/site/pageHead";
 import { usePathname } from "expo-router";
 
@@ -9,10 +9,12 @@ const CHECK_EVERY_MS = 60_000;
 const FRESH_FOR_MS = 5000;
 /** Any page has the same code. This one is quick, because it needs no data. */
 const ANY_PAGE = "/support";
+/** Pages that only show things. Loading any other again could lose something. */
+const SECTIONS = ["/", "/tests", "/tournament", "/progress"];
 const TOUCHES = ["pointerdown", "keydown", "wheel"];
 
 const canReload = (page: string) =>
-  isQuietSection(page) || (!!trickNameIn(page) && !page.endsWith("/quiz"));
+  SECTIONS.includes(page) || (!!trickNameIn(page) && !page.endsWith("/quiz"));
 
 /** The code of the newest version that this tab didn't start with, or "". */
 let newCode = "";
@@ -85,13 +87,14 @@ export function AppUpdates({ children }: PropsWithChildren) {
         // The router changes the address a moment after the page.
         window.location.pathname === page &&
         Date.now() - arrivedAt < FRESH_FOR_MS &&
-        !isAppBusy()
+        !queryClient.isMutating()
       )
         reload();
     };
     const comeBack = () => {
       // Someone may be in the middle of a trick's explanation.
-      if (document.visibilityState === "visible") void arrive(isQuietSection);
+      if (document.visibilityState === "visible")
+        void arrive((page) => SECTIONS.includes(page));
     };
     const showAgain = ({ persisted }: PageTransitionEvent) => {
       if (persisted) comeBack();

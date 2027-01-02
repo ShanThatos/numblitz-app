@@ -1,7 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { AppUpdates } from "~/components/AppUpdates";
-import { useBusy } from "~/lib/busy";
 import { fetchUpdateAsync, reloadAsync, useUpdates } from "expo-updates";
 import { AppState, AppStateStatus, Text } from "react-native";
 
@@ -117,24 +116,6 @@ test.each([
   await wait();
   await comeBack();
   expect(reloadAsync).not.toHaveBeenCalled();
-});
-
-test("waits until nobody is busy", async () => {
-  const Typing = () => {
-    useBusy();
-    return null;
-  };
-  setUpdate("a");
-  await render(
-    <AppUpdates>
-      <Typing />
-    </AppUpdates>,
-  );
-  await wait();
-  expect(reloadAsync).not.toHaveBeenCalled();
-  await screen.rerender(app());
-  await wait();
-  expect(reloadAsync).toHaveBeenCalledTimes(1);
 });
 
 test("opens the same section after a restart, but not at later starts", async () => {

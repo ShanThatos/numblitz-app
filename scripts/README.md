@@ -2,13 +2,12 @@
 
 ## Made by hand, then committed
 
-| What                                               | When                                                         | How                                                                                                                             |
-| -------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `lib/figure` for the tutor on the server           | After a change in how drawings are laid out                  | `npm install --no-save esbuild`, then `node scripts/bundle-figure.js ../numblitz-server/supabase/functions/tutor/app_figure.js` |
-| The letters and signs that `lib/latex` draws       | After adding a character to `scripts/bundle-glyphs.js`       | See below                                                                                                                       |
-| KaTeX, in the app and in `public/katex`            | To update it, change its version and integrity in the script | `node scripts/bundle-math.js`                                                                                                   |
-| `public/preview.png`, the picture of link previews | After a change in `scripts/preview.html`                     | `npx playwright screenshot --viewport-size=1200,630 file://$PWD/scripts/preview.html public/preview.png`                        |
-| Explanations of topics                             | See `content/lessons/README.md`                              | `node scripts/lessons.js` checks all, `node scripts/lessons.js new.sql <name>` writes a migration                               |
+| What                                               | When                                                   | How                                                                                                                             |
+| -------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/figure` for the tutor on the server           | After a change in how drawings are laid out            | `npm install --no-save esbuild`, then `node scripts/bundle-figure.js ../numblitz-server/supabase/functions/tutor/app_figure.js` |
+| The letters and signs that `lib/latex` draws       | After adding a character to `scripts/bundle-glyphs.js` | See below                                                                                                                       |
+| `public/preview.png`, the picture of link previews | After a change in `scripts/preview.html`               | `npx playwright screenshot --viewport-size=1200,630 file://$PWD/scripts/preview.html public/preview.png`                        |
+| Explanations of topics                             | See `content/lessons/README.md`                        | `node scripts/lessons.js` checks all, `node scripts/lessons.js new.sql <name>` writes a migration                               |
 
 The letters need a computer with the Liberation 2 fonts:
 

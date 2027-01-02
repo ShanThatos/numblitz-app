@@ -12,7 +12,6 @@ import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
-import { useBusy } from "~/lib/busy";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Href, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -153,7 +152,6 @@ export function TestScreen({
   const [refusal, setRefusal] = useState("");
   const [failedTries, setFailedTries] = useState(0);
   const [isSending, setIsSending] = useState(false);
-  useBusy(!!userId && !refusal);
 
   const send = useCallback(
     async (entry: string, changes: AnswerChanges, seconds: number[]) => {

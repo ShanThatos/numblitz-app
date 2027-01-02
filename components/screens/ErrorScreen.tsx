@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
-import { queryClient } from "~/lib/queryClient";
+import { queryClient } from "~/lib/clients";
 import { reportError } from "~/lib/reportError";
 import { ErrorBoundaryProps, router } from "expo-router";
 import { Platform, View } from "react-native";

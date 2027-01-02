@@ -1,5 +1,4 @@
 import { ComponentProps, useEffect, useState } from "react";
-import { useBusy } from "~/lib/busy";
 import { Platform, TextInput } from "react-native";
 
 /**
@@ -17,11 +16,8 @@ export function TextBox({
   defaultValue,
   onContentSizeChange,
   onFocus,
-  onChangeText,
   ...props
 }: ComponentProps<typeof TextInput>) {
-  const [typed, setTyped] = useState("");
-  useBusy(!!(value ?? typed).trim());
   const [isSpace, setIsSpace] = useState(
     Platform.OS === "ios" && !(value ?? defaultValue),
   );
@@ -48,10 +44,6 @@ export function TextBox({
       onContentSizeChange={(event) => {
         setIsSpace(false);
         onContentSizeChange?.(event);
-      }}
-      onChangeText={(text) => {
-        setTyped(text);
-        onChangeText?.(text);
       }}
       onFocus={(event) => {
         setIsSpace(false);

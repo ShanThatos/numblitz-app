@@ -58,7 +58,6 @@ const state = {
   delay: 0,
   // Set to true to refuse the next score, as a bad connection would.
   failNextSave: false,
-  oldestApp: null,
   // What Expo would answer when the app asks for a new version of its code:
   // nothing new, or what `makeUpdate` or `BACK_TO_BUILT_IN` gives.
   update: null,
@@ -80,6 +79,7 @@ const reset = () => {
   state.profile = {
     id: USER.id,
     full_name: null,
+    avatar_url: null,
     grade: null,
   };
   state.scores = [];
@@ -339,9 +339,6 @@ const handle = async (request, body) => {
   )
     return { json: state.parentEmail };
 
-  if (pathname === "/rest/v1/rpc/get_oldest_app")
-    return { json: state.oldestApp ? [state.oldestApp] : [] };
-
   if (pathname === "/rest/v1/rpc/send_feedback") {
     state.feedback.push(JSON.parse(body));
     return { status: 204 };
@@ -397,6 +394,9 @@ const handle = async (request, body) => {
   }
 
   if (pathname.startsWith(CONTEST)) {
+    // Without it, our server can't tell this app from those that sell nothing.
+    if (request.headers["x-numblitz-app"] !== "ios-store")
+      return { status: 400, json: { detail: "the app didn't say what it is" } };
     const path = pathname.slice(CONTEST.length);
     const sent = body ? JSON.parse(body) : undefined;
     const answer = await contest.handle(`${method} ${path}`, {
@@ -417,6 +417,8 @@ const handle = async (request, body) => {
   }
 
   if (pathname.startsWith(TUTOR)) {
+    if (request.headers["x-numblitz-app"] !== "ios-store")
+      return { status: 400, json: { detail: "the app didn't say what it is" } };
     const answer = await tutor.handle(
       `${method} ${pathname.slice(TUTOR.length)}`,
       {
@@ -469,7 +471,12 @@ const handle = async (request, body) => {
   if (PUBLIC_READS.test(pathname) && method === "GET") {
     await new Promise((resolve) => setTimeout(resolve, state.delay));
     const response = await real(pathname + search, {
-      headers: request.headers.accept ? { accept: request.headers.accept } : {},
+      // The database hides pages from apps that can't show them, by these.
+      headers: Object.fromEntries(
+        ["accept", "x-client-info", "x-numblitz-estimates"]
+          .filter((name) => request.headers[name])
+          .map((name) => [name, request.headers[name]]),
+      ),
     });
     return {
       status: response.status,

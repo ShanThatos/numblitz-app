@@ -1,6 +1,5 @@
 import { PropsWithChildren, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { isQuietSection, useIsAppBusy } from "~/lib/busy";
 import { useColors } from "~/lib/theme";
 import { usePathname, useRouter } from "expo-router";
 import {
@@ -16,6 +15,8 @@ const KEY = "last-restart";
 /** Later than this, a restart would surprise someone who is reading. */
 const FRESH_FOR_MS = 10_000;
 const COME_BACK_WITHIN_MS = 30_000;
+/** Pages that only show things. A restart anywhere else could lose something. */
+const RESTARTS_ON = ["/", "/tests", "/tournament", "/progress"];
 
 interface Restart {
   update: string;
@@ -46,13 +47,12 @@ export function AppUpdates({ children }: PropsWithChildren) {
   const { isUpdatePending, downloadedUpdate } = useUpdates();
   const [isFresh, setIsFresh] = useState(true);
   const wasAway = useRef(false);
-  const isBusy = useIsAppBusy();
 
   const update =
     isUpdatePending && downloadedUpdate
       ? (downloadedUpdate.updateId ?? downloadedUpdate.createdAt.toISOString())
       : undefined;
-  const canRestart = isFresh && !isBusy && isQuietSection(page);
+  const canRestart = isFresh && RESTARTS_ON.includes(page);
 
   useEffect(() => {
     const goBack = async () => {

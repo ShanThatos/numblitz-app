@@ -1,6 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { supabase } from "~/lib/clients";
-import { queryClient } from "~/lib/queryClient";
+import { queryClient, supabase } from "~/lib/clients";
 import { Topics } from "~/lib/topicSearch";
 import { TRICK, TRICK_FAMILY, TRICK_SUMMARY } from "~/lib/trickColumns";
 import { Lesson } from "~/lib/trickPage";

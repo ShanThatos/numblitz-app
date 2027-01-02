@@ -9,12 +9,12 @@ import { TournamentRefusal } from "~/api/tournaments";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
+import { TutorScreen } from "~/components/screens/tutor/TutorScreen";
 import { SidePanelHost } from "~/components/ui/SidePanel";
 import { pageHead } from "~/lib/site/pageHead";
 import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
 import { Image, Platform } from "react-native";
-import Tutor from "../app/(tabs)/tutor";
 import ClearTutorScreen from "../app/tutor/clear";
 
 import type { TutorChat } from "~/api/tutor";
@@ -69,7 +69,6 @@ const CHAT: TutorChat = {
 
 const mockInvalidate = jest.fn();
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
-jest.mock("~/lib/queryClient", () => ({ queryClient: {} }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
@@ -138,9 +137,9 @@ jest.mock("~/components/contexts/session", () => ({
   useSession: () => ({ session: mockSession, loading: false }),
 }));
 
-const TutorScreen = () => (
+const tutorPage = () => (
   <SidePanelHost>
-    <Tutor />
+    <TutorScreen />
   </SidePanelHost>
 );
 
@@ -155,13 +154,13 @@ beforeAll(() => {
 test("the iPhone app has the tutor, and nothing about getting a membership", async () => {
   const web = jest.replaceProperty(Platform, "OS", "ios");
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("is it $53");
   screen.getByLabelText("Add a photo");
   await screen.unmount();
   mockTutor = { data: { access: "member" } };
   mockMaySell = false;
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByLabelText("An example chat with the tutor");
   expect(screen.queryByText(/code|see the membership|\$\d/i)).toBeNull();
   await screen.unmount();
@@ -173,19 +172,19 @@ test("the iPhone app has the tutor, and nothing about getting a membership", asy
 test("tries again after a failure, and leaves a chat that isn't theirs", async () => {
   const refetch = jest.fn();
   mockTutor = { error: new Error("no internet"), refetch };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   await fireEvent.press(screen.getByText("Try Again"));
   expect(refetch).toHaveBeenCalled();
   await screen.unmount();
   mockTutor = { error: new TournamentRefusal("Not Found", 404) };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   expect(mockRedirect).toHaveBeenCalledWith("/tutor");
 });
 
 test("opens on a new chat, not on the last one", async () => {
   mockParams = {};
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("What are you working on?");
   expect(screen.queryByText("is it $53")).toBeNull();
 });
@@ -197,7 +196,7 @@ test("search engines list only what the tutor is, nobody's chats", () => {
 
 test("shows the conversation with its drawing and page", async () => {
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("is it $53");
   screen.getByText("Photo");
   screen.getByText("Picture it first.");
@@ -215,7 +214,7 @@ test("shows a photo that was kept, and past chats in the drawer", async () => {
   const [first, ...rest] = CHAT.messages;
   const chat = { ...CHAT, messages: [{ ...first, photo: "2" }, ...rest] };
   mockTutor = { data: { access: "open", is_ready: true, chat } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByLabelText("Your photo");
   expect(screen.queryByText("Photo")).toBeNull();
   expect(screen.queryByText("Older one")).toBeNull();
@@ -234,7 +233,7 @@ test("shows a photo that was kept, and past chats in the drawer", async () => {
 test("clears everything at once, with a code that a parent gets", async () => {
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
   mockChats = { data: [] };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   await fireEvent.press(screen.getByLabelText("Past Chats"));
   expect(screen.queryByText("Clear Tutor Data")).toBeNull();
   await screen.unmount();
@@ -242,7 +241,7 @@ test("clears everything at once, with a code that a parent gets", async () => {
   mockChats = {
     data: [{ id: "2", title: "Older one", updated_at: "2026-01-01T00:00:00Z" }],
   };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   await fireEvent.press(screen.getByLabelText("Past Chats"));
   await fireEvent.press(screen.getByText("Clear Tutor Data"));
   expect(mockPush).toHaveBeenLastCalledWith("/tutor/clear");
@@ -273,7 +272,7 @@ test("on a laptop, past problems stand beside the conversation", async () => {
       { id: "2", title: "Older one", updated_at: "2026-01-01T00:00:00Z" },
     ],
   };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("is it $53");
   screen.getByText("Today");
   await fireEvent.press(screen.getByText("Older one"));
@@ -283,12 +282,12 @@ test("on a laptop, past problems stand beside the conversation", async () => {
   await screen.unmount();
   // The page has its shape at once where this device knows the account.
   mockTutor = {};
-  await render(<TutorScreen />);
+  await render(tutorPage());
   await screen.findByText("New Chat");
   screen.getByLabelText("Loading");
   await screen.unmount();
   await AsyncStorage.clear();
-  await render(<TutorScreen />);
+  await render(tutorPage());
   expect(screen.queryByText("New Chat")).toBeNull();
   await screen.unmount();
   mockWide = false;
@@ -297,7 +296,7 @@ test("on a laptop, past problems stand beside the conversation", async () => {
 test("shows everyone but members what the tutor is", async () => {
   mockTutor = { data: { access: "member" } };
   mockSession = null;
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByLabelText("An example chat with the tutor");
   screen.getByLabelText(/^A rectangle/);
   screen.getByText("The tutor comes with a NumBlitz membership.");
@@ -312,7 +311,7 @@ test("shows everyone but members what the tutor is", async () => {
   });
   await screen.unmount();
   mockSession = { user: { id: "5" } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   expect(screen.queryByText("Sign In")).toBeNull();
 });
 
@@ -320,7 +319,7 @@ test("asks for a parent's yes, which is one for everything", async () => {
   mockTutor = {
     data: { access: "permission", parent_email: "p@x.test", name: "Maya" },
   };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText(/before Maya can use it/);
   await fireEvent.press(screen.getByText("Ask a Parent"));
   expect(mockPush).toHaveBeenLastCalledWith("/parent/ask");
@@ -335,7 +334,7 @@ test("leads to the parent page once a parent turned the tutor off", async () => 
       is_off: true,
     },
   };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("The tutor is off");
   screen.getByText("parent page");
   expect(screen.queryByText("Ask a Parent")).toBeNull();
@@ -392,11 +391,11 @@ test("lines up equations by their equals signs", () => {
 
 test("sends what was typed, and starts a new chat", async () => {
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   await fireEvent.press(screen.getByText("New Chat"));
   expect(mockSetParams).toHaveBeenLastCalledWith({ chat: undefined });
   mockParams = {};
-  await screen.rerender(<TutorScreen />);
+  await screen.rerender(tutorPage());
   screen.getByText("What are you working on?");
   await fireEvent.changeText(
     screen.getByLabelText("Your message"),
@@ -420,7 +419,7 @@ test("shows a message that still waits for its answer, and one that got none", a
   const chat = { ...CHAT, title: "", messages: [{ ...sent, waiting: true }] };
   mockTutor = { data: { access: "open", is_ready: true, chat } };
   mockChats = { data: [{ ...chat, updated_at: new Date().toISOString() }] };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("48 x 52");
   screen.getByText("Reading your problem…");
   expect(screen.queryByText("Send Again")).toBeNull();
@@ -430,7 +429,7 @@ test("shows a message that still waits for its answer, and one that got none", a
 
   const failed = { ...chat, messages: [{ ...sent, failed: true }] };
   mockTutor = { data: { access: "open", is_ready: true, chat: failed } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   screen.getByText("The tutor didn’t answer.");
   mockSay.mockClear();
   await fireEvent.press(screen.getByText("Send Again"));
@@ -444,7 +443,7 @@ test("shows a message that still waits for its answer, and one that got none", a
 
 test("puts the words back only if the message wasn't kept", async () => {
   mockTutor = { data: { access: "open", is_ready: true, chat: CHAT } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   const box = screen.getByLabelText("Your message");
   for (const isKept of [true, false]) {
     mockSay.mockRejectedValueOnce(new Error("no internet"));
@@ -475,12 +474,12 @@ test("something new starts its own chat, with its words and photo", async () => 
   };
   const chat = { ...CHAT, messages: [...CHAT.messages, told] };
   mockTutor = { data: { access: "open", is_ready: true, chat } };
-  await render(<TutorScreen />);
+  await render(tutorPage());
   mockSay.mockClear();
   await fireEvent.press(screen.getByText("Start a New Chat"));
   expect(mockSay).not.toHaveBeenCalled();
   mockParams = {};
-  await screen.rerender(<TutorScreen />);
+  await screen.rerender(tutorPage());
   expect(mockSay).toHaveBeenCalledTimes(1);
   expect(mockSay).toHaveBeenCalledWith(
     expect.objectContaining({

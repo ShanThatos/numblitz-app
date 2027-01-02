@@ -115,10 +115,11 @@ const tapKeyboard = async (digits) => {
 };
 
 // The drawer that has a trick now. Drawers get new names without a release.
-const drawerOf = async (title) => {
+const drawerOf = async (title, headers) => {
   const [[trick], drawers] = await Promise.all([
     backend.realJson(
       `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
+      { headers },
     ),
     backend.realJson("/rest/v1/trick_families?select=name,display_name"),
   ]);
@@ -697,7 +698,9 @@ const main = async () => {
   });
 
   await check("an estimate within 5% is right", async () => {
-    const drawer = await drawerOf("Estimating Sums");
+    const drawer = await drawerOf("Estimating Sums", {
+      "x-numblitz-estimates": "1",
+    });
     await phone.tapWhenStill(drawer);
     await scrollTo("Estimating Sums");
     await phone.tapWhenStill("Estimating Sums");
@@ -744,32 +747,6 @@ const main = async () => {
     expect(state.feedback.length === 1, "the feedback didn't arrive");
     await phone.tap("Done");
   });
-
-  await check(
-    "a version that is too old waits for the end of a quiz",
-    async () => {
-      const TITLE = "Update NumBlitz";
-      await openEleven();
-      await startQuiz();
-      state.oldestApp = { version: "99.0.0", ios: "16.4" };
-      try {
-        await phone.leaveAndReturn();
-        await sleep(5000);
-        await phone.find(`1 of ${TOTAL}`);
-        const isCovered = phone.pick(await phone.elements(), TITLE);
-        expect(!isCovered, "it interrupted a quiz");
-        await phone.launch();
-        await phone.find(TITLE);
-        await phone.find("Open the App Store");
-        phone.shot("too old");
-      } finally {
-        state.oldestApp = null;
-      }
-      await phone.leaveAndReturn();
-      await phone.find(HOME);
-      await phone.waitGone(TITLE);
-    },
-  );
 
   await check("quiz with every answer right, then sign in", async () => {
     await openEleven();

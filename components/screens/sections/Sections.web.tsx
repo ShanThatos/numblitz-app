@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { PageFade } from "~/components/ui/motion";
 import { SmallPrint } from "~/components/ui/SmallPrint";
 import useKeyboardOpen from "~/hooks/use-keyboard-open";
@@ -17,15 +16,7 @@ export function Sections() {
   const wide = useWideScreen();
   const isKeyboardOpen = useKeyboardOpen();
   const { top, right, bottom, left } = useSafeAreaInsets();
-  const inside = useMemo(
-    () => ({
-      top: wide ? 0 : top,
-      right,
-      bottom: 0,
-      left,
-    }),
-    [left, right, top, wide],
-  );
+  const inside = { top: wide ? 0 : top, right, bottom: 0, left };
   return (
     <View className="flex-1 bg-page">
       <Tabs

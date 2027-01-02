@@ -10,7 +10,6 @@ import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useQuestionSize from "~/hooks/use-question-size";
 import useStatusBar from "~/hooks/use-status-bar";
-import { useBusy } from "~/lib/busy";
 import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
 import { useColors } from "~/lib/theme";
@@ -100,7 +99,6 @@ export default function QuizView({
   onLeave,
 }: QuizViewProps) {
   useStatusBar("coral");
-  useBusy();
   const insets = useSafeAreaInsets();
   const typingOf = (problem: MathProblem) =>
     typing[problem.name] ?? typing["*"];
