@@ -1,4 +1,11 @@
-import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  ReactNode,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
@@ -176,11 +183,14 @@ export function Drawer({
     if (open) setIsShown(true);
   }
 
+  const keepPlace = useEffectEvent(() =>
+    stayInPlace(view.current, TURN_MS + 100),
+  );
   useLayoutEffect(() => {
     if (open === wasOpenBefore.current) return;
     wasOpenBefore.current = open;
-    if (open) return stayInPlace(view.current, TURN_MS + 100);
-  }, [open, stayInPlace]);
+    if (open) return keepPlace();
+  }, [open]);
 
   useEffect(() => {
     if (open || !isShown) return;

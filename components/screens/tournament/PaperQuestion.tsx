@@ -146,6 +146,7 @@ const Blank = ({
   );
 };
 
+// React Compiler keeps a list as a whole, not its rows, and a test has 80.
 export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
   const { index, problem, answer, active, canChange, dispatch } = props;
   const hasChoices = isChoice(problem);

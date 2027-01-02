@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Text } from "~/components/ui/Text";
 
 export const TimeLeft = ({
@@ -9,16 +9,13 @@ export const TimeLeft = ({
   onTimeUp: () => void;
 }) => {
   const [now, setNow] = useState(Date.now);
-  const latestOnTimeUp = useRef(onTimeUp);
-  useEffect(() => {
-    latestOnTimeUp.current = onTimeUp;
-  });
+  const finish = useEffectEvent(onTimeUp);
   useEffect(() => {
     const interval = setInterval(() => {
       setNow(Date.now());
       if (Date.now() < endsAt) return;
       clearInterval(interval);
-      latestOnTimeUp.current();
+      finish();
     }, 250);
     return () => {
       clearInterval(interval);
