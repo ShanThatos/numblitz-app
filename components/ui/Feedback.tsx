@@ -2,18 +2,16 @@ import { useState } from "react";
 import { useContact } from "~/api/contact";
 import { MOST_LETTERS, useSendFeedback } from "~/api/feedback";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { useColors } from "~/lib/theme";
 import { Link, usePathname } from "expo-router";
 import { X } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { Popup } from "./motion";
-import { fontFamily, Text } from "./Text";
+import { Text } from "./Text";
 import { TextBox } from "./TextBox";
 
 export function Feedback({ className }: { className: string }) {
-  const colors = useColors();
   const wide = useWideScreen();
   const page = usePathname();
   const { data: contact } = useContact();
@@ -47,7 +45,7 @@ export function Feedback({ className }: { className: string }) {
             <Text
               role="heading"
               aria-level={2}
-              className="flex-1 text-xl font-bold"
+              className="flex-1 font-bold text-xl"
             >
               Send Feedback
             </Text>
@@ -74,19 +72,10 @@ export function Feedback({ className }: { className: string }) {
                     autoFocus={wide}
                     aria-label="Your feedback"
                     placeholder="What’s wrong, or what could be better?"
-                    placeholderTextColor={colors.soft}
                     maxLength={MOST_LETTERS}
                     value={text}
                     onChangeText={setText}
-                    className="px-3.5 py-3 web:outline-none"
-                    style={{
-                      color: colors.fg,
-                      fontFamily: fontFamily(400),
-                      fontSize: 17,
-                      lineHeight: 24,
-                      height: 122,
-                      textAlignVertical: "top",
-                    }}
+                    className="h-[122px] px-3.5 py-3 align-top font-normal text-[17px] leading-[24px] text-fg placeholder:text-soft web:outline-none"
                   />
                 </View>
                 <Text className="text-[13px] leading-[18px] text-soft">

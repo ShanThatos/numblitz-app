@@ -2,8 +2,9 @@ import { useState } from "react";
 import { QuizTopic } from "~/api/prints";
 import { useTricks } from "~/api/tricks";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { IconButton } from "~/components/ui/IconButton";
-import { fontFamily, Text } from "~/components/ui/Text";
+import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
 import { useLevel } from "~/lib/level";
 import {
@@ -15,7 +16,6 @@ import {
   toggleTopic,
   totalOf,
 } from "~/lib/print/pick";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Minus, Plus, Trash2 } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -44,7 +44,6 @@ const Count = ({
   onChange: (count: number) => void;
   onRemove: () => void;
 }) => {
-  const colors = useColors();
   // While someone types, the box can be empty or too high.
   const [typed, setTyped] = useState<string>();
   const move = (up: boolean) => {
@@ -57,7 +56,7 @@ const Count = ({
         <IconButton
           icon={Trash2}
           label={`Take out ${title}`}
-          color={colors.soft}
+          iconClassName="text-soft"
           onPress={onRemove}
         />
       ) : (
@@ -75,7 +74,6 @@ const Count = ({
         maxLength={2}
         // Empties when it is tapped, because selecting the old number is unreliable on phones.
         placeholder={count.toString()}
-        placeholderTextColor={colors.soft}
         onFocus={() => {
           setTyped("");
         }}
@@ -88,8 +86,7 @@ const Count = ({
         onBlur={() => {
           setTyped(undefined);
         }}
-        className="h-11 w-12 rounded-xl border border-line bg-page text-center focus:border-tick web:outline-none"
-        style={{ color: colors.fg, fontFamily: fontFamily(600), fontSize: 17 }}
+        className="h-11 w-12 rounded-xl border border-line bg-page text-center font-semibold text-[17px] text-fg placeholder:text-soft focus:border-tick web:outline-none"
       />
       <IconButton
         icon={Plus}
@@ -122,7 +119,6 @@ export const QuizPicker = ({
   /** Until something is picked. */
   about: string;
 }) => {
-  const colors = useColors();
   const { data: tricks } = useTricks();
   // The same as on Learn, where it also says which topics show.
   const { level, setLevel } = useLevel();
@@ -154,7 +150,7 @@ export const QuizPicker = ({
             return (
               <View
                 key={name}
-                className="flex-row items-center gap-2 border-b border-line py-2 pl-4 pr-1"
+                className="flex-row items-center gap-2 border-b border-line py-2 pr-1 pl-4"
               >
                 <Text className="flex-1 text-[17px] leading-6">{title}</Text>
                 <Count
@@ -179,8 +175,10 @@ export const QuizPicker = ({
               setIsPicking(true);
             }}
           >
-            {!isFull && <Plus size={20} strokeWidth={2.4} color={colors.fg} />}
-            <Text className="flex-1 text-[17px] font-semibold">
+            {!isFull && (
+              <Icon as={Plus} size={20} strokeWidth={2.4} className="text-fg" />
+            )}
+            <Text className="flex-1 font-semibold text-[17px]">
               {isFull ? "Change Topics" : "Add Topics"}
             </Text>
             <Text

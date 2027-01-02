@@ -4,10 +4,10 @@ import { useRouter } from "expo-router";
 import { UserRound } from "lucide-react-native";
 
 export const AccountButton = ({
-  color,
+  iconClassName,
   className,
 }: {
-  color?: string;
+  iconClassName?: string;
   className?: string;
 }) => {
   const router = useRouter();
@@ -15,7 +15,7 @@ export const AccountButton = ({
     <IconButton
       icon={UserRound}
       label="Account"
-      color={color}
+      iconClassName={iconClassName}
       className={className}
       onPress={() => {
         router.navigate(ACCOUNT);

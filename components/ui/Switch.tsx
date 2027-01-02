@@ -19,16 +19,13 @@ export const Switch = ({
     disabled={disabled}
     hitSlop={8}
     className={cn(
-      "h-8 w-[52px] justify-center rounded-full border px-[3px] active:opacity-70",
-      isOn ? "items-end border-strong bg-strong" : "items-start border-soft",
+      "group h-8 w-[52px] items-start justify-center rounded-full border border-soft px-[3px] active:opacity-70 aria-checked:items-end aria-checked:border-strong aria-checked:bg-strong",
       disabled && "opacity-50",
     )}
     onPress={() => {
       onChange(!isOn);
     }}
   >
-    <View
-      className={cn("h-6 w-6 rounded-full", isOn ? "bg-onstrong" : "bg-soft")}
-    />
+    <View className="size-6 rounded-full bg-soft group-aria-checked:bg-onstrong" />
   </Pressable>
 );

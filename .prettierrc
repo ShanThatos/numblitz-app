@@ -3,6 +3,8 @@
     "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss"
   ],
+  "tailwindStylesheet": "./global.css",
+  "tailwindFunctions": ["cn"],
   "importOrder": [
     "^react$",
     "<THIRD_PARTY_MODULES>",

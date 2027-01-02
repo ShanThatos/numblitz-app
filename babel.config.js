@@ -29,10 +29,7 @@ module.exports = function (api) {
   // Tests load the whole package, which Node can read as it is.
   const isTest = api.env("test");
   return {
-    presets: [
-      ["babel-preset-expo", { jsxImportSource: "nativewind" }],
-      "nativewind/babel",
-    ],
+    presets: ["babel-preset-expo"],
     plugins: isTest ? [] : [oneFilePerIcon],
   };
 };

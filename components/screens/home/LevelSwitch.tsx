@@ -27,17 +27,13 @@ export function LevelSwitch({ short }: { short?: boolean }) {
             setLevel(value);
           }}
           className={cn(
-            "h-[38px] items-center justify-center rounded-[11px] active:opacity-70",
+            "group h-[38px] items-center justify-center rounded-[11px] active:opacity-70 aria-checked:bg-deep",
             short ? "px-2" : "px-3.5",
-            level === value && "bg-deep",
           )}
         >
           <Text
             numberOfLines={1}
-            className={cn(
-              "text-sm font-semibold",
-              level === value ? "text-[#fff]" : "text-ink",
-            )}
+            className="font-semibold text-sm text-ink group-aria-checked:text-white"
           >
             {short ? shortName : name}
           </Text>

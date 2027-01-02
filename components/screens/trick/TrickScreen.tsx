@@ -9,6 +9,7 @@ import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { INK } from "~/lib/colors";
 import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronLeft } from "lucide-react-native";
@@ -17,8 +18,6 @@ import { Explanation } from "./Explanation";
 import { Lead } from "./Lead";
 import { Related } from "./Related";
 import { TrickTitle } from "./TrickTitle";
-
-const INK = "#121014";
 
 interface TrickScreenProps {
   trick: Trick;
@@ -54,11 +53,11 @@ export default function TrickScreen({
             <IconButton
               icon={ChevronLeft}
               label="Back"
-              color={INK}
+              iconClassName="text-ink"
               onPress={goBack}
             />
             {bestScore !== undefined && (
-              <Text className="pr-2 text-[15px] text-ink font-medium">
+              <Text className="pr-2 font-medium text-[15px] text-ink">
                 Best Score {bestScore.toFixed(0)}%
               </Text>
             )}

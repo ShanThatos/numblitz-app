@@ -1,3 +1,4 @@
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
 import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
@@ -13,8 +14,8 @@ export const SearchLink = ({ className }: { className?: string }) => {
           className,
         )}
       >
-        <Search size={22} strokeWidth={2.4} color="#5E4B47" />
-        <Text numberOfLines={1} className="shrink text-[17px] text-[#5E4B47]">
+        <Icon as={Search} size={22} strokeWidth={2.4} className="text-hint" />
+        <Text numberOfLines={1} className="shrink text-[17px] text-hint">
           Type a problem or a topic
         </Text>
       </Pressable>

@@ -7,7 +7,7 @@ export default function NotFoundScreen() {
   const router = useRouter();
   return (
     <View className="flex-1 items-center justify-center gap-5 bg-page p-8">
-      <Text role="heading" className="text-center text-2xl font-bold">
+      <Text role="heading" className="text-center font-bold text-2xl">
         We can’t find this page
       </Text>
       <Button

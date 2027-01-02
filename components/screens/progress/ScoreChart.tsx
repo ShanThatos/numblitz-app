@@ -88,14 +88,14 @@ export function ScoreChart({
   );
 
   return (
-    <View className="gap-1.5 rounded-[18px] border border-line bg-card px-4 pb-3 pt-3.5">
+    <View className="gap-1.5 rounded-[18px] border border-line bg-card px-4 pt-3.5 pb-3">
       {title && (
-        <Text role="heading" aria-level={3} className="text-[17px] font-bold">
+        <Text role="heading" aria-level={3} className="font-bold text-[17px]">
           {title}
         </Text>
       )}
       <View className="flex-row items-baseline gap-2">
-        <Text className="text-[28px] leading-9 tracking-tight font-bold">
+        <Text className="font-bold text-[28px] leading-9 tracking-tight">
           {score}
         </Text>
         <Text className="flex-1 text-[15px] text-soft">{about}</Text>
@@ -201,7 +201,7 @@ export function ScoreChart({
               key={at}
               role="button"
               aria-label={`${shortDate(at)}, ${score.toString()} points`}
-              className="absolute bottom-0 top-0"
+              className="absolute top-0 bottom-0"
               style={{
                 left: xOf(i) - Math.min(step, 60) / 2,
                 width: Math.min(step, 60),

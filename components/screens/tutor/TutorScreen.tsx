@@ -163,19 +163,19 @@ const Conversation = ({
             <IconButton
               icon={Menu}
               label="Past Chats"
-              color="#121014"
+              iconClassName="text-ink"
               className="-ml-2"
               onPress={onPastChats}
             />
             <Text
               role="heading"
               aria-level={1}
-              className="flex-1 text-[22px] leading-7 text-ink font-bold"
+              className="flex-1 font-bold text-[22px] leading-7 text-ink"
             >
               Math Tutor
             </Text>
             {!chat && !isLoading && (
-              <AccountButton color="#121014" className="-mr-2.5" />
+              <AccountButton iconClassName="text-ink" className="-mr-2.5" />
             )}
             {!!chat && (
               <Button
@@ -225,7 +225,7 @@ const Conversation = ({
           {isLoading && <ChatPlaceholder />}
           {!chat && !isLoading && (
             <View className="gap-2 py-6">
-              <Text className="text-[26px] leading-8 font-bold">
+              <Text className="font-bold text-[26px] leading-8">
                 What are you working on?
               </Text>
               <Text className="text-[17px] leading-6 text-soft">
@@ -441,15 +441,15 @@ export function TutorScreen() {
             setHeaderHeight(nativeEvent.layout.height);
           }}
         >
-          <View className="min-h-[60px] flex-row items-center py-2 pl-5 pr-3">
+          <View className="min-h-[60px] flex-row items-center py-2 pr-3 pl-5">
             <Text
               role="heading"
               aria-level={1}
-              className="flex-1 text-[22px] leading-7 text-ink font-bold"
+              className="flex-1 font-bold text-[22px] leading-7 text-ink"
             >
               Math Tutor
             </Text>
-            <AccountButton color="#121014" />
+            <AccountButton iconClassName="text-ink" />
           </View>
         </View>
       )}

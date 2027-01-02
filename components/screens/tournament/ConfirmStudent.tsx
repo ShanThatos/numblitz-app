@@ -31,7 +31,7 @@ export function ConfirmStudent({
   return (
     <PlainPage title="Is This You?">
       <View className="rounded-[18px] border border-line bg-card px-4 py-3.5">
-        <Text className="text-2xl leading-8 font-bold">{student.name}</Text>
+        <Text className="font-bold text-2xl leading-8">{student.name}</Text>
         <Text className="text-lg text-soft">Grade {student.grade}</Text>
       </View>
       <Text className="text-lg leading-7">

@@ -5,18 +5,17 @@ import { LearnTab, TrickSummary, useTricks } from "~/api/tricks";
 import { LEARN_TABS, TAB_NAMES } from "~/components/screens/home/LearnTabs";
 import { useTopicSearch } from "~/components/screens/search/SearchResults";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { Drawer, Sheet, Turn, useSheetInsets } from "~/components/ui/motion";
 import { PageScroll } from "~/components/ui/PageScroll";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
-import { fontFamily, Text } from "~/components/ui/Text";
+import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
 import useBackCloses from "~/hooks/use-back-closes";
-import useWideScreen from "~/hooks/use-wide-screen";
 import { useLevel } from "~/lib/level";
 import { hasMostTopics, QuizSize, roomIn, totalOf } from "~/lib/print/pick";
-import { useColors } from "~/lib/theme";
 import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { cn } from "~/lib/utils";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
@@ -39,7 +38,6 @@ const TopicRows = ({
   onToggle,
   isGrouped,
 }: Picking & { tricks: TrickSummary[]; isGrouped?: boolean }) => {
-  const colors = useColors();
   const isFull = hasMostTopics(picked) || roomIn(picked, size) <= 0;
   return tricks.map((trick) => {
     const { name, title } = trick;
@@ -56,18 +54,18 @@ const TopicRows = ({
           onToggle(name);
         }}
         className={cn(
-          "min-h-[50px] flex-row items-center gap-3 border-t border-line px-4 py-2 active:opacity-70",
+          "group min-h-[50px] flex-row items-center gap-3 border-t border-line px-4 py-2 active:opacity-70",
           isOff && "opacity-50",
         )}
       >
-        <View
-          className={cn(
-            "h-6 w-6 items-center justify-center rounded-md border-2",
-            isPicked ? "border-strong bg-strong" : "border-soft",
-          )}
-        >
+        <View className="size-6 items-center justify-center rounded-md border-2 border-soft group-aria-checked:border-strong group-aria-checked:bg-strong">
           {isPicked && (
-            <Check size={16} strokeWidth={3.5} color={colors.onstrong} />
+            <Icon
+              as={Check}
+              size={16}
+              strokeWidth={3.5}
+              className="text-onstrong"
+            />
           )}
         </View>
         <Text className="flex-1 text-[17px] leading-6">
@@ -105,17 +103,11 @@ const NumberKeys = ({
                 onToggle(trick.name);
               }}
               className={cn(
-                "h-[50px] items-center justify-center rounded-[14px] border-[1.5px] active:opacity-70",
-                isPicked ? "border-strong bg-strong" : "border-line bg-page",
+                "group h-[50px] items-center justify-center rounded-[14px] border-[1.5px] border-line bg-page active:opacity-70 aria-checked:border-strong aria-checked:bg-strong",
                 isOff && "opacity-50",
               )}
             >
-              <Text
-                className={cn(
-                  "text-[19px] leading-6 font-bold",
-                  isPicked && "text-onstrong",
-                )}
-              >
+              <Text className="font-bold text-[19px] leading-6 group-aria-checked:text-onstrong">
                 {label}
               </Text>
             </Pressable>
@@ -130,7 +122,6 @@ const Drawers = ({
   families,
   ...picking
 }: Picking & { families: FamilyWithTricks[] }) => {
-  const colors = useColors();
   const [open, setOpen] = useState<string>();
   return (
     <View className="overflow-hidden rounded-[18px] border border-line bg-card">
@@ -147,13 +138,13 @@ const Drawers = ({
               aria-label={
                 count ? `${title}, ${count.toString()} picked` : title
               }
-              className="min-h-[54px] flex-row items-center gap-2 py-2 pl-4 pr-3.5 active:opacity-70"
+              className="min-h-[54px] flex-row items-center gap-2 py-2 pr-3.5 pl-4 active:opacity-70"
               onPress={() => {
                 setOpen(isOpen ? undefined : name);
               }}
             >
               <View className="flex-1">
-                <Text className="text-[17px] leading-6 font-semibold">
+                <Text className="font-semibold text-[17px] leading-6">
                   {title}
                 </Text>
                 {!isOpen && (
@@ -168,7 +159,7 @@ const Drawers = ({
                 </Text>
               )}
               <Turn on={isOpen}>
-                <ChevronDown size={22} color={colors.fg} />
+                <Icon as={ChevronDown} size={22} className="text-fg" />
               </Turn>
             </Pressable>
             <Drawer open={isOpen}>
@@ -178,7 +169,7 @@ const Drawers = ({
                     <Text
                       role="heading"
                       aria-level={3}
-                      className="border-t border-line px-4 pb-2 pt-3 text-[15px] leading-5 text-soft font-semibold"
+                      className="border-t border-line px-4 pt-3 pb-2 font-semibold text-[15px] leading-5 text-soft"
                     >
                       {section}
                     </Text>
@@ -203,9 +194,7 @@ export const TopicPicker = ({
   onClose,
   ...picking
 }: Picking & { open: boolean; onClose: () => void }) => {
-  const colors = useColors();
   const insets = useSheetInsets();
-  const wide = useWideScreen();
   const { level, setLevel } = useLevel();
   const { families, failed, refresh } = useFamilies();
   const { data: tricks } = useTricks();
@@ -252,7 +241,7 @@ export const TopicPicker = ({
             setLevel(level === "elementary" ? "middle" : "elementary");
           }}
         >
-          <Text className="underline font-semibold">
+          <Text className="font-semibold underline">
             {level === "elementary"
               ? "Show Middle School Topics Too"
               : "Show Only Elementary Topics"}
@@ -268,16 +257,13 @@ export const TopicPicker = ({
   return (
     <Sheet open={open} onClose={close} closeLabel="Close topics">
       <View
-        className={cn(
-          "flex-1 bg-page",
-          wide && "web:rounded-[22px] web:border web:border-line",
-        )}
+        className="flex-1 bg-page web:wide:rounded-[22px] web:wide:border web:wide:border-line"
         style={{ paddingTop: insets.top }}
       >
-        <View className="gap-3 border-b border-line px-4 pb-3 pt-3">
+        <View className="gap-3 border-b border-line px-4 pt-3 pb-3">
           <View className="min-h-[50px] flex-row items-center gap-3">
             <View className="flex-1">
-              <Text role="heading" aria-level={2} className="text-xl font-bold">
+              <Text role="heading" aria-level={2} className="font-bold text-xl">
                 Pick Topics
               </Text>
               <Text aria-live="polite" className="text-[15px] text-soft">
@@ -289,27 +275,21 @@ export const TopicPicker = ({
             </Button>
           </View>
           <View className="h-[50px] flex-row items-center gap-2.5 rounded-2xl border border-line bg-card pl-3.5 focus-within:border-tick">
-            <Search size={20} color={colors.soft} />
+            <Icon as={Search} size={20} className="text-soft" />
             <TextBox
               aria-label="Find a topic"
               placeholder="Find a topic"
-              placeholderTextColor={colors.soft}
               value={text}
               onChangeText={setText}
               autoCapitalize="none"
               autoCorrect={false}
-              className="h-full min-w-0 flex-1 web:outline-none"
-              style={{
-                color: colors.fg,
-                fontFamily: fontFamily(500),
-                fontSize: 17,
-              }}
+              className="h-full min-w-0 flex-1 font-medium text-[17px] text-fg placeholder:text-soft web:outline-none"
             />
             {text ? (
               <IconButton
                 icon={X}
                 label="Clear"
-                color={colors.soft}
+                iconClassName="text-soft"
                 onPress={() => {
                   setText("");
                 }}

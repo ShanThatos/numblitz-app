@@ -4,10 +4,10 @@ import { DONE_SCORE } from "~/api/scores";
 import { prefetchTrick, TrickSummary } from "~/api/tricks";
 import { Maths } from "~/components/math/Maths";
 import { DoneMark } from "~/components/ui/DoneMark";
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
 import { fromNotation, mathWidth } from "~/lib/math";
 import { BestScores } from "~/lib/quiz/deviceScores";
-import { useColors } from "~/lib/theme";
 import { areNumbers, groupTopics, labelOf } from "~/lib/topicGroups";
 import { trickPath } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
@@ -67,20 +67,22 @@ const NumberKeys = ({
   <View className="-m-1 flex-row flex-wrap">
     {topics.map((topic) => {
       const label = labelOf(topic);
-      const share = (100 / (large ? 8 : 4)) * (label.length > 4 ? 2 : 1);
+      const isLong = label.length > 4;
       return (
         <View
           key={topic.name}
-          className="p-1"
-          style={{ width: `${share.toString()}%` as `${number}%` }}
+          className={cn(
+            "p-1",
+            large ? (isLong ? "w-1/4" : "w-1/8") : isLong ? "w-1/2" : "w-1/4",
+          )}
         >
           <TopicLink
             topic={topic}
             score={best?.[topic.id]}
             className="h-[50px] items-center justify-center rounded-[14px] border-[1.5px] border-line bg-card active:scale-[0.98]"
           >
-            <Text className="text-[19px] leading-6 font-bold">{label}</Text>
-            <View className="absolute right-1 top-1">
+            <Text className="font-bold text-[19px] leading-6">{label}</Text>
+            <View className="absolute top-1 right-1">
               <DoneMark score={best?.[topic.id]} size={16} />
             </View>
           </TopicLink>
@@ -114,7 +116,7 @@ const TrickRow = ({ topic, score }: TopicProps) => {
       score={score}
       className="min-h-[46px] flex-row items-center gap-2 px-3 py-1.5"
     >
-      <Text className="flex-1 leading-5 font-medium">{labelOf(topic)}</Text>
+      <Text className="flex-1 font-medium leading-5">{labelOf(topic)}</Text>
       <Maths
         size={Math.min(16, (room * 0.52) / widthOf(topic.example))}
         weight={700}
@@ -180,7 +182,6 @@ const ConceptRow = ({
   score,
   large,
 }: TopicProps & { large?: boolean }) => {
-  const colors = useColors();
   const { width } = useWindowDimensions();
   const room = large ? Math.min(width, 1280) - 557 : 0;
   return (
@@ -193,7 +194,7 @@ const ConceptRow = ({
       )}
     >
       <View className="flex-1 gap-0.5">
-        <Text className="leading-5 font-semibold">{labelOf(topic)}</Text>
+        <Text className="font-semibold leading-5">{labelOf(topic)}</Text>
         {!!topic.inside && (
           <Text className="text-sm leading-[18px] text-soft">
             {topic.inside}
@@ -206,7 +207,12 @@ const ConceptRow = ({
         </Maths>
       )}
       <DoneMark score={score} size={large ? 24 : 20} />
-      <ChevronRight size={18} strokeWidth={2.4} color={colors.soft} />
+      <Icon
+        as={ChevronRight}
+        size={18}
+        strokeWidth={2.4}
+        className="text-soft"
+      />
     </TopicLink>
   );
 };
@@ -217,20 +223,18 @@ export interface Twin {
   onPress: () => void;
 }
 
-const INK = "#121014";
-
 const TwinLink = ({ label, count, onPress }: Twin) => (
   <Pressable
     role="button"
     aria-label={`${label}, ${count.toString()} ${count === 1 ? "topic" : "topics"}`}
     onPress={onPress}
-    className="min-h-[48px] flex-row items-center gap-2 rounded-[14px] bg-strong py-2 pl-3.5 pr-2.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150 web:hover:opacity-80"
+    className="min-h-[48px] flex-row items-center gap-2 rounded-[14px] bg-strong py-2 pr-2.5 pl-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150 web:hover:opacity-80"
   >
-    <Text className="flex-1 leading-5 text-onstrong font-semibold">
+    <Text className="flex-1 font-semibold leading-5 text-onstrong">
       {label}
     </Text>
     <Text className="text-[15px] text-onstrong">{count}</Text>
-    <ChevronRight size={20} strokeWidth={2.4} color={INK} />
+    <Icon as={ChevronRight} size={20} strokeWidth={2.4} className="text-ink" />
   </Pressable>
 );
 
@@ -253,7 +257,7 @@ export const Topics = ({
             role="heading"
             aria-level={large ? 2 : 3}
             className={cn(
-              "px-1 leading-5 text-soft font-semibold",
+              "px-1 font-semibold leading-5 text-soft",
               !large && "text-[15px]",
             )}
           >

@@ -109,7 +109,7 @@ export default function ParentEmailScreen() {
         >
           <Text className="text-lg leading-7">
             We sent a 6-digit code to{" "}
-            <Text className="text-lg font-bold">{first ? next : email}</Text>.
+            <Text className="font-bold text-lg">{first ? next : email}</Text>.
             {!first && " After it, we’ll send one to the new address."}
           </Text>
         </CodeStep>
@@ -120,7 +120,7 @@ export default function ParentEmailScreen() {
     <PlainPage title="Change Parent’s Email" parent={ACCOUNT}>
       <Text className="text-lg leading-7">
         We’ll first email a code to{" "}
-        <Text className="text-lg font-bold">{current}</Text>. Can’t open that
+        <Text className="font-bold text-lg">{current}</Text>. Can’t open that
         email anymore?{" "}
         <Link href="/support">
           <Text className="text-lg leading-7 underline">Contact us</Text>

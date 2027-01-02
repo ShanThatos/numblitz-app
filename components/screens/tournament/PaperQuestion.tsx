@@ -53,24 +53,11 @@ const PaperChoices = ({
             onPress={() => {
               dispatch({ type: "choose", index, letter });
             }}
-            className={cn(
-              "min-h-11 flex-row items-center gap-1.5 rounded-xl border-2 border-blank px-1 py-1 active:opacity-60",
-              isSelected && "border-tick",
-            )}
+            className="group min-h-11 flex-row items-center gap-1.5 rounded-xl border-2 border-blank px-1 py-1 active:opacity-60 aria-checked:border-tick"
             style={{ width: Math.floor(width / inRow - GAP) }}
           >
-            <View
-              className={cn(
-                "h-7 w-7 items-center justify-center rounded-lg bg-blank",
-                isSelected && "bg-strong",
-              )}
-            >
-              <Text
-                className={cn(
-                  "text-[15px] font-semibold web:select-none",
-                  isSelected && "text-onstrong",
-                )}
-              >
+            <View className="size-7 items-center justify-center rounded-lg bg-blank group-aria-checked:bg-strong">
+              <Text className="font-semibold text-[15px] group-aria-checked:text-onstrong web:select-none">
                 {letter}
               </Text>
             </View>
@@ -162,7 +149,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
     <>
       <Text
         aria-label={`Question ${(index + 1).toString()}`}
-        className="w-9 text-right text-[15px] leading-[34px] font-semibold"
+        className="w-9 text-right font-semibold text-[15px] leading-[34px]"
       >
         {problem.estimate && "*"}
         {index + 1}.
@@ -171,7 +158,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
         <View className="flex-1 gap-1">
           <View className="min-h-[34px] justify-center">{question}</View>
           {problem.figure && (
-            <View className="items-center pb-3 pt-2">
+            <View className="items-center pt-2 pb-3">
               <FigureView figure={problem.figure} centered />
             </View>
           )}
@@ -188,7 +175,7 @@ export const PaperQuestion = memo(function PaperQuestion(props: QuestionProps) {
     </>
   );
   const className = cn(
-    "min-h-[54px] flex-row gap-2 rounded-xl py-2 pl-1.5 pr-2",
+    "min-h-[54px] flex-row gap-2 rounded-xl py-2 pr-2 pl-1.5",
     active && "bg-pale",
     hasChoices && "pb-3",
   );

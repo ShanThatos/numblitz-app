@@ -6,6 +6,7 @@ import { LETTERS } from "~/components/screens/quiz/Choices";
 import { MarkNumber, written } from "~/components/screens/results/Review";
 import { TimeChart } from "~/components/screens/results/TimeChart";
 import { Solutions } from "~/components/screens/results/WorkedSteps";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
@@ -41,12 +42,12 @@ const Choices = ({ question }: { question: ReviewedQuestion }) => {
           <View key={letter} className="flex-row items-center gap-2.5">
             <View
               className={cn(
-                "h-7 w-7 items-center justify-center rounded-lg border border-line",
+                "size-7 items-center justify-center rounded-lg border border-line",
                 isRight && "border-transparent bg-good",
                 isPicked && !isRight && "border-transparent bg-bad",
               )}
             >
-              <Text className="text-[15px] font-semibold">{letter}</Text>
+              <Text className="font-semibold text-[15px]">{letter}</Text>
             </View>
             <View className="shrink">
               <ProblemText size={17}>{text}</ProblemText>
@@ -65,7 +66,6 @@ const Choices = ({ question }: { question: ReviewedQuestion }) => {
 
 const TrickLink = ({ trick }: { trick: MissedTrick }) => {
   const router = useRouter();
-  const colors = useColors();
   return (
     <Pressable
       role="link"
@@ -74,10 +74,10 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
         router.push(trickPath(trick));
       }}
     >
-      <Text numberOfLines={1} className="shrink text-[15px] font-semibold">
+      <Text numberOfLines={1} className="shrink font-semibold text-[15px]">
         Learn the Trick: {trick.title}
       </Text>
-      <ChevronRight size={18} strokeWidth={2.4} color={colors.fg} />
+      <Icon as={ChevronRight} size={18} strokeWidth={2.4} className="text-fg" />
     </Pressable>
   );
 };
@@ -165,14 +165,14 @@ const QuestionRow = memo(function QuestionRow({
         <View className="w-5">
           {opens && (
             <Turn on={isOpen}>
-              <ChevronDown size={20} color={colors.fg} />
+              <Icon as={ChevronDown} size={20} className="text-fg" />
             </Turn>
           )}
         </View>
       </Pressable>
       {opens && (
         <Drawer open={isOpen}>
-          <View className="gap-4 px-3.5 pb-4 pt-1">
+          <View className="gap-4 px-3.5 pt-1 pb-4">
             {exact !== undefined && <Text>{rangeText(exact)}</Text>}
             {problem.choices && <Choices question={question} />}
             {solutions && (
@@ -215,7 +215,7 @@ export function WholeTest({
       {reached > 0 && time !== undefined && (
         <View className="gap-2.5">
           <View className="flex-row items-baseline justify-between gap-3">
-            <Text role="heading" aria-level={2} className="text-xl font-bold">
+            <Text role="heading" aria-level={2} className="font-bold text-xl">
               Your Time: {clock(time)}
             </Text>
             <Text className="text-[15px] text-soft">
@@ -231,7 +231,7 @@ export function WholeTest({
         </View>
       )}
       <View className="gap-3">
-        <Text role="heading" aria-level={2} className="text-xl font-bold">
+        <Text role="heading" aria-level={2} className="font-bold text-xl">
           {title}
         </Text>
         <Tabs<Shown>

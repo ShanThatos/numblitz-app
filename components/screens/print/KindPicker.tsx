@@ -1,6 +1,5 @@
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
-import useWideScreen from "~/hooks/use-wide-screen";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Check } from "lucide-react-native";
 import { Pressable, View } from "react-native";
@@ -20,13 +19,11 @@ export const KindPicker = ({
   value: PrintKind;
   onChange: (kind: PrintKind) => void;
 }) => {
-  const wide = useWideScreen();
-  const colors = useColors();
   return (
     <View
       role="radiogroup"
       aria-label="What to print"
-      className={wide ? "flex-row gap-3" : "gap-2.5"}
+      className="gap-2.5 wide:flex-row wide:gap-3"
     >
       {KINDS.map(({ key, title, note }) => {
         const isPicked = key === value;
@@ -39,23 +36,21 @@ export const KindPicker = ({
               onChange(key);
             }}
             className={cn(
-              "min-h-[62px] flex-row items-center gap-3 rounded-[18px] border-2 px-3.5 py-2.5 active:opacity-70",
-              wide && "flex-1",
-              isPicked ? "border-strong bg-pale" : "border-line bg-card",
+              "group min-h-[62px] flex-row items-center gap-3 rounded-[18px] border-2 border-line bg-card px-3.5 py-2.5 active:opacity-70 aria-checked:border-strong aria-checked:bg-pale wide:flex-1",
             )}
           >
-            <View
-              className={cn(
-                "h-6 w-6 items-center justify-center rounded-full border-2",
-                isPicked ? "border-strong bg-strong" : "border-soft",
-              )}
-            >
+            <View className="size-6 items-center justify-center rounded-full border-2 border-soft group-aria-checked:border-strong group-aria-checked:bg-strong">
               {isPicked && (
-                <Check size={15} strokeWidth={3.5} color={colors.onstrong} />
+                <Icon
+                  as={Check}
+                  size={15}
+                  strokeWidth={3.5}
+                  className="text-onstrong"
+                />
               )}
             </View>
             <View className="flex-1">
-              <Text className="text-[17px] font-semibold">{title}</Text>
+              <Text className="font-semibold text-[17px]">{title}</Text>
               <Text className="text-[15px] text-soft">{note}</Text>
             </View>
           </Pressable>

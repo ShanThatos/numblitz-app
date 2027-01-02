@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -16,7 +17,7 @@ import { ExampleCard, StepsCard } from "./WorkedCard";
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <View className="gap-3">
-    <Text role="heading" aria-level={2} className="text-xl font-bold">
+    <Text role="heading" aria-level={2} className="font-bold text-xl">
       {title}
     </Text>
     {children}
@@ -24,13 +25,12 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
 );
 
 const UseWhen = ({ reasons }: { reasons: string[] }) => {
-  const colors = useColors();
   return (
     <View className="gap-1.5 rounded-2xl border-2 border-coral bg-card px-3.5 py-3">
       <Text className="font-bold">Use It When</Text>
       {reasons.map((reason) => (
         <View key={reason} className="flex-row items-center gap-2">
-          <Check size={18} strokeWidth={3} color={colors.fg} />
+          <Icon as={Check} size={18} strokeWidth={3} className="text-fg" />
           <View className="flex-1">
             <MathText size={16}>{reason}</MathText>
           </View>

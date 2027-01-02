@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { cn } from "~/lib/utils";
 import { Modal, useWindowDimensions, View, ViewInstance } from "react-native";
-import { Animated } from "./animated";
 import { Backdrop, useOverPage } from "./motion";
 
 import type { SidePanelProps } from "./SidePanel";
@@ -105,7 +105,7 @@ export function SidePanel({
   const { width: screen } = useWindowDimensions();
   const width = Math.min(screen * 0.82, 340);
   const [held, setHeld] = useState<number | null>(null);
-  const { isThere, isIn, moves } = useOverPage(open || held !== null);
+  const { isThere, isIn } = useOverPage(open || held !== null);
   const [pageView, setPageView] = useState<ViewInstance | null>(null);
   const [panelView, setPanelView] = useState<ViewInstance | null>(null);
 
@@ -136,7 +136,7 @@ export function SidePanel({
   });
 
   const out = held ?? (isIn ? width : 0);
-  const now = held === null ? moves : { ...moves, transitionDuration: 0 };
+  const followsFinger = held !== null && "transition-none";
   return (
     <>
       <View ref={setPageView} className="flex-1">
@@ -146,22 +146,17 @@ export function SidePanel({
         <View ref={setPanelView} className="flex-1">
           <Backdrop
             isIn={isIn}
-            moves={now}
+            className={cn(followsFinger)}
             label={closeLabel}
             onPress={onClose}
-            opacity={out / width}
+            style={{ opacity: out / width }}
           />
-          <Animated.View
-            style={{
-              width,
-              height: "100%",
-              transform: [{ translateX: out - width }],
-              transitionProperty: "transform",
-              ...now,
-            }}
+          <View
+            className={cn("h-full transition-transform move", followsFinger)}
+            style={{ width, transform: [{ translateX: out - width }] }}
           >
             {children}
-          </Animated.View>
+          </View>
         </View>
       </Modal>
     </>

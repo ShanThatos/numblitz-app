@@ -19,13 +19,11 @@ const Number = ({ number, small }: { number: number; small?: boolean }) => (
   <View
     className={cn(
       "items-center justify-center bg-coral",
-      small
-        ? "h-[26px] w-[26px] rounded-[9px]"
-        : "h-[30px] w-[30px] rounded-[10px]",
+      small ? "size-[26px] rounded-[9px]" : "size-[30px] rounded-[10px]",
     )}
   >
     <Text
-      className={cn("text-ink font-bold", small && "text-[15px] leading-5")}
+      className={cn("font-bold text-ink", small && "text-[15px] leading-5")}
     >
       {number}
     </Text>

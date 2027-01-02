@@ -67,13 +67,13 @@ const Result = ({
           prefetchTrick(trick.name);
         }}
         className={cn(
-          "flex-row items-center gap-2.5 rounded-[18px] border-[1.5px] py-3.5 pl-4 pr-3 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
+          "flex-row items-center gap-2.5 rounded-[18px] border-[1.5px] py-3.5 pr-3 pl-4 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
           first ? "border-coral bg-coral" : "border-line bg-card",
         )}
       >
         <View className="flex-1 gap-[5px]">
           <Text
-            className="text-xl leading-6 tracking-tight font-bold"
+            className="font-bold text-xl leading-6 tracking-tight"
             style={{ color }}
           >
             {trick.title}

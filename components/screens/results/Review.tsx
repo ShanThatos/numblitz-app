@@ -3,12 +3,12 @@ import { useSolutions } from "~/api/steps";
 import { MathProblem } from "~/api/types";
 import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
+import { Icon } from "~/components/ui/Icon";
 import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { rangeText } from "~/lib/answers";
 import { wrongDigits } from "~/lib/quiz/feedback";
 import { Mark } from "~/lib/quiz/grade";
-import { useColors } from "~/lib/theme";
 import { Solution } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
@@ -37,7 +37,7 @@ export const MarkNumber = ({
       MARK_COLORS[mark],
     )}
   >
-    <Text className="text-[15px] font-bold">
+    <Text className="font-bold text-[15px]">
       {star && "*"}
       {number}
     </Text>
@@ -81,7 +81,7 @@ const Digits = ({
         key={i}
         className={cn("w-5 items-center rounded-md", isWrong && "bg-bad")}
       >
-        <Text className="text-2xl font-bold">{text || " "}</Text>
+        <Text className="font-bold text-2xl">{text || " "}</Text>
       </View>
     ))}
   </View>
@@ -126,7 +126,7 @@ const Mistake = ({
       )}
       <Line label="You">
         {mark === "skipped" ? (
-          <Text className="text-lg font-medium">No answer</Text>
+          <Text className="font-medium text-lg">No answer</Text>
         ) : digits ? (
           <Digits
             digits={digits.map(({ given, isWrong }) => ({
@@ -185,7 +185,6 @@ export function Review({
   marks,
   times,
 }: ReviewProps) {
-  const colors = useColors();
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<number | "right">();
   const showRight = open === "right";
@@ -209,7 +208,7 @@ export function Review({
     <View className="gap-5">
       {!!mistakes.length && (
         <View className="gap-2.5">
-          <Text role="heading" aria-level={2} className="text-xl font-bold">
+          <Text role="heading" aria-level={2} className="font-bold text-xl">
             Problems You Missed
           </Text>
           {shown.map((i, at) => (
@@ -252,11 +251,11 @@ export function Review({
               toggle("right");
             }}
           >
-            <Text className="text-[17px] font-bold">
+            <Text className="font-bold text-[17px]">
               {right.length} right {right.length === 1 ? "answer" : "answers"}
             </Text>
             <Turn on={showRight}>
-              <ChevronDown size={24} color={colors.fg} />
+              <Icon as={ChevronDown} size={24} className="text-fg" />
             </Turn>
           </Pressable>
           <Drawer open={showRight}>

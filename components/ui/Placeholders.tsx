@@ -46,7 +46,7 @@ export const StepsPlaceholder = () => (
             key={i}
             className="h-[76px] flex-row items-center gap-3 border-t border-line px-4"
           >
-            <View className="h-[30px] w-[30px] rounded-[10px] bg-pale" />
+            <View className="size-[30px] rounded-[10px] bg-pale" />
             <View className="flex-1 gap-2.5">
               <Bar className="w-4/5" />
               <Bar className="w-1/2" />

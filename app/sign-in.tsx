@@ -65,7 +65,7 @@ export default function SignInScreen() {
           }}
         >
           <Text className="text-lg leading-7">
-            Sent to <Text className="text-lg font-bold">{sent.to.email}</Text>.
+            Sent to <Text className="font-bold text-lg">{sent.to.email}</Text>.
           </Text>
         </CodeStep>
       </PlainPage>

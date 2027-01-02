@@ -39,10 +39,10 @@ export function SectionBar() {
         <View className="mx-auto h-[76px] w-full max-w-[1280px] flex-row items-center gap-2.5 px-9">
           <Logo size={36} />
           <View>
-            <Text className="text-2xl leading-7 tracking-tight text-ink font-bold">
+            <Text className="font-bold text-2xl leading-7 tracking-tight text-ink">
               NumBlitz
             </Text>
-            <Text className="text-[13px] leading-4 text-ink font-medium">
+            <Text className="font-medium text-[13px] leading-4 text-ink">
               Competition Math
             </Text>
           </View>
@@ -73,7 +73,7 @@ export function SectionBar() {
           </View>
           <View className="ml-auto flex-1 flex-row items-center justify-end gap-3">
             <SearchLink className="h-[50px] max-w-[300px] flex-1" />
-            <AccountButton color={colors.ink} />
+            <AccountButton iconClassName="text-ink" />
           </View>
         </View>
       </View>
@@ -113,7 +113,7 @@ export function SectionBar() {
                 <Text
                   className={cn(
                     "text-[13px] leading-[17px]",
-                    isHere ? "font-bold" : "text-soft font-medium",
+                    isHere ? "font-bold" : "font-medium text-soft",
                   )}
                 >
                   {name}

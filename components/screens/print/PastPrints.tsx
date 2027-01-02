@@ -5,12 +5,11 @@ import { useTricks } from "~/api/tricks";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
-import { ComeIntoView, Tint } from "~/components/ui/motion";
+import { ComeIntoView } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Trash2 } from "lucide-react-native";
-import { Alert, Platform, StyleSheet, View } from "react-native";
+import { Alert, Platform, View } from "react-native";
 import { AllPrints } from "./AllPrints";
 import { detailsOf, FileButtons, kindOf, nameOf } from "./PrintInfo";
 import { NewPrintState } from "./use-new-print";
@@ -24,7 +23,6 @@ const PrintRow = ({
   isMaking: boolean;
   onOpen: () => void;
 }) => {
-  const colors = useColors();
   const { data: tricks } = useTricks();
   const [isAsking, setIsAsking] = useState(false);
   const remove = useDeletePrints();
@@ -47,10 +45,10 @@ const PrintRow = ({
     ]);
   };
   return (
-    <View className="gap-2 py-3 pl-4 pr-3">
+    <View className="gap-2 py-3 pr-3 pl-4">
       <View className="flex-row items-start gap-2">
         <View className="flex-1">
-          <Text className="text-[17px] font-semibold">
+          <Text className="font-semibold text-[17px]">
             {nameOf(print, tricks)}
           </Text>
           <Text className="text-[15px] text-soft">
@@ -60,9 +58,9 @@ const PrintRow = ({
         <IconButton
           icon={Trash2}
           label={`Delete ${kind} ${testCode(print)}`}
-          color={colors.soft}
+          iconClassName="text-soft"
           disabled={isMaking}
-          className={cn("-mr-1 -mt-1.5", isMaking && "opacity-0")}
+          className={cn("-mt-1.5 -mr-1", isMaking && "opacity-0")}
           onPress={askToDelete}
         />
       </View>
@@ -107,16 +105,17 @@ const PrintRows = ({
   prints: PrintSummary[];
   latest: NewPrintState;
 }) => {
-  const colors = useColors();
   return (
     <View className="overflow-hidden rounded-[18px] border border-line bg-card">
       {prints.map((print, i) => {
         const isMarked = print.id === marked?.id;
         return (
           <View key={print.id} className={i ? "border-t border-line" : ""}>
-            <Tint
-              color={isMarked ? colors.pale : colors.card}
-              style={StyleSheet.absoluteFill}
+            <View
+              className={cn(
+                "absolute inset-0 transition-colors duration-250",
+                isMarked ? "bg-pale" : "bg-card",
+              )}
             />
             <ComeIntoView when={!print.id}>
               <PrintRow
@@ -152,7 +151,7 @@ export const PastPrints = ({
   if (!prints.length && !isAllOpen) return null;
   return (
     <View className="gap-2.5 pt-2">
-      <Text role="heading" aria-level={2} className="text-xl font-bold">
+      <Text role="heading" aria-level={2} className="font-bold text-xl">
         Your Prints
       </Text>
       <PrintRows prints={prints.slice(0, SHOWN)} latest={latest} />

@@ -1,5 +1,6 @@
 import { ComponentType, ReactNode, useState } from "react";
 import { Maths } from "~/components/math/Maths";
+import { Icon } from "~/components/ui/Icon";
 import { Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import {
@@ -13,13 +14,12 @@ import {
   SQUARES,
 } from "~/lib/charts";
 import { DECIMAL_FAMILIES, decimalOf, percentOf } from "~/lib/decimals";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
 const Heading = ({ children }: { children: string }) => (
-  <Text role="heading" aria-level={2} className="text-lg font-bold">
+  <Text role="heading" aria-level={2} className="font-bold text-lg">
     {children}
   </Text>
 );
@@ -64,7 +64,6 @@ const Cards = ({
 const COLUMNS = ["fractions", "decimals", "percents"] as const;
 
 function FractionChart() {
-  const colors = useColors();
   const [covered, setCovered] = useState<number | null>(null);
   const [peeked, setPeeked] = useState<string[]>([]);
   const [open, setOpen] = useState<string>();
@@ -81,17 +80,9 @@ function FractionChart() {
               setCovered(covered === i ? null : i);
               setPeeked([]);
             }}
-            className={cn(
-              "h-11 flex-1 items-center justify-center rounded-xl border-[1.5px] border-line bg-card active:opacity-70",
-              covered === i && "border-strong bg-strong",
-            )}
+            className="group h-11 flex-1 items-center justify-center rounded-xl border-[1.5px] border-line bg-card active:opacity-70 aria-pressed:border-strong aria-pressed:bg-strong"
           >
-            <Text
-              className={cn(
-                "text-center text-sm leading-[15px] font-medium",
-                covered === i && "text-onstrong",
-              )}
-            >
+            <Text className="text-center font-medium text-sm leading-[15px] group-aria-pressed:text-onstrong">
               {`Cover\n${column}`}
             </Text>
           </Pressable>
@@ -112,7 +103,7 @@ function FractionChart() {
               >
                 <Heading>{name}</Heading>
                 <Turn on={isOpen}>
-                  <ChevronDown size={22} color={colors.fg} />
+                  <Icon as={ChevronDown} size={22} className="text-fg" />
                 </Turn>
               </Pressable>
             ) : (
@@ -156,7 +147,7 @@ function FractionChart() {
                                 aria-label="Covered. Press to look."
                                 className="h-9 w-[70%] items-center justify-center rounded-lg bg-pale"
                               >
-                                <Text className="text-soft font-bold">?</Text>
+                                <Text className="font-bold text-soft">?</Text>
                               </View>
                             ) : (
                               <Maths size={i ? 19 : 22} weight={i ? 400 : 700}>
@@ -197,7 +188,7 @@ const Primes = () => (
       <View key={ten} className="h-[46px] flex-row items-center">
         <Text className="w-16 pl-3.5 text-[15px] text-soft">{ten}</Text>
         {[0, 1, 2, 3].map((i) => (
-          <Text key={i} className="flex-1 text-xl font-bold">
+          <Text key={i} className="flex-1 font-bold text-xl">
             {primes[i] ?? ""}
           </Text>
         ))}
@@ -222,10 +213,10 @@ const Divisibility = () => (
       {DIVISIBILITY.map(([divisor, rule, remainder]) => (
         <View
           key={divisor}
-          className="min-h-[54px] flex-row items-center gap-3 py-1.5 pl-2 pr-3"
+          className="min-h-[54px] flex-row items-center gap-3 py-1.5 pr-3 pl-2"
         >
-          <View className="h-[42px] w-[42px] items-center justify-center rounded-[10px] bg-coral">
-            <Text className="text-[19px] text-ink font-bold">{divisor}</Text>
+          <View className="size-[42px] items-center justify-center rounded-[10px] bg-coral">
+            <Text className="font-bold text-[19px] text-ink">{divisor}</Text>
           </View>
           <Text className="flex-1 leading-[21px]">{rule}</Text>
           {remainder && (
@@ -255,7 +246,7 @@ const Counting = () => (
               key={j}
               className={cn(
                 "flex-1 text-center",
-                i ? "text-[19px] font-bold" : "text-[15px] font-medium",
+                i ? "font-bold text-[19px]" : "font-medium text-[15px]",
               )}
             >
               {cell}

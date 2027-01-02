@@ -28,13 +28,13 @@ export default function TournamentReviewScreen() {
     >
       <View className="flex-1 bg-page" style={{ paddingTop: insets.top }}>
         <PageScroll className="flex-1">
-          <View className="mx-auto w-full max-w-[640px] gap-5 px-4 pb-10 pt-2">
+          <View className="mx-auto w-full max-w-[640px] gap-5 px-4 pt-2 pb-10">
             <View className="-ml-2 flex-row items-center gap-1">
               <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
               <Text
                 role="heading"
                 aria-level={1}
-                className="text-[25px] leading-8 tracking-tight font-bold"
+                className="font-bold text-[25px] leading-8 tracking-tight"
               >
                 Your Test
               </Text>

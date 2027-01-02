@@ -19,7 +19,7 @@ import { Pressable, View } from "react-native";
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   <View className="gap-2.5">
-    <Text role="heading" aria-level={2} className="text-xl font-bold">
+    <Text role="heading" aria-level={2} className="font-bold text-xl">
       {title}
     </Text>
     {children}
@@ -50,7 +50,7 @@ const Row = ({
     )}
   >
     <View className="flex-1">
-      <Text className="text-[17px] font-semibold">{title}</Text>
+      <Text className="font-semibold text-[17px]">{title}</Text>
       <Text className="text-[15px] leading-[21px] text-soft">{note}</Text>
     </View>
     {children}
@@ -85,7 +85,7 @@ const Danger = ({
           setIsAsking(true);
         }}
       >
-        <Text className="text-alert font-semibold">{action}</Text>
+        <Text className="font-semibold text-alert">{action}</Text>
       </Pressable>
     );
   }

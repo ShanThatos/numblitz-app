@@ -1,10 +1,10 @@
 import { memo, useMemo } from "react";
+import { Colors, LIGHT } from "~/lib/colors";
 import { Figure, FigureColor } from "~/lib/figure";
 import { Drawing, layoutFigure } from "~/lib/figure/layout";
 import { toPath } from "~/lib/latex/layout";
-import { Colors, tileColors, useColors } from "~/lib/theme";
+import { useColors, useIsDark } from "~/lib/theme";
 import { cn } from "~/lib/utils";
-import { useColorScheme } from "nativewind";
 import { View } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
 import { MathText } from "./MathText";
@@ -44,8 +44,8 @@ export const FigureView = memo(function FigureView({
   maxHeight?: number;
 }) {
   const modeColors = useColors();
-  const colors = onTile ? tileColors : modeColors;
-  const isDark = useColorScheme().colorScheme === "dark" && !onTile;
+  const colors = onTile ? LIGHT : modeColors;
+  const isDark = useIsDark() && !onTile;
   const drawing = useMemo(() => readFigure(figure), [figure]);
   if (!drawing) return <MathText>{figure.about}</MathText>;
   const { width, height, strokes, labels } = drawing;

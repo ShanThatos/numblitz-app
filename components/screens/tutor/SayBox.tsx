@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { IconButton } from "~/components/ui/IconButton";
-import { fontFamily, Text } from "~/components/ui/Text";
+import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
 import { choosePhoto, Photo } from "~/lib/photo";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { ArrowUp, ImagePlus, X } from "lucide-react-native";
 import { Image, Platform, View } from "react-native";
@@ -27,7 +26,6 @@ export function SayBox({
   /** Gives whether it worked. Otherwise the words stay in the box. */
   onSay: (text: string, photo: Photo | null) => Promise<boolean>;
 }) {
-  const colors = useColors();
   const [text, setText] = useState("");
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [isBroken, setIsBroken] = useState(false);
@@ -80,7 +78,7 @@ export function SayBox({
               source={{ uri: `data:${photo.type};base64,${photo.data}` }}
               aria-label="Your photo"
               resizeMode="cover"
-              className="h-20 w-20 rounded-xl border border-line"
+              className="size-20 rounded-xl border border-line"
             />
             <IconButton
               icon={X}
@@ -103,15 +101,8 @@ export function SayBox({
             multiline
             aria-label="Your message"
             placeholder={placeholder}
-            placeholderTextColor={colors.soft}
-            className="flex-1 py-[10px] web:outline-none"
-            style={{
-              color: colors.fg,
-              fontFamily: fontFamily(400),
-              fontSize: 17,
-              lineHeight: 24,
-              height: Math.min(MOST_HEIGHT, Math.max(44, height)),
-            }}
+            className="flex-1 py-[10px] font-normal text-[17px] leading-[24px] text-fg placeholder:text-soft web:outline-none"
+            style={{ height: Math.min(MOST_HEIGHT, Math.max(44, height)) }}
             value={text}
             onChangeText={(next) => {
               // It grows with the text, and shrinks only once it is empty.
@@ -133,7 +124,7 @@ export function SayBox({
           <IconButton
             icon={ArrowUp}
             label="Send"
-            color={colors.onstrong}
+            iconClassName="text-onstrong"
             disabled={!canSend}
             className={cn("rounded-[18px] bg-strong", !canSend && "opacity-40")}
             onPress={() => void send()}

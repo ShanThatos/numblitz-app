@@ -27,7 +27,7 @@ export const TimeLeft = ({
 
   const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
   return (
-    <Text role="timer" className="text-[19px] text-ink font-bold">
+    <Text role="timer" className="font-bold text-[19px] text-ink">
       {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, "0")}
     </Text>
   );

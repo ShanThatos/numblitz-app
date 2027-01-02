@@ -108,7 +108,7 @@ export default function Root({
   );
 }
 
-// Must match lib/theme.ts.
+// Must match lib/theme.tsx.
 const showSavedColors = `
 try {
   var mode = localStorage.getItem("color-mode");

@@ -10,7 +10,6 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { membershipDay } from "~/lib/membership";
-import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
 function Choice<T extends string | number>({
@@ -26,7 +25,7 @@ function Choice<T extends string | number>({
 }) {
   return (
     <View className="gap-1.5">
-      <Text className="text-[17px] font-semibold">{label}</Text>
+      <Text className="font-semibold text-[17px]">{label}</Text>
       <View
         role="radiogroup"
         aria-label={label}
@@ -40,17 +39,9 @@ function Choice<T extends string | number>({
             onPress={() => {
               onChange(option);
             }}
-            className={cn(
-              "h-11 flex-1 items-center justify-center rounded-xl px-2 active:opacity-70",
-              value === option && "bg-strong",
-            )}
+            className="group h-11 flex-1 items-center justify-center rounded-xl px-2 active:opacity-70 aria-checked:bg-strong"
           >
-            <Text
-              className={cn(
-                "text-[15px] font-semibold",
-                value === option && "text-onstrong",
-              )}
-            >
+            <Text className="font-semibold text-[15px] group-aria-checked:text-onstrong">
               {name}
             </Text>
           </Pressable>

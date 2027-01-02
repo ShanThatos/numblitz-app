@@ -29,7 +29,7 @@ export function ChatNames({ shown, onNew, onChoose, onClear }: ChatNamesProps) {
           <View className="px-2">
             {byAge(data).map(({ name, chats }) => (
               <View key={name} className="pt-3">
-                <Text className="px-3 pb-1 text-[13px] text-soft font-semibold">
+                <Text className="px-3 pb-1 font-semibold text-[13px] text-soft">
                   {name}
                 </Text>
                 {chats.map(({ id, title }) => {

@@ -2,7 +2,6 @@ import { Problem } from "~/components/screens/tournament/Problem";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { ALL_GRADES } from "~/lib/tournament";
-import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
 export function StudentFields({
@@ -35,7 +34,7 @@ export function StudentFields({
       />
       <Problem>{missing === "name" ? "Add a name." : ""}</Problem>
       <View className="gap-1.5">
-        <Text className="text-[17px] font-semibold">Grade</Text>
+        <Text className="font-semibold text-[17px]">Grade</Text>
         <View role="radiogroup" aria-label="Grade" className="flex-row gap-1.5">
           {ALL_GRADES.map((value) => (
             <Pressable
@@ -45,19 +44,9 @@ export function StudentFields({
               onPress={() => {
                 onChangeGrade(value);
               }}
-              className={cn(
-                "h-12 flex-1 items-center justify-center rounded-xl border active:opacity-70",
-                grade === value
-                  ? "border-strong bg-strong"
-                  : "border-line bg-card",
-              )}
+              className="group h-12 flex-1 items-center justify-center rounded-xl border border-line bg-card active:opacity-70 aria-checked:border-strong aria-checked:bg-strong"
             >
-              <Text
-                className={cn(
-                  "text-[17px] font-semibold",
-                  grade === value && "text-onstrong",
-                )}
-              >
+              <Text className="font-semibold text-[17px] group-aria-checked:text-onstrong">
                 {value}
               </Text>
             </Pressable>

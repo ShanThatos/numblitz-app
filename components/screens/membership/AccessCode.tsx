@@ -42,7 +42,7 @@ export const AccessCode = ({
           setIsOpen(true);
         }}
       >
-        <Text className="underline font-semibold">Have a Membership Code?</Text>
+        <Text className="font-semibold underline">Have a Membership Code?</Text>
       </Pressable>
     );
   }

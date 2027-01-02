@@ -1,7 +1,6 @@
 import { LearnTab } from "~/api/tricks";
 import { Text } from "~/components/ui/Text";
-import { cn } from "~/lib/utils";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 export const LEARN_TABS: LearnTab[] = ["mental", "concepts", "problems"];
 
@@ -15,44 +14,31 @@ export const LearnTabs = ({
   tabs,
   selected,
   onSelect,
-  wide,
 }: {
   tabs: LearnTab[];
   selected: LearnTab;
   onSelect: (tab: LearnTab) => void;
-  wide?: boolean;
 }) => {
-  const narrow = useWindowDimensions().width < 375;
   return (
     <View role="tablist" className="flex-row items-end gap-1">
-      {tabs.map((tab) => {
-        const isHere = tab === selected;
-        return (
-          <Pressable
-            key={tab}
-            role="tab"
-            aria-selected={isHere}
-            onPress={() => {
-              onSelect(tab);
-            }}
-            className={cn(
-              "items-center justify-center rounded-t-[14px] active:opacity-70",
-              wide ? "px-6" : narrow ? "grow px-1" : "grow px-2",
-              isHere ? "h-[50px] bg-page" : "h-[46px] bg-key",
-            )}
+      {tabs.map((tab) => (
+        <Pressable
+          key={tab}
+          role="tab"
+          aria-selected={tab === selected}
+          onPress={() => {
+            onSelect(tab);
+          }}
+          className="group h-[46px] grow items-center justify-center rounded-t-[14px] bg-key px-2 active:opacity-70 aria-selected:h-[50px] aria-selected:bg-page wide:grow-0 wide:px-6 narrow:px-1"
+        >
+          <Text
+            numberOfLines={1}
+            className="font-semibold text-[15px] text-ink group-aria-selected:font-bold group-aria-selected:text-fg wide:text-[17px] narrow:text-[13px]"
           >
-            <Text
-              numberOfLines={1}
-              className={cn(
-                wide ? "text-[17px]" : narrow ? "text-[13px]" : "text-[15px]",
-                isHere ? "font-bold" : "text-ink font-semibold",
-              )}
-            >
-              {TAB_NAMES[tab]}
-            </Text>
-          </Pressable>
-        );
-      })}
+            {TAB_NAMES[tab]}
+          </Text>
+        </Pressable>
+      ))}
     </View>
   );
 };

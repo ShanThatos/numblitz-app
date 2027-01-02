@@ -29,7 +29,6 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 
-const INK = "#121014";
 /** After these, only the student's own place is shown. */
 const SHOWN = 25;
 
@@ -62,14 +61,14 @@ const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
                 entry.you && "bg-pale",
               )}
             >
-              <Text className="min-w-[28px] text-[17px] font-bold">
+              <Text className="min-w-[28px] font-bold text-[17px]">
                 {entry.place}
               </Text>
               <Text className={cn("flex-1 text-[17px]", weight)}>
                 {entry.name}
                 {entry.you && " (you)"}
               </Text>
-              <Text className="text-[17px] font-bold">{entry.score}</Text>
+              <Text className="font-bold text-[17px]">{entry.score}</Text>
             </View>
           );
         })}
@@ -116,11 +115,11 @@ export default function TournamentResultsScreen() {
                 <IconButton
                   icon={X}
                   label="Close"
-                  color={INK}
+                  iconClassName="text-ink"
                   onPress={goBack}
                 />
                 {(isPractice || contest) && (
-                  <Text className="shrink pr-2.5 text-right text-ink font-semibold">
+                  <Text className="shrink pr-2.5 text-right font-semibold text-ink">
                     {contest
                       ? `${SUBJECTS[contest.subject]}, ${datesOf(contest)}`
                       : // The server writes "Number sense practice test".
@@ -134,16 +133,16 @@ export default function TournamentResultsScreen() {
                 <Text
                   role="heading"
                   aria-level={1}
-                  className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
+                  className="font-bold text-[80px] leading-[84px] tracking-tighter text-ink"
                 >
                   {review.score}
                 </Text>
                 <View className="pb-2">
-                  <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                  <Text className="font-medium text-[17px] leading-[23px] text-ink">
                     points
                   </Text>
                   {place !== undefined && grade !== undefined && (
-                    <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                    <Text className="font-medium text-[17px] leading-[23px] text-ink">
                       {ordinal(place)} of {sameGrade.length} in grade {grade}
                     </Text>
                   )}
@@ -174,7 +173,7 @@ export default function TournamentResultsScreen() {
         >
           {!review.out ? (
             <View className="gap-1 rounded-[18px] bg-pale p-4">
-              <Text className="text-[17px] font-semibold">
+              <Text className="font-semibold text-[17px]">
                 Results come out {dayAndHour(review.results_at)}
               </Text>
               <Text className="leading-[22px]">

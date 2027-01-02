@@ -10,13 +10,12 @@ import {
 } from "~/components/screens/search/SearchResults";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
-import { fontFamily, Text } from "~/components/ui/Text";
+import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
 import useDebounced from "~/hooks/use-debounced";
 import useGoBack from "~/hooks/use-go-back";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTypedText from "~/hooks/use-typed-text";
-import { useColors } from "~/lib/theme";
 import { trickPath } from "~/lib/trickPage";
 import { useRouter } from "expo-router";
 import { ChevronLeft, X } from "lucide-react-native";
@@ -41,7 +40,7 @@ const EXAMPLES = [
 
 const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
   <View className="gap-3.5">
-    <Text className="text-[19px] leading-[27px] font-semibold">
+    <Text className="font-semibold text-[19px] leading-[27px]">
       Type a problem to see which tricks work on it.
     </Text>
     <View className="flex-row flex-wrap gap-2">
@@ -65,7 +64,7 @@ const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
 
 const NothingFits = ({ problem }: { problem: string }) => (
   <View className="gap-2.5">
-    <Text role="heading" aria-level={2} className="text-[17px] font-semibold">
+    <Text role="heading" aria-level={2} className="font-semibold text-[17px]">
       No trick fits this one
     </Text>
     <View className="gap-1 rounded-[18px] bg-pale p-4">
@@ -81,7 +80,7 @@ const NothingFits = ({ problem }: { problem: string }) => (
 
 const NothingFound = ({ offline }: { offline: boolean }) => (
   <View className="gap-1 rounded-[18px] bg-pale p-4">
-    <Text className="text-[17px] font-semibold">
+    <Text className="font-semibold text-[17px]">
       {offline ? "Search isn’t working right now" : "Nothing found"}
     </Text>
     <Text className="leading-[22px]">
@@ -94,7 +93,6 @@ const NothingFound = ({ offline }: { offline: boolean }) => (
 
 export default function SearchScreen() {
   useStatusBar("page");
-  const colors = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const goBack = useGoBack("/");
@@ -180,7 +178,7 @@ export default function SearchScreen() {
         className="mx-auto w-full max-w-[680px] flex-1"
         style={{ paddingTop: insets.top }}
       >
-        <View className="flex-row items-center gap-1.5 py-3 pl-1 pr-3">
+        <View className="flex-row items-center gap-1.5 py-3 pr-3 pl-1">
           <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
           <View className="h-14 flex-1 flex-row items-center rounded-2xl border-2 border-tick bg-card pl-3.5">
             <TextBox
@@ -188,7 +186,6 @@ export default function SearchScreen() {
               autoFocus
               aria-label="Type a problem or a topic"
               placeholder="Type a problem or a topic"
-              placeholderTextColor={colors.soft}
               {...boxProps}
               onSelectionChange={({ nativeEvent: { selection } }) => {
                 setCursor(selection.end);
@@ -204,14 +201,9 @@ export default function SearchScreen() {
               returnKeyType="search"
               autoCapitalize="none"
               autoCorrect={false}
-              className="h-full min-w-0 flex-1 web:outline-none"
-              // Always the same: on iOS, a style that changes with the text
-              // makes the box lose letters that are typed quickly.
-              style={{
-                color: colors.fg,
-                fontFamily: fontFamily(600),
-                fontSize: 20,
-              }}
+              className="h-full min-w-0 flex-1 font-semibold text-[20px] text-fg placeholder:text-soft web:outline-none"
+              // Never one that depends on the text: on iOS the box would lose
+              // letters that are typed quickly.
             />
             <IconButton
               icon={X}

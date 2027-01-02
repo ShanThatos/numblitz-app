@@ -15,8 +15,6 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 
-const INK = "#121014";
-
 /** The score of a custom quiz, how each topic went, and every question with its solution. */
 export default function CustomQuizResultsScreen() {
   const { entry } = useLocalSearchParams<{ entry: string }>();
@@ -49,10 +47,10 @@ export default function CustomQuizResultsScreen() {
                 <IconButton
                   icon={X}
                   label="Close"
-                  color={INK}
+                  iconClassName="text-ink"
                   onPress={goBack}
                 />
-                <Text className="shrink pr-2.5 text-right text-ink font-semibold">
+                <Text className="shrink pr-2.5 text-right font-semibold text-ink">
                   Custom Quiz
                 </Text>
               </View>
@@ -60,15 +58,15 @@ export default function CustomQuizResultsScreen() {
                 <Text
                   role="heading"
                   aria-level={1}
-                  className="text-[80px] leading-[84px] tracking-tighter text-ink font-bold"
+                  className="font-bold text-[80px] leading-[84px] tracking-tighter text-ink"
                 >
                   {Math.round((review.right * 100) / all)}%
                 </Text>
                 <View className="pb-2">
-                  <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                  <Text className="font-medium text-[17px] leading-[23px] text-ink">
                     {review.right} right
                   </Text>
-                  <Text className="text-[17px] leading-[23px] text-ink font-medium">
+                  <Text className="font-medium text-[17px] leading-[23px] text-ink">
                     {review.missed
                       ? `${review.missed.toString()} missed`
                       : "Every one!"}
@@ -94,7 +92,7 @@ export default function CustomQuizResultsScreen() {
                 <Text
                   role="heading"
                   aria-level={2}
-                  className="text-xl font-bold"
+                  className="font-bold text-xl"
                 >
                   By Topic
                 </Text>

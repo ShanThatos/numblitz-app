@@ -5,14 +5,14 @@ import { FigureView } from "~/components/math/FigureView";
 import { ProblemText } from "~/components/math/ProblemText";
 import { Button } from "~/components/ui/Button";
 import { IconButton } from "~/components/ui/IconButton";
-import { Appear, Tint } from "~/components/ui/motion";
+import { Appear } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useQuestionSize from "~/hooks/use-question-size";
 import useStatusBar from "~/hooks/use-status-bar";
+import { INK } from "~/lib/colors";
 import { InputState } from "~/lib/quiz/input";
 import { quizReducer, startQuiz } from "~/lib/quiz/session";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { X } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
@@ -23,22 +23,19 @@ import { Hint, KeyHints, typingHints } from "./KeyHints";
 import { Keypad } from "./Keypad";
 import { TimeLeft } from "./TimeLeft";
 
-const INK = "#121014";
-
 const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
 
-const TRACK = "rgba(18,16,20,0.18)";
+const TRACK = "bg-[rgba(18,16,20,0.18)]";
 /** With more problems, a piece for each would be too thin to see. */
 const MOST_PIECES = 30;
 
 const Progress = ({ index, count }: { index: number; count: number }) => {
-  const colors = useColors();
   return count > MOST_PIECES ? (
     <View className="px-4" aria-hidden>
-      <View className="h-2.5 rounded" style={{ backgroundColor: TRACK }}>
+      <View className={cn("h-2.5 rounded-sm", TRACK)}>
         <View
-          className="h-full rounded bg-deep"
+          className="h-full rounded-sm bg-deep"
           style={{
             width: `${((index * 100) / count).toString()}%` as `${number}%`,
           }}
@@ -48,10 +45,12 @@ const Progress = ({ index, count }: { index: number; count: number }) => {
   ) : (
     <View className="flex-row gap-1 px-4" aria-hidden>
       {Array.from({ length: count }, (_, i) => (
-        <Tint
+        <View
           key={i}
-          color={i < index ? colors.deep : i === index ? colors.tile : TRACK}
-          style={{ height: 10, flex: 1, borderRadius: 4 }}
+          className={cn(
+            "h-[10px] flex-1 rounded-[4px] transition-colors duration-250",
+            i < index ? "bg-deep" : i === index ? "bg-tile" : TRACK,
+          )}
         />
       ))}
     </View>
@@ -189,7 +188,7 @@ export default function QuizView({
       {/* Quick, because a clock may be running. As wide as the page: a box that
           fits its words can be rounded down, and then they go on below it,
           under the answer. */}
-      <Appear key={index} from="right" duration={160} style={{ width: "100%" }}>
+      <Appear key={index} from="right" duration={160} className="w-full">
         <ProblemText
           size={(width) =>
             clamp(questionWidth / (width * 1.1), 26 * scale, 60 * scale)
@@ -219,7 +218,7 @@ export default function QuizView({
           </View>
         )}
         {problem.exact !== undefined && (
-          <Text className="pt-2 text-center text-[17px] text-ink font-medium">
+          <Text className="pt-2 text-center font-medium text-[17px] text-ink">
             Estimate: within 5% is right
           </Text>
         )}
@@ -274,9 +273,14 @@ export default function QuizView({
         style={{ paddingVertical: sideways ? 0 : 6 }}
       >
         <View className="w-24">
-          <IconButton icon={X} label="Leave" color={INK} onPress={onLeave} />
+          <IconButton
+            icon={X}
+            label="Leave"
+            iconClassName="text-ink"
+            onPress={onLeave}
+          />
         </View>
-        <Text className="text-[17px] text-ink font-semibold">
+        <Text className="font-semibold text-[17px] text-ink">
           {hasKeyboard && `${title}, `}
           {index + 1} of {problems.length}
         </Text>

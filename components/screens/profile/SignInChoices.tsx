@@ -12,7 +12,7 @@ export const SignInChoices = ({ to = ACCOUNT }: { to?: string }) => (
     <AppleSignInButton />
     <View className="self-center py-2">
       <Link href={signInFor(to)}>
-        <Text className="underline font-semibold">Continue with Email</Text>
+        <Text className="font-semibold underline">Continue with Email</Text>
       </Link>
     </View>
   </View>
