@@ -1,14 +1,12 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { profileQuery, useProfile } from "~/api/profile";
+import { Level } from "~/api/types";
 import { readJson } from "~/lib/check";
 import { supabase } from "~/lib/clients";
 import * as z from "zod/mini";
 
 import type { TrickSummary } from "~/api/tricks";
-
-export const Level = z.enum(["elementary", "middle"]);
-export type Level = z.infer<typeof Level>;
 
 /** Must match `GRADES` in lib/tournament. */
 const HIGHEST_ELEMENTARY = 5;

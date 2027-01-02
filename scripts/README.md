@@ -43,7 +43,7 @@ All of them run only when started by hand.
 The values of `ios-app-store.yml`:
 
 - `SUBMIT_VERSION` and `SUBMIT_BUILD` send that build to Apple's review. A version that still waits for its review is withdrawn for it.
-- `SUBMIT_NOTE` is the id of our note to the reviewers, which works once: see the migration `let_apples_reviewers_sign_in`.
+- `SUBMIT_NOTE` is the id of our note to the reviewers, which works once: a row of `private.review_notes`.
 - `SUBMIT_MEMBERSHIP` set to "1" has the subscription reviewed too. The version then waits after its approval until someone releases it.
 - `RELEASE` set to an approved version, such as "1.4.0", releases it. Only the account holder can take the approved subscription off sale.
 - `PROMOTE` set to "1" changes the promotional text of the live version, and of one that waits for its review.
