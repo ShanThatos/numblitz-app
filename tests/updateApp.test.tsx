@@ -66,17 +66,23 @@ test("covers a version that is too old, and leads to the App Store", async () =>
   expect(open).toHaveBeenCalledWith("https://apps.apple.com/app/id6737863219");
 });
 
+test("leads to the website where iOS is too old for the new version", async () => {
+  const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+  ask("1.6.0", "19.0");
+  await render(app());
+  await wait();
+  expect(title()).toBeNull();
+  screen.getByText("Update Your iPhone or iPad");
+  screen.getByText(/needs iOS 19 or later/);
+  await fireEvent.press(screen.getByText("Open the Website"));
+  expect(open).toHaveBeenCalledWith("https://numblitz.app");
+});
+
 test.each([
   [
     "the same version",
     () => {
       ask("1.5.1");
-    },
-  ],
-  [
-    "an iPhone that can't install the new one",
-    () => {
-      ask("1.6.0", "19.0");
     },
   ],
   [
