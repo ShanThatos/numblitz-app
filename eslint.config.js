@@ -49,7 +49,13 @@ module.exports = defineConfig([
       "tailwind/no-conflicting-classes": "error",
       "tailwind/no-unknown-classes": [
         "error",
-        { ignore: ["^will-change-animation$"] },
+        {
+          ignore: [
+            "^will-change-animation$",
+            "^page-cover$",
+            "^suggestion-room$",
+          ],
+        },
       ],
       // TypeScript finds these mistakes too, and here they took a third of the time.
       "import/export": "off",
