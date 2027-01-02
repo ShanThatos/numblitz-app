@@ -1138,7 +1138,8 @@ const main = async () => {
     await phone.find("22");
     await phone.find("1st of 2 in grade 6");
     await phone.find("Maya T. (you)");
-    await sleep(500);
+    phone.shot("ranking with confetti");
+    await sleep(4500);
     phone.shot("ranking");
     await phone.tap("Middle School");
     await phone.find("Noah T.");
@@ -1187,6 +1188,30 @@ const main = async () => {
       await phone.tap("Back");
       await phone.waitGone("5-Minute Quiz");
     }
+  });
+
+  await check("a picture that moves", async () => {
+    const topic = "Factoring & Expanding";
+    const drawer = await drawerOf(topic);
+    await scrollTo(drawer);
+    await phone.tapWhenStill(drawer);
+    await sleep(1500);
+    await scrollTo(topic);
+    await phone.tapWhenStill(topic);
+    await phone.find("Quiz");
+    await scrollTo("Watch");
+    await phone.tapWhenStill("Watch");
+    await phone.find("Pause");
+    await phone.find(/^First: /);
+    phone.shot("picture on its way");
+    await phone.tap("Step 9 of 9");
+    await phone.find("Watch Again");
+    await sleep(1000);
+    phone.shot("picture at its end");
+    await phone.scroll(-0.6);
+    await phone.scroll(-0.6);
+    await phone.tap("Back");
+    await phone.waitGone("Quiz");
   });
 
   await check("practice tests of a member", async () => {

@@ -9,6 +9,7 @@ import { View } from "react-native";
 import { AreaBox } from "./AreaBox";
 import { Charts } from "./Charts";
 import { Parts, sizeOf } from "./Lead";
+import { MovingPictureCard } from "./MovingPictureCard";
 import { Note } from "./Note";
 import { CHARTS } from "./oldCharts";
 import { Part } from "./Part";
@@ -43,7 +44,11 @@ const Sentences = ({ lines }: { lines: string[] }) => (
 const Idea = ({ idea }: { idea: LessonIdea }) => (
   <Part title={idea.title}>
     <Sentences lines={idea.text} />
-    {idea.box && <AreaBox {...idea.box} />}
+    {idea.moving ? (
+      <MovingPictureCard picture={idea.moving} />
+    ) : (
+      idea.box && <AreaBox {...idea.box} />
+    )}
     {idea.math && (
       <View className="items-center gap-2 rounded-2xl bg-pale px-4 py-3">
         {idea.math.map((line) => (
@@ -139,13 +144,17 @@ export function Explanation({ section }: { section: LessonSection }) {
       )}
       {why && (
         <Part title="Why It Works">
-          <View className="gap-1">
-            {why.map((line) => (
-              <MathText key={line} size={16} lineHeight={1.5}>
-                {line}
-              </MathText>
-            ))}
-          </View>
+          {section.moving ? (
+            <MovingPictureCard picture={section.moving} />
+          ) : (
+            <View className="gap-1">
+              {why.map((line) => (
+                <MathText key={line} size={16} lineHeight={1.5}>
+                  {line}
+                </MathText>
+              ))}
+            </View>
+          )}
         </Part>
       )}
     </View>

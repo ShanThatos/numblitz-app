@@ -1,82 +1,35 @@
-import { useState } from "react";
+import { useRanking, useTestReview, useTournaments } from "~/api/tournaments";
 import {
-  Ranking,
-  useRanking,
-  useTestReview,
-  useTournaments,
-} from "~/api/tournaments";
+  ARRIVED,
+  PlaceBadge,
+  Places,
+} from "~/components/screens/tournament/Places";
 import { TournamentPage } from "~/components/screens/tournament/TournamentPage";
 import { WholeTest } from "~/components/screens/tournament/WholeTest";
 import { Button } from "~/components/ui/Button";
+import { Confetti, CountUp } from "~/components/ui/celebrate";
 import { IconButton } from "~/components/ui/IconButton";
 import { Loading } from "~/components/ui/Loading";
 import { SplitPage } from "~/components/ui/SplitPage";
-import { Tabs } from "~/components/ui/Tabs";
 import { Text } from "~/components/ui/Text";
+import useFirstLook from "~/hooks/use-first-look";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import useWindowSize from "~/hooks/use-window-size";
 import { useBusy } from "~/lib/busy";
+import { fromBothSides } from "~/lib/celebration";
 import {
   datesOf,
   dayAndHour,
-  LEVELS,
-  ordinal,
   pointsText,
   SUBJECTS,
   withPlaces,
 } from "~/lib/tournament";
-import { cn } from "~/lib/utils";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
 import { View } from "react-native";
 
-/** After these, only the student's own place is shown. */
-const SHOWN = 25;
-
-const Places = ({ ranking, grade }: { ranking: Ranking; grade: number }) => {
-  const [byGrade, setByGrade] = useState(true);
-  const entries = withPlaces(
-    ranking.entries.filter((entry) => !byGrade || entry.grade === grade),
-  );
-  const shown = entries.filter((entry, i) => i < SHOWN || entry.you);
-  return (
-    <View className="gap-3">
-      <Tabs
-        tabs={[
-          { key: "grade", label: `Grade ${grade.toString()}` },
-          { key: "level", label: LEVELS[ranking.level] },
-        ]}
-        active={byGrade ? "grade" : "level"}
-        onPress={(key) => {
-          setByGrade(key === "grade");
-        }}
-      />
-      <View className="overflow-hidden rounded-[18px] border border-line bg-card">
-        {shown.map((entry, i) => {
-          const weight = entry.you ? "font-bold" : "font-normal";
-          return (
-            <View
-              key={i}
-              className={cn(
-                "min-h-[50px] flex-row items-center gap-3 px-4",
-                entry.you && "bg-pale",
-              )}
-            >
-              <Text className="min-w-[28px] font-bold text-[17px]">
-                {entry.place}
-              </Text>
-              <Text className={cn("flex-1 text-[17px]", weight)}>
-                {entry.name}
-                {entry.you && " (you)"}
-              </Text>
-              <Text className="font-bold text-[17px]">{entry.score}</Text>
-            </View>
-          );
-        })}
-      </View>
-    </View>
-  );
-};
+const COUNT = { from: 200, length: 1000 };
 
 export default function TournamentResultsScreen() {
   useBusy();
@@ -102,99 +55,115 @@ export default function TournamentResultsScreen() {
   );
   const place = sameGrade.find((x) => x.you)?.place;
   const missed = review?.out ? review.missed : 0;
+  const isFirstLook = useFirstLook(entry, !!ranking);
+  const isReady =
+    !!review &&
+    (!isOut ||
+      isPractice ||
+      rankingFailed ||
+      (!!ranking && isFirstLook !== undefined));
+  const plays = !!isFirstLook && place !== undefined;
+  const { width, height } = useWindowSize();
 
   return (
     <TournamentPage
-      ready={!!review}
+      ready={isReady}
       failed={isError}
       onRetry={() => void refetch()}
     >
       {review && (
-        <SplitPage
-          panel={
-            <View className="gap-3">
-              <View className="-mx-2 flex-row items-center justify-between gap-3">
-                <IconButton
-                  icon={X}
-                  label="Close"
-                  iconClassName="text-ink"
-                  onPress={goBack}
-                />
-                {(isPractice || contest) && (
-                  <Text className="shrink pr-2.5 text-right font-semibold text-ink">
-                    {contest
-                      ? `${SUBJECTS[contest.subject]}, ${datesOf(contest)}`
-                      : // The server writes "Number sense practice test".
-                        review.title.replace(/\b[a-z]/g, (x) =>
-                          x.toUpperCase(),
-                        )}
-                  </Text>
-                )}
-              </View>
-              <View className="flex-row flex-wrap items-end gap-x-3.5 gap-y-1">
-                <Text
-                  role="heading"
-                  aria-level={1}
-                  className="font-bold text-[80px] leading-[84px] tracking-tighter text-ink"
-                >
-                  {review.score}
-                </Text>
-                <View className="pb-2">
-                  <Text className="font-medium text-[17px] leading-[23px] text-ink">
-                    points
-                  </Text>
-                  {place !== undefined && grade !== undefined && (
-                    <Text className="font-medium text-[17px] leading-[23px] text-ink">
-                      {ordinal(place)} of {sameGrade.length} in grade {grade}
+        <View className="flex-1">
+          <SplitPage
+            panel={
+              <View className="gap-3">
+                <View className="-mx-2 flex-row items-center justify-between gap-3">
+                  <IconButton
+                    icon={X}
+                    label="Close"
+                    iconClassName="text-ink"
+                    onPress={goBack}
+                  />
+                  {(isPractice || contest) && (
+                    <Text className="shrink pr-2.5 text-right font-semibold text-ink">
+                      {contest
+                        ? `${SUBJECTS[contest.subject]}, ${datesOf(contest)}`
+                        : // The server writes "Number sense practice test".
+                          review.title.replace(/\b[a-z]/g, (x) =>
+                            x.toUpperCase(),
+                          )}
                     </Text>
                   )}
                 </View>
+                <View className="flex-row flex-wrap items-end gap-x-3.5 gap-y-1">
+                  <CountUp to={review.score} plays={plays} {...COUNT} />
+                  <View className="pb-2">
+                    <Text className="font-medium text-[17px] leading-[23px] text-ink">
+                      points
+                    </Text>
+                  </View>
+                </View>
+                {place !== undefined && grade !== undefined && (
+                  <PlaceBadge
+                    place={place}
+                    of={sameGrade.length}
+                    grade={grade}
+                    plays={plays}
+                  />
+                )}
+                <Text className="leading-[23px] text-ink">
+                  {review.out &&
+                    (review.reached
+                      ? `${review.right.toString()} right and ${missed.toString()} missed in the first ${review.reached.toString()}.\n`
+                      : "No questions answered.\n")}
+                  {pointsText(review.points)}
+                </Text>
               </View>
-              <Text className="leading-[23px] text-ink">
-                {review.out &&
-                  (review.reached
-                    ? `${review.right.toString()} right and ${missed.toString()} missed in the first ${review.reached.toString()}.\n`
-                    : "No questions answered.\n")}
-                {pointsText(review.points)}
-              </Text>
-            </View>
-          }
-          footer={
-            !isPractice &&
-            review.out && (
-              <Button
-                look={wide ? "deep" : "strong"}
-                onPress={() => {
-                  router.push(`/tournament/review?entry=${entry}`);
-                }}
-              >
-                See the Whole Test
-              </Button>
-            )
-          }
-        >
-          {!review.out ? (
-            <View className="gap-1 rounded-[18px] bg-pale p-4">
-              <Text className="font-semibold text-[17px]">
-                Results come out {dayAndHour(review.results_at)}
-              </Text>
-              <Text className="leading-[22px]">
-                Come back then to see your rank and the whole test with
-                solutions.
-              </Text>
-            </View>
-          ) : isPractice ? (
-            // Nobody else took it, so there are no places to show.
-            <WholeTest review={review} />
-          ) : ranking && grade !== undefined ? (
-            <Places ranking={ranking} grade={grade} />
-          ) : (
-            <Loading
-              failed={rankingFailed}
-              onRetry={() => void refetchRanking()}
+            }
+            footer={
+              !isPractice &&
+              review.out && (
+                <Button
+                  look={wide ? "deep" : "strong"}
+                  onPress={() => {
+                    router.push(`/tournament/review?entry=${entry}`);
+                  }}
+                >
+                  See the Whole Test
+                </Button>
+              )
+            }
+          >
+            {!review.out ? (
+              <View className="gap-1 rounded-[18px] bg-pale p-4">
+                <Text className="font-semibold text-[17px]">
+                  Results come out {dayAndHour(review.results_at)}
+                </Text>
+                <Text className="leading-[22px]">
+                  Come back then to see your rank and the whole test with
+                  solutions.
+                </Text>
+              </View>
+            ) : isPractice ? (
+              <WholeTest review={review} />
+            ) : ranking && grade !== undefined ? (
+              <Places ranking={ranking} grade={grade} plays={plays} />
+            ) : (
+              <Loading
+                failed={rankingFailed}
+                onRetry={() => void refetchRanking()}
+              />
+            )}
+          </SplitPage>
+          {plays && place <= 3 && (
+            <Confetti
+              bursts={fromBothSides(width, height * 0.62, {
+                power: 1750,
+                count: 75,
+                delay: ARRIVED + 150,
+              })}
             />
           )}
-        </SplitPage>
+        </View>
       )}
     </TournamentPage>
   );

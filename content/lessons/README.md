@@ -26,6 +26,7 @@ write LaTeX between dollar signs. `**bold**` works in words.
 | `@ …`                                | What a letter in the formula stands for                                                                                                                                                                            |
 | `groups 11 > 3 , 01 > 1`             | Digits that turn into others                                                                                                                                                                                       |
 | `picture name : caption`             | The drawing `pictures/<name>.svg`. See below.                                                                                                                                                                      |
+| `moving name`                        | A picture that moves, `pictures/<name>.svg` with `pictures/<name>.json`. See below.                                                                                                                                |
 | `pattern a:4 b:2/5 × a:4 b:3/5`      | How to recognize the problem, above the formula. See below.                                                                                                                                                        |
 | `mark a above : Same`                | What the numbers with that letter have in common                                                                                                                                                                   |
 | `learn title`                        | A piece of the idea behind the steps, for tricks that are concepts. The three lines below belong to it.                                                                                                            |
@@ -62,6 +63,25 @@ new picture needs no release. The website, the iPhone app and paper all draw it.
 - Use `rect`, `circle`, `path`, `polygon` and `text`. Paper knows no others.
 - A text is bold, 16 high, black and centered on its `x`, unless it says
   otherwise.
+
+### Pictures that move
+
+`moving <name>` shows a picture that plays when someone presses Watch. Under a
+`learn` line it stands in place of its `box`, and otherwise in place of the `why`
+lines. Keep those: paper and older iPhone apps show them.
+
+- `pictures/<name>.svg` is how it starts, and `pictures/<name>.json` has the
+  steps. Each has `say`, the sentence under the picture, and `set`, which names
+  parts by their `id` and what becomes of them:
+  `{ "say": "**First:** 20 × 10 = 200", "set": { "first": { "fill": "var(--coral)" } } }`
+- Everything in `set` must be written on that part in the SVG too, in the same
+  form, such as `transform="translate(44 34)"`, `opacity="0"` or
+  `fill="var(--pale)"`. The script checks it.
+- A box with its words is a `<g>`, so that both move together.
+- It stands on a card, not on coral: use `var(--fg)` for words, and `var(--pale)`,
+  `var(--tick)` and `var(--coral)` for boxes. Words on coral are `var(--ink)`.
+- A text that is one formula can be LaTeX, such as `$x^2$`.
+- One idea for each step, at most about 9 steps, and under 30 seconds in all.
 
 ## The pattern to recognize
 

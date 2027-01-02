@@ -2,6 +2,7 @@ import * as z from "zod/mini";
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
 import { mathWidth } from "./math";
+import { MovingPicture } from "./moving";
 
 /** The address of a trick's page. */
 export const trickPath = (trick: { category_name: string; name: string }) =>
@@ -111,6 +112,8 @@ export interface LessonSection extends WorkedProblem {
   charts?: LessonChart[];
   /** Lets people cover a column of the charts, to test themselves. */
   canCover?: boolean;
+  /** Shows why it works, in place of `why`. Paper and older apps have `why`. */
+  moving?: MovingPicture;
   useWhen?: string[];
   table?: { title: string; rows: [when: string, value: string][] };
   tip?: string;
@@ -141,6 +144,8 @@ export interface LessonIdea {
   text: string[];
   /** A rectangle cut into pieces, whose sides are multiplied. */
   box?: { top: string[]; left: string[]; cells: string[][] };
+  /** Shown in place of `box`. Paper and older apps have the box. */
+  moving?: MovingPicture;
   /** Drawn large, each on a line of its own. */
   math?: string[];
   /** What the box or the math shows. */

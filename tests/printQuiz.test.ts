@@ -98,7 +98,13 @@ test("can print every picture of the pages", () => {
 
 const SVGS = "content/lessons/pictures";
 
-test.each(fs.readdirSync(SVGS))("can print %s", (file) => {
+const files = fs.readdirSync(SVGS);
+const still = files.filter(
+  (file) =>
+    file.endsWith(".svg") && !files.includes(file.replace(".svg", ".json")),
+);
+
+test.each(still)("can print %s", (file) => {
   const svg = fs.readFileSync(`${SVGS}/${file}`, "utf8");
   expect(svg).toMatch(/aria-label="[^"]{10,}"/);
   expect(svg).not.toMatch(/#[0-9a-f]{3}|currentColor/i);

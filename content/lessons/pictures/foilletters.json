@@ -1,0 +1,200 @@
+[
+  {
+    "say": "$(x + 3)(x + 5)$ is the area of a rectangle."
+  },
+  {
+    "say": "Cut each side into its two terms.",
+    "set": {
+      "whole": {
+        "opacity": "0"
+      },
+      "top": {
+        "opacity": "0"
+      },
+      "left": {
+        "opacity": "0"
+      },
+      "top1": {
+        "opacity": "1"
+      },
+      "left1": {
+        "opacity": "1"
+      },
+      "top2": {
+        "opacity": "1",
+        "transform": "translate(8 0)"
+      },
+      "left2": {
+        "opacity": "1",
+        "transform": "translate(0 8)"
+      },
+      "outer": {
+        "transform": "translate(243 82)"
+      },
+      "inner": {
+        "transform": "translate(119 167)"
+      },
+      "last": {
+        "transform": "translate(243 167)"
+      }
+    }
+  },
+  {
+    "say": "**First:** $x \\times x = x^2$",
+    "set": {
+      "first-box": {
+        "fill": "var(--coral)"
+      },
+      "first-text": {
+        "fill": "var(--ink)",
+        "opacity": "1"
+      }
+    }
+  },
+  {
+    "say": "**Outer:** $x \\times 5 = 5x$",
+    "set": {
+      "outer-box": {
+        "fill": "var(--coral)"
+      },
+      "outer-text": {
+        "fill": "var(--ink)",
+        "opacity": "1"
+      },
+      "first-box": {
+        "fill": "var(--pale)"
+      },
+      "first-text": {
+        "fill": "var(--fg)"
+      }
+    }
+  },
+  {
+    "say": "**Inner:** $3 \\times x = 3x$",
+    "set": {
+      "inner-box": {
+        "fill": "var(--coral)"
+      },
+      "inner-text": {
+        "fill": "var(--ink)",
+        "opacity": "1"
+      },
+      "outer-box": {
+        "fill": "var(--pale)"
+      },
+      "outer-text": {
+        "fill": "var(--fg)"
+      }
+    }
+  },
+  {
+    "say": "**Last:** 3 × 5 = 15",
+    "set": {
+      "last-box": {
+        "fill": "var(--coral)"
+      },
+      "last-text": {
+        "fill": "var(--ink)",
+        "opacity": "1"
+      },
+      "inner-box": {
+        "fill": "var(--pale)"
+      },
+      "inner-text": {
+        "fill": "var(--fg)"
+      }
+    }
+  },
+  {
+    "say": "The four pieces make up the whole rectangle, so add them.",
+    "set": {
+      "last-box": {
+        "fill": "var(--pale)"
+      },
+      "last-text": {
+        "fill": "var(--fg)"
+      },
+      "first-sum": {
+        "opacity": "1",
+        "transform": "translate(46 238)"
+      },
+      "outer-sum": {
+        "opacity": "1",
+        "transform": "translate(120 238)"
+      },
+      "inner-sum": {
+        "opacity": "1",
+        "transform": "translate(192 238)"
+      },
+      "last-sum": {
+        "opacity": "1",
+        "transform": "translate(264 238)"
+      },
+      "plus1": {
+        "opacity": "1"
+      },
+      "plus2": {
+        "opacity": "1"
+      },
+      "plus3": {
+        "opacity": "1"
+      }
+    }
+  },
+  {
+    "say": "$5x$ and $3x$ are the same kind of term:\n$5x + 3x = 8x$",
+    "set": {
+      "outer-sum": {
+        "transform": "translate(156 238)",
+        "opacity": "0"
+      },
+      "inner-sum": {
+        "transform": "translate(156 238)",
+        "opacity": "0"
+      },
+      "plus2": {
+        "opacity": "0"
+      },
+      "both": {
+        "opacity": "1"
+      },
+      "first-sum": {
+        "transform": "translate(76 238)"
+      },
+      "last-sum": {
+        "transform": "translate(236 238)"
+      },
+      "plus1": {
+        "transform": "translate(116 238)"
+      },
+      "plus3": {
+        "transform": "translate(196 238)"
+      }
+    }
+  },
+  {
+    "say": "So $(x + 3)(x + 5) = x^2 + 8x + 15$.",
+    "set": {
+      "first-sum": {
+        "transform": "translate(156 238)",
+        "opacity": "0"
+      },
+      "last-sum": {
+        "transform": "translate(156 238)",
+        "opacity": "0"
+      },
+      "plus1": {
+        "opacity": "0"
+      },
+      "plus3": {
+        "opacity": "0"
+      },
+      "both": {
+        "opacity": "0"
+      },
+      "total": {
+        "opacity": "1"
+      }
+    }
+  }
+]

@@ -39,6 +39,7 @@ const resultsPage = (answers: string[], props: Partial<Props> = {}) => (
       time={90}
       timeRanOut={false}
       timed
+      isNew={false}
       isSaved={false}
       onSaved={jest.fn()}
       onPractice={jest.fn()}

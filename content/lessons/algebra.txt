@@ -974,6 +974,7 @@ say $x^2 + 8x + 15$ has three parts, called **terms**: $x^2$, $8x$ and 15. With 
 learn Expanding: From Factors to Terms
 say Think of a rectangle with sides $x + 3$ and $x + 5$. Cut it into four pieces. The area of each piece is its two sides multiplied.
 box $x$ , 3 by $x$ , 5 > $x^2$ , $5x$ ; $3x$ , 15
+moving foilletters
 show $x^2 + 5x + 3x + 15$ ; $= x^2 + 8x + 15$
 say $5x$ and $3x$ are the same kind of term, so they go together: 5 of something and 3 more make 8.
 learn Factoring: From Terms to Factors
