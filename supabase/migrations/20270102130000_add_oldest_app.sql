@@ -2,9 +2,7 @@
 -- "Update NumBlitz" and a button to the App Store, once nobody is in the middle of something. Only versions
 -- from 1.5.1 on, with the quick update of January 2, ask for it.
 --
--- Use it only when an old version really stops working: iPhones get most updates by themselves.
---   To ask for 1.6.0:  update private.oldest_app set version = '1.6.0';
---   To stop asking:    update private.oldest_app set version = null;
+-- The migration `require_the_newest_app` sets it by itself after each release.
 -- A wrong number would lock everyone out, so the first one asks Apple and refuses a version that the App Store
 -- doesn't have, or has had for less than a day, because not every phone is offered a new one at once.
 
