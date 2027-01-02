@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
   return (
     <PlainPage title="Privacy Policy" parent="/" isText>
       <View className="gap-3">
-        <Text className="text-soft">Last updated: December 29, 2026</Text>
+        <Text className="text-soft">Last updated: January 2, 2027</Text>
         <Paragraph>
           NumBlitz teaches competition math, such as number sense and mental
           math tricks, on numblitz.app and in the NumBlitz app for iPhone and
@@ -118,6 +118,11 @@ export default function PrivacyScreen() {
       <Section title="What We Save, and Why">
         <Rows
           rows={[
+            [
+              "You open a public page of the website",
+              "A count of the visit: the page, the website you came from, your country, and the type of browser and device, with how fast the page loaded. It has no name, account or internet address, puts nothing on your device, and can’t tell who you are or whether you came before.",
+              "Why: to see how many people visit, and how they find us.",
+            ],
             [
               "You use NumBlitz without an account",
               "Nothing under your name. Your color choice, whether you look at elementary or middle school tricks, and your best score for each trick stay on your device. The scores are sent to us only when you sign in there and a parent has agreed, and we keep them only if the account is new. On the website, a quiz you just finished also waits there for up to 30 minutes, in case you sign in or load the page again.",
@@ -245,6 +250,7 @@ export default function PrivacyScreen() {
             [
               "Cloudflare and Expo",
               "Deliver the website. They receive internet addresses and the pages asked for.",
+              "Cloudflare also counts visits to the website for us. It doesn’t keep the internet address with the count.",
               "Cloudflare also passes on emails that you send to our address.",
               "Expo also sends improvements to the iPhone app, in versions after 1.2.0. When the app opens, Expo receives its internet address, its version and a random number for that copy of the app. The number is not linked to an account.",
             ],
@@ -389,6 +395,10 @@ export default function PrivacyScreen() {
               "Kept to help you, also if you write again. Deleted a year after the last one, or sooner if you ask.",
             ],
             ["Feedback", "Kept to act on it. Deleted after 90 days."],
+            [
+              "Counts of visits to the website",
+              "Kept to compare over time. We can see them for 6 months, and Cloudflare follows its own rules after that.",
+            ],
             [
               "Copies of emails we sent",
               "Kept to find out why an email didn’t arrive. Deleted by Resend after 30 days.",
