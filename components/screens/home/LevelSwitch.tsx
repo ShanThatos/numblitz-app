@@ -1,5 +1,6 @@
+import { Level } from "~/api/types";
 import { Text } from "~/components/ui/Text";
-import { Level, useLevel } from "~/lib/level";
+import { useLevel } from "~/lib/level";
 import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 

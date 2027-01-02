@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { FIGURES } from "~/lib/figure";
-import { Level } from "~/lib/level";
 import { Solutions } from "~/lib/trickPage";
 import * as z from "zod/mini";
 import { ask, Subject, tell, TestReview } from "./tournaments";
+import { Level } from "./types";
 
 const Made = z.object({
   id: z.string(),
