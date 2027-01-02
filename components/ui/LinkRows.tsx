@@ -5,16 +5,13 @@ import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Text } from "./Text";
 
-/** Links below each other in one card. */
 export function LinkRows({
   rows,
 }: {
   rows: {
-    /** Only needed if titles repeat. */
     key?: string;
     title: string;
     note?: string;
-    /** Stands at the end of the row. */
     value?: string;
     href: Href;
   }[];

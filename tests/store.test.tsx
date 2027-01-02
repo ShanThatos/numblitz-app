@@ -125,7 +125,6 @@ test("restoring says so when there is nothing, or when it is another account's",
   await fireEvent.press(await screen.findByRole("button", { name }));
   expect(await screen.findByText(/found no membership/)).toBeTruthy();
 
-  // Nobody entered the password that Apple asked for.
   mockStore.restore.mockResolvedValueOnce(null);
   await fireEvent.press(await screen.findByRole("button", { name }));
   await waitFor(() => {

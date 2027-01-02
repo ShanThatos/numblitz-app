@@ -1,7 +1,6 @@
 const SPACE = String.raw`(?:\\[,:;! ]|\\q?quad(?![a-zA-Z])|~|\s)`;
 const NOTHING = String.raw`(?:${SPACE}|\\?_|\?|\{\}|\\(?:hspace\*?|phantom)\{[^{}]*\}|\\(?:text|mbox)\{[\s_?]*\})*`;
 
-/** All the ways in which a model writes a blank, with the space around it. */
 const BLANK = new RegExp(
   `${SPACE}*(?:${[
     String.raw`\\(?:underline|boxed|fbox)\s*\{${NOTHING}\}`,
@@ -14,10 +13,7 @@ const BLANK = new RegExp(
 );
 const MATH = /((?<!\\)\$(?:\\.|[^$\\])+\$)/;
 
-/**
- * Writes every blank in the same way, so that all are drawn as an empty box.
- * A < between words becomes math too, because MathText takes it for HTML.
- */
+/** A < between words becomes math too, because MathText takes it for HTML. */
 export const withBoxes = (text: string) =>
   text
     .split(MATH)

@@ -2,11 +2,9 @@ import { PrintedQuiz, PrintedTest, PrintFile } from "~/api/prints";
 
 import type { PaperTopic } from "./quiz";
 
-/** Only the page for printing needs the font for paper, so others don't load it. */
 export const drawFile = async (
   file: PrintFile,
   print: PrintedTest | PrintedQuiz,
-  /** Of a quiz, with their explanations. */
   topics: PaperTopic[] = [],
 ) => {
   if (print.subject === "worksheet") {

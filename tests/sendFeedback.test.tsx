@@ -22,7 +22,6 @@ jest.mock("expo-router", () => ({
 
 const open = async () => {
   await fireEvent.press(screen.getByText("Feedback"));
-  // The popup moves in a moment later.
   await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
 };
 

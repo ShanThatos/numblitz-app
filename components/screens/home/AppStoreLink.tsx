@@ -6,7 +6,6 @@ const neverChanges = () => () => undefined;
 const isIphoneBrowser = () =>
   Platform.OS === "web" && /iPhone|iPod/.test(navigator.userAgent);
 
-/** Offers the app to people who open the website on an iPhone. */
 export function AppStoreLink() {
   // Known only in the browser, not when the page is made in advance.
   const isIphone = useSyncExternalStore(

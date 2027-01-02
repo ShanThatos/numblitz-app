@@ -7,13 +7,11 @@ export interface FamilyWithTricks {
   name: string;
   tab: LearnTab;
   title: string;
-  /** What is inside, in a few words. */
   about: string;
   tricks: TrickSummary[];
   done: number;
 }
 
-/** The drawers with the tricks for the chosen level, and how many are done. */
 export const useFamilies = () => {
   const { level } = useLevel();
   const { data: tricks, isError: tricksFailed, refetch } = useTricks();

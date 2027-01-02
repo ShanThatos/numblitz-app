@@ -1,22 +1,13 @@
-/**
- * Reads the part of LaTeX that school maths needs. Anything it doesn't know
- * gives null, and the formula is then shown with KaTeX in a web view.
- */
-
-/** Decides the space between two neighbours, as in TeX. */
 export type Kind = "ord" | "bin" | "rel" | "open" | "close" | "punct" | "inner";
 
 export type TexNode =
   | { type: "symbol"; char: string; italic?: boolean; kind: Kind }
   | { type: "text"; text: string }
   | { type: "space"; width: number }
-  /** An empty box, for something that is still to be found. */
   | { type: "blank" }
   | { type: "group"; body: TexNode[] }
   | { type: "frac"; top: TexNode[]; bottom: TexNode[]; large: boolean }
-  /** n over k in tall parentheses: the number of ways to choose k of n. */
   | { type: "binom"; top: TexNode[]; bottom: TexNode[]; large: boolean }
-  /** Numbers in rows and columns, in tall parentheses. */
   | { type: "matrix"; rows: TexNode[][][] }
   | { type: "script"; base: TexNode; sup?: TexNode[]; sub?: TexNode[] }
   | { type: "delimited"; open: string; close: string; body: TexNode[] }
@@ -58,7 +49,6 @@ const COMMANDS: Record<string, TexNode | undefined> = {
   equiv: symbol("≡", "rel"),
   ne: symbol("≠", "rel"),
   neq: symbol("≠", "rel"),
-  // Sets
   "{": symbol("{", "open"),
   "}": symbol("}", "close"),
   cup: symbol("∪", "bin"),
@@ -109,7 +99,6 @@ const WRAPPERS: Record<string, "over" | "under" | "boxed" | "cancel"> = {
   cancel: "cancel",
 };
 
-/** Two equal signs, so what stands before one says which it is. */
 const BAR = "|";
 const opensAfter = (before: TexNode | undefined) =>
   !before ||
@@ -126,7 +115,6 @@ class Reader {
     while (this.source[this.at] === " ") this.at++;
   }
 
-  /** The raw text of a group in braces. */
   private raw() {
     const end = this.source.indexOf("}", this.at);
     if (this.source[this.at] !== "{" || end < 0) throw new Unknown();
@@ -135,7 +123,6 @@ class Reader {
     return inside;
   }
 
-  /** What a command or a script applies to: a group, or the next symbol. */
   private argument(): TexNode[] {
     this.skipSpaces();
     if (this.source[this.at] === "{") {
@@ -191,7 +178,6 @@ class Reader {
         const index = this.list("]");
         return { type: "sqrt", index, body: this.argument() };
       }
-      // Our own command, for the digits that a step is about.
       case "mark":
         return { type: "marked", body: this.argument() };
       case "left": {
@@ -218,7 +204,6 @@ class Reader {
     if ("}^_&#~$".includes(char)) throw new Unknown();
     if (/[a-zA-Z]/.test(char)) return symbol(char, "ord", true);
     if (char === ",") {
-      // A comma inside a number, as in 1,250, has no space after it.
       const inNumber =
         /\d,$/.test(this.source.slice(0, this.at)) &&
         /^\d{3}(?!\d)/.test(this.source.slice(this.at));
@@ -230,7 +215,6 @@ class Reader {
     return symbol(shown, kind ?? "ord");
   }
 
-  /** Everything up to `end`, or to the end of the source. */
   list(end = ""): TexNode[] {
     const nodes: TexNode[] = [];
     for (;;) {
@@ -261,9 +245,7 @@ class Reader {
   }
 }
 
-// 22072 \pmod 9 is written 22072 (mod 9).
 const PMOD = /\\pmod\s*(?:\{([^{}]*)\}|(\d+))/g;
-// Written upright, with a little space before a number or letter: ln 5, but ln(5).
 const FUNCTIONS = /\\(ln|log|sin|cos|tan|csc|sec|cot)(?![a-zA-Z])\s*(?=(\S?))/g;
 
 const written = (source: string) =>
@@ -279,7 +261,6 @@ const written = (source: string) =>
         `\\text{${name}}${/[a-zA-Z0-9\\]/.test(next) ? "\\," : ""}`,
     );
 
-/** The contents of a formula, without its dollar signs. */
 export const parseTex = (source: string): TexNode[] | null => {
   try {
     return new Reader(written(source)).list();
@@ -289,7 +270,6 @@ export const parseTex = (source: string): TexNode[] | null => {
   }
 };
 
-/** A line to write on, as in "2, 4, \underline{\qquad}, 8". */
 const isBlank = (nodes: TexNode[]) =>
   nodes.every(({ type }) => type === "space");
 
@@ -300,7 +280,6 @@ const ROOTS: Record<string, string | undefined> = {
   6: "sixth",
 };
 
-/** Lets one hear where an absolute value ends. It becomes a comma. */
 const PAUSE = "\uE001";
 
 const SPOKEN: Record<string, string | undefined> = {
@@ -320,7 +299,6 @@ const SPOKEN: Record<string, string | undefined> = {
   "⊂": "is a subset of",
 };
 
-/** What a screen reader says. */
 export const texToSpeech = (nodes: TexNode[]): string =>
   nodes
     .map((node): string => {
@@ -383,14 +361,12 @@ export const texToSpeech = (nodes: TexNode[]): string =>
     .join("")
     .replace(/\s+/g, " ")
     .trim()
-    // ₈C₃ is another way to write 8 choose 3, and ₈P₃ also counts the orders.
     .replace(/\bsub (\w+)C sub (\w+)/g, "$1 choose $2")
     .replace(/\bsub (\w+)P sub (\w+)/g, "$1 permute $2")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−")
     .replace(/\uE001+$/, "")
     .replace(/\uE001+/g, ",");
 
-/** Written on one line, as people type it: 4 2/5, x^2 or 125 base 6. */
 export const texToPlain = (nodes: TexNode[]): string =>
   nodes
     .map((node, i): string => {
@@ -413,7 +389,6 @@ export const texToPlain = (nodes: TexNode[]): string =>
           return " ___ ";
         case "frac": {
           const fraction = `${texToTerm(node.top)}/${texToTerm(node.bottom)}`;
-          // A mixed number, such as 4 2/5.
           const before = nodes[i - 1] as TexNode | undefined;
           return before?.type === "symbol" && /\w/.test(before.char)
             ? ` ${fraction}`
@@ -456,7 +431,6 @@ export const texToPlain = (nodes: TexNode[]): string =>
     .replace(/_(\w+?)([CP])_/g, "$1$2")
     .replace(/(^|[(=×÷+,] ?)− /g, "$1−");
 
-/** In brackets when it is more than a number or a letter. */
 const texToTerm = (nodes: TexNode[]) => {
   const plain = texToPlain(nodes);
   return /^[\w.!°]*$/.test(plain) ? plain : `(${plain})`;

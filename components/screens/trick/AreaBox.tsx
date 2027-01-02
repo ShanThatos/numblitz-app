@@ -5,9 +5,7 @@ import { View } from "react-native";
 
 const SIDE = 52;
 
-/** A rectangle cut into pieces. Each piece is its row times its column. */
 export function AreaBox({ top, left, cells }: NonNullable<LessonIdea["box"]>) {
-  // In a box of four, the pieces between the corners belong together.
   const isPale = (row: number, column: number) =>
     left.length === 2 && top.length === 2 && row !== column;
   return (

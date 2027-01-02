@@ -6,27 +6,18 @@ import { askMembership, TournamentRefusal } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
 export interface Membership {
-  /** Whether this person may see how to pay. Codes work without it. */
   is_on: boolean;
-  /** Whether they may give others free access. */
   is_owner: boolean;
   prints_locked: boolean;
   can_pay: boolean;
-  /** Whether the iPhone app may sell it. */
   can_buy: boolean;
-  /** Only test cards work, and no money moves. */
   is_test: boolean;
-  /** When free access ends. Null without free access. */
   free_until: string | null;
-  /** Null for those who don't pay. */
   payment: {
-    /** Whoever takes the money is also the only one who can stop it. */
     by: "stripe" | "apple";
-    /** The last payment didn't go through. */
     failed: boolean;
     paid_until: string | null;
     renews_at: string;
-    /** Set once it is canceled. */
     ends_at: string | null;
   } | null;
 }
@@ -42,19 +33,16 @@ export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
         ? askMembership<Membership>("/check", {})
         : askMembership<Membership>(""),
     enabled: enabled && !loading,
-    // `askMembership` tries again by itself.
     retry: false,
   });
 };
 
-/** Whether we may speak of joining here. An iPhone app may only if it sells the membership itself. */
 export const useMaySell = () => {
   const isWeb = Platform.OS === "web";
   const { data } = useMembership({ enabled: !isWeb });
   return isWeb || (!!store && !!data?.can_buy);
 };
 
-/** Opens a page of Stripe's, where families pay, change the card or cancel. */
 export const openStripe = async (
   page: "/checkout" | "/manage",
   body: { plan: "month"; terms: string } | { cancel: boolean },
@@ -74,7 +62,6 @@ interface Given {
   }[];
 }
 
-/** For the owner: who has the membership for free. */
 export const useGiven = () => {
   const user = useUser()?.id;
   return useQuery({

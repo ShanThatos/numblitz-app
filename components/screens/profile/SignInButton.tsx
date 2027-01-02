@@ -7,7 +7,6 @@ import { Pressable } from "react-native";
 interface SignInButtonProps {
   name: string;
   logo: ImageSource;
-  /** For a logo in one color, which must show on dark too. */
   isPlainLogo?: boolean;
   loading: boolean;
   onPress: () => void;

@@ -6,15 +6,12 @@ import { Minus, X } from "lucide-react-native";
 import { View } from "react-native";
 
 const HEIGHT = 84;
-/** With more, such as a whole test, the bars have no room for an icon. */
 const MOST_WIDE = 20;
 
-/** A bar for each question: its height is the time, its color the result. */
 export function TimeChart({
   marks,
   times,
 }: {
-  /** Up to the last answer. */
   marks: (Mark | "not reached")[];
   times: number[];
 }) {
@@ -70,7 +67,6 @@ export function TimeChart({
         {marks.map((_, i) => (
           <View key={i} className="flex-1 items-center">
             {labelled(i) && (
-              // Wider than its bar, so that two digits fit.
               <Text className="w-6 text-center text-[13px] text-soft">
                 {i + 1}
               </Text>

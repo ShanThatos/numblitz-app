@@ -6,7 +6,6 @@ import { ACCOUNT } from "~/lib/account";
 import { Link } from "expo-router";
 import { Platform } from "react-native";
 
-/** The App Store leads here. */
 export default function SupportScreen() {
   return (
     <PlainPage title="Help" parent={ACCOUNT}>
@@ -22,7 +21,6 @@ export default function SupportScreen() {
         </Link>
         .
       </Text>
-      {/* The iPhone app can't say how to become a member. */}
       {Platform.OS === "web" && (
         <Text className="text-lg leading-7">
           Members can cancel anytime under Account.{" "}

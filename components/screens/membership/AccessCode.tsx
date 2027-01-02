@@ -8,12 +8,11 @@ import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
 import { Pressable, View } from "react-native";
 
-/** For those who got a code from us, and so don't pay. Only on the website: Apple's rule 3.1.1. */
+/** Only on the website: Apple's rule 3.1.1. */
 export const AccessCode = ({
   opensFirst = false,
   onRedeemed,
 }: {
-  /** The box usually waits behind a link, because most people pay. */
   opensFirst?: boolean;
   onRedeemed: () => Promise<unknown>;
 }) => {

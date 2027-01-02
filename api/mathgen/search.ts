@@ -2,19 +2,14 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useMathgenFetchJson } from "../utils";
 
 export interface ProblemSearch {
-  /** The problem as it was understood, or null when the text is not a problem. */
   problem: string | null;
-  /** Best first. */
   tricks: {
     name: string;
-    /** Why the trick works on this problem. */
     why: string;
-    /** How it starts on this problem. */
     start?: string;
   }[];
 }
 
-/** The tricks that work on a problem that someone typed. */
 export const useProblemSearch = (text: string) => {
   const fetchJson = useMathgenFetchJson();
   return useQuery({

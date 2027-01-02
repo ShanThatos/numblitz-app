@@ -9,17 +9,12 @@ import { PageScroll } from "./PageScroll";
 import { SmallPrint } from "./SmallPrint";
 
 export interface BandPageProps {
-  /** The coral part on top. */
   panel: ReactNode;
   children?: ReactNode;
-  /** Buttons that always stay in view. */
   footer?: ReactNode;
   onRefresh?: () => void;
-  /** To scroll the page. */
   scroll?: RefObject<ScrollViewInstance | null>;
-  /** One of the sections, which end with the small print. */
   isSection?: boolean;
-  /** How wide the column can get on a large screen. */
   width?: string;
 }
 
@@ -29,7 +24,6 @@ export const FORMS = {
   automaticallyAdjustKeyboardInsets: true,
 } as const;
 
-/** One column, with a coral band on top. */
 export function BandPage({
   panel,
   children,
@@ -65,7 +59,6 @@ export function BandPage({
         {...FORMS}
       >
         <View className="bg-coral">
-          {/* Pulling the page down shows more coral, not a gap. */}
           <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />
           <View className={cn(column, "pb-5 pt-2")}>{panel}</View>
         </View>
@@ -74,7 +67,6 @@ export function BandPage({
           <SmallPrint className="mt-auto px-4 pb-5" />
         )}
       </PageScroll>
-      {/* Keeps the page from sliding under the phone's clock. */}
       <View
         className="absolute left-0 right-0 top-0 bg-coral"
         style={{ height: insets.top }}

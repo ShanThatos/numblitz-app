@@ -15,7 +15,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountButton } from "./AccountButton";
 import { ScrollsUp } from "./ScrollsUp";
 
-/** A section with its title on top. On a laptop the website's bar has the account button. */
 export function SectionPage({
   title,
   before,
@@ -25,10 +24,8 @@ export function SectionPage({
   children,
 }: {
   title: string;
-  /** In front of the title. */
   before?: ReactNode;
   hasAccountButton?: boolean;
-  /** One column on a laptop too. */
   narrow?: boolean;
   onRefresh?: () => void;
   children: ReactNode;

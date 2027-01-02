@@ -5,12 +5,6 @@ import { TrickSummary } from "./tricks";
 
 type Topic = Pick<TrickSummary, "for_members">;
 
-/**
- * Tells whether a topic's practice and quizzes are locked for this person. The
- * server decides what they really get. Until it is known whether they are a
- * member, nothing looks locked. iPhones have no lock, because the app can't
- * sell the membership yet.
- */
 export const useIsLocked = (topics: (Topic | null | undefined)[]) => {
   const { session, loading } = useSession();
   const canLock =

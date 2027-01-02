@@ -29,7 +29,6 @@ const quiz = sample.quiz as unknown as PrintedQuiz;
 const list = sample.topics as unknown as PaperTopic[];
 const topics = new Map(list.map((topic) => [topic.name, topic]));
 
-/** Everything that is written, in the order it was drawn. */
 const textOf = (print: () => string) => {
   const box = jest.spyOn(Pdf.prototype, "box");
   const file = print();

@@ -57,7 +57,6 @@ const PastChats = ({
   );
 };
 
-/** On a phone, over the conversation: a new chat and all past ones. A swipe opens and closes it too. */
 export function ChatDrawer({
   open,
   onOpen,
@@ -70,7 +69,6 @@ export function ChatDrawer({
   onClose: () => void;
   conversation: ReactNode;
 }) {
-  // Asks for them before it is opened, so that they are usually there.
   useTutorChats();
   return (
     <SidePanel

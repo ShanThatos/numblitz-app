@@ -34,7 +34,6 @@ const Section = ({
   </View>
 );
 
-/** Whoever pays agrees to these, so change `TERMS_VERSION` with every change here. */
 const Terms = () => {
   const { data: contact } = useContact();
   return (

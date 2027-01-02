@@ -1,8 +1,5 @@
-/** What a page and its tabs teach, as `topics` in the view `tricks_view` has it. */
 export interface Topics {
-  /** Other words for the whole page. */
   find: string[] | null;
-  /** In the order of the page. Pages without tabs have one without a label. */
   tabs: {
     label: string | null;
     find: string[] | null;
@@ -12,7 +9,6 @@ export interface Topics {
 
 export interface TopicMatch {
   name: string;
-  /** Which tab teaches it, counted from 1, unless the whole page does. */
   part?: number;
 }
 
@@ -22,7 +18,6 @@ const SMALL_WORDS = new Set(
   ),
 );
 
-/** Lowercase words, without a plural's "s". "Times" stays, because it isn't about time. */
 const wordsOf = (text: string) =>
   text
     .toLowerCase()
@@ -35,14 +30,12 @@ const wordsOf = (text: string) =>
         : word,
     );
 
-/** What was typed, without words such as "how to" if there are others. */
 const typedWords = (text: string) => {
   const words = wordsOf(text);
   const large = words.filter((word) => !SMALL_WORDS.has(word));
   return large.length ? large : words;
 };
 
-/** Whether one wrong letter makes the difference, or two in a long word. */
 const isTypo = (typed: string, word: string) => {
   const allowed = typed.length >= 9 ? 2 : typed.length >= 5 ? 1 : 0;
   if (!allowed || !word.startsWith(typed[0])) return false;
@@ -64,11 +57,9 @@ const isTypo = (typed: string, word: string) => {
   return row[word.length] <= allowed;
 };
 
-/** While someone types, a word may be unfinished, but 12 never means 125. */
 const isStart = (typed: string, word: string) =>
   word === typed || (!/^\d+$/.test(typed) && word.startsWith(typed));
 
-/** Smaller is better, and undefined doesn't fit. */
 const scoreOf = (typed: string[], words: string[]) => {
   const all = words.join(" ");
   const phrase = typed.join(" ");
@@ -90,7 +81,6 @@ interface Entry extends TopicMatch {
   words: string[];
 }
 
-/** Everything that the pages can be found by, page by page. */
 export const topicEntries = (
   tricks: { name: string; title: string }[],
   topics: Record<string, Topics | undefined>,
@@ -112,7 +102,6 @@ export const topicEntries = (
     ];
   });
 
-/** The pages that teach what was typed, best first, each with its best tab. */
 export const searchTopics = (entries: Entry[], text: string): TopicMatch[] => {
   const typed = typedWords(text);
   if (!typed.length) return [];
@@ -123,11 +112,9 @@ export const searchTopics = (entries: Entry[], text: string): TopicMatch[] => {
       best.set(name, { name, part, score });
     }
   }
-  // A page about it comes before one with a tab about it.
   const found = [...best.values()].sort(
     (a, b) => a.score - b.score || Number(!!a.part) - Number(!!b.part),
   );
-  // Typing mistakes count only when nothing is spelled that way.
   const isExact = found.some(({ score }) => score < 4);
   return found
     .filter(({ score }) => !isExact || score < 4)

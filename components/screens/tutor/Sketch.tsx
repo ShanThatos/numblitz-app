@@ -7,11 +7,9 @@ import type { Drawing } from "~/api/tutor";
 
 const WIDTH = 300;
 const HEIGHT = 240;
-/** On the screen, however large the drawing's own units are. */
 const LETTERS = 15;
 const GAP = 6;
 
-/** How far a shape reaches from its points, in the drawing's units. */
 const reachOf = (
   { kind, radius = 0, text = "" }: Drawing["shapes"][number],
   unit: number,
@@ -22,11 +20,9 @@ const reachOf = (
       ? [radius, radius]
       : [GAP * unit, GAP * unit];
 
-/** What the tutor draws beside its words. */
 export function Sketch({ drawing }: { drawing: Drawing }) {
   const colors = useColors();
   const { width, height, about, shapes } = drawing;
-  // One pixel on the screen, in the drawing's units.
   const unit = Math.max(width / WIDTH, height / HEIGHT);
   const edges = shapes.flatMap((shape) => {
     const [across, down] = reachOf(shape, unit);
@@ -87,7 +83,6 @@ export function Sketch({ drawing }: { drawing: Drawing }) {
               return (
                 <Text
                   key={i}
-                  // The point is the middle of the letters.
                   transform={`translate(${[x, y + LETTERS * 0.35 * unit].join(" ")})`}
                   fontSize={LETTERS * unit}
                   fontFamily={fontFamily(600)}

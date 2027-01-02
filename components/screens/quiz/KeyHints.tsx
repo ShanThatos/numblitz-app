@@ -5,7 +5,6 @@ import { View } from "react-native";
 
 export type Hint = [key: string, action: string];
 
-/** The keys that only some answers need. */
 export const typingHints = (
   format: MathProblem["format"],
   { rightToLeft }: InputState,
@@ -16,10 +15,6 @@ export const typingHints = (
   ["Space", rightToLeft ? "type →" : "type ←"],
 ];
 
-/**
- * What a laptop's keys do, in place of keys on the screen. They stand on coral,
- * or `onPage`, which is dark in dark mode.
- */
 export const KeyHints = ({
   hints,
   onPage,

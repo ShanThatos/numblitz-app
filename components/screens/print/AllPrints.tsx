@@ -15,13 +15,11 @@ import { Check, ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { detailsOf, FileButtons, nameOf } from "./PrintInfo";
 
-/** How many show at first, and with each press of the button below them. */
 const STEP = 20;
 
 const countOf = (count: number) =>
   `${count.toString()} ${count === 1 ? "print" : "prints"}`;
 
-/** One line for each, with a box to pick it. A press on its name shows its PDFs. */
 const Row = ({
   print,
   isPicked,
@@ -85,7 +83,6 @@ const Row = ({
   );
 };
 
-/** Over the page: everything someone printed, and a way to delete many at once. */
 export const AllPrints = ({
   open,
   onClose,
@@ -110,7 +107,6 @@ export const AllPrints = ({
     remove.reset();
     onClose();
   });
-  // Without what is deleted already.
   const ids = prints.map(({ id }) => id).filter((id) => picked.includes(id));
   const isAll = ids.length === prints.length;
   const pick = (next: string[]) => {

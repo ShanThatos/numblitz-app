@@ -18,11 +18,6 @@ import { useStayInPlace } from "./PageScroll";
 
 import type { CSSAnimationProperties } from "react-native-reanimated";
 
-// All movement in the app is made here, so that it feels the same everywhere
-// and stops for people who turned on "Reduce Motion" on their device. The app
-// moves things with Reanimated and the website with CSS, see `animated.web.tsx`.
-
-/** Fast at first, so that nobody waits for it. */
 const EASE_OUT = cubicBezier(0.2, 0.8, 0.2, 1);
 const TURN_MS = 220;
 
@@ -36,17 +31,13 @@ const AT_REST = [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
 
 interface AppearProps {
   children: ReactNode;
-  /** False shows it at once, such as what was already there. */
   when?: boolean;
-  /** Where it comes from. "still" only fades in. */
   from?: keyof typeof STARTS;
-  /** In milliseconds. */
   delay?: number;
   duration?: number;
   style?: StyleProp<ViewStyle>;
 }
 
-/** Fades in once, when it is first shown. A new `key` shows it again. */
 export function Appear({
   children,
   when = true,
@@ -65,7 +56,6 @@ export function Appear({
     animationDuration: duration,
     animationDelay: delay,
     animationTimingFunction: EASE_OUT,
-    // Hidden until its delay is over, and free of the animation afterwards.
     animationFillMode: "backwards",
   };
   return (
@@ -75,7 +65,6 @@ export function Appear({
   );
 }
 
-/** Grows to its width or height once, such as a bar of a chart. */
 export function Grow({
   side,
   size,
@@ -105,7 +94,6 @@ export function Grow({
   );
 }
 
-/** Changes its color smoothly. */
 export function Tint({
   color,
   style,
@@ -127,7 +115,6 @@ export function Tint({
   );
 }
 
-/** On the website, moves the page just far enough that all of this can be seen, once it is there. */
 export function ComeIntoView({
   when = true,
   children,
@@ -151,7 +138,6 @@ export function ComeIntoView({
   );
 }
 
-/** Turns an arrow around while something is open. */
 export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
   const isStill = useReducedMotion();
   return (
@@ -168,11 +154,6 @@ export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
   );
 }
 
-/**
- * Slides open and shut. What is inside exists only while it can be seen, so it
- * starts over each time it opens. In a `PageScroll` its title stays where it was
- * pressed, also when a drawer above it closes at the same time.
- */
 export function Drawer({
   open,
   children,
@@ -251,7 +232,6 @@ export function Drawer({
   );
 }
 
-/** Gets paler and back for as long as something takes. */
 export function Pulse({ style, ...props }: ViewProps) {
   const isStill = useReducedMotion();
   const pulse: CSSAnimationProperties = {
@@ -264,10 +244,6 @@ export function Pulse({ style, ...props }: ViewProps) {
   return <Animated.View {...props} style={[style, !isStill && pulse]} />;
 }
 
-/**
- * Stands in for something that is loading, in its shape. It waits a moment, so
- * that nothing flashes when the answer is quick.
- */
 export function Placeholder({
   children,
   style,
@@ -284,7 +260,6 @@ export function Placeholder({
   );
 }
 
-/** Something over the page: there while it can be seen, and in its place a moment later, so that it moves. */
 export const useOverPage = (open: boolean) => {
   const isStill = useReducedMotion();
   const [isThere, setIsThere] = useState(open);
@@ -313,7 +288,6 @@ export const useOverPage = (open: boolean) => {
   return { isThere, isIn, moves };
 };
 
-/** The page behind it, darker. A press closes what is over it. */
 export const Backdrop = ({
   isIn,
   moves,
@@ -325,7 +299,6 @@ export const Backdrop = ({
   moves: ReturnType<typeof useOverPage>["moves"];
   label: string;
   onPress: () => void;
-  /** Only where a finger moves it. */
   opacity?: number;
 }) => (
   <Animated.View
@@ -347,18 +320,15 @@ export const Backdrop = ({
 interface SheetProps {
   open: boolean;
   onClose: () => void;
-  /** What a screen reader calls the page behind it, which closes it. */
   closeLabel: string;
   children: ReactNode;
 }
 
-/** What to keep free inside a `Sheet`. The iPhone's own begins below the clock. */
 export const useSheetInsets = () => {
   const { top, bottom } = useSafeAreaInsets();
   return { top: Platform.OS === "web" ? top : 8, bottom };
 };
 
-/** The iPhone's own, which closes with a swipe down too. An iPad shows it as a window. */
 function AppSheet({ open, onClose, children }: SheetProps) {
   return (
     <Modal
@@ -372,7 +342,6 @@ function AppSheet({ open, onClose, children }: SheetProps) {
   );
 }
 
-/** Comes up over the page to pick something: all of a phone, and a window on a laptop. */
 export const Sheet = Platform.OS === "web" ? WebSheet : AppSheet;
 
 function WebSheet({ open, onClose, closeLabel, children }: SheetProps) {
@@ -408,7 +377,6 @@ function WebSheet({ open, onClose, closeLabel, children }: SheetProps) {
   );
 }
 
-/** A small window over the page, as tall as what is in it. */
 export function Popup({
   open,
   onClose,
@@ -417,7 +385,6 @@ export function Popup({
 }: {
   open: boolean;
   onClose: () => void;
-  /** What a screen reader calls the page behind it, which closes it. */
   closeLabel: string;
   children: ReactNode;
 }) {
@@ -428,7 +395,6 @@ export function Popup({
     <Modal transparent visible={isThere} onRequestClose={onClose}>
       <View
         className={cn("flex-1 items-center px-4", wide && "justify-center")}
-        // On a phone it stands high enough for the keyboard below it.
         style={wide ? undefined : { paddingTop: insets.top + 24 }}
       >
         <Backdrop
@@ -455,10 +421,6 @@ export function Popup({
   );
 }
 
-/**
- * Fades a page of the website in, also when somebody comes back to it. The app
- * has the iPhone's own transitions.
- */
 export function PageFade({ children }: { children: ReactNode }) {
   if (Platform.OS !== "web") return children;
   return <View className="page-fade flex-1">{children}</View>;

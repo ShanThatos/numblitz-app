@@ -68,7 +68,6 @@ const Delete = ({ id }: { id: string }) => {
   );
 };
 
-/** The latest are enough to see how it goes. */
 const SHOWN = 5;
 
 const Quiz = ({ id, topics, taken }: CustomQuiz) => {
@@ -133,7 +132,6 @@ const Quiz = ({ id, topics, taken }: CustomQuiz) => {
   );
 };
 
-/** One that was saved: to take it, see how it went before, or delete it. */
 export default function CustomQuizScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: quizzes, isError, isFetching, refetch } = useCustomQuizzes();

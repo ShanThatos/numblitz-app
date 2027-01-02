@@ -3,7 +3,6 @@ import { ACCOUNT } from "~/lib/account";
 import { useRouter } from "expo-router";
 import { UserRound } from "lucide-react-native";
 
-/** In the corner of every section. */
 export const AccountButton = ({
   color,
   className,

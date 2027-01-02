@@ -15,14 +15,12 @@ import { AllPrints } from "./AllPrints";
 import { detailsOf, FileButtons, kindOf, nameOf } from "./PrintInfo";
 import { NewPrintState } from "./use-new-print";
 
-/** When and what, and a button for each file. */
 const PrintRow = ({
   print,
   isMaking,
   onOpen,
 }: {
   print: PrintSummary;
-  /** Its files aren't ready yet. */
   isMaking: boolean;
   onOpen: () => void;
 }) => {
@@ -120,7 +118,6 @@ const PrintRows = ({
               color={isMarked ? colors.pale : colors.card}
               style={StyleSheet.absoluteFill}
             />
-            {/* Only when it is asked for, not again when it is ready. */}
             <ComeIntoView when={!print.id}>
               <PrintRow
                 print={print}
@@ -137,7 +134,6 @@ const PrintRows = ({
   );
 };
 
-/** The rest has a window of its own, so that the page stays short (the owner's wish). */
 const SHOWN = 3;
 
 export const PastPrints = ({

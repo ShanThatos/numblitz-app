@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-/** The time, kept up to date every few seconds, for pages that open and close. */
 export default function useNow() {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {

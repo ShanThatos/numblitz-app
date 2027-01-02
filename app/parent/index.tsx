@@ -22,7 +22,6 @@ const Sent = () => (
   </PlainPage>
 );
 
-/** An old link still knows whose it was, so it takes one press to get a new one. */
 const OldLink = ({ link }: { link: string }) => {
   const send = useMutation({ mutationFn: () => sendParentsLink({ link }) });
   if (send.isSuccess) return <Sent />;
@@ -89,7 +88,6 @@ const AskForLink = () => {
   );
 };
 
-/** For parents, who have no account of their own (the owner's wish). A link from our email opens it. */
 export default function ParentScreen() {
   const { link } = useLocalSearchParams<{ link?: string }>();
   const { data, error, refetch } = useParentsPage(link);

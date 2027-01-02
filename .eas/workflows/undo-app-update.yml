@@ -1,7 +1,5 @@
 name: Undo iPhone app update
 
-# Started by hand only. Puts installed iPhone apps back on the code that came
-# with their App Store version, whatever updates were sent since.
 on:
   workflow_dispatch: {}
 

@@ -2,7 +2,6 @@ import { loadTricks } from "~/lib/site/pageData";
 import { LISTED_PATHS, siteUrl } from "~/lib/site/pageHead";
 import { trickPath } from "~/lib/trickPage";
 
-/** Tells search engines about every page, new tricks included. */
 export async function GET() {
   const tricks = await loadTricks();
   // An incomplete list would look as if the tricks were gone.

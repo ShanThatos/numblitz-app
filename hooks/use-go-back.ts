@@ -1,7 +1,6 @@
 import { useCallback } from "react";
 import { Href, useNavigation, useRouter } from "expo-router";
 
-/** Goes back, or to `parent` when this page was opened from a link. */
 export default function useGoBack(parent: Href) {
   const navigation = useNavigation();
   const router = useRouter();

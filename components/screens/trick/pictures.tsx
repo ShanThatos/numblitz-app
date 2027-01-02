@@ -41,7 +41,6 @@ const Square = ({
   </View>
 );
 
-/** Squares in rows, each colored by its place. */
 const Grid = ({
   rows,
   columns,
@@ -136,7 +135,6 @@ export const NeighborSums = () => {
   );
 };
 
-/** Adding or subtracting in columns, with the carries on top. */
 export const Columns = ({
   carries,
   rows,
@@ -207,7 +205,6 @@ export const Columns = ({
   );
 };
 
-/** The dots of a polygonal number, layer by layer from one corner. */
 const polygonDots = (sides: number, layers: number) => {
   const dots = [{ x: 0, y: 0, layer: 1 }];
   for (let layer = 2; layer <= layers; layer++) {
@@ -238,7 +235,6 @@ const polygonDots = (sides: number, layers: number) => {
   return dots;
 };
 
-/** A bar cut into pieces, each with its width and what it says. */
 const Bar = ({
   y,
   height = 42,
@@ -275,7 +271,6 @@ const Bar = ({
 const repeat = <T,>(count: number, make: (i: number) => T) =>
   Array.from({ length: count }, (_, i) => make(i));
 
-/** Bars of small squares that stand on the same line. */
 const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
   heights.flatMap((height, i) =>
     repeat(height, (j) => (
@@ -291,7 +286,6 @@ const Towers = ({ heights, x }: { heights: number[]; x: number }) =>
     )),
   );
 
-/** Its ten corners, around the middle at `x`, `y`. */
 const starAt = (x: number, y: number) =>
   Array.from({ length: 10 }, (_, i) => {
     const radius = i % 2 ? 8.5 : 19;
@@ -299,7 +293,6 @@ const starAt = (x: number, y: number) =>
     return `${(x + radius * Math.sin(angle)).toFixed(1)},${(y - radius * Math.cos(angle)).toFixed(1)}`;
   }).join(" ");
 
-/** 2 cookies, 1 cookie and 1 cookie, with bars between them. */
 const StarsAndBars = () => (
   <Picture
     width={300}
@@ -324,7 +317,6 @@ const StarsAndBars = () => (
   </Picture>
 );
 
-/** The number of ways to each corner, from A at the bottom left. */
 const GridPaths = () => {
   const size = 62;
   const xOf = (column: number) => column * size + 44;
@@ -380,7 +372,6 @@ const GridPaths = () => {
   );
 };
 
-/** A shape on dots, with 7 of them inside and 10 on its border. */
 const DotShape = () => {
   const size = 38;
   const border = new Set([
@@ -434,7 +425,6 @@ export const PLACES = [
 ];
 export const PLACES_CAPTION = "36 + 12 + 5 = 53";
 
-/** What each digit of 125 in base 6 is worth. */
 export const PlaceValues = () => (
   <View className="gap-3">
     <View className="flex-row justify-center gap-3">
@@ -454,7 +444,6 @@ export const PlaceValues = () => (
   </View>
 );
 
-/** Splits 72 until only primes are left, which are dark. */
 const FactorTree = () => {
   const nodes: [value: number, x: number, y: number, parent?: number][] = [
     [72, 150, 22],
@@ -498,7 +487,6 @@ const FactorTree = () => {
   );
 };
 
-/** Boxes of 3 and 5: each number is one box of 3 more than the one above it. */
 const Nuggets = () => (
   <View className="gap-3">
     <Picture
@@ -533,7 +521,6 @@ const Nuggets = () => (
   </View>
 );
 
-/** By the name in a section's `picture`. */
 export const PICTURES: Record<string, ReactNode> = {
   nuggets: <Nuggets />,
   ...GEOMETRY,
@@ -794,7 +781,6 @@ export const PICTURES: Record<string, ReactNode> = {
             cx={x + dot.x * 18}
             cy={104 + dot.y * 18}
             r={5.8}
-            // White dots are the ones that are new.
             fill={dot.layer === index + 1 ? WHITE : DEEP}
           />
         )),
@@ -908,7 +894,6 @@ export const PICTURES: Record<string, ReactNode> = {
         strokeWidth={2}
         strokeDasharray="5 6"
       />
-      {/* y = x^2 − 6x + 8 from 1.4 to 4.6, 50 to a step across and 40 up. */}
       <Path
         d="M60 57.6Q140 262.4 220 57.6"
         fill="none"
@@ -1023,7 +1008,6 @@ export const PICTURES: Record<string, ReactNode> = {
       height={268}
       label="A right triangle with a square on each side: 9, 16 and 25"
     >
-      {/* Sides of 3, 4 and 5, with 24 to a step. */}
       <Path d="M78 98V170H6V98Z" fill={WHITE} />
       <Path d="M78 170H174V266H78Z" fill={WHITE} />
       <Path d="M78 98L174 170L246 74L150 2Z" fill={DEEP} />
@@ -1045,7 +1029,6 @@ export const PICTURES: Record<string, ReactNode> = {
       height={112}
       label="Three corners side by side along a straight line"
     >
-      {/* 50°, 60° and 70°, in a triangle and then side by side. */}
       <Path d="M12 100H142L89.0 8.2Z" fill={WHITE} />
       <Path d="M12.0 100.0L42.0 100.0A30 30 0 0 0 31.3 77.0Z" fill={DEEP} />
       <Path d="M142.0 100.0L127.0 74.0A30 30 0 0 0 112.0 100.0Z" fill={CORAL} />

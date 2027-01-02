@@ -24,7 +24,6 @@ const Heading = ({ children }: { children: string }) => (
   </Text>
 );
 
-/** Rows in one rounded box, with a line between them. */
 const Rows = ({ children }: { children: ReactNode[] }) => (
   <View className="overflow-hidden rounded-2xl border border-line bg-card">
     {children.map((child, i) => (
@@ -44,7 +43,6 @@ const Cards = ({
   columns: number;
   big?: boolean;
 }) => (
-  // The outer gap makes up for the half gap around each card.
   <View className="-m-[3px] flex-row flex-wrap">
     {cards.map(([top, bottom]) => (
       <View
@@ -269,7 +267,6 @@ const Counting = () => (
   </View>
 );
 
-/** By the name in a section's `chart`. */
 export const CHARTS: Record<string, ComponentType | undefined> = {
   fdp: FractionChart,
   squares: Squares,

@@ -18,16 +18,12 @@ const KEYS: Record<string, InputEvent["type"] | undefined> = {
   " ": "turn-around",
 };
 
-/** Lets a laptop's keyboard do everything the keys on the screen do. */
 export default function useKeyPresses(handlers: {
   onInput: (event: InputEvent) => void;
   onEnter: () => void;
   onLetter?: (letter: string) => void;
-  /** For the H of "show me how". */
   onHelp?: () => void;
-  /** For the arrows up and down. */
   onMove?: (step: 1 | -1) => void;
-  /** Leaves the keys to the browser, such as while a question to confirm is open. */
   off?: boolean;
 }) {
   const latest = useRef(handlers);
@@ -51,7 +47,6 @@ export default function useKeyPresses(handlers: {
       } else if (onMove && /^Arrow(Up|Down)$/.test(event.key)) {
         onMove(event.key === "ArrowUp" ? -1 : 1);
       } else if (onLetter) {
-        // With choices there is nothing to type, so Tab moves as on any page.
         if (!/^[a-g]$/i.test(event.key)) return;
         onLetter(event.key.toUpperCase());
       } else if (/^\d$/.test(event.key)) {

@@ -15,13 +15,11 @@ const readFigure = (figure: Figure): Drawing | null => {
   try {
     return layoutFigure(figure);
   } catch (error) {
-    // The words say what it shows.
     console.error(error);
     return null;
   }
 };
 
-/** On a white or a dark card. */
 const COLORS: Record<FigureColor, [light: string, dark: string]> = {
   red: ["#C62828", "#FF8A80"],
   blue: ["#1D4ED8", "#8AB4FF"],
@@ -30,7 +28,6 @@ const COLORS: Record<FigureColor, [light: string, dark: string]> = {
   gray: ["#8A7B78", "#A8938E"],
 };
 
-/** The drawing of a question. It becomes smaller where there is less room than it needs. */
 export const FigureView = memo(function FigureView({
   figure,
   paper,
@@ -41,11 +38,8 @@ export const FigureView = memo(function FigureView({
 }: {
   figure: Figure;
   centered?: boolean;
-  /** The color behind it. With it, a line is cut where a letter stands on it. */
   paper?: keyof Colors;
-  /** On the coral of a quiz, where a tile is light in dark mode too. */
   onTile?: boolean;
-  /** Of its letters. */
   size?: number;
   maxHeight?: number;
 }) {
@@ -109,7 +103,6 @@ export const FigureView = memo(function FigureView({
                       ? colors.coral
                       : colors.fg
                 }
-                // Light letters on it must stay readable.
                 fillOpacity={
                   ink !== "shade" ? 1 : color ? 0.35 : isDark ? 0.5 : 1
                 }

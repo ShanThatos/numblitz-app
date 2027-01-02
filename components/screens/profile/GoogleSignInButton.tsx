@@ -35,7 +35,6 @@ export default function GoogleSignInButton() {
           await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {
-              // The session provider reads the answer, on whichever page it lands.
               redirectTo: `${window.location.origin}/`,
             },
           });

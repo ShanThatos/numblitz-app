@@ -11,15 +11,13 @@ import { withoutPrivateParts } from "./jpeg";
 
 export interface Photo {
   type: string;
-  /** In base64. */
   data: string;
 }
 
-/** The same as in photo.web.ts. */
+/** Must match photo.web.ts. */
 const MOST_PIXELS = 1600;
 const QUALITY = 0.85;
 
-/** Nobody expects their photos to stay in the app's folder. */
 const forget = (uri: string) => {
   try {
     new File(uri).delete();
@@ -28,7 +26,6 @@ const forget = (uri: string) => {
   }
 };
 
-/** Draws it anew, which also turns it upright. */
 const drawAnew = async (image: ImageRef): Promise<Photo> => {
   const scale = Math.min(1, MOST_PIXELS / Math.max(image.width, image.height));
   const drawn = await ImageManipulator.manipulate(image)
@@ -44,7 +41,6 @@ const drawAnew = async (image: ImageRef): Promise<Photo> => {
   return { type: "image/jpeg", data: withoutPrivateParts(base64) };
 };
 
-/** Makes it small enough to send, and deletes the file. */
 export const openPhoto = async (uri: string): Promise<Photo> => {
   try {
     // A photo from the camera is too large to hold in memory as it is.
@@ -85,12 +81,10 @@ const mayUseCamera = async () => {
   return false;
 };
 
-/** Null when nothing was chosen. */
 export const choosePhoto = async (): Promise<Photo | null> => {
   const where = await askWhere();
   if (!where) return null;
   if (where === "camera" && !(await mayUseCamera())) return null;
-  // iOS shows its own page for choosing, so the app sees only the chosen one.
   const { assets } =
     where === "camera"
       ? await launchCameraAsync()

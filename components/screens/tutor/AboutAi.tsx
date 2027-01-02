@@ -2,8 +2,8 @@ import { Text } from "~/components/ui/Text";
 import { Platform } from "react-native";
 
 /**
- * For whoever is about to say yes. Apple wants an app to name the company whose AI gets the messages, and
- * to ask first (rule 5.1.2). On the website the email to the parent and the privacy policy say it.
+ * Apple's rule 5.1.2: name the company whose AI gets the messages, and ask
+ * first.
  */
 export const AboutAi = () =>
   Platform.OS === "web" ? null : (

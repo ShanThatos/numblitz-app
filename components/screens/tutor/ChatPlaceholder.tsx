@@ -2,7 +2,6 @@ import { Placeholder } from "~/components/ui/motion";
 import { Bar } from "~/components/ui/Placeholders";
 import { View } from "react-native";
 
-/** A conversation that isn't there yet: what the student said on the right, the tutor's words on the left. */
 export const ChatPlaceholder = () => (
   <Placeholder>
     <View className="gap-6">
@@ -20,7 +19,6 @@ export const ChatPlaceholder = () => (
   </Placeholder>
 );
 
-/** The names of past chats. */
 export const NamesPlaceholder = () => (
   <Placeholder>
     <View className="gap-6 px-5 pt-4">

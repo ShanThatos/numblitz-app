@@ -9,7 +9,6 @@ export interface Suggestion {
   why: string;
 }
 
-/** What a member missed lately, or else the quiz that was closest to done. */
 export const findSuggestion = (
   tricks: TrickSummary[],
   best: BestScores = {},
@@ -30,7 +29,6 @@ export const findSuggestion = (
   );
 };
 
-/** One of these to go on with. Nobody has one before their first quiz or test. */
 export const useSuggestion = (tricks: TrickSummary[], best?: BestScores) => {
   const { data: progress } = useProgress();
   const isLocked = useIsLocked(tricks);

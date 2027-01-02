@@ -10,7 +10,6 @@ const files = ["app", "components"].flatMap((folder) =>
     .map((file) => path.join(folder, file)),
 );
 
-/** Titles that are whole sentences. They say what happened, so they are written like one. */
 const SENTENCES = [
   "The tutor is closed",
   "The tutor is off",
@@ -18,7 +17,6 @@ const SENTENCES = [
   "We can’t find this page",
 ];
 
-/** What the tags <Button> and <Heading> say, and the props `title` and `action`. */
 const titlesIn = (file: string) => {
   const source = ts.createSourceFile(
     file,
@@ -34,7 +32,6 @@ const titlesIn = (file: string) => {
       isTitle = /^(Button|Heading)$/.test(
         node.openingElement.tagName.getText(),
       );
-    // In `kind === "group"` the text is not on the page, and in a template it is part of a title.
     else if (
       ts.isTemplateExpression(node) ||
       (ts.isBinaryExpression(node) &&

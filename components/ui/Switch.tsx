@@ -1,14 +1,12 @@
 import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
-/** On is coral, as everything that is selected. */
 export const Switch = ({
   label,
   isOn,
   disabled,
   onChange,
 }: {
-  /** For screen readers. */
   label: string;
   isOn: boolean;
   disabled?: boolean;

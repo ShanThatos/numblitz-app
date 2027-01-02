@@ -28,7 +28,6 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={client}>{children}</QueryClientProvider>
 );
 
-// Lets the first lookup of the server address finish.
 const renderGenerate = async () => {
   const { result } = await renderHook(() => useGenerateModelProblems(), {
     wrapper,

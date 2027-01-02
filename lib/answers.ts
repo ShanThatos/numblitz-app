@@ -7,11 +7,6 @@ const FRACTION = /^([1-9]\d*)?\\frac\{([1-9]\d*)\}\{([1-9]\d*)\}$/;
 const commonDivisor = (a: bigint, b: bigint): bigint =>
   b ? commonDivisor(b, a % b) : a;
 
-/**
- * The top and bottom of a number that is written as contests ask: fractions in
- * lowest terms, and no zero that could be left out. Null for any other text,
- * such as 0.5, .50, 2/4 or 1 3/2.
- */
 const readNumber = (text: string): [bigint, bigint] | null => {
   const [, minus, digits] = /^\$(-?)(.+)\$$/.exec(text) ?? [];
   if (!digits) return null;
@@ -33,7 +28,6 @@ const readNumber = (text: string): [bigint, bigint] | null => {
   return [sign * (whole * bottom + top), bottom];
 };
 
-/** "007" and "7.0" become "7", ".50" becomes "0.5". Null if there is no digit. */
 const dropZeros = (text: string) => {
   if (!/\d/.test(text)) return null;
   const [whole, decimals = ""] = text.split(".");
@@ -58,13 +52,12 @@ const dropAllZeros = (answer: string) => {
   return `${sign ?? ""}${whole} ${dropZeros(top) ?? ""}/${dropZeros(bottom) ?? ""}`;
 };
 
-/** The lowest and highest right answer. The server does the same (estimate.ts). */
+/** Must match estimate.ts in numblitz-server. */
 export const estimateRange = (exact: number) => [
   Math.ceil(exact * 0.95 - 1e-9),
   Math.floor(exact * 1.05 + 1e-9),
 ];
 
-/** Which answers to an estimate are right. */
 export const rangeText = (exact: number) => {
   const [low, high] = estimateRange(exact);
   return `Right: ${low.toString()} to ${high.toString()}`;
@@ -76,13 +69,7 @@ const isGoodEstimate = (given: string, exact: number) => {
   return NUMBER.test(digits) && Number(digits) >= low && Number(digits) <= high;
 };
 
-/**
- * Whether an answer counts as right, by the rules of number sense contests:
- * .5 but not 0.5 or .50, 1/2 but not 2/4, and 8.00 for money. A question that
- * doesn't say how to write the answer takes 2.5, 5/2 and 2 1/2 alike.
- *
- * The contest function in numblitz-server has the same rules (grade.ts).
- */
+/** Must match grade.ts in numblitz-server. */
 export const isCorrectAnswer = (
   given: string,
   problem: Pick<MathProblem, "answer" | "any_form" | "exact">,

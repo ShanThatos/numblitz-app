@@ -1,7 +1,5 @@
 name: Deploy test website
 
-# Started by hand only. Puts the branch's code on https://numblitz--test.expo.app,
-# connected to the test copy of the database. See supabase/test-copy/README.md.
 on:
   workflow_dispatch: {}
 

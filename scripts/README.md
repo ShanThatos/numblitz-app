@@ -1,0 +1,46 @@
+# Scripts and workflows
+
+## Made by hand, then committed
+
+| What                                               | When                                                         | How                                                                                                                             |
+| -------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/figure` for the tutor on the server           | After a change in how drawings are laid out                  | `npm install --no-save esbuild`, then `node scripts/bundle-figure.js ../numblitz-server/supabase/functions/tutor/app_figure.js` |
+| The letters and signs that `lib/latex` draws       | After adding a character to `scripts/bundle-glyphs.js`       | See below                                                                                                                       |
+| KaTeX, in the app and in `public/katex`            | To update it, change its version and integrity in the script | `node scripts/bundle-math.js`                                                                                                   |
+| `public/preview.png`, the picture of link previews | After a change in `scripts/preview.html`                     | `npx playwright screenshot --viewport-size=1200,630 file://$PWD/scripts/preview.html public/preview.png`                        |
+| Explanations of topics                             | See `content/lessons/README.md`                              | `node scripts/lessons.js` checks all, `node scripts/lessons.js new.sql <name>` writes a migration                               |
+
+The letters need a computer with the Liberation 2 fonts:
+
+```bash
+curl -LO https://mirrors.ctan.org/fonts/firamath/FiraMath-Regular.otf
+curl -LO https://mirrors.ctan.org/fonts/stix2-otf/STIXTwoMath-Regular.otf
+npm install --no-save opentype.js
+node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/share/fonts/truetype/liberation
+```
+
+## Telling Bing
+
+`node scripts/tell-bing.js seen.json` sends the pages that changed and writes what each page says now. With `--dry` it only prints them. Without the file, every page counts as new. The workflow `tell-bing.yml` runs it once a day.
+
+## Expo workflows
+
+All of them run only when started by hand.
+
+| Workflow                     | What it does                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `deploy-web.yml`             | From `main` the website goes live. From any other branch it makes a preview at its own address                                                                           |
+| `deploy-test-web.yml`        | Puts the branch on the test website, connected to the test copy of the database: see `supabase/test-copy/README.md`                                                      |
+| `update-app.yml`             | From `main` it sends today's code to installed iPhone apps. From any other branch it only checks that it could. It refuses when the change needs a new App Store version |
+| `update-app-from-branch.yml` | Sends the branch it runs on, for when `main` got other app code after the whole `iOS app` workflow passed. The branch must have exactly the tested app code              |
+| `undo-app-update.yml`        | Puts installed iPhone apps back on the code of their App Store version                                                                                                   |
+| `renew-ios-signing.yml`      | Renews Apple's distribution certificate, which lasts one year. Expo's unattended builds don't                                                                            |
+| `ios-app-store.yml`          | Shows what App Store Connect holds. Its values, which are never merged, make it do more                                                                                  |
+
+The values of `ios-app-store.yml`:
+
+- `SUBMIT_VERSION` and `SUBMIT_BUILD` send that build to Apple's review. A version that still waits for its review is withdrawn for it.
+- `SUBMIT_NOTE` is the id of our note to the reviewers, which works once: see the migration `let_apples_reviewers_sign_in`.
+- `SUBMIT_MEMBERSHIP` set to "1" has the subscription reviewed too. The version then waits after its approval until someone releases it.
+- `RELEASE` set to an approved version, such as "1.4.0", releases it. Only the account holder can take the approved subscription off sale.
+- `PROMOTE` set to "1" changes the promotional text of the live version, and of one that waits for its review.

@@ -1,8 +1,3 @@
-// Writes `lib/figure` into one file for the tutor on the server, which looks at each of its drawings
-// before it sends them. Run it after a change in how drawings are laid out:
-//
-//   npm install --no-save esbuild
-//   node scripts/bundle-figure.js ../numblitz-server/supabase/functions/tutor/app_figure.js
 const path = require("node:path");
 const { buildSync } = require("esbuild");
 

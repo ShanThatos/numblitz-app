@@ -36,8 +36,8 @@ const Row = ({
 };
 
 /**
- * Where to go from here: topics that belong to this one, and its drawer. Search engines find the
- * topics through these links too, because they count only those that a page shows.
+ * Google counts only links that a page shows, so without these a topic is hard
+ * to find.
  */
 export const Related = ({ trick }: { trick: Trick }) => {
   const { related, drawer } = trick;
@@ -48,7 +48,6 @@ export const Related = ({ trick }: { trick: Trick }) => {
         Related Topics
       </Text>
       <View className="overflow-hidden rounded-[14px] border-[1.5px] border-line bg-card">
-        {/* The box has its own edge above the first row. */}
         <View className="-mt-px">
           {related.map((topic) => (
             <Row

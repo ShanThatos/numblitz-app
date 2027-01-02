@@ -25,11 +25,9 @@ test("a trick's page has its own title, description and one address", () => {
 
 test("search engines may not list a trick that doesn't exist", () => {
   expect(pageHead("/practice/misc/nope", null).isListed).toBe(false);
-  // The database didn't answer, which says nothing about the trick.
   expect(pageHead("/practice/misc/made_up").isListed).toBe(true);
 });
 
-// Children's sign-up and accounts.
 test.each([
   "/practice/misc/made_up/quiz",
   "/tests",

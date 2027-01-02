@@ -1,6 +1,5 @@
 import { DateTime } from "luxon";
 
-/** Conversations, the newest first, under the names of when they were last used. */
 export const byAge = <Chat extends { updated_at: string }>(
   chats: Chat[],
   now: DateTime = DateTime.now(),
@@ -21,15 +20,11 @@ export const byAge = <Chat extends { updated_at: string }>(
     .map(({ name, chats }) => ({ name, chats }));
 };
 
-/**
- * Whether the tutor is about to name this conversation, with its first answer.
- * After some minutes no answer comes any more.
- */
 export const isUnnamed = (chat: { title: string; updated_at: string }) =>
   !chat.title &&
   DateTime.fromISO(chat.updated_at) > DateTime.now().minus({ minutes: 3 });
 
-/** For the id of a conversation. Browsers have their own only on secure pages, and iPhones none. */
+/** Browsers have their own only on secure pages, and iPhones none. */
 export const randomId = () =>
   "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () =>
     Math.floor(Math.random() * 16).toString(16),

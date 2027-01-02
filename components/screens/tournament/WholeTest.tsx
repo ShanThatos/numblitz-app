@@ -29,7 +29,6 @@ import { useRouter } from "expo-router";
 import { ChevronDown, ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-/** The choices as on the test. The right one is green, and a wrong pick red. */
 const Choices = ({ question }: { question: ReviewedQuestion }) => {
   const { problem, answer } = question;
   return (
@@ -83,7 +82,6 @@ const TrickLink = ({ trick }: { trick: MissedTrick }) => {
   );
 };
 
-/** One question. It opens to show how to solve it. */
 const QuestionRow = memo(function QuestionRow({
   question,
   trick,
@@ -98,7 +96,6 @@ const QuestionRow = memo(function QuestionRow({
   const colors = useColors();
   const { number, mark, problem, answer, exact, solutions, seconds } = question;
   const rightAnswer = written(problem, problem.answer);
-  // A long answer would leave the question only a narrow column beside it.
   const isBelow =
     mathWidth(rightAnswer) > (mathWidth(problem.question) > 9 ? 3 : 5);
   const opens =
@@ -191,7 +188,6 @@ const QuestionRow = memo(function QuestionRow({
 
 type Shown = "all" | "missed" | "slowest";
 
-/** Where the time went, then every question of a test with its answer and solution. */
 export function WholeTest({
   review,
   title = "The Whole Test",

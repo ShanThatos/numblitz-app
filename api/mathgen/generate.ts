@@ -7,18 +7,15 @@ import { MathProblem } from "../types";
 import { useMathgenFetchJson } from "../utils";
 
 interface GenerateModelResponse {
-  /** Missing where the server refuses, such as a topic for members. */
   problems?: MathProblem[];
 }
 
-/** Who asks. Only topics for members need it. */
 const signedIn = async () => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   return token && { headers: { Authorization: `Bearer ${token}` } };
 };
 
-/** Elementary school gets the easier problems of a topic. */
 export const useGenerateModelProblems = () => {
   const client = useQueryClient();
   const mathgenFetchJson = useMathgenFetchJson();

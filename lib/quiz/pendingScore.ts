@@ -23,7 +23,6 @@ export const saveScore = async (userId: string, { modelId, result }: Score) => {
     .throwOnError();
 };
 
-/** Only that it was finished: it takes the trick off a member's list. */
 export const savePractice = async (userId: string, modelId: number) => {
   await supabase
     .from("scores")

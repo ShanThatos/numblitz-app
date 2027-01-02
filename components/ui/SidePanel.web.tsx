@@ -5,24 +5,19 @@ import { Backdrop, useOverPage } from "./motion";
 
 import type { SidePanelProps } from "./SidePanel";
 
-/** How much of the page, from the left, a swipe can start on. */
 const SWIPE_PART = 0.4;
 /** Browsers use swipes from the edges of the screen to go back and forward. */
 const BROWSER_EDGE = 32;
-/** A finger that rested this long is about to mark words. */
 const REST_MS = 400;
 const FLICK = 0.3;
 
 interface Swipe {
-  /** 1 is to the right, -1 to the left. */
   direction: 1 | -1;
   canStart: (x: number) => boolean;
   onMove: (distance: number) => void;
-  /** With pixels, and pixels in a millisecond. */
   onEnd: (distance: number, speed: number) => void;
 }
 
-/** Follows one finger that moves sideways, and leaves everything else to the browser. */
 const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
   const latest = useRef(swipe);
   useEffect(() => {
@@ -32,7 +27,6 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
     if (!view) return;
     const element = view as unknown as HTMLElement;
     let start: { x: number; y: number; time: number } | null = null;
-    // Where it was clear that it is a swipe, and where the finger was lately.
     let from: number | null = null;
     let lately: { x: number; time: number }[] = [];
 
@@ -100,7 +94,6 @@ const useSwipe = (view: ViewInstance | null, swipe: Swipe) => {
   }, [view]);
 };
 
-/** The website's `SidePanel`. */
 export function SidePanel({
   open,
   onOpen,
@@ -111,7 +104,6 @@ export function SidePanel({
 }: SidePanelProps) {
   const { width: screen } = useWindowDimensions();
   const width = Math.min(screen * 0.82, 340);
-  // How far a finger has it out now.
   const [held, setHeld] = useState<number | null>(null);
   const { isThere, isIn, moves } = useOverPage(open || held !== null);
   const [pageView, setPageView] = useState<ViewInstance | null>(null);
@@ -144,7 +136,6 @@ export function SidePanel({
   });
 
   const out = held ?? (isIn ? width : 0);
-  // Under the finger at once, and the rest of the way smoothly.
   const now = held === null ? moves : { ...moves, transitionDuration: 0 };
   return (
     <>

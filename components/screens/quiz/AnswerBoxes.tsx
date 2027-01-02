@@ -58,7 +58,6 @@ const Box = ({
   const colors = useColors();
   const ink = onPaper ? colors.fg : colors.ink;
   const filled = onPaper ? colors.card : colors.tile;
-  // Long answers shrink as they are typed, so the box gives no hint before that.
   const length = text.length + (negative ? 1 : 0);
   const fontSize = Math.min(size, (width - size * 0.8) / (length * 0.66 + 0.2));
   const piece = (part: string, highlighted = false) =>
@@ -119,11 +118,8 @@ const Box = ({
 
 interface AnswerBoxesProps {
   state: InputState;
-  /** 1 on a normal phone. */
   scale: number;
-  /** Whether what is typed goes here. On a test there are more questions below each other. */
   active?: boolean;
-  /** On the paper of a test, which is dark in dark mode, not on coral. */
   onPaper?: boolean;
   onPressBox: (box: number) => void;
 }

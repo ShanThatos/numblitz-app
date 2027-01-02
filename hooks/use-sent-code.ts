@@ -2,13 +2,10 @@ import { useCallback, useState } from "react";
 import { Platform } from "react-native";
 
 const KEY = "sent-code";
-/** As long as the server takes the code. */
 const KEEP_FOR_MS = 15 * 60_000;
 
 export interface SentCode<To> {
-  /** Of the code. */
   id: string;
-  /** What was filled in to get it. */
   to: To;
 }
 
@@ -37,8 +34,8 @@ const write = (page: string, sent: SentCode<unknown> | null) => {
 };
 
 /**
- * The code that we emailed last. Phones often load a page again after its reader looked
- * at their email, so on the website the browser tab keeps it until it is too old.
+ * Phones often load a page again after its reader looked at their email, so the
+ * browser tab keeps the code.
  */
 export default function useSentCode<To>(page: string) {
   const [sent, setSent] = useState(() => read<To>(page));
@@ -49,7 +46,6 @@ export default function useSentCode<To>(page: string) {
     },
     [page],
   );
-  /** Once the code is used. The page stays as it is, because it leads on by itself. */
   const forget = useCallback(() => {
     write(page, null);
   }, [page]);

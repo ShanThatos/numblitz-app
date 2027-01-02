@@ -12,17 +12,11 @@ import {
 } from "react-native-safe-area-context";
 import { SectionBar } from "./SectionBar";
 
-/**
- * The sections of NumBlitz, with a bar to move between them. Pages outside this
- * folder, such as a trick, a quiz or a test, cover the bar. The folder's name is
- * not part of any address.
- */
 export function Sections() {
   const colors = useColors();
   const wide = useWideScreen();
   const isKeyboardOpen = useKeyboardOpen();
   const { top, right, bottom, left } = useSafeAreaInsets();
-  // The bar and the small print already keep clear of the clock and the home indicator.
   const inside = useMemo(
     () => ({
       top: wide ? 0 : top,
@@ -36,7 +30,6 @@ export function Sections() {
     <View className="flex-1 bg-page">
       <Tabs
         backBehavior="history"
-        // It would take the room that is left above the keyboard.
         tabBar={() => (isKeyboardOpen && !wide ? null : <SectionBar />)}
         screenOptions={{
           headerShown: false,

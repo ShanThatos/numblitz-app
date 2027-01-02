@@ -6,20 +6,16 @@ const KEY = "quiz-scores";
 const KEEP_FOR_MS = 30 * 60_000;
 
 export interface Quiz {
-  /** Each quiz on this page has its own. */
   number: number;
   problems: MathProblem[];
-  /** Whether this page's quizzes have a clock. */
   timed: boolean;
   startedAt: number;
-  /** Before this quiz, so that the results can compare. */
   oldBest?: number;
 }
 
 export interface FinishedQuiz {
   quiz: Quiz;
   result: QuizResult & { time: number };
-  /** Whether the account has the score, so that it isn't saved twice. */
   isSaved: boolean;
 }
 
@@ -35,10 +31,6 @@ const read = (): Kept | null => {
   }
 };
 
-/**
- * Keeps the results on the website while they are on the screen, in case the page is loaded
- * again. The browser tab has them, and nobody else.
- */
 export const keepResults = (finished: FinishedQuiz) => {
   if (!isWebsite) return;
   const page = window.location.pathname;
@@ -68,7 +60,6 @@ if (atStart && atStart.page !== window.location.pathname) {
   forgetResults();
 }
 
-/** The results that were on this page before it was loaded again. Gives them once. */
 export const takeKeptResults = (): FinishedQuiz | null => {
   const kept = atStart;
   atStart = null;

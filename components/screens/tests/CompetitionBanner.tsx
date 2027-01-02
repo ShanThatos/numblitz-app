@@ -4,10 +4,6 @@ import { Link } from "expo-router";
 import { ChevronRight, Trophy } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-/**
- * Always on top of the Tests page, and unlike its cards. It names no date or
- * price, because the competition page tells who can take part (the owner's wishes).
- */
 export const CompetitionBanner = () => {
   const colors = useColors();
   return (

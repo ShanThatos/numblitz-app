@@ -3,8 +3,8 @@ import { StyleSheet, View, ViewProps, ViewStyle } from "react-native";
 
 import type { CSSAnimationProperties } from "react-native-reanimated";
 
-// Browsers can do all of this with plain CSS. Reanimated would add a fifth to
-// what everyone downloads before the website starts, so only its types are here.
+// Reanimated would add a fifth to what everyone downloads before the website
+// starts, so only its types are here.
 
 const isStill =
   typeof window !== "undefined" &&
@@ -86,7 +86,6 @@ function AnimatedView({ style, ...props }: ViewProps) {
             transitionTimingFunction,
           } as ViewStyle),
         isAnimated && [
-          // One that runs once ends where the element is anyway.
           keyframesStyle(animationIterationCount ? { from, to } : { from }),
           {
             animationDuration: inMs(animationDuration),

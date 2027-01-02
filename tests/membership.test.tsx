@@ -64,7 +64,6 @@ jest.mock("~/components/contexts/session", () => ({
 
 test.each<[string, Partial<Membership>]>([
   ["Not a member yet", {}],
-  // The iPhone app shows nothing about it while paying is off.
   ["", { is_on: false }],
   [
     "Free until February\u00A016,\u00A02099",
@@ -95,7 +94,6 @@ const open = () =>
     </QueryClientProvider>,
   );
 
-// The tests run as the iPhone app.
 test("the iPhone app shows no price and no way to pay", async () => {
   mockMembership = NOBODY;
   await open();

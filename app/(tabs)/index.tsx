@@ -38,7 +38,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { GenerateMetadataFunction } from "expo-router/server";
 
-/** Runs on the server. `app/+html.tsx` then writes the page with it. */
 export const generateMetadata: GenerateMetadataFunction = async () => {
   await loadPageData();
   return null;
@@ -52,7 +51,6 @@ export default function HomeScreen() {
   const colors = useColors();
   const { width } = useWindowDimensions();
   const { families: all, best, failed, refresh } = useFamilies();
-  // At most one drawer of each tab is open (the owner's wish).
   const [open, setOpen] = useState<Partial<Record<LearnTab, string>>>({});
   const [goTo, setGoTo] = useState<{ name: string }>();
   const scroll = useRef<ScrollViewInstance>(null);
@@ -60,7 +58,6 @@ export default function HomeScreen() {
   const top = useRef<ViewInstance>(null);
   const drawers = useRef(new Map<string, ViewInstance>());
   const [picked, setPicked] = useState<LearnTab>("mental");
-  // Until they are known, all three: one that came later would move the others under a finger.
   const tabs = LEARN_TABS.filter(
     (tab) => !all || all.some((family) => family.tab === tab),
   );
@@ -71,7 +68,6 @@ export default function HomeScreen() {
     best,
   );
 
-  // A topic's page links to its drawer. It opens once the drawers are there.
   const router = useRouter();
   const asked = useLocalSearchParams<{ tab?: string; drawer?: string }>();
   const askedTab = LEARN_TABS.find((tab) => tab === asked.tab);
@@ -97,7 +93,6 @@ export default function HomeScreen() {
     };
   }, [opened, router]);
 
-  // Another subject can be anywhere on the page. A laptop has no such drawers.
   useEffect(() => {
     if (!goTo) return;
     const timer = setTimeout(() => {
@@ -112,7 +107,6 @@ export default function HomeScreen() {
     };
   }, [goTo]);
 
-  /** The same subject on the other tab, if both have it. */
   const twinOf = ({ tab, title }: FamilyWithTricks): Twin | undefined => {
     if (tab === "mental") return;
     const twin = all?.find(
@@ -133,7 +127,6 @@ export default function HomeScreen() {
   };
 
   if (wide) {
-    // A laptop always shows one drawer.
     const selected =
       families?.find(({ name }) => name === open[tab]) ?? families?.[0];
     return (
@@ -246,7 +239,6 @@ export default function HomeScreen() {
             Competition math for grades 3 to 8
           </Text>
           <SearchLink className="h-[50px]" />
-          {/* The tabs stand on the lower edge of the coral. */}
           <View className="-mx-1 -mb-5 pt-3">
             <LearnTabs tabs={tabs} selected={tab} onSelect={setPicked} />
           </View>

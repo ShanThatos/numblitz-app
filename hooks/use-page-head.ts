@@ -5,13 +5,12 @@ import { pageHead, siteUrl, trickNameIn } from "~/lib/site/pageHead";
 import { usePathname } from "expo-router";
 import { Platform } from "react-native";
 
-/** Longer than any browser needs to go back to a page. */
 const LONGEST_WAIT_MS = 1000;
 
 /**
- * Calls `then` once the address bar has the page too, which is after the app
- * does. Chrome gives a title to the address it is at, so one that is set too
- * early names the page that people leave, and is lost when they go back.
+ * Chrome gives a title to the address it is at, so one that is set before the
+ * address changes names the page that people leave, and is lost when they go
+ * back.
  */
 const onceAddressIs = (pathname: string, then: () => void) => {
   const start = Date.now();
@@ -30,10 +29,6 @@ const onceAddressIs = (pathname: string, then: () => void) => {
   };
 };
 
-/**
- * Keeps the title right while people move between pages of the website.
- * `app/+html.tsx` writes it for the page they open first.
- */
 export default function usePageHead() {
   const pathname = usePathname();
   const name = trickNameIn(pathname);

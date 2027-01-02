@@ -41,7 +41,6 @@ const PracticePlaceholder = ({
 interface PracticeScreenProps {
   category: string;
   model: string;
-  /** To begin with, such as the ones missed in a quiz. New ones follow. */
   first?: MathProblem[];
   onQuiz: () => void;
 }
@@ -87,7 +86,6 @@ export default function PracticeScreen({
   }, [getMore]);
   const needsProblems = !!trick && !problems;
   useEffect(() => {
-    // Every state change in it happens after the problems arrive.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (needsProblems) void load();
     return () => {
@@ -96,7 +94,6 @@ export default function PracticeScreen({
   }, [load, needsProblems]);
 
   if (trick === null) return <NotFoundScreen />;
-  // Its page says how to get in.
   if (trick && !problems && isLocked(trick))
     return <Redirect href={trickPath(trick)} />;
   if (!trick || !problems) {

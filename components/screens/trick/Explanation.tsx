@@ -43,7 +43,6 @@ const UseWhen = ({ reasons }: { reasons: string[] }) => {
 const Table = ({ rows }: { rows: [string, string][] }) => {
   const widest = Math.max(...rows.flat().map((cell) => mathWidth(cell)));
   const columns = widest > 9 ? 1 : widest > 6.5 ? 2 : Math.min(rows.length, 3);
-  // The outer gap makes up for the half gap around each cell.
   return (
     <View className="rounded-[18px] border border-line bg-card p-3">
       <View className="-m-1 flex-row flex-wrap">
@@ -84,7 +83,6 @@ const Sentences = ({ lines }: { lines: string[] }) => (
   </View>
 );
 
-/** Teaches one part of the idea behind the steps. */
 const Idea = ({ idea }: { idea: LessonIdea }) => (
   <Part title={idea.title}>
     <Sentences lines={idea.text} />
@@ -102,7 +100,6 @@ const Idea = ({ idea }: { idea: LessonIdea }) => (
   </Part>
 );
 
-/** The formula from the coral part again, so that nobody has to look back at it. */
 const Formula = ({ formula, parts, letters }: LessonSection) => {
   const colors = useColors();
   const smallest = Math.min(24, ...(formula ?? []).map(sizeOf));
@@ -131,15 +128,12 @@ const Formula = ({ formula, parts, letters }: LessonSection) => {
   );
 };
 
-/** Everything under the coral part of a trick's page. */
 export function Explanation({ section }: { section: LessonSection }) {
   const roomy = useRoomyCards();
   const wide = useWideScreen();
   const { learn, table, tip, examples, why, useWhen } = section;
   const Chart = section.chart ? CHARTS[section.chart] : undefined;
 
-  // Beside the coral part it comes first. On a phone it would then stand twice
-  // in a row, so there it comes after the words that explain it.
   const formula = !!(section.formula ?? section.parts) && (
     <Formula {...section} />
   );

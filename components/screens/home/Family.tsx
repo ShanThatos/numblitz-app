@@ -8,7 +8,6 @@ import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View, ViewInstance } from "react-native";
 
-/** How much of something is done. */
 export const DoneBar = ({ count, done }: { count: number; done: number }) => (
   <View aria-hidden className="h-1.5 overflow-hidden rounded-full bg-pale">
     <View
@@ -23,12 +22,10 @@ interface FamilyProps {
   selected: boolean;
   onPress: () => void;
   ref?: Ref<ViewInstance>;
-  /** The tricks, in a drawer that opens under the title. */
   children?: ReactNode;
   isDrawer?: boolean;
 }
 
-/** A subject: what is inside, and how many topics are done. */
 export function Family({
   family,
   selected,
@@ -73,7 +70,6 @@ export function Family({
             >
               {title}
             </Text>
-            {/* An open drawer shows it itself. */}
             {!(isDrawer && selected) && (
               <Text className="text-sm leading-[18px] text-soft">{about}</Text>
             )}

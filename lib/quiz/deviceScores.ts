@@ -4,14 +4,8 @@ import { Json } from "~/lib/database.types";
 
 const KEY = "best-scores";
 
-/** The best score for each trick, by its id. */
 export type BestScores = Record<number, number | undefined>;
 
-/**
- * The best scores of whoever uses this device without an account. A new account
- * takes them over. Any other sign-in only deletes them, because a shared
- * computer can't tell whose they are.
- */
 export const getDeviceScores = async (): Promise<BestScores> => {
   try {
     const saved = JSON.parse(
@@ -34,11 +28,9 @@ export const keepDeviceScore = async (trickId: number, score: number) => {
   );
 };
 
-/** For the account that just signed in. The database knows whether it is new. */
 export const handOverDeviceScores = async () => {
   const best = await getDeviceScores();
   if (Object.keys(best).length) {
-    // If this fails they stay here, and the next visit tries again.
     await supabase
       .rpc("take_device_scores", { best: best as Json })
       .throwOnError();

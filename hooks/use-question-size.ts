@@ -4,12 +4,9 @@ import useQuizSpace from "./use-quiz-space";
 const clamp = (value: number, low: number, high: number) =>
   Math.min(Math.max(value, low), high);
 
-/** How large a problem and its drawing can be, with the answer box still in sight. */
 export default function useQuestionSize(
   { question, figure }: Pick<MathProblem, "question" | "figure">,
-  /** Drawings need room on small phones. The keys stay the same from start to end. */
   anyFigure: boolean,
-  /** The height of what else stands between the question and the keys. */
   taken = 0,
 ) {
   const { width, space, sideways, hasKeyboard, ...quizSpace } = useQuizSpace();

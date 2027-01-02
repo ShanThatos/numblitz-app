@@ -116,7 +116,6 @@ test("changes and takes back choices at any time", () => {
   );
   expect(state.answers).toEqual(["B", "E"]);
   expect(run(state, choose(0, "B")).answers).toEqual(["", "E"]);
-  // With every question answered, the keys still work.
   expect(run(state, ENTER).active).toBe(1);
 });
 
@@ -148,7 +147,6 @@ test("knows which question the time went to", () => {
     index,
     letter: "A",
   });
-  // After a choice, a student reads on.
   expect(step(run(choices, choose(0)), choose(2))).toBe(2);
   expect(step(run(choices, choose(0)), ENTER)).toBeNull();
   expect(step(choices, { type: "move", step: 1 })).toBe(0);
@@ -161,10 +159,8 @@ test("lets every answer of a custom quiz change", () => {
     true,
   );
   expect(start.active).toBe(1);
-  // The first digit replaces what was there.
   const changed = run(start, go(0), ...digits("7"), ENTER);
   expect([changed.answers, changed.active]).toEqual([["$7$", ""], 1]);
-  // Looking at it changes nothing, and wiping it out takes the answer back.
   expect(run(changed, go(0), go(1)).answers).toEqual(["$7$", ""]);
   const backspace: PaperEvent = {
     type: "input",

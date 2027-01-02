@@ -31,7 +31,6 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   </View>
 );
 
-/** The subjects that have scores. */
 const subjectsWith = (progress: MemberProgress) =>
   [
     {
@@ -44,7 +43,6 @@ const subjectsWith = (progress: MemberProgress) =>
     },
   ].filter(({ scores }) => scores.length > 0);
 
-/** One subject at a time, so that the page stays short. */
 const Scores = ({ progress }: { progress: MemberProgress }) => {
   const [picked, setPicked] = useState("Number Sense");
   const subjects = subjectsWith(progress);
@@ -89,7 +87,6 @@ const ToFix = ({ tricks }: { tricks: TrickSummary[] }) => (
   </Part>
 );
 
-/** How much of each tab of Learn is done. Its drawers say the rest. */
 const TopicsDone = ({ families }: { families: FamilyWithTricks[] }) => (
   <View className="rounded-[18px] border border-line bg-card px-4 py-2">
     {LEARN_TABS.map((tab) => {
@@ -128,15 +125,12 @@ const countTopics = (families: FamilyWithTricks[]) => ({
   done: families.reduce((sum, { done }) => sum + done, 0),
 });
 
-/** What is done, and what a member should practice next. For the student and the parents alike. */
 export function ProgressView({
   progress,
   tricks,
   onRetry,
 }: {
-  /** Set when the scores of a test didn’t load. */
   onRetry?: () => void;
-  /** Only for members. */
   progress?: MemberProgress;
   tricks: TrickSummary[];
 }) {
@@ -148,7 +142,6 @@ export function ProgressView({
   const toFix = progress && tricksToFix(progress, tricks);
   const { count, done } = countTopics(families);
   const { data: quizzes } = usePracticeQuizScores();
-  // Two columns only where both have something in them.
   const hasColumns =
     wide &&
     !!progress &&

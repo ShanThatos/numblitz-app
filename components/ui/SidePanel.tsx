@@ -15,9 +15,7 @@ export interface SidePanelProps {
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
-  /** What a screen reader calls the page beside it, which closes it. */
   closeLabel: string;
-  /** What the panel slides over. A swipe to the right on its left part opens it. */
   page: ReactNode;
   children: ReactNode;
 }
@@ -25,15 +23,10 @@ export interface SidePanelProps {
 type Panel = Omit<SidePanelProps, "page"> & { isActive: boolean };
 const ShowPanel = createContext<(panel: Panel | null) => void>(() => undefined);
 
-/** How much of the page, from the left, a swipe can start on. */
 const SWIPE_PART = 0.4;
-/** Apple's bar of sections on an iPhone, without the room below it. */
 const BAR_HEIGHT = 49;
 
-/**
- * Stands around the sections, so that a panel covers Apple's bar too. It is the drawer of Expo Router
- * without its pages: the phone itself follows the finger.
- */
+/** Stands around the sections, so that a panel covers Apple's bar too. */
 export function SidePanelHost({ children }: { children: ReactNode }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const { width } = useWindowDimensions();
@@ -69,7 +62,6 @@ export function SidePanelHost({ children }: { children: ReactNode }) {
   );
 }
 
-/** Slides in from the left over the page, and out again, such as a menu. `SidePanel.web.tsx` is the website's. */
 export function SidePanel({ page, ...panel }: SidePanelProps) {
   const show = useContext(ShowPanel);
   const isActive = useIsFocused();
