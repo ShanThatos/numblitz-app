@@ -8,9 +8,9 @@ import { Loading } from "~/components/ui/Loading";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { ACCOUNT } from "~/lib/account";
+import { localDateTime } from "~/lib/dates";
 import { trickPath } from "~/lib/trickPage";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { DateTime } from "luxon";
 import { View } from "react-native";
 
 export default function PastQuizScreen() {
@@ -53,7 +53,7 @@ export default function PastQuizScreen() {
       time={timed ? time : undefined}
       times={timed ? times : undefined}
       timeRanOut={timed && answers.length < problems.length}
-      note={DateTime.fromISO(createdAt).toLocaleString(DateTime.DATETIME_MED)}
+      note={localDateTime(createdAt)}
       onClose={goBack}
       footer={
         trick && (

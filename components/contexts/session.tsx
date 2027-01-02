@@ -8,7 +8,7 @@ import {
 import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
 
-import type { Session } from "@supabase/supabase-js";
+import type { Session } from "@supabase/auth-js";
 
 interface SessionContextType {
   session: Session | null;

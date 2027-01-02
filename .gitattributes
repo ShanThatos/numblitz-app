@@ -5,4 +5,5 @@
 *.jpg binary
 *.ico binary
 *.ttf binary
+*.woff2 binary
 *.otf binary

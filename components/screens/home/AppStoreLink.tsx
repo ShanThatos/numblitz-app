@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { Image } from "expo-image";
-import { Platform } from "react-native";
+import { Image, Platform } from "react-native";
 
 const neverChanges = () => () => undefined;
 const isIphoneBrowser = () =>
@@ -24,7 +23,7 @@ export function AppStoreLink() {
       style={{ alignSelf: "center", marginTop: 16 }}
     >
       <Image
-        contentFit="contain"
+        resizeMode="contain"
         // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         source={require("~/assets/images/socials/appstore.png")}
         style={{ height: 48, aspectRatio: 3 }}

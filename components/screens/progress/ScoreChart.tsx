@@ -2,9 +2,9 @@
 /* eslint-disable @typescript-eslint/no-deprecated */
 import { useState } from "react";
 import { fontFamily, Text } from "~/components/ui/Text";
+import { dateOf, monthDay } from "~/lib/dates";
 import { TestScore, ticksFor } from "~/lib/scoreChart";
 import { useColors } from "~/lib/theme";
-import { DateTime } from "luxon";
 import { Pressable, View } from "react-native";
 import Svg, {
   Circle,
@@ -20,7 +20,7 @@ const BOTTOM = 28;
 const LEFT = 36;
 const RIGHT = 14;
 
-const shortDate = (iso: string) => DateTime.fromISO(iso).toFormat("LLL d");
+const shortDate = (iso: string) => monthDay(dateOf(iso), { short: true });
 
 const Diamond = ({ x, y, size }: { x: number; y: number; size: number }) => {
   const { fg, card } = useColors();

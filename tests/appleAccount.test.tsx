@@ -4,20 +4,16 @@ import { DeleteAccount } from "~/components/screens/profile/DeleteAccount";
 import * as AppleAuthentication from "expo-apple-authentication";
 
 const mockCalls: string[] = [];
-const mockInvoke = jest.fn();
+const mockFetch = jest.fn<Promise<Partial<Response>>, [string, RequestInit]>();
 jest.mock("~/lib/clients", () => ({
   supabase: {
     rpc: (name: string) => {
       mockCalls.push(name);
       return Promise.resolve({ error: null });
     },
-    functions: {
-      invoke: (name: string, options: object) => {
-        mockCalls.push(name);
-        return mockInvoke(options) as unknown;
-      },
-    },
     auth: {
+      getSession: () =>
+        Promise.resolve({ data: { session: { access_token: "session" } } }),
       signOut: () => Promise.resolve({ error: null }),
     },
   },
@@ -62,7 +58,11 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockCalls.length = 0;
   mockSignIn.mockResolvedValue({ authorizationCode: "code" } as never);
-  mockInvoke.mockResolvedValue({ error: null });
+  mockFetch.mockImplementation((url) => {
+    mockCalls.push(url.split("/").pop() ?? "");
+    return Promise.resolve({ ok: true });
+  });
+  global.fetch = mockFetch as never;
 });
 afterEach(() => {
   jest.useRealTimers();
@@ -71,9 +71,10 @@ afterEach(() => {
 test("disconnects Apple, then deletes the account", async () => {
   useAccountFrom("apple");
   await openAndDelete();
-  expect(mockInvoke).toHaveBeenCalledWith(
-    expect.objectContaining({ body: { code: "code" } }),
-  );
+  expect(mockFetch.mock.calls[0][1]).toMatchObject({
+    headers: { Authorization: "Bearer session" },
+    body: JSON.stringify({ code: "code" }),
+  });
   expect(mockCalls).toEqual(["disconnect-apple", "delete_user"]);
   expect(onDeleted).toHaveBeenCalled();
 });
@@ -93,7 +94,7 @@ test("deletes a Google account without asking Apple", async () => {
 
 test("still deletes the account when Apple can't be reached", async () => {
   jest.spyOn(console, "error").mockImplementation(() => undefined);
-  mockInvoke.mockResolvedValue({ error: new Error("no answer") });
+  mockFetch.mockRejectedValue(new Error("no answer"));
   useAccountFrom("apple");
   await openAndDelete();
   expect(mockCalls).toContain("delete_user");

@@ -1,6 +1,6 @@
 import { Subject, TestReview, Tournament } from "~/api/tournaments";
 import { MathProblem } from "~/api/types";
-import { DateTime } from "luxon";
+import { clockTime, dateOf, isSameDay, monthDay, weekday } from "~/lib/dates";
 
 export const LEVELS = { elementary: "Elementary", middle: "Middle School" };
 
@@ -21,27 +21,25 @@ export const gradesOf = (levels: Tournament["level"][]) => {
 
 const CENTRAL = "America/Chicago";
 
-const timeOfDay = (time: DateTime) =>
-  time.toFormat(time.minute ? "h:mm\u00A0a" : "h\u00A0a");
+const timeOfDay = (time: Date) =>
+  clockTime(time).replace(":00", "").replace(" ", "\u00A0");
 
 const isCentralTime = (iso: string) =>
-  DateTime.fromISO(iso).offset ===
-  DateTime.fromISO(iso, { zone: CENTRAL }).offset;
+  dateOf(iso).toLocaleString("en-US") ===
+  dateOf(iso).toLocaleString("en-US", { timeZone: CENTRAL });
 
 const hour = (iso: string) =>
-  timeOfDay(DateTime.fromISO(iso)) + (isCentralTime(iso) ? "" : " your time");
+  timeOfDay(dateOf(iso)) + (isCentralTime(iso) ? "" : " your time");
 
 export const dayAndHour = (iso: string) =>
-  `${DateTime.fromISO(iso).toFormat("LLLL d")} at ${hour(iso)}`;
+  `${monthDay(dateOf(iso))} at ${hour(iso)}`;
 
 type Times = Pick<Tournament, "opens_at" | "closes_at" | "minutes">;
 
 export const lastStart = ({ opens_at: opens, closes_at: closes }: Times) => {
-  const last = DateTime.fromISO(closes);
-  const weekday = last.hasSame(DateTime.fromISO(opens), "day")
-    ? ""
-    : `${last.toFormat("cccc")} `;
-  return weekday + hour(closes);
+  const last = dateOf(closes);
+  const isOneDay = isSameDay(last, dateOf(opens));
+  return (isOneDay ? "" : `${weekday(last)} `) + hour(closes);
 };
 
 export const timesOf = ({
@@ -49,11 +47,10 @@ export const timesOf = ({
   closes_at: closes,
   minutes,
 }: Times) => {
-  const first = DateTime.fromISO(opens);
-  const last = DateTime.fromISO(closes).plus({ minutes });
-  const write = (time: DateTime) =>
-    `${time.toFormat("cccc")} ${timeOfDay(time)}`;
-  const end = first.hasSame(last, "day") ? timeOfDay(last) : write(last);
+  const first = dateOf(opens);
+  const last = new Date(Date.parse(closes) + minutes * 60_000);
+  const write = (time: Date) => `${weekday(time)} ${timeOfDay(time)}`;
+  const end = isSameDay(first, last) ? timeOfDay(last) : write(last);
   return `${write(first)} to ${end} ${isCentralTime(opens) ? "CT" : "your time"}`;
 };
 
@@ -90,13 +87,14 @@ export const datesOf = ({
   opens_at: opens,
   closes_at: closes,
 }: Pick<Tournament, "opens_at" | "closes_at">) => {
-  const [first, last] = [DateTime.fromISO(opens), DateTime.fromISO(closes)];
-  const start = first.toFormat("LLLL d");
-  if (first.hasSame(last, "day")) return start;
-  return `${start} to ${last.toFormat(first.hasSame(last, "month") ? "d" : "LLLL d")}`;
+  const [first, last] = [dateOf(opens), dateOf(closes)];
+  const start = monthDay(first);
+  if (isSameDay(first, last)) return start;
+  const isOneMonth = first.getMonth() === last.getMonth();
+  return `${start} to ${isOneMonth ? last.getDate().toString() : monthDay(last)}`;
 };
 
-export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");
+export const day = (iso: string) => monthDay(dateOf(iso));
 
 export const ordinal = (n: number) => {
   const teen = n % 100 > 10 && n % 100 < 14;

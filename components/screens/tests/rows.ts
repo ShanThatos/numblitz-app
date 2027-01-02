@@ -2,8 +2,8 @@ import { CustomQuiz } from "~/api/customQuizzes";
 import { MemberProgress } from "~/api/progress";
 import { TrickSummary } from "~/api/tricks";
 import { quizName } from "~/lib/customQuiz";
+import { dayAndTime } from "~/lib/dates";
 import { SUBJECTS } from "~/lib/tournament";
-import { DateTime } from "luxon";
 
 export const practiceRows = (progress: MemberProgress | undefined) =>
   [
@@ -20,7 +20,7 @@ export const practiceRows = (progress: MemberProgress | undefined) =>
     .map(({ entry, title, started_at: at, score }) => ({
       key: entry,
       title,
-      note: DateTime.fromISO(at).toFormat("LLLL d, h:mm a"),
+      note: dayAndTime(at),
       value: `${score.toString()} points`,
       href: `/tournament/results?entry=${entry}` as const,
     }));

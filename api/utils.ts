@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
 import {
+  hashKey,
   useQuery,
   useQueryClient,
   UseQueryOptions,
@@ -8,13 +9,11 @@ import { supabase } from "~/lib/clients";
 import { fetchWithRetry } from "~/lib/fetchWithRetry";
 import { useFocusEffect } from "expo-router";
 
+/** Also loads it again when people come back to the page, unless it is still fresh (`staleTime`). */
 export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
   const firstRender = useRef(true);
-
-  const result = useQuery(options);
-  const { refetch } = result;
-  // refetch() runs even a query that is turned off, such as scores without a user.
-  const isOff = options.enabled === false;
+  const queryClient = useQueryClient();
+  const hash = hashKey(options.queryKey);
 
   useFocusEffect(
     useCallback(() => {
@@ -23,11 +22,14 @@ export const useQueryFocusRefetch = <T>(options: UseQueryOptions<T>) => {
         return;
       }
 
-      if (!isOff) void refetch();
-    }, [isOff, refetch]),
+      void queryClient.refetchQueries({
+        stale: true,
+        predicate: ({ queryHash }) => queryHash === hash,
+      });
+    }, [queryClient, hash]),
   );
 
-  return result;
+  return useQuery(options);
 };
 
 interface MathgenFetchOptions extends RequestInit {

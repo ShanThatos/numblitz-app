@@ -16,10 +16,10 @@ import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import { scoreOf } from "~/lib/customQuiz";
+import { dayAndTime } from "~/lib/dates";
 import { totalOf } from "~/lib/print/pick";
 import { cn } from "~/lib/utils";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { DateTime } from "luxon";
 import { View } from "react-native";
 
 const Delete = ({ id }: { id: string }) => {
@@ -110,7 +110,7 @@ const Quiz = ({ id, topics, taken }: CustomQuiz) => {
           <LinkRows
             rows={(isAll ? finished : finished.slice(0, SHOWN)).map((x) => ({
               key: x.entry,
-              title: DateTime.fromISO(x.started_at).toFormat("LLLL d, h:mm a"),
+              title: dayAndTime(x.started_at),
               value: scoreOf(x),
               href: `/custom-quiz/results?entry=${x.entry}`,
             }))}

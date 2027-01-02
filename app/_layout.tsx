@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import "~/global.css";
 import "~/lib/interops";
 // It has to see which page was loaded, before anyone moves on to another.
@@ -14,6 +13,7 @@ import { HandOverScores } from "~/components/screens/student/HandOverScores";
 import { PageFade } from "~/components/ui/motion";
 import usePageHead from "~/hooks/use-page-head";
 import { queryClient } from "~/lib/clients";
+import { FONTS } from "~/lib/fonts";
 import { useColors, useSavedColorMode } from "~/lib/theme";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
@@ -32,12 +32,7 @@ function Screens() {
   useLatePurchases();
   const colors = useColors();
   const hasColorMode = useSavedColorMode();
-  const [hasFonts, fontError] = useFonts({
-    Lexend_400Regular: require("~/assets/fonts/lexend/Lexend_400Regular.ttf"),
-    Lexend_500Medium: require("~/assets/fonts/lexend/Lexend_500Medium.ttf"),
-    Lexend_600SemiBold: require("~/assets/fonts/lexend/Lexend_600SemiBold.ttf"),
-    Lexend_700Bold: require("~/assets/fonts/lexend/Lexend_700Bold.ttf"),
-  });
+  const [hasFonts, fontError] = useFonts(FONTS);
   const isReady = hasColorMode && (hasFonts || !!fontError);
 
   useEffect(() => {

@@ -1,8 +1,8 @@
 import { PrintSummary, testCode } from "~/api/prints";
 import { SHAPE } from "~/components/ui/Logo";
+import { dateOf, monthDay } from "~/lib/dates";
 import { parseTex } from "~/lib/latex/parse";
 import { LEVELS } from "~/lib/tournament";
-import { DateTime } from "luxon";
 import { toQR } from "toqr";
 import { toCurves } from "./outlines";
 import { PAGE, Pdf } from "./pdf";
@@ -78,7 +78,7 @@ export const footer = (
   const kind = level
     ? `${LEVELS[level]}${subject === "math" ? " Math" : ""} Test`
     : "Quiz";
-  const made = DateTime.fromISO(print.created_at).toFormat("LLLL d, yyyy");
+  const made = monthDay(dateOf(print.created_at), { year: true });
   const name = `${kind} ${testCode(print)}, created ${made}`;
   draw(pdf, typeset(name, style), MARGIN, y);
   const count =

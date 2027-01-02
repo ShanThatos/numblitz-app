@@ -1,18 +1,19 @@
-import { DateTime } from "luxon";
+import { dateOf } from "~/lib/dates";
 
 export const byAge = <Chat extends { updated_at: string }>(
   chats: Chat[],
-  now: DateTime = DateTime.now(),
+  now = new Date(),
 ) => {
-  const today = now.startOf("day");
+  const daysAgo = (days: number) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() - days);
   const groups = [
-    { name: "Today", since: today },
-    { name: "Yesterday", since: today.minus({ days: 1 }) },
-    { name: "Last 7 Days", since: today.minus({ days: 7 }) },
+    { name: "Today", since: daysAgo(0) },
+    { name: "Yesterday", since: daysAgo(1) },
+    { name: "Last 7 Days", since: daysAgo(7) },
     { name: "Older", since: null },
   ].map(({ name, since }) => ({ name, since, chats: [] as Chat[] }));
   for (const chat of chats) {
-    const used = DateTime.fromISO(chat.updated_at);
+    const used = dateOf(chat.updated_at);
     groups.find(({ since }) => !since || used >= since)?.chats.push(chat);
   }
   return groups
@@ -21,8 +22,7 @@ export const byAge = <Chat extends { updated_at: string }>(
 };
 
 export const isUnnamed = (chat: { title: string; updated_at: string }) =>
-  !chat.title &&
-  DateTime.fromISO(chat.updated_at) > DateTime.now().minus({ minutes: 3 });
+  !chat.title && Date.now() - Date.parse(chat.updated_at) < 3 * 60_000;
 
 /** Browsers have their own only on secure pages, and iPhones none. */
 export const randomId = () =>

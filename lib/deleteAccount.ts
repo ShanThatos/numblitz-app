@@ -2,7 +2,7 @@ import { disconnectApple, usesApple } from "~/lib/apple";
 import { supabase } from "~/lib/clients";
 import { Platform } from "react-native";
 
-import type { User } from "@supabase/supabase-js";
+import type { User } from "@supabase/auth-js";
 
 export const asksApple = (user?: User) =>
   Platform.OS === "ios" && usesApple(user);
