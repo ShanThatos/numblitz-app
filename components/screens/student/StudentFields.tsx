@@ -16,7 +16,6 @@ export function StudentFields({
   label?: string;
   name: string;
   grade: number | undefined;
-  /** What was left out when the button was pressed. */
   missing?: "name" | "grade";
   onChangeName: (name: string) => void;
   onChangeGrade: (grade: number) => void;

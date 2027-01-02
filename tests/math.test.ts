@@ -89,7 +89,6 @@ test("gives a box the space of the sign or number that goes in it", () => {
   const box = (tex: string) => layoutTex(parseTex(tex) ?? [])[0];
   const width = (tex: string) => box(tex).width;
   const [one, blank] = [width("1"), width("\\square")];
-  // The student picks <, > or =.
   expect(width("1 \\square 1") - 2 * one - blank).toBeCloseTo(2 * 0.2778);
   expect(width("1 \\square 1 = 1")).toBeCloseTo(
     width("1 + 1 = 1") - width("+") + blank,
@@ -155,7 +154,6 @@ test("a matrix is drawn, read and written by its rows", () => {
     "A = the matrix with row 1: 3, −5; row 2: 2, 7",
   );
   expect(toPlainText(line)).toBe("A = [3, −5; 2, 7]");
-  // Rows of different lengths are a mistake.
   const uneven = "$\\begin{pmatrix} 3 & 5 \\\\ 2 \\end{pmatrix}$";
   expect(parseMathText(uneven)).toBeNull();
 });

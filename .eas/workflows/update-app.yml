@@ -1,8 +1,5 @@
 name: Update iPhone app
 
-# Started by hand only. From main it sends today's code to installed iPhone
-# apps; from any other branch it only checks that it could. It refuses when the
-# change needs a new App Store version. Undo with undo-app-update.yml.
 on:
   workflow_dispatch: {}
 

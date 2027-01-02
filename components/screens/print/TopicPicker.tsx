@@ -23,7 +23,6 @@ import { Check, ChevronDown, Search, X } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { Choice } from "./Choice";
 
-/** Such as "30 problems". */
 export const countOf = (count: number) =>
   `${count.toString()} ${count === 1 ? "problem" : "problems"}`;
 
@@ -33,7 +32,6 @@ interface Picking {
   onToggle: (name: string) => void;
 }
 
-/** Topics with a box to check. Under a heading their names are shorter. */
 const TopicRows = ({
   tricks,
   picked,
@@ -80,7 +78,6 @@ const TopicRows = ({
   });
 };
 
-/** Topics that are only a number, as on Learn. */
 const NumberKeys = ({
   tricks,
   picked,
@@ -129,7 +126,6 @@ const NumberKeys = ({
   );
 };
 
-/** The topics of one tab of Learn, in the same drawers. */
 const Drawers = ({
   families,
   ...picking
@@ -202,7 +198,6 @@ const Drawers = ({
   );
 };
 
-/** Over the page: a box to find topics, and all of them in their drawers. */
 export const TopicPicker = ({
   open,
   onClose,
@@ -221,7 +216,6 @@ export const TopicPicker = ({
   const { picked, size } = picking;
   const most = MOST_QUIZ_TOPICS.toString();
   const count = picked.length.toString();
-  // One line on a phone too, so that nothing moves below it.
   const about = !picked.length
     ? `Up to ${most} for one quiz`
     : hasMostTopics(picked)

@@ -8,7 +8,6 @@ import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-/** Each trick starts its own practice, without a clock. */
 export function TricksToFix({ tricks }: { tricks: TrickSummary[] }) {
   const colors = useColors();
   return (

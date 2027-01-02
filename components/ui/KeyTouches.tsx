@@ -19,12 +19,10 @@ interface KeyTouchesProps {
 }
 
 /**
- * Tells at once when a finger touches the key inside and when it leaves. It needs a
- * `KeyArea` around it.
- *
- * React Native watches all fingers on the screen with one recognizer. When the last finger leaves, iOS
- * first has to make that one ready again, and a finger that comes down before that is never seen. With
- * two thumbs that happens all the time. Here each key has a recognizer of its own.
+ * React Native watches all fingers with one recognizer. When the last finger
+ * leaves, iOS has to make that one ready again, and a finger that comes down
+ * before that is never seen. Two fast thumbs do that all the time, so each key
+ * has a recognizer of its own.
  */
 export default function KeyTouches({
   onDown,

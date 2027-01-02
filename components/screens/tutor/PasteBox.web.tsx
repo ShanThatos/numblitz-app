@@ -3,7 +3,6 @@ import { onPastedPhoto } from "~/lib/photo.web";
 
 import type { PasteBox as NativePasteBox } from "./PasteBox";
 
-/** The website takes a picture wherever on the page it is pasted. */
 export function PasteBox({
   onPhoto,
   children,

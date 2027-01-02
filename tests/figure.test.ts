@@ -6,7 +6,6 @@ type Items = Figure["items"];
 const layout = (items: Items, size?: Figure["size"]) =>
   layoutFigure({ about: "A drawing.", items, size });
 
-/** The points that a path goes through or near. */
 const pointsOf = (path: string) => {
   const numbers = (path.match(/-?[\d.]+/g) ?? []).map(Number);
   return Array.from({ length: numbers.length / 2 }, (_, i) => [
@@ -74,7 +73,6 @@ test("makes any drawing fit, with up at the top", () => {
   const [corner, right, top] = pointsOf(drawing.strokes[0].path);
   expect(right[0] - corner[0]).toBeCloseTo(13);
   expect(top[1]).toBeLessThan(corner[1]);
-  // Only the scale is different, never the shape or the letters.
   const large = layout([
     {
       type: "outline",

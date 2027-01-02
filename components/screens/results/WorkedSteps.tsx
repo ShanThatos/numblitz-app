@@ -7,7 +7,6 @@ import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 
-/** The ways to solve a problem, step by step. */
 export const Solutions = ({
   solutions,
   problem,
@@ -34,7 +33,6 @@ export const Solutions = ({
   </View>
 );
 
-/** The last row of a missed problem's card. It opens to show how to solve it. */
 export function WorkedSteps({
   solutions,
   problem,

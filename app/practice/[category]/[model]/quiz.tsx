@@ -22,7 +22,6 @@ import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { View } from "react-native";
 
 const PROBLEM_COUNT = 20;
-/** Without a clock the problems are longer, so a quiz has fewer. */
 const UNTIMED_QUIZ_COUNT = 10;
 const QUIZ_MS = 5 * 60 * 1000;
 
@@ -31,7 +30,6 @@ interface Address {
   model: string;
 }
 
-/** Practice has the same address with `clock=off`, from when that was all it changed. */
 export default function QuizRoute() {
   const { category, model, clock } = useLocalSearchParams<{
     category: string;
@@ -68,7 +66,6 @@ function QuizScreen({ category, model }: Address) {
     latestBest.current = oldBest;
   });
 
-  // The results that were here, if the page was loaded again.
   const [kept] = useState(takeKeptResults);
   const [quiz, setQuiz] = useState<Quiz | null>(kept?.quiz ?? null);
   const [result, setResult] = useState<(QuizResult & { time: number }) | null>(
@@ -79,10 +76,8 @@ function QuizScreen({ category, model }: Address) {
     if (quiz && result) keepResults({ quiz, result, isSaved });
     else forgetResults();
   }, [isSaved, quiz, result]);
-  // Not when the page is loaded again: that doesn't run this.
   useEffect(() => forgetResults, []);
   const [failed, setFailed] = useState(false);
-  /** Practice after the quiz, which starts with what was missed. */
   const [missed, setMissed] = useState<MathProblem[]>();
 
   const timed = !!trick?.timed;
@@ -128,7 +123,6 @@ function QuizScreen({ category, model }: Address) {
   const keptModel = useRef(kept ? model : null);
   useEffect(() => {
     if (keptModel.current === model) return;
-    // Every state change in it happens after the problems arrive.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isReady) void load();
     return () => {
@@ -143,7 +137,6 @@ function QuizScreen({ category, model }: Address) {
   };
 
   if (trick === null) return <NotFoundScreen />;
-  // Its page says how to get in.
   if (trick && !quiz && isLocked(trick))
     return <Redirect href={trickPath(trick)} />;
   if (!trick || !quiz) {
@@ -219,7 +212,6 @@ function QuizScreen({ category, model }: Address) {
       onNew={() => {
         loadAgain();
       }}
-      // The page before may be the progress page.
       onSeeTrick={() => {
         router.dismissTo(trickPath(trick));
       }}

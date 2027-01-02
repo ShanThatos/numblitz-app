@@ -8,13 +8,7 @@ const LEVELS: [Level, string, string][] = [
   ["middle", "Middle School", "Middle"],
 ];
 
-/** Which tricks to show. It starts from the student's grade, and always stands on coral. */
-export function LevelSwitch({
-  short,
-}: {
-  /** On a phone. */
-  short?: boolean;
-}) {
+export function LevelSwitch({ short }: { short?: boolean }) {
   const { level, setLevel } = useLevel();
   return (
     <View

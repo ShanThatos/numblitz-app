@@ -2,14 +2,9 @@ import { DONE_SCORE } from "~/api/scores";
 import { useColors } from "~/lib/theme";
 import Svg, { Circle, Path } from "react-native-svg";
 
-/**
- * A ring that fills up with the best score, and becomes a check mark once the
- * trick is done. Nothing for a trick without a score.
- */
 export function DoneMark({ score, size }: { score?: number; size: number }) {
   const colors = useColors();
   if (score === undefined) return null;
-  // Beside a long name it would shrink.
   const style = { flexShrink: 0 };
   if (score >= DONE_SCORE) {
     return (
@@ -49,7 +44,6 @@ export function DoneMark({ score, size }: { score?: number; size: number }) {
         stroke={colors.line}
         strokeWidth={3.5}
       />
-      {/* Never quite empty, because an empty ring looks like a choice to pick. */}
       <Circle
         cx={12}
         cy={12}

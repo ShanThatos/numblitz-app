@@ -50,7 +50,6 @@ test("zips a PDF and gives back the same one", async () => {
 });
 
 test("the app and the website open each other's files", async () => {
-  // With a letter that takes two bytes.
   const pdf = "%PDF-1.7 é".repeat(20_000);
   expect(await web.unzip(await zip(pdf))).toBe(pdf);
   expect(await unzip(await web.zip(pdf))).toBe(pdf);
@@ -61,7 +60,6 @@ test("draws the files once, and then gives the stored ones", async () => {
   await until(areStored);
   for (const file of ["test", "key", "all"] as const) {
     expect(await getFile("a", file)).toBe(files[file]);
-    // The server and the database refuse more.
     expect(stored[file]?.length).toBeLessThan(400_000);
   }
   expect(getPrint).toHaveBeenCalledTimes(1);

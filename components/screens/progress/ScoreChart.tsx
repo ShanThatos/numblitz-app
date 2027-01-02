@@ -17,13 +17,11 @@ import Svg, {
 const HEIGHT = 168;
 const TOP = 14;
 const BOTTOM = 28;
-/** Room for the numbers at the side. */
 const LEFT = 36;
 const RIGHT = 14;
 
 const shortDate = (iso: string) => DateTime.fromISO(iso).toFormat("LLL d");
 
-/** A turned square, so that competitions differ in more than color. */
 const Diamond = ({ x, y, size }: { x: number; y: number; size: number }) => {
   const { fg, card } = useColors();
   return (
@@ -59,14 +57,11 @@ const Key = ({ isCompetition }: { isCompetition: boolean }) => {
   );
 };
 
-/** The scores of one subject, in the order the tests were taken. A tap on one says more. */
 export function ScoreChart({
   title,
   scores,
 }: {
-  /** Left out where tabs above say it. */
   title?: string;
-  /** Oldest first. */
   scores: TestScore[];
 }) {
   const { soft, pale, tick, card } = useColors();
@@ -79,7 +74,6 @@ export function ScoreChart({
   const step = (width - LEFT - RIGHT) / Math.max(1, scores.length - 1);
   const xOf = (i: number) =>
     scores.length === 1 ? (LEFT + width - RIGHT) / 2 : LEFT + i * step;
-  // With many tests the line says it all, and dots would only cover each other.
   const isCrowded = step < 12;
   const dot = isCrowded ? 4 : 5.5;
   const yOf = (score: number) =>

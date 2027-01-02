@@ -1,7 +1,5 @@
 name: Tell Bing
 
-# Once a day, tells Bing which pages of the live website changed since the last run,
-# whether through a release or in the database.
 on:
   schedule:
     - cron: "40 11 * * *"

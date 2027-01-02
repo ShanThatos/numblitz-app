@@ -43,6 +43,7 @@ Ask the owner first only when something:
 
 ## Rules
 
+- **No comments in code by default** (the owner's wish, January 2, 2027). Clear names do that work. The one exception is a short "why" that the code can't show, such as a workaround for an iOS bug, a limit of a service or something that must match another file. Never say what the code does, and never explain a business rule there: that goes into the project's notes. How to run a script goes into `scripts/README.md`. Comments that tools read and licences stay.
 - **The problem generator never reaches customers.** Never ship its code in the app or the website. Its source is in `numblitz-server`.
 - **Trick code is secret.** Never put it in any repo. That includes migrations that change a trick's `code`: apply those directly and keep a backup outside git.
 - This repo is public. Never commit secrets. The Supabase key in `eas.json` and `.env` is the public `anon` key; the service key must never appear here.

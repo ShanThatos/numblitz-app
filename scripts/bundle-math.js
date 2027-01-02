@@ -1,9 +1,3 @@
-// Puts KaTeX, with its fonts, in lib/mathPage/files.json, so that
-// the app can show maths without downloading anything first, and in public/katex
-// for the website.
-//
-// To update a library, change its version and integrity here, then run:
-// node scripts/bundle-math.js
 const { execFileSync } = require("child_process");
 const { createHash } = require("crypto");
 const fs = require("fs");

@@ -6,11 +6,6 @@ import type { TutorAccess } from "~/api/tutor";
 
 const KEY = "tutor-access";
 
-/**
- * What this account may do with the tutor, before the server has said it again: what it said last time on
- * this device. So the page has its right shape at once. Only the server decides what really works.
- * Undefined while this device doesn't know it.
- */
 export default function useKnownAccess(answered: TutorAccess | undefined) {
   const { session } = useSession();
   const user = session?.user.id;
@@ -42,7 +37,6 @@ export default function useKnownAccess(answered: TutorAccess | undefined) {
   }, [answered, user]);
 
   if (answered) return answered;
-  // Whoever isn't signed in can only read what the tutor is.
   if (!session) return "member";
   return kept?.user === user ? kept?.access : undefined;
 }

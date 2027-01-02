@@ -5,7 +5,6 @@ import { quizName } from "~/lib/customQuiz";
 import { SUBJECTS } from "~/lib/tournament";
 import { DateTime } from "luxon";
 
-/** The practice tests someone took, newest first. Each opens its results. */
 export const practiceRows = (progress: MemberProgress | undefined) =>
   [
     ...(progress?.practice.tests ?? []).map((x) => ({
@@ -26,7 +25,6 @@ export const practiceRows = (progress: MemberProgress | undefined) =>
       href: `/tournament/results?entry=${entry}` as const,
     }));
 
-/** The custom quizzes someone saved, with only their name and last score (the owner's wish). */
 export const quizRows = (
   quizzes: CustomQuiz[] = [],
   tricks: TrickSummary[] | undefined,

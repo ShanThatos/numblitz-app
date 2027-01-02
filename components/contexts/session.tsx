@@ -31,7 +31,6 @@ export function useUser() {
   return session?.user;
 }
 
-/** On the website, app/+html.tsx takes it from the address after signing in. */
 const takeSessionFromAddress = () => {
   if (Platform.OS !== "web") return null;
   const holder = window as { sessionFromAddress?: string };

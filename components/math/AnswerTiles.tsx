@@ -3,7 +3,6 @@ import { AnswerTile } from "~/lib/trickPage";
 import { View } from "react-native";
 import { Maths } from "./Maths";
 
-/** The digits of an answer, with the newest ones filled in. */
 export function AnswerTiles({
   tiles,
   size,

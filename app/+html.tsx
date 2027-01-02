@@ -14,12 +14,6 @@ import {
   useServerDocumentContext,
 } from "expo-router/html";
 
-/**
- * The HTML that every page of the website arrives in, made on the server for
- * each request. The app draws the page itself once it has started, because the
- * layout and colors depend on the device. So this holds what must be there
- * before: the title and link preview, the page's words, and the data it shows.
- */
 export default function Root({
   children,
   pathname,
@@ -69,7 +63,6 @@ export default function Root({
         />
         <meta name="twitter:card" content="summary_large_image" />
 
-        {/* Tells Google what the site is called, and where a topic stands. */}
         {labels && (
           <script
             type="application/ld+json"
@@ -77,10 +70,6 @@ export default function Root({
           />
         )}
 
-        {/* 
-          Disable body scrolling on web. This makes ScrollView components work closer to how they do on native. 
-          However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
-        */}
         <ScrollViewStyleReset />
 
         {/* Before the words of the page, so that they never flash. */}
@@ -98,7 +87,6 @@ export default function Root({
       </head>
       <body {...bodyAttributes}>
         {children}
-        {/* Until the app has started, which takes seconds on a slow phone. */}
         <div id="starting" aria-hidden>
           <svg width="56" height="56" viewBox="0 0 44 44">
             <path d={SHAPE} fill="#E49D8E" />
@@ -120,7 +108,7 @@ export default function Root({
   );
 }
 
-// The same choice as in lib/theme.ts.
+// Must match lib/theme.ts.
 const showSavedColors = `
 try {
   var mode = localStorage.getItem("color-mode");
@@ -130,10 +118,9 @@ try {
 } catch (error) {}
 `;
 
-// After signing in, Google sends people back with their session in the address.
-// It must not stay there or in the browser's history, and the router would keep
-// it, so it goes before the router starts. components/contexts/session.tsx uses it.
-// GoogleSignInButton.tsx saved the page where they pressed the button.
+// Google sends people back with their session in the address. It must not stay
+// there or in the history, and the router would keep it, so it goes before the
+// router starts.
 const hideSession = `
 if (location.hash.indexOf("access_token=") > 0) {
   window.sessionFromAddress = location.hash.slice(1);
@@ -150,7 +137,6 @@ if (location.hash.indexOf("access_token=") > 0) {
 const inScript = (value: unknown) =>
   JSON.stringify(value).replaceAll("<", "\\u003c");
 
-// lib/clients.ts reads it.
 const pageDataScript = (data: PageData) =>
   `window.pageData = ${inScript(data)};`;
 
@@ -165,7 +151,6 @@ html:not(.runs-app) #root { display: none; }
 #page-text { max-width: 640px; margin: 0 auto; padding: 16px; font: 17px/1.5 sans-serif; color: #121014; }
 `;
 
-// Fades in late, so that a quick start shows nothing. app/_layout.tsx removes it.
 const startingStyle = `
 #starting { display: none; }
 .runs-app #starting { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: starting 300ms 400ms ease-out backwards; }

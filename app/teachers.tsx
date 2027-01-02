@@ -27,7 +27,6 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
   const { data, isError, refetch } = usePrints();
   const maySell = useMaySell();
   const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
-  // Here, so that a look at the other kind doesn't lose it.
   const latest = useNewPrint();
   if (loading || (session && !data))
     return <Loading failed={isError} onRetry={() => void refetch()} />;
@@ -54,7 +53,6 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
       ) : (
         <CustomQuiz choice={quiz} onChange={setQuiz} {...making} />
       )}
-      {/* Below the free samples, which everyone but members gets. */}
       {isLocked && (maySell || !session) && (
         <ForMembers
           text="New tests and custom quizzes come with a NumBlitz membership."
@@ -67,13 +65,11 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
   );
 };
 
-/** For teachers and math club sponsors, or anyone who practices on paper. */
 export default function TeachersScreen() {
   const { session } = useSession();
   const router = useRouter();
   const goBack = useGoBack("/tests");
   const wide = useWideScreen();
-  // In the address, so that a link can open either.
   const { kind: asked } = useLocalSearchParams<{ kind?: string }>();
   const kind: PrintKind =
     asked === "quiz" || asked === "math" ? asked : "number_sense";
@@ -115,7 +111,6 @@ export default function TeachersScreen() {
           </SectionLink>{" "}
           every week.
         </Text>
-        {/* On a phone the footer has it. */}
         {!session && wide && <PrivacyLink />}
       </View>
     </SectionPage>

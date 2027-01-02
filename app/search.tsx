@@ -30,7 +30,6 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-/** What is typed, and how it is drawn. */
 const EXAMPLES = [
   ["32 × 25", "32 × 25"],
   ["46^2", "46^2"],
@@ -174,7 +173,6 @@ export default function SearchScreen() {
     <KeyboardAvoidingView
       className="flex-1 bg-page"
       behavior="padding"
-      // The keyboard covers the space that is kept free at the bottom.
       keyboardVerticalOffset={Math.min(0, 8 - insets.bottom)}
       enabled={Platform.OS === "ios"}
     >
@@ -215,7 +213,6 @@ export default function SearchScreen() {
                 fontSize: 20,
               }}
             />
-            {/* Always there, so that the box keeps its size while you type. */}
             <IconButton
               icon={X}
               label="Clear"

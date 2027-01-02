@@ -1,7 +1,7 @@
 import files from "./files.json";
 
 // The app carries its own copy of the maths libraries, because a question whose
-// libraries fail to download is blank. scripts/bundle-math.js makes files.json.
+// libraries fail to download is blank.
 export const KATEX_HEAD = `
 <style>${files.katexCss}</style>
 <script>${files.katexJs}</script>

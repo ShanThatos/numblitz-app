@@ -11,7 +11,6 @@ export const TAB_NAMES: Record<LearnTab, string> = {
   problems: "Problem Solving",
 };
 
-/** The parts of Learn, as folder tabs at the lower edge of the coral. */
 export const LearnTabs = ({
   tabs,
   selected,
@@ -23,7 +22,6 @@ export const LearnTabs = ({
   onSelect: (tab: LearnTab) => void;
   wide?: boolean;
 }) => {
-  // Three tabs barely fit on the smallest phones.
   const narrow = useWindowDimensions().width < 375;
   return (
     <View role="tablist" className="flex-row items-end gap-1">

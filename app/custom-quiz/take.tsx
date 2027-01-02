@@ -16,7 +16,6 @@ const KEEPER: AnswerKeeper = {
   results: (entry) => `/custom-quiz/results?entry=${entry}`,
 };
 
-/** Without a clock. Leaving keeps the answers. */
 export default function TakeCustomQuizScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const start = useCallback(() => startCustomQuiz(id), [id]);

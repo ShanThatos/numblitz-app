@@ -4,10 +4,6 @@ import { drawerPath } from "~/lib/trickPage";
 
 import type { Trick } from "~/api/tricks";
 
-/**
- * What Google shows above a result in place of its address, such as "NumBlitz > Mental Math:
- * Multiplying > Multiplying by 5". The form is from schema.org.
- */
 export const searchLabels = (path: string, trick?: Trick | null) => {
   if (trick) {
     const { drawer, title } = trick;

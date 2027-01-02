@@ -11,7 +11,6 @@ import { ACCOUNT } from "~/lib/account";
 import { Redirect } from "expo-router";
 import { View } from "react-native";
 
-/** From the settings. After the first sign-in, app/parent/ask.tsx asks the same. */
 export default function StudentScreen() {
   const goBack = useGoBack(ACCOUNT);
   const { session, loading } = useSession();
@@ -30,7 +29,6 @@ export default function StudentScreen() {
       </View>
     );
   }
-  // The law lets us save them only after a parent's yes.
   if (yes?.waits) return <Redirect href="/parent/ask" />;
   const { full_name: name, grade } = data.data;
   return (

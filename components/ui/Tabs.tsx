@@ -2,7 +2,6 @@ import { Text } from "~/components/ui/Text";
 import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
-/** Picks what a list shows. */
 export const Tabs = <T extends string>({
   tabs,
   active,

@@ -5,15 +5,12 @@ import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { StudentFields } from "./StudentFields";
 
-/** Asks who uses the account, and saves it. */
 export function StudentForm({
   first,
   isAdult,
   onSaved,
 }: {
-  /** What is known so far. */
   first: { name: string; grade?: number };
-  /** Who uses the account alone. */
   isAdult?: boolean;
   onSaved: (student: Student) => void;
 }) {

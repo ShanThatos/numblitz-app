@@ -9,22 +9,18 @@ export const SUBJECTS: Record<Subject, string> = {
   math: "General Math",
 };
 
-/** The grades that take each test. The server has the same (`GRADES` in handler.ts). */
+/** Must match `GRADES` in the server's handler.ts. */
 const GRADES = { elementary: [3, 5], middle: [6, 8] };
 
-/** Every grade that NumBlitz is for. */
 export const ALL_GRADES = [3, 4, 5, 6, 7, 8];
 
-/** "3 to 8" */
 export const gradesOf = (levels: Tournament["level"][]) => {
   const grades = levels.flatMap((level) => GRADES[level]);
   return `${Math.min(...grades).toString()} to ${Math.max(...grades).toString()}`;
 };
 
-/** The time zone of the competitions, which the pages call CT. */
 const CENTRAL = "America/Chicago";
 
-/** On one line: "7:50 PM" with a space that doesn’t break. */
 const timeOfDay = (time: DateTime) =>
   time.toFormat(time.minute ? "h:mm\u00A0a" : "h\u00A0a");
 
@@ -32,17 +28,14 @@ const isCentralTime = (iso: string) =>
   DateTime.fromISO(iso).offset ===
   DateTime.fromISO(iso, { zone: CENTRAL }).offset;
 
-/** "7:50 PM", or "8:50 PM your time" outside Central Time. */
 const hour = (iso: string) =>
   timeOfDay(DateTime.fromISO(iso)) + (isCentralTime(iso) ? "" : " your time");
 
-/** "January 2 at 8 PM", or "January 2 at 9 PM your time" outside Central Time. */
 export const dayAndHour = (iso: string) =>
   `${DateTime.fromISO(iso).toFormat("LLLL d")} at ${hour(iso)}`;
 
 type Times = Pick<Tournament, "opens_at" | "closes_at" | "minutes">;
 
-/** The last moment to start: "Saturday 7:50 PM", or "7:50 PM" when all is on one day. */
 export const lastStart = ({ opens_at: opens, closes_at: closes }: Times) => {
   const last = DateTime.fromISO(closes);
   const weekday = last.hasSame(DateTime.fromISO(opens), "day")
@@ -51,17 +44,12 @@ export const lastStart = ({ opens_at: opens, closes_at: closes }: Times) => {
   return weekday + hour(closes);
 };
 
-/**
- * "Friday 9 AM to Saturday 8 PM CT", or "Friday 10 AM to Saturday 9 PM your time" outside Central
- * Time.
- */
 export const timesOf = ({
   opens_at: opens,
   closes_at: closes,
   minutes,
 }: Times) => {
   const first = DateTime.fromISO(opens);
-  // The last test ends this long after the last start.
   const last = DateTime.fromISO(closes).plus({ minutes });
   const write = (time: DateTime) =>
     `${time.toFormat("cccc")} ${timeOfDay(time)}`;
@@ -69,17 +57,12 @@ export const timesOf = ({
   return `${write(first)} to ${end} ${isCentralTime(opens) ? "CT" : "your time"}`;
 };
 
-/**
- * The tests of a competition to tell a student about, number sense first. Other grades have a test
- * of their own, but a student takes one of each subject, also after a new grade.
- */
 export const testsFor = (competition: Tournament[]) =>
   (["number_sense", "math"] as const).flatMap((subject) => {
     const tests = competition.filter((x) => x.subject === subject);
     return tests.find((x) => x.entry) ?? tests.find((x) => x.suits) ?? [];
   });
 
-/** The tests that the student took before a competition, newest first. */
 export const takenBefore = (
   tests: Tournament[],
   { opens_at: opens }: Pick<Tournament, "opens_at">,
@@ -103,7 +86,6 @@ export const askedWithChoices = (question: string) =>
     ? `${question.slice(0, -1)} = ?$`
     : question;
 
-/** "January 1 to 2", or "January 1" when all is on one day, in the time zone of the device. */
 export const datesOf = ({
   opens_at: opens,
   closes_at: closes,
@@ -114,7 +96,6 @@ export const datesOf = ({
   return `${start} to ${last.toFormat(first.hasSame(last, "month") ? "d" : "LLLL d")}`;
 };
 
-/** "March 31", in the time zone of the device. */
 export const day = (iso: string) => DateTime.fromISO(iso).toFormat("LLLL d");
 
 export const ordinal = (n: number) => {
@@ -123,7 +104,6 @@ export const ordinal = (n: number) => {
   return `${n.toString()}${ending}`;
 };
 
-/** Students with the same score and misses share a place. */
 export const withPlaces = <T extends { score: number; missed: number }>(
   sorted: T[],
 ) => {
@@ -137,7 +117,6 @@ export const withPlaces = <T extends { score: number; missed: number }>(
   return sorted.map((entry, i) => ({ ...entry, place: places[i] }));
 };
 
-/** How a test is scored, in one sentence. */
 export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
   const start = `+${right.toString()} for each right answer, −${(-wrong).toString()} for each`;
   return skipped === wrong
@@ -145,16 +124,13 @@ export const pointsText = ({ right, wrong, skipped }: TestReview["points"]) => {
     : `${start} wrong one, ${skipped ? `−${(-skipped).toString()}` : "0"} for skipped.`;
 };
 
-/** Questions without a page. */
 const NO_TRICK = ["estimate", "warmup"];
 
-/** What the server says about each question of a test or custom quiz. */
 export type QuestionsReview = Pick<
   TestReview,
   "marks" | "questions" | "answers" | "tricks" | "solutions" | "seconds"
 >;
 
-/** Every question of a test, with what the student did and how to solve it. */
 export const questionsOf = ({
   marks,
   questions,
@@ -185,20 +161,17 @@ export type ReviewedQuestion = ReturnType<typeof questionsOf>[number];
 export const isMiss = ({ mark }: ReviewedQuestion) =>
   mark === "wrong" || mark === "skipped";
 
-/** The questions that took the most time, slowest first. */
 export const slowestOf = (questions: ReviewedQuestion[]) =>
   questions
     .filter(({ seconds }) => seconds > 0)
     .sort((a, b) => b.seconds - a.seconds)
     .slice(0, 10);
 
-/** "9:05" */
 export const clock = (seconds: number) =>
   `${Math.floor(seconds / 60).toString()}:${Math.floor(seconds % 60)
     .toString()
     .padStart(2, "0")}`;
 
-/** "45 sec", "2 min" or "9 min 5 sec" */
 export const duration = (time: number) => {
   const seconds = Math.round(time);
   const minutes = Math.floor(seconds / 60);
@@ -215,6 +188,5 @@ export const trickNamesOf = (questions: ReviewedQuestion[]) => [
   ...new Set(questions.flatMap(({ trick }) => trick ?? [])),
 ];
 
-/** Only catches slips. The server checks it again. */
 export const looksLikeEmail = (text: string) =>
   /^\S+@\S+\.\S+$/.test(text.trim());

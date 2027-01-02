@@ -45,7 +45,6 @@ test("finds a page by its title and by other words for it", () => {
   expect(search("gcf")).toEqual(["gcd"]);
   expect(search("Greatest common factors")).toEqual(["gcd"]);
   expect(search("pythag")).toEqual(["triangles"]);
-  // Until the topics are loaded, the titles are enough.
   expect(search("square")).toEqual(["no_topics"]);
 });
 

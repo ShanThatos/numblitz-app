@@ -25,7 +25,6 @@ const Lines = ({ children }: { children: string }) => {
     .split(/\n+/)
     .map((line) => line.trim())
     .filter(Boolean);
-  /** Equations that follow each other stand together. */
   const blocks = lines.reduce<string[][]>((all, line) => {
     const last = all.at(-1);
     if (last && isEquation(line) && isEquation(last[0])) last.push(line);
@@ -51,10 +50,8 @@ const PhotoPlaceholder = () => (
   </View>
 );
 
-/** Of photos seen before, by their data, so that one keeps its place when it is shown again. */
 const shapes = new Map<string, number>();
 
-/** As wide as the column on a phone, because small print must stay readable. */
 const SentPhoto = ({ photo: { type, data } }: { photo: Photo }) => {
   const uri = `data:${type};base64,${data}`;
   const [shape, setShape] = useState(shapes.get(data));
@@ -112,13 +109,11 @@ export const Said = ({
   );
 };
 
-/** What a new conversation starts with. */
 export interface Carried {
   text: string;
   photo: Photo | null;
 }
 
-/** Sends something that was typed before, with its photo. */
 export const CarryButton = ({
   asked: { text, photo: id },
   photo,
@@ -126,7 +121,6 @@ export const CarryButton = ({
   onPress,
 }: {
   asked: NonNullable<TutorMessage["new_chat"]>;
-  /** If it was just chosen. */
   photo: Photo | null;
   children: string;
   onPress: (carried: Carried) => void;
@@ -153,9 +147,7 @@ export function TutorSaid({
   onNewChat,
 }: {
   message: TutorMessage;
-  /** The one that was just sent. */
   photo?: Photo | null;
-  /** Whether it just came. */
   isNew?: boolean;
   onNewChat: (carried: Carried) => void;
 }) {

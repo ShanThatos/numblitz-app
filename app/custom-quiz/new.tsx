@@ -12,7 +12,6 @@ import { SCREEN } from "~/lib/print/pick";
 import { Redirect, useRouter } from "expo-router";
 import { View } from "react-native";
 
-/** For members, or a parent who prepares a quiz for later (the owner's wish). */
 export default function NewCustomQuizScreen() {
   const router = useRouter();
   const { data: progress } = useProgress();
@@ -31,7 +30,6 @@ export default function NewCustomQuizScreen() {
       },
       {
         onSuccess: ({ id }) => {
-          // Its page either way, so that leaving the quiz leads there.
           router.replace(`/custom-quiz?id=${id}`);
           if (isNow) router.push(`/custom-quiz/take?id=${id}`);
         },

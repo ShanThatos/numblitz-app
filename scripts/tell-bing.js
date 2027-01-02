@@ -1,10 +1,3 @@
-// Tells Bing which pages of the live website are new, changed or gone (IndexNow).
-//
-//   node scripts/tell-bing.js seen.json        # sends, then writes seen.json
-//   node scripts/tell-bing.js seen.json --dry  # only prints what it would send
-//
-// seen.json remembers what each page said last time. Without it every page counts as new.
-// The key is no secret: Bing finds it at /<key>.txt, which shows that the site is ours.
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 

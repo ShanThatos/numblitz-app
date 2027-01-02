@@ -21,13 +21,11 @@ const INK = "#121014";
 
 interface KeyProps {
   label: string;
-  /** Without children, the label is what the key shows. */
   children?: ReactNode;
   className?: string;
   textClassName?: string;
   height: number;
   onPress: () => void;
-  /** After it was held down for a while. */
   onHold?: () => void;
 }
 
@@ -101,7 +99,6 @@ const Helper = ({
   height,
   onPress,
 }: {
-  /** For screen readers. */
   label: string;
   name: string;
   symbol: string | typeof Delete;
@@ -142,13 +139,12 @@ const Helper = ({
   );
 };
 
-/** Shorter or slower moves are taps by a thumb that slides. */
 const SWIPE_LENGTH = 48;
 const SWIPE_TIME = 500;
 
 /**
- * Swiping over the keys moves the cursor to that end. A key acts when it is touched, so a swipe
- * also takes back what its first touch typed.
+ * A key acts when it is touched, so a swipe also takes back what its first
+ * touch typed.
  */
 const useSwipe = (state: InputState, onInput: KeypadProps["onInput"]) => {
   const start = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -161,7 +157,6 @@ const useSwipe = (state: InputState, onInput: KeypadProps["onInput"]) => {
   const handlers: ComponentProps<typeof View> = {
     onTouchStart: ({ nativeEvent: { touches } }) => {
       isSwiped.current = false;
-      // With two thumbs on the keys, somebody is typing fast.
       start.current =
         touches.length === 1
           ? { x: touches[0].pageX, y: touches[0].pageY, time: Date.now() }
@@ -187,7 +182,6 @@ const useSwipe = (state: InputState, onInput: KeypadProps["onInput"]) => {
   return {
     handlers,
     isSwiped,
-    /** For every key but Enter, which can't be taken back. */
     press: (event: InputEvent) => {
       before.current = state;
       onInput(event);
@@ -198,10 +192,8 @@ const useSwipe = (state: InputState, onInput: KeypadProps["onInput"]) => {
 interface KeypadProps {
   format: MathProblem["format"];
   state: InputState;
-  /** The trick gives the end of the answer first, then the front. */
   twoParts: boolean;
   keyHeight: number;
-  /** What the big key says. */
   enterLabel?: string;
   onInput: (event: InputEvent) => void;
   onEnter: () => void;
@@ -330,7 +322,6 @@ export function Keypad({
       </Text>
     </Key>
   );
-  // A whole number needs neither, so its 0 is wider and Enter stays in its place.
   const extra = hasPoint(format)
     ? point
     : boxCount(format) > 1

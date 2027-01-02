@@ -1,6 +1,5 @@
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
-/** In the notation of `lib/math.ts`: 1/6 is ".1" and a repeating 6. */
 export const decimalOf = (top: number, bottom: number) => {
   let digits = "";
   let rest = top % bottom;
@@ -15,7 +14,6 @@ export const decimalOf = (top: number, bottom: number) => {
   return `{.${digits.slice(0, repeatsFrom)}~${digits.slice(repeatsFrom)}}`;
 };
 
-/** With a fraction for what is left over: 1/6 is 16 2/3 %. */
 export const percentOf = (top: number, bottom: number) => {
   const whole = Math.floor((top * 100) / bottom).toString();
   const rest = (top * 100) % bottom;
@@ -32,7 +30,6 @@ const family = (...bottoms: number[]): [number, number][] =>
     ]).filter(([top]) => gcd(top, bottom) === 1),
   );
 
-/** The fractions to learn, easiest first. The last ones start folded away. */
 export const DECIMAL_FAMILIES = [
   { name: "Halves and fourths", fractions: family(2, 4) },
   { name: "Fifths", fractions: family(5) },

@@ -40,7 +40,6 @@ const SchoolChoice = () => {
   );
 };
 
-/** New tests like those at competitions, for members. */
 export const FullTests = ({
   subject,
   isMaking,
@@ -70,7 +69,6 @@ export const FullTests = ({
   );
 };
 
-/** A ready-made test of each kind, free for everyone. */
 export const SampleTest = ({ subject }: { subject: Subject }) => {
   const { level } = useLevel();
   const save = useMutation({

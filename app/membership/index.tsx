@@ -46,7 +46,6 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
   return (
     <View className="gap-2.5">
       {[
-        // Everyone has them in the iPhone app.
         ...(Platform.OS === "web" && topics?.some((x) => x.for_members)
           ? ["Practice and quizzes on every topic, including the harder ones"]
           : []),
@@ -54,7 +53,6 @@ const Included = ({ hasPrints }: { hasPrints: boolean }) => {
           ? ["An AI math tutor that guides students to the answer"]
           : []),
         "Virtual practice tests with instant solutions",
-        // The app doesn't have them yet.
         ...(Platform.OS === "web"
           ? ["Custom quizzes on the topics you pick, on screen"]
           : []),
@@ -131,7 +129,6 @@ const Join = () => {
             : ""}
       </Problem>
       <Button
-        // Stripe's page opens a moment later.
         loading={pay.isPending || pay.isSuccess}
         onPress={() => {
           if (agrees) pay.mutate();
@@ -164,7 +161,6 @@ const PaymentCard = ({
   </View>
 );
 
-/** A payment is changed and canceled only where it was made. */
 const PaidElsewhere = ({ payment }: { payment: Paid }) => {
   const { by, failed, ends_at: endsAt, renews_at: renewsAt } = payment;
   const isApple = by === "apple";
@@ -286,10 +282,6 @@ const Free = ({ until }: { until: string }) => (
   </PaymentCard>
 );
 
-/**
- * The last step. The page around it already speaks of the finished subscription
- * (the owner's wish, December 28, 2026), so turning on paying changes only this.
- */
 const Subscribe = ({
   isOn,
   canPay,
@@ -372,7 +364,6 @@ const Content = ({
     free_until: freeUntil,
     prints_locked: hasPrints,
   } = membership;
-  // An app that doesn't sell it can't open what was paid for elsewhere.
   if (payment && (Platform.OS === "web" || store))
     return (
       <>
@@ -393,7 +384,7 @@ const Content = ({
       </>
     );
   }
-  // The iPhone app can't take a code, and sells through Apple only.
+  // Apple's rule 3.1.1: the iPhone app can't take a code.
   if (Platform.OS !== "web")
     return membership.can_buy && store ? (
       <>
@@ -430,7 +421,6 @@ const Content = ({
   );
 };
 
-/** Where a code is entered, what a parent sees before paying, and where they cancel. */
 export default function MembershipScreen() {
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { data, isError, refetch } = useMembership({
@@ -448,7 +438,6 @@ export default function MembershipScreen() {
           )}
           <Content
             membership={data}
-            // A code also opens tests and competitions on other pages.
             onChange={() => queryClient.invalidateQueries()}
           />
           {data.is_owner && (

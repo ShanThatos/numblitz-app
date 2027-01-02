@@ -1,4 +1,4 @@
-/** Makes a PDF about six times smaller to store, as base64. Browsers from before 2023 can't. */
+/** Browsers from before 2023 can't. */
 export const zip = async (text: string) => {
   const zipped = new Blob([text])
     .stream()

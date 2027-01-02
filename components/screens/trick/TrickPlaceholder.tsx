@@ -8,7 +8,6 @@ import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { TrickTitle } from "./TrickTitle";
 
-/** A trick's page while its explanation loads. The home page knows its title. */
 export function TrickPlaceholder({ name }: { name: string }) {
   const goBack = useGoBack("/");
   const { data: tricks } = useTricks();

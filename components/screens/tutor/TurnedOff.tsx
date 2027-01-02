@@ -2,7 +2,6 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { Text } from "~/components/ui/Text";
 import { Link } from "expo-router";
 
-/** For a student whose parent turned the tutor off, or asked us to. */
 export const TurnedOff = () => (
   <PlainPage title="The tutor is off" parent="/">
     <Text className="text-lg leading-7">

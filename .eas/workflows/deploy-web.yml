@@ -1,7 +1,5 @@
 name: Deploy website
 
-# Started by hand only. From main it goes live; from any other branch it makes
-# a preview at its own address. The settings come from .env.
 on:
   workflow_dispatch: {}
 

@@ -15,23 +15,16 @@ import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
 import { draw, SANS, typeset } from "./typeset";
 
-// The pictures of the explanations, on paper. They are drawn from the same elements as on the screen,
-// in grays, so a new picture made of SVG shapes needs nothing here. Only the few that are made of boxes
-// on the screen are drawn again below.
-
 export interface PaperPicture {
   width: number;
   height: number;
-  /** In our short notation. */
   caption?: string;
   draw: (pdf: Pdf, x: number, y: number, scale: number) => void;
 }
 
-/** A piece of a drawing, in the units of its picture. */
 type Piece = (pdf: Pdf, x: number, y: number, scale: number) => void;
 
 const OUTLINE = 0.45;
-/** On the screen they stand on coral. White and pale shapes get an outline here. */
 const GRAYS: Partial<Record<string, number>> = {
   "#121014": 0,
   "#54261c": 0.3,
@@ -62,7 +55,6 @@ const paintOf = (
   const paint: Paint = {
     ...(fill !== "none" && { fill: grayOf(fill) }),
     ...(stroke && {
-      // A white line can't be seen on paper, except on a gray circle.
       stroke: Math.min(isOnGray ? 1 : 0.62, grayOf(stroke)),
       width: strokeWidth,
     }),
@@ -83,7 +75,6 @@ const shape =
 
 const ALIGN = { start: "left", middle: "center", end: "right" } as const;
 
-/** Its middle is at `at`, or the end that `anchor` names, and its baseline at `baseline`. */
 const text =
   (
     words: string,
@@ -156,7 +147,6 @@ const readPieces = (node: ReactNode, isOnGray = false): Piece[] =>
     throw new Error("a picture has a part that paper doesn't know");
   });
 
-/** Whether its lines run across a filled circle. */
 const hasGrayCircle = (node: ReactNode): boolean =>
   Children.toArray(node).some((child) => {
     if (!isValidElement(child)) return false;
@@ -286,7 +276,6 @@ const contentsOf = (type: unknown, props: unknown) =>
     ? (type as (props: unknown) => ReactNode)(props)
     : (props as { children?: ReactNode }).children;
 
-/** The first one is the drawing, and the other its words. */
 const findParts = (node: ReactNode): Partial<PaperPicture> =>
   Children.toArray(node).reduce<Partial<PaperPicture>>((found, child) => {
     if (!isValidElement(child)) return found;
@@ -305,7 +294,6 @@ const findParts = (node: ReactNode): Partial<PaperPicture> =>
     return { ...found, ...findParts(contentsOf(type, props)) };
   }, {});
 
-/** The picture of this name or element, or null if there is none. */
 export const paperPicture = (name: ReactNode): PaperPicture | null => {
   const picture = typeof name === "string" ? PICTURES[name] : name;
   if (!isValidElement(picture)) return null;

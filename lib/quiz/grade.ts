@@ -4,7 +4,6 @@ import { isSkipped } from "./input";
 
 export type Mark = "right" | "wrong" | "skipped";
 
-/** Problems the learner never got to count as skipped. */
 export const gradeQuiz = (problems: MathProblem[], answers: string[]) => {
   const marks = problems.map((problem, i): Mark => {
     const given = answers[i] as string | undefined;

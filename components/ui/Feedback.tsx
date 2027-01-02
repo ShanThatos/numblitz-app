@@ -12,10 +12,6 @@ import { Popup } from "./motion";
 import { fontFamily, Text } from "./Text";
 import { TextBox } from "./TextBox";
 
-/**
- * A link that opens a box to write to us, over the page, so that nobody loses
- * their place (the owner's wish). What was typed stays there until it is sent.
- */
 export function Feedback({ className }: { className: string }) {
   const colors = useColors();
   const wide = useWideScreen();

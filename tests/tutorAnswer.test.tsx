@@ -20,7 +20,6 @@ const EARLIER: TutorMessage[] = [
 ];
 const SAID: TutorMessage = { who: "student", text: "6" };
 
-/** Says "6", which fails with this error, while the server has these messages. */
 const say = async (error: Error, messages: TutorMessage[]) => {
   const open = (all: TutorMessage[]) => ({
     access: "open",

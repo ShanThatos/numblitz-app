@@ -7,11 +7,6 @@ import { Text } from "./Text";
 
 const STYLE = "text-[13px] leading-[18px] text-soft";
 
-/**
- * The footer of all sections: the privacy policy, which the law wants on the
- * home page, a box for feedback, and who runs NumBlitz. A laptop always shows it at the bottom. On
- * a phone it ends each page.
- */
 export const SmallPrint = ({ className }: { className?: string }) => (
   <View
     className={cn(

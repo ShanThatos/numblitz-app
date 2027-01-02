@@ -19,10 +19,6 @@ const TUTOR = {
   icon: "bubble.left",
 } as const;
 
-/**
- * The sections in the app, with the system's own bar: at the bottom of an iPhone, on top of an iPad. Pages
- * outside the folder `(tabs)` cover it. `Sections.web.tsx` is the website's.
- */
 export function Sections() {
   const colors = useColors();
   const sections = useHasTutor() ? [...SECTIONS, TUTOR] : SECTIONS;
@@ -44,7 +40,6 @@ export function Sections() {
           <NativeTabs.Trigger
             key={name}
             name={name}
-            // Each page keeps clear of the bar itself, with `useSafeAreaInsets`.
             disableAutomaticContentInsets
             contentStyle={{ backgroundColor: colors.page }}
           >

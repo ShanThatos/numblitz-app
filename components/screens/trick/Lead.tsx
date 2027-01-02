@@ -9,13 +9,10 @@ import { View } from "react-native";
 import { Pattern } from "./Pattern";
 import { PICTURES } from "./pictures";
 
-// This part of the page is coral in light and dark, so its text is too.
 const INK = "#121014";
-// Room for a formula on a small phone.
 const WIDTH = 284;
 const SMALLEST = 13;
 
-/** A size at which the formula stays on one line. A sentence may take two. */
 export const sizeOf = (line: string) =>
   /[=$^{]/.test(line) ? Math.min(28, WIDTH / mathWidth(line)) : 19;
 
@@ -32,7 +29,6 @@ export const Parts = ({
     0,
   );
   const size = Math.min(17, (WIDTH - 20 * (parts.length - 1)) / total);
-  // Too small to read beside each other, so each gets a row.
   if (size < SMALLEST) {
     const names = parts.map(([name]) => mathWidth(name, 600) * 17 + 10);
     const width = Math.min(124, Math.max(...names));
@@ -100,7 +96,6 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
   );
 };
 
-/** Shows the whole trick at a glance, above the steps. */
 export function Lead({ section }: { section: LessonSection }) {
   const { formula, parts, letters, groups, picture, caption } = section;
   const { pattern, rightToLeft } = section;

@@ -15,27 +15,19 @@ import {
 import { Pdf } from "./pdf";
 import { Block, draw, SERIF, typeset } from "./typeset";
 
-// A general math test, laid out like real ones: the questions go across the page, each with its
-// five choices below it.
-
 type Question = PrintedTest["questions"][number];
 
 const LETTERS = "ABCDE";
-/** The line for the letter, left of the number. */
 const BLANK = 30;
 const NUMBER = 24;
 const INDENT = BLANK + NUMBER;
-/** The size of the text in a drawing. */
 const FIGURE_TEXT = 10;
 const LETTER = 16;
 const CHOICE_GAP = 12;
 const ROOM = WIDTH - INDENT;
-/** Between a question and its choices. */
 const INSIDE = 4;
-/** Above and below a drawing. */
 const AROUND = 7;
 const LEAST_GAP = 10;
-/** More room than this between questions helps nobody. */
 const MOST_GAP = 60;
 
 export const answerIndex = ({ answer }: Pick<Question, "answer">) =>
@@ -44,14 +36,11 @@ export const answerIndex = ({ answer }: Pick<Question, "answer">) =>
 interface Row {
   number: Block;
   text: Block;
-  /** Below the text, and how far below the top. */
   figure: { drawing: Drawing; top: number } | null;
-  /** Where each choice is, from the start and the top of the question. */
   choices: { letter: Block; block: Block; x: number; baseline: number }[];
   height: number;
 }
 
-/** All five in one line, or fewer if some are long. */
 const COLUMNS = [5, 3, 1];
 
 const readRow = (question: Question, i: number): Row => {
@@ -73,7 +62,6 @@ const readRow = (question: Question, i: number): Row => {
   if (drawing) height += drawing.height * FIGURE_TEXT + 2 * AROUND;
   for (let first = 0; first < blocks.length; first += columns) {
     const line = blocks.slice(first, first + columns);
-    // Their first lines are level, however tall their fractions are.
     const above = Math.max(...line.map(({ block }) => block.lines[0].baseline));
     const baseline = height + INSIDE + above;
     line.forEach((choice, j) =>
@@ -94,7 +82,6 @@ const readRow = (question: Question, i: number): Row => {
   };
 };
 
-/** How many questions each page gets. */
 const fill = (rows: Row[], top: number, gap: number) => {
   const counts = [0];
   let y = top;
@@ -109,7 +96,6 @@ const fill = (rows: Row[], top: number, gap: number) => {
   return counts;
 };
 
-/** Both sides of as few sheets as possible, with all the room that is left for the work. */
 const arrange = (rows: Row[], top: number) => {
   const least = fill(rows, top, LEAST_GAP).length;
   const pages = least + (least % 2);
@@ -172,7 +158,6 @@ const GRADING = [
   "**In a tie**, the student with the larger part of their answers right wins.",
 ];
 
-/** One page with every letter, and the answer it stands for. */
 export const drawMathKey = (pdf: Pdf, test: PrintedTest) => {
   pdf.addPage();
   heading(
@@ -212,7 +197,6 @@ export const drawMathKey = (pdf: Pdf, test: PrintedTest) => {
     draw(pdf, number, x + 19, baseline - number.baseline, "right");
     draw(pdf, letter, x + 26, baseline - letter.baseline);
     draw(pdf, answer, x + 46, baseline - answer.baseline);
-    // Helps the eye to stay in its row.
     if (row % 5 === 4 && row < perColumn - 1)
       pdf.line(x, top + (row + 1) * height, width - 12, 0.4);
   });

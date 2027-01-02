@@ -14,7 +14,6 @@ import {
 
 const Scroll = createContext<RefObject<ScrollViewInstance | null> | null>(null);
 
-/** A `ScrollView` whose drawers stay where they are when one above them closes. */
 export function PageScroll({
   ref,
   ...props
@@ -28,10 +27,6 @@ export function PageScroll({
   );
 }
 
-/**
- * Keeps something at its place on the screen for a while, although what is
- * above it gets shorter. Gives back what ends it.
- */
 export const useStayInPlace = () => {
   const scroll = useContext(Scroll);
   return useCallback(

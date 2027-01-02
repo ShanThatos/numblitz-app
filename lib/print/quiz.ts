@@ -24,11 +24,6 @@ import {
 import { topicsLine } from "./topicsLine";
 import { Block, draw, SERIF, typeset } from "./typeset";
 
-// A quiz on topics that someone picked. Problems to do in the head stand in two columns, like on
-// number sense tests, and each topic is a block across the page with even rows. With any problem to
-// work out on paper, all of them stand one below another, with room for the work.
-
-/** What the paper says about a topic. */
 export type PaperTopic = Pick<
   Trick,
   "name" | "category_name" | "title" | "lesson"
@@ -38,27 +33,22 @@ export type PaperTopic = Pick<
 
 const SIZE = 12.5;
 const NUMBER = 27;
-/** Between a problem and its blank. */
 const BLANK_GAP = 14;
 const COLUMN_GAP = 30;
 const HALF = (WIDTH - COLUMN_GAP) / 2;
 const FIGURE_TEXT = 10;
 const ABOVE_FIGURE = 8;
-/** Around a topic's name. Above it only if it doesn't start a page. */
 const ABOVE_NAME = 16;
 const BELOW_NAME = 3;
-/** A problem with more lines than this in half the width needs the whole width. */
 const MOST_LINES = 2;
 
 interface Row {
-  /** The name of its topic, above the first problem of it. */
   name: Block | null;
   number: Block;
   text: Block;
   figure: Drawing | null;
   labels: ReturnType<typeof blankLabels>;
   below: Block | null;
-  /** Whether it is worked out on paper, not in the head. */
   hasWork: boolean;
 }
 
@@ -93,12 +83,9 @@ const readRow = (
   };
 };
 
-/** What grows as far as the page allows. */
 interface Room {
-  /** From the top of a row to its first baseline, for writing on the blank. */
   writing: number;
   work: number;
-  /** Below a problem, above the line that ends it. */
   gap: number;
 }
 
@@ -106,7 +93,6 @@ type Range = Record<keyof Room, [least: number, most: number]>;
 const LIST: Range = { writing: [21, 21], work: [44, 120], gap: [7, 17] };
 const GRID: Range = { writing: [18, 21], work: [0, 0], gap: [2.5, 20] };
 
-/** Where the parts of a problem are, from the top of its row. */
 const placeRow = ({ text, figure, below, hasWork }: Row, room: Room) => {
   const blank = Math.max(room.writing, text.lines[0].baseline);
   const textTop = blank - text.lines[0].baseline;
@@ -115,7 +101,6 @@ const placeRow = ({ text, figure, below, hasWork }: Row, room: Room) => {
     blank + 4 + (below?.height ?? 0),
   );
   const figureTop = textTop + text.height + ABOVE_FIGURE;
-  // Beside a drawing there is room for the work too.
   const end = Math.max(
     textEnd + (hasWork ? room.work : 0),
     figure ? figureTop + figure.height * FIGURE_TEXT : 0,
@@ -123,16 +108,13 @@ const placeRow = ({ text, figure, below, hasWork }: Row, room: Room) => {
   return { textTop, figureTop, blank, height: end + room.gap };
 };
 
-/** A row and where it goes. */
 interface Spot {
   row: Row;
   page: number;
   x: number;
-  /** Where the name starts, if it has one. */
   nameY: number;
   y: number;
   height: number;
-  /** A line sets it apart from the next one below it. */
   hasLine: boolean;
 }
 
@@ -141,7 +123,6 @@ type Plan = (rows: Row[], top: number, room: Room) => Spot[];
 const nameSpace = (name: Block | null, isFirst: boolean) =>
   name ? (isFirst ? 0 : ABOVE_NAME) + name.height + BELOW_NAME : 0;
 
-/** One below another. */
 const planList: Plan = (rows, top, room) => {
   const spots: Spot[] = [];
   let page = 0;
@@ -165,7 +146,6 @@ const planList: Plan = (rows, top, room) => {
   return spots;
 };
 
-/** Each topic in two columns of even rows, the left one first. */
 const planGrid: Plan = (rows, top, room) => {
   const spots: Spot[] = [];
   let page = 0;
@@ -179,7 +159,6 @@ const planGrid: Plan = (rows, top, room) => {
       const space = nameSpace(left[0].name, isFirst);
       const needed = Math.ceil(left.length / 2);
       const fitting = Math.floor((BOTTOM - y - space) / height);
-      // Never one lonely row at the end of a page, if there are more.
       if (!isFirst && fitting < Math.min(2, needed)) {
         page++;
         y = NEXT_TOP;
@@ -210,7 +189,6 @@ const planGrid: Plan = (rows, top, room) => {
 
 const pagesOf = (spots: Spot[]) => (spots.at(-1)?.page ?? 0) + 1;
 
-/** As few pages as possible, with the room that is left there. */
 const arrange = (plan: Plan, range: Range, rows: Row[], top: number) => {
   const roomAt = (part: number): Room => {
     const at = ([least, most]: [number, number]) =>
@@ -247,7 +225,6 @@ const countOf = (count: number) =>
   `${count.toString()} ${count === 1 ? "problem" : "problems"}`;
 
 type Quiz = PrintedQuiz;
-/** By name. A page can be gone since the quiz was made. */
 type Topics = Map<string, PaperTopic>;
 
 const titlesOf = (quiz: Quiz, topics: Topics) =>
@@ -328,7 +305,6 @@ const explain = (pdf: Pdf, quiz: Quiz, topics: Topics) => {
 
 const titleOf = (quiz: Quiz) => `Math Quiz ${testCode(quiz)}`;
 
-/** The problems, ready to copy. */
 export const printQuiz = (quiz: Quiz, topics: Topics) => {
   const pdf = new Pdf(titleOf(quiz));
   drawProblems(pdf, quiz, topics);
@@ -341,7 +317,6 @@ export const printQuizKey = (quiz: Quiz, topics: Topics) => {
   return pdf.toString();
 };
 
-/** What each topic's page teaches. */
 export const printExplanations = (quiz: Quiz, topics: Topics) => {
   const pdf = new Pdf(`Explanations, ${titleOf(quiz)}`);
   explain(pdf, quiz, topics);

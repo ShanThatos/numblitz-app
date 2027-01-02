@@ -14,7 +14,6 @@ export const SuggestionCard = ({
   large,
 }: {
   suggestion: Suggestion;
-  /** Beside the drawers of a laptop, where the example goes below. */
   large?: boolean;
 }) => (
   <Link href={trickPath(trick)} asChild>

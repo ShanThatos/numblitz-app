@@ -3,11 +3,6 @@ import { Solution } from "~/lib/trickPage";
 import { MathProblem } from "./types";
 import { useMathgenFetchJson } from "./utils";
 
-/**
- * How to work out each problem with its own numbers, or null where only the
- * answer helps. The server makes them, and only for problems that come
- * with their answers. Without a connection there are none.
- */
 export const useSolutions = (
   trick: string | undefined,
   problems: MathProblem[],
@@ -35,7 +30,6 @@ export const useSolutions = (
     },
     enabled: !!trick && !!solved.length,
     staleTime: Infinity,
-    // Each request is tried again already.
     retry: false,
   });
   return data ?? [];

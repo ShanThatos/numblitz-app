@@ -1,12 +1,7 @@
 import { Box, layoutTex, MathFont, MathWeight } from "./latex/layout";
 import { parseTex, texToPlain, texToSpeech } from "./latex/parse";
 
-/**
- * Text with LaTeX between dollar signs and **bold** words. The explanations
- * and the problems from the server are written this way.
- */
 export interface MathLine {
-  /** Between two words, a line may continue on the next one. */
   words: MathPiece[][];
   speech: string;
 }
@@ -14,10 +9,8 @@ export interface MathLine {
 export type MathPiece =
   { type: "text"; text: string; bold: boolean } | { type: "tex"; boxes: Box[] };
 
-// Stands for a dollar sign that is money.
 const DOLLAR = "\uE000";
 
-/** Null when a formula needs KaTeX. */
 const parseLine = (
   source: string,
   weight: MathWeight,
@@ -41,7 +34,6 @@ const parseLine = (
       speech += texToSpeech(nodes);
       continue;
     }
-    // HTML, which only some old problems have.
     if (/[<>]|&\w+;/.test(part)) return null;
     const text = part.replaceAll(DOLLAR, "$");
     speech += text.replaceAll("**", "");
@@ -63,7 +55,6 @@ const parseLine = (
 
 const cache = new Map<string, MathLine | null>();
 
-/** In the app's own font, or in another. */
 export const parseMathText = (
   source: string,
   weight: MathWeight = 400,
@@ -80,7 +71,6 @@ export const parseMathText = (
   return line;
 };
 
-/** As plain text, for search engines and link previews. */
 export const toPlainText = (source: string) =>
   source
     .replace(/\\\$/g, DOLLAR)
@@ -100,7 +90,6 @@ const pieceWidth = (piece: MathPiece) =>
     ? piece.text.length * 0.56
     : piece.boxes.reduce((sum, box) => sum + box.width, 0);
 
-/** Roughly how wide it is on one line, as a multiple of the font size. */
 export const mathWidth = (source: string, weight?: MathWeight) => {
   const line = parseMathText(source, weight);
   if (!line) return source.length * 0.56;
@@ -141,49 +130,36 @@ const notationToTex = (source: string): string =>
         return letters ? `\\text{${letters}}` : `\\${sign ?? ""}`;
       },
     )
-    // A remainder, such as 13R1.
     .replace(/(\d)R(?=\d)/g, "$1\\text{ R}");
 
 const OPERATION = /^[+−×÷·=<>≈≠≤≥→…-]+$/;
 
-/** 32, x^2 or 4{2/5}, but not a word, 1st or 36s. */
 const isMath = (token: string, before = "", after = "") => {
   if (OPERATION.test(token)) return true;
   const bare = token.replace(/\{[^}]*\}|\^\w+|_\w+/g, "0");
-  // Capitals are Roman numerals and units, apart from a remainder: 13R1.
   if (/[A-Z]/.test(bare) && !/^\d+R\d+$/.test(bare)) return false;
   if (/^[(|]*[a-z][)|]*$/.test(bare)) {
-    // "a" is also a word.
     return bare !== "a" || OPERATION.test(before) || OPERATION.test(after);
   }
   if (bare !== token && /^\w+$/.test(bare)) return true;
   return !/[a-zA-Z]{2,}|\d[a-z]\b|[“”’"]/.test(bare) && /[\d(]/.test(bare);
 };
 
-/** √(6 + √(6 + …)): one root that has everything else in it. */
 const nestedRoots = (source: string): string =>
   source.replace(
     /√\((.*)\)/,
     (_, inside: string) => `\\sqrt{${nestedRoots(inside)}}`,
   );
 
-/**
- * Turns our short notation into text with LaTeX: {3/5} is a fraction, x^2 a
- * power, 14_5 a base, and {.3~6} digits that repeat. The tiles and the search
- * use it. In prose, a number on its own stays a word.
- */
 export const fromNotation = (written: string, prose = false): string => {
   if (/^√\(.*\)$/.test(written)) return `$${nestedRoots(written)}$`;
-  // Lexend has only ¹, ² and ³.
   const source = written.replace(
     /[¹²³]*[⁰⁴-⁹][⁰¹²³⁴-⁹]*/g,
     (digits) => `^${digits.normalize("NFKC")}`,
   );
-  // A comma or a point after a number belongs to the sentence.
   const tokens = [
     ...source.matchAll(/((?:\{[^}]*\}|\S)+?)([,.:;?!]*)(?:\s+|$)/g),
   ].map(([, text, end]) =>
-    // 7! is a factorial, unless a sentence ends there.
     !prose && end.startsWith("!") && /[\d)]$/.test(text)
       ? { text: `${text}!`, end: end.slice(1) }
       : { text, end },
@@ -203,7 +179,6 @@ export const fromNotation = (written: string, prose = false): string => {
   tokens.forEach((token, i) => {
     const before = tokens[i - 1] as typeof token | undefined;
     const after = tokens[i + 1] as typeof token | undefined;
-    // A 3-4-5 triangle: these are not minus signs.
     const isName = /^\d+(-\d+){2,}$/.test(token.text);
     if (isName || !isMath(token.text, before?.text, after?.text)) {
       flush();

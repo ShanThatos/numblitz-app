@@ -75,7 +75,6 @@ test("one of the same kind comes back after two others", () => {
     "5",
     "4",
   ]);
-  // None of its kind is left, so the problem itself comes back.
   expect(questions(play(start(problems.slice(0, 4)), show, enter))).toEqual([
     "2",
     "3",
