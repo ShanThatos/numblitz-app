@@ -3,13 +3,12 @@ import { useUser } from "~/components/contexts/session";
 import { check } from "~/lib/check";
 import { supabase } from "~/lib/clients";
 import { FIGURES } from "~/lib/figure";
-import { Level } from "~/lib/level";
 import { NoAnswer, Refusal, request } from "~/lib/requests";
 import { AnswerChanges } from "~/lib/tournament/paper";
 import { Solutions } from "~/lib/trickPage";
 import * as z from "zod/mini";
 import { Trick } from "./tricks";
-import { MathProblem } from "./types";
+import { Level, MathProblem } from "./types";
 import { useQueryFocusRefetch } from "./utils";
 
 export const TournamentStudent = z.object({

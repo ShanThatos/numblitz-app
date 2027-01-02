@@ -1,6 +1,9 @@
 import { Figure } from "~/lib/figure";
 import * as z from "zod/mini";
 
+export const Level = z.enum(["elementary", "middle"]);
+export type Level = z.infer<typeof Level>;
+
 export const MathProblem = z.object({
   name: z.string(),
   question: z.string(),

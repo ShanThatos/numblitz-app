@@ -6,8 +6,9 @@ import {
   useLayoutEffect,
   useState,
 } from "react";
+import useWindowSize from "~/hooks/use-window-size";
 import { useIsFocused } from "expo-router";
-import { Platform, useWindowDimensions } from "react-native";
+import { Platform } from "react-native";
 import { Drawer } from "react-native-drawer-layout";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -29,7 +30,7 @@ const BAR_HEIGHT = 49;
 /** Stands around the sections, so that a panel covers Apple's bar too. */
 export function SidePanelHost({ children }: { children: ReactNode }) {
   const [panel, setPanel] = useState<Panel | null>(null);
-  const { width } = useWindowDimensions();
+  const { width } = useWindowSize();
   const { bottom } = useSafeAreaInsets();
   const open = !!panel?.isActive && panel.open;
   const isOnBottom = Platform.OS === "ios" && !Platform.isPad;

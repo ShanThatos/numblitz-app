@@ -1,9 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { NewPrint, PrintedTest } from "~/api/prints";
 import { Subject } from "~/api/tournaments";
+import { Level } from "~/api/types";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
-import { Level, useLevel } from "~/lib/level";
+import { useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
 import { WITH_ANSWERS } from "~/lib/site/testPages";
