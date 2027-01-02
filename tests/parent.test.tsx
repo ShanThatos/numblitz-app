@@ -24,18 +24,22 @@ jest.mock("~/api/profile", () => ({
 }));
 jest.mock("~/api/membership", () => ({ useMembership: () => ({}) }));
 jest.mock("~/api/tournaments", () => ({
-  messageFor: (error: Error) => error.message,
+  messageFor: (error: Error | null) => error?.message ?? "",
 }));
 const mockInvalidate = jest.fn(() => Promise.resolve());
+jest.mock("~/lib/queryClient", () => ({ queryClient: {} }));
 jest.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
   useMutation: ({
     mutationFn,
     onSuccess,
   }: {
-    mutationFn: () => Promise<void>;
+    mutationFn: (input: unknown) => Promise<void>;
     onSuccess: () => void;
-  }) => ({ mutate: () => void mutationFn().then(onSuccess) }),
+  }) => ({
+    mutate: (input: unknown) => void mutationFn(input).then(onSuccess),
+    reset: jest.fn(),
+  }),
 }));
 const mockGoBack = jest.fn();
 jest.mock("~/hooks/use-go-back", () => () => mockGoBack);

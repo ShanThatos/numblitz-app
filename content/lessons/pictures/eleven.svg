@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 168" aria-label="432 × 11: 4, then 4 + 3 = 7, 3 + 2 = 5, and 2, so 4752">
+  <rect x="42" y="0" width="54" height="54" rx="13" fill="var(--tile)"/>
+  <text x="69" y="36.6" font-size="27">4</text>
+  <rect x="106" y="0" width="54" height="54" rx="13" fill="var(--tile)"/>
+  <text x="133" y="36.6" font-size="27">3</text>
+  <rect x="170" y="0" width="54" height="54" rx="13" fill="var(--tile)"/>
+  <text x="197" y="36.6" font-size="27">2</text>
+  <path d="M69 62L37 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M69 62L101 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M133 62L101 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M133 62L165 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M197 62L165 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M197 62L229 81" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="10" y="90" width="54" height="54" rx="13" fill="var(--deep)"/>
+  <text x="37" y="126.6" font-size="27" fill="var(--tile)">4</text>
+  <text x="37" y="163" font-size="14">4</text>
+  <rect x="74" y="90" width="54" height="54" rx="13" fill="var(--deep)"/>
+  <text x="101" y="126.6" font-size="27" fill="var(--tile)">7</text>
+  <text x="101" y="163" font-size="14">4 + 3</text>
+  <rect x="138" y="90" width="54" height="54" rx="13" fill="var(--deep)"/>
+  <text x="165" y="126.6" font-size="27" fill="var(--tile)">5</text>
+  <text x="165" y="163" font-size="14">3 + 2</text>
+  <rect x="202" y="90" width="54" height="54" rx="13" fill="var(--deep)"/>
+  <text x="229" y="126.6" font-size="27" fill="var(--tile)">2</text>
+  <text x="229" y="163" font-size="14">2</text>
+</svg>

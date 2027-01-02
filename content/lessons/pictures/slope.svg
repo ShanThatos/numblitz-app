@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 196" aria-label="A line through two points, 2 across and 4 up from each other">
+  <path d="M30 8V188M30 8H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M60 8V188M30 38H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M90 8V188M30 68H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M120 8V188M30 98H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M150 8V188M30 128H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M180 8V188M30 158H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M210 8V188M30 188H210" stroke="var(--tick)" stroke-width="1.5"/>
+  <path d="M45 188L135 8" stroke="var(--ink)" stroke-width="4"/>
+  <path d="M60 158H120V38" fill="none" stroke="var(--tile)" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="60" cy="158" r="7" fill="var(--deep)"/>
+  <circle cx="120" cy="38" r="7" fill="var(--deep)"/>
+  <text x="90" y="181" font-size="18">2</text>
+  <text x="138" y="105" font-size="18">4</text>
+</svg>

@@ -1,16 +1,17 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   fireEvent,
   render,
   screen,
   waitFor,
 } from "@testing-library/react-native";
-import { TournamentRefusal } from "~/api/tournaments";
 import { SectionBar } from "~/components/screens/sections/SectionBar";
 import { withBoxes } from "~/components/screens/tutor/blanks";
 import { widthBefore } from "~/components/screens/tutor/Equations";
 import { TutorScreen } from "~/components/screens/tutor/TutorScreen";
 import { SidePanelHost } from "~/components/ui/SidePanel";
+import { Refusal } from "~/lib/requests";
 import { pageHead } from "~/lib/site/pageHead";
 import { byAge, isUnnamed } from "~/lib/tutorChats";
 import { DateTime } from "luxon";
@@ -69,7 +70,9 @@ const CHAT: TutorChat = {
 
 const mockInvalidate = jest.fn();
 jest.mock("~/components/ui/Feedback", () => ({ Feedback: () => null }));
+jest.mock("~/lib/queryClient", () => ({ queryClient: {} }));
 jest.mock("@tanstack/react-query", () => ({
+  ...jest.requireActual<object>("@tanstack/react-query"),
   useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
 let mockMaySell = true;
@@ -88,7 +91,9 @@ const mockRedirect = jest.fn();
 const mockSetParams = jest.fn();
 const mockSay = jest.fn(() => Promise.resolve(CHAT));
 const mockIsKept = jest.fn(() => false);
+jest.mock("~/lib/clients", () => ({ supabase: {} }));
 jest.mock("~/api/tutor", () => ({
+  ...jest.requireActual<object>("~/api/tutor"),
   isWaiting: (chat?: TutorChat | null) => !!chat?.messages.at(-1)?.waiting,
   useTutor: () => mockTutor,
   useTutorChats: () => mockChats,
@@ -110,8 +115,8 @@ jest.mock("~/api/contact", () => ({
   useContact: () => ({ data: { email: "help@x.test" } }),
 }));
 jest.mock("~/api/tournaments", () => ({
+  ...jest.requireActual<object>("~/api/tournaments"),
   messageFor: () => "",
-  TournamentRefusal: class extends Error {},
 }));
 let mockWide = false;
 jest.mock("~/hooks/use-wide-screen", () => () => mockWide);
@@ -176,7 +181,7 @@ test("tries again after a failure, and leaves a chat that isn't theirs", async (
   await fireEvent.press(screen.getByText("Try Again"));
   expect(refetch).toHaveBeenCalled();
   await screen.unmount();
-  mockTutor = { error: new TournamentRefusal("Not Found", 404) };
+  mockTutor = { error: new Refusal("Not Found", 404) };
   await render(tutorPage());
   expect(mockRedirect).toHaveBeenCalledWith("/tutor");
 });
@@ -251,7 +256,11 @@ test("clears everything at once, with a code that a parent gets", async () => {
   });
   await screen.unmount();
 
-  await render(<ClearTutorScreen />);
+  await render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ClearTutorScreen />
+    </QueryClientProvider>,
+  );
   screen.getByText(/You can’t undo this/);
   await fireEvent.press(screen.getByText("Email the Code"));
   screen.getByText("p@x.test");

@@ -70,7 +70,7 @@ export default function NewCustomQuizScreen() {
             </Button>
           </>
         )}
-        <Problem>{save.error ? messageFor(save.error) : ""}</Problem>
+        <Problem>{messageFor(save.error)}</Problem>
       </View>
     </QuizPage>
   );

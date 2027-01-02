@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 230" aria-label="123 minus 44 in base 5: 24, after borrowing">
+  <rect width="188" height="230" rx="20" fill="var(--tile)"/>
+  <rect x="22" y="14" width="44" height="28" rx="8" fill="var(--coral)"/>
+  <text x="44" y="34.4" font-size="18">0</text>
+  <rect x="72" y="14" width="44" height="28" rx="8" fill="var(--coral)"/>
+  <text x="94" y="33.3" font-size="15">1+5</text>
+  <rect x="122" y="14" width="44" height="28" rx="8" fill="var(--coral)"/>
+  <text x="144" y="33.3" font-size="15">3+5</text>
+  <text x="44" y="82" font-size="34">1</text>
+  <text x="94" y="82" font-size="34">2</text>
+  <text x="144" y="82" font-size="34">3</text>
+  <text x="44" y="130" font-size="34">−</text>
+  <text x="94" y="130" font-size="34">4</text>
+  <text x="144" y="130" font-size="34">4</text>
+  <path d="M22 148H166" stroke="var(--ink)" stroke-width="3"/>
+  <rect x="72" y="162" width="44" height="50" rx="12" fill="var(--deep)"/>
+  <text x="94" y="195.9" font-size="25" fill="var(--tile)">2</text>
+  <rect x="122" y="162" width="44" height="50" rx="12" fill="var(--deep)"/>
+  <text x="144" y="195.9" font-size="25" fill="var(--tile)">4</text>
+</svg>

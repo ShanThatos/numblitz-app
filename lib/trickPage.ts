@@ -1,5 +1,7 @@
+import * as z from "zod/mini";
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
+import { mathWidth } from "./math";
 
 /** The address of a trick's page. */
 export const trickPath = (trick: { category_name: string; name: string }) =>
@@ -73,6 +75,11 @@ export interface LessonSection extends WorkedProblem {
   groups?: [from: string, to: string][];
   /** A drawing from `components/screens/trick/pictures.tsx`. */
   picture?: string;
+  /**
+   * A drawing. Its colors are names from `lib/theme.json`, such as
+   * `var(--deep)`, and its `aria-label` says what can be seen.
+   */
+  svg?: string;
   caption?: string;
   /** The answer is written from its last digit to its first. */
   rightToLeft?: boolean;
@@ -82,6 +89,10 @@ export interface LessonSection extends WorkedProblem {
 
   /** A table to learn, from `components/screens/trick/charts.tsx`. */
   chart?: string;
+  /** Tables to memorize, above the steps. */
+  charts?: LessonChart[];
+  /** Lets people cover a column of the charts, to test themselves. */
+  canCover?: boolean;
   useWhen?: string[];
   table?: { title: string; rows: [when: string, value: string][] };
   tip?: string;
@@ -89,6 +100,21 @@ export interface LessonSection extends WorkedProblem {
   why?: string[];
   /** Each shows a different situation, with the same steps. */
   examples?: (WorkedProblem & { when: string })[];
+}
+
+/**
+ * Rows of two cells become cards, with the first cell above the second. Longer
+ * rows are lines of a table.
+ */
+export interface LessonChart {
+  title?: string;
+  /** What is in each column. Needed for covering them. */
+  head?: string[];
+  /** Without it, the first column is strong and the others are plain. */
+  looks?: ("strong" | "plain" | "soft")[];
+  rows: string[][];
+  /** Only its title shows until someone opens it. */
+  isFolded?: boolean;
 }
 
 /** A piece of an idea: a few sentences, and what shows it. */
@@ -111,28 +137,33 @@ export interface WorkedProblem {
   answer: string;
 }
 
-export interface LessonStep {
+const Place = z.number();
+export const LessonStep = z.object({
   /** In words. Examples leave it out: their steps are the same. */
-  do?: string;
-  math: string[];
+  do: z.optional(z.string()),
+  math: z.array(z.string()),
   /** The answer so far: "_" is a digit still to come, "[7]" was just written. */
-  soFar?: string;
+  soFar: z.optional(z.string()),
   /** Pairs of digits in the problem that are multiplied, counted from 0. */
-  arcs?: [number, number][];
+  arcs: z.optional(z.array(z.tuple([Place, Place]))),
   /** The same for parts with more than one digit. Apps before 2027 don't show them. */
-  pairs?: [number[], number[]][];
-}
+  pairs: z.optional(z.array(z.tuple([z.array(Place), z.array(Place)]))),
+});
+export type LessonStep = z.infer<typeof LessonStep>;
 
 /** What the arcs of a step join. */
 export const pairsOf = ({ arcs, pairs }: LessonStep) =>
   pairs ?? arcs?.map(([from, to]): [number[], number[]] => [[from], [to]]);
 
 /** One way to work out a problem. */
-export interface Solution {
+export const Solution = z.object({
   /** The title of its trick, or what else it is. Without it, no trick was used. */
-  name?: string;
-  steps: LessonStep[];
-}
+  name: z.optional(z.string()),
+  steps: z.array(LessonStep),
+});
+export type Solution = z.infer<typeof Solution>;
+/** For each problem. Null where only the answer helps. */
+export const Solutions = z.array(z.nullable(z.array(Solution)));
 
 export interface AnswerTile {
   /** Empty for a digit that is still to come. */
@@ -161,3 +192,17 @@ export const layoutProblem = (problem: string) => {
   const nodes = parseTex(problem.replaceAll("$", ""));
   return nodes && layoutTex(nodes, 400, Infinity)[0];
 };
+
+const NARROWEST = 2.5;
+const LONG = 12;
+
+/** How a chart with more than two columns looks: column by column. */
+export const columnsOf = ({ looks, rows }: LessonChart) =>
+  rows[0].map((_, i) => {
+    const width = Math.max(...rows.map((row) => mathWidth(row[i])));
+    return {
+      look: looks?.[i] ?? (i ? "plain" : "strong"),
+      share: Math.min(Math.max(width, NARROWEST), LONG + 2),
+      isLong: width > LONG,
+    };
+  });

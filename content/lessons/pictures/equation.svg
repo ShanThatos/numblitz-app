@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 92" aria-label="x, x, x and 7 are as long as 31">
+  <rect x="11.5" y="0" width="80" height="42" rx="9" fill="var(--tile)"/>
+  <text x="51.5" y="28" font-size="19">x</text>
+  <rect x="94.5" y="0" width="80" height="42" rx="9" fill="var(--tile)"/>
+  <text x="134.5" y="28" font-size="19">x</text>
+  <rect x="177.5" y="0" width="80" height="42" rx="9" fill="var(--tile)"/>
+  <text x="217.5" y="28" font-size="19">x</text>
+  <rect x="260.5" y="0" width="68" height="42" rx="9" fill="var(--deep)"/>
+  <text x="294.5" y="28" font-size="19" fill="var(--tile)">7</text>
+  <rect x="11.5" y="48" width="317" height="42" rx="9" fill="var(--tile)"/>
+  <text x="170" y="76" font-size="19">31</text>
+</svg>

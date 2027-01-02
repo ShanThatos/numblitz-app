@@ -33,11 +33,8 @@ To try a change:
 
 ## Making it again
 
-Supabase can't rebuild the tables from the live history, which starts partway. So:
-
-1. Run `snapshot.sql` on the live database, and put its result below the first lines of `schema.sql`, if the tables changed.
-2. Make the branch. It costs money, so Supabase asks the owner.
-3. Run `schema.sql` on the new branch, then `seed.sql` with the live public key in place of `:key`.
-4. Deploy `contest`, `membership` and `test-clock` there.
-5. The owner pastes Stripe's test key as the function secret `STRIPE_SECRET_KEY`.
-6. Put the branch's address and public key in `website.env`, and run `deploy-test-web.yml`.
+1. Make the branch. It costs money, so Supabase asks the owner.
+2. Run the files of `supabase/migrations` on the new branch, stop the jobs with `supabase/seed.sql`, then run `seed.sql` of this folder with the live public key in place of `:key`.
+3. Deploy `contest`, `membership` and `test-clock` there.
+4. The owner pastes Stripe's test key as the function secret `STRIPE_SECRET_KEY`.
+5. Put the branch's address and public key in `website.env`, and run `deploy-test-web.yml`.
