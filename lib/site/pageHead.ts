@@ -1,7 +1,6 @@
 import { toPlainText } from "~/lib/math";
 import { trickPath } from "~/lib/trickPage";
 
-import type { Subject } from "~/api/tournaments";
 import type { Trick } from "~/api/tricks";
 
 export interface PageHead {
@@ -102,16 +101,6 @@ const PAGES: Partial<Record<string, Omit<PageHead, "path">>> = {
     isListed: true,
   },
 };
-
-/** The pages about one kind of test each, with its free samples. */
-const TEST_SUBJECTS: Partial<Record<string, Subject>> = {
-  "/number-sense-practice-test": "number_sense",
-  "/general-math-practice-test": "math",
-};
-
-/** The kind of test that a page is about. */
-export const testSubjectIn = (pathname: string) =>
-  TEST_SUBJECTS[pathname.replace(/\/$/, "")];
 
 /** The names of pages inside a section. Search engines may not list them. */
 const INNER_PAGES: Partial<Record<string, string>> = {

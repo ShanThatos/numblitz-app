@@ -513,6 +513,21 @@ const main = async () => {
     await phone.scroll(-0.6);
     await phone.scroll(-0.6);
     await phone.tap("Back");
+    // The link at the end goes back to Learn too, with the topic's drawer open.
+    await phone.waitGone("5-Minute Quiz");
+    await phone.tapWhenStill(ELEVEN);
+    await phone.find("5-Minute Quiz");
+    await scrollTo("All of Multiplying");
+    // Up to the end, or the bar with the quiz covers it.
+    await phone.scroll();
+    await sleep(500);
+    phone.shot("end of a trick page");
+    await phone.tapWhenStill("All of Multiplying");
+    await phone.waitGone("5-Minute Quiz");
+    await phone.find(ELEVEN);
+    await sleep(500);
+    phone.shot("back to the drawer");
+    await phone.scroll(-0.6);
     await phone.tapWhenStill("Concepts");
     const fractions = await drawerOf("Fractions, Decimals & Percents");
     await scrollTo(fractions);

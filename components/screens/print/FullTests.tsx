@@ -6,6 +6,7 @@ import { Text } from "~/components/ui/Text";
 import { Level, useLevel } from "~/lib/level";
 import { download } from "~/lib/print/download";
 import { drawFile } from "~/lib/print/draw";
+import { WITH_ANSWERS } from "~/lib/site/testPages";
 import { View } from "react-native";
 import { Choice, LEVEL_OPTIONS } from "./Choice";
 import { Failure } from "./Failure";
@@ -25,11 +26,7 @@ const SAMPLES = {
 export const loadSample = async (subject: Subject, level: Level) =>
   (await SAMPLES[subject][level]()).default as unknown as PrintedTest;
 
-const About = () => (
-  <Text className="text-lg leading-7">
-    Every test comes with an answer key and step-by-step solutions.
-  </Text>
-);
+const About = () => <Text className="text-lg leading-7">{WITH_ANSWERS}</Text>;
 
 const SchoolChoice = () => {
   const { level, setLevel } = useLevel();

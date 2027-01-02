@@ -9,7 +9,7 @@ import elementaryMath from "~/lib/print/samples/elementary-math.json";
 import elementary from "~/lib/print/samples/elementary.json";
 import middleMath from "~/lib/print/samples/math.json";
 import middle from "~/lib/print/samples/middle.json";
-import { TEST_PAGES } from "~/lib/site/testPages";
+import { otherTestPage, TEST_PAGES, WITH_ANSWERS } from "~/lib/site/testPages";
 import { LEVELS, SUBJECTS } from "~/lib/tournament";
 import { LessonSection, trickPath, WorkedProblem } from "~/lib/trickPage";
 
@@ -137,16 +137,12 @@ export const TestText = ({
   subject: Subject;
   tricks: TrickSummary[];
 }) => {
-  const { title, intro, rules, questions, other } = TEST_PAGES[subject];
+  const { title, intro, rules, questions } = TEST_PAGES[subject];
+  const other = otherTestPage(subject);
   return (
     <main>
       <h1>{title}</h1>
-      <Lines
-        lines={[
-          intro,
-          "Every test comes with an answer key and step-by-step solutions.",
-        ]}
-      />
+      <Lines lines={[intro, WITH_ANSWERS]} />
       {(["elementary", "middle"] as const).map((level) => {
         const test = SAMPLES[subject][level] as unknown as PrintedTest;
         return (
@@ -186,7 +182,7 @@ export const TestText = ({
         ))}
       </ul>
       <p>
-        <a href={other.href}>{other.name}</a>,{" "}
+        <a href={other.path}>{other.title}</a>,{" "}
         <a href="/">every topic, explained step by step</a>,{" "}
         <a href="/tournament">weekly virtual competitions</a>
       </p>
