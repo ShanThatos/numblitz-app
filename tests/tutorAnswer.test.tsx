@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react-native";
-import { askTutor, TournamentRefusal } from "~/api/tournaments";
+import { askTutor } from "~/api/tournaments";
 import { TutorMessage, useSay } from "~/api/tutor";
+import { Refusal } from "~/lib/requests";
 
 import type { ReactNode } from "react";
 
@@ -11,7 +12,6 @@ jest.mock("~/components/contexts/session", () => ({
 }));
 jest.mock("~/api/tournaments", () => ({
   askTutor: jest.fn(),
-  TournamentRefusal: class extends Error {},
 }));
 
 const EARLIER: TutorMessage[] = [
@@ -62,5 +62,5 @@ test("an answer that got lost is fetched, and nobody types it again", async () =
 test("a message that didn't arrive or has no answer is a problem", async () => {
   expect(await say(LOST, EARLIER)).toBe(false);
   expect(await say(LOST, [...EARLIER, { ...SAID, failed: true }])).toBe(false);
-  expect(await say(new TournamentRefusal("no", 400), EARLIER)).toBe(false);
+  expect(await say(new Refusal("no", 400), EARLIER)).toBe(false);
 });

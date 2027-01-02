@@ -39,6 +39,8 @@ module.exports = defineConfig([
     rules: {
       "prettier/prettier": "error",
       "react/self-closing-comp": "error",
+      // A Zod schema and its type share a name, and TypeScript finds real repeats.
+      "@typescript-eslint/no-redeclare": "off",
       "@typescript-eslint/naming-convention": [
         "error",
         {

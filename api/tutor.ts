@@ -6,107 +6,127 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
+import { Figure } from "~/lib/figure";
+import { Refusal } from "~/lib/requests";
 import { isUnnamed } from "~/lib/tutorChats";
-import { askTutor, TournamentRefusal } from "./tournaments";
+import * as z from "zod/mini";
+import { askTutor } from "./tournaments";
 
-import type { Figure } from "~/lib/figure";
-import type { Photo } from "~/lib/photo";
+const Drawing = z.object({
+  width: z.number(),
+  height: z.number(),
+  about: z.string(),
+  shapes: z.array(
+    z.object({
+      kind: z.enum(["line", "polygon", "circle", "dot", "text"]),
+      look: z.enum(["plain", "dashed", "filled", "strong"]),
+      points: z.array(z.number()),
+      radius: z.optional(z.number()),
+      text: z.optional(z.string()),
+    }),
+  ),
+});
+export type Drawing = z.infer<typeof Drawing>;
 
-export interface Drawing {
-  width: number;
-  height: number;
-  about: string;
-  shapes: {
-    kind: "line" | "polygon" | "circle" | "dot" | "text";
-    look: "plain" | "dashed" | "filled" | "strong";
-    points: number[];
-    radius?: number;
-    text?: string;
-  }[];
-}
+const TutorMessage = z.object({
+  who: z.enum(["student", "tutor"]),
+  text: z.string(),
+  has_photo: z.optional(z.boolean()),
+  photo: z.optional(z.string()),
+  figure: z.optional(Figure),
+  drawing: z.optional(Drawing),
+  page: z.optional(
+    z.object({
+      name: z.string(),
+      title: z.string(),
+      category_name: z.string(),
+    }),
+  ),
+  new_chat: z.optional(
+    z.object({
+      text: z.string(),
+      has_photo: z.optional(z.boolean()),
+      photo: z.optional(z.string()),
+    }),
+  ),
+  waiting: z.optional(z.boolean()),
+  failed: z.optional(z.boolean()),
+});
+export type TutorMessage = z.infer<typeof TutorMessage>;
 
-export interface TutorMessage {
-  who: "student" | "tutor";
-  text: string;
-  has_photo?: boolean;
-  photo?: string;
-  figure?: Figure;
-  drawing?: Drawing;
-  page?: { name: string; title: string; category_name: string };
-  new_chat?: { text: string; has_photo?: boolean; photo?: string };
-  waiting?: boolean;
-  failed?: boolean;
-}
+const TutorChat = z.object({
+  id: z.string(),
+  title: z.string(),
+  messages: z.array(TutorMessage),
+});
+export type TutorChat = z.infer<typeof TutorChat>;
 
-export interface TutorChat {
-  id: string;
-  title: string;
-  messages: TutorMessage[];
-}
+const OpenTutor = z.object({
+  access: z.literal("open"),
+  is_ready: z.boolean(),
+  chat: z.nullable(TutorChat),
+});
+type OpenTutor = z.infer<typeof OpenTutor>;
 
-type Tutor =
-  | OpenTutor
-  | { access: "member" }
-  | {
-      access: "permission";
-      parent_email: string | null;
-      name: string | null;
-      is_off?: boolean;
-    };
+const Tutor = z.discriminatedUnion("access", [
+  OpenTutor,
+  z.object({ access: z.literal("member") }),
+  z.object({
+    access: z.literal("permission"),
+    parent_email: z.nullable(z.string()),
+    name: z.nullable(z.string()),
+    is_off: z.optional(z.boolean()),
+  }),
+]);
+type Tutor = z.infer<typeof Tutor>;
 
-export type TutorAccess = Tutor["access"];
-
-interface OpenTutor {
-  access: "open";
-  is_ready: boolean;
-  chat: TutorChat | null;
-}
+export const TutorAccess = z.enum(["open", "member", "permission"]);
+export type TutorAccess = z.infer<typeof TutorAccess>;
 
 const SAY = ["tutor-say"];
 
 export const isWaiting = (chat: TutorChat | null | undefined) =>
   !!chat?.messages.at(-1)?.waiting;
 
-const isWorthRepeating = (count: number, error: Error) =>
-  count < 1 && !(error instanceof TournamentRefusal);
-
 export const useTutor = (chat?: string, { enabled = true } = {}) => {
   const { session, loading } = useSession();
   const isSaying = useIsMutating({ mutationKey: SAY }) > 0;
   return useQuery({
     queryKey: ["tutor", session?.user.id, chat ?? "latest"],
-    queryFn: () => askTutor<Tutor>(chat ? `?chat=${chat}` : ""),
+    queryFn: () => askTutor(chat ? `?chat=${chat}` : "", Tutor),
     enabled: enabled && !loading,
     staleTime: Infinity,
     refetchInterval: ({ state: { data } }) =>
       !isSaying && data?.access === "open" && isWaiting(data.chat) && 3000,
-    retry: isWorthRepeating,
   });
 };
 
-interface ChatName {
-  id: string;
-  title: string;
-  updated_at: string;
-}
+const ChatName = z.object({
+  id: z.string(),
+  title: z.string(),
+  updated_at: z.string(),
+});
+type ChatName = z.infer<typeof ChatName>;
+
+const Photo = z.object({ type: z.string(), data: z.string() });
+type Photo = z.infer<typeof Photo>;
 
 export const useTutorChats = () => {
   const { session } = useSession();
   return useQuery({
     queryKey: ["tutor-chats", session?.user.id],
-    queryFn: () => askTutor<ChatName[]>("/chats"),
+    queryFn: () => askTutor("/chats", z.array(ChatName)),
     enabled: !!session,
     refetchInterval: ({ state: { data } }) =>
       !!data?.some((chat) => isUnnamed(chat)) && 5000,
-    retry: isWorthRepeating,
   });
 };
 
 export const sendClearCode = () =>
-  askTutor<{ id: string; email: string }>("/clear/code", {});
+  askTutor("/clear/code", z.object({ id: z.string(), email: z.string() }), {});
 
 export const enterClearCode = async (id: string, code: string) => {
-  await askTutor("/clear/enter", { id, code });
+  await askTutor("/clear/enter", z.unknown(), { id, code });
   return null;
 };
 
@@ -126,10 +146,9 @@ export const useTutorPhoto = (id: string | undefined) => {
   const user = useUser()?.id;
   return useQuery({
     queryKey: photoKey(user, id),
-    queryFn: () => askTutor<Photo>(`/photo?id=${id ?? ""}`),
+    queryFn: () => askTutor(`/photo?id=${id ?? ""}`, Photo),
     enabled: !!id && !!user,
     staleTime: Infinity,
-    retry: isWorthRepeating,
   });
 };
 
@@ -143,7 +162,14 @@ export const useSay = (onStart: (chat: string) => void) => {
     return tutor?.access === "open" ? tutor.chat : null;
   };
   const saved = async (id: string) => {
-    const tutor = await askTutor<Tutor>(`?chat=${id}`).catch(() => null);
+    const tutor = await client
+      .query({
+        queryKey: ["tutor-saved", id],
+        queryFn: () => askTutor(`?chat=${id}`, Tutor),
+        staleTime: 0,
+        gcTime: 0,
+      })
+      .catch(() => null);
     return tutor?.access === "open" ? tutor.chat : undefined;
   };
   const keep = (key: string, chat: TutorChat | null) =>
@@ -160,13 +186,12 @@ export const useSay = (onStart: (chat: string) => void) => {
   const say = useMutation({
     mutationKey: SAY,
     mutationFn: ({ id, isNew, text, photo }: Saying) =>
-      askTutor<TutorChat>("/say", {
+      askTutor("/say", TutorChat, {
         ...(isNew ? { id } : { chat: id }),
         text,
         photo,
       }).catch(async (error: unknown) => {
-        const chat =
-          error instanceof TournamentRefusal ? null : await saved(id);
+        const chat = error instanceof Refusal ? null : await saved(id);
         const count = known(id)?.messages.length ?? 0;
         if (!chat || chat.messages.length < count) throw error;
         if (chat.messages.at(-1)?.failed) throw error;

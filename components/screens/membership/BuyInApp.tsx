@@ -1,10 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { NotOpenedYet, useBuy, useProduct, useRestore } from "~/api/store";
-import { messageFor, TournamentRefusal } from "~/api/tournaments";
+import { messageFor } from "~/api/tournaments";
 import { Problem } from "~/components/screens/tournament/Problem";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
 import { Text } from "~/components/ui/Text";
+import { Refusal } from "~/lib/requests";
 import { store } from "~/modules/store";
 import { Pressable, View } from "react-native";
 
@@ -34,7 +35,7 @@ export const BuyInApp = () => {
   const problem =
     buy.error instanceof NotOpenedYet
       ? "Apple took your payment, but we couldn’t open the membership yet. We’ll try again each time you open the app."
-      : buy.error instanceof TournamentRefusal
+      : buy.error instanceof Refusal
         ? messageFor(buy.error)
         : buy.error
           ? "The App Store didn’t answer. You weren’t charged. Please try again."

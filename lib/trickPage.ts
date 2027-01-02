@@ -1,3 +1,4 @@
+import * as z from "zod/mini";
 import { layoutTex } from "./latex/layout";
 import { parseTex } from "./latex/parse";
 import { mathWidth } from "./math";
@@ -141,28 +142,33 @@ export interface WorkedProblem {
   answer: string;
 }
 
-export interface LessonStep {
+const Place = z.number();
+export const LessonStep = z.object({
   /** In words. Examples leave it out: their steps are the same. */
-  do?: string;
-  math: string[];
+  do: z.optional(z.string()),
+  math: z.array(z.string()),
   /** The answer so far: "_" is a digit still to come, "[7]" was just written. */
-  soFar?: string;
+  soFar: z.optional(z.string()),
   /** Pairs of digits in the problem that are multiplied, counted from 0. */
-  arcs?: [number, number][];
+  arcs: z.optional(z.array(z.tuple([Place, Place]))),
   /** The same for parts with more than one digit. Apps before 2027 don't show them. */
-  pairs?: [number[], number[]][];
-}
+  pairs: z.optional(z.array(z.tuple([z.array(Place), z.array(Place)]))),
+});
+export type LessonStep = z.infer<typeof LessonStep>;
 
 /** What the arcs of a step join. */
 export const pairsOf = ({ arcs, pairs }: LessonStep) =>
   pairs ?? arcs?.map(([from, to]): [number[], number[]] => [[from], [to]]);
 
 /** One way to work out a problem. */
-export interface Solution {
+export const Solution = z.object({
   /** The title of its trick, or what else it is. Without it, no trick was used. */
-  name?: string;
-  steps: LessonStep[];
-}
+  name: z.optional(z.string()),
+  steps: z.array(LessonStep),
+});
+export type Solution = z.infer<typeof Solution>;
+/** For each problem. Null where only the answer helps. */
+export const Solutions = z.array(z.nullable(z.array(Solution)));
 
 export interface AnswerTile {
   /** Empty for a digit that is still to come. */

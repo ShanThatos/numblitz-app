@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { messageFor, redeemAccessCode } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import { SignInChoices } from "~/components/screens/profile/SignInChoices";
@@ -19,18 +20,12 @@ export const AccessCode = ({
   const { session } = useSession();
   const [isOpen, setIsOpen] = useState(opensFirst);
   const [code, setCode] = useState("");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
-  const send = async () => {
-    setIsSending(true);
-    setProblem("");
-    try {
-      await redeemAccessCode(code);
-      await onRedeemed();
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
+  const redeem = useMutation({
+    mutationFn: () => redeemAccessCode(code),
+    onSuccess: onRedeemed,
+  });
+  const submit = () => {
+    redeem.mutate();
   };
 
   if (!isOpen) {
@@ -63,16 +58,16 @@ export const AccessCode = ({
         autoFocus={!opensFirst}
         onChangeText={(text) => {
           setCode(text);
-          setProblem("");
+          redeem.reset();
         }}
-        onSubmitEditing={() => void send()}
+        onSubmitEditing={submit}
         maxLength={12}
         autoCapitalize="characters"
         autoCorrect={false}
         autoComplete="off"
       />
-      <Problem>{problem}</Problem>
-      <Button look="outline" loading={isSending} onPress={() => void send()}>
+      <Problem>{messageFor(redeem.error)}</Problem>
+      <Button look="outline" loading={redeem.isPending} onPress={submit}>
         Use This Code
       </Button>
     </View>

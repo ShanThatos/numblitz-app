@@ -6,11 +6,12 @@ import { IconButton } from "~/components/ui/IconButton";
 import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useElapsed from "~/hooks/use-elapsed";
+import useWindowSize from "~/hooks/use-window-size";
 import { Burst, easeInOut, fromBothSides, progress } from "~/lib/celebration";
 import { gradeQuiz } from "~/lib/quiz/grade";
 import { clock } from "~/lib/tournament";
 import { X } from "lucide-react-native";
-import { useWindowDimensions, View, ViewInstance } from "react-native";
+import { View, ViewInstance } from "react-native";
 import { Review } from "./Review";
 import { TimeChart } from "./TimeChart";
 
@@ -123,7 +124,7 @@ export default function ResultsView({
 
   const isPassed = score >= DONE_SCORE;
   const [goal, setGoal] = useState<{ x: number; y: number }>();
-  const screen = useWindowDimensions();
+  const screen = useWindowSize();
 
   return (
     <View className="flex-1">

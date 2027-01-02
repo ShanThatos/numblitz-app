@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import useIsDrawn from "~/hooks/use-is-drawn";
 import useWideScreen from "~/hooks/use-wide-screen";
 import { cn } from "~/lib/utils";
 import {
@@ -52,31 +53,34 @@ interface AppearProps {
   className?: string;
 }
 
-export const Appear = ({
+export function Appear({
   children,
   when = true,
   from = "below",
   delay,
   duration,
   className,
-}: AppearProps) => (
-  <View
-    // Without `will-change-animation`, iOS would draw the children anew
-    // whenever `when` changes.
-    className={cn(
-      "will-change-animation",
-      when && STARTS[from],
-      "motion-reduce:animate-none",
-      className,
-    )}
-    style={{
-      ...(delay && { animationDelay: inMs(delay) }),
-      ...(duration && { animationDuration: inMs(duration) }),
-    }}
-  >
-    {children}
-  </View>
-);
+}: AppearProps) {
+  const [isFirst] = useState(!useIsDrawn());
+  return (
+    <View
+      // Without `will-change-animation`, iOS would draw the children anew
+      // whenever `when` changes.
+      className={cn(
+        "will-change-animation",
+        when && !isFirst && STARTS[from],
+        "motion-reduce:animate-none",
+        className,
+      )}
+      style={{
+        ...(delay && { animationDelay: inMs(delay) }),
+        ...(duration && { animationDuration: inMs(duration) }),
+      }}
+    >
+      {children}
+    </View>
+  );
+}
 
 export function ComeIntoView({
   when = true,
@@ -350,9 +354,15 @@ export function Popup({
 }
 
 export function PageFade({ children }: { children: ReactNode }) {
+  const [isFirst] = useState(!useIsDrawn());
   if (Platform.OS !== "web") return children;
   return (
-    <View className="flex-1 animate-page-fade motion-reduce:animate-none">
+    <View
+      className={cn(
+        "flex-1",
+        !isFirst && "animate-page-fade motion-reduce:animate-none",
+      )}
+    >
       {children}
     </View>
   );

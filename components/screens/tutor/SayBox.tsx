@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
+import { useBusy } from "~/lib/busy";
 import { choosePhoto, Photo } from "~/lib/photo";
 import { cn } from "~/lib/utils";
 import { ArrowUp, ImagePlus, X } from "lucide-react-native";
@@ -28,6 +29,7 @@ export function SayBox({
 }) {
   const [text, setText] = useState("");
   const [photo, setPhoto] = useState<Photo | null>(null);
+  useBusy(!!photo);
   const [isBroken, setIsBroken] = useState(false);
   const [height, setHeight] = useState(0);
 

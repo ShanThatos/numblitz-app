@@ -84,7 +84,7 @@ const SameAddress = ({
         NumBlitz and its AI tutor. We emailed you the details.
       </Text>
       <AboutAi />
-      <Problem>{agree.error ? messageFor(agree.error) : ""}</Problem>
+      <Problem>{messageFor(agree.error)}</Problem>
       <View className="gap-3">
         <Button
           loading={agree.isPending}
@@ -112,8 +112,7 @@ export default function AskParentScreen() {
   const [email, setEmail] = useState("");
   const [isAdult, setIsAdult] = useState(false);
   const [isChanging, setIsChanging] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
+  const [isMistyped, setIsMistyped] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
 
   const refresh = () => client.invalidateQueries({ queryKey: ["parents-yes"] });
@@ -121,22 +120,21 @@ export default function AskParentScreen() {
   const parent = yes.data?.state === "none" ? yes.data.email : null;
   const known = parent ?? (isAdult ? session?.user.email : null);
 
-  const send = async () => {
-    const to = known ?? email.trim();
-    if (!looksLikeEmail(to)) {
-      setProblem("Check the email address.");
-      return;
-    }
-    setIsSending(true);
-    setProblem("");
-    try {
-      await askParent(to, isAdult);
+  const send = useMutation({
+    mutationFn: (to: string) => askParent(to, isAdult),
+    onSuccess: async () => {
       await refresh();
       setIsChanging(false);
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
+    },
+  });
+  const submit = () => {
+    const to = known ?? email.trim();
+    setIsMistyped(!looksLikeEmail(to));
+    if (looksLikeEmail(to)) send.mutate(to);
+  };
+  const forgetProblem = () => {
+    setIsMistyped(false);
+    send.reset();
   };
 
   if (!session && !loading)
@@ -259,9 +257,9 @@ export default function AskParentScreen() {
           defaultValue={email}
           onChangeText={(text) => {
             setEmail(text);
-            setProblem("");
+            forgetProblem();
           }}
-          onSubmitEditing={() => void send()}
+          onSubmitEditing={submit}
           maxLength={200}
           keyboardType="email-address"
           autoCapitalize="none"
@@ -269,15 +267,17 @@ export default function AskParentScreen() {
           autoComplete="email"
         />
       )}
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Problem>
+        {isMistyped ? "Check the email address." : messageFor(send.error)}
+      </Problem>
+      <Button loading={send.isPending} onPress={submit}>
         Email the Code
       </Button>
       {!parent && (
         <TextLink
           onPress={() => {
             setIsAdult(!isAdult);
-            setProblem("");
+            forgetProblem();
           }}
         >
           {isAdult ? "Ask a Parent Instead" : "I’m Over 18 and Using It Myself"}

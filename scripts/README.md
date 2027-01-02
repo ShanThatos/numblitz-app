@@ -30,20 +30,21 @@ node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/
 
 All of them run only when started by hand.
 
-| Workflow                     | What it does                                                                                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `deploy-web.yml`             | From `main` the website goes live. From any other branch it makes a preview at its own address                                                                           |
-| `deploy-test-web.yml`        | Puts the branch on the test website, connected to the test copy of the database: see `supabase/test-copy/README.md`                                                      |
-| `update-app.yml`             | From `main` it sends today's code to installed iPhone apps. From any other branch it only checks that it could. It refuses when the change needs a new App Store version |
-| `update-app-from-branch.yml` | Sends the branch it runs on, for when `main` got other app code after the whole `iOS app` workflow passed. The branch must have exactly the tested app code              |
-| `undo-app-update.yml`        | Puts installed iPhone apps back on the code of their App Store version                                                                                                   |
-| `renew-ios-signing.yml`      | Renews Apple's distribution certificate, which lasts one year. Expo's unattended builds don't                                                                            |
-| `ios-app-store.yml`          | Shows what App Store Connect holds. Its values, which are never merged, make it do more                                                                                  |
+| Workflow                     | What it does                                                                                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `deploy-web.yml`             | From `main` the website goes live, once the checks on GitHub passed and its pages answered every time on Expo's servers. From any other branch it makes a preview at its own address |
+| `undo-web.yml`               | Puts an older website back in a minute. Write its `DEPLOYMENT` into the file on a branch and run that. Each run of `deploy-web.yml` names its own as the output `deployment`         |
+| `deploy-test-web.yml`        | Puts the branch on the test website, connected to the test copy of the database: see `supabase/test-copy/README.md`                                                                  |
+| `update-app.yml`             | From `main` it sends today's code to installed iPhone apps. From any other branch it only checks that it could. It refuses when the change needs a new App Store version             |
+| `update-app-from-branch.yml` | Sends the branch it runs on, for when `main` got other app code after the whole `iOS app` workflow passed. The branch must have exactly the tested app code                          |
+| `undo-app-update.yml`        | Puts installed iPhone apps back on the code of their App Store version                                                                                                               |
+| `renew-ios-signing.yml`      | Renews Apple's distribution certificate, which lasts one year. Expo's unattended builds don't                                                                                        |
+| `ios-app-store.yml`          | Shows what App Store Connect holds. Its values, which are never merged, make it do more                                                                                              |
 
 The values of `ios-app-store.yml`:
 
 - `SUBMIT_VERSION` and `SUBMIT_BUILD` send that build to Apple's review. A version that still waits for its review is withdrawn for it.
-- `SUBMIT_NOTE` is the id of our note to the reviewers, which works once: see the migration `let_apples_reviewers_sign_in`.
+- `SUBMIT_NOTE` is the id of our note to the reviewers, which works once: a row of `private.review_notes`.
 - `SUBMIT_MEMBERSHIP` set to "1" has the subscription reviewed too. The version then waits after its approval until someone releases it.
 - `RELEASE` set to an approved version, such as "1.4.0", releases it. Only the account holder can take the approved subscription off sale.
 - `PROMOTE` set to "1" changes the promotional text of the live version, and of one that waits for its review.

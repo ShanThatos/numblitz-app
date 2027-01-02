@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "~/components/contexts/session";
 import { supabase } from "~/lib/clients";
+import * as z from "zod/mini";
 import { ask, askTutor, TournamentStudent } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
@@ -9,7 +10,8 @@ export type Student = TournamentStudent;
 export const useSaveStudent = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (student: Student) => ask<Student>("/student", student),
+    mutationFn: (student: Student) =>
+      ask("/student", TournamentStudent, student),
     onSuccess: () =>
       Promise.all(
         ["profile", "tournaments", "progress"].map((key) =>
@@ -55,17 +57,18 @@ export const useDeletionEmail = () => {
   });
 };
 
-export const sendDeleteCode = () =>
-  askTutor<{ id: string; email: string }>("/delete/code", {});
+const SentTo = z.object({ id: z.string(), email: z.string() });
+
+export const sendDeleteCode = () => askTutor("/delete/code", SentTo, {});
 
 export const enterDeleteCode = (id: string, code: string) =>
-  askTutor("/delete/enter", { id, code });
+  askTutor("/delete/enter", z.unknown(), { id, code });
 
 export const sendParentCode = (email: string) =>
-  askTutor<{ id: string; email: string }>("/parent/code", { email });
+  askTutor("/parent/code", SentTo, { email });
 
 export const enterParentCode = (id: string, code: string, email: string) =>
-  askTutor<{ id: string }>("/parent/enter", { id, code, email });
+  askTutor("/parent/enter", z.object({ id: z.string() }), { id, code, email });
 
 export const finishParentChange = (id: string, code: string) =>
-  askTutor("/parent/finish", { id, code });
+  askTutor("/parent/finish", z.unknown(), { id, code });

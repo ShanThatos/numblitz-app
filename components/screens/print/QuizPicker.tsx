@@ -6,6 +6,7 @@ import { Icon } from "~/components/ui/Icon";
 import { IconButton } from "~/components/ui/IconButton";
 import { Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
+import { useBusy } from "~/lib/busy";
 import { useLevel } from "~/lib/level";
 import {
   hasMostTopics,
@@ -119,6 +120,7 @@ export const QuizPicker = ({
   /** Until something is picked. */
   about: string;
 }) => {
+  useBusy(topics.length > 0);
   const { data: tricks } = useTricks();
   // The same as on Learn, where it also says which topics show.
   const { level, setLevel } = useLevel();

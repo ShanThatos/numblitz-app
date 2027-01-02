@@ -1,4 +1,5 @@
 import useElapsed from "~/hooks/use-elapsed";
+import useWindowSize from "~/hooks/use-window-size";
 import {
   Burst,
   confettiLength,
@@ -9,7 +10,7 @@ import {
   spring,
 } from "~/lib/celebration";
 import { useColors } from "~/lib/theme";
-import { useWindowDimensions, View } from "react-native";
+import { View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { Text } from "./Text";
 
@@ -47,7 +48,7 @@ export function CountUp({
 
 export function Confetti({ bursts }: { bursts: Burst[] }) {
   const colors = useColors();
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useWindowSize();
   const length = confettiLength(bursts);
   const elapsed = useElapsed(length);
   const inks = [

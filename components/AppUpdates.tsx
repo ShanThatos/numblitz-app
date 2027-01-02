@@ -1,5 +1,7 @@
 import { PropsWithChildren, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { isQuietSection, useIsAppBusy } from "~/lib/busy";
+import { readJson } from "~/lib/check";
 import { useColors } from "~/lib/theme";
 import { usePathname, useRouter } from "expo-router";
 import {
@@ -10,23 +12,23 @@ import {
   useUpdates,
 } from "expo-updates";
 import { AppState, View } from "react-native";
+import * as z from "zod/mini";
 
 const KEY = "last-restart";
 /** Later than this, a restart would surprise someone who is reading. */
 const FRESH_FOR_MS = 10_000;
 const COME_BACK_WITHIN_MS = 30_000;
-/** Pages that only show things. A restart anywhere else could lose something. */
-const RESTARTS_ON = ["/", "/tests", "/tournament", "/progress"];
 
-interface Restart {
-  update: string;
+const Restart = z.object({
+  update: z.string(),
   /** Where to go after it, until the app has gone there. */
-  page?: string;
-  at: number;
-}
+  page: z.optional(z.string()),
+  at: z.number(),
+});
+type Restart = z.infer<typeof Restart>;
 
 const lastRestart = async () =>
-  JSON.parse((await AsyncStorage.getItem(KEY)) ?? "null") as Restart | null;
+  readJson(Restart, await AsyncStorage.getItem(KEY));
 
 const fetchUpdate = async () => {
   const { isAvailable, isRollBackToEmbedded } = await checkForUpdateAsync();
@@ -47,12 +49,13 @@ export function AppUpdates({ children }: PropsWithChildren) {
   const { isUpdatePending, downloadedUpdate } = useUpdates();
   const [isFresh, setIsFresh] = useState(true);
   const wasAway = useRef(false);
+  const isBusy = useIsAppBusy();
 
   const update =
     isUpdatePending && downloadedUpdate
       ? (downloadedUpdate.updateId ?? downloadedUpdate.createdAt.toISOString())
       : undefined;
-  const canRestart = isFresh && RESTARTS_ON.includes(page);
+  const canRestart = isFresh && !isBusy && isQuietSection(page);
 
   useEffect(() => {
     const goBack = async () => {

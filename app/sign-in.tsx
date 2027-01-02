@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { messageFor, sendCode } from "~/api/tournaments";
 import { useSession } from "~/components/contexts/session";
 import AppleSignInButton from "~/components/screens/profile/AppleSignInButton";
@@ -10,7 +11,7 @@ import { PlainPage } from "~/components/ui/PlainPage";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import { TextField } from "~/components/ui/TextField";
-import useSentCode from "~/hooks/use-sent-code";
+import useSentCode, { ToEmail } from "~/hooks/use-sent-code";
 import { ACCOUNT } from "~/lib/account";
 import { pageAfterSignIn } from "~/lib/signIn";
 import { looksLikeEmail } from "~/lib/tournament";
@@ -23,29 +24,23 @@ export default function SignInScreen() {
   const router = useRouter();
   const { session } = useSession();
   const [email, setEmail] = useState("");
-  const { sent, setSent, forget } = useSentCode<{ email: string }>("sign-in");
-  const [isSending, setIsSending] = useState(false);
-  const [problem, setProblem] = useState("");
+  const { sent, setSent, forget } = useSentCode("sign-in", ToEmail);
+  const [isMistyped, setIsMistyped] = useState(false);
+  const send = useMutation({
+    mutationFn: sendCode,
+    onSuccess: ({ id }, to) => {
+      setSent({ id, to });
+    },
+  });
 
   const isSignedIn = !!session;
   useEffect(() => {
     if (isSignedIn) router.dismissTo(to);
   }, [isSignedIn, router, to]);
 
-  const send = async () => {
-    if (!looksLikeEmail(email)) {
-      setProblem("Check the email address.");
-      return;
-    }
-    setIsSending(true);
-    setProblem("");
-    try {
-      const to = { email: email.trim() };
-      setSent({ ...(await sendCode(to)), to });
-    } catch (error) {
-      setProblem(messageFor(error));
-    }
-    setIsSending(false);
+  const submit = () => {
+    setIsMistyped(!looksLikeEmail(email));
+    if (looksLikeEmail(email)) send.mutate({ email: email.trim() });
   };
 
   if (sent) {
@@ -79,17 +74,20 @@ export default function SignInScreen() {
         defaultValue={email}
         onChangeText={(text) => {
           setEmail(text);
-          setProblem("");
+          setIsMistyped(false);
+          send.reset();
         }}
-        onSubmitEditing={() => void send()}
+        onSubmitEditing={submit}
         maxLength={200}
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete="email"
       />
-      <Problem>{problem}</Problem>
-      <Button loading={isSending} onPress={() => void send()}>
+      <Problem>
+        {isMistyped ? "Check the email address." : messageFor(send.error)}
+      </Problem>
+      <Button loading={send.isPending} onPress={submit}>
         Email Me a Code
       </Button>
       <View className="gap-3">

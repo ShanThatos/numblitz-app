@@ -2,25 +2,29 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUser } from "~/components/contexts/session";
 import { store } from "~/modules/store";
 import { Platform } from "react-native";
-import { askMembership, TournamentRefusal } from "./tournaments";
+import * as z from "zod/mini";
+import { askMembership } from "./tournaments";
 import { useQueryFocusRefetch } from "./utils";
 
-export interface Membership {
-  is_on: boolean;
-  is_owner: boolean;
-  prints_locked: boolean;
-  can_pay: boolean;
-  can_buy: boolean;
-  is_test: boolean;
-  free_until: string | null;
-  payment: {
-    by: "stripe" | "apple";
-    failed: boolean;
-    paid_until: string | null;
-    renews_at: string;
-    ends_at: string | null;
-  } | null;
-}
+const Membership = z.object({
+  is_on: z.boolean(),
+  is_owner: z.boolean(),
+  prints_locked: z.boolean(),
+  can_pay: z.boolean(),
+  can_buy: z.boolean(),
+  is_test: z.boolean(),
+  free_until: z.nullable(z.string()),
+  payment: z.nullable(
+    z.object({
+      by: z.enum(["stripe", "apple"]),
+      failed: z.boolean(),
+      paid_until: z.nullable(z.string()),
+      renews_at: z.string(),
+      ends_at: z.nullable(z.string()),
+    }),
+  ),
+});
+export type Membership = z.infer<typeof Membership>;
 
 /** After Stripe's pages, `cameBack` makes the server ask Stripe what happened there. */
 export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
@@ -30,10 +34,9 @@ export const useMembership = ({ cameBack = false, enabled = true } = {}) => {
     queryKey: ["membership", user, cameBack],
     queryFn: () =>
       cameBack && user
-        ? askMembership<Membership>("/check", {})
-        : askMembership<Membership>(""),
+        ? askMembership("/check", Membership, {})
+        : askMembership("", Membership),
     enabled: enabled && !loading,
-    retry: false,
   });
 };
 
@@ -47,28 +50,33 @@ export const openStripe = async (
   page: "/checkout" | "/manage",
   body: { plan: "month"; terms: string } | { cancel: boolean },
 ) => {
-  const { url } = await askMembership<{ url: string }>(page, body);
+  const { url } = await askMembership(
+    page,
+    z.object({ url: z.string() }),
+    body,
+  );
   window.location.assign(url);
 };
 
-interface Given {
-  gifts: { email: string; free_until: string }[];
-  codes: {
-    code: string;
-    note: string;
-    free_until: string;
-    places: number;
-    used: number;
-  }[];
-}
+const Given = z.object({
+  gifts: z.array(z.object({ email: z.string(), free_until: z.string() })),
+  codes: z.array(
+    z.object({
+      code: z.string(),
+      note: z.string(),
+      free_until: z.string(),
+      places: z.number(),
+      used: z.number(),
+    }),
+  ),
+});
 
 export const useGiven = () => {
   const user = useUser()?.id;
   return useQuery({
     queryKey: ["given", user],
-    queryFn: () => askMembership<Given>("/given"),
+    queryFn: () => askMembership("/given", Given),
     enabled: !!user,
-    retry: (count, error) => count < 2 && !(error instanceof TournamentRefusal),
   });
 };
 
@@ -86,7 +94,7 @@ export const useChangeGiven = () => {
     }:
       | { path: "/give"; body: NewGift }
       | { path: "/stop"; body: { email: string } | { code: string } }) =>
-      askMembership<Given>(path, body),
+      askMembership(path, Given, body),
     onSuccess: (given) => {
       client.setQueryData(["given", user], given);
     },

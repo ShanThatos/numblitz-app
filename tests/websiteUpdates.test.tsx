@@ -4,7 +4,7 @@ import { act, render, screen } from "@testing-library/react-native";
 let mockPage = "/";
 let mockSaving = 0;
 jest.mock("expo-router", () => ({ usePathname: () => mockPage }));
-jest.mock("~/lib/clients", () => ({
+jest.mock("~/lib/queryClient", () => ({
   queryClient: { isMutating: () => mockSaving },
 }));
 
@@ -15,6 +15,7 @@ const askServer = jest.fn();
 const reload = jest.fn();
 let listeners: Record<string, (() => void) | undefined> = {};
 let updates: typeof import("~/components/AppUpdates.web");
+let busy: typeof import("~/lib/busy");
 
 const release = (version: string) => {
   askServer.mockResolvedValue({
@@ -77,6 +78,7 @@ beforeEach(async () => {
   jest.isolateModules(() => {
     jest.doMock("react", () => React);
     updates = jest.requireActual("~/components/AppUpdates.web");
+    busy = jest.requireActual("~/lib/busy");
   });
   release("a");
   await render(<updates.AppUpdates />);
@@ -152,6 +154,20 @@ test("waits after a touch, a slow answer or while something is saved", async () 
   expect(reload).not.toHaveBeenCalled();
   mockSaving = 0;
   await goTo("/");
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+
+test("waits while someone is busy, such as with text they typed", async () => {
+  const Typing = () => {
+    busy.useBusy();
+    return null;
+  };
+  const typing = await render(<Typing />);
+  release("b");
+  await comeBack();
+  expect(reload).not.toHaveBeenCalled();
+  await typing.unmount();
+  await comeBack();
   expect(reload).toHaveBeenCalledTimes(1);
 });
 

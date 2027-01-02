@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import {
   finishCustomQuiz,
   saveCustomQuiz,
@@ -18,11 +17,11 @@ const KEEPER: AnswerKeeper = {
 
 export default function TakeCustomQuizScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const start = useCallback(() => startCustomQuiz(id), [id]);
   return (
     <TestScreen
+      id={id}
       title="Custom Quiz"
-      start={start}
+      start={() => startCustomQuiz(id)}
       keeper={KEEPER}
       parent={`/custom-quiz?id=${id}`}
     />

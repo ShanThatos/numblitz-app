@@ -1,5 +1,5 @@
 import { Subject } from "~/api/tournaments";
-import { Level } from "~/lib/level";
+import { Level } from "~/api/types";
 
 export interface TestPage {
   path: "/number-sense-practice-test" | "/general-math-practice-test";

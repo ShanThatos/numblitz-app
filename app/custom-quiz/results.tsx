@@ -9,6 +9,7 @@ import { SplitPage } from "~/components/ui/SplitPage";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import { useBusy } from "~/lib/busy";
 import { byTopic } from "~/lib/customQuiz";
 import { trickPath } from "~/lib/trickPage";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -17,6 +18,7 @@ import { View } from "react-native";
 
 /** The score of a custom quiz, how each topic went, and every question with its solution. */
 export default function CustomQuizResultsScreen() {
+  useBusy();
   const { entry } = useLocalSearchParams<{ entry: string }>();
   const router = useRouter();
   const wide = useWideScreen();

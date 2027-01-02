@@ -15,6 +15,8 @@ import { Text } from "~/components/ui/Text";
 import useFirstLook from "~/hooks/use-first-look";
 import useGoBack from "~/hooks/use-go-back";
 import useWideScreen from "~/hooks/use-wide-screen";
+import useWindowSize from "~/hooks/use-window-size";
+import { useBusy } from "~/lib/busy";
 import { fromBothSides } from "~/lib/celebration";
 import {
   datesOf,
@@ -25,11 +27,12 @@ import {
 } from "~/lib/tournament";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { X } from "lucide-react-native";
-import { useWindowDimensions, View } from "react-native";
+import { View } from "react-native";
 
 const COUNT = { from: 200, length: 1000 };
 
 export default function TournamentResultsScreen() {
+  useBusy();
   const { entry } = useLocalSearchParams<{ entry: string }>();
   const router = useRouter();
   const wide = useWideScreen();
@@ -61,7 +64,7 @@ export default function TournamentResultsScreen() {
       rankingFailed ||
       (!!ranking && isFirstLook !== undefined));
   const plays = !!isFirstLook && place !== undefined;
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useWindowSize();
 
   return (
     <TournamentPage

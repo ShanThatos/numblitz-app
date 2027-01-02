@@ -1,5 +1,6 @@
 import { disconnectApple, usesApple } from "~/lib/apple";
 import { supabase } from "~/lib/clients";
+import { forgetScoresOf } from "~/lib/quiz/pendingScore";
 import { Platform } from "react-native";
 
 import type { User } from "@supabase/supabase-js";
@@ -32,6 +33,7 @@ export const deleteAccount = async (
     console.error(error);
     return "failed";
   }
+  if (user) await forgetScoresOf(user.id);
   await supabase.auth.signOut({ scope: "local" });
   return null;
 };

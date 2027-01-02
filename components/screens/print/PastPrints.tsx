@@ -93,7 +93,7 @@ const PrintRow = ({
       ) : (
         <FileButtons print={print} disabled={isMaking} onOpen={onOpen} />
       )}
-      <Problem>{remove.error ? messageFor(remove.error) : ""}</Problem>
+      <Problem>{messageFor(remove.error)}</Problem>
     </View>
   );
 };

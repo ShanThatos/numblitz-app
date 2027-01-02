@@ -1,8 +1,6 @@
 -- What a test copy starts with. Everything here is made up, or public on the live site.
 -- `:key` is the public key of the live site, from `.env`.
 
-insert into private.membership_switch default values;
-insert into private.competition_mail_switch default values;
 insert into public.contact (name, address, phone, email)
 values ('Test Person', '1 Test Street, Houston, TX 77001', '555-0100', 'test@example.com');
 
