@@ -95,7 +95,7 @@ export function SectionBar() {
                 aria-current={isHere ? "page" : undefined}
                 aria-label={name}
                 aria-selected={isHere}
-                className="min-h-[50px] flex-1 items-center gap-0.5 active:opacity-60"
+                className="min-h-[50px] flex-1 items-center gap-0.5 active:scale-[0.92] active:opacity-60 web:transition web:duration-150"
               >
                 <View
                   className={cn(

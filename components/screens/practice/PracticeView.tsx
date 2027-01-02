@@ -16,7 +16,7 @@ import { written } from "~/components/screens/results/Review";
 import { Solutions } from "~/components/screens/results/WorkedSteps";
 import { Button } from "~/components/ui/Button";
 import { Loading } from "~/components/ui/Loading";
-import { Appear } from "~/components/ui/motion";
+import { Appear, SlideAway, SlideIn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useKeyPresses from "~/hooks/use-key-presses";
 import useQuestionSize from "~/hooks/use-question-size";
@@ -41,20 +41,25 @@ const Streak = ({ streak }: { streak: number }) => {
     <View className="flex-row items-center gap-2.5">
       <View className="flex-row gap-1.5" aria-hidden>
         {Array.from({ length: READY_STREAK }, (_, i) => (
-          <View
-            key={i}
-            className={cn(
-              "size-[12px] rounded-full transition-colors duration-250",
-              i < streak ? "bg-coral" : "bg-pale",
+          <View key={i} className="size-[12px] rounded-full bg-pale">
+            {i < streak && (
+              <Appear from="pop" className="size-full rounded-full bg-coral" />
             )}
-          />
+          </View>
         ))}
       </View>
-      <Text numberOfLines={1} className="shrink text-[15px] text-soft">
-        {streak
-          ? `${streak.toString()} in a row`
-          : `Get ${READY_STREAK.toString()} in a row`}
-      </Text>
+      <Appear
+        key={streak}
+        when={streak > 0}
+        from="bump"
+        className="shrink origin-left"
+      >
+        <Text numberOfLines={1} className="text-[15px] text-soft">
+          {streak
+            ? `${streak.toString()} in a row`
+            : `Get ${READY_STREAK.toString()} in a row`}
+        </Text>
+      </Appear>
     </View>
   );
 };
@@ -271,15 +276,20 @@ export default function PracticeView({
               {"\\$"}
             </ProblemText>
           )}
-          <AnswerBoxes
-            state={state.input}
-            scale={boxScale}
-            active={isTyping}
-            onPaper
-            onPressBox={(box) => {
-              dispatch({ type: "input", event: { type: "box", box } });
-            }}
-          />
+          <Appear from="shake" when={missed !== null}>
+            <Appear from="bump" when={phase === "right"}>
+              <AnswerBoxes
+                state={state.input}
+                scale={boxScale}
+                active={isTyping}
+                isRight={phase === "right"}
+                onPaper
+                onPressBox={(box) => {
+                  dispatch({ type: "input", event: { type: "box", box } });
+                }}
+              />
+            </Appear>
+          </Appear>
           {!!problem.units && (
             <ProblemText size={20 * Math.max(1, scale)} weight={500}>
               {problem.units.replace(/^\((.*)\)$/, "$1")}
@@ -300,8 +310,8 @@ export default function PracticeView({
         >
           <Text className="shrink py-1 font-semibold text-lg">
             {exact === undefined
-              ? "Right!"
-              : `Right! It is about ${problem.answer.replace(/\$/g, "")}.`}
+              ? "Correct!"
+              : `Correct! It is about ${problem.answer.replace(/\$/g, "")}.`}
           </Text>
           {hasKeyboard && (
             <Button small onPress={enter}>
@@ -318,9 +328,11 @@ export default function PracticeView({
         )}
       >
         {missed !== null && (
-          <Text role="status" className="shrink pl-1 font-semibold">
-            Not quite. Try again.
-          </Text>
+          <Appear from="still" className="shrink pl-1">
+            <Text role="status" className="font-semibold">
+              Not quite. Try again.
+            </Text>
+          </Appear>
         )}
         <Button small look="outline" className="px-5" onPress={show}>
           {helpLabel}
@@ -357,34 +369,45 @@ export default function PracticeView({
     Math.max((space * (sideways ? 0.9 : 0.42)) / (choices.length + 1) - 8, 44),
     60,
   );
-  const enterLabel = isTyping ? "Check" : "Next";
-  const keys =
-    isShown || isReady ? null : isChoice ? (
-      <View className="gap-3">
-        <Choices
-          choices={choices}
-          selected={state.choice}
-          height={choiceHeight}
-          onSelect={choose}
-        />
-        <Button look="deep" disabled={!state.choice} onPress={enter}>
-          {enterLabel}
-        </Button>
-      </View>
-    ) : hasKeyboard ? null : (
-      <Keypad
-        format={problem.format}
-        state={state.input}
-        twoParts={typingOf(problem) === "two-parts"}
-        keyHeight={space < 600 && !sideways ? keyHeight - 5 : keyHeight}
-        enterLabel={enterLabel}
-        onInput={(event) => {
-          dispatch({ type: "input", event });
-        }}
-        onEnter={enter}
+  const enterLabel = phase === "right" ? "Next" : "Check";
+  const keys = isChoice ? (
+    <View className="gap-3">
+      <Choices
+        choices={choices}
+        selected={state.choice}
+        height={choiceHeight}
+        onSelect={choose}
       />
-    );
+      <Button look="deep" disabled={!state.choice} onPress={enter}>
+        {enterLabel}
+      </Button>
+    </View>
+  ) : hasKeyboard ? null : (
+    <Keypad
+      format={problem.format}
+      state={state.input}
+      twoParts={typingOf(problem) === "two-parts"}
+      keyHeight={space < 600 && !sideways ? keyHeight - 5 : keyHeight}
+      enterLabel={enterLabel}
+      onInput={(event) => {
+        dispatch({ type: "input", event });
+      }}
+      onEnter={enter}
+    />
+  );
   const bottom = { paddingBottom: Math.max(insets.bottom, 12) };
+  const isAnswering = !isShown && !isReady;
+  const keyPanel = keys && (
+    <View
+      className={cn(
+        "bg-coral pt-3",
+        sideways ? "flex-1 justify-center" : "rounded-t-[24px]",
+      )}
+      style={bottom}
+    >
+      <View className="mx-auto w-full max-w-[560px] px-3">{keys}</View>
+    </View>
+  );
 
   return (
     <View className="flex-1 bg-page" style={insetStyle}>
@@ -400,10 +423,13 @@ export default function PracticeView({
               !isShown && "justify-center",
             )}
           >
-            <Appear when={!isShown} from="right" duration={160}>
+            <Appear
+              from={isShown ? "rise" : "right"}
+              duration={isShown ? undefined : 160}
+            >
               {card}
             </Appear>
-            {isShown && <Appear from="still">{solution}</Appear>}
+            {isShown && <Appear>{solution}</Appear>}
             {hasKeyboard && underQuestion}
             {isReady && (
               <Appear from="small">
@@ -412,7 +438,7 @@ export default function PracticeView({
                   aria-level={2}
                   className="text-center font-bold text-2xl"
                 >
-                  Right! {READY_STREAK} in a row.
+                  Correct! {READY_STREAK} in a row.
                 </Text>
                 <Text className="text-center text-[17px]">
                   You’re ready for the quiz.
@@ -427,19 +453,16 @@ export default function PracticeView({
             </View>
           )}
         </View>
-        {keys ? (
-          <View
-            className={cn(
-              "bg-coral pt-3",
-              sideways ? "w-1/2 justify-center" : "rounded-t-[24px]",
-            )}
-            style={bottom}
+        {isAnswering ? (
+          <SlideIn
+            when={number > 1 && !sideways}
+            className={sideways && keys ? "w-1/2" : undefined}
           >
-            <View className="mx-auto w-full max-w-[560px] px-3">{keys}</View>
-          </View>
+            {keyPanel}
+          </SlideIn>
         ) : (
-          (isShown || isReady) && (
-            <View
+          <>
+            <Appear
               className={cn("pt-2", sideways && "w-1/2 justify-center")}
               style={bottom}
             >
@@ -463,8 +486,9 @@ export default function PracticeView({
                   </Button>
                 )}
               </View>
-            </View>
-          )
+            </Appear>
+            {!sideways && <SlideAway>{keyPanel}</SlideAway>}
+          </>
         )}
       </View>
       {hasKeyboard && !isReady && (

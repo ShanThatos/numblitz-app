@@ -28,7 +28,7 @@ export function LevelSwitch({ short }: { short?: boolean }) {
             setLevel(value);
           }}
           className={cn(
-            "group h-[38px] items-center justify-center rounded-[11px] active:opacity-70 aria-checked:bg-deep",
+            "group h-[38px] items-center justify-center rounded-[11px] active:scale-[0.95] active:opacity-70 aria-checked:bg-deep",
             short ? "px-2" : "px-3.5",
           )}
         >

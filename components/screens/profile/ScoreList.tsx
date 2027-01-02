@@ -16,10 +16,10 @@ const PAGE = 20;
 
 export function ScoreList({ latest }: { latest?: number }) {
   const { data, isError, refetch } = usePracticeQuizScores();
-  const { data: tricks } = useTricks();
+  const { data: tricks, isError: tricksFailed } = useTricks();
   const [shown, setShown] = useState(PAGE);
 
-  if (!data)
+  if (!data || (!tricks && !tricksFailed))
     return (
       <Loading failed={isError} onRetry={() => void refetch()}>
         <CardsPlaceholder count={5} />

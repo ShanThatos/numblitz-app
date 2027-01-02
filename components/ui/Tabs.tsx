@@ -19,7 +19,7 @@ export const Tabs = <T extends string>({
         onPress={() => {
           onPress(key);
         }}
-        className="group h-11 justify-center rounded-xl border border-line bg-card px-4 active:opacity-70 aria-selected:border-strong aria-selected:bg-strong"
+        className="group h-11 justify-center rounded-xl border border-line bg-card px-4 active:scale-[0.96] active:opacity-70 aria-selected:border-strong aria-selected:bg-strong web:transition web:duration-150"
       >
         <Text className="font-semibold chosen:text-onstrong">{label}</Text>
       </Pressable>

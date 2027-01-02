@@ -44,6 +44,7 @@ export default function TrickScreen({
   const { idea, sections } = trick.lesson;
   const [current, setCurrent] = useState(sections[firstTab] ? firstTab : 0);
   const section = sections[current] ?? sections[0];
+  const [hasChanged, setHasChanged] = useState(false);
 
   return (
     <SplitPage
@@ -78,9 +79,10 @@ export default function TrickScreen({
                   aria-selected={i === current}
                   onPress={() => {
                     setCurrent(i);
+                    setHasChanged(true);
                   }}
                   className={cn(
-                    "h-10 justify-center rounded-xl border-2 border-deep px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150",
+                    "h-10 justify-center rounded-xl border-2 border-deep px-3.5 active:scale-[0.96] active:opacity-70 web:transition-[scale,opacity] web:duration-150",
                     i === current && "bg-deep",
                   )}
                 >
@@ -96,7 +98,7 @@ export default function TrickScreen({
               ))}
             </View>
           )}
-          <Appear key={current} from="still">
+          <Appear key={current} when={hasChanged} from="change">
             <Lead section={section} />
           </Appear>
         </View>
@@ -116,7 +118,11 @@ export default function TrickScreen({
     >
       <KnowFirst topics={trick.builds_on} />
       {/* A new key puts covered charts and open rows back as they were. */}
-      <Appear key={current}>
+      <Appear
+        key={`${current.toString()} explanation`}
+        when={hasChanged}
+        from="change"
+      >
         <Explanation section={section} />
       </Appear>
       <Related trick={trick} />

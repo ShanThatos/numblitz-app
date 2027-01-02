@@ -1,11 +1,13 @@
 import { StepRow } from "~/components/screens/trick/WorkedCard";
 import { Icon } from "~/components/ui/Icon";
-import { Drawer, Turn } from "~/components/ui/motion";
+import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import { Solution } from "~/lib/trickPage";
 import { cn } from "~/lib/utils";
 import { ChevronDown } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+
+const STEP_MS = 60;
 
 export const Solutions = ({
   solutions,
@@ -26,7 +28,9 @@ export const Solutions = ({
           </Text>
         )}
         {steps.map((step, i) => (
-          <StepRow key={i} number={i + 1} step={step} problem={problem} />
+          <Appear key={i} delay={i * STEP_MS}>
+            <StepRow number={i + 1} step={step} problem={problem} />
+          </Appear>
         ))}
       </View>
     ))}

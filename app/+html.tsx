@@ -115,12 +115,15 @@ export default function Root({
   );
 }
 
-// Must match lib/theme.tsx and lib/level.ts.
+// Must match lib/theme.tsx, lib/level.ts and SuggestionCard.tsx.
 const showSavedChoices = `
 try {
   var mode = localStorage.getItem("color-mode");
   if (mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
     document.documentElement.classList.add("dark", "waits");
+  }
+  if (localStorage.getItem("suggests")) {
+    document.documentElement.classList.add("suggests");
   }
   if ((localStorage.getItem("level") || "").indexOf("elementary") > 0) {
     document.documentElement.classList.add("waits");

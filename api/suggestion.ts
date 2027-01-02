@@ -30,8 +30,15 @@ export const findSuggestion = (
 };
 
 export const useSuggestion = (tricks: TrickSummary[], best?: BestScores) => {
-  const { data: progress } = useProgress();
+  const { data: progress, isLoading } = useProgress();
   const isLocked = useIsLocked(tricks);
   const open = tricks.filter((trick) => !isLocked(trick));
-  return findSuggestion(open, best, progress?.member ? progress : undefined);
+  return {
+    suggestion: findSuggestion(
+      open,
+      best,
+      progress?.member ? progress : undefined,
+    ),
+    isKnown: !!best && !isLoading,
+  };
 };

@@ -44,7 +44,7 @@ const Colors = () => {
               setMode(value);
             }}
             className={cn(
-              "group h-11 items-center justify-center rounded-xl px-2 active:opacity-70 aria-checked:bg-strong",
+              "group h-11 items-center justify-center rounded-xl px-2 active:scale-[0.96] active:opacity-70 aria-checked:bg-strong",
               value === "system" ? "flex-[1.5]" : "flex-1",
             )}
           >
@@ -159,6 +159,12 @@ const StudentCard = () => {
     </View>
   );
 };
+
+export function useAccountLoading() {
+  const { session, loading } = useSession();
+  const answers = [useProfile(), useParentEmail(), useMembership()];
+  return loading || (!!session && answers.some(({ isLoading }) => isLoading));
+}
 
 /** The colors, and what someone who is signed in can do with the account. */
 export function AccountSettings({ onDeleted }: { onDeleted: () => void }) {

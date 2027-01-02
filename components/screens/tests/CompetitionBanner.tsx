@@ -7,7 +7,7 @@ import { Pressable, View } from "react-native";
 export const CompetitionBanner = () => {
   return (
     <Link href="/tournament" asChild>
-      <Pressable className="min-h-[68px] flex-row items-center gap-3 rounded-[18px] bg-coral py-3 pr-3 pl-3.5 active:opacity-75 web:transition web:duration-150 web:hover:opacity-90">
+      <Pressable className="min-h-[68px] flex-row items-center gap-3 rounded-[18px] bg-coral py-3 pr-3 pl-3.5 active:scale-[0.98] active:opacity-75 web:transition web:duration-150 web:hover:opacity-90">
         <View className="size-11 items-center justify-center rounded-full bg-tile">
           <Icon as={Trophy} size={23} className="text-ink" />
         </View>

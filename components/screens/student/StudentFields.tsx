@@ -44,7 +44,7 @@ export function StudentFields({
               onPress={() => {
                 onChangeGrade(value);
               }}
-              className="group h-12 flex-1 items-center justify-center rounded-xl border border-line bg-card active:opacity-70 aria-checked:border-strong aria-checked:bg-strong"
+              className="group h-12 flex-1 items-center justify-center rounded-xl border border-line bg-card active:scale-[0.95] active:opacity-70 aria-checked:border-strong aria-checked:bg-strong"
             >
               <Text className="font-semibold text-[17px] chosen:text-onstrong">
                 {value}

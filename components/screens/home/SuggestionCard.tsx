@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Suggestion } from "~/api/suggestion";
 import { Maths } from "~/components/math/Maths";
 import { Icon } from "~/components/ui/Icon";
@@ -8,6 +10,38 @@ import { cn } from "~/lib/utils";
 import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+
+const KEY = "suggests";
+
+/** Holds the card's place, so that the list doesn't jump when the card comes. */
+export function SuggestionRoom() {
+  const [isNeeded, setIsNeeded] = useState(false);
+  useEffect(() => {
+    void AsyncStorage.getItem(KEY)
+      .catch(() => null)
+      .then((kept) => {
+        setIsNeeded(!!kept);
+      });
+  }, []);
+  return (
+    <View
+      aria-hidden
+      className={cn(
+        "suggestion-room mb-1 h-[60px] rounded-[18px] bg-pale",
+        isNeeded ? "flex" : "hidden",
+      )}
+    />
+  );
+}
+
+export const useKeepRoom = (isNeeded: boolean | undefined) => {
+  useEffect(() => {
+    if (isNeeded === undefined) return;
+    void (
+      isNeeded ? AsyncStorage.setItem(KEY, "1") : AsyncStorage.removeItem(KEY)
+    ).catch(console.error);
+  }, [isNeeded]);
+};
 
 export const SuggestionCard = ({
   suggestion: { trick, why },

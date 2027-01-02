@@ -11,7 +11,7 @@ import { Pressable, View, ViewInstance } from "react-native";
 export const DoneBar = ({ count, done }: { count: number; done: number }) => (
   <View aria-hidden className="h-1.5 overflow-hidden rounded-full bg-pale">
     <View
-      className="h-1.5 rounded-full bg-tick"
+      className="h-1.5 animate-grow-right rounded-full bg-tick motion-reduce:animate-none"
       style={{ width: `${((100 * done) / count).toString()}%` as `${number}%` }}
     />
   </View>
@@ -53,14 +53,11 @@ export function Family({
         aria-label={`${title}, ${done.toString()} of ${count.toString()} done`}
         aria-expanded={isDrawer ? selected : undefined}
         aria-pressed={isDrawer ? undefined : selected}
-        className={cn(
-          "min-h-[52px] justify-center px-3.5 active:opacity-70",
-          !(isDrawer && selected) && "py-2",
-        )}
+        className="min-h-[52px] justify-center px-3.5 py-2 active:opacity-70"
         onPress={onPress}
       >
         <View className="flex-row items-center justify-between gap-2">
-          <View className="shrink">
+          <View className="flex-1">
             <Text
               className={cn(
                 "text-[17px] leading-6",
@@ -69,9 +66,9 @@ export function Family({
             >
               {title}
             </Text>
-            {!(isDrawer && selected) && (
+            <Drawer open={!(isDrawer && selected)} keepsPlace={false}>
               <Text className="text-sm leading-[18px] text-soft">{about}</Text>
-            )}
+            </Drawer>
           </View>
           <View className="flex-row items-center gap-2">
             {done === count ? (

@@ -140,7 +140,7 @@ export function MovingPictureCard({ picture }: { picture: MovingPicture }) {
         </View>
         <Pressable
           role="button"
-          className="h-11 flex-row items-center gap-2 rounded-xl bg-strong px-4 active:opacity-70"
+          className="h-11 flex-row items-center gap-2 rounded-xl bg-strong px-4 active:scale-[0.96] active:opacity-70"
           onPress={() => {
             if (isOver && !isPlaying) go(0);
             setIsPlaying(!isPlaying);

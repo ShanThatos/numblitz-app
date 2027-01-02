@@ -48,7 +48,7 @@ const Examples = ({ onPick }: { onPick: (text: string) => void }) => (
         <Pressable
           key={text}
           role="button"
-          className="h-[46px] justify-center rounded-[14px] border-[1.5px] border-line bg-card px-3.5 active:scale-[0.98] active:opacity-70 web:transition web:duration-150"
+          className="h-[46px] justify-center rounded-[14px] border-[1.5px] border-line bg-card px-3.5 active:scale-[0.95] active:opacity-70 web:transition web:duration-150"
           onPress={() => {
             onPick(text);
           }}
@@ -126,24 +126,22 @@ export default function SearchScreen() {
 
   const keys = <MathKeys onType={type} />;
   const body = () => {
-    if (!text.trim() || !query) {
+    const isLoading = !tricks || isWaiting;
+    const failed = tricksFailed && !tricks;
+    if (!text.trim() || !query || (isLoading && !failed)) {
       return (
-        <Examples
-          onPick={(example) => {
-            write(example);
-            setCursor(example.length);
-          }}
-        />
+        <>
+          <Examples
+            onPick={(example) => {
+              write(example);
+              setCursor(example.length);
+            }}
+          />
+          {!!query && <Loading />}
+        </>
       );
     }
-    if (!tricks || isWaiting) {
-      return (
-        <Loading
-          failed={tricksFailed && !tricks}
-          onRetry={() => void refetch()}
-        />
-      );
-    }
+    if (isLoading) return <Loading failed onRetry={() => void refetch()} />;
     if (isProblem && search.problem) {
       const count = results.length;
       return count ? (

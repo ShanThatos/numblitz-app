@@ -115,11 +115,10 @@ const tapKeyboard = async (digits) => {
 };
 
 // The drawer that has a trick now. Drawers get new names without a release.
-const drawerOf = async (title, headers) => {
+const drawerOf = async (title) => {
   const [[trick], drawers] = await Promise.all([
     backend.realJson(
       `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
-      { headers },
     ),
     backend.realJson("/rest/v1/trick_families?select=name,display_name"),
   ]);
@@ -609,7 +608,7 @@ const main = async () => {
     await phone.tap("Check");
     await phone.find("1 in a row");
     await phone.tap("Next");
-    await phone.waitGone("Right!");
+    await phone.waitGone("Correct!");
     phone.shot("practice");
     await phone.tap("Show Me How");
     await phone.find("The answer is");
@@ -698,9 +697,7 @@ const main = async () => {
   });
 
   await check("an estimate within 5% is right", async () => {
-    const drawer = await drawerOf("Estimating Sums", {
-      "x-numblitz-estimates": "1",
-    });
+    const drawer = await drawerOf("Estimating Sums");
     await phone.tapWhenStill(drawer);
     await scrollTo("Estimating Sums");
     await phone.tapWhenStill("Estimating Sums");
@@ -714,7 +711,7 @@ const main = async () => {
     const [{ exact }] = state.quizzes.at(-1).problems;
     await pressKeys([...String(Math.round(exact * 1.04))]);
     await phone.tap("Check");
-    await phone.find(/^Right! It is about/);
+    await phone.find(/^Correct! It is about/);
     phone.shot("estimate");
   });
 

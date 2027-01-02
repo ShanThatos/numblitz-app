@@ -80,11 +80,11 @@ const NumberKeys = ({
           <TopicLink
             topic={topic}
             score={best?.[topic.id]}
-            className="h-[50px] items-center justify-center rounded-[14px] border-[1.5px] border-line bg-card active:scale-[0.98]"
+            className="h-[50px] items-center justify-center rounded-[14px] border-[1.5px] border-line bg-card active:scale-[0.94]"
           >
             <Text className="font-bold text-[19px] leading-6">{label}</Text>
             <View className="absolute top-1 right-1">
-              <DoneMark score={best?.[topic.id]} size={16} />
+              <DoneMark trick={topic.id} score={best?.[topic.id]} size={16} />
             </View>
           </TopicLink>
         </View>
@@ -124,7 +124,7 @@ const TrickRow = ({ topic, score }: TopicProps) => {
       >
         {topic.example}
       </Maths>
-      <DoneMark score={score} size={20} />
+      <DoneMark trick={topic.id} score={score} size={20} />
     </TopicLink>
   );
 };
@@ -156,7 +156,7 @@ const TrickTiles = ({ topics, best }: TopicsProps) => {
                 >
                   {topic.example}
                 </Maths>
-                <DoneMark score={score} size={24} />
+                <DoneMark trick={topic.id} score={score} size={24} />
               </View>
               <Text className="leading-5">{labelOf(topic)}</Text>
             </TopicLink>
@@ -207,7 +207,7 @@ const ConceptRow = ({
           {topic.example}
         </Maths>
       )}
-      <DoneMark score={score} size={large ? 24 : 20} />
+      <DoneMark trick={topic.id} score={score} size={large ? 24 : 20} />
       <Icon
         as={ChevronRight}
         size={18}

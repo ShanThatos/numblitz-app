@@ -11,7 +11,11 @@ import {
 } from "~/components/screens/home/LearnTabs";
 import { LevelSwitch } from "~/components/screens/home/LevelSwitch";
 import { SearchLink } from "~/components/screens/home/SearchLink";
-import { SuggestionCard } from "~/components/screens/home/SuggestionCard";
+import {
+  SuggestionCard,
+  SuggestionRoom,
+  useKeepRoom,
+} from "~/components/screens/home/SuggestionCard";
 import { Topics, Twin } from "~/components/screens/home/Topics";
 import { AccountButton } from "~/components/screens/sections/AccountButton";
 import { ScrollsUp } from "~/components/screens/sections/ScrollsUp";
@@ -21,6 +25,9 @@ import { Logo } from "~/components/ui/Logo";
 import { Appear } from "~/components/ui/motion";
 import { CardsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
+import useScoresBefore, {
+  ScoresBeforeContext,
+} from "~/hooks/use-scores-before";
 import useStatusBar from "~/hooks/use-status-bar";
 import useTopBar from "~/hooks/use-top-bar";
 import useWideScreen from "~/hooks/use-wide-screen";
@@ -61,10 +68,13 @@ export default function HomeScreen() {
   );
   const tab = tabs.includes(picked) ? picked : "mental";
   const families = all?.filter((family) => family.tab === tab);
-  const suggestion = useSuggestion(
+  const { suggestion, isKnown } = useSuggestion(
     families?.flatMap(({ tricks }) => tricks) ?? [],
     best,
   );
+
+  useKeepRoom(isKnown && tab === "mental" ? !!suggestion : undefined);
+  const scoresBefore = useScoresBefore(best);
 
   const router = useRouter();
   const asked = useLocalSearchParams<{ tab?: string; drawer?: string }>();
@@ -192,12 +202,14 @@ export default function HomeScreen() {
                     {selected.title}
                   </Text>
                   <Appear>
-                    <Topics
-                      large
-                      family={selected}
-                      best={best}
-                      twin={twinOf(selected)}
-                    />
+                    <ScoresBeforeContext value={scoresBefore}>
+                      <Topics
+                        large
+                        family={selected}
+                        best={best}
+                        twin={twinOf(selected)}
+                      />
+                    </ScoresBeforeContext>
                   </Appear>
                 </View>
               </ScrollView>
@@ -245,7 +257,11 @@ export default function HomeScreen() {
     >
       {families ? (
         <View className="gap-1.5">
-          {suggestion && <SuggestionCard suggestion={suggestion} />}
+          {suggestion ? (
+            <SuggestionCard suggestion={suggestion} />
+          ) : (
+            !isKnown && !failed && <SuggestionRoom />
+          )}
           {families.map((family) => {
             const isOpen = open[tab] === family.name;
             return (
@@ -262,7 +278,9 @@ export default function HomeScreen() {
                   setOpen({ ...open, [tab]: isOpen ? undefined : family.name });
                 }}
               >
-                <Topics family={family} best={best} twin={twinOf(family)} />
+                <ScoresBeforeContext value={scoresBefore}>
+                  <Topics family={family} best={best} twin={twinOf(family)} />
+                </ScoresBeforeContext>
               </Family>
             );
           })}

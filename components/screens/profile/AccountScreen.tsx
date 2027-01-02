@@ -1,13 +1,14 @@
 import { useSession } from "~/components/contexts/session";
 import { SectionPage } from "~/components/screens/sections/SectionPage";
 import { IconButton } from "~/components/ui/IconButton";
+import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { PrivacyLink } from "~/components/ui/PrivacyLink";
 import { Text } from "~/components/ui/Text";
 import useGoBack from "~/hooks/use-go-back";
 import { useRouter } from "expo-router";
 import { ChevronLeft } from "lucide-react-native";
 import { View } from "react-native";
-import { AccountSettings } from "./AccountSettings";
+import { AccountSettings, useAccountLoading } from "./AccountSettings";
 import { SignInChoices } from "./SignInChoices";
 
 const SignIn = () => (
@@ -31,7 +32,8 @@ const SignIn = () => (
 
 export function AccountScreen() {
   const router = useRouter();
-  const { session, loading } = useSession();
+  const { session } = useSession();
+  const isLoading = useAccountLoading();
   const goBack = useGoBack("/");
   return (
     <SectionPage
@@ -48,12 +50,18 @@ export function AccountScreen() {
       }
     >
       <View className="gap-7">
-        {!session && !loading && <SignIn />}
-        <AccountSettings
-          onDeleted={() => {
-            router.dismissTo("/");
-          }}
-        />
+        {isLoading ? (
+          <StepsPlaceholder />
+        ) : (
+          <>
+            {!session && <SignIn />}
+            <AccountSettings
+              onDeleted={() => {
+                router.dismissTo("/");
+              }}
+            />
+          </>
+        )}
       </View>
     </SectionPage>
   );

@@ -29,7 +29,7 @@ export function MathKeys({ onType }: { onType: (text: string) => void }) {
           onPress={() => {
             onType(types);
           }}
-          className="h-11 flex-1 items-center justify-center rounded-[10px] bg-pale active:opacity-70"
+          className="h-11 flex-1 items-center justify-center rounded-[10px] bg-pale active:scale-[0.94] active:opacity-70 web:transition web:duration-150"
         >
           <Maths size={size} weight={600}>
             {shows}

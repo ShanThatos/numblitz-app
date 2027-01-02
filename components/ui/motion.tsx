@@ -30,7 +30,7 @@ const MOVE_MS = 220;
 // their animations again each time somebody comes back.
 if (Platform.OS === "web" && typeof document !== "undefined") {
   document.addEventListener("animationend", ({ animationName, target }) => {
-    if (animationName === "page-fade") return;
+    if (animationName === "slide-away") return;
     (target as HTMLElement).style.animationName = "none";
   });
 }
@@ -40,17 +40,23 @@ const STARTS = {
   right: "animate-appear-right",
   small: "animate-appear-small",
   still: "animate-appear",
+  change: "animate-change",
+  rise: "animate-rise",
+  pop: "animate-pop",
+  bump: "animate-bump",
+  shake: "animate-shake",
 };
 
 const inMs = (time: number) => `${time.toString()}ms`;
 
 interface AppearProps {
-  children: ReactNode;
+  children?: ReactNode;
   when?: boolean;
   from?: keyof typeof STARTS;
   delay?: number;
   duration?: number;
   className?: string;
+  style?: ViewStyle;
 }
 
 export function Appear({
@@ -60,6 +66,7 @@ export function Appear({
   delay,
   duration,
   className,
+  style,
 }: AppearProps) {
   const [isFirst] = useState(!useIsDrawn());
   return (
@@ -69,13 +76,60 @@ export function Appear({
       className={cn(
         "will-change-animation",
         when && !isFirst && STARTS[from],
-        "motion-reduce:animate-none",
+        from !== "still" && "motion-reduce:animate-none",
         className,
       )}
       style={{
+        ...style,
         ...(delay && { animationDelay: inMs(delay) }),
         ...(duration && { animationDuration: inMs(duration) }),
       }}
+    >
+      {children}
+    </View>
+  );
+}
+
+export function SlideIn({
+  when,
+  className,
+  children,
+}: {
+  when: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const [slides] = useState(when);
+  return (
+    <View
+      className={cn(
+        "motion-reduce:animate-none",
+        slides && "animate-slide-up",
+        className,
+      )}
+    >
+      {children}
+    </View>
+  );
+}
+
+const LEAVE_MS = 240;
+
+export function SlideAway({ children }: { children: ReactNode }) {
+  const [isGone, setIsGone] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsGone(true);
+    }, LEAVE_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
+  if (isGone) return null;
+  return (
+    <View
+      aria-hidden
+      className="pointer-events-none absolute right-0 bottom-0 left-0 animate-slide-away motion-reduce:hidden"
     >
       {children}
     </View>
@@ -123,9 +177,12 @@ export const Turn = ({
 
 export function Drawer({
   open,
+  keepsPlace = true,
   children,
 }: {
   open: boolean;
+  /** What was pressed stays where it is while the page around it moves. */
+  keepsPlace?: boolean;
   children: ReactNode;
 }) {
   const [wasOpen, setWasOpen] = useState(open);
@@ -148,8 +205,8 @@ export function Drawer({
   useLayoutEffect(() => {
     if (open === wasOpenBefore.current) return;
     wasOpenBefore.current = open;
-    if (open) return keepPlace();
-  }, [open]);
+    if (open && keepsPlace) return keepPlace();
+  }, [keepsPlace, open]);
 
   useEffect(() => {
     if (open || !isShown) return;
@@ -359,8 +416,32 @@ export function PageFade({ children }: { children: ReactNode }) {
   return (
     <View
       className={cn(
-        "flex-1",
+        "page-cover flex-1 bg-page",
         !isFirst && "animate-page-fade motion-reduce:animate-none",
+      )}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** The section that is left stays under the next one until that has faded in. */
+export function SectionFade({
+  isShown,
+  children,
+}: {
+  isShown: boolean;
+  children: ReactNode;
+}) {
+  const [isFirst] = useState(!useIsDrawn());
+  return (
+    <View
+      className={cn(
+        "flex-1 bg-page ease-out motion-reduce:animate-none",
+        isShown
+          ? "opacity-100 transition-opacity duration-180"
+          : "invisible opacity-0 transition-[opacity,visibility] delay-180 duration-0",
+        !isFirst && "animate-page-fade",
       )}
     >
       {children}

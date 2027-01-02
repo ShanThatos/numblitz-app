@@ -35,7 +35,7 @@ export const Choice = <T extends string>({
             onChange(key);
           }}
           className={cn(
-            "group h-11 items-center justify-center rounded-xl px-1 active:opacity-70 aria-checked:bg-strong",
+            "group h-11 items-center justify-center rounded-xl px-1 active:scale-[0.96] active:opacity-70 aria-checked:bg-strong",
             isTight ? "grow" : "flex-1",
           )}
         >

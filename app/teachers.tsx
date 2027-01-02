@@ -29,7 +29,11 @@ const Prints = ({ kind }: { kind: PrintKind }) => {
   const [quiz, setQuiz] = useState<QuizChoice>({ topics: [], order: "topics" });
   const latest = useNewPrint();
   if (loading || (session && !data))
-    return <Loading failed={isError} onRetry={() => void refetch()} />;
+    return (
+      <View className="min-h-[190px]">
+        <Loading failed={isError} onRetry={() => void refetch()} />
+      </View>
+    );
   const isLocked = data?.locked ?? true;
   const making = {
     isMaking: latest.isMaking,

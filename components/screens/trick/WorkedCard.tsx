@@ -3,7 +3,7 @@ import { AnswerTiles } from "~/components/math/AnswerTiles";
 import { ArcProblem } from "~/components/math/ArcProblem";
 import { MathText } from "~/components/math/MathText";
 import { Icon } from "~/components/ui/Icon";
-import { Drawer, Turn } from "~/components/ui/motion";
+import { Appear, Drawer, Turn } from "~/components/ui/motion";
 import { Text } from "~/components/ui/Text";
 import useRoomyCards from "~/hooks/use-roomy-cards";
 import { mathWidth } from "~/lib/math";
@@ -116,13 +116,9 @@ const How = ({ how: { name, problem, steps, topic } }: { how: Borrowed }) => {
       <Drawer open={isOpen}>
         <View className="gap-4 px-3 py-3.5">
           {steps.map((step, i) => (
-            <StepRow
-              key={i}
-              small
-              number={i + 1}
-              step={step}
-              problem={problem}
-            />
+            <Appear key={i} delay={i * 60}>
+              <StepRow small number={i + 1} step={step} problem={problem} />
+            </Appear>
           ))}
           <SkillLink topic={topic}>{`Learn ${name}`}</SkillLink>
         </View>

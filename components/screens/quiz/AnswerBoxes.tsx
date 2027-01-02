@@ -33,6 +33,7 @@ interface BoxProps {
   negative?: boolean;
   active: boolean;
   onPaper?: boolean;
+  isRight?: boolean;
   cursor: number;
   selected: boolean;
   width: number;
@@ -47,6 +48,7 @@ const Box = ({
   negative,
   active,
   onPaper,
+  isRight,
   cursor,
   selected,
   width,
@@ -89,7 +91,13 @@ const Box = ({
         borderRadius: size * 0.4,
         borderWidth: onPaper ? 2 : 3,
         borderColor: active ? ink : "transparent",
-        backgroundColor: active ? filled : onPaper ? colors.blank : colors.key,
+        backgroundColor: isRight
+          ? colors.good
+          : active
+            ? filled
+            : onPaper
+              ? colors.blank
+              : colors.key,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: centered ? "center" : "flex-end",
@@ -121,6 +129,7 @@ interface AnswerBoxesProps {
   scale: number;
   active?: boolean;
   onPaper?: boolean;
+  isRight?: boolean;
   onPressBox: (box: number) => void;
 }
 
@@ -129,6 +138,7 @@ export function AnswerBoxes({
   scale,
   active = true,
   onPaper,
+  isRight,
   onPressBox,
 }: AnswerBoxesProps) {
   const colors = useColors();
@@ -145,6 +155,7 @@ export function AnswerBoxes({
       negative={index === 0 && state.negative}
       active={active && index === state.box}
       onPaper={onPaper}
+      isRight={isRight}
       cursor={index === state.box ? state.cursor : 0}
       selected={state.selected}
       width={width * scale}
