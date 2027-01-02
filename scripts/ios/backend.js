@@ -11,9 +11,9 @@ const path = require("node:path");
 const contest = require("./contest");
 const tutor = require("./tutor");
 
-const env = require("../../eas.json").build.production.env;
-const SUPABASE = env.EXPO_PUBLIC_SUPABASE_API_URL;
-const KEY = env.EXPO_PUBLIC_SUPABASE_API_KEY;
+const settings = require("../settings");
+const SUPABASE = settings.EXPO_PUBLIC_SUPABASE_API_URL;
+const KEY = settings.EXPO_PUBLIC_SUPABASE_API_KEY;
 const PORT = 4010;
 const URL_BASE = `http://localhost:${PORT}`;
 
