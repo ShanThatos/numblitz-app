@@ -13,32 +13,22 @@ declare
   live constant text := 'https://uhfwvrttwkpkezltxzpv.supabase.co/rest/v1/';
   key constant text := ':key';
   families jsonb;
-  categories jsonb;
-  models jsonb;
   tricks jsonb;
 begin
   perform extensions.http_set_curlopt('CURLOPT_TIMEOUT_MS', '30000');
   select content::jsonb into strict families
     from extensions.http_get(live || 'trick_families?select=*&apikey=' || key) where status = 200;
-  select content::jsonb into strict categories
-    from extensions.http_get(live || 'mathgen_categories?select=*&apikey=' || key) where status = 200;
-  select content::jsonb into strict models
-    from extensions.http_get(live || 'mathgen_models_view?select=*&apikey=' || key) where status = 200;
   select content::jsonb into strict tricks
     from extensions.http_get(live || 'tricks_view?select=*&apikey=' || key) where status = 200;
 
   insert into public.trick_families
     select * from jsonb_populate_recordset(null::public.trick_families, families);
-  insert into public.mathgen_categories
-    select * from jsonb_populate_recordset(null::public.mathgen_categories, categories);
-  insert into public.mathgen_models (id, created_at, name, category_name, display_name,
-      display_image, difficulty, explanation, "order", hidden)
-    select id, created_at, name, category_name, display_name,
-      display_image, difficulty, explanation, "order", false
-    from jsonb_populate_recordset(null::public.mathgen_models, models);
-  insert into public.trick_pages (model_id, family, "order", title, example, typing, page, lesson)
+  insert into public.mathgen_models (id, name, category_name, "order", hidden)
+    select id, name, category_name, "order", false
+    from jsonb_populate_recordset(null::public.mathgen_models, tricks);
+  insert into public.trick_pages (model_id, family, "order", title, example, typing, lesson)
     select (trick ->> 'id')::bigint, trick ->> 'family', (trick ->> 'order')::integer,
-      trick ->> 'title', trick ->> 'example', trick -> 'typing', trick -> 'page',
+      trick ->> 'title', trick ->> 'example', trick -> 'typing',
       nullif(trick -> 'lesson', 'null')
     from jsonb_array_elements(tricks) trick;
 end;
