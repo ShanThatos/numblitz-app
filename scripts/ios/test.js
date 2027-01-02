@@ -748,6 +748,33 @@ const main = async () => {
     await phone.tap("Done");
   });
 
+  await check(
+    "a version that is too old waits for the end of a quiz",
+    async () => {
+      const TITLE = "Update NumBlitz";
+      await openEleven();
+      await startQuiz();
+      state.oldestApp = { version: "99.0.0", ios: "16.4" };
+      try {
+        await phone.leaveAndReturn();
+        await sleep(5000);
+        await phone.find(`1 of ${TOTAL}`);
+        const isCovered = phone.pick(await phone.elements(), TITLE);
+        expect(!isCovered, "it interrupted a quiz");
+        await phone.launch();
+        await phone.find(TITLE);
+        await phone.find("Open the App Store");
+        phone.shot("too old");
+      } finally {
+        state.oldestApp = null;
+      }
+      // It looks again on coming back, in case the number was wrong.
+      await phone.leaveAndReturn();
+      await phone.find(HOME);
+      await phone.waitGone(TITLE);
+    },
+  );
+
   await check("quiz with every answer right, then sign in", async () => {
     await openEleven();
     const problems = await startQuiz();
@@ -844,33 +871,6 @@ const main = async () => {
     await phone.tap("Close");
     await phone.find(/^85%/);
   });
-
-  await check(
-    "a version that is too old waits for the end of a quiz",
-    async () => {
-      const TITLE = "Update NumBlitz";
-      await openEleven();
-      await startQuiz();
-      state.oldestApp = { version: "99.0.0", ios: "16.4" };
-      try {
-        await phone.leaveAndReturn();
-        await sleep(5000);
-        await phone.find(`1 of ${TOTAL}`);
-        const isCovered = phone.pick(await phone.elements(), TITLE);
-        expect(!isCovered, "it interrupted a quiz");
-        await phone.launch();
-        await phone.find(TITLE);
-        await phone.find("Open the App Store");
-        phone.shot("too old");
-      } finally {
-        state.oldestApp = null;
-      }
-      // It looks again on coming back, in case the number was wrong.
-      await phone.leaveAndReturn();
-      await phone.find(HOME);
-      await phone.waitGone(TITLE);
-    },
-  );
 
   await check("dark colors", async () => {
     await phone.tap("Account");
