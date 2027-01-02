@@ -50,6 +50,41 @@ const readPicture = (name) => {
   complain(`there is no picture "${name}"`);
 };
 
+const numbersIn = (value) => (value.match(/-?\d+(\.\d+)?/g) ?? []).length;
+const readMoving = (name) => {
+  const svg = readPicture(name) ?? "";
+  const file = path.join(PICTURES, `${name}.json`);
+  if (!fs.existsSync(file)) return complain(`there are no steps "${name}"`);
+  const steps = JSON.parse(fs.readFileSync(file, "utf8"));
+  const tags = new Map(
+    [...svg.matchAll(/<\w+ [^>]*\bid="([^"]+)"[^>]*>/g)].map(([tag, id]) => [
+      id,
+      tag,
+    ]),
+  );
+  for (const { set = {} } of steps) {
+    for (const [id, attributes] of Object.entries(set)) {
+      const tag = tags.get(id);
+      if (!tag) complain(`"${name}" has no part "${id}"`);
+      for (const [attribute, goal] of Object.entries(attributes)) {
+        const [, start] =
+          new RegExp(` ${attribute}="([^"]*)"`).exec(tag ?? "") ?? [];
+        if (start === undefined)
+          complain(`"${id}" in "${name}" needs its first "${attribute}"`);
+        else if (numbersIn(start) !== numbersIn(goal))
+          complain(`"${goal}" of "${id}" in "${name}" isn't like "${start}"`);
+      }
+    }
+  }
+  return {
+    svg,
+    steps: steps.map(({ say, ...step }) => ({
+      say: say.split("\n").map(words).join("\n"),
+      ...step,
+    })),
+  };
+};
+
 const readStep = (source, rightToLeft) => {
   const step = { math: [] };
   for (const line of source.split(" ; ").map((line) => line.trim())) {
@@ -220,6 +255,8 @@ const read = (source) => {
         const [name, caption] = rest.split(" : ");
         section.svg = readPicture(name);
         if (caption) section.caption = words(caption);
+      } else if (key === "moving") {
+        (section.learn?.at(-1) ?? section).moving = readMoving(rest);
       } else if (key === "pattern") section.pattern = readPattern(rest);
       else if (key === "mark") {
         if (section.pattern) section.pattern.marks.push(readMark(rest));

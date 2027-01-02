@@ -452,6 +452,7 @@ rtl
 why Split both numbers: 21 = 20 + 1 and 13 = 10 + 3. Multiply each part by each part, and add.
 why First: 20 × 10 = 200. Outer: 20 × 3 = 60. Inner: 1 × 10 = 10. Last: 1 × 3 = 3.
 why 200 + 60 + 10 + 3 = 273. Outer and Inner are both tens, so step 2 adds them.
+moving foil
 ## Both in the Teens
 = $1b \times 1d$
 | Left, plus any carry : $1b + d$

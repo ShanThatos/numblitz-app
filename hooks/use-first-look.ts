@@ -7,15 +7,14 @@ const MOST = 50;
 const read = async () =>
   JSON.parse((await AsyncStorage.getItem(KEY)) ?? "[]") as string[];
 
-/** Whether this device opens these results for the first time, once it knows. */
 export default function useFirstLook(entry: string, isOut: boolean) {
   const [look, setLook] = useState<{ entry: string; isFirst: boolean }>();
   useEffect(() => {
     if (!isOut) return;
-    let isGone = false;
+    const leaving = new AbortController();
     void (async () => {
       const opened = await read().catch((): string[] => []);
-      if (isGone) return;
+      if (leaving.signal.aborted) return;
       const isFirst = !opened.includes(entry);
       setLook({ entry, isFirst });
       if (isFirst)
@@ -25,7 +24,7 @@ export default function useFirstLook(entry: string, isOut: boolean) {
         );
     })().catch(console.error);
     return () => {
-      isGone = true;
+      leaving.abort();
     };
   }, [entry, isOut]);
   return look?.entry === entry ? look.isFirst : undefined;

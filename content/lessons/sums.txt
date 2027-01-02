@@ -50,6 +50,8 @@ check total(range(1,89,2))
 - {89 + 1/2} = 45
 - 45^2 = 2025
 tip If they ask for the first 20 odd numbers, you already know how many there are. Just square: 20^2 = 400.
+why Each odd number adds one more layer to a square: 1, then 3 around it, then 5, then 7. After 4 of them, the square is 4 by 4.
+moving oddlayers
 
 # sum_evens_2_to_n
 > Add the even numbers from 2 up to any even number.

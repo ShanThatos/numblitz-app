@@ -1,0 +1,136 @@
+[
+  {
+    "say": "Start with 1 square."
+  },
+  {
+    "say": "Add 3 more, and it’s a square again:\n2 by 2",
+    "set": {
+      "sum1": {
+        "opacity": "0"
+      },
+      "sum2": {
+        "opacity": "1"
+      },
+      "r0c0": {
+        "fill": "var(--pale)"
+      },
+      "r0c1": {
+        "opacity": "1",
+        "transform": "translate(109 6)"
+      },
+      "r1c0": {
+        "opacity": "1",
+        "transform": "translate(67 48)"
+      },
+      "r1c1": {
+        "opacity": "1",
+        "transform": "translate(109 48)"
+      }
+    }
+  },
+  {
+    "say": "Add 5 more, and it’s a square again:\n3 by 3",
+    "set": {
+      "sum2": {
+        "opacity": "0"
+      },
+      "sum3": {
+        "opacity": "1"
+      },
+      "r0c1": {
+        "fill": "var(--card)"
+      },
+      "r0c2": {
+        "opacity": "1",
+        "transform": "translate(151 6)"
+      },
+      "r1c0": {
+        "fill": "var(--card)"
+      },
+      "r1c1": {
+        "fill": "var(--card)"
+      },
+      "r1c2": {
+        "opacity": "1",
+        "transform": "translate(151 48)"
+      },
+      "r2c0": {
+        "opacity": "1",
+        "transform": "translate(67 90)"
+      },
+      "r2c1": {
+        "opacity": "1",
+        "transform": "translate(109 90)"
+      },
+      "r2c2": {
+        "opacity": "1",
+        "transform": "translate(151 90)"
+      }
+    }
+  },
+  {
+    "say": "Add 7 more, and it’s a square again:\n4 by 4",
+    "set": {
+      "sum3": {
+        "opacity": "0"
+      },
+      "sum4": {
+        "opacity": "1"
+      },
+      "r0c2": {
+        "fill": "var(--pale)"
+      },
+      "r0c3": {
+        "opacity": "1",
+        "transform": "translate(193 6)"
+      },
+      "r1c2": {
+        "fill": "var(--pale)"
+      },
+      "r1c3": {
+        "opacity": "1",
+        "transform": "translate(193 48)"
+      },
+      "r2c0": {
+        "fill": "var(--pale)"
+      },
+      "r2c1": {
+        "fill": "var(--pale)"
+      },
+      "r2c2": {
+        "fill": "var(--pale)"
+      },
+      "r2c3": {
+        "opacity": "1",
+        "transform": "translate(193 90)"
+      },
+      "r3c0": {
+        "opacity": "1",
+        "transform": "translate(67 132)"
+      },
+      "r3c1": {
+        "opacity": "1",
+        "transform": "translate(109 132)"
+      },
+      "r3c2": {
+        "opacity": "1",
+        "transform": "translate(151 132)"
+      },
+      "r3c3": {
+        "opacity": "1",
+        "transform": "translate(193 132)"
+      }
+    }
+  },
+  {
+    "say": "So the first 4 odd numbers\nadd up to 4^2.",
+    "set": {
+      "sum4": {
+        "opacity": "0"
+      },
+      "sum5": {
+        "opacity": "1"
+      }
+    }
+  }
+]
