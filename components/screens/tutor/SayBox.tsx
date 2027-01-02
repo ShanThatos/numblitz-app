@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { IconButton } from "~/components/ui/IconButton";
 import { fontFamily, Text } from "~/components/ui/Text";
 import { TextBox } from "~/components/ui/TextBox";
+import { useBusy } from "~/lib/busy";
 import { choosePhoto, Photo } from "~/lib/photo";
 import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
@@ -30,6 +31,7 @@ export function SayBox({
   const colors = useColors();
   const [text, setText] = useState("");
   const [photo, setPhoto] = useState<Photo | null>(null);
+  useBusy(!!photo);
   const [isBroken, setIsBroken] = useState(false);
   const [height, setHeight] = useState(0);
 

@@ -22,6 +22,7 @@ import useKeyPresses from "~/hooks/use-key-presses";
 import useQuestionSize from "~/hooks/use-question-size";
 import useStatusBar from "~/hooks/use-status-bar";
 import { rangeText } from "~/lib/answers";
+import { useBusy } from "~/lib/busy";
 import {
   practiceReducer,
   PracticeState,
@@ -123,6 +124,7 @@ export default function PracticeView({
   onLeave,
 }: PracticeViewProps) {
   useStatusBar("page");
+  useBusy();
   const insets = useSafeAreaInsets();
   const typingOf = (problem: MathProblem) =>
     typing[problem.name] ?? typing["*"];

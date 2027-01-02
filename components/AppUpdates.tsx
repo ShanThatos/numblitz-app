@@ -1,5 +1,6 @@
 import { PropsWithChildren, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { isQuietSection, useIsAppBusy } from "~/lib/busy";
 import { useColors } from "~/lib/theme";
 import { usePathname, useRouter } from "expo-router";
 import {
@@ -15,8 +16,6 @@ const KEY = "last-restart";
 /** Later than this, a restart would surprise someone who is reading. */
 const FRESH_FOR_MS = 10_000;
 const COME_BACK_WITHIN_MS = 30_000;
-/** Pages that only show things. A restart anywhere else could lose something. */
-const RESTARTS_ON = ["/", "/tests", "/tournament", "/progress"];
 
 interface Restart {
   update: string;
@@ -36,8 +35,8 @@ const fetchUpdate = async () => {
 /**
  * Starts the app again with new code from Expo Update, so that nobody has to
  * close it for that. Only right after the app is opened or comes back to the
- * front, and before the first touch. Otherwise the new code waits for the next
- * such moment. Expo fetches new code when the app starts, and this also does
+ * front, before the first touch, and never while someone is busy
+ * (`lib/busy.ts`). Otherwise the new code waits for the next such moment. Expo fetches new code when the app starts, and this also does
  * when the app comes back.
  */
 export function AppUpdates({ children }: PropsWithChildren) {
@@ -47,12 +46,13 @@ export function AppUpdates({ children }: PropsWithChildren) {
   const { isUpdatePending, downloadedUpdate } = useUpdates();
   const [isFresh, setIsFresh] = useState(true);
   const wasAway = useRef(false);
+  const isBusy = useIsAppBusy();
 
   const update =
     isUpdatePending && downloadedUpdate
       ? (downloadedUpdate.updateId ?? downloadedUpdate.createdAt.toISOString())
       : undefined;
-  const canRestart = isFresh && RESTARTS_ON.includes(page);
+  const canRestart = isFresh && !isBusy && isQuietSection(page);
 
   useEffect(() => {
     const goBack = async () => {
