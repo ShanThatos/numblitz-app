@@ -33,7 +33,7 @@ export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
   return (
     <View className="flex-1 items-center justify-center gap-5 bg-page p-8">
       <View className="gap-2">
-        <Text role="heading" className="text-center text-2xl font-bold">
+        <Text role="heading" className="text-center font-bold text-2xl">
           Something went wrong
         </Text>
         <Text className="text-center text-soft">
