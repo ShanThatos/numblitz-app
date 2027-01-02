@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import { AccessibilityInfo } from "react-native";
 
-/**
- * Milliseconds since the component appeared or `run` changed, up to `length`.
- * Without `plays`, or with Reduce Motion, it is over from the start.
- */
 export default function useElapsed(length: number, plays = true, run = 0) {
   const [now, setNow] = useState({ run, elapsed: 0 });
   useEffect(() => {
