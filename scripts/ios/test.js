@@ -115,11 +115,10 @@ const tapKeyboard = async (digits) => {
 };
 
 // The drawer that has a trick now. Drawers get new names without a release.
-const drawerOf = async (title, headers) => {
+const drawerOf = async (title) => {
   const [[trick], drawers] = await Promise.all([
     backend.realJson(
       `/rest/v1/tricks_view?select=family&title=eq.${encodeURIComponent(title)}`,
-      { headers },
     ),
     backend.realJson("/rest/v1/trick_families?select=name,display_name"),
   ]);
@@ -698,9 +697,7 @@ const main = async () => {
   });
 
   await check("an estimate within 5% is right", async () => {
-    const drawer = await drawerOf("Estimating Sums", {
-      "x-numblitz-estimates": "1",
-    });
+    const drawer = await drawerOf("Estimating Sums");
     await phone.tapWhenStill(drawer);
     await scrollTo("Estimating Sums");
     await phone.tapWhenStill("Estimating Sums");
