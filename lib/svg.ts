@@ -1,4 +1,4 @@
-import { Colors } from "~/lib/theme";
+import { Colors } from "~/lib/colors";
 import { parse, XmlAST } from "react-native-svg";
 
 const withTextDefaults = (node: XmlAST, fontFamily?: string): XmlAST => {

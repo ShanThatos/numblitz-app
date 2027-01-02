@@ -18,6 +18,10 @@ npm install --no-save opentype.js
 node scripts/bundle-glyphs.js FiraMath-Regular.otf STIXTwoMath-Regular.otf /usr/share/fonts/truetype/liberation
 ```
 
+## Classes that iPhones ignore
+
+`npm run lint` also runs `node scripts/check-styles.js`. NativeWind leaves out some of Tailwind's variants in the app without an error, such as `group-aria-checked:`, and this names them. `chosen:` and `focus-inside:` in `global.css` work in both.
+
 ## Telling Bing
 
 `node scripts/tell-bing.js seen.json` sends the pages that changed and writes what each page says now. With `--dry` it only prints them. Without the file, every page counts as new. The workflow `tell-bing.yml` runs it once a day.

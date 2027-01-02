@@ -1,4 +1,4 @@
-import { Grow } from "~/components/ui/motion";
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
 import { Mark } from "~/lib/quiz/grade";
 import { useColors } from "~/lib/theme";
@@ -35,19 +35,15 @@ export function TimeChart({
     >
       <View className="flex-row items-end" style={{ height: HEIGHT, gap }}>
         {marks.map((mark, i) => (
-          <Grow
+          <View
             key={i}
-            side="height"
-            size={Math.max(
-              isDense ? 3 : 26,
-              ((times[i] ?? 0) / longest) * HEIGHT,
-            )}
-            delay={(i * 300) / marks.length}
+            className="flex-1 animate-grow-up items-center justify-end overflow-hidden motion-reduce:animate-none"
             style={{
-              flex: 1,
-              alignItems: "center",
-              justifyContent: "flex-end",
-              overflow: "hidden",
+              height: Math.max(
+                isDense ? 3 : 26,
+                ((times[i] ?? 0) / longest) * HEIGHT,
+              ),
+              animationDelay: `${((i * 300) / marks.length).toString()}ms`,
               paddingBottom: isDense ? 0 : 4,
               borderTopLeftRadius: radius,
               borderTopRightRadius: radius,
@@ -58,9 +54,9 @@ export function TimeChart({
               <X size={12} strokeWidth={3} color={colors.fg} />
             )}
             {!isDense && mark === "skipped" && (
-              <Minus size={12} strokeWidth={3} color={colors.fg} />
+              <Icon as={Minus} size={12} strokeWidth={3} className="text-fg" />
             )}
-          </Grow>
+          </View>
         ))}
       </View>
       <View className="flex-row border-t-2 border-fg pt-1" style={{ gap }}>

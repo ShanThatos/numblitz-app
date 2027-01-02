@@ -1,5 +1,5 @@
+import { LIGHT } from "~/lib/colors";
 import { readSvg } from "~/lib/svg";
-import { tileColors } from "~/lib/theme";
 import { XmlAST } from "react-native-svg";
 import { circlePath, rectPath, toCurves } from "./outlines";
 import { Paint, Pdf } from "./pdf";
@@ -159,7 +159,7 @@ const hasGrayCircle = (nodes: Nodes): boolean =>
   });
 
 export const paperSvg = (svg: string) => {
-  const { width, height, nodes } = readSvg(svg, tileColors);
+  const { width, height, nodes } = readSvg(svg, LIGHT);
   const pieces = readPieces(nodes, hasGrayCircle(nodes));
   const drawAll: Piece = (...at) => {
     for (const piece of pieces) piece(...at);

@@ -1,5 +1,7 @@
 import { MathText } from "~/components/math/MathText";
+import { Icon } from "~/components/ui/Icon";
 import { Text } from "~/components/ui/Text";
+import { INK } from "~/lib/colors";
 import { mathWidth } from "~/lib/math";
 import { patternSvg } from "~/lib/patternSvg";
 import { useColors } from "~/lib/theme";
@@ -9,7 +11,6 @@ import { ArrowDown, ArrowLeft } from "lucide-react-native";
 import { View } from "react-native";
 import { SvgPicture } from "./SvgPicture";
 
-const INK = "#121014";
 const WIDTH = 284;
 const SMALLEST = 13;
 
@@ -88,7 +89,7 @@ const Groups = ({ groups }: { groups: [string, string][] }) => {
       {groups.map(([from, to], index) => (
         <View key={index} className="items-center gap-1.5">
           {box(from, INK, colors.tile)}
-          <ArrowDown size={20} strokeWidth={3} color={INK} />
+          <Icon as={ArrowDown} size={20} strokeWidth={3} className="text-ink" />
           {box(to, "#fff", colors.deep)}
         </View>
       ))}
@@ -136,8 +137,13 @@ export function Lead({ section }: { section: LessonSection }) {
       )}
       {rightToLeft && (
         <View className="flex-row items-center justify-center gap-2">
-          <ArrowLeft size={20} strokeWidth={2.4} color={INK} />
-          <Text className="text-[15px] text-ink font-medium">
+          <Icon
+            as={ArrowLeft}
+            size={20}
+            strokeWidth={2.4}
+            className="text-ink"
+          />
+          <Text className="font-medium text-[15px] text-ink">
             Write the answer from right to left
           </Text>
         </View>

@@ -30,7 +30,7 @@ const PracticePlaceholder = ({
   return (
     <View className="flex-1" style={{ paddingTop: top }}>
       <PracticeHeader title={title} onLeave={onLeave} />
-      <Placeholder style={{ flex: 1 }}>
+      <Placeholder className="flex-1">
         <View className="mx-auto w-full max-w-[720px] flex-1 justify-center px-4">
           <View className="h-48 rounded-[22px] border border-line bg-card" />
         </View>

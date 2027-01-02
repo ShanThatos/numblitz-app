@@ -1,9 +1,11 @@
 import { ComponentProps, ReactNode, useRef, useState } from "react";
 import { MathProblem } from "~/api/types";
+import { Icon } from "~/components/ui/Icon";
 import KeyTouches, { KeyArea } from "~/components/ui/KeyTouches";
 import { Text } from "~/components/ui/Text";
 import useHold from "~/hooks/use-hold";
 import useInstantPress from "~/hooks/use-instant-press";
+import { INK } from "~/lib/colors";
 import { boxCount, hasPoint, InputEvent, InputState } from "~/lib/quiz/input";
 import { cn } from "~/lib/utils";
 import * as Haptics from "expo-haptics";
@@ -16,8 +18,6 @@ import {
   ListEnd,
 } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
-
-const INK = "#121014";
 
 interface KeyProps {
   label: string;
@@ -60,7 +60,7 @@ const Key = ({
         role="button"
         aria-label={label}
         className={cn(
-          "flex-1 items-center justify-center rounded-[15px] bg-tile web:touch-none web:select-none web:transition web:duration-75 web:active:scale-95 web:active:opacity-60",
+          "flex-1 items-center justify-center rounded-[15px] bg-tile web:touch-none web:transition web:duration-75 web:select-none web:active:scale-95 web:active:opacity-60",
           className,
         )}
         // As a class it would make NativeWind build the key anew under the finger, whose end is then lost.
@@ -73,7 +73,7 @@ const Key = ({
         {children ?? (
           <Text
             className={cn(
-              "text-ink font-semibold web:select-none",
+              "font-semibold text-ink web:select-none",
               textClassName,
             )}
             style={{
@@ -128,7 +128,7 @@ const Helper = ({
         {height >= 40 && (
           <Text
             numberOfLines={1}
-            className="text-xs leading-4 font-semibold web:select-none"
+            className="font-semibold text-xs leading-4 web:select-none"
             style={{ color }}
           >
             {name}
@@ -236,10 +236,11 @@ export function Keypad({
         if (!isSwiped.current) onInput({ type: "clear" });
       }}
     >
-      <Delete
+      <Icon
+        as={Delete}
         size={Math.min(28, keyHeight * 0.55)}
         strokeWidth={2.2}
-        color={INK}
+        className="text-ink"
       />
     </Key>
   );
@@ -317,7 +318,7 @@ export function Keypad({
       className="bg-deep"
       onPress={onEnter}
     >
-      <Text className="text-xl text-[#fff] font-semibold web:select-none">
+      <Text className="font-semibold text-xl text-white web:select-none">
         {enterLabel}
       </Text>
     </Key>

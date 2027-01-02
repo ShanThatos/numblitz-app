@@ -11,10 +11,10 @@ import { CompetitionBanner } from "~/components/screens/tests/CompetitionBanner"
 import { Latest } from "~/components/screens/tests/Latest";
 import { practiceRows, quizRows } from "~/components/screens/tests/rows";
 import { Button } from "~/components/ui/Button";
+import { Icon } from "~/components/ui/Icon";
 import { StepsPlaceholder } from "~/components/ui/Placeholders";
 import { Text } from "~/components/ui/Text";
 import useWideScreen from "~/hooks/use-wide-screen";
-import { useColors } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { Href, Link, useRouter } from "expo-router";
 import { ChevronRight, Lock, Printer } from "lucide-react-native";
@@ -35,17 +35,14 @@ const Card = ({
   href: Href;
   isLocked: boolean;
 }) => {
-  const wide = useWideScreen();
-  const colors = useColors();
   const router = useRouter();
   const className = cn(
     CARD,
-    "min-h-[72px] flex-row items-center gap-3 px-4 py-2.5",
-    wide && "flex-1 py-5 pl-5",
+    "min-h-[72px] flex-row items-center gap-3 px-4 py-2.5 wide:flex-1 wide:py-5 wide:pl-5",
   );
   const words = (
     <View className="flex-1">
-      <Text className="text-[19px] font-semibold">{title}</Text>
+      <Text className="font-semibold text-[19px]">{title}</Text>
       <Text className="text-[15px] text-soft">{note}</Text>
     </View>
   );
@@ -60,7 +57,7 @@ const Card = ({
         }}
       >
         {words}
-        <Lock size={20} color={colors.soft} />
+        <Icon as={Lock} size={20} className="text-soft" />
       </Pressable>
     );
   return (
@@ -105,28 +102,27 @@ const TestCard = ({
 );
 
 const PrintLink = () => {
-  const colors = useColors();
   return (
     <Link href="/teachers" asChild>
       <Pressable
         className={cn(
           CARD,
-          "min-h-[60px] flex-row items-center gap-3 py-2.5 pl-4 pr-3 active:opacity-70",
+          "min-h-[60px] flex-row items-center gap-3 py-2.5 pr-3 pl-4 active:opacity-70",
         )}
       >
-        <Printer size={23} color={colors.fg} />
-        <Text className="flex-1 text-[17px] font-semibold">
+        <Icon as={Printer} size={23} className="text-fg" />
+        <Text className="flex-1 font-semibold text-[17px]">
           Print Tests and Quizzes
         </Text>
-        <ChevronRight size={20} color={colors.soft} />
+        <Icon as={ChevronRight} size={20} className="text-soft" />
       </Pressable>
     </Link>
   );
 };
 
 const Lists = ({ children }: { children: ReactNode[] }) => {
-  const wide = useWideScreen();
   const lists = children.filter(Boolean);
+  const wide = useWideScreen();
   if (!wide) return <>{lists}</>;
   return (
     <View className="flex-row items-start gap-11">
@@ -140,7 +136,6 @@ const Lists = ({ children }: { children: ReactNode[] }) => {
 };
 
 export default function TestsScreen() {
-  const wide = useWideScreen();
   const { session, loading } = useSession();
   const { data: progress, isError } = useProgress();
   const { data: quizzes } = useCustomQuizzes();
@@ -157,15 +152,15 @@ export default function TestsScreen() {
 
   return (
     <SectionPage title="Tests">
-      <View className={wide ? "gap-7" : "gap-6"}>
+      <View className="gap-6 wide:gap-7">
         <CompetitionBanner />
         {isWaiting ? (
           <StepsPlaceholder />
         ) : (
           <>
-            <View className={wide ? "gap-5" : "gap-3"}>
+            <View className="gap-3 wide:gap-5">
               {(member ?? maySell) && (
-                <View className={wide ? "flex-row gap-5" : "gap-3"}>
+                <View className="gap-3 wide:flex-row wide:gap-5">
                   <TestCard
                     title="Number Sense Test"
                     test={member?.practice ?? NUMBER_SENSE}
@@ -194,9 +189,7 @@ export default function TestsScreen() {
               ) : (
                 !member &&
                 maySell && (
-                  <View
-                    className={cn("rounded-[18px] bg-pale p-4", wide && "px-5")}
-                  >
+                  <View className="rounded-[18px] bg-pale p-4 wide:px-5">
                     <ForMembers
                       text={
                         isWeb

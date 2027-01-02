@@ -20,7 +20,7 @@ export function TrickPlaceholder({ name }: { name: string }) {
             <IconButton
               icon={ChevronLeft}
               label="Back"
-              color="#121014"
+              iconClassName="text-ink"
               onPress={goBack}
             />
           </View>

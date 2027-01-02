@@ -104,7 +104,7 @@ const Quiz = ({ id, topics, taken }: CustomQuiz) => {
       </Button>
       {finished.length > 0 && (
         <View className="gap-2.5">
-          <Text role="heading" aria-level={2} className="text-xl font-bold">
+          <Text role="heading" aria-level={2} className="font-bold text-xl">
             Past Scores
           </Text>
           <LinkRows

@@ -31,7 +31,7 @@ export function PlainPage({
               <IconButton
                 icon={ChevronLeft}
                 label="Back"
-                color="#121014"
+                iconClassName="text-ink"
                 onPress={goBack}
               />
             </View>
@@ -39,7 +39,7 @@ export function PlainPage({
           <Text
             role="heading"
             aria-level={1}
-            className="text-[33px] leading-[38px] tracking-tight text-ink font-bold"
+            className="font-bold text-[33px] leading-[38px] tracking-tight text-ink"
           >
             {title}
           </Text>

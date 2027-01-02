@@ -3,7 +3,6 @@ import { useTutorChats } from "~/api/tutor";
 import { IconButton } from "~/components/ui/IconButton";
 import { SidePanel } from "~/components/ui/SidePanel";
 import { Text } from "~/components/ui/Text";
-import { useColors } from "~/lib/theme";
 import { X } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,19 +15,18 @@ const PastChats = ({
   onClear,
   ...names
 }: ChatNamesProps & { onClose: () => void }) => {
-  const colors = useColors();
   const insets = useSafeAreaInsets();
   return (
     <View className="flex-1 bg-card">
       <View className="bg-coral" style={{ paddingTop: insets.top }}>
-        <View className="min-h-[60px] flex-row items-center gap-2.5 py-2 pl-4 pr-2">
-          <Text className="flex-1 text-[22px] leading-7 text-ink font-bold">
+        <View className="min-h-[60px] flex-row items-center gap-2.5 py-2 pr-2 pl-4">
+          <Text className="flex-1 font-bold text-[22px] leading-7 text-ink">
             Past Chats
           </Text>
           <IconButton
             icon={X}
             label="Close past chats"
-            color={colors.ink}
+            iconClassName="text-ink"
             onPress={onClose}
           />
         </View>

@@ -27,7 +27,6 @@
     "tsconfig.json": true,
     "babel.config.js": true,
     "metro.config.js": true,
-    "tailwind.config.js": true,
     ".eslintrc.js": true,
     ".prettierrc": true,
     "nativewind-env.d.ts": true,
@@ -43,5 +42,5 @@
   "explorerExclude.backup": {},
   "[typescriptreact]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
+  }
 }

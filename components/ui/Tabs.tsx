@@ -1,5 +1,4 @@
 import { Text } from "~/components/ui/Text";
-import { cn } from "~/lib/utils";
 import { Pressable, View } from "react-native";
 
 export const Tabs = <T extends string>({
@@ -20,16 +19,9 @@ export const Tabs = <T extends string>({
         onPress={() => {
           onPress(key);
         }}
-        className={cn(
-          "h-11 justify-center rounded-xl border px-4 active:opacity-70",
-          key === active ? "border-strong bg-strong" : "border-line bg-card",
-        )}
+        className="group h-11 justify-center rounded-xl border border-line bg-card px-4 active:opacity-70 aria-selected:border-strong aria-selected:bg-strong"
       >
-        <Text
-          className={cn("font-semibold", key === active && "text-onstrong")}
-        >
-          {label}
-        </Text>
+        <Text className="font-semibold chosen:text-onstrong">{label}</Text>
       </Pressable>
     ))}
   </View>

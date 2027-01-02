@@ -60,15 +60,15 @@ export function BandPage({
       >
         <View className="bg-coral">
           <View className="absolute bottom-full h-[1000px] w-full bg-coral web:hidden" />
-          <View className={cn(column, "pb-5 pt-2")}>{panel}</View>
+          <View className={cn(column, "pt-2 pb-5")}>{panel}</View>
         </View>
-        <View className={cn(column, "pb-10 pt-5")}>{children}</View>
+        <View className={cn(column, "pt-5 pb-10")}>{children}</View>
         {isSection && !hasTopBar && (
           <SmallPrint className="mt-auto px-4 pb-5" />
         )}
       </PageScroll>
       <View
-        className="absolute left-0 right-0 top-0 bg-coral"
+        className="absolute top-0 right-0 left-0 bg-coral"
         style={{ height: insets.top }}
       />
       {footer && (

@@ -92,7 +92,7 @@ export interface LessonSection extends WorkedProblem {
   /** Digits that turn into other digits, group by group. */
   groups?: [from: string, to: string][];
   /**
-   * A drawing. Its colors are names from `lib/theme.json`, such as
+   * A drawing. Its colors are names from `lib/colors.ts`, such as
    * `var(--deep)`, and its `aria-label` says what can be seen.
    */
   svg?: string;

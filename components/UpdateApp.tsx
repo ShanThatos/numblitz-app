@@ -40,7 +40,7 @@ export function UpdateApp() {
         <Text
           role="heading"
           aria-level={1}
-          className="pt-2 text-center text-[33px] leading-[38px] tracking-tight text-ink font-bold"
+          className="pt-2 text-center font-bold text-[33px] leading-[38px] tracking-tight text-ink"
         >
           {needsIos ? "Update Your iPhone or iPad" : "Update NumBlitz"}
         </Text>
